@@ -81,11 +81,6 @@ Every decided layer (D-240) runs on the OpenFief host. Only a limit at the broke
 ## Gateway and audit
 
 - **[P-83] An anchor for the audit chain.** A hash chain kept only in the database shows a changed entry, but whoever can rewrite the table can rewrite the whole chain (D-250). So the chain's latest hash also leaves the database: the audit page shows it, the verify command prints it, and the core writes it to its log once a day. An owner who keeps any one of those can tell a rewritten chain from the real one. A stronger option for later: now and then the owner signs the latest hash with a passkey, and the signed hash is kept outside the database as well. The core can't make that signature, so a chain rewritten by whoever holds the server would lack it.
-- **[P-104] A fief follows the thesis version its approval signed.** No decision says which version of its thesis a fief follows once the thesis is edited.
-  - **At approval.** The approval of a new fief (D-244) covers the thesis's version: its ID, its version number and the hash of its text, beside the fief's terms. That much follows from D-244, since the signature covers exactly what the owner saw.
-  - **Afterwards.** The fief follows that version: its agent is given that text, and an edit of the thesis makes a newer version (D-229) and changes nothing for the fief. The fief's page shows that a newer version exists.
-  - **Moving to a newer version.** It is a change of the fief's terms that the owner approves (D-244), whichever way it changes them, since a text can't be ranked as looser or tighter the way a number can. The approval shows the old and the new text side by side and lives seven days, as a lease change's does (D-276).
-  - **What names the version.** Each intent, each review and each audit entry names the version the fief followed when it was written (D-250, D-298).
 
 ## Capital and venues
 
