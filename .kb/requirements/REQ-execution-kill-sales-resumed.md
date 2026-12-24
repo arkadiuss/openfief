@@ -35,6 +35,10 @@ A kill that stands is recorded without waiting for the owner's open sales, and u
 
 A crash would lose the cancels otherwise, and nobody would be told. Whether a kill is to reach the owner's open sale at all isn't decided.
 
+## Why this changed
+
+The third review of the gateway showed that a crash after the kill is recorded lost the cancel of the owner's sales, and nobody was told to repeat the kill. The superseded requirement held that no later run could tell a sale confirmed after the kill. It can: the kill and the intent both have the database's time, so only sales submitted before the kill was recorded are cancelled, and the kill stores that its sales aren't seen to yet.
+
 ## Source
 
 > **[D-245]** A kill, at agent, sleeve or global scope, cancels working orders and suspends every fief in its scope. It sells nothing. The kill dialog also offers selling everything those fiefs hold, as a second action the owner confirms separately.

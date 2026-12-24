@@ -1,6 +1,6 @@
 ---
 title: A kill that stands and may have missed the owner's sale says to repeat it
-status: open
+status: closed
 firmness: exploratory
 tags:
   - control-plane
