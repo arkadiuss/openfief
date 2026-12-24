@@ -196,7 +196,10 @@ func (g *Gateway) checkOver(ctx context.Context, pl *Placement, p *Placed, known
 	if err != nil {
 		return fmt.Errorf("reading the latest comparison: %w", err)
 	}
-	if latest.Last.Failed != "" || !foundOver(latest.Last.Findings, pl.Intent) {
+	// One that may have begun before the order last changed, or read lists that didn't show
+	// that yet, may have found what was so of an earlier attempt.
+	since := pl.Changed.Add(g.params.Lag + g.params.Settle)
+	if latest.Last.Failed != "" || latest.Last.Started.Before(since) || !foundOver(latest.Last.Findings, pl.Intent) {
 		return ErrOrderOpen
 	}
 	if err := g.cancel(ctx, pl.order()); err != nil {

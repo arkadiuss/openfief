@@ -331,3 +331,34 @@ func TestMayHaveFilled(t *testing.T) {
 		})
 	}
 }
+
+// TestStillAbout checks that what a comparison found of an order counts no more once
+// something may have happened to the order since, and that all else does.
+func TestStillAbout(t *testing.T) {
+	t.Parallel()
+	then := time.Date(2026, 3, 2, 10, 0, 0, 0, time.UTC)
+	found := []execution.Finding{
+		{Difference: execution.Difference{Kind: execution.DiffUnknownOrder, Ref: "one"}},
+		{Difference: execution.Difference{Kind: execution.DiffStillOpen, Ref: "stray"}},
+		{Difference: execution.Difference{Kind: execution.DiffMissingUnits}},
+	}
+	for name, tt := range map[string]struct {
+		changed time.Duration
+		want    int
+	}{
+		"long before":             {changed: -time.Hour, want: 3},
+		"before, on any clock":    {changed: -10 * time.Second, want: 3},
+		"since, on another clock": {changed: -9 * time.Second, want: 2},
+		"at the same time":        {want: 2},
+		"since":                   {changed: time.Second, want: 2},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			b := &execution.Books{Sent: []execution.Sent{{Ref: "one", Changed: then.Add(tt.changed)}}}
+			got := b.StillAbout(found, then, 10*time.Second)
+			if len(got) != tt.want || got[len(got)-1].Kind != execution.DiffMissingUnits || (got[0].Ref == "one") != (tt.want == 3) {
+				t.Errorf("still about the orders: %+v, want %d", got, tt.want)
+			}
+		})
+	}
+}

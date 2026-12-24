@@ -76,6 +76,9 @@ func (g *Gateway) unfinished(ctx context.Context, f *execution.Finding) (bool, e
 // though the broker has long been done with it is ended by what the broker's list
 // says of it (endOrders).
 //
+// What the comparison before found of an order that something happened to since, such as
+// another attempt, counts for nothing: the difference starts anew.
+//
 // A comparison that can't read one of the two sides fails, and new intents are
 // refused until one succeeds (D-248). It is kept as failed, unless the one before
 // failed the same way. One that another replica's overtook isn't kept either, and
@@ -88,7 +91,8 @@ func (g *Gateway) ReconcileAccount(ctx context.Context, account ledger.AccountID
 	}
 	books, figures, cause := g.bothSides(ctx, &c)
 	if cause == nil {
-		c.Findings = execution.Judge(execution.Compare(books, figures), latest.Complete.Findings, g.unseen(&latest, c.Started), c.Started, g.params.Patience)
+		before := books.StillAbout(latest.Complete.Findings, latest.Complete.Started, g.params.Settle)
+		c.Findings = execution.Judge(execution.Compare(books, figures), before, g.unseen(&latest, c.Started), c.Started, g.params.Patience)
 	}
 	if c.Failed != "" && c.Failed == latest.Last.Failed {
 		return c, cause
@@ -340,7 +344,7 @@ func (g *Gateway) sent(ctx context.Context, pl *Placement, at time.Time) (execut
 	s := execution.Sent{
 		Ref: pl.Ref, Intent: pl.Intent, Fief: pl.Fief, Instrument: p.Intent.Instrument, Side: p.Intent.Side,
 		Quantity: p.Intent.Quantity, Limit: p.Intent.Limit, Open: p.Order == nil && p.Intent.State == execution.StateRouted,
-		Sending: pl.State == PlacementSending && at.Before(g.givesUp(pl)), Recent: at.Before(pl.Changed.Add(g.params.Lag)),
+		Sending: pl.State == PlacementSending && at.Before(g.givesUp(pl)), Changed: pl.Changed, Recent: at.Before(pl.Changed.Add(g.params.Lag)),
 	}
 	if o := p.Order; o != nil {
 		s.Open, s.Filled, s.Pending, s.Settled = !o.Confirmed(), o.Filled(), o.Pending(), o.Settled

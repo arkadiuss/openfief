@@ -286439,3 +286439,43 @@ symbols:
         target: TEST-execution-compare-with-broker
       - type: implements
         target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-reconcile-books-stillabout
+    title: Books.StillAbout
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the fourth review of the order gateway, decisions D-247 and D-249, docs/DESIGN.md at f7b27fd1, 2026-12-24
+      recorded_at: 2026-12-24T06:18:39.685Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-limits
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-reconciled-with-broker
+      - type: implements
+        target: REQ-execution-settling-needs-proof
+  - id: SYM-gateway-execution-reconcile-test-teststillabout
+    title: TestStillAbout
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the fourth review of the order gateway, decisions D-247 and D-249, docs/DESIGN.md at f7b27fd1, 2026-12-24
+      recorded_at: 2026-12-24T06:18:44.945Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-cmd-core-gateway-limits-test-testoldfindingsettlesnolaterattempt
+    title: TestOldFindingSettlesNoLaterAttempt
+    status: active
+    sourceFile: cmd/core/gateway_limits_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the fourth review of the order gateway, decisions D-247 and D-249, docs/DESIGN.md at f7b27fd1, 2026-12-24
+      recorded_at: 2026-12-24T06:18:50.215Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-limits

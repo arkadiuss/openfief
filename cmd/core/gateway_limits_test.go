@@ -257,3 +257,41 @@ func TestRepairedFillThatBreachesCancelsAtOnce(t *testing.T) {
 	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 	f.wantBroker(t, 2, 0)
 }
+
+// TestOldFindingSettlesNoLaterAttempt has the first request for the owner's sale get lost
+// and the events fail until a comparison confirms that the broker doesn't know the order.
+// Then the second attempt is live while the broker's list lags: what was found of the
+// first one says nothing of it, neither to the owner's settling nor to the next
+// comparison.
+func TestOldFindingSettlesNoLaterAttempt(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.holds(t)
+	_, err := f.replica.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
+	noErr(t, "suspending", err)
+	noErr(t, "selling", f.sellAll(t))
+	f.conn.FaultNext(brokertest.LoseRequest)
+	if err = f.gateway.PlaceOrders(t.Context()); err == nil {
+		t.Fatal("the request isn't lost")
+	}
+	f.conn.Deafen(true)
+	f.tryFor(t, 5*time.Minute)
+	f.wantFindings(t, "unknown_order fief-1 0/0")
+	f.conn.FreezeOrders()
+	f.conn.Deafen(false)
+	noErr(t, "placing again", f.gateway.PlaceOrders(t.Context()))
+	f.wantBroker(t, 2, 1)
+	const sale execution.IntentID = "sale/XSSIMU000013"
+	for range 5 {
+		f.wantMaybeOpen(t, sale)
+		f.clock.pass(2 * time.Second)
+	}
+	f.wantBroker(t, 2, 1)
+	f.clock.pass(time.Minute)
+	c, err := f.gateway.ReconcileAccount(t.Context(), gatewayAccount)
+	noErr(t, "comparing", err)
+	if len(c.Findings) != 1 || c.Findings[0].Confirmed {
+		t.Errorf("the first comparison since found %+v, want one difference that isn't confirmed yet", c.Findings)
+	}
+	f.wantMaybeOpen(t, sale)
+}

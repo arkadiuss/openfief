@@ -67,6 +67,9 @@ type Sent struct {
 	// Sending says the broker's answer hasn't come, and not for long, so there may be no
 	// order yet.
 	Sending bool
+	// Changed is when anything last happened to the order: an attempt to place it, or an
+	// event of the broker's.
+	Changed time.Time
 	// Recent says something happened to the order so lately that the broker's list
 	// may not show it yet.
 	Recent bool
@@ -246,6 +249,25 @@ func (s *Sent) Matches(found []ReportedOrder) bool {
 	}
 	_, differs := s.compare(ptrs)
 	return !differs && !s.Open && !s.Recent && s.Late.IsZero()
+}
+
+// StillAbout returns the findings of a comparison that began at then which still say
+// something of the orders as they are: not those of an order that something happened to
+// since, such as another attempt to place it. clocks is how far the clocks that dated
+// the two may differ.
+func (b *Books) StillAbout(findings []Finding, then time.Time, clocks time.Duration) []Finding {
+	changed := map[ClientRef]bool{}
+	for i := range b.Sent {
+		s := &b.Sent[i]
+		changed[s.Ref] = s.Changed.Add(clocks).After(then)
+	}
+	var out []Finding
+	for i := range findings {
+		if ref := findings[i].Ref; ref == "" || !changed[ref] {
+			out = append(out, findings[i])
+		}
+	}
+	return out
 }
 
 // mayHide says whether what s, an order sent, did could hide a fill of order that
