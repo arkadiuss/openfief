@@ -1366,13 +1366,6 @@ relationships:
     id: rel-e6ab198c41d2
   - type: implements
     from: SYM-m1-execution-intent-intent-approve
-    to: REQ-decision-d249-9-awaiting-intent-released
-    created_at: 2026-12-23T20:48:49.750Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-48908f21811d
-  - type: implements
-    from: SYM-m1-execution-intent-intent-approve
     to: REQ-decision-d277-1-rules-checked-again-at-approval
     created_at: 2026-12-23T20:49:26.661Z
     created_by: kibi/upsert
@@ -1420,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b11f0ed9d74
+  - type: implements
+    from: SYM-m1-execution-intent-intent-approve
+    to: REQ-decision-d249-9-awaiting-intent-released-or-withdrawn
+    created_at: 2026-12-24T11:11:44.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c35d70cd58e8

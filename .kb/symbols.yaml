@@ -254795,7 +254795,7 @@ symbols:
       - type: implements
         target: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
       - type: implements
-        target: REQ-decision-d249-9-awaiting-intent-released
+        target: REQ-decision-d249-9-awaiting-intent-released-or-withdrawn
       - type: implements
         target: REQ-decision-d268-1-mode-read-when-routing
       - type: implements
@@ -254829,7 +254829,7 @@ symbols:
       - type: implements
         target: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
       - type: implements
-        target: REQ-decision-d249-9-awaiting-intent-released
+        target: REQ-decision-d249-9-awaiting-intent-released-or-withdrawn
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-intent-intent-expire
@@ -254847,7 +254847,7 @@ symbols:
       - type: implements
         target: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
       - type: implements
-        target: REQ-decision-d249-9-awaiting-intent-released
+        target: REQ-decision-d249-9-awaiting-intent-released-or-withdrawn
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-intent-intent-kill
@@ -254867,7 +254867,7 @@ symbols:
       - type: implements
         target: REQ-decision-d245-1-a-kill-sells-nothing
       - type: implements
-        target: REQ-decision-d249-9-awaiting-intent-released
+        target: REQ-decision-d249-9-awaiting-intent-released-or-withdrawn
       - type: implements
         target: REQ-decision-d275-1-kill-voids-approvals
       - type: implements
@@ -300958,6 +300958,8 @@ symbols:
         target: TEST-core-gateway-withdrawals
       - type: covered_by
         target: TEST-execution-intent
+      - type: implements
+        target: REQ-decision-d249-9-awaiting-intent-released-or-withdrawn
       - type: implements
         target: REQ-execution-agent-withdraws-before-fill
       - type: implements
