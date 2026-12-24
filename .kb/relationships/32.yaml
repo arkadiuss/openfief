@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5975a7523607
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-accountfor
+    to: REQ-decision-d285-1-fief-names-one-account
+    created_at: 2026-12-24T12:24:50.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6197721447ee
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-accountfor
+    to: REQ-decision-d285-3-only-account-filled-in-else-the-owner-picks
+    created_at: 2026-12-24T12:24:50.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4919aa7a40c1

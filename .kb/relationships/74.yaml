@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d519ef740ea
+  - type: specified_by
+    from: REQ-decision-d285-3-only-account-filled-in-else-the-owner-picks
+    to: SCEN-fiefs-account-named-for-good
+    created_at: 2026-12-24T12:24:23.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2425eca18f6f

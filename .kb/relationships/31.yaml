@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6887ec4c9dd6
+  - type: specified_by
+    from: REQ-decision-d285-5-lease-backed-by-the-accounts-cash
+    to: SCEN-fiefs-account-cash
+    created_at: 2026-12-24T12:24:35.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ee76ec6af63

@@ -1350,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fb2ad480135
+  - type: specified_by
+    from: REQ-decision-d285-4-account-signed-and-never-changes
+    to: SCEN-fiefs-account-named-for-good
+    created_at: 2026-12-24T12:24:29.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3bfb720750b

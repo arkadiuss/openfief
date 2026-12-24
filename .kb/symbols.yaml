@@ -264666,6 +264666,8 @@ symbols:
       - type: covered_by
         target: TEST-core-budget-ledger-races
       - type: implements
+        target: REQ-decision-d285-4-account-signed-and-never-changes
+      - type: implements
         target: REQ-fiefs-sleeve-cash
   - id: SYM-m1-fiefs-app-fiefs-fiefs-changelease
     title: Fiefs.ChangeLease
@@ -271140,6 +271142,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-decision-d238-2-leases-within-the-sleeves-cash
       - type: implements
         target: REQ-fiefs-sleeve-cash
   - id: SYM-tooling-test-reusable-signing-guard-pr-writes
@@ -302564,6 +302568,10 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-account
       - type: implements
+        target: REQ-decision-d285-1-fief-names-one-account
+      - type: implements
+        target: REQ-decision-d285-3-only-account-filled-in-else-the-owner-picks
+      - type: implements
         target: REQ-fiefs-account-named-for-good
   - id: SYM-m1-fiefs-app-fiefs-fiefs-choose
     title: Fiefs.choose
@@ -302611,6 +302619,10 @@ symbols:
         target: TEST-core-fief-accounts
       - type: covered_by
         target: TEST-fiefs-account
+      - type: implements
+        target: REQ-decision-d285-2-account-holds-any-number-of-fiefs
+      - type: implements
+        target: REQ-decision-d285-5-lease-backed-by-the-accounts-cash
       - type: implements
         target: REQ-fiefs-account-cash
   - id: SYM-m1-fiefs-app-fiefs-onemoment
