@@ -303541,3 +303541,14 @@ symbols:
         target: REQ-execution-order-placed-once
       - type: implements
         target: REQ-execution-routed-orders-wait
+  - id: SYM-approval-views-ui-home-unit-test-teststatuscountsapprovals
+    title: TestStatusCountsApprovals
+    status: active
+    sourceFile: internal/views/ui/home_unit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:14:44.796Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals

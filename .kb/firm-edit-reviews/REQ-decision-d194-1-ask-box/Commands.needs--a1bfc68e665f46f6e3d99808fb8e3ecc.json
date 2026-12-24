@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d194-1-ask-box",
+  "sourceFile": "internal/views/app/answer/cards.go",
+  "symbol": "Commands.needs",
+  "verdict": "keeps",
+  "note": "Only the words of the empty card changed, to speak of the checks alone. It is still a fixed command answered from the read API with a link to the Inbox, and changes, logs and sends nothing. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:e18a941dbb20b5afe20fe339a2dffcbe28c940ae7dcf1bdaf1199780aeb428dc",
+  "codeHash": "sha256:2d9f291344163244766e84f74a6fc2ed5c00c31f3b9f5dde93b914c9cdedd013",
+  "startLine": 208,
+  "endLine": 232,
+  "recordedAt": "2026-12-24T13:43:17.785Z"
+}

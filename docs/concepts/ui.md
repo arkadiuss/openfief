@@ -259,7 +259,7 @@ The UI is also an app the owner can install, a progressive web app:
 
 The owner approves some changes with their passkey, each over its exact content (D-244, [Identity](identity.md#approvals)). The pages are built; no kind of approval is in the product yet, so nobody sees them.
 
-**They are part of the Inbox**, since what needs the owner gathers there and the UI has four places (D-192). A request that waits counts in the Inbox's pill with the open items, and the Inbox and the overview say so and link to it.
+**They are part of the Inbox**, since what needs the owner gathers there and the UI has four places (D-192). A request that waits counts in the Inbox's pill with the open items, and the Inbox and the overview say so and link to it. The overview's sentence of status counts it too, and says *or more* beyond the 200 requests the UI counts. While the core can't count the requests, that sentence says *No check needs you* and not *Nothing needs you*.
 
 **Whether they show** follows the core. A core that serves no kind, or is older than approvals, answers `ListApprovals` with *unimplemented*: then nothing links to them and the pages answer 404. When the core fails otherwise, the links stay, without a count, since something may wait. The count is one more core call for each page of an owner's session; a viewer's or a demo's makes none, and gets a 403 on every one of these paths.
 
@@ -389,7 +389,7 @@ In the end-to-end suite the operator deploys the demo's `ui` instance from the U
 
 ## Not built yet
 
-- Approvals: no kind has its words yet. The Ask box's *What needs me?* answers from the attention items alone, so it can say "Nothing needs you" while a request waits. A link to a request opened while signed out leads to the sign-in and then to the overview, not to the request.
+- Approvals: no kind has its words yet. The Ask box's *What needs me?* answers from the attention items alone, so it says "No check needs you" and doesn't mention a request that waits. A link to a request opened while signed out leads to the sign-in and then to the overview, not to the request.
 - Safari and Firefox are not driven by the browser checks: the kept overview and its wipe are verified in Chromium only. A browser that honors `Clear-Site-Data` only in part still has the copy wiped by offline.js and the worker.
 - A way to change the reporting currency from the UI.
 - OKI's yearly tax (D-76): the read API lists it, but the UI doesn't show it while no act is in force.
