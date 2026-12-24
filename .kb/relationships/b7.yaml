@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-494274b2423e
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-approvals-test-approvedchange-wantusedonce
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:39:27.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-665fc3584da3

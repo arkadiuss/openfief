@@ -1239,30 +1239,51 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3d857e47c346
   - type: implements
-    from: SYM-m1-execution-app-control-budgetledger-killone
-    to: REQ-execution-kill-one-transaction
-    created_at: 2026-12-23T22:09:19.841Z
+    from: SYM-m1-execution-app-unreadable-checkisfill
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T23:45:52.230Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-c48499013d77
+    id: rel-8480453cbd69
   - type: covered_by
-    from: SYM-m1-execution-app-control-budgetledger-killone
-    to: TEST-core-voided-approvals
-    created_at: 2026-12-23T22:09:19.862Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1da9cb45709d
-  - type: covered_by
-    from: SYM-m1-execution-app-control-budgetledger-killone
+    from: SYM-m1-execution-app-unreadable-checkisfill
     to: TEST-core-budget-ledger
-    created_at: 2026-12-23T22:09:19.883Z
+    created_at: 2026-12-23T23:45:52.247Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-388ef2ca22d4
+    id: rel-f31b2006e6a9
   - type: covered_by
-    from: SYM-m1-execution-app-control-budgetledger-killone
+    from: SYM-m1-execution-app-unreadable-checkisfill
     to: TEST-core-budget-ledger-races
-    created_at: 2026-12-23T22:09:19.907Z
+    created_at: 2026-12-23T23:45:52.262Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-a61125998a33
+    id: rel-692adb42ad0b
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-passbarrier
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:48:22.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e09107437288
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-passbarrier
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:48:22.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dea645eaf34c
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-passbarrier
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:48:22.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a6ea665fea8
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-passbarrier
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:48:22.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b53f4644fdf4

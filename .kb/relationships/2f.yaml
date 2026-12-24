@@ -1147,3 +1147,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a397700b7cfc
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testroutecheckstherulesagain
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:00.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9572d17c138a

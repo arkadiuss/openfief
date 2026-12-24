@@ -263424,22 +263424,6 @@ symbols:
         target: TEST-core-budget-ledger-races
       - type: implements
         target: REQ-execution-stop-releases-intents
-  - id: SYM-m1-execution-app-control-budgetledger-kill
-    title: BudgetLedger.Kill
-    status: active
-    sourceFile: internal/execution/app/control.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:13:41.314Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-execution-stop-releases-intents
   - id: SYM-m1-execution-app-control-budgetledger-revoke
     title: BudgetLedger.Revoke
     status: active
@@ -274526,22 +274510,6 @@ symbols:
         target: TEST-core-budget-ledger-races
       - type: implements
         target: REQ-execution-fill-booked-in-one-transaction
-  - id: SYM-m1-execution-app-unreadable-checkalone
-    title: checkAlone
-    status: active
-    sourceFile: internal/execution/app/unreadable.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T16:59:51.379Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-execution-fill-booked-in-one-transaction
   - id: SYM-m1-execution-app-unreadable-keptfill
     title: KeptFill
     status: active
@@ -274713,17 +274681,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
-  - id: SYM-m1-cmd-core-budgetledger-kills-test-testkillandauthoritywaitforeachother
-    title: TestKillAndAuthorityWaitForEachOther
-    status: active
-    sourceFile: cmd/core/budgetledger_kills_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T17:26:30.789Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-budget-ledger
   - id: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-holding
     title: ledgerFixture.holding
     status: active
@@ -274834,38 +274791,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger-races
-  - id: SYM-m1-execution-app-control-budgetledger-clearkill
-    title: BudgetLedger.ClearKill
-    status: active
-    sourceFile: internal/execution/app/control.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T17:27:27.996Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-fiefs-global-kill-stands
-  - id: SYM-m1-execution-app-control-budgetledger-setkill
-    title: BudgetLedger.setKill
-    status: active
-    sourceFile: internal/execution/app/control.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T17:27:33.215Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-fiefs-global-kill-stands
   - id: SYM-m1-execution-app-ledger-step-checkkills
     title: step.checkKills
     status: active
@@ -274957,23 +274882,6 @@ symbols:
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T17:28:18.295Z
     symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-fiefs-global-kill-stands
-  - id: SYM-m1-fiefs-app-kills-killchange
-    title: KillChange
-    status: active
-    sourceFile: internal/fiefs/app/kills.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T17:28:27.717Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
@@ -275119,22 +275027,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T17:29:33.532Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: implements
-        target: REQ-fiefs-global-kill-stands
-  - id: SYM-m1-fiefs-postgres-kills-store-setkill
-    title: Store.SetKill
-    status: active
-    sourceFile: internal/fiefs/postgres/kills.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T17:29:40.984Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -276274,28 +276166,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-voided-approvals
-  - id: SYM-m1-cmd-core-budgetledger-voided-test-testkillisonetransaction
-    title: TestKillIsOneTransaction
-    status: active
-    sourceFile: cmd/core/budgetledger_voided_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:08:02.134Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-voided-approvals
-  - id: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-watchedkill
-    title: ledgerFixture.watchedKill
-    status: active
-    sourceFile: cmd/core/budgetledger_voided_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:08:07.280Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-voided-approvals
   - id: SYM-m1-cmd-core-budgetledger-voided-test-testcorruptapprovedfiefholdsupnokill
     title: TestCorruptApprovedFiefHoldsUpNoKill
     status: active
@@ -276362,130 +276232,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-voided-approvals
-  - id: SYM-m1-cmd-core-budgetledger-voided-test-beforevoiding
-    title: beforeVoiding
-    status: active
-    sourceFile: cmd/core/budgetledger_voided_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:08:41.839Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-voided-approvals
-  - id: SYM-m1-cmd-core-budgetledger-voided-test-testupgradekeepsthefiefsstored
-    title: TestUpgradeKeepsTheFiefsStored
-    status: active
-    sourceFile: cmd/core/budgetledger_voided_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:08:48.590Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-voided-approvals
-  - id: SYM-m1-cmd-core-budgetledger-voided-test-wantvoidable
-    title: wantVoidable
-    status: active
-    sourceFile: cmd/core/budgetledger_voided_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:08:55.803Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-voided-approvals
-  - id: SYM-m1-execution-app-control-step-suspend
-    title: step.suspend
-    status: active
-    sourceFile: internal/execution/app/control.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:09:02.627Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: covered_by
-        target: TEST-core-voided-approvals
-      - type: implements
-        target: REQ-execution-kill-one-transaction
-  - id: SYM-m1-execution-app-control-step-kill
-    title: step.kill
-    status: active
-    sourceFile: internal/execution/app/control.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:09:08.854Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: covered_by
-        target: TEST-core-voided-approvals
-      - type: implements
-        target: REQ-execution-kill-one-transaction
-  - id: SYM-m1-execution-app-control-budgetledger-killone
-    title: BudgetLedger.killOne
-    status: active
-    sourceFile: internal/execution/app/control.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:09:15.306Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: covered_by
-        target: TEST-core-voided-approvals
-      - type: implements
-        target: REQ-execution-kill-one-transaction
-  - id: SYM-m1-execution-app-ledger-killsfunc
-    title: killsFunc
-    status: active
-    sourceFile: internal/execution/app/ledger.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:09:22.088Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: covered_by
-        target: TEST-core-voided-approvals
-      - type: implements
-        target: REQ-execution-kill-one-transaction
-  - id: SYM-m1-execution-app-ledger-budgetledger-changeunder
-    title: BudgetLedger.changeUnder
-    status: active
-    sourceFile: internal/execution/app/ledger.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:09:28.831Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: covered_by
-        target: TEST-core-budget-ledger-races
-      - type: covered_by
-        target: TEST-core-voided-approvals
-      - type: implements
-        target: REQ-execution-kill-one-transaction
   - id: SYM-m1-fiefs-app-fiefs-fiefs-voidapprovals
     title: Fiefs.VoidApprovals
     status: active
@@ -276514,14 +276260,565 @@ symbols:
         target: TEST-core-voided-approvals
       - type: implements
         target: REQ-fiefs-voided-approval-stored
-  - id: SYM-m1-fiefs-postgres-kills-store-nonemissed
-    title: Store.noneMissed
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-approvedchange
+    title: approvedChange
     status: active
-    sourceFile: internal/fiefs/postgres/kills.go
+    sourceFile: cmd/core/budgetledger_approvals_test.go
     origin:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T22:09:43.011Z
+      recorded_at: 2026-12-23T23:38:52.122Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-leaseto
+    title: leaseTo
+    status: active
+    sourceFile: cmd/core/budgetledger_approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:38:57.114Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-modeto
+    title: modeTo
+    status: active
+    sourceFile: cmd/core/budgetledger_approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:01.575Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-limitto
+    title: limitTo
+    status: active
+    sourceFile: cmd/core/budgetledger_approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:06.195Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-reapprovein
+    title: reapproveIn
+    status: active
+    sourceFile: cmd/core/budgetledger_approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:10.942Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-approvedchanges
+    title: approvedChanges
+    status: active
+    sourceFile: cmd/core/budgetledger_approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:15.379Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-testapprovalofachangeisusedonce
+    title: TestApprovalOfAChangeIsUsedOnce
+    status: active
+    sourceFile: cmd/core/budgetledger_approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:19.741Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-approvedchange-wantusedonce
+    title: approvedChange.wantUsedOnce
+    status: active
+    sourceFile: cmd/core/budgetledger_approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:23.978Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-testvoidedapprovalisnotusedagain
+    title: TestVoidedApprovalIsNotUsedAgain
+    status: active
+    sourceFile: cmd/core/budgetledger_approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:28.446Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-testrepeatedreactivationtellsitsrest
+    title: TestRepeatedReactivationTellsItsRest
+    status: active
+    sourceFile: cmd/core/budgetledger_approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:33.132Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-approvals-test-testapprovalracedforisusedonce
+    title: TestApprovalRacedForIsUsedOnce
+    status: active
+    sourceFile: cmd/core/budgetledger_approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:37.976Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-newest
+    title: ledgerFixture.newest
+    status: active
+    sourceFile: cmd/core/budgetledger_kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:42.510Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-clear
+    title: ledgerFixture.clear
+    status: active
+    sourceFile: cmd/core/budgetledger_kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:47.152Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-resume
+    title: ledgerFixture.resume
+    status: active
+    sourceFile: cmd/core/budgetledger_kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:51.720Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-kills-test-testkillandauthoritymeet
+    title: TestKillAndAuthorityMeet
+    status: active
+    sourceFile: cmd/core/budgetledger_kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:39:56.393Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-kills-test-authority-wantstoppedafter
+    title: authority.wantStoppedAfter
+    status: active
+    sourceFile: cmd/core/budgetledger_kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:01.044Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-kills-test-authority-wantrefusedbytherecord
+    title: authority.wantRefusedByTheRecord
+    status: active
+    sourceFile: cmd/core/budgetledger_kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:05.661Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-kills-test-patience
+    title: patience
+    status: active
+    sourceFile: cmd/core/budgetledger_kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:09.912Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-wantnoneafterfailures
+    title: ledgerFixture.wantNoneAfterFailures
+    status: active
+    sourceFile: cmd/core/budgetledger_kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:14.299Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-resumeandreapprove
+    title: ledgerFixture.resumeAndReapprove
+    status: active
+    sourceFile: cmd/core/budgetledger_kills_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:18.538Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-killsteps-test-ledgerfixture-holdrow
+    title: ledgerFixture.holdRow
+    status: active
+    sourceFile: cmd/core/budgetledger_killsteps_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:22.830Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-killsteps-test-ledgerfixture-wantunfinished
+    title: ledgerFixture.wantUnfinished
+    status: active
+    sourceFile: cmd/core/budgetledger_killsteps_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:27.084Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-killsteps-test-teststuckfiefholdsupnoother
+    title: TestStuckFiefHoldsUpNoOther
+    status: active
+    sourceFile: cmd/core/budgetledger_killsteps_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:31.344Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-killsteps-test-testchangethatmissedthekilliscaught
+    title: TestChangeThatMissedTheKillIsCaught
+    status: active
+    sourceFile: cmd/core/budgetledger_killsteps_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:35.531Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-killsteps-test-authority-wantmissedandcaught
+    title: authority.wantMissedAndCaught
+    status: active
+    sourceFile: cmd/core/budgetledger_killsteps_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:39.636Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-killsteps-test-ledgerfixture-wantcaught
+    title: ledgerFixture.wantCaught
+    status: active
+    sourceFile: cmd/core/budgetledger_killsteps_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:43.777Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-killsteps-test-testslowreplicaleavesafiefapprovedagain
+    title: TestSlowReplicaLeavesAFiefApprovedAgain
+    status: active
+    sourceFile: cmd/core/budgetledger_killsteps_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:48.156Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-killsteps-test-testclearendsonlythekilltheownersaw
+    title: TestClearEndsOnlyTheKillTheOwnerSaw
+    status: active
+    sourceFile: cmd/core/budgetledger_killsteps_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:52.308Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testroutecheckstherulesagain
+    title: TestRouteChecksTheRulesAgain
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:40:56.749Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testexpiredintentisrefused
+    title: TestExpiredIntentIsRefused
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:01.757Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testwaitingintentsofeveryfiefarelisted
+    title: TestWaitingIntentsOfEveryFiefAreListed
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:06.161Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testrulesthatchangedmeanwhiledecidenothing
+    title: TestRulesThatChangedMeanwhileDecideNothing
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:10.696Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testleasesandcashareofonemoment
+    title: TestLeasesAndCashAreOfOneMoment
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:15.219Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testlotkeepswhenitwasopened
+    title: TestLotKeepsWhenItWasOpened
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:19.717Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testholdinggoneisdamage
+    title: TestHoldingGoneIsDamage
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:24.221Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testrepeatedfilltellsitsunvaluedflow
+    title: TestRepeatedFillTellsItsUnvaluedFlow
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:28.679Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-teststoretellsthedatabasestime
+    title: TestStoreTellsTheDatabasesTime
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:33.246Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-unreleasable
+    title: unreleasable
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:37.863Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-ledgerfixture-damagedsibling
+    title: ledgerFixture.damagedSibling
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:42.636Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-testdamagedintentkeepsnofieffrombeingstopped
+    title: TestDamagedIntentKeepsNoFiefFromBeingStopped
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:47.471Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-recheck-test-ledgerfixture-wantstoppedaround
+    title: ledgerFixture.wantStoppedAround
+    status: active
+    sourceFile: cmd/core/budgetledger_recheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:52.389Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-newapproval
+    title: newApproval
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:41:57.610Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-policyversion
+    title: ledgerSources.PolicyVersion
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:02.753Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-clockedstore
+    title: clockedStore
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:08.040Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-test-clockedstore-now
+    title: clockedStore.Now
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:13.058Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-budgetledger-voided-test-testkillisrecordedfirstandeachfiefalone
+    title: TestKillIsRecordedFirstAndEachFiefAlone
+    status: active
+    sourceFile: cmd/core/budgetledger_voided_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:18.138Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-voided-approvals
+  - id: SYM-m1-cmd-core-budgetledger-voided-test-testoldercorestillwrites
+    title: TestOlderCoreStillWrites
+    status: active
+    sourceFile: cmd/core/budgetledger_voided_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:23.333Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-voided-approvals
+  - id: SYM-m1-execution-app-control-budgetledger-stop
+    title: BudgetLedger.stop
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:28.449Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-stop-releases-intents
+  - id: SYM-m1-execution-app-control-budgetledger-stopunread
+    title: BudgetLedger.stopUnread
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:33.567Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-stop-releases-intents
+  - id: SYM-m1-execution-app-control-step-suspend
+    title: step.suspend
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:38.646Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -276531,4 +276828,1208 @@ symbols:
       - type: covered_by
         target: TEST-core-voided-approvals
       - type: implements
-        target: REQ-execution-kill-one-transaction
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-control-budgetledger-reactivate
+    title: BudgetLedger.reactivate
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:43.623Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-stop-releases-intents
+  - id: SYM-m1-execution-app-control-budgetledger-decided
+    title: BudgetLedger.decided
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:48.667Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-execution-app-control-askedsettings
+    title: askedSettings
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:53.666Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-execution-app-control-askedreactivation
+    title: askedReactivation
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:42:58.635Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-execution-app-kills-fiefwaits
+    title: fiefWaits
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:03.689Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-told
+    title: Told
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:08.852Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-kill
+    title: BudgetLedger.Kill
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:13.898Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-killeach
+    title: BudgetLedger.KillEach
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:18.926Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-resumekills
+    title: BudgetLedger.ResumeKills
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:23.792Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-clearkill
+    title: BudgetLedger.ClearKill
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:28.845Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-execution-app-kills-budgetledger-within
+    title: BudgetLedger.within
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:33.999Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-recordkill
+    title: BudgetLedger.recordKill
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:39.287Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-standing
+    title: BudgetLedger.standing
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:44.405Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-finishkill
+    title: BudgetLedger.finishKill
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:49.565Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-tellkills
+    title: BudgetLedger.tellKills
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:54.406Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-tellkill
+    title: BudgetLedger.tellKill
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:43:59.416Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-stopscope
+    title: BudgetLedger.stopScope
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:04.300Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-stopeach
+    title: BudgetLedger.stopEach
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:09.086Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-checkstands
+    title: BudgetLedger.checkStands
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:13.912Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-budgetledger-stopone
+    title: BudgetLedger.stopOne
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:18.912Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-kills-step-kill
+    title: step.kill
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:23.758Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-ledger-budgetledger-now
+    title: BudgetLedger.now
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:28.652Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-app-ledger-budgetledger-authorize
+    title: BudgetLedger.authorize
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:33.859Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-app-ledger-budgetledger-changeunder
+    title: BudgetLedger.changeUnder
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:38.622Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-execution-app-ledger-budgetledger-sweep
+    title: BudgetLedger.sweep
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:43.787Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-stop-releases-intents
+  - id: SYM-m1-execution-app-ledger-placed-as
+    title: Placed.as
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:48.812Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-app-ledger-placed-with
+    title: Placed.with
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:53.864Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-app-orders-budgetledger-notkilled
+    title: BudgetLedger.notKilled
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:44:58.890Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-lifecycle
+  - id: SYM-m1-execution-app-orders-placed-approvedby
+    title: Placed.approvedBy
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:03.816Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-execution-app-orders-budgetledger-statetoroute
+    title: BudgetLedger.stateToRoute
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:08.676Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-app-orders-budgetledger-waiting
+    title: BudgetLedger.Waiting
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:13.949Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-app-ports-newintent
+    title: NewIntent
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:18.844Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-app-ports-waiting
+    title: Waiting
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:23.801Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-app-ports-listings
+    title: Listings
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:28.820Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-app-ports-stopping
+    title: Stopping
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:33.892Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-stop-releases-intents
+  - id: SYM-m1-execution-app-submit-budgetledger-stillholds
+    title: BudgetLedger.stillHolds
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:38.844Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-app-unreadable-budgetledger-stopactive
+    title: BudgetLedger.stopActive
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:43.823Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-stop-releases-intents
+  - id: SYM-m1-execution-app-unreadable-checkisfill
+    title: checkIsFill
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:48.950Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-execution-fill-booked-in-one-transaction
+  - id: SYM-m1-execution-app-unreadable-unbookable
+    title: unbookable
+    status: active
+    sourceFile: internal/execution/app/unreadable.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:53.780Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-execution-fill-booked-in-one-transaction
+  - id: SYM-m1-execution-postgres-store-nulltime
+    title: nullTime
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:45:58.356Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-postgres-store-timeof
+    title: timeOf
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:02.913Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-postgres-store-storable
+    title: storable
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:07.414Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-postgres-store-store-waiting
+    title: Store.Waiting
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:11.971Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-m1-execution-postgres-store-store-unrouted
+    title: Store.Unrouted
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:16.515Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-stop-releases-intents
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-leasesandcash
+    title: Fiefs.leasesAndCash
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:21.137Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-sleeve-cash
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-kills
+    title: Fiefs.kills
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:25.492Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-repeated
+    title: Fiefs.repeated
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:29.881Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-now
+    title: Fiefs.now
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:34.413Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-fiefs-app-kills-killid
+    title: KillID
+    status: active
+    sourceFile: internal/fiefs/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:39.126Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-fiefs-app-kills-standingkill
+    title: StandingKill
+    status: active
+    sourceFile: internal/fiefs/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:43.810Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-app-kills-killclear
+    title: KillClear
+    status: active
+    sourceFile: internal/fiefs/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:48.590Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-app-kills-unasked
+    title: Unasked
+    status: active
+    sourceFile: internal/fiefs/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:53.353Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-app-kills-fiefs-kills
+    title: Fiefs.Kills
+    status: active
+    sourceFile: internal/fiefs/app/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:46:58.692Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-app-ports-asked
+    title: Asked
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:04.256Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-fiefs-app-ports-askedmoney
+    title: AskedMoney
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:10.201Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-fiefs-app-ports-storeddecision
+    title: StoredDecision
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:15.059Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-fiefs-app-ports-decision-repeats
+    title: Decision.Repeats
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:20.217Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-fiefs-app-ports-sleeveleases
+    title: SleeveLeases
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:25.310Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-sleeve-cash
+  - id: SYM-m1-fiefs-app-ports-clock
+    title: Clock
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:30.287Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-fiefs-app-ports-decisions
+    title: Decisions
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:34.813Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-fiefs-app-ports-leases
+    title: Leases
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:39.338Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-sleeve-cash
+  - id: SYM-m1-fiefs-app-ports-commitment
+    title: Commitment
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:46.148Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-sleeve-cash
+  - id: SYM-m1-fiefs-postgres-kills-scopeof
+    title: scopeOf
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:51.226Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-kills-store-standingkills
+    title: Store.StandingKills
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:47:56.361Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-kills-store-recordkill
+    title: Store.RecordKill
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:48:03.077Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-fiefs-postgres-kills-store-tellkill
+    title: Store.TellKill
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:48:10.305Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-fiefs-postgres-kills-store-passbarrier
+    title: Store.PassBarrier
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:48:17.039Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-fiefs-postgres-kills-store-finishkills
+    title: Store.FinishKills
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:48:24.446Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-fiefs-postgres-kills-store-clearkill
+    title: Store.ClearKill
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:48:32.022Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-kills-store-clearable
+    title: Store.clearable
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:48:39.388Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-fiefs-global-kill-stands
+  - id: SYM-m1-fiefs-postgres-kills-store-nonemissed
+    title: Store.noneMissed
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:48:47.386Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-fiefs-postgres-save-store-decided
+    title: Store.Decided
+    status: active
+    sourceFile: internal/fiefs/postgres/save.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:48:54.828Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-approval-used-once
+  - id: SYM-m1-fiefs-postgres-store-store-intxwithin
+    title: Store.InTxWithin
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:49:00.057Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-voided-approvals
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-m1-fiefs-postgres-store-store-now
+    title: Store.Now
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:49:05.364Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-fiefs-postgres-store-store-active
+    title: Store.Active
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:49:10.144Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-stop-releases-intents
+  - id: SYM-m1-fiefs-postgres-store-store-stop
+    title: Store.Stop
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-23T23:49:15.016Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-stop-releases-intents

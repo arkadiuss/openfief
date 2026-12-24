@@ -19,7 +19,7 @@ func unreadable(err error) bool {
 		errors.Is(err, fiefsapp.ErrUnknownFief) || errors.Is(err, ErrUnknownIntent)
 }
 
-// refusal returns why err says that a fill, in order by itself (checkAlone), is
+// refusal returns why err says that a fill, in order by itself (unbookable), is
 // none of the order it was reported for, or empty when err is something else.
 func refusal(err error) Why {
 	switch {
@@ -65,21 +65,30 @@ func (l *BudgetLedger) keepAfter(
 func (l *BudgetLedger) keep(ctx context.Context, why Why, fief fiefs.ID, id execution.IntentID, o *execution.Order, f *execution.Fill) (Booked, error) {
 	u := &UnbookedFill{Why: why, Order: *o, Fill: *f}
 	u.Intent.ID = id
-	var kept bool
+	var (
+		kept bool
+		out  Outcome
+	)
 	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
 		if why != WhyUnknownIntent {
 			if err := l.holdFor(ctx, u, fief); err != nil {
 				return err
 			}
 		}
-		var err error
-		at := l.now().UTC()
+		at, err := l.now(ctx)
+		if err != nil {
+			return err
+		}
 		if kept, err = l.store.KeepUnbooked(ctx, u, at); err != nil || !kept {
 			return err //nolint:wrapcheck // wrapped below
 		}
 		e := u.event()
 		e.Fief, e.At = fief, at
-		return l.publish(ctx, []fiefsapp.Event{e})
+		if err = l.publish(ctx, []fiefsapp.Event{e}); err != nil || why == WhyUnknownIntent {
+			return err
+		}
+		out, err = l.stopActive(ctx, fief)
+		return err
 	})
 	if err != nil {
 		return Booked{}, fmt.Errorf("keeping a fill: %w", err)
@@ -87,7 +96,22 @@ func (l *BudgetLedger) keep(ctx context.Context, why Why, fief fiefs.ID, id exec
 	if !kept {
 		return Booked{Repeated: true}, nil
 	}
-	return Booked{Outcome: Outcome{Unbooked: why}}, nil
+	out.Unbooked = why
+	return Booked{Outcome: out}, nil
+}
+
+// stopActive suspends the fief, which the caller holds, if it is active: a fill of
+// its orders isn't in its books, so what they say it may spend is wrong. It returns
+// an empty outcome otherwise, also for a fief whose row is gone.
+func (l *BudgetLedger) stopActive(ctx context.Context, fief fiefs.ID) (Outcome, error) {
+	active, err := l.fiefs.Active(ctx, fief)
+	if err != nil {
+		return Outcome{}, fmt.Errorf("reading the fief's state: %w", err)
+	}
+	if !active {
+		return Outcome{}, nil
+	}
+	return l.Suspend(ctx, fief, fiefs.SuspensionReconciliation)
 }
 
 // holdFor locks the fief and gives u its intent, or its ID and its fief alone when
@@ -106,20 +130,29 @@ func (l *BudgetLedger) holdFor(ctx context.Context, u *UnbookedFill, fief fiefs.
 	return nil
 }
 
-// checkAlone checks of a fill what can be checked without its order, its time
-// included, which dates its lot.
-func checkAlone(f *execution.Fill) error {
-	if f.At.IsZero() {
-		return fmt.Errorf("%w: a fill needs its time", execution.ErrInvalidFill)
+// checkIsFill checks that the report is of a fill at all, whatever else is wrong
+// with it: units at a price, under the ID that keeps it from being booked twice.
+func checkIsFill(f *execution.Fill) error {
+	if f.ID == "" || f.Quantity.Sign() <= 0 || f.Price.Sign() <= 0 || f.Price.Currency().IsZero() {
+		return fmt.Errorf("%w: a fill needs its execution ID, units and a price", execution.ErrInvalidFill)
 	}
-	if _, err := dayOf(f.At); err != nil {
-		return err
-	}
-	// An intent never routed checks a fill and books nothing.
-	alone := &execution.Intent{Request: execution.Request{Limit: f.Price}}
-	_, _, err := alone.Fill(&execution.Order{}, f)
-	return err //nolint:wrapcheck // it says what is wrong with the fill
+	return nil
 }
+
+// unbookable returns why a fill of any order can't be booked by what it says
+// itself, or empty when it can be. The units were traded all the same.
+func unbookable(f *execution.Fill) Why {
+	if f.Fee.Sign() < 0 || !f.Fee.Currency().Equal(f.Price.Currency()) {
+		return WhyFee
+	}
+	if y := f.At.UTC().Year(); f.At.IsZero() || y < 1 || y > lastYear {
+		return WhyNoTime
+	}
+	return ""
+}
+
+// lastYear is the last one a date is written in and read back: it has four digits.
+const lastYear = 9999
 
 // KeptFill is what BookKept did with one fill kept for unreadable rows.
 type KeptFill struct {

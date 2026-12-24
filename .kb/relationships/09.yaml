@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd1789305d78
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testwaitingintentsofeveryfiefarelisted
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:09.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e402829f639

@@ -15,10 +15,13 @@ var (
 	// an activation, a reservation or an order, or an agent woken, while a kill
 	// stands over it (D-245, D-275).
 	ErrKilled = errors.New("a kill stands")
-	// ErrFiefActive reports a kill that can't be cleared yet, since a fief in its
-	// scope is still active, or approved and could be activated: the kill couldn't
-	// suspend it or void its approval, and is to be repeated.
-	ErrFiefActive = errors.New("a fief is still active or approved under the kill")
+	// ErrKillUnfinished reports a kill that can't be cleared yet: it hasn't stopped
+	// every fief in its scope, or can't tell yet whether it has, and is to be
+	// resumed.
+	ErrKillUnfinished = errors.New("the kill isn't finished")
+	// ErrKillChanged reports a clear of a kill that isn't the newest one standing in
+	// its scope: another began since the owner looked, or it is cleared already.
+	ErrKillChanged = errors.New("not the kill that stands now")
 	// ErrInvalidScope reports a kill of an agent and a sleeve at once: a kill is of
 	// one agent, of one sleeve or of everything.
 	ErrInvalidScope = errors.New("a kill is of one agent, one sleeve or everything")
@@ -68,11 +71,27 @@ func (s Scope) ID() string {
 	return string(s.Sleeve)
 }
 
-// KillChange is a change of the kill of one scope: it stands, or the owner
-// cleared it on Approval.
-type KillChange struct {
+// KillID identifies one kill: every press of the button is a kill of its own, also
+// of a scope that is killed already. A later one has a higher ID.
+type KillID int64
+
+// StandingKill is a kill the owner hasn't cleared. The newest of its scope is the
+// one the owner is shown and clears (KillClear.Seen).
+type StandingKill struct {
+	ID    KillID
+	Scope Scope
+	At    time.Time
+	// Told says that its event is in the outbox, and Finished that it took all the
+	// authority there was: until then any replica goes on with it.
+	Told     bool
+	Finished bool
+}
+
+// KillClear is the owner ending the kill of a scope on Approval, having seen the
+// kill Seen: it ends that one and those before it, never one they didn't see.
+type KillClear struct {
 	Scope    Scope
-	Stands   bool
+	Seen     KillID
 	Approval fiefs.Approval
 	At       time.Time
 }
@@ -93,26 +112,53 @@ func (s Standing) Check() error {
 	return fmt.Errorf("%w: %s", ErrKilled, strings.Join(kinds, ", "))
 }
 
-// Kills keeps which kills stand. It is what a fief activated while its scope is
-// killed can't escape: the change reads the kills under locks a kill of the scope
-// has to wait for, so either the kill finds the fief active or the fief finds the
-// kill.
+// Unasked is what a step has that didn't ask for the kills, since it gives no
+// authority. Should it give some all the same, it is refused as under a kill.
+func Unasked() Standing { return Standing{{}} }
+
+// Kills keeps which kills stand, and how far each has come. A kill is recorded
+// first, by one insert that waits for nobody, and stops the fiefs after. No fief
+// escapes in between:
+//
+//   - A change that gives authority shares the locks of the scopes its fief is in,
+//     then reads the kills, and holds the locks until it ends (KillsOver). One that
+//     reads after the kill was recorded is refused.
+//   - One that read before that still shares the lock. PassBarrier waits until every
+//     one of those has ended, so the fiefs listed after it are as they left them.
+//   - A kill is finished only when its fiefs were stopped after the barrier was
+//     passed (FinishKills), and until then it is stored as unfinished and can't be
+//     cleared.
 type Kills interface {
-	// KillsOver returns the kills that stand over the fief, and holds the answer
-	// until the transaction ends: no kill of a scope the fief is in begins or is
-	// cleared meanwhile. Many hold it at once. The locks are taken in one order,
-	// everything's, the sleeve's, the agent's, after LockSleeve and before any
-	// fief's.
+	// KillsOver returns the kills that stand over the fief, and holds off the
+	// barrier of a kill of its scopes until the transaction ends. Many hold it at
+	// once. The locks are taken in one order, everything's, the sleeve's, the
+	// agent's, after LockSleeve and before any fief's. Only a change that gives
+	// authority asks, so a fill or a confirmed cancel never waits for a barrier.
 	KillsOver(ctx context.Context, fief fiefs.ID) (Standing, error)
-	// SetKill stores a change of a kill once nobody holds an answer about its
-	// scope any more, and says whether it changed: false when it is as k says
-	// already. Clearing fails with ErrFiefActive while a fief in the scope is
-	// active or approved. It takes the lock of that scope and no other.
-	SetKill(ctx context.Context, k *KillChange) (bool, error)
 	// KillsOnAgent returns the kills that stand over the agent now: everything's,
 	// its own, and those of the sleeves its fiefs not yet over are leased from. It
 	// holds nothing.
 	KillsOnAgent(ctx context.Context, agent AgentID) (Standing, error)
+	// StandingKills returns every kill not cleared, oldest first.
+	StandingKills(ctx context.Context) ([]StandingKill, error)
+	// RecordKill stores a new kill of the scope. It takes no lock another change may
+	// hold.
+	RecordKill(ctx context.Context, scope Scope) (KillID, error)
+	// TellKill records that the kill's event is in the outbox, and says whether it
+	// wasn't before.
+	TellKill(ctx context.Context, id KillID) (bool, error)
+	// PassBarrier waits until every change that may have read the kills of the scope
+	// before now has ended.
+	PassBarrier(ctx context.Context, scope Scope) error
+	// FinishKills records that the kills, all of the scope, took all the authority
+	// there was, or fails with ErrKillUnfinished while a fief in the scope is active
+	// or approved.
+	FinishKills(ctx context.Context, scope Scope, ids []KillID) error
+	// ClearKill stores c, and says whether it did: false for one stored before. It
+	// fails with ErrKillChanged when c.Seen isn't the newest kill standing, with
+	// ErrKillUnfinished when it isn't finished, and with ErrApprovalUsed when the
+	// approval cleared another.
+	ClearKill(ctx context.Context, c *KillClear) (bool, error)
 }
 
 // CheckAuthority returns ErrKilled when a kill stands and next has authority was
@@ -139,4 +185,14 @@ func (s *Fiefs) CheckWake(ctx context.Context, agent AgentID) error {
 		return fmt.Errorf("waking an agent: %w", err)
 	}
 	return nil
+}
+
+// Kills returns every kill not cleared, oldest first: the last one of a scope is
+// the one its owner sees and clears.
+func (s *Fiefs) Kills(ctx context.Context) ([]StandingKill, error) {
+	out, err := s.store.StandingKills(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("listing the kills: %w", err)
+	}
+	return out, nil
 }

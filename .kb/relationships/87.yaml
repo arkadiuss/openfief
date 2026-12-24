@@ -1308,3 +1308,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73a3640e786e
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-commitment
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T23:47:49.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa5714922650
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-commitment
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:49.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a23f02548fe8
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-commitment
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:47:49.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0d97014598d

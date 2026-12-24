@@ -1156,29 +1156,29 @@ relationships:
     id: rel-6aa768a79c92
   - type: implements
     from: SYM-m1-execution-app-ledger-budgetledger-changeunder
-    to: REQ-execution-kill-one-transaction
-    created_at: 2026-12-23T22:09:32.372Z
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:44:42.128Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-3d643cd28b38
+    id: rel-7bdd6882a177
   - type: covered_by
     from: SYM-m1-execution-app-ledger-budgetledger-changeunder
     to: TEST-core-voided-approvals
-    created_at: 2026-12-23T22:09:32.388Z
+    created_at: 2026-12-23T23:44:42.152Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d770d5b5235
   - type: covered_by
     from: SYM-m1-execution-app-ledger-budgetledger-changeunder
     to: TEST-core-budget-ledger
-    created_at: 2026-12-23T22:09:32.402Z
+    created_at: 2026-12-23T23:44:42.177Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d225de6e973
   - type: covered_by
     from: SYM-m1-execution-app-ledger-budgetledger-changeunder
     to: TEST-core-budget-ledger-races
-    created_at: 2026-12-23T22:09:32.416Z
+    created_at: 2026-12-23T23:44:42.199Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ae26793a365

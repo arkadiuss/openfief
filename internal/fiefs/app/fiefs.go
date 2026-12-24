@@ -19,13 +19,12 @@ type Fiefs struct {
 	cash   SleeveCash
 	valuer Valuer
 	outbox Outbox
-	now    func() time.Time
 }
 
-// New returns the use cases over store, with the sleeves' cash told by cash,
-// what a fief is worth by valuer, the events put in outbox and the time taken from now.
-func New(store Store, cash SleeveCash, valuer Valuer, outbox Outbox, now func() time.Time) *Fiefs {
-	return &Fiefs{store: store, cash: cash, valuer: valuer, outbox: outbox, now: now}
+// New returns the use cases over store, whose time is theirs, with the sleeves'
+// cash told by cash, what a fief is worth by valuer and the events put in outbox.
+func New(store Store, cash SleeveCash, valuer Valuer, outbox Outbox) *Fiefs {
+	return &Fiefs{store: store, cash: cash, valuer: valuer, outbox: outbox}
 }
 
 // Proposal is a new fief as the owner or an agent proposes it: a lease of a
@@ -52,10 +51,13 @@ func (s *Fiefs) Propose(ctx context.Context, p *Proposal) error {
 	if err != nil {
 		return fmt.Errorf("proposing a fief: %w", err)
 	}
-	at := s.now().UTC()
 	r := &Record{Fief: f, Agent: p.Agent, Sleeve: p.Sleeve, Thesis: p.Thesis}
 	err = s.store.InTx(ctx, func(ctx context.Context) error {
-		if bad := s.store.Insert(ctx, r, at); bad != nil {
+		at, bad := s.now(ctx)
+		if bad != nil {
+			return bad
+		}
+		if bad = s.store.Insert(ctx, r, at); bad != nil {
 			return fmt.Errorf("storing it: %w", bad)
 		}
 		return s.publish(ctx, &Event{Kind: "fief.propose", Fief: p.ID, At: at})
@@ -83,8 +85,16 @@ func (s *Fiefs) Get(ctx context.Context, id fiefs.ID) (Record, error) {
 // that don't say what connection it has with fiefs.ErrUnknownConnection. While a
 // kill stands over the fief it fails with ErrKilled, also for an approval that
 // was under way when the kill began (D-275).
+//
+// An approval is used once (D-276): the same terms on it again change nothing,
+// also once the fief is closed or its approval voided, and anything else on it
+// fails with ErrApprovalUsed.
 func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) error {
-	return s.fund(ctx, id, &Decision{Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account}, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+	d := &Decision{
+		Event: fiefs.EventApprove, Approval: terms.Approval, Connection: terms.Account,
+		Asked: Asked(string(terms.Mode), string(terms.Gains), AskedMoney(terms.Ceiling), terms.DrawdownLimit.String()),
+	}
+	return s.fund(ctx, id, d, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 		next, err := r.Fief.Approve(terms)
 		return next, nil, err //nolint:wrapcheck // the caller says which change failed
 	})
@@ -92,9 +102,10 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 
 // ChangeLease changes an active fief's lease on the owner's approval by
 // (fiefs.Fief.ChangeLease). A raise is checked against the sleeve's cash as a
-// new fief is; lowering isn't, since it only makes room.
+// new fief is; lowering isn't, since it only makes room. The approval is used once,
+// as Approve says, so repeating an old change never undoes a later one.
 func (s *Fiefs) ChangeLease(ctx context.Context, id fiefs.ID, l fiefs.Lease, by fiefs.Approval) error {
-	return s.fund(ctx, id, &Decision{Event: fiefs.EventChangeLease, Approval: by}, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+	return s.fund(ctx, id, &Decision{Event: fiefs.EventChangeLease, Approval: by, Asked: AskedMoney(l.Amount())}, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 		now, err := s.Valuation(ctx, r)
 		if err != nil {
 			return fiefs.Fief{}, nil, err
@@ -250,23 +261,49 @@ func (s *Fiefs) checkCash(ctx context.Context, was *Record, next *fiefs.Fief) er
 	return s.fits(ctx, was, after)
 }
 
+// snapshots is how often the sleeve's leases and its cash are read again when a
+// fief of the sleeve changed between them.
+const snapshots = 10
+
+// leasesAndCash returns what the sleeve's leases but the fief r's add up to and
+// the sleeve's cash, both of one moment: a gain compounded between the two would
+// raise one and not the other. No fief is held for it, so no fill waits. When no
+// two readings of the leases around the cash are the same, it fails with
+// ErrSleeveBusy.
+func (s *Fiefs) leasesAndCash(ctx context.Context, r *Record, c kernel.Currency) (Commitment, error) {
+	before, err := s.store.Leased(ctx, r.Sleeve, c, r.Fief.ID)
+	if err != nil {
+		return Commitment{}, fmt.Errorf("adding up the sleeve's leases: %w", err)
+	}
+	for range snapshots {
+		cash, err := s.cash.SleeveCash(ctx, r.Sleeve, c)
+		if err != nil {
+			return Commitment{}, fmt.Errorf("asking for the sleeve's cash: %w", err)
+		}
+		after, err := s.store.Leased(ctx, r.Sleeve, c, r.Fief.ID)
+		if err != nil {
+			return Commitment{}, fmt.Errorf("adding up the sleeve's leases: %w", err)
+		}
+		if after.Changes == before.Changes {
+			return Commitment{Leases: after.Total, Cash: cash}, nil
+		}
+		before = after
+	}
+	return Commitment{}, ErrSleeveBusy
+}
+
 // fits fails with ErrSleeveCash unless the fief r's lease, as lease, and the
 // sleeve's others are within the sleeve's cash.
 func (s *Fiefs) fits(ctx context.Context, r *Record, lease kernel.Money) error {
-	c := lease.Currency()
-	others, err := s.store.Leased(ctx, r.Sleeve, c, r.Fief.ID)
+	now, err := s.leasesAndCash(ctx, r, lease.Currency())
+	if err != nil {
+		return err
+	}
+	total, err := now.Leases.Add(lease)
 	if err != nil {
 		return fmt.Errorf("adding up the sleeve's leases: %w", err)
 	}
-	total, err := others.Add(lease)
-	if err != nil {
-		return fmt.Errorf("adding up the sleeve's leases: %w", err)
-	}
-	cash, err := s.cash.SleeveCash(ctx, r.Sleeve, c)
-	if err != nil {
-		return fmt.Errorf("asking for the sleeve's cash: %w", err)
-	}
-	over, err := total.Cmp(cash)
+	over, err := total.Cmp(now.Cash)
 	if err != nil {
 		return fmt.Errorf("comparing with the sleeve's cash: %w", err)
 	}
@@ -288,26 +325,67 @@ func (s *Fiefs) inTx(ctx context.Context, event fiefs.Event, fn func(context.Con
 	return nil
 }
 
-// apply locks the fief id, changes it and stores it with the event e and the
-// decision d, if it is one.
-func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, change changeFunc) error {
+// kills returns the kills over the fief for a change that gives it authority, the
+// event, and Unasked for any other, which has no reason to wait for them.
+func (s *Fiefs) kills(ctx context.Context, id fiefs.ID, event string) (Standing, error) {
+	if event != "fief."+string(fiefs.EventApprove) && event != "fief."+string(fiefs.EventActivate) {
+		return Unasked(), nil
+	}
 	kills, err := s.store.KillsOver(ctx, id)
 	if err != nil {
-		return fmt.Errorf("reading the kills: %w", err)
+		return nil, fmt.Errorf("reading the kills: %w", err)
+	}
+	return kills, nil
+}
+
+// repeated says whether the decision d on the fief, which the caller holds, is
+// stored already (Decision.Repeats).
+func (s *Fiefs) repeated(ctx context.Context, id fiefs.ID, d *Decision) (bool, error) {
+	if d == nil || d.Approval == "" {
+		return false, nil
+	}
+	stored, err := s.store.Decided(ctx, d.Approval)
+	if err != nil {
+		return false, fmt.Errorf("reading what the approval decided: %w", err)
+	}
+	return d.Repeats(id, stored)
+}
+
+// now returns the database's time.
+func (s *Fiefs) now(ctx context.Context) (time.Time, error) {
+	at, err := s.store.Now(ctx)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("reading the time: %w", err)
+	}
+	return at.UTC(), nil
+}
+
+// apply locks the fief id, changes it and stores it with the event e and the
+// decision d, if it is one and isn't stored already.
+func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, change changeFunc) error {
+	kills, err := s.kills(ctx, id, e.Kind)
+	if err != nil {
+		return err
 	}
 	r, err := s.store.Lock(ctx, id)
 	if err != nil {
 		return fmt.Errorf("locking the fief: %w", err)
 	}
+	if done, bad := s.repeated(ctx, id, d); done || bad != nil {
+		return bad
+	}
 	next, value, err := change(ctx, &r)
 	if err != nil {
 		return err
 	}
-	if err := CheckAuthority(kills, &r.Fief, &next); err != nil {
+	if refused := CheckAuthority(kills, &r.Fief, &next); refused != nil {
+		return refused
+	}
+	at, err := s.now(ctx)
+	if err != nil {
 		return err
 	}
-	at := s.now().UTC()
-	if err := s.store.Save(ctx, &Change{Was: &r, Next: next, Lots: r.Lots, Decision: d, Value: value, At: at}); err != nil {
+	if err = s.store.Save(ctx, &Change{Was: &r, Next: next, Lots: r.Lots, Decision: d, Value: value, At: at}); err != nil {
 		return fmt.Errorf("storing the fief: %w", err)
 	}
 	e.Fief, e.At = id, at

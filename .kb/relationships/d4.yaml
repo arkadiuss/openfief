@@ -1245,3 +1245,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f7c61fdee52
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-resume
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:39:54.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37510564209a
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testdamagedintentkeepsnofieffrombeingstopped
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:50.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25021d528b73
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-repeated
+    to: REQ-fiefs-approval-used-once
+    created_at: 2026-12-23T23:46:32.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2b319fb3659
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-repeated
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:32.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d1b92379044

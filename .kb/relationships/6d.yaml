@@ -1574,3 +1574,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-16ebc977283f
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-ledgerfixture-damagedsibling
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:45.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dfba8e43f87

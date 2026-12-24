@@ -1084,3 +1084,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80d26ee38bb1
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-finishkill
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:52.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82fbe98cd6e5
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-finishkill
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:52.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c6be0a77023
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-finishkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:52.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c38538544da
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-finishkill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:52.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fde11e237a5e

@@ -1133,3 +1133,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e38ddab1434d
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-clock
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:47:33.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f94130c4eea
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-clock
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:33.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fff89c2cc60

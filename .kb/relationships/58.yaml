@@ -1280,27 +1280,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca44bb99df6f
-  - type: implements
-    from: SYM-m1-execution-app-control-budgetledger-clearkill
-    to: REQ-fiefs-global-kill-stands
-    created_at: 2026-12-23T17:27:31.583Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ce9ed12031e0
-  - type: covered_by
-    from: SYM-m1-execution-app-control-budgetledger-clearkill
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T17:27:31.621Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-012c317732d6
-  - type: covered_by
-    from: SYM-m1-execution-app-control-budgetledger-clearkill
-    to: TEST-core-budget-ledger-races
-    created_at: 2026-12-23T17:27:31.637Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6232b85c9b91
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-voided-test-testkillvoidseveryapprovalinitsscope
     to: TEST-core-voided-approvals

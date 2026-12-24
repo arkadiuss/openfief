@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 	"time"
 
@@ -59,7 +60,7 @@ func authorities() map[string]authority {
 				noErr(t, "suspending", err)
 			},
 			do: func(ctx context.Context, _ *testing.T, f *ledgerFixture) error {
-				_, err := f.ledger.Reapprove(ctx, "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: ownerApproval})
+				_, err := f.ledger.Reapprove(ctx, "fief-1", &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
 				return err //nolint:wrapcheck // the test reads the use case's own error
 			},
 		},
@@ -85,51 +86,101 @@ func authorities() map[string]authority {
 	}
 }
 
-// TestKillAndAuthorityWaitForEachOther holds a change that gives a fief authority
-// open at its last event while a kill of each scope begins, and the kill open
-// while the change begins. The second waits for the first, so a change that went
-// through is found by the kill, and one that comes after it is refused: also an
-// approval under way when the kill began (D-275). Which of the two is first is
-// fixed, so without the lock of a scope both cases of it fail.
-func TestKillAndAuthorityWaitForEachOther(t *testing.T) {
+// newest returns the newest kill of the scope that stands, or none.
+func (f *ledgerFixture) newest(t *testing.T, scope fiefsapp.Scope) fiefsapp.StandingKill {
+	t.Helper()
+	kills, err := f.fiefs.Kills(t.Context())
+	noErr(t, "listing the kills", err)
+	var out fiefsapp.StandingKill
+	for _, k := range kills {
+		if k.Scope == scope {
+			out = k
+		}
+	}
+	return out
+}
+
+// clear clears the kill of the scope that the owner sees now.
+func (f *ledgerFixture) clear(t *testing.T, scope fiefsapp.Scope, by fiefs.Approval) error {
+	t.Helper()
+	return f.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, by) //nolint:wrapcheck // the test reads the ledger's own error
+}
+
+// resume goes on with the kills until none is unfinished, as the gateway will.
+func (f *ledgerFixture) resume(ctx context.Context) error {
+	return f.ledger.ResumeKills(ctx, func(fiefs.ID, executionapp.Outcome) {}) //nolint:wrapcheck // the test reads the ledger's own error
+}
+
+// TestKillAndAuthorityMeet holds a change that gives a fief authority open at its
+// last event while a kill of each scope begins: the kill is recorded, waits for
+// the change and stops what it gave. And it tries the change once the kill is
+// recorded and before any fief is stopped: the change is refused by the kill's
+// record alone, an intent being taken or routed too (D-245, D-275).
+func TestKillAndAuthorityMeet(t *testing.T) {
 	t.Parallel()
 	for _, scope := range killScopes() {
 		for name, tt := range authorities() {
 			t.Run(kindOf(scope)+"/"+name+" first", func(t *testing.T) {
 				t.Parallel()
-				f := newLedgerFixture(t)
-				tt.before(t, f)
-				var kill error
-				err := f.holding(t, tt.event, func(ctx context.Context) error { return tt.do(ctx, t, f) },
-					func(ctx context.Context) { _, kill = f.ledger.Kill(ctx, scope) })
-				noErr(t, name+" before the kill", err)
-				noErr(t, "killing", kill)
-				f.wantKilled(t)
+				tt.wantStoppedAfter(t, scope)
 			})
 			t.Run(kindOf(scope)+"/kill before "+name, func(t *testing.T) {
 				t.Parallel()
-				f := newLedgerFixture(t)
-				tt.before(t, f)
-				var late error
-				err := f.holding(t, "kill.stands", func(ctx context.Context) error {
-					_, err := f.ledger.Kill(ctx, scope)
-					return err //nolint:wrapcheck // the test reads the use case's own error
-				}, func(ctx context.Context) { late = tt.do(ctx, t, f) })
-				noErr(t, "killing", err)
-				// The kill has suspended the fief or voided its approval too by then.
-				if !errors.Is(late, fiefsapp.ErrKilled) && !errors.Is(late, fiefs.ErrNotActive) && !errors.Is(late, fiefs.ErrTransition) {
-					t.Errorf("%s while the kill began: %v, want it refused", name, late)
-				}
-				f.wantKilled(t)
+				tt.wantRefusedByTheRecord(t, scope)
 			})
 		}
 	}
 }
 
+// wantStoppedAfter makes the change while a kill begins, which waits for it.
+func (a *authority) wantStoppedAfter(t *testing.T, scope fiefsapp.Scope) {
+	t.Helper()
+	f := newLedgerFixture(t)
+	a.before(t, f)
+	var kill error
+	err := f.holding(t, a.event, func(ctx context.Context) error { return a.do(ctx, t, f) }, func(ctx context.Context) {
+		if _, kill = f.ledger.Kill(ctx, scope); kill != nil {
+			// A slow machine held the change longer than the kill waits.
+			kill = f.resume(ctx)
+		}
+	})
+	noErr(t, "the change before the kill", err)
+	noErr(t, "killing", kill)
+	f.wantKilled(t)
+}
+
+// wantRefusedByTheRecord tries the change once the kill is recorded.
+func (a *authority) wantRefusedByTheRecord(t *testing.T, scope fiefsapp.Scope) {
+	t.Helper()
+	f := newLedgerFixture(t)
+	a.before(t, f)
+	before := f.get(t, "fief-1").Fief.State
+	f.outbox.before = func(kind string) {
+		if kind != "kill.stands" {
+			return
+		}
+		if err := a.do(t.Context(), t, f); !errors.Is(err, fiefsapp.ErrKilled) {
+			t.Errorf("the change once the kill was recorded: %v, want ErrKilled", err)
+		}
+		if got := f.get(t, "fief-1").Fief.State; got != before {
+			t.Errorf("the fief is %s already, so its state may have refused it", got)
+		}
+	}
+	_, err := f.ledger.Kill(t.Context(), scope)
+	noErr(t, "killing", err)
+	f.wantKilled(t)
+}
+
+// patience is how long holding holds its first change.
+type patience int
+
+const untilDone patience = 1
+
 // holding runs first and, once it is about to store the event named, second,
 // which has to wait for first's transaction to end: only when it does, or when it
-// is done without waiting, is first let go on. It returns first's error.
-func (f *ledgerFixture) holding(t *testing.T, event string, first func(context.Context) error, second func(context.Context)) error {
+// is done without waiting, is first let go on. With untilDone it is only once
+// second is done, which gives up waiting. It returns first's error.
+func (f *ledgerFixture) holding(t *testing.T, event string, first func(context.Context) error, second func(context.Context), how ...patience) error {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
 	defer cancel()
@@ -153,7 +204,9 @@ func (f *ledgerFixture) holding(t *testing.T, event string, first func(context.C
 	}
 	after := make(chan struct{})
 	go func() { defer close(after); second(ctx) }()
-	if !f.waits(ctx, t, after) {
+	if slices.Contains(how, untilDone) {
+		<-after
+	} else if !f.waits(ctx, t, after) {
 		t.Errorf("a change went through while %s was still open", event)
 	}
 	close(release)
@@ -239,11 +292,12 @@ func TestKillStandsUntilTheOwnerClearsIt(t *testing.T) {
 // owner, that fief-1 stays suspended until it is reapproved, and the events.
 func (f *ledgerFixture) wantClearedForGood(t *testing.T, scope fiefsapp.Scope) {
 	t.Helper()
-	if err := f.ledger.ClearKill(t.Context(), scope, ""); !errors.Is(err, fiefs.ErrApprovalNeeded) {
+	if err := f.clear(t, scope, ""); !errors.Is(err, fiefs.ErrApprovalNeeded) {
 		t.Errorf("clearing without the owner: %v, want ErrApprovalNeeded", err)
 	}
+	seen, by := f.newest(t, scope).ID, newApproval()
 	for range 2 {
-		noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, ownerApproval))
+		noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, seen, by))
 	}
 	if got := f.get(t, "fief-1").Fief.State; got != fiefs.StateSuspended {
 		t.Errorf("clearing left the fief %s, want it suspended", got)
@@ -252,12 +306,12 @@ func (f *ledgerFixture) wantClearedForGood(t *testing.T, scope fiefsapp.Scope) {
 	noErr(t, "approving after it", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeAutotrade)))
 	noErr(t, "reapproving after it", authorities()["reapprove"].do(t.Context(), t, f))
 	noErr(t, "submitting after it", authorities()["submit"].do(t.Context(), t, f))
-	if diff := cmp.Diff([]string{"kill.stands", "kill.cleared"}, f.events(t, "")); diff != "" {
+	if diff := cmp.Diff([]string{"kill.stands", "kill.stands", "kill.cleared"}, f.events(t, "")); diff != "" {
 		t.Errorf("events of the kill (-want +got):\n%s", diff)
 	}
 	if n := one[int](t, f, `SELECT count(*) FROM river.river_job WHERE args->'event'->>'Kind' LIKE 'kill.%'
-		AND args->'event'->'Scope'->>'Agent' = $1 AND args->'event'->'Scope'->>'Sleeve' = $2`, string(scope.Agent), string(scope.Sleeve)); n != 2 {
-		t.Errorf("%d events name the kill's scope, want 2", n)
+		AND args->'event'->'Scope'->>'Agent' = $1 AND args->'event'->'Scope'->>'Sleeve' = $2`, string(scope.Agent), string(scope.Sleeve)); n != 3 {
+		t.Errorf("%d events name the kill's scope, want 3", n)
 	}
 }
 
@@ -288,12 +342,12 @@ func TestOverlappingKillsAreIndependent(t *testing.T) {
 		if err := f.fiefs.CheckWake(t.Context(), "agent-1"); !errors.Is(err, fiefsapp.ErrKilled) {
 			t.Errorf("waking with the %s kill standing: %v, want ErrKilled", kindOf(scope), err)
 		}
-		noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, ownerApproval))
+		noErr(t, "clearing", f.clear(t, scope, newApproval()))
 	}
 	noErr(t, "reapproving with none left", reapprove(t.Context(), t, f))
 	both := fiefsapp.Scope{Agent: "agent-1", Sleeve: "sleeve-1"}
 	_, killed := f.ledger.Kill(t.Context(), both)
-	if cleared := f.ledger.ClearKill(t.Context(), both, ownerApproval); !errors.Is(killed, fiefsapp.ErrInvalidScope) || !errors.Is(cleared, fiefsapp.ErrInvalidScope) {
+	if cleared := f.clear(t, both, newApproval()); !errors.Is(killed, fiefsapp.ErrInvalidScope) || !errors.Is(cleared, fiefsapp.ErrInvalidScope) {
 		t.Errorf("a kill of an agent and a sleeve: %v, clearing it: %v, want ErrInvalidScope", killed, cleared)
 	}
 }
@@ -327,47 +381,61 @@ func TestOwnersSaleWorksUnderAKill(t *testing.T) {
 	}
 }
 
-// TestFailedKillLeavesNoAuthority makes each half of a kill of each scope fail:
-// one that couldn't suspend a fief stands and can't be cleared before it did, and
-// one that couldn't be stored has suspended the fief all the same.
+// TestFailedKillLeavesNoAuthority makes each part of a kill of each scope fail: one
+// that couldn't suspend a fief, or whose own event couldn't be stored, stands, and
+// can't be cleared before it is resumed, and one that couldn't be recorded has
+// suspended the fief all the same.
 func TestFailedKillLeavesNoAuthority(t *testing.T) {
 	t.Parallel()
 	for _, scope := range killScopes() {
 		t.Run(kindOf(scope), func(t *testing.T) {
 			t.Parallel()
-			f := newLedgerFixture(t)
-			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
-			waiting := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
-			kill := func(fails string) {
-				t.Helper()
-				f.outbox.fails = fails
-				if _, err := f.ledger.Kill(t.Context(), scope); !errors.Is(err, errOutboxDown) {
-					t.Errorf("killing without %s: %v, want errOutboxDown", fails, err)
-				}
-				f.outbox.fails = ""
-			}
-			kill("fief.suspend")
-			if _, err := f.ledger.Route(t.Context(), waiting.ID); !errors.Is(err, fiefsapp.ErrKilled) {
-				t.Errorf("routing in a fief the kill missed: %v, want ErrKilled", err)
-			}
-			if err := f.ledger.ClearKill(t.Context(), scope, ownerApproval); !errors.Is(err, fiefsapp.ErrFiefActive) {
-				t.Errorf("clearing with a fief active: %v, want ErrFiefActive", err)
-			}
-			_, err := f.ledger.Kill(t.Context(), scope)
-			noErr(t, "killing again", err)
-			noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, ownerApproval))
-			noErr(t, "reapproving", authorities()["reapprove"].do(t.Context(), t, f))
-			kill("kill.stands")
-			if got := f.get(t, "fief-1").Fief.State; got != fiefs.StateSuspended {
-				t.Errorf("a kill that couldn't be stored left the fief %s, want it suspended", got)
-			}
+			newLedgerFixture(t).wantNoneAfterFailures(t, scope)
 		})
 	}
 }
 
-// TestKillListsEveryOpenOrder damages in turn each kind of row a kill reads: its
-// outcome has the orders the broker may still fill, whether or not it could
-// suspend the fief, and says when it can't tell them all (D-245).
+// wantNoneAfterFailures makes the parts of a kill of the scope fail in turn.
+func (f *ledgerFixture) wantNoneAfterFailures(t *testing.T, scope fiefsapp.Scope) {
+	t.Helper()
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	waiting := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	kill := func(fails string) {
+		t.Helper()
+		f.outbox.fails = fails
+		if _, err := f.ledger.Kill(t.Context(), scope); !errors.Is(err, errOutboxDown) {
+			t.Errorf("killing without %s: %v, want errOutboxDown", fails, err)
+		}
+		f.outbox.fails = ""
+		f.wantUnfinished(t, scope)
+	}
+	kill("fief.suspend")
+	if _, err := f.ledger.Route(t.Context(), waiting.ID); !errors.Is(err, fiefsapp.ErrKilled) {
+		t.Errorf("routing in a fief the kill missed: %v, want ErrKilled", err)
+	}
+	f.resumeAndReapprove(t, scope)
+	kill("kill.stands")
+	if got := f.get(t, "fief-1").Fief.State; got != fiefs.StateSuspended || f.newest(t, scope).Told {
+		t.Errorf("a kill whose event couldn't be stored left the fief %s, want it suspended and the kill not told", got)
+	}
+	f.resumeAndReapprove(t, scope)
+	f.exec(t, "ALTER TABLE fiefs.kill ADD CONSTRAINT none CHECK (scope = 'none') NOT VALID")
+	if out, err := f.ledger.Kill(t.Context(), scope); err == nil || out["fief-1"].Fief != fiefs.StateSuspended {
+		t.Errorf("a kill that couldn't be recorded: %v, and left %+v, want an error and the fief suspended", err, out["fief-1"])
+	}
+}
+
+// resumeAndReapprove finishes the scope's kill, clears it and reapproves fief-1.
+func (f *ledgerFixture) resumeAndReapprove(t *testing.T, scope fiefsapp.Scope) {
+	t.Helper()
+	noErr(t, "resuming", f.resume(t.Context()))
+	noErr(t, "clearing", f.clear(t, scope, newApproval()))
+	noErr(t, "reapproving", authorities()["reapprove"].do(t.Context(), t, f))
+}
+
+// TestKillListsEveryOpenOrder damages in turn each kind of row a kill reads: the
+// fief is suspended all the same, and the outcome has the orders the broker may
+// still fill, or says that it can't tell them all (D-245).
 func TestKillListsEveryOpenOrder(t *testing.T) {
 	t.Parallel()
 	working := executionapp.OpenOrder{Intent: "buy-1", Broker: "order-buy-1", Account: "account-1"}
@@ -376,9 +444,8 @@ func TestKillListsEveryOpenOrder(t *testing.T) {
 	nameless := working
 	nameless.Broker = ""
 	type row struct {
-		do     []string
-		want   executionapp.OpenOrders
-		missed bool
+		do   []string
+		want executionapp.OpenOrders
 	}
 	tests := map[string]row{
 		"nothing": {want: both},
@@ -388,12 +455,11 @@ func TestKillListsEveryOpenOrder(t *testing.T) {
 		},
 		"every order": {
 			do:   []string{"ALTER TABLE execution.broker_order RENAME TO gone"},
-			want: executionapp.OpenOrders{NotListed: []executionapp.OpenOrder{{}}}, missed: true,
+			want: executionapp.OpenOrders{NotListed: []executionapp.OpenOrder{{}}},
 		},
 	}
 	for name, d := range damages() {
-		// The history's damage, and a fill numbered wrong, let a fief be suspended.
-		tests[name] = row{do: d.do, want: both, missed: name != "the history, so that it takes no breach" && name != "the order's fills, so that it takes no more"}
+		tests[name] = row{do: d.do, want: both}
 	}
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {
@@ -403,14 +469,13 @@ func TestKillListsEveryOpenOrder(t *testing.T) {
 			f.route(t, "fief-1", "buy-2", execution.SideBuy, 1)
 			f.exec(t, tt.do...)
 			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
-			if (err != nil) != tt.missed {
-				t.Errorf("killing: %v, want it to miss the fief: %t", err, tt.missed)
-			}
+			noErr(t, "killing", err)
 			if diff := cmp.Diff(tt.want, out["fief-1"].OpenOrders); diff != "" {
 				t.Errorf("the open orders (-want +got):\n%s", diff)
 			}
-			if got := out["fief-1"].Fief; (got == fiefs.StateSuspended) == tt.missed {
-				t.Errorf("the fief is said to be %q, missed: %t", got, tt.missed)
+			stored := one[string](t, f, "SELECT state || ' ' || suspension FROM fiefs.fief")
+			if got := out["fief-1"].Fief; got != fiefs.StateSuspended || stored != "suspended kill" {
+				t.Errorf("the fief is said to be %q and stored as %q, want it suspended by the kill", got, stored)
 			}
 		})
 	}

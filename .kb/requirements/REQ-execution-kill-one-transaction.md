@@ -1,6 +1,6 @@
 ---
 title: A kill is stored, suspends each active fief in its scope, voids the approval of each one approved and not yet active and releases their agents' intents not yet routed in one transaction
-status: open
+status: closed
 firmness: exploratory
 tags:
   - control-plane
@@ -50,3 +50,5 @@ Half a kill would leave an approval that can still be acted on (D-275), and one 
 ## Source
 
 Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23.
+
+Superseded: a kill that waited for every fief before it stood could be undone by one stuck row or its caller's deadline.

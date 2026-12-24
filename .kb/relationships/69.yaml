@@ -1154,10 +1154,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c87a88fd9677
-  - type: executable_for
-    from: SYM-m1-cmd-core-budgetledger-kills-test-testkillandauthoritywaitforeachother
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T17:26:34.490Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a48586d163d7

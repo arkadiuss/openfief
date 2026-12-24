@@ -47,7 +47,7 @@ func (l *BudgetLedger) ConfirmCancel(ctx context.Context, id execution.IntentID,
 	// when it is read back.
 	said.At = said.At.Truncate(time.Microsecond)
 	var out Confirmed
-	outcome, err := l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
+	outcome, err := l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
 		switch {
 		case p.Order == nil, !p.Order.Confirmed():
 			return s.cancel(p, c.Event, &said)
@@ -85,7 +85,7 @@ func (s *step) cancel(p *Placed, event execution.Event, c *execution.Confirmatio
 	if s.next, _, err = s.next.ReleaseUnfilled(p.Intent.Decision.Reservation, &left); err != nil {
 		return fmt.Errorf("releasing the unfilled part: %w", err)
 	}
-	s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
+	s.changed = append(s.changed, p.with(&order))
 	return nil
 }
 
@@ -126,7 +126,7 @@ func (s *step) correct(p *Placed, c *execution.Confirmation) (execution.Correcte
 		}
 	}
 	s.note, s.unmoved = "order.corrected", true
-	s.changed = append(s.changed, Placed{Intent: p.Intent, Order: &order})
+	s.changed = append(s.changed, p.with(&order))
 	return did, nil
 }
 
@@ -140,7 +140,7 @@ func (s *step) correct(p *Placed, c *execution.Confirmation) (execution.Correcte
 // one the order had no room and the fief no reservation for, so it suspends the
 // fief (D-247): when to settle is the caller's to decide.
 func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
 		if p.Order == nil {
 			return ErrNoOrder
 		}
@@ -173,7 +173,7 @@ func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID
 		return SettledAtBooked{}, fmt.Errorf("settling an order: %w", err)
 	}
 	var out SettledAtBooked
-	out.Outcome, err = l.onIntent(ctx, id, func(_ context.Context, s *step, p *Placed) error {
+	out.Outcome, err = l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
 		if p.Order == nil {
 			return ErrNoOrder
 		}
@@ -183,7 +183,7 @@ func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID
 		}
 		out.Settlement = found
 		s.note, s.session = "order.settled_at_booked", ownerSession
-		next := Placed{Intent: p.Intent, Order: &order}
+		next := p.with(&order)
 		if p.Intent.State == execution.StateReleased && order.Filled().IsZero() {
 			// Released already, before the broker confirmed more: nothing is left to end.
 			s.unmoved, s.changed = true, append(s.changed, next)

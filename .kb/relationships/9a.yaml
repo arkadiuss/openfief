@@ -1385,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4db64ab94d9
+  - type: verified_by
+    from: SCEN-execution-kill-recorded-first
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:32:24.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b5caa66f711
+  - type: verified_by
+    from: SCEN-execution-kill-recorded-first
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:32:24.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fd87ec3ab7e

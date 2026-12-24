@@ -1119,3 +1119,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5df8903037e6
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-wantnoneafterfailures
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:17.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d28aa20e51b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-killsteps-test-teststuckfiefholdsupnoother
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:34.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3193b17333e3

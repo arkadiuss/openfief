@@ -356,7 +356,8 @@ func TestRulesAreCheckedAgainAtApproval(t *testing.T) {
 			f.waiting(t)
 			f.quoteAt(t, tt.quote)
 			f.wantWaitingWhileDown(t)
-			got, err := f.ledger.Approve(t.Context(), "buy-1", ownerApproval)
+			by := newApproval()
+			got, err := f.ledger.Approve(t.Context(), "buy-1", by)
 			noErr(t, "approving", err)
 			if got.Result.Intent.State != tt.state || (tt.rules != nil && !slices.Equal(got.Result.Intent.RoutingDecision.Rules, tt.rules)) || len(got.Released) != len(tt.rules) {
 				t.Errorf("the approval left the intent %s by %v and released %v, want %s", got.Result.Intent.State, got.Result.Intent.RoutingDecision.Rules, got.Released, tt.state)
@@ -367,7 +368,7 @@ func TestRulesAreCheckedAgainAtApproval(t *testing.T) {
 			if usage := f.usage(t, "fief-1"); usage != tt.usage || row != tt.row {
 				t.Errorf("usage is %s and the decisions %q, want %s and %q", usage, row, tt.usage, tt.row)
 			}
-			f.wantApprovedOnce(t, tt.state)
+			f.wantApprovedOnce(t, tt.state, by)
 		})
 	}
 }
@@ -378,7 +379,7 @@ func (f *ledgerFixture) wantWaitingWhileDown(t *testing.T) {
 	t.Helper()
 	for _, down := range []string{"policy", "market"} {
 		f.sources.down = down
-		if _, err := f.ledger.Approve(t.Context(), "buy-1", ownerApproval); !errors.Is(err, executionapp.ErrUnavailable) {
+		if _, err := f.ledger.Approve(t.Context(), "buy-1", newApproval()); !errors.Is(err, executionapp.ErrUnavailable) {
 			t.Errorf("approving with the %s down: %v, want ErrUnavailable", down, err)
 		}
 	}
@@ -388,11 +389,21 @@ func (f *ledgerFixture) wantWaitingWhileDown(t *testing.T) {
 	}
 }
 
-// wantApprovedOnce checks that buy-1 can't be approved again, and that one event
-// says what the approval made of it.
-func (f *ledgerFixture) wantApprovedOnce(t *testing.T, state execution.State) {
+// wantApprovedOnce checks that the approval by of buy-1 again changes nothing and
+// says what came of it, that another one is refused, and that one event says what
+// the approval made of it.
+func (f *ledgerFixture) wantApprovedOnce(t *testing.T, state execution.State, by fiefs.Approval) {
 	t.Helper()
-	if _, err := f.ledger.Approve(t.Context(), "buy-1", ownerApproval); !errors.Is(err, execution.ErrTransition) {
+	before := f.everything(t)
+	again, err := f.ledger.Approve(t.Context(), "buy-1", by)
+	noErr(t, "approving again", err)
+	if !again.Repeated || again.Result.Intent.State != state || (again.Result.Outcome == execution.ApprovalRouted) != (state == execution.StateRouted) {
+		t.Errorf("the approval again came out as %s of an intent %s (repeated: %t), want it repeated and %s", again.Result.Outcome, again.Result.Intent.State, again.Repeated, state)
+	}
+	if diff := cmp.Diff(before, f.everything(t)); diff != "" {
+		t.Errorf("the approval again wrote something (-before +after):\n%s", diff)
+	}
+	if _, err := f.ledger.Approve(t.Context(), "buy-1", newApproval()); !errors.Is(err, execution.ErrTransition) {
 		t.Errorf("approving again: %v, want ErrTransition", err)
 	}
 	if n := f.intentEvents(t, "intent."+string(state)); n != 1 {
@@ -414,15 +425,19 @@ func TestTwoApprovalsOfOneIntentCountOnce(t *testing.T) {
 			f.waiting(t)
 			f.quoteAt(t, tt.quote)
 			const approvals = 8
-			errs := make([]error, approvals)
-			atOnce(approvals, func(n int) { _, errs[n] = f.ledger.Approve(t.Context(), "buy-1", ownerApproval) })
-			if taken := succeeded(t, errs, execution.ErrTransition); taken != 1 {
-				t.Errorf("%d approvals took effect, want 1", taken)
+			errs, by, taken := make([]error, approvals), newApproval(), make([]bool, approvals)
+			atOnce(approvals, func(n int) {
+				got, err := f.ledger.Approve(t.Context(), "buy-1", by)
+				errs[n], taken[n] = err, !got.Repeated
+			})
+			noErr(t, "approving", errors.Join(errs...))
+			if n := len(slices.DeleteFunc(taken, func(b bool) bool { return !b })); n != 1 {
+				t.Errorf("%d approvals took effect, want 1", n)
 			}
 			if n := one[int](t, f, "SELECT count(*) FROM execution.routing_decision"); n != 1 {
 				t.Errorf("%d routing decisions are stored, want 1", n)
 			}
-			f.wantApprovedOnce(t, state)
+			f.wantApprovedOnce(t, state, by)
 			if usage := f.usage(t, "fief-1"); usage != tt.usage {
 				t.Errorf("usage is %s, want %s", usage, tt.usage)
 			}
@@ -467,7 +482,7 @@ func TestApprovalNotTakenWritesNothing(t *testing.T) {
 			f.waiting(t)
 			market, before := f.sources.market, f.everything(t)
 			tt.lose(&f.sources.market)
-			got, err := f.ledger.Approve(t.Context(), "buy-1", ownerApproval)
+			got, err := f.ledger.Approve(t.Context(), "buy-1", newApproval())
 			noErr(t, "approving", err)
 			if got.Result.Outcome != execution.ApprovalNotTaken || got.Result.Intent.State != execution.StateAwaitingApproval {
 				t.Errorf("the approval came out as %s and left the intent %s, want it not taken", got.Result.Outcome, got.Result.Intent.State)
@@ -479,12 +494,13 @@ func TestApprovalNotTakenWritesNothing(t *testing.T) {
 				t.Errorf("the approval wrote something (-before +after):\n%s", diff)
 			}
 			f.sources.market = market
-			got, err = f.ledger.Approve(t.Context(), "buy-1", ownerApproval)
+			by := newApproval()
+			got, err = f.ledger.Approve(t.Context(), "buy-1", by)
 			noErr(t, "approving again", err)
 			if got.Result.Outcome != execution.ApprovalRouted {
 				t.Errorf("the second approval came out as %s, want it routed", got.Result.Outcome)
 			}
-			f.wantApprovedOnce(t, execution.StateRouted)
+			f.wantApprovedOnce(t, execution.StateRouted, by)
 		})
 	}
 }
@@ -496,7 +512,7 @@ func TestShortTurnoverDeniesAnApproval(t *testing.T) {
 	f := newLedgerFixture(t)
 	f.waiting(t)
 	f.sources.market.Turnover = &execution.Turnover{}
-	got, err := f.ledger.Approve(t.Context(), "buy-1", ownerApproval)
+	got, err := f.ledger.Approve(t.Context(), "buy-1", newApproval())
 	noErr(t, "approving", err)
 	if got.Result.Outcome != execution.ApprovalDenied || !slices.Equal(got.Result.Intent.RoutingDecision.Rules, []execution.RuleID{execution.RuleMinimumLiquidity}) {
 		t.Errorf("the approval came out as %s by %v, want it denied for its liquidity", got.Result.Outcome, got.Result.Intent.RoutingDecision.Rules)
@@ -516,7 +532,7 @@ func TestDecisionsKeepTheirQuote(t *testing.T) {
 	_, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "too-big", execution.SideBuy, 48))
 	noErr(t, "submitting too much", err)
 	f.sources.market.Quote = approved
-	_, err = f.ledger.Approve(t.Context(), "buy-1", ownerApproval)
+	_, err = f.ledger.Approve(t.Context(), "buy-1", newApproval())
 	noErr(t, "approving", err)
 	old := &fiefs.Quote{Price: zloty(t, "100"), Basis: fiefs.QuoteLastClose, AgeTradingDays: 6}
 	f.sources.market.Quote = old

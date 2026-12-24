@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c3c12045a80
+  - type: implements
+    from: SYM-m1-execution-app-ports-waiting
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T23:45:27.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-992835c5b65a
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-waiting
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:45:27.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efa91e1f3953

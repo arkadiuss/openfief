@@ -1210,3 +1210,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bafea16efea9
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-stopunread
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:42:37.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-997788eeef1b
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-stopunread
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:37.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2c66770a4d4

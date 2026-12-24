@@ -1308,3 +1308,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-951dbac8f5ac
+  - type: specified_by
+    from: REQ-fiefs-approval-used-once
+    to: SCEN-fiefs-approval-used-once
+    created_at: 2026-12-23T23:32:27.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b56c71192734
+  - type: implements
+    from: SYM-m1-execution-postgres-store-storable
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:46:10.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7878988ae90d
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-storable
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:10.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3c4bd43f560
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-killid
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:46:42.286Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c87e60292094
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-killid
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:46:42.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3950dd1c6bed
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-killid
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:42.326Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c87f649f75a
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-killid
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:46:42.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39bca2163f9a

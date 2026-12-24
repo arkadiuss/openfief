@@ -4,21 +4,17 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os"
-	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
-	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 )
 
 // approved approves the fief id, proposed for the agent and of the sleeve, and
@@ -166,7 +162,7 @@ func TestVoidedFiefNeedsANewApproval(t *testing.T) {
 			if err := approve(); !errors.Is(err, fiefsapp.ErrKilled) {
 				t.Errorf("approving under the kill: %v, want ErrKilled", err)
 			}
-			noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, ownerApproval))
+			noErr(t, "clearing", f.clear(t, scope, newApproval()))
 			if err := f.fiefs.Activate(t.Context(), "fief-1"); !errors.Is(err, fiefs.ErrTransition) {
 				t.Errorf("activating on the voided approval: %v, want ErrTransition", err)
 			}
@@ -194,70 +190,53 @@ func (f *ledgerFixture) authorityLeft(ctx context.Context) (string, error) {
 	return out, nil
 }
 
-// TestKillIsOneTransaction looks at the database from outside just before the
-// last thing a kill does: none of it is there yet, and all of it once it commits;
-// and one cut off then has done nothing, says so, and still names the orders.
-func TestKillIsOneTransaction(t *testing.T) {
+// TestKillIsRecordedFirstAndEachFiefAlone looks at the database from outside while
+// a kill goes on: it stands before anything else is done, the first fief is stopped
+// before the next is begun, and the end of the caller's context stops none of it.
+func TestKillIsRecordedFirstAndEachFiefAlone(t *testing.T) {
 	t.Parallel()
-	const before = "0 1 1 1 0"
-	for name, tt := range map[string]struct {
-		cut   bool
-		left  string
-		state fiefs.State
-	}{
-		"committed": {left: "1 0 0 0 3", state: fiefs.StateSuspended},
-		"cut off":   {cut: true, left: before},
-	} {
-		t.Run(name, func(t *testing.T) {
-			t.Parallel()
-			f := newLedgerFixture(t)
-			f.open(t, "a-active", "5000", fiefs.ModeApproveEach)
-			f.submit(t, "a-active", "waiting", execution.SideBuy, 1)
-			routed := f.submit(t, "a-active", "routed", execution.SideBuy, 1)
-			_, err := f.ledger.Approve(t.Context(), routed.ID, ownerApproval)
-			noErr(t, "approving", err)
-			f.approved(t, "b-approved", "agent-1", "sleeve-1")
-			var seen string
-			out, err := f.watchedKill(t, tt.cut, &seen)
-			if (err != nil) != tt.cut {
-				t.Fatalf("killing: %v, want an error: %t", err, tt.cut)
-			}
-			left, err := f.authorityLeft(t.Context())
-			noErr(t, "looking after it", err)
-			if seen != before || left != tt.left {
-				t.Errorf("before it was over the kill showed %q and then left %q, want %q and %q", seen, left, before, tt.left)
-			}
-			killed := executionapp.OpenOrders{Cancel: []executionapp.OpenOrder{{Intent: "routed"}}}
-			if diff := cmp.Diff(killed, out["a-active"].OpenOrders); diff != "" || out["a-active"].Fief != tt.state {
-				t.Errorf("the fief is said to be %q, want %q, its orders (-want +got):\n%s", out["a-active"].Fief, tt.state, diff)
-			}
-		})
-	}
-}
-
-// watchedKill kills everything and tells seen what another connection sees just
-// before the kill voids an approval; there it is cut off, if cut.
-func (f *ledgerFixture) watchedKill(t *testing.T, cut bool, seen *string) (map[fiefs.ID]executionapp.Outcome, error) {
-	t.Helper()
+	f := newLedgerFixture(t)
+	f.open(t, "a-active", "5000", fiefs.ModeApproveEach)
+	f.submit(t, "a-active", "waiting", execution.SideBuy, 1)
+	routed := f.submit(t, "a-active", "routed", execution.SideBuy, 1)
+	_, err := f.ledger.Approve(t.Context(), routed.ID, newApproval())
+	noErr(t, "approving", err)
+	f.approved(t, "b-approved", "agent-1", "sleeve-1")
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
-	var unseen error
+	seen := map[string]string{}
 	f.outbox.before = func(kind string) {
-		if kind != "fief.void_approval" {
-			return
-		}
-		if *seen, unseen = f.authorityLeft(t.Context()); cut {
-			cancel()
-		}
+		left, bad := f.authorityLeft(t.Context())
+		noErr(t, "looking from outside", bad)
+		seen[kind] = left
+		cancel()
 	}
-	out, err := f.ledger.Kill(ctx, fiefsapp.Scope{})
-	noErr(t, "looking from outside", unseen)
-	return out, err //nolint:wrapcheck // the test reads the ledger's own error
+	told := []fiefs.ID{}
+	var orders executionapp.OpenOrders
+	err = f.ledger.KillEach(ctx, fiefsapp.Scope{}, func(id fiefs.ID, out executionapp.Outcome) {
+		told = append(told, id)
+		if id == "a-active" {
+			orders = out.OpenOrders
+			if left, bad := f.authorityLeft(t.Context()); bad != nil || left != "1 1 0 0 2" {
+				t.Errorf("told of the first fief, the kill shows %q (%v), want it done and the next to come", left, bad)
+			}
+		}
+	})
+	noErr(t, "killing", err)
+	want := map[string]string{"kill.stands": "1 1 1 1 0", "intent.released": "1 1 1 1 1", "fief.suspend": "1 1 1 1 1", "fief.void_approval": "1 1 0 0 2"}
+	if diff := cmp.Diff(want, seen); diff != "" {
+		t.Errorf("what the kill showed before each event (-want +got):\n%s", diff)
+	}
+	if left, bad := f.authorityLeft(t.Context()); bad != nil || left != "1 0 0 0 3" || !slices.Equal(told, []fiefs.ID{"a-active", "b-approved"}) {
+		t.Errorf("the kill told %v and left %q (%v), want each fief once and nothing", told, left, bad)
+	}
+	if diff := cmp.Diff(executionapp.OpenOrders{Cancel: []executionapp.OpenOrder{{Intent: "routed"}}}, orders); diff != "" {
+		t.Errorf("the fief's orders (-want +got):\n%s", diff)
+	}
 }
 
-// TestCorruptApprovedFiefHoldsUpNoKill damages an approved fief: the kill voids and
-// suspends the others and names it, it can't be activated and the kill can't be
-// cleared until the fief is repaired and killed again (D-248, D-275).
+// TestCorruptApprovedFiefHoldsUpNoKill damages an approved fief: the kill voids its
+// approval like any other's, and suspends the others (D-248, D-275).
 func TestCorruptApprovedFiefHoldsUpNoKill(t *testing.T) {
 	t.Parallel()
 	for name, d := range map[string]damage{
@@ -281,7 +260,7 @@ func TestCorruptApprovedFiefHoldsUpNoKill(t *testing.T) {
 }
 
 // wantKilledAround kills the scope with the approved fief b-corrupt damaged by d,
-// and again once it is repaired.
+// clears the kill, and repairs the fief.
 func (f *ledgerFixture) wantKilledAround(t *testing.T, scope fiefsapp.Scope, d damage) {
 	t.Helper()
 	f.open(t, "a-active", "5000", fiefs.ModeApproveEach)
@@ -290,27 +269,17 @@ func (f *ledgerFixture) wantKilledAround(t *testing.T, scope fiefsapp.Scope, d d
 	f.approved(t, "c-approved", "agent-1", "sleeve-1")
 	f.exec(t, d.do...)
 	out, err := f.ledger.Kill(t.Context(), scope)
-	if !errors.Is(err, fiefsapp.ErrCorrupt) || !strings.Contains(err.Error(), "b-corrupt") {
-		t.Errorf("killing: %v, want ErrCorrupt naming the fief", err)
-	}
+	noErr(t, "killing", err)
 	want := map[fiefs.ID]executionapp.Outcome{
-		"a-active": {Fief: fiefs.StateSuspended, Released: []execution.IntentID{"waiting"}}, "b-corrupt": {}, "c-approved": {Fief: fiefs.StateProposed},
+		"a-active": {Fief: fiefs.StateSuspended, Released: []execution.IntentID{"waiting"}}, "b-corrupt": {Fief: fiefs.StateProposed}, "c-approved": {Fief: fiefs.StateProposed},
 	}
 	if diff := cmp.Diff(want, out); diff != "" {
 		t.Errorf("the outcomes (-want +got):\n%s", diff)
 	}
 	f.wantVoided(t, "c-approved", fiefs.VoidingKill)
-	if err = f.ledger.ClearKill(t.Context(), scope, ownerApproval); !errors.Is(err, fiefsapp.ErrFiefActive) {
-		t.Errorf("clearing with an approval left: %v, want ErrFiefActive", err)
-	}
+	noErr(t, "clearing", f.clear(t, scope, newApproval()))
 	f.exec(t, d.undo...)
-	if err = f.fiefs.Activate(t.Context(), "b-corrupt"); !errors.Is(err, fiefsapp.ErrKilled) {
-		t.Errorf("activating the repaired fief: %v, want ErrKilled", err)
-	}
-	_, err = f.ledger.Kill(t.Context(), scope)
-	noErr(t, "killing again", err)
 	f.wantVoided(t, "b-corrupt", fiefs.VoidingKill)
-	noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, ownerApproval))
 }
 
 // TestOverlappingKillsAtOnce runs a kill of each scope over the same fiefs at the
@@ -339,7 +308,7 @@ func TestOverlappingKillsAtOnce(t *testing.T) {
 			}
 		}
 		for _, scope := range scopes {
-			noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, ownerApproval))
+			noErr(t, "clearing", f.clear(t, scope, newApproval()))
 		}
 	}
 }
@@ -419,82 +388,32 @@ func TestVoidingJoinsTheRemoval(t *testing.T) {
 	f.wantVoided(t, "fief-1", fiefs.VoidingPasskeyRemoved)
 }
 
-// beforeVoiding returns a database with the fiefs schema as it was before voided
-// approvals were kept, and a fief in each state, whose ID is its state.
-func beforeVoiding(t *testing.T) *pgxpool.Pool {
-	t.Helper()
-	pool, err := pgxpool.New(t.Context(), emptyDatabase(t))
-	noErr(t, "connecting", err)
-	t.Cleanup(pool.Close)
-	const first = "0001_fiefs.sql"
-	sql, err := os.ReadFile(filepath.Join("..", "..", "internal", "fiefs", "postgres", "migrations", first))
-	noErr(t, "reading the first migration", err)
-	for _, s := range []string{
-		`CREATE SCHEMA fiefs; CREATE TABLE fiefs.schema_migrations (version integer PRIMARY KEY, name text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())`,
-		string(sql),
-		"INSERT INTO fiefs.schema_migrations (version, name) VALUES (1, '" + first + "')",
-		`INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains,
+// TestOlderCoreStillWrites writes a fief in each state, a lot and a decision as a
+// core that doesn't know the newest columns does, while a rolling upgrade has both
+// running (D-161): each is taken, and a fief reads back as it was, not voided.
+func TestOlderCoreStillWrites(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.exec(t, `INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease, gains,
 			reserved, cost, exit_reserve, shortfall, created_at, changed_at)
 		SELECT state, 'agent-1', 'sleeve-1', 'thesis-1', 3, state, mode, suspension, CASE mode WHEN '' THEN 0 ELSE 20 END, 'PLN', 5000,
 			CASE mode WHEN '' THEN '' ELSE 'sweep' END, 0, 0, 0, 0, now(), now()
 		FROM (VALUES ('proposed', '', ''), ('approved', 'approve_each', ''), ('active', 'autotrade', ''), ('suspended', 'autotrade', 'kill'),
 			('revoked', 'autotrade', ''), ('closed', '', '')) AS f (state, mode, suspension)`,
-	} {
-		_, err = pool.Exec(t.Context(), s)
-		noErr(t, "building the schema before the upgrade", err)
-	}
-	return pool
-}
-
-// TestUpgradeKeepsTheFiefsStored stores fiefs under the schema before voided
-// approvals were kept and migrates it: each reads back as it was, not voided, and
-// an approval given before the upgrade can be voided after it (D-161).
-func TestUpgradeKeepsTheFiefsStored(t *testing.T) {
-	t.Parallel()
-	pool := beforeVoiding(t)
-	const rows = "SELECT json_agg(to_jsonb(f) - 'voided' ORDER BY fief_id)::text FROM fiefs.fief f"
-	var before, after string
-	err := pool.QueryRow(t.Context(), rows).Scan(&before)
-	noErr(t, "reading the fiefs", err)
-	for range 2 {
-		noErr(t, "upgrading", fiefspg.Migrate(t.Context(), pool))
-	}
-	noErr(t, "reading the fiefs", pool.QueryRow(t.Context(), rows).Scan(&after))
-	if diff := cmp.Diff(before, after); diff != "" {
-		t.Errorf("the upgrade changed the fiefs (-before +after):\n%s", diff)
-	}
-	store := fiefspg.New(joined(pool))
+		`INSERT INTO fiefs.decision (fief_id, event, approval_ref, trading_connection, mode, gains, drawdown_limit, lease, decided_at)
+			VALUES ('approved', 'approve', 'approval-1', true, 'approve_each', 'sweep', 20, 5000, now())`)
 	for _, state := range []fiefs.State{fiefs.StateProposed, fiefs.StateApproved, fiefs.StateActive, fiefs.StateSuspended, fiefs.StateRevoked, fiefs.StateClosed} {
-		var r fiefsapp.Record
-		r, err = store.Read(t.Context(), fiefs.ID(state))
-		noErr(t, "reading the fief", err)
-		if r.Fief.State != state || r.Fief.Voided != "" || r.Version != 3 {
+		if r := f.get(t, fiefs.ID(state)); r.Fief.State != state || r.Fief.Voided != "" || r.Version != 3 {
 			t.Errorf("the %s fief reads back %s, voided by %q", state, r.Fief.State, r.Fief.Voided)
 		}
 	}
-	wantVoidable(t, pool, store)
-}
-
-// wantVoidable voids the approval given before the upgrade, and checks what the
-// upgraded schema refuses.
-func wantVoidable(t *testing.T, pool *pgxpool.Pool, store *fiefspg.Store) {
-	t.Helper()
-	was, err := store.Read(t.Context(), "approved")
-	noErr(t, "reading the approved fief", err)
-	next, err := was.Fief.VoidApproval(fiefs.VoidingKill)
-	noErr(t, "voiding its approval", err)
-	noErr(t, "storing it", store.Save(t.Context(), &fiefsapp.Change{Was: &was, Next: next, At: was.Fief.HandedOverAt}))
-	now, err := store.Read(t.Context(), "approved")
-	noErr(t, "reading it again", err)
-	if now.Fief.State != fiefs.StateProposed || now.Fief.Voided != fiefs.VoidingKill {
-		t.Errorf("it is %s, voided by %q, want it proposed and voided by the kill", now.Fief.State, now.Fief.Voided)
-	}
-	for _, s := range []string{
-		"UPDATE fiefs.fief SET voided = 'lost' WHERE fief_id = 'approved'", "UPDATE fiefs.fief SET voided = 'kill' WHERE fief_id = 'active'",
-		"UPDATE fiefs.fief SET drawdown_limit = 20 WHERE fief_id = 'approved'",
+	f.exec(t, `INSERT INTO fiefs.holding (fief_id, isin, symbol, units, reserved_units, exit_reserve, lacks) VALUES ('active', '`+f.in.ISIN.String()+`', '', 1, 0, 0, 0)`,
+		`INSERT INTO fiefs.lot (execution_id, fief_id, isin, symbol, opened, units, cost) VALUES ('exec-1', 'active', '`+f.in.ISIN.String()+`', '', '2026-03-02', 1, 100)`)
+	for _, sql := range []string{
+		"UPDATE fiefs.fief SET voided = 'lost' WHERE fief_id = 'proposed'", "UPDATE fiefs.fief SET voided = 'kill' WHERE fief_id = 'active'",
 	} {
-		if _, err = pool.Exec(t.Context(), s); err == nil {
-			t.Errorf("the upgraded schema took: %s", s)
+		if _, err := f.pool.Exec(t.Context(), sql); err == nil {
+			t.Errorf("the database took: %s", sql)
 		}
 	}
 }

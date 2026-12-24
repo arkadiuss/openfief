@@ -1280,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-114aa53798ca
+  - type: implements
+    from: SYM-m1-execution-app-control-askedreactivation
+    to: REQ-fiefs-approval-used-once
+    created_at: 2026-12-23T23:43:02.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-854aff94846b
+  - type: covered_by
+    from: SYM-m1-execution-app-control-askedreactivation
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:02.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26cfc176ac69

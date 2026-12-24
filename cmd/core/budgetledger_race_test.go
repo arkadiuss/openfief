@@ -169,7 +169,7 @@ func TestKillRacingReservationsLeavesNoneOpen(t *testing.T) {
 		if n := one[int](t, f, "SELECT count(*) FROM execution.intent WHERE fief_id = $1 AND state <> 'released'", string(fief)); n != 0 {
 			t.Errorf("run %d: %d intents survived the kill", run, n)
 		}
-		noErr(t, "clearing", f.ledger.ClearKill(t.Context(), fiefsapp.Scope{}, ownerApproval))
+		noErr(t, "clearing", f.clear(t, fiefsapp.Scope{}, newApproval()))
 	}
 }
 
@@ -211,7 +211,7 @@ func TestNoFiefEscapesAKill(t *testing.T) {
 		if n := one[int](t, f, "SELECT count(*) FROM fiefs.reservation WHERE released_at IS NULL"); n != 0 {
 			t.Errorf("run %d: %d reservations are open under a kill", run, n)
 		}
-		noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, ownerApproval))
+		noErr(t, "clearing", f.clear(t, scope, newApproval()))
 	}
 }
 
@@ -223,7 +223,7 @@ func (f *ledgerFixture) activateAndSubmit(t *testing.T, id fiefs.ID, approved bo
 	if approved {
 		err = f.fiefs.Activate(t.Context(), id)
 	} else {
-		_, err = f.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: ownerApproval})
+		_, err = f.ledger.Reapprove(t.Context(), id, &fiefs.Reactivation{Account: fiefs.ConnectionTrading, Approval: newApproval()})
 	}
 	if err == nil {
 		_, err = f.ledger.Submit(t.Context(), f.submission(t, id, string(id)+"-buy", execution.SideBuy, 1))

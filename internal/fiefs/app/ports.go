@@ -11,6 +11,7 @@ package app
 import (
 	"context"
 	"errors"
+	"strings"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -34,6 +35,12 @@ var (
 	// ErrStale reports a change computed from a fief that has changed since.
 	// Nothing of it is stored.
 	ErrStale = errors.New("the fief has changed since it was read")
+	// ErrApprovalUsed reports an approval of the owner's that was used for something
+	// else already: each is used once (D-276).
+	ErrApprovalUsed = errors.New("the approval was used already")
+	// ErrSleeveBusy reports a lease that couldn't be compared with the sleeve's cash,
+	// since the sleeve's fiefs kept changing. It may be tried again.
+	ErrSleeveBusy = errors.New("the sleeve's fiefs keep changing")
 	// ErrCorrupt reports stored rows that make no fief, a value out of range or
 	// parts that don't add up to the fief's totals, or that take no more of what
 	// they should. Such a fief reserves nothing.
@@ -111,6 +118,41 @@ type Decision struct {
 	Event      fiefs.Event
 	Approval   fiefs.Approval
 	Connection fiefs.Connection
+	// Asked is what was asked for, as Asked writes it, so that the same change asked
+	// for again on its approval is known from another one.
+	Asked string
+	// Rest is what of a reactivation's top-up stayed in the sleeve.
+	Rest kernel.Money
+}
+
+// Asked returns the settings of a change asked for, as a Decision keeps them.
+func Asked(settings ...string) string { return strings.Join(settings, " ") }
+
+// AskedMoney is an amount for Asked, empty for none.
+func AskedMoney(m kernel.Money) string {
+	if m.IsZero() {
+		return "-"
+	}
+	return m.Amount().String() + m.Currency().String()
+}
+
+// StoredDecision is a decision as the store keeps it.
+type StoredDecision struct {
+	Decision
+
+	Fief fiefs.ID
+}
+
+// Repeats says whether d, of the fief, is the decision stored on its approval, nil
+// when there is none, and fails with ErrApprovalUsed when that is another one.
+func (d *Decision) Repeats(fief fiefs.ID, stored *StoredDecision) (bool, error) {
+	if stored == nil {
+		return false, nil
+	}
+	if stored.Fief != fief || stored.Event != d.Event || stored.Asked != d.Asked {
+		return false, ErrApprovalUsed
+	}
+	return true, nil
 }
 
 // Fill is what booking one fill did, kept under its account and execution ID:
@@ -120,6 +162,8 @@ type Fill struct {
 	ID          fiefs.FillID
 	Reservation fiefs.ReservationID
 	Booking     fiefs.Booking
+	// At is when the broker filled it, which its lot keeps.
+	At time.Time
 }
 
 // Store keeps the fiefs. Every method called with the context InTx hands on
@@ -127,6 +171,9 @@ type Fill struct {
 type Store interface {
 	Kills
 	FlowStore
+	Clock
+	Decisions
+	SleeveLeases
 
 	// InTx runs fn in one database transaction, committed when fn returns nil
 	// and rolled back otherwise.
@@ -138,15 +185,44 @@ type Store interface {
 	// Lock returns the fief as it is and holds it, so nothing else changes it
 	// or reserves from it until the transaction ends.
 	Lock(ctx context.Context, id fiefs.ID) (Record, error)
-	// Save stores a change, or fails with ErrStale.
+	// Save stores a change, or fails with ErrStale, and with ErrApprovalUsed when
+	// its decision's approval has another decision.
 	Save(ctx context.Context, c *Change) error
+}
+
+// SleeveLeases adds up what a sleeve has leased.
+type SleeveLeases interface {
 	// LockSleeve holds the sleeve's leases, so no other approval counts them
 	// until the transaction ends. It is taken before any fief's lock.
 	LockSleeve(ctx context.Context, sleeve SleeveID) error
 	// Leased returns the total of the sleeve's leases in currency c, less that
 	// of the fief except: those of every fief approved and not yet closed or
 	// handed over, a suspended one's among them, since its capital is still out.
-	Leased(ctx context.Context, sleeve SleeveID, c kernel.Currency, except fiefs.ID) (kernel.Money, error)
+	Leased(ctx context.Context, sleeve SleeveID, c kernel.Currency, except fiefs.ID) (Leases, error)
+}
+
+// Clock tells the time.
+type Clock interface {
+	// Now returns the database's time, the one every replica shares.
+	Now(ctx context.Context) (time.Time, error)
+}
+
+// Decisions finds the owner's decisions.
+type Decisions interface {
+	// Decided returns the decision stored on the approval, nil when there is none.
+	Decided(ctx context.Context, by fiefs.Approval) (*StoredDecision, error)
+}
+
+// Leases are the leases of a sleeve at one moment.
+type Leases struct {
+	Total kernel.Money
+	// Changes counts the changes to the sleeve's fiefs so far, any of them.
+	Changes string
+}
+
+// Commitment is what a sleeve has leased and what it has, at one moment.
+type Commitment struct {
+	Leases, Cash kernel.Money
 }
 
 // FlowStore keeps the values of the cash flows, apart from the flows.
@@ -184,8 +260,10 @@ type Event struct {
 	Voiding fiefs.Voiding
 	// Intent is the intent the change is of, if any.
 	Intent string
-	// Scope is the scope of a kill that began to stand or was cleared.
+	// Scope is the scope of a kill that began to stand or was cleared, and Kill that
+	// kill, the newest of those cleared.
 	Scope Scope
+	Kill  KillID
 	// Fill is the execution ID of the fill behind the change, if any.
 	Fill fiefs.FillID
 	// Approval is the owner's approval of the change, if it had one.

@@ -1497,3 +1497,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6a0ccb90bef
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-waiting
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T23:46:14.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2b011d1235c
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-waiting
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:14.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b07b12844c93
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-killclear
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T23:46:51.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9c4568a7da5
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-killclear
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:51.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-106c6aa3a0ec
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-killclear
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:46:51.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c47301aed685

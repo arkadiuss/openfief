@@ -1413,10 +1413,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97e158679b09
-  - type: executable_for
-    from: SYM-m1-cmd-core-budgetledger-voided-test-testupgradekeepsthefiefsstored
-    to: TEST-core-voided-approvals
-    created_at: 2026-12-23T22:08:53.492Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-147fb9730333

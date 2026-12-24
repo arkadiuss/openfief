@@ -1196,3 +1196,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01fa838c6410
+  - type: verified_by
+    from: SCEN-fiefs-approval-used-once
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:32:27.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a942af6ed4da

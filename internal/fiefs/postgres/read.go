@@ -201,6 +201,7 @@ func (r *fiefRow) adds(d *decoder, rec *app.Record) error {
 		return fmt.Errorf("the fief's lots: %w", err)
 	}
 	held := map[ledger.Instrument]kernel.Quantity{}
+	seen := map[ledger.Instrument]bool{}
 	for i := range rec.Lots {
 		held[rec.Lots[i].Instrument] = held[rec.Lots[i].Instrument].Add(rec.Lots[i].Quantity)
 	}
@@ -208,6 +209,12 @@ func (r *fiefRow) adds(d *decoder, rec *app.Record) error {
 		h := &r.holdings[i]
 		in, units := d.instrument(h.ISIN, h.Symbol), d.units(h.Units)
 		if !held[in].Equal(units) || !rec.Fief.Budget.FreeUnits(in).Equal(units.Sub(d.units(h.Reserved))) {
+			return errUnits
+		}
+		seen[in] = true
+	}
+	for in := range held {
+		if !seen[in] {
 			return errUnits
 		}
 	}

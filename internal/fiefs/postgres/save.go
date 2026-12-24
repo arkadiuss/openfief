@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 
@@ -188,22 +189,31 @@ func queueHoldings(b *pgx.Batch, c *app.Change) error {
 	return nil
 }
 
-// queueLots queues the fief's lots, written anew when a fill or a hand-over
-// changed them.
+// queueLots queues the fief's lots when a fill or a hand-over changed them: those
+// that are gone, those left and the one the fill opened, with its time.
 func queueLots(b *pgx.Batch, c *app.Change) error {
 	if c.Fill == nil && c.Next.HandedOverAt.Equal(c.Was.Fief.HandedOverAt) {
 		return nil
 	}
-	b.Queue("DELETE FROM fiefs.lot WHERE fief_id = $1", string(c.Next.ID))
+	left := make([]string, 0, len(c.Lots))
+	for i := range c.Lots {
+		left = append(left, c.Lots[i].Origin.ExternalID)
+	}
+	b.Queue("DELETE FROM fiefs.lot WHERE fief_id = $1 AND execution_id <> ALL($2)", string(c.Next.ID), left)
 	for i := range c.Lots {
 		l := &c.Lots[i]
+		var opened *time.Time
+		if c.Fill != nil && string(c.Fill.ID) == l.Origin.ExternalID {
+			opened = &c.Fill.At
+		}
 		n, err := nums(l.Quantity.Decimal(), l.Cost.Amount())
 		if err != nil {
 			return err
 		}
 		b.Queue(`
-			INSERT INTO fiefs.lot (execution_id, fief_id, isin, symbol, opened, units, cost) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-			l.Origin.ExternalID, string(c.Next.ID), l.Instrument.ISIN.String(), l.Instrument.Symbol, l.Opened.String(), n[0], n[1])
+			INSERT INTO fiefs.lot (execution_id, fief_id, isin, symbol, opened, units, cost, opened_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+			ON CONFLICT (fief_id, execution_id) DO UPDATE SET units = EXCLUDED.units, cost = EXCLUDED.cost`,
+			l.Origin.ExternalID, string(c.Next.ID), l.Instrument.ISIN.String(), l.Instrument.Symbol, l.Opened.String(), n[0], n[1], opened)
 	}
 	return nil
 }
@@ -279,12 +289,43 @@ func queueDecision(b *pgx.Batch, c *app.Change) error {
 		on := c.Decision.Connection == fiefs.ConnectionTrading
 		trading = &on
 	}
+	var rest *string
+	if !c.Decision.Rest.IsZero() {
+		r, err := num(c.Decision.Rest.Amount())
+		if err != nil {
+			return err
+		}
+		rest = &r
+	}
 	b.Queue(`
-		INSERT INTO fiefs.decision (fief_id, event, approval_ref, trading_connection, mode, gains, ceiling, drawdown_limit, lease, decided_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+		INSERT INTO fiefs.decision (
+			fief_id, event, approval_ref, trading_connection, mode, gains, ceiling, drawdown_limit, lease, decided_at, asked, top_up_rest)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
 		string(c.Next.ID), string(c.Decision.Event), string(c.Decision.Approval), trading, string(c.Next.Mode), string(c.Next.Budget.Record().Gains),
-		n.ceiling, n.drawdown, n.lease, c.At)
+		n.ceiling, n.drawdown, n.lease, c.At, c.Decision.Asked, rest)
 	return nil
+}
+
+// Decided reads the decision whose approval is by.
+func (s *Store) Decided(ctx context.Context, by fiefs.Approval) (*app.StoredDecision, error) {
+	out := &app.StoredDecision{Decision: app.Decision{Approval: by}}
+	var rest, currency string
+	err := s.db.QueryRow(ctx, `
+		SELECT d.fief_id, d.event, d.asked, COALESCE(d.top_up_rest, 0)::text, f.currency FROM fiefs.decision d JOIN fiefs.fief f USING (fief_id)
+		WHERE d.approval_ref = $1 AND d.approval_ref <> ''`, string(by)).Scan(&out.Fief, &out.Event, &out.Asked, &rest, &currency)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, nil //nolint:nilnil // the port says nil for none
+	}
+	if err != nil {
+		return nil, fmt.Errorf("reading the decision: %w", err)
+	}
+	d := &decoder{}
+	d.currency = decode(d, currency, kernel.ParseCurrency)
+	out.Rest = d.money(rest)
+	if d.err != nil {
+		return nil, fmt.Errorf("%w: %w", app.ErrCorrupt, d.err)
+	}
+	return out, nil
 }
 
 // queueFill queues the booking of the fill c books, if it books one.
@@ -318,6 +359,8 @@ func (s *Store) send(ctx context.Context, b *pgx.Batch) error {
 	switch {
 	case violates(err, bookingKey):
 		return app.ErrFillElsewhere
+	case violates(err, "decision_approval"):
+		return app.ErrApprovalUsed
 	case violates(err, reservationKey):
 		return fiefs.ErrReservationExists
 	case err != nil:

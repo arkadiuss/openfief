@@ -22,11 +22,17 @@ CREATE TABLE execution.intent (
     route          text NOT NULL CHECK (route IN ('', 'broker', 'by_hand')),
     submitted_at   timestamptz NOT NULL,
     changed_at     timestamptz NOT NULL,
+    -- When the intent is too late to be routed, missing for never, and the fee its agent expected, in its currency, missing
+    -- for the owner's own.
+    expires_at     timestamptz,
+    max_fee        execution.amount,
     CONSTRAINT intent_routed_has_route CHECK (state NOT IN ('rejected', 'reserved', 'awaiting_approval') OR route = ''),
     CONSTRAINT intent_route_named CHECK (state <> 'routed' OR route <> '')
 );
 CREATE INDEX intent_activity ON execution.intent (fief_id, submitted_at);
 CREATE INDEX intent_open ON execution.intent (fief_id) WHERE state IN ('reserved', 'awaiting_approval', 'routed');
+-- Those of every fief that hold a reservation and are no order yet, which a restart looks for.
+CREATE INDEX intent_waiting ON execution.intent (submitted_at) WHERE state IN ('reserved', 'awaiting_approval');
 
 -- The decision on each intent, never changed: what the rules said, and the reservation an allow made. The unique
 -- reservation keeps two intents from sharing one.
@@ -49,7 +55,7 @@ CREATE TABLE execution.policy_decision (
     CONSTRAINT decision_quotes_whole CHECK (num_nulls(band_price, band_currency, band_basis, band_age_days, band_tick) IN (0, 5))
 );
 
--- The rules' second decision, on an intent the owner approved, never changed (D-277): an allow that routed it or the deny
+-- The rules' second decision, on an intent about to be routed, never changed (D-277): an allow that routed it or the deny
 -- that released it. The first one names its reservation.
 CREATE TABLE execution.routing_decision (
     intent_id      text PRIMARY KEY REFERENCES execution.intent (intent_id),
@@ -64,9 +70,14 @@ CREATE TABLE execution.routing_decision (
     band_age_days  integer CHECK (band_age_days >= 0),
     band_tick      numeric,
     decided_at     timestamptz NOT NULL,
+    -- The owner's approval that asked for it, missing for an intent of a fief in autotrade mode.
+    approval_ref   text CHECK (approval_ref <> ''),
     CONSTRAINT routing_deny_names_rule CHECK (outcome <> 'deny' OR cardinality(rules) > 0),
     CONSTRAINT routing_quotes_whole CHECK (num_nulls(band_price, band_currency, band_basis, band_age_days, band_tick) IN (0, 5))
 );
+
+-- An approval is used once (D-276).
+CREATE UNIQUE INDEX routing_decision_approval ON execution.routing_decision (approval_ref);
 
 -- The one order of a routed intent. An order cancelled before the broker accepted it has no broker ID.
 CREATE TABLE execution.broker_order (
@@ -126,14 +137,18 @@ CREATE TABLE execution.fill (
 -- repaired, and is done once it is in fill or has a row with another reason. Its side and instrument are its intent's,
 -- and missing here if that was what couldn't be read.
 --
--- The last three kinds are of a report that doesn't fit: another account than the fief's, an intent there is none of,
+-- Those whose fee is below zero, a rebate, or in another currency, and those with no time, can't be booked by what they say
+-- themselves. How such a fee counts against the lease isn't decided.
+--
+-- The other three kinds are of a report that doesn't fit: another account than the fief's, an intent there is none of,
 -- or an order that can't be the intent's. What the report lacks is empty or missing here. A row of any kind but
 -- outside_fief whose fill is in fill was booked on another report, and is done.
 CREATE TABLE execution.unbooked_fill (
     account_id      text NOT NULL,
     execution_id    text NOT NULL CHECK (execution_id <> ''),
     intent_id       text NOT NULL,
-    why             text NOT NULL CHECK (why IN ('outside_fief', 'unexplained', 'unreadable', 'other_account', 'unknown_intent', 'invalid_order')),
+    why             text NOT NULL CHECK (why IN ('outside_fief', 'unexplained', 'unreadable', 'other_account', 'unknown_intent', 'invalid_order',
+                                              'fee_not_bookable', 'no_time')),
     -- Every kind but one names an intent there is.
     known_intent    text GENERATED ALWAYS AS (CASE WHEN why <> 'unknown_intent' THEN intent_id END) STORED REFERENCES execution.intent (intent_id),
     fief_id         text CHECK (fief_id <> ''),
@@ -143,15 +158,21 @@ CREATE TABLE execution.unbooked_fill (
     symbol          text,
     units           execution.units  NOT NULL CHECK (units > 0),
     price           execution.amount NOT NULL CHECK (price > 0),
-    fee             execution.amount NOT NULL,
+    -- As the broker reported it, a rebate below zero, and in what currency, missing when it named none.
+    fee             numeric NOT NULL CHECK (fee > '-Infinity' AND fee < 'Infinity'),
+    fee_currency    text CHECK (fee_currency ~ '^[A-Z]{3}$'),
     -- The order's quantity and limit price as the report named them: a fill may start the intent's order.
     order_units     execution.units,
     order_limit     execution.amount,
     currency        text NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
-    filled_at       timestamptz NOT NULL,
+    -- Missing when the report has no time, or one of no year there is.
+    filled_at       timestamptz,
     kept_at         timestamptz NOT NULL,
     PRIMARY KEY (account_id, execution_id, intent_id, why),
     CONSTRAINT unbooked_fill_names_fief CHECK (why = 'unknown_intent' OR fief_id IS NOT NULL),
+    CONSTRAINT unbooked_fill_names_time CHECK (why IN ('unknown_intent', 'no_time', 'invalid_order', 'fee_not_bookable') OR filled_at IS NOT NULL),
+    CONSTRAINT unbooked_fill_names_fee CHECK (why IN ('unknown_intent', 'no_time', 'invalid_order', 'fee_not_bookable')
+        OR (fee >= 0 AND fee_currency = currency AND fee_currency IS NOT NULL)),
     CONSTRAINT unbooked_fill_names_order CHECK (why IN ('unknown_intent', 'invalid_order')
         OR (account_id <> '' AND broker_order_id <> '' AND order_units IS NOT NULL AND order_limit IS NOT NULL)),
     CONSTRAINT unbooked_fill_names_instrument CHECK (why NOT IN ('outside_fief', 'unexplained') OR (side IS NOT NULL AND isin IS NOT NULL AND symbol IS NOT NULL))

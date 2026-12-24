@@ -1525,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cfcf71fb2af8
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testholdinggoneisdamage
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:27.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d98f7cbb1952

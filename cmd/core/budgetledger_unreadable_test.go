@@ -110,8 +110,8 @@ func (f *ledgerFixture) openWithOrder(t *testing.T) *execution.Order {
 }
 
 // TestFillIsKeptUntilItsRowsAreRepaired damages in turn each kind of row a fill
-// needs: the fill is kept once with its event, changes nothing else, and is
-// booked once when the rows are repaired, the oldest first (D-247).
+// needs: the fill is kept once with its event, suspends the fief and changes
+// nothing else, and is booked once when the rows are repaired, the oldest first (D-247).
 func TestFillIsKeptUntilItsRowsAreRepaired(t *testing.T) {
 	t.Parallel()
 	for name, tt := range damages() {
@@ -128,6 +128,9 @@ func TestFillIsKeptUntilItsRowsAreRepaired(t *testing.T) {
 			for _, fill := range []*execution.Fill{last, first} {
 				f.wantKept(t, order, fill, tt.intentRead)
 			}
+			if got := one[string](t, f, "SELECT state || ' ' || suspension FROM fiefs.fief"); got != "suspended reconciliation_mismatch" {
+				t.Errorf("a fill that couldn't be booked left the fief %s, want it suspended for the reconciler", got)
+			}
 			if after := f.booked(t); after != before {
 				t.Errorf("fills that couldn't be booked took the books from %s to %s", before, after)
 			}
@@ -140,11 +143,11 @@ func TestFillIsKeptUntilItsRowsAreRepaired(t *testing.T) {
 	}
 }
 
-// booked counts the rows that booking a fill adds.
+// booked counts the rows that booking a fill adds, with what the fiefs use.
 func (f *ledgerFixture) booked(t *testing.T) string {
 	t.Helper()
 	return one[string](t, f, `
-		SELECT concat_ws(' ', (SELECT count(*) FROM fiefs.booking), (SELECT count(*) FROM execution.fill), (SELECT sum(version) FROM fiefs.fief))`)
+		SELECT concat_ws(' ', (SELECT count(*) FROM fiefs.booking), (SELECT count(*) FROM execution.fill), (SELECT sum(cost) + sum(reserved) FROM fiefs.fief))`)
 }
 
 // wantKept reports a fill of buy-1 twice and checks that it is kept once.

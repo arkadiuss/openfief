@@ -1308,27 +1308,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4993ad448db8
-  - type: implements
-    from: SYM-m1-fiefs-postgres-kills-store-setkill
-    to: REQ-fiefs-global-kill-stands
-    created_at: 2026-12-23T17:29:45.983Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5d0f928979d5
-  - type: covered_by
-    from: SYM-m1-fiefs-postgres-kills-store-setkill
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T17:29:46.012Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-403167e46140
-  - type: covered_by
-    from: SYM-m1-fiefs-postgres-kills-store-setkill
-    to: TEST-core-budget-ledger-races
-    created_at: 2026-12-23T17:29:46.040Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-33a26a9aa83c
   - type: specified_by
     from: REQ-execution-corrections
     to: SCEN-execution-corrections
@@ -1357,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-afa4533d9be0
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-stop
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:42:31.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-501c46098295
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-stop
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:31.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-930e26796705

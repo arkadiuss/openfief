@@ -9,6 +9,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
@@ -22,6 +23,9 @@ type refusedFill struct {
 	// routed and has no order yet, or of buy-1, which has one.
 	change func(o *execution.Order, f *execution.Fill)
 	why    executionapp.Why
+	// details are the units, price, fee, its currency and whether the time is the
+	// fixture's, "1 100 1 PLN true" when empty.
+	details string
 	// row is what is stored of it: its intent, fief, account, broker order, the
 	// order's quantity and limit price, and whether its instrument is known.
 	row string
@@ -79,7 +83,31 @@ func refusedFills(t *testing.T) map[string]refusedFill {
 			change: func(o *execution.Order, f *execution.Fill) {
 				o.Limit, f.Price, f.Fee = euros(100), euros(100), euros(1)
 			},
-			why: executionapp.WhyInvalidOrder, row: "buy-2 fief-1 account-1 order-buy-2 1 100 t",
+			why: executionapp.WhyInvalidOrder, row: "buy-2 fief-1 account-1 order-buy-2 1 100 t", details: "1 100 1 EUR true",
+		},
+		"a rebate for a fee": {
+			change: func(_ *execution.Order, f *execution.Fill) { f.Fee = zloty(t, "-0.1") },
+			why:    executionapp.WhyFee, row: "buy-2 fief-1 account-1 order-buy-2 1 100 t", details: "1 100 -0.1 PLN true",
+		},
+		"a fee in another currency": {
+			change: func(_ *execution.Order, f *execution.Fill) { f.Fee = euros(1) },
+			why:    executionapp.WhyFee, row: "buy-2 fief-1 account-1 order-buy-2 1 100 t", details: "1 100 1 EUR true",
+		},
+		"no fee at all": {
+			change: func(_ *execution.Order, f *execution.Fill) { f.Fee = kernel.Money{} },
+			why:    executionapp.WhyFee, row: "buy-2 fief-1 account-1 order-buy-2 1 100 t", details: "1 100 0 - true",
+		},
+		"no time": {
+			change: func(_ *execution.Order, f *execution.Fill) { f.At = time.Time{} },
+			why:    executionapp.WhyNoTime, row: "buy-2 fief-1 account-1 order-buy-2 1 100 t", details: "1 100 1 PLN -",
+		},
+		"a time in no year there is": {
+			change: func(_ *execution.Order, f *execution.Fill) { f.At = time.Date(20000, 1, 1, 0, 0, 0, 0, time.UTC) },
+			why:    executionapp.WhyNoTime, row: "buy-2 fief-1 account-1 order-buy-2 1 100 t", details: "1 100 1 PLN -",
+		},
+		"a rebate and an unknown intent": {
+			intent: "buy-9", change: func(_ *execution.Order, f *execution.Fill) { f.Fee, f.At = zloty(t, "-0.1"), time.Time{} },
+			why: executionapp.WhyUnknownIntent, row: "buy-9 - account-1 order-buy-2 1 100 f", details: "1 100 -0.1 PLN -",
 		},
 	}
 }
@@ -111,8 +139,8 @@ func (r *refusedFill) reportTwice(t *testing.T, f *ledgerFixture, buy2 *executio
 }
 
 // TestRefusedFillIsKeptOnce reports each wrong fill twice, with the fief's rows in
-// order and damaged: it is kept once with its reason and its event, changes
-// nothing else, and doesn't stand in the way of the right report (D-247).
+// order: it is kept once with its reason and its event, suspends the fief whose
+// books miss it, changes nothing else, and doesn't stand in the way of the right report (D-247).
 func TestRefusedFillIsKeptOnce(t *testing.T) {
 	t.Parallel()
 	for name, tt := range refusedFills(t) {
@@ -121,11 +149,18 @@ func TestRefusedFillIsKeptOnce(t *testing.T) {
 			f := newLedgerFixture(t)
 			f.openWithOrder(t)
 			buy2 := f.route(t, "fief-1", "buy-2", execution.SideBuy, 1)
-			before := f.booked(t)
+			before, held := f.booked(t), one[int](t, f, "SELECT count(*) FROM fiefs.reservation WHERE released_at IS NULL")
 			tt.reportTwice(t, f, &buy2)
 			f.wantRefused(t, &tt)
 			if after := f.booked(t); after != before {
 				t.Errorf("a refused fill took the books from %s to %s", before, after)
+			}
+			state := fiefs.StateSuspended
+			if tt.why == executionapp.WhyUnknownIntent {
+				state = fiefs.StateActive
+			}
+			if got := f.get(t, "fief-1").Fief; got.State != state || len(got.Budget.Reservations()) != held {
+				t.Errorf("a refused fill left the fief %s with %d reservations, want it %s with %d", got.State, len(got.Budget.Reservations()), state, held)
 			}
 			got, err := f.ledger.Fill(t.Context(), buy2.ID, orderOf(&buy2), f.fillOf(t, "exec-late", 1))
 			noErr(t, "reporting it right", err)
@@ -142,9 +177,13 @@ func (f *ledgerFixture) wantRefused(t *testing.T, want *refusedFill) {
 	row := one[string](t, f, `
 		SELECT string_agg(concat_ws(' ', why, COALESCE(NULLIF(intent_id, ''), '-'), COALESCE(fief_id, '-'), COALESCE(NULLIF(account_id, ''), '-'),
 			COALESCE(NULLIF(broker_order_id, ''), '-'), COALESCE(trim_scale(order_units)::text, '-'), COALESCE(trim_scale(order_limit)::text, '-'),
-			isin IS NOT NULL AND symbol IS NOT NULL AND side IS NOT NULL, trim_scale(units), trim_scale(price), trim_scale(fee), filled_at = $1), ', ')
+			isin IS NOT NULL AND symbol IS NOT NULL AND side IS NOT NULL, trim_scale(units), trim_scale(price), trim_scale(fee), COALESCE(fee_currency, '-'), COALESCE((filled_at = $1)::text, '-')), ', ')
 		FROM execution.unbooked_fill WHERE execution_id = 'exec-late'`, f.at)
-	if wanted := fmt.Sprintf("%s %s 1 100 1 t", want.why, want.row); row != wanted {
+	details := want.details
+	if details == "" {
+		details = "1 100 1 PLN true"
+	}
+	if wanted := fmt.Sprintf("%s %s %s", want.why, want.row, details); row != wanted {
 		t.Errorf("the fill is kept as %q, want %q", row, wanted)
 	}
 	if n := f.fillEvents(t, "fill."+string(want.why), "exec-late"); n != 1 {
@@ -198,15 +237,10 @@ func TestOnlyWhatIsNoFillFails(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
 	order := f.openWithOrder(t)
-	eur, err := kernel.ParseCurrency("EUR")
-	noErr(t, "the currency", err)
 	for name, change := range map[string]func(*execution.Fill){
-		"no ID":                     func(x *execution.Fill) { x.ID = "" },
-		"no units":                  func(x *execution.Fill) { x.Quantity = quantity(0) },
-		"no price":                  func(x *execution.Fill) { x.Price = zloty(t, "0") },
-		"a negative fee":            func(x *execution.Fill) { x.Fee = zloty(t, "-1") },
-		"a fee in another currency": func(x *execution.Fill) { x.Fee = kernel.NewMoney(kernel.NewDecimal(1, 0), eur) },
-		"no time":                   func(x *execution.Fill) { x.At = time.Time{} },
+		"no ID":    func(x *execution.Fill) { x.ID = "" },
+		"no units": func(x *execution.Fill) { x.Quantity = quantity(0) },
+		"no price": func(x *execution.Fill) { x.Price = zloty(t, "0") },
 	} {
 		for _, id := range []execution.IntentID{"buy-1", "buy-9"} {
 			fill := f.fillOf(t, "exec-late", 1)

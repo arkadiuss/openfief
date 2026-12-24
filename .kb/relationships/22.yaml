@@ -1294,27 +1294,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7284c72cf404
-  - type: implements
-    from: SYM-m1-execution-app-control-budgetledger-kill
-    to: REQ-execution-stop-releases-intents
-    created_at: 2026-12-23T11:13:46.024Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1e7feb889e0e
-  - type: covered_by
-    from: SYM-m1-execution-app-control-budgetledger-kill
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:13:46.053Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5aeaf525f0cb
-  - type: covered_by
-    from: SYM-m1-execution-app-control-budgetledger-kill
-    to: TEST-core-budget-ledger-races
-    created_at: 2026-12-23T11:13:46.088Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-97314795ebbb
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-voided-test-lessee-intent
     to: TEST-core-voided-approvals

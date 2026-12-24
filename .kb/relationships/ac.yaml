@@ -1189,3 +1189,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-efe6165a2765
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-waiting
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T23:45:17.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c38c6291d675
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-waiting
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:45:17.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a6d676ce74f
