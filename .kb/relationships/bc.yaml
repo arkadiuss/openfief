@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28bfef64a0e9
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-placement-idle
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T09:22:44.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6da7193bf26
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-placement-idle
+    to: REQ-execution-routed-orders-wait
+    created_at: 2026-12-24T09:22:44.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40c62bfb8b66

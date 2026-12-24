@@ -89,6 +89,8 @@ type Gateway struct {
 	// has cancelled from the broker's own list until none is left (stopUnstored).
 	mu    sync.Mutex
 	stops map[fiefsapp.Scope]time.Time
+	// wishes are the cancels of single intents that the ledger couldn't store (endWished).
+	wishes map[ending]bool
 }
 
 // GatewayDeps are what a Gateway works with. Its stores join one transaction,
@@ -111,7 +113,7 @@ func NewGateway(d *GatewayDeps, params GatewayParams) (*Gateway, error) {
 	}
 	return &Gateway{
 		ledger: d.Ledger, fiefs: d.Fiefs, intents: d.Intents, store: d.Store, broker: d.Broker, accounts: d.Accounts, outbox: d.Outbox,
-		params: params, now: d.Now, stops: map[fiefsapp.Scope]time.Time{},
+		params: params, now: d.Now, stops: map[fiefsapp.Scope]time.Time{}, wishes: map[ending]bool{},
 	}, nil
 }
 
@@ -127,11 +129,11 @@ func (g *Gateway) Run(ctx context.Context) error {
 // Serve does what there is to do every so often until ctx is done, from as many
 // replicas as there are, and gives what fails to failed, from several goroutines.
 // Cancelling has a loop of its own, so that no placing or comparing that takes
-// long holds up a cancel, and so have what a kill left to cancel, which needs no
-// database, and the kills that aren't finished, which may wait for a fief.
+// long holds up a cancel, and so have what a kill left to cancel and the cancels the
+// ledger couldn't store, which need no database, and the kills that aren't finished, which may wait for a fief.
 func (g *Gateway) Serve(ctx context.Context, every time.Duration, failed func(error)) {
 	var loops sync.WaitGroup
-	for _, do := range []func(context.Context) error{g.stopUnstored, g.CancelOrders, g.ResumeKills, g.work} {
+	for _, do := range []func(context.Context) error{g.stopUnstored, g.endWished, g.CancelOrders, g.ResumeKills, g.work} {
 		loops.Go(func() {
 			tick := time.NewTicker(every)
 			defer tick.Stop()
@@ -160,6 +162,7 @@ type Freshness struct {
 	accounts Accounts
 	store    Comparisons
 	limit    time.Duration
+	patience execution.Patience
 	now      func() time.Time
 }
 
@@ -169,12 +172,13 @@ func NewFreshness(accounts Accounts, store Comparisons, params GatewayParams, no
 	if err := params.check(); err != nil {
 		return nil, err
 	}
-	return &Freshness{accounts: accounts, store: store, limit: params.Stale, now: now}, nil
+	return &Freshness{accounts: accounts, store: store, limit: params.Stale, patience: params.Patience, now: now}, nil
 }
 
 // Reconciled fails with ErrNotReconciled unless the last completed comparison of the
 // fief's account began no longer than GatewayParams.Stale ago, and found nothing of the
-// fief's that differs without an explanation. One that failed since changes nothing: it
+// fief's that differs without an explanation, or by now with none any more
+// (execution.Patience.Explains). One that failed since changes nothing: it
 // says no more than that none was completed. Another fief's difference is that fief's
 // alone. An account with no trading connection has no broker to be compared with, and
 // passes.
@@ -204,7 +208,7 @@ func (f *Freshness) check(last *Comparison, fief fiefs.ID) error {
 	}
 	for i := range last.Findings {
 		d := &last.Findings[i]
-		if d.Fief == fief && (d.Confirmed || !d.Kind.Explained()) {
+		if d.Fief == fief && (d.Confirmed || !f.patience.Explains(d, f.now())) {
 			return fmt.Errorf("%w: the fief's share differs", ErrNotReconciled)
 		}
 	}

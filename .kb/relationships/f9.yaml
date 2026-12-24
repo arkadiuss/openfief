@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99b74c222c1a
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-testorderendsonitsownclock
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T09:53:25.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c8f91a04965

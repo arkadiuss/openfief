@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-25210d4c3df2
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-patience-explains
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-24T09:28:58.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8738abab78ba
+  - type: implements
+    from: SYM-gateway-execution-reconcile-patience-explains
+    to: REQ-execution-needs-fresh-reconciliation
+    created_at: 2026-12-24T09:28:58.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57c504dace4b

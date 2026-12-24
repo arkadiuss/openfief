@@ -54,6 +54,13 @@ type Placement struct {
 	Changed  time.Time
 }
 
+// idle says whether nobody is asking the broker for the order: it has shown that the
+// attempts before made none, and the next has to wait. Such a placement is over as it
+// begins. An attempt that calls the broker never is.
+func (p *Placement) idle() bool {
+	return p.State == PlacementSending && p.Deadline.Equal(p.Began)
+}
+
 // Routed is an intent routed to the broker, with its fief.
 type Routed struct {
 	Intent execution.IntentID

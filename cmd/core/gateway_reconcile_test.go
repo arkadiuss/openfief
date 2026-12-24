@@ -117,6 +117,48 @@ func (f *gatewayFixture) wantAnnouncedOnce(t *testing.T, kind string) {
 	}
 }
 
+// TestGrowingShortageSuspends has the owner sell a unit of the fief's every 20 seconds: the
+// fief is short all the while, so it is suspended as if the shortage had stayed as it was.
+func TestGrowingShortageSuspends(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.holds(t)
+	f.clock.pass(time.Minute) // so that the first comparison is due at once
+	for range 2 {
+		f.wantFief(t, "fief-1", fiefs.StateActive, "")
+		f.ownerTrades(t, execution.SideSell, 1)
+		f.runFor(t, 20*time.Second)
+	}
+	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+}
+
+// TestShortageSuspendsThoughComparisonsFail has every second run fail to reach the broker
+// while a fief is short: the fief is suspended as soon as without that.
+func TestShortageSuspendsThoughComparisonsFail(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.params.Patience.Confirm = 5 * time.Minute
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
+	f.holds(t)
+	f.ownerTrades(t, execution.SideSell, 4)
+	f.clock.pass(time.Minute)
+	f.run(t)
+	f.wantFindings(t, "missing_units fief-1 10/6")
+	for range 15 {
+		f.wantFief(t, "fief-1", fiefs.StateActive, "")
+		f.conn.Disconnect()
+		f.clock.pass(10 * time.Second)
+		if err := f.gateway.Run(t.Context()); !errors.Is(err, brokertest.ErrDisconnected) {
+			t.Errorf("running while disconnected: %v, want ErrDisconnected", err)
+		}
+		f.conn.Reconnect()
+		f.clock.pass(10 * time.Second)
+		f.run(t)
+	}
+	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+}
+
 // TestDifferenceOfAMomentSuspendsNobody has units gone in one comparison and
 // back in the next, twice, as a fill between two readings would.
 func TestDifferenceOfAMomentSuspendsNobody(t *testing.T) {
@@ -189,6 +231,34 @@ func TestLateFillIsExplainedForAWhile(t *testing.T) {
 		f.run(t)
 		f.want(t, "sell-1", "routed committed 4")
 	}
+}
+
+// TestLateFillIsUnexplainedInTheEnd holds a fill back for longer than one may take, while
+// the owner has set that a difference suspends much later: new intents are refused by then,
+// and the fief is still active.
+func TestLateFillIsUnexplainedInTheEnd(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.params.Patience.Confirm = 10 * time.Minute
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
+	f.trading(t, "fief-1")
+	_, err := f.conn.FillLate(f.placed(t, "buy-1", execution.SideBuy, 10), quantity(4))
+	noErr(t, "filling late", err)
+	f.clock.pass(time.Minute)
+	f.run(t)
+	f.wantFindings(t, "unreported_fill fief-1 0/4")
+	f.clock.pass(2*time.Minute - time.Second)
+	f.submit(t, "fief-1", "in time", execution.SideBuy, 1)
+	f.clock.pass(time.Second)
+	if _, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-1", "too late", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
+		t.Errorf("an intent once nothing on its way explains the difference: %v, want ErrUnavailable", err)
+	}
+	f.run(t)
+	f.wantFief(t, "fief-1", fiefs.StateActive, "")
+	f.conn.Release()
+	f.runFor(t, time.Minute)
+	f.submit(t, "fief-1", "after it came", execution.SideBuy, 1)
 }
 
 // TestOverReportedCancelWaitsForTheCorrection has a cancel confirmed with more

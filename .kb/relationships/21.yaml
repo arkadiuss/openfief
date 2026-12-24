@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af9256d59b7f
+  - type: verified_by
+    from: SCEN-execution-lost-end
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-24T09:52:39.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d11ee337e0f1

@@ -5,35 +5,45 @@ firmness: exploratory
 tags:
   - control-plane
   - decision:D-248
-semantic_text: 'A cancel of one intent''s order is sent to the broker while the audit log, the reconciliation or the ledger is unavailable: the order of an intent the ledger can''t read in time is found on the broker''s list by its reference, no other order is cancelled, and the caller is told what failed.'
-rationale: Cancellations still go through when everything else is unavailable (D-248).
+semantic_text: 'A cancel of one intent''s order is sent to the broker while the audit log, the reconciliation or the ledger is unavailable: the order of an intent the ledger can''t read in time is found on the broker''s list by its reference, no other order is cancelled, and the caller is told what failed, and whether the list had no such order; the core goes on with the cancel until the ledger has stored or refused it.'
+rationale: Cancellations still go through when everything else is unavailable (D-248), also for an order that reaches the broker later.
 origin:
   kind: agent
-  ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
-  recorded_at: '2026-12-24T08:18:59.214Z'
+  ref: Coordinator session's brief for the order gateway, sixth round, after the fifth review and D-293, 2026-12-24
+  recorded_at: '2026-12-24T09:13:04.234Z'
 semantic_inventory:
-  - claim_key: CLAIM-1E38F7611DB566C9
-    claim_text: 'A cancel of one intent''s order is sent to the broker while the audit log, the reconciliation or the ledger is unavailable: the order of an intent the ledger can''t read in time is found on the broker''s list by its reference, no other order is cancelled, and the caller is told what failed'
+  - claim_key: CLAIM-D29F3819DB424BEA
+    claim_text: 'A cancel of one intent''s order is sent to the broker while the audit log, the reconciliation or the ledger is unavailable: the order of an intent the ledger can''t read in time is found on the broker''s list by its reference, no other order is cancelled, and the caller is told what failed, and whether the list had no such order'
     role: normative
     status: ontology_gap
     span:
       start: 0
-      end: 287
+      end: 327
+    subjects:
+      - execution.cancel_delivery
+  - claim_key: CLAIM-A351D10D47825A6E
+    claim_text: the core goes on with the cancel until the ledger has stored or refused it
+    role: descriptive
+    status: missing
+    span:
+      start: 329
+      end: 403
     subjects:
       - execution.cancel_delivery
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: c04e3d3850194406c54d5664fb2d12f659746b7548b4111324fc96603246f0e2
+semantic_source_hash: c3bba9e35d9d704e42e5c712618675eeaa14bfda3b074a869577ccff23aa69b8
 logic_claims:
-  - CLAIM-1E38F7611DB566C9
+  - CLAIM-D29F3819DB424BEA
+  - CLAIM-A351D10D47825A6E
 id: REQ-execution-every-cancel-goes-out
 type: req
 ---
-A cancel of one intent's order is sent to the broker while the audit log, the reconciliation or the ledger is unavailable: the order of an intent the ledger can't read in time is found on the broker's list by its reference, no other order is cancelled, and the caller is told what failed.
+A cancel of one intent's order is sent to the broker while the audit log, the reconciliation or the ledger is unavailable: the order of an intent the ledger can't read in time is found on the broker's list by its reference, no other order is cancelled, and the caller is told what failed, and whether the list had no such order; the core goes on with the cancel until the ledger has stored or refused it.
 
 ## Context
 
-Cancellations still go through when everything else is unavailable (D-248).
+Cancellations still go through when everything else is unavailable (D-248), also for an order that reaches the broker later.
 
 ## Source
 

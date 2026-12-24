@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a241c13c296e
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testgrowingshortagesuspends
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-24T08:55:28.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1761d089ec1b

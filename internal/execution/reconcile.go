@@ -115,7 +115,8 @@ const (
 	DiffUnreportedFill DifferenceKind = "unreported_fill"
 	// DiffMissingFill: a cancel confirmed more units filled than were reported.
 	DiffMissingFill DifferenceKind = "missing_fill"
-	// DiffUnreportedEnd: the broker is done with an order that is open here.
+	// DiffUnreportedEnd: the broker is done with an order that is open here. It is found
+	// besides an unreported fill of the same order.
 	DiffUnreportedEnd DifferenceKind = "unreported_end"
 	// DiffOverbooked: more of an order is booked than the broker says it filled.
 	DiffOverbooked DifferenceKind = "overbooked"
@@ -165,18 +166,23 @@ type Difference struct {
 	Broker     kernel.Decimal
 }
 
-// key names the difference from one comparison to the next. The number in it is
-// what stays the same while nothing happens and changes with any progress: what
-// is booked of an order, and how much is missing of the account. So a
-// difference that two moments of a busy account happen to show is two, and only
-// one that stays put is the same one.
+// key names the difference from one comparison to the next. What is booked of an
+// order is in it, so that a difference in one that goes on is another. A fill that was
+// never reported is the same one before and after the order ended. An order's end that
+// wasn't stays the same whatever is booked meanwhile: the broker is done with it. How much is
+// missing of the account isn't: a fief that lacks something is short for as long as
+// it lacks any of it, whether that grows or shrinks meanwhile. A shortage that goes
+// away for one comparison starts anew.
 func (d *Difference) key() string {
-	n := d.Ledger
-	if d.Kind == DiffMissingUnits || d.Kind == DiffMissingCash {
-		n = d.Ledger.Sub(d.Broker)
+	kind, booked := d.Kind, d.Ledger.String()
+	if kind == DiffMissingUnits || kind == DiffMissingCash || kind == DiffUnreportedEnd {
+		booked = ""
+	}
+	if kind == DiffMissingFill {
+		kind = DiffUnreportedFill
 	}
 	return strings.Join([]string{
-		string(d.Kind), string(d.Fief), string(d.Intent), string(d.Ref), d.Instrument.String(), d.Currency.String(), n.String(),
+		string(kind), string(d.Fief), string(d.Intent), string(d.Ref), d.Instrument.String(), d.Currency.String(), booked,
 	}, "\x00")
 }
 
@@ -199,6 +205,9 @@ func Compare(b *Books, f *Figures) []Difference {
 		s := &b.Sent[i]
 		found := reported[s.Ref]
 		if d, differs := s.compare(found); differs {
+			out = append(out, d)
+		}
+		if d, ended := s.compareEnd(found); ended {
 			out = append(out, d)
 		}
 		unbooked[s.Instrument] = unbooked[s.Instrument].Add(s.unsure(found))
@@ -253,7 +262,8 @@ func (s *Sent) Matches(found []ReportedOrder) bool {
 
 // StillAbout returns the findings of a comparison that began at then which still say
 // something of the orders as they are: not those of an order that something happened to
-// since, such as another attempt to place it. clocks is how far the clocks that dated
+// since, such as another attempt to place it. What wasn't reported of an order the broker
+// has is still about it, unless more is booked by now (key). clocks is how far the clocks that dated
 // the two may differ.
 func (b *Books) StillAbout(findings []Finding, then time.Time, clocks time.Duration) []Finding {
 	changed := map[ClientRef]bool{}
@@ -263,7 +273,7 @@ func (b *Books) StillAbout(findings []Finding, then time.Time, clocks time.Durat
 	}
 	var out []Finding
 	for i := range findings {
-		if ref := findings[i].Ref; ref == "" || !changed[ref] {
+		if ref := findings[i].Ref; ref == "" || !changed[ref] || findings[i].Kind.Explained() {
 			out = append(out, findings[i])
 		}
 	}
@@ -332,10 +342,20 @@ func (s *Sent) compareFilled(o *ReportedOrder) DifferenceKind {
 		return DiffOverbooked
 	case s.Pending.Sign() > 0:
 		return DiffMissingFill
-	case s.Open && o.State != ReportedOpen:
-		return DiffUnreportedEnd
 	}
 	return ""
+}
+
+// compareEnd returns that the broker is done with an order that is open here, if it is, as
+// long as nothing else but its fills differs.
+func (s *Sent) compareEnd(found []*ReportedOrder) (Difference, bool) {
+	if !s.Open || len(found) != 1 || found[0].State == ReportedOpen {
+		return Difference{}, false
+	}
+	d, differs := s.compare(found)
+	ended := !differs || d.Kind == DiffUnreportedFill
+	d.Kind = DiffUnreportedEnd
+	return d, ended
 }
 
 // unsure returns how many of the units the ledger has may rightly be missing
@@ -414,27 +434,45 @@ func instruments(units map[ledger.Instrument]kernel.Quantity) []ledger.Instrumen
 	return out
 }
 
-// Patience is how long a difference has to stay as it is before it counts: one
+// Patience is how long a difference has to stay (Finding.Since) before it counts: one
 // nothing explains for Confirm, and one that something on its way explains for
 // InFlight, if that is longer. So the owner sets the one (D-247) whatever the install
-// has set for the other.
+// has set for the other. An order's end that wasn't reported is no reason to suspend: the
+// gateway ends the order itself after InFlight (Ends). So it counts only when it is still
+// there as long after that as a difference has to stay.
 type Patience struct {
 	Confirm  time.Duration
 	InFlight time.Duration
 }
 
-// Counts says whether the finding, which is still as it was since Finding.Since, has
-// stayed for long enough at the time at.
+// Counts says whether the finding, which has been there since Finding.Since, has stayed
+// for long enough at the time at.
 func (p Patience) Counts(f *Finding, at time.Time) bool {
 	wait := p.Confirm
 	if f.Kind.Explained() {
 		wait = max(p.Confirm, p.InFlight)
 	}
+	if f.Kind == DiffUnreportedEnd {
+		wait += p.InFlight
+	}
 	return at.Sub(f.Since) >= wait
 }
 
-// Finding is a difference a comparison found: since when it has been there
-// unchanged, and whether it is confirmed, which suspends its fief.
+// Ends says whether the broker's list has by the time at shown an order finished for so
+// long that the event which says so is lost: the order is then ended from the list.
+func (p Patience) Ends(f *Finding, at time.Time) bool {
+	return f.Kind == DiffUnreportedEnd && at.Sub(f.Since) >= p.InFlight
+}
+
+// Explains says whether something on its way may still explain the finding at the time at:
+// it is of such a kind and hasn't been there for InFlight. After that it is a difference
+// like any other.
+func (p Patience) Explains(f *Finding, at time.Time) bool {
+	return f.Kind.Explained() && at.Sub(f.Since) < p.InFlight
+}
+
+// Finding is a difference a comparison found: since when it has been there (key), and
+// whether it is confirmed, which suspends its fief.
 type Finding struct {
 	Difference
 

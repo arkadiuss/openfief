@@ -36,6 +36,9 @@ var (
 	// ErrOwnersSale reports an agent's withdrawal of an intent that isn't an agent's: an
 	// order of the owner's sell-all (OriginSellAll).
 	ErrOwnersSale = errors.New("the intent is the owner's own sale")
+	// ErrOrderNotListed reports a cancel that the ledger can't say the order of, while
+	// the broker lists none of the intent's: it may have one later (Gateway.Cancel).
+	ErrOrderNotListed = errors.New("the broker lists no order of the intent yet")
 	// ErrNotOwnersSale reports a cancel of a sale of the owner's that names an agent's
 	// order (Gateway.CancelSale).
 	ErrNotOwnersSale = errors.New("the order is no sale of the owner's")

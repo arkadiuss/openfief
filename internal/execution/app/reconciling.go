@@ -103,10 +103,11 @@ func (g *Gateway) ReconcileAccount(ctx context.Context, account ledger.AccountID
 	if c.Failed != "" && c.Failed == latest.Last.Failed {
 		return c, cause
 	}
-	if err := g.keep(ctx, &c, latest.Last.ID, latest.Complete.Findings); err != nil || cause != nil || c.ID == 0 {
+	if err = g.keep(ctx, &c, latest.Last.ID, latest.Complete.Findings); err != nil || cause != nil || c.ID == 0 {
 		return c, errors.Join(cause, err)
 	}
-	return c, errors.Join(g.suspend(ctx, c.Findings), g.endOrders(ctx, account, books, figures, c.Findings), g.match(ctx, books, figures, c.Started))
+	err = errors.Join(g.suspend(ctx, c.Findings), g.endOrders(ctx, books, figures, &c), g.match(ctx, books, figures, c.Started))
+	return c, err
 }
 
 // bothSides returns what the ledger and the broker have of the comparison's
@@ -126,39 +127,41 @@ func (g *Gateway) bothSides(ctx context.Context, c *Comparison) (*execution.Book
 }
 
 // unseen returns how much of the time from the latest complete comparison until
-// now nobody could compare the account: nearly all of it when one failed since, or
-// when none was made though one was due.
+// now nobody could compare the account: nearly all of it when that is longer than the
+// schedule leaves between two, whether some failed since or none was made. One that
+// failed in between takes nothing away while the next came in time.
 func (g *Gateway) unseen(latest *Latest, now time.Time) time.Duration {
 	since := now.Sub(latest.Complete.Started)
-	if latest.Last.Failed == "" && since <= g.params.Every+g.params.CallTimeout {
+	if since <= g.params.Every+g.params.CallTimeout {
 		return 0
 	}
 	return max(0, since-g.params.CallTimeout)
 }
 
-// endOrders ends the orders that are open here though the broker's list has shown
-// for as long as patience allows that it is done with them: the event that says so
-// is lost. The list is taken as the broker's confirmation of a cancel, so what it
-// says is filled and wasn't reported stays reserved, for its fills or for the owner
-// to settle (BudgetLedger.SettleAtBooked).
-func (g *Gateway) endOrders(
-	ctx context.Context, account ledger.AccountID, books *execution.Books, figures *execution.Figures, findings []execution.Finding,
-) error {
-	confirmed := map[execution.ClientRef]bool{}
-	for i := range findings {
-		confirmed[findings[i].Ref] = findings[i].Confirmed && findings[i].Kind.Explained()
+// endOrders ends the orders that are open here though the broker's list has shown for
+// longer than an event takes that it is done with them: the one that says so is lost
+// (execution.Patience.Ends). The list is taken as the broker's confirmation of a cancel, so
+// what it says is filled and wasn't reported stays reserved, for its fills or for the owner
+// to settle (BudgetLedger.SettleAtBooked), and suspends the fief when it stays away. With
+// nothing missing the rest of the money is free, and the fief goes on.
+func (g *Gateway) endOrders(ctx context.Context, books *execution.Books, figures *execution.Figures, c *Comparison) error {
+	lost := map[execution.ClientRef]bool{}
+	for i := range c.Findings {
+		if f := &c.Findings[i]; g.params.Patience.Ends(f, c.Started) {
+			lost[f.Ref] = true
+		}
 	}
 	var over []BrokerEvent
 	for i := range books.Sent {
 		s := &books.Sent[i]
-		if o := doneIn(figures, s.Ref); o != nil && s.Open && s.Intent != "" && confirmed[s.Ref] {
+		if o := doneIn(figures, s.Ref); o != nil && s.Open && s.Intent != "" && lost[s.Ref] {
 			over = append(over, *doneWith(s, o))
 		}
 	}
 	if len(over) == 0 {
 		return nil
 	}
-	if err := g.store.Receive(ctx, account, &Reading{Events: over}, g.now().UTC()); err != nil {
+	if err := g.store.Receive(ctx, c.Account, &Reading{Events: over}, g.now().UTC()); err != nil {
 		return fmt.Errorf("storing the end of an order: %w", err)
 	}
 	return g.book(ctx)
@@ -350,7 +353,7 @@ func (g *Gateway) sent(ctx context.Context, pl *Placement, at time.Time) (execut
 	s := execution.Sent{
 		Ref: pl.Ref, Intent: pl.Intent, Fief: pl.Fief, Instrument: p.Intent.Instrument, Side: p.Intent.Side,
 		Quantity: p.Intent.Quantity, Limit: p.Intent.Limit, Open: p.Order == nil && p.Intent.State == execution.StateRouted,
-		Sending: pl.State == PlacementSending && at.Before(g.givesUp(pl)), Changed: pl.Changed, Recent: at.Before(pl.Changed.Add(g.params.Lag)),
+		Sending: pl.idle() || (pl.State == PlacementSending && at.Before(g.givesUp(pl))), Changed: pl.Changed, Recent: at.Before(pl.Changed.Add(g.params.Lag)),
 	}
 	if o := p.Order; o != nil {
 		s.Open, s.Filled, s.Pending, s.Settled = !o.Confirmed(), o.Filled(), o.Pending(), o.Settled

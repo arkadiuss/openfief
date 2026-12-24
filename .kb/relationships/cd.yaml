@@ -1525,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f7a76f56c35
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-endorders
+    to: REQ-execution-lost-end
+    created_at: 2026-12-24T09:52:49.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fee50720b68

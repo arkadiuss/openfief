@@ -251,13 +251,16 @@ func (g *Gateway) Revoke(ctx context.Context, fief fiefs.ID, ownerSession fiefsa
 //
 // It goes out whatever is unavailable, as Cancel does.
 func (g *Gateway) CancelSale(ctx context.Context, s *OpenSale) error {
-	if s.Intent != "" {
-		return g.end(ctx, &ending{fief: s.Fief, intent: s.Intent, event: execution.EventCancel, sale: true})
-	}
-	if !s.Ref.OwnersSale() {
+	e := &ending{event: execution.EventCancel, sale: true}
+	switch {
+	case s.Intent != "":
+		e.fief, e.intent = s.Fief, s.Intent
+	case s.Ref.OwnersSale():
+		e.order = OrderKey{Account: s.Account, Ref: s.Ref}
+	default:
 		return fmt.Errorf("cancelling an order: %w", ErrNotOwnersSale)
 	}
-	return errors.Join(g.stopAll(ctx, []OrderKey{{Account: s.Account, Ref: s.Ref}}, execution.EventCancel), g.book(ctx))
+	return g.end(ctx, e)
 }
 
 // Cancel ends one intent before it is filled, at its expiry (EventExpire) or since the
@@ -274,7 +277,10 @@ func (g *Gateway) CancelSale(ctx context.Context, s *OpenSale) error {
 //
 // A cancel goes out whatever is unavailable (D-248): the order of an intent that the
 // ledger can't read, or takes too long to, is cancelled by the broker's own list. The
-// error then says what failed, and nothing asks again until the caller does.
+// error then says what failed, and is ErrOrderNotListed too when that list has no order of
+// the intent: one may still be on its way. Run asks again in either case until the ledger
+// has answered and the cancel is stored. Until then only this process knows of it, so one
+// that ends before loses it.
 func (g *Gateway) Cancel(ctx context.Context, fief fiefs.ID, id execution.IntentID, event execution.Event) error {
 	if event != execution.EventCancel && event != execution.EventExpire {
 		return fmt.Errorf("cancelling an order: %w", &execution.OrderTransitionError{Event: event})
@@ -283,33 +289,93 @@ func (g *Gateway) Cancel(ctx context.Context, fief fiefs.ID, id execution.Intent
 }
 
 // ending is one intent to be ended before it is filled: of the fief, on event, and
-// whether the owner ends it as a sale of theirs.
+// whether the owner ends it as a sale of theirs. A sale that only the broker listed is
+// named by its order alone.
 type ending struct {
 	fief   fiefs.ID
 	intent execution.IntentID
+	order  OrderKey
 	event  execution.Event
 	sale   bool
 }
 
-// end does what Cancel and CancelSale do.
+// end does what Cancel and CancelSale do, and keeps what isn't done for Run to go on with
+// (endWished).
 func (g *Gateway) end(ctx context.Context, e *ending) error {
+	read, err := g.tryEnd(ctx, e)
+	g.keepWish(e, err != nil && !refusesEnd(err))
+	if err != nil {
+		err = fmt.Errorf("cancelling an order: %w", err)
+	}
+	if !read {
+		return err
+	}
+	return errors.Join(err, g.book(ctx))
+}
+
+// tryEnd ends the intent, and says whether the ledger answered, so that there is a point
+// in booking what came of it.
+func (g *Gateway) tryEnd(ctx context.Context, e *ending) (bool, error) {
+	if e.intent == "" {
+		stored, asked := g.request(ctx, []OrderKey{e.order}, e.event), g.cancelAll(ctx, []OrderKey{e.order})
+		return stored == nil, errors.Join(stored, asked)
+	}
 	p, err := g.known(ctx, e.intent)
 	if err != nil && !errors.Is(err, ErrUnknownIntent) {
-		_, listed := g.cancelOpen(ctx, e.event, func(o *execution.ReportedOrder) bool {
-			return o.Ref.OfIntent(e.fief, e.intent) && o.Ref.OwnersSale() == e.sale
-		})
-		return errors.Join(fmt.Errorf("cancelling an order: %w", err), listed)
+		return false, errors.Join(err, g.endListed(ctx, e))
 	}
 	if err == nil {
 		err = e.check(&p)
 	}
 	if err != nil {
-		return fmt.Errorf("cancelling an order: %w", err)
+		return true, err
 	}
-	if p.over() {
-		return nil
+	if !p.over() {
+		err = g.stopIntent(ctx, e.intent, e.event)
 	}
-	return errors.Join(g.stopIntent(ctx, e.intent, e.event), g.book(ctx))
+	return true, err
+}
+
+// endListed cancels the intent's order by the broker's list, or fails with
+// ErrOrderNotListed when that has none.
+func (g *Gateway) endListed(ctx context.Context, e *ending) error {
+	found, err := g.cancelOpen(ctx, e.event, func(o *execution.ReportedOrder) bool {
+		return o.Ref.OfIntent(e.fief, e.intent) && o.Ref.OwnersSale() == e.sale
+	})
+	if err == nil && found == 0 {
+		return ErrOrderNotListed
+	}
+	return err
+}
+
+// refusesEnd says whether err is the ledger's no to a cancel, which asking again
+// doesn't change.
+func refusesEnd(err error) bool {
+	for _, no := range []error{ErrUnknownIntent, ErrOwnersSale, ErrNotOwnersSale, ErrNoConnection, execution.ErrTransition} {
+		if errors.Is(err, no) {
+			return true
+		}
+	}
+	return false
+}
+
+// keepWish keeps the cancel for endWished, or forgets it.
+func (g *Gateway) keepWish(e *ending, keep bool) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if keep {
+		g.wishes[*e] = true
+		return
+	}
+	delete(g.wishes, *e)
+}
+
+// endWished goes on with the cancels that the ledger couldn't store, each by itself.
+func (g *Gateway) endWished(ctx context.Context) error {
+	g.mu.Lock()
+	wishes := slices.Collect(maps.Keys(g.wishes))
+	g.mu.Unlock()
+	return each(wishes, func(e ending) error { return g.end(ctx, &e) })
 }
 
 // known returns the intent, once the ledger could read both it and what became of its
@@ -351,11 +417,13 @@ func (p *Placed) over() bool {
 
 // CancelOrders cancels what is to be cancelled and the broker isn't done with:
 // what was asked for before, the orders of every fief that is halted, whatever
-// halted it, and those of a kill that couldn't be stored. None of the three waits
-// for another, nor one account for another. The owner's sales are left alone.
+// halted it, and those of a kill or of a cancel that couldn't be stored. None of these
+// waits for another, nor one account for another. The owner's sales are left alone, but
+// for those the owner cancels.
 func (g *Gateway) CancelOrders(ctx context.Context) error {
 	return together(
 		func() error { return g.stopUnstored(ctx) },
+		func() error { return g.endWished(ctx) },
 		func() error { return g.stopHalted(ctx) },
 		func() error {
 			asked, err := g.store.Asked(ctx)

@@ -17,7 +17,9 @@ import (
 // PlaceOrders places the order of every routed intent that has none, each once.
 // Every account's are placed on their own, oldest first, and none is begun later
 // than one call may take: the next run goes on with what is left. So a broker
-// that hangs holds up neither the other accounts nor the rest of a run for long.
+// that hangs holds up neither the other accounts nor the rest of a run for long. The audit
+// log is asked once, before any is begun, so that one that hangs doesn't keep the orders
+// behind the first from expiring.
 func (g *Gateway) PlaceOrders(ctx context.Context) error {
 	routed, err := g.store.Unplaced(ctx)
 	if err != nil {
@@ -33,6 +35,10 @@ func (g *Gateway) PlaceOrders(ctx context.Context) error {
 		}
 		on[account] = append(on[account], r.Intent)
 	}
+	if len(on) == 0 {
+		return errors.Join(failed...)
+	}
+	log := g.auditLog(ctx)
 	starts, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
 	failed = append(failed, all(slices.Collect(maps.Values(on)), func(ids []execution.IntentID) error {
@@ -41,7 +47,7 @@ func (g *Gateway) PlaceOrders(ctx context.Context) error {
 			if starts.Err() != nil {
 				break
 			}
-			if err := g.Place(ctx, id); err != nil {
+			if err := g.placeWith(ctx, id, log); err != nil {
 				bad = append(bad, fmt.Errorf("placing the order of intent %q: %w", id, err))
 			}
 		}
@@ -82,9 +88,14 @@ type attempt struct {
 // An attempt without an answer isn't repeated until the broker has shown that it
 // made no order (settled).
 func (g *Gateway) Place(ctx context.Context, id execution.IntentID) error {
+	return g.placeWith(ctx, id, g.auditLog(ctx))
+}
+
+// placeWith does what Place does, log being what the audit log said (auditLog).
+func (g *Gateway) placeWith(ctx context.Context, id execution.IntentID, log error) error {
 	was, err := g.store.Placement(ctx, id)
 	if errors.Is(err, ErrNoPlacement) {
-		return g.placeAfter(ctx, id, 0)
+		return g.placeAfter(ctx, id, 0, log)
 	}
 	if err != nil {
 		return fmt.Errorf("reading the placement: %w", err)
@@ -92,18 +103,20 @@ func (g *Gateway) Place(ctx context.Context, id execution.IntentID) error {
 	if was.State != PlacementSending {
 		return nil
 	}
-	if settled, err := g.settled(ctx, &was); settled || err != nil {
-		return errors.Join(err, g.book(ctx))
+	if !was.idle() {
+		if settled, err := g.settled(ctx, &was); settled || err != nil {
+			return errors.Join(err, g.book(ctx))
+		}
 	}
-	return g.placeAfter(ctx, id, was.Attempt)
+	return g.placeAfter(ctx, id, was.Attempt, log)
 }
 
 // placeAfter makes the attempt that follows the one numbered after, zero for none.
-func (g *Gateway) placeAfter(ctx context.Context, id execution.IntentID, after int) error {
+func (g *Gateway) placeAfter(ctx context.Context, id execution.IntentID, after int, log error) error {
 	ends := g.now().Add(g.params.CallTimeout)
 	call, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
-	a, err := g.claim(ctx, id, after, ends)
+	a, err := g.claim(ctx, id, after, ends, log)
 	if errors.Is(err, ErrReferenceTaken) {
 		return g.giveUp(ctx, id)
 	}
@@ -221,7 +234,7 @@ func (g *Gateway) giveUp(ctx context.Context, id execution.IntentID) error {
 }
 
 // goes says whether to call the broker, as things are just before. An order that
-// was stopped is withdrawn, and one held waits for the next attempt.
+// was stopped is withdrawn.
 func (g *Gateway) goes(ctx context.Context, a *attempt) (bool, error) {
 	stopped, err := g.stoppedNow(ctx, a)
 	if err != nil {
@@ -229,9 +242,6 @@ func (g *Gateway) goes(ctx context.Context, a *attempt) (bool, error) {
 	}
 	if stopped {
 		return false, g.withdraw(ctx, a)
-	}
-	if a.held != nil {
-		return false, reported(a.held)
 	}
 	return g.stillMine(ctx, a)
 }
@@ -284,13 +294,13 @@ func (g *Gateway) answered(ctx context.Context, p *Placement, state PlacementSta
 // claim stores the next attempt at placing the intent's order, after the one
 // numbered after, zero for none, which ends at ends. It returns nil when there is
 // nothing to place now.
-func (g *Gateway) claim(ctx context.Context, id execution.IntentID, after int, ends time.Time) (*attempt, error) {
+func (g *Gateway) claim(ctx context.Context, id execution.IntentID, after int, ends time.Time, log error) (*attempt, error) {
 	p, err := g.intents.Intent(ctx, id)
 	if err != nil {
 		return nil, fmt.Errorf("reading the intent: %w", err)
 	}
 	fief := p.Intent.Fief
-	held := g.held(ctx, &p.Intent)
+	held := g.held(ctx, &p.Intent, log)
 	account, err := g.accounts.Account(ctx, fief)
 	if err != nil {
 		return nil, fmt.Errorf("finding the fief's account: %w", err)
@@ -386,7 +396,9 @@ func (g *Gateway) expire(ctx context.Context, a *attempt) error {
 }
 
 // beginNext stores an attempt after the first, if the placement is still at the
-// one before it.
+// one before it. While the order is held it makes none, and stores only that the one before
+// made no order: the broker may have forgotten by the time the order can go out, and would
+// then no longer say so (Placement.idle).
 func (g *Gateway) beginNext(ctx context.Context, a *attempt) (bool, error) {
 	was, err := g.store.Placement(ctx, a.Intent)
 	if err != nil {
@@ -395,12 +407,34 @@ func (g *Gateway) beginNext(ctx context.Context, a *attempt) (bool, error) {
 	if was.Attempt != a.Attempt-1 {
 		return false, nil
 	}
-	mine, err := g.store.Retry(ctx, &was, a.Deadline, a.Began)
+	a.stopped, a.Account = a.stopped || a.intent.State != execution.StateRouted, was.Account
+	waits, err := g.waits(ctx, a, &was)
+	if err != nil || (waits && was.idle()) {
+		return false, err
+	}
+	ends := a.Deadline
+	if waits {
+		ends = a.Began
+	}
+	mine, err := g.store.Retry(ctx, &was, ends, a.Began)
 	if err != nil {
 		return false, fmt.Errorf("taking the attempt over: %w", err)
 	}
-	a.stopped, a.Account = a.stopped || a.intent.State != execution.StateRouted, was.Account
-	return mine, nil
+	return mine && !waits, nil
+}
+
+// waits says whether the attempt a after was has to wait: it is held, and nothing ends the
+// order meanwhile, as a cancel asked for does.
+func (g *Gateway) waits(ctx context.Context, a *attempt, was *Placement) (bool, error) {
+	if a.held == nil || a.stopped {
+		return false, nil
+	}
+	event, err := g.store.Requested(ctx, was.order())
+	if err != nil {
+		return false, fmt.Errorf("looking for a cancel: %w", err)
+	}
+	a.stopped = event != ""
+	return !a.stopped, nil
 }
 
 // refOf is the client reference of the order of the intent i, of the fief of rec.
@@ -428,21 +462,29 @@ func (g *Gateway) beginFirst(ctx context.Context, a *attempt) (bool, error) {
 }
 
 // held returns why the order has to wait, nil when it doesn't. Every order waits while the
-// audit log can take no entry of it, as it does while the ledger can't store the attempt.
+// audit log can take no entry of it, which log says (auditLog), as it does while the ledger can't store the attempt.
 // An agent's waits as well while its fief's account isn't reconciled: the intent was
 // routed, and what it was checked against may not hold any more (D-248). The owner's own
 // sale doesn't: it only sheds risk. A cancel waits for none of this.
-func (g *Gateway) held(ctx context.Context, i *execution.Intent) error {
+func (g *Gateway) held(ctx context.Context, i *execution.Intent, log error) error {
+	if log != nil || i.Origin == execution.OriginSellAll {
+		return log
+	}
+	ctx, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
+	defer cancel()
+	if err := g.ledger.sources.Reconciled(ctx, i.Fief); err != nil {
+		return fmt.Errorf("%w: the reconciliation: %w", ErrUnavailable, err)
+	}
+	return nil
+}
+
+// auditLog returns why the audit log can take no entry, nil when it can. One that doesn't
+// answer within a call's time can't.
+func (g *Gateway) auditLog(ctx context.Context) error {
 	ctx, cancel := context.WithTimeout(ctx, g.params.CallTimeout)
 	defer cancel()
 	if err := g.ledger.sources.AuditLog(ctx); err != nil {
 		return fmt.Errorf("%w: the audit log: %w", ErrUnavailable, err)
-	}
-	if i.Origin == execution.OriginSellAll {
-		return nil
-	}
-	if err := g.ledger.sources.Reconciled(ctx, i.Fief); err != nil {
-		return fmt.Errorf("%w: the reconciliation: %w", ErrUnavailable, err)
 	}
 	return nil
 }

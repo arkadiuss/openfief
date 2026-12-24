@@ -1063,3 +1063,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be31536154c7
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-unseen
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-24T09:06:11.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56fc31b3c39f
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-refusesend
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T09:13:41.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a9d18ee1c6d
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-refusesend
+    to: REQ-execution-every-cancel-goes-out
+    created_at: 2026-12-24T09:13:41.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70b2181fe8a5

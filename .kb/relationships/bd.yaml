@@ -1350,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-762bb6deaddb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testshortagesuspendsthoughcomparisonsfail
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-24T09:06:17.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c6806e84a27
