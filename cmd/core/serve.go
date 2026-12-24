@@ -245,7 +245,8 @@ func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.
 }
 
 // openPools opens the core's pool over dsn, and the owner's side's own, which it sets
-// in auth, and returns the core's and what closes both.
+// in auth, and returns the core's and what closes both. It fails when kinds of
+// approval are configured on a database too old for them.
 func openPools(ctx context.Context, dsn string, auth *authConfig) (*pgxpool.Pool, func(), error) {
 	pool, err := newPool(ctx, dsn)
 	if err != nil {
@@ -256,8 +257,13 @@ func openPools(ctx context.Context, dsn string, auth *authConfig) (*pgxpool.Pool
 		pool.Close()
 		return nil, nil, err
 	}
+	closeBoth := func() { owner.Close(); pool.Close() }
+	if err := checkApprovalsDatabase(ctx, pool, len(auth.ApprovalKinds)); err != nil {
+		closeBoth()
+		return nil, nil, err
+	}
 	auth.Pool = owner
-	return pool, func() { owner.Close(); pool.Close() }, nil
+	return pool, closeBoth, nil
 }
 
 // listen starts serving s's browser port on cfg.Listen and its plugin port

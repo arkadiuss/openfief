@@ -293483,6 +293483,8 @@ symbols:
       - type: covered_by
         target: TEST-core-approvals
       - type: implements
+        target: REQ-core-approvals-database-version
+      - type: implements
         target: REQ-identity-owner-side-connections
   - id: SYM-approval-identity-app-approvals-approvals-holdforuse
     title: Approvals.holdForUse
@@ -293710,3 +293712,64 @@ symbols:
         target: TEST-ui-passkey-check
       - type: implements
         target: REQ-ui-sign-out-says-invites
+  - id: SYM-approval-cmd-core-approvals-checkapprovalsdatabase
+    title: checkApprovalsDatabase
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:16:32.677Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-core-approvals-database-version
+  - id: SYM-approval-cmd-core-approvals-approvalson
+    title: approvalsOn
+    status: active
+    sourceFile: cmd/core/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:16:39.583Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-core-approvals-database-version
+  - id: SYM-approval-cmd-core-approvals-test-testapprovalsneedanewdatabase
+    title: TestApprovalsNeedANewDatabase
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:16:52.275Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-testserverefusesapprovalsonanolddatabase
+    title: TestServeRefusesApprovalsOnAnOldDatabase
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:16:58.294Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals
+  - id: SYM-approval-cmd-core-approvals-test-testdatabasemanifestspinthemajor
+    title: TestDatabaseManifestsPinTheMajor
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the third security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T07:17:04.165Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals

@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c0da024f557
+  - type: specified_by
+    from: REQ-core-approvals-database-version
+    to: SCEN-core-approvals-database-version
+    created_at: 2026-12-24T07:16:29.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff2deb817c73

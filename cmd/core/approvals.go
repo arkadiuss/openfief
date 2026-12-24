@@ -32,9 +32,40 @@ const (
 	expireTimeout = 5 * time.Minute
 )
 
+// approvalsVersion is the oldest PostgreSQL that approvals run on, as its
+// server_version_num: the first that ends a transaction which goes on too long
+// (transaction_timeout), however busy the code that holds it is.
+const approvalsVersion = 170000
+
+// errOldDatabase reports a PostgreSQL too old for approvals.
+var errOldDatabase = errors.New("approvals need PostgreSQL 17 or newer")
+
 // errApprovalsLeft reports a run that did not get through; the next one tries
 // again.
 var errApprovalsLeft = errors.New("expired approvals or owed ends are left")
+
+// checkApprovalsDatabase returns an error wrapping errOldDatabase when any kind of
+// approval is configured and pool's server is older than approvalsVersion. With no
+// kind it doesn't ask.
+func checkApprovalsDatabase(ctx context.Context, pool *pgxpool.Pool, kinds int) error {
+	if kinds == 0 {
+		return nil
+	}
+	var version int
+	if err := pool.QueryRow(ctx, `SELECT current_setting('server_version_num')::int`).Scan(&version); err != nil {
+		return fmt.Errorf("asking PostgreSQL's version for approvals: %w", err)
+	}
+	return approvalsOn(version, kinds)
+}
+
+// approvalsOn returns an error wrapping errOldDatabase when so many kinds of
+// approval can't run on the PostgreSQL whose server_version_num is version.
+func approvalsOn(version, kinds int) error {
+	if kinds > 0 && version < approvalsVersion {
+		return fmt.Errorf("%w: %d kinds are configured, and the server's version number is %d", errOldDatabase, kinds, version)
+	}
+	return nil
+}
 
 // newApprovals returns the consumers' side of approvals (D-244) in the core's
 // transactions, for kinds, whose calls callbacks bounds, with its audit entries in
