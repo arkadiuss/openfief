@@ -279037,3 +279037,13 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-kept-fill-holds-back
+  - id: SYM-cmd-core-authzmonitor-test-testauthzmonitorprobeseveryoutage
+    title: TestAuthzMonitorProbesEveryOutage
+    status: active
+    origin:
+      kind: agent
+      recorded_at: 2026-12-24T05:57:24.072Z
+    sourceFile: cmd/core/authzmonitor_test.go
+    relationships:
+      - type: executable_for
+        target: TEST-core-authz-outage

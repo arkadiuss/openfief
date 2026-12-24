@@ -8,6 +8,7 @@ import (
 	"maps"
 	"net/http"
 	"net/http/httptest"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
@@ -180,6 +181,22 @@ func TestAuthzMonitorProbeSeesTheWayBack(t *testing.T) {
 	answers <- nil
 	for len(log.all()) < 4 {
 		<-log.updates
+	}
+}
+
+// TestAuthzMonitorProbesEveryOutage starts each outage as soon as the one before is
+// over, so that some begin while the last probe is ending: each still gets a probe that
+// sees SpiceDB answer.
+func TestAuthzMonitorProbesEveryOutage(t *testing.T) {
+	t.Parallel()
+	m, _, _ := testMonitor(t, func(context.Context) error { return nil }, time.Microsecond)
+	for i := range 100_000 {
+		m.observe(errDown)
+		for deadline := time.Now().Add(10 * time.Second); m.state.Load() == authzUnavailable; runtime.Gosched() {
+			if time.Now().After(deadline) {
+				t.Fatalf("outage %d: nobody asks SpiceDB whether it answers again", i)
+			}
+		}
 	}
 }
 
