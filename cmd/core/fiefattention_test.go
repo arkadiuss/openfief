@@ -20,21 +20,39 @@ import (
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 )
 
 // The attention items of agent trading, from what the ledger and the gateway really store.
+
+// anOwner takes every session for the owner's.
+type anOwner struct{}
+
+func (anOwner) CheckOwner(context.Context, string, string) error { return nil }
+
+// noTroubles are wakes that all go well.
+type noTroubles struct{}
+
+func (noTroubles) Unstopped(context.Context) ([]orchestrationapp.Unstopped, error) { return nil, nil }
+
+func (noTroubles) SetAside(context.Context) ([]orchestrationapp.SetAside, error) { return nil, nil }
+
+func (noTroubles) Failing(context.Context) ([]orchestrationapp.Failing, error) { return nil, nil }
 
 // notices is attention over what is stored of agent trading.
 type notices struct{ items *attentionapp.Items }
 
 // noticesOf returns attention over the database of f, for a core that has the trading
-// connections of accounts.
-func noticesOf(t *testing.T, f *ledgerFixture, accounts func() []ledger.AccountID, now func() time.Time) notices {
+// connections of accounts: with every check of agent trading, or only those of some kinds.
+func noticesOf(t *testing.T, f *ledgerFixture, accounts func() []ledger.AccountID, wakes wakeTroubles, now func() time.Time, only ...attentiondomain.Kind) notices {
 	t.Helper()
 	noErr(t, "migrating", attentionpg.Migrate(t.Context(), f.pool))
 	db := joined(f.pool)
-	checks := attentionapp.TradingChecks(&fiefAttention{fiefs: fiefspg.New(db), orders: executionpg.New(db), trading: accounts, stale: freshFor, now: now})
-	return notices{items: attentionapp.New(attentionpg.New(db), nil, now, checks...)}
+	checks := attentionapp.TradingChecks(&fiefAttention{fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: wakes, trading: accounts, stale: freshFor, now: now})
+	if len(only) > 0 {
+		checks = slices.DeleteFunc(checks, func(c attentionapp.Check) bool { return !slices.Contains(only, c.Kind) })
+	}
+	return notices{items: attentionapp.New(attentionpg.New(db), anOwner{}, now, checks...)}
 }
 
 // told is the gateway's fixture with attention over it.
@@ -46,7 +64,7 @@ type told struct {
 func newTold(t *testing.T) *told {
 	t.Helper()
 	f := newGatewayFixture(t)
-	return &told{gatewayFixture: f, notices: noticesOf(t, f.ledgerFixture, f.tradingAccounts, f.clock.now)}
+	return &told{gatewayFixture: f, notices: noticesOf(t, f.ledgerFixture, f.tradingAccounts, noTroubles{}, f.clock.now)}
 }
 
 // newToldLedger is the ledger's fixture with attention over it, on a core without a
@@ -54,7 +72,7 @@ func newTold(t *testing.T) *told {
 func newToldLedger(t *testing.T) (*ledgerFixture, notices) {
 	t.Helper()
 	f := newLedgerFixture(t)
-	return f, noticesOf(t, f, func() []ledger.AccountID { return nil }, func() time.Time { return f.at })
+	return f, noticesOf(t, f, func() []ledger.AccountID { return nil }, noTroubles{}, func() time.Time { return f.at })
 }
 
 // sweep sweeps the checks and returns the items, by kind and subject.
@@ -124,6 +142,20 @@ func TestOwnerIsToldOfADirectTrade(t *testing.T) {
 	says(t, f.wantOpen(t, name), name, "bought "+f.in.Symbol+", 1 fill, the first")
 	f.runFor(t, 5*time.Minute)
 	f.wantOpen(t, name)
+}
+
+// TestOwnerIsToldOfADirectOrder has somebody place an order directly that is still open: the
+// owner is told before it trades.
+func TestOwnerIsToldOfADirectOrder(t *testing.T) {
+	t.Parallel()
+	f := newTold(t)
+	f.holds(t)
+	id, err := f.conn.Direct(f.in, execution.SideBuy, quantity(3), zloty(t, "50"))
+	noErr(t, "the direct order", err)
+	f.clock.pass(time.Minute)
+	f.run(t)
+	name := "direct-trade account-1/" + string(id)
+	says(t, f.wantOpen(t, name), name, "an open order for "+f.in.Symbol)
 }
 
 // TestOwnerIsToldOfAShortage has units leave the account unreported: the difference and
@@ -196,6 +228,33 @@ func TestOwnerIsToldOfAKill(t *testing.T) {
 	says(t, f.wantOpen(t, "kill-stands agent/agent-1"), "kill-stands agent/agent-1", "nothing was sold")
 	noErr(t, "clearing", f.replica.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, newApproval()))
 	says(t, f.wantOpen(t, "fief-suspended account-1/fief-1"), "fief-suspended account-1/fief-1", "your kill stopped it")
+}
+
+// manyKills are fiefs with several kills that stand.
+type manyKills struct {
+	fiefRecords
+
+	kills []fiefsapp.StandingKill
+}
+
+func (m manyKills) StandingKills(context.Context) ([]fiefsapp.StandingKill, error) {
+	return m.kills, nil
+}
+
+// TestKillsOfOneScopeAreOne checks that the kills of one scope are told of as one, since
+// the first of them, and as finished only when all are.
+func TestKillsOfOneScopeAreOne(t *testing.T) {
+	t.Parallel()
+	at := time.Date(2026, 3, 2, 10, 0, 0, 0, time.UTC)
+	agent := fiefsapp.Scope{Agent: "agent-1"}
+	f := &fiefAttention{fiefs: manyKills{kills: []fiefsapp.StandingKill{
+		{ID: 1, Scope: agent, At: at, Finished: true}, {ID: 2, At: at, Finished: true}, {ID: 3, Scope: agent, At: at.Add(time.Hour)},
+	}}}
+	got, err := f.StandingKills(t.Context())
+	noErr(t, "reading the kills", err)
+	if diff := cmp.Diff([]attentionapp.StandingKill{{Agent: "agent-1", Since: at}, {Since: at, Finished: true}}, got); diff != "" {
+		t.Errorf("(-want +got):\n%s", diff)
+	}
 }
 
 // TestFiefSuspendedAgainIsToldOfAgain approves a killed fief again and kills it between two

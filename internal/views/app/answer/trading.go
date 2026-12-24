@@ -13,6 +13,9 @@ const (
 	KindComparisonLate       = "broker-comparison-late"
 	KindBrokerDifference     = "broker-difference"
 	KindKillStands           = "kill-stands"
+	KindAgentNotStopped      = "agent-not-stopped"
+	KindAgentEventsSetAside  = "agent-events-set-aside"
+	KindAgentFailing         = "agent-wakes-failing"
 )
 
 // tradingTitles are the titles of those kinds: each says what happened.
@@ -27,5 +30,8 @@ func tradingTitles() map[string]string {
 		KindComparisonLate:       "An account isn't being compared with the broker",
 		KindBrokerDifference:     "The broker and OpenFief's books disagree",
 		KindKillStands:           "A kill stands",
+		KindAgentNotStopped:      "An agent was told to stop and still runs",
+		KindAgentEventsSetAside:  "An agent isn't told of everything any more",
+		KindAgentFailing:         "An agent keeps failing",
 	}
 }

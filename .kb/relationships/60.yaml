@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-91733aa57b43
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-manykills-standingkills
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T22:35:17.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edd889b1fb08

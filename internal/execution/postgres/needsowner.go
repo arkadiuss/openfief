@@ -85,8 +85,7 @@ func (s *Store) UnaccountedOrders(ctx context.Context, accounts []ledger.Account
 			UNION ALL
 			SELECT a.account_id, d.intent_id, i.fief_id, CASE d.kind WHEN 'missing_fill' THEN 'missing_fills' ELSE 'forgotten' END, 2
 			FROM `+complete+` JOIN execution.difference d USING (reconciliation_id) JOIN execution.intent i USING (intent_id)
-			WHERE d.confirmed AND d.kind IN ('missing_fill', 'unknown_order') AND i.state = 'routed'
-				AND NOT EXISTS (SELECT FROM execution.broker_order o WHERE o.intent_id = d.intent_id AND o.settled)
+			WHERE d.confirmed AND d.kind IN ('missing_fill', 'unknown_order') AND i.state = 'routed' -- one that is settled isn't any more
 		) u ORDER BY account_id, intent_id, place, why`, pgx.RowToStructByPos[app.UnaccountedOrder], texts(accounts))
 }
 

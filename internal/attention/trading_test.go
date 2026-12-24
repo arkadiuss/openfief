@@ -1,6 +1,7 @@
 package attention_test
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/attention"
@@ -11,7 +12,8 @@ import (
 // once and stays so is the owner's to resolve.
 func TestTradingKinds(t *testing.T) {
 	t.Parallel()
-	byHand := map[attention.Kind]bool{attention.KindDirectTrade: true, attention.KindOutsideFiefFill: true, attention.KindBrokerReportUnbooked: true}
+	byHand := map[attention.Kind]bool{attention.KindDirectTrade: true, attention.KindOutsideFiefFill: true, attention.KindBrokerReportUnbooked: true, attention.KindAgentEventsSetAside: true}
+	noAccount := []attention.Kind{attention.KindKillStands, attention.KindAgentNotStopped, attention.KindAgentEventsSetAside, attention.KindAgentFailing}
 	seen := map[attention.Kind]bool{}
 	for _, k := range attention.TradingKinds() {
 		if seen[k] {
@@ -25,7 +27,7 @@ func TestTradingKinds(t *testing.T) {
 			t.Errorf("%s: the owner resolves it: %t", k, attention.OwnerResolves(k))
 		}
 		want := "account-1"
-		if k == attention.KindKillStands {
+		if slices.Contains(noAccount, k) {
 			want = ""
 		}
 		whole, part := attention.ScopeOf(&attention.Item{Kind: k, Subject: "account-1"}), attention.ScopeOf(&attention.Item{Kind: k, Subject: "account-1/units/PLX/ETF1"})
@@ -33,7 +35,7 @@ func TestTradingKinds(t *testing.T) {
 			t.Errorf("%s is tied to account %q, and part of it to %q, want %q", k, whole.Account, part.Account, want)
 		}
 	}
-	if len(seen) != 9 {
-		t.Errorf("%d kinds are listed, want 9", len(seen))
+	if len(seen) != 12 {
+		t.Errorf("%d kinds are listed, want 12", len(seen))
 	}
 }

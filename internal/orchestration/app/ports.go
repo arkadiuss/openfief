@@ -173,6 +173,10 @@ type FailureStore interface {
 	// FailingFiefs returns the fiefs with that many failed wakes
 	// (orchestration.BlamesEvents) since the last one that was done.
 	FailingFiefs(ctx context.Context, inARow int) ([]Failing, error)
+	// UnstoppedWakes returns the running wakes first asked to stop at or before the time.
+	UnstoppedWakes(ctx context.Context, before time.Time) ([]Unstopped, error)
+	// SetAsideEvents returns the fiefs with events that were set aside.
+	SetAsideEvents(ctx context.Context) ([]SetAside, error)
 }
 
 // FiefView is what orchestration reads of a fief.

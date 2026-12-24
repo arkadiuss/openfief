@@ -12,6 +12,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 )
 
 // fiefRecords is what the attention checks read of the fiefs.
@@ -21,12 +22,20 @@ type fiefRecords interface {
 	StandingKills(ctx context.Context) ([]fiefsapp.StandingKill, error)
 }
 
+// wakeTroubles is what the attention checks read of the agents' wakes: *orchestrationapp.Wakes.
+type wakeTroubles interface {
+	Unstopped(ctx context.Context) ([]orchestrationapp.Unstopped, error)
+	SetAside(ctx context.Context) ([]orchestrationapp.SetAside, error)
+	Failing(ctx context.Context) ([]orchestrationapp.Failing, error)
+}
+
 // fiefAttention has the attention checks of agent trading read the fiefs' and the
 // orders' records (attentionapp.Trading), so that none of the three contexts knows
 // another for it.
 type fiefAttention struct {
 	fiefs  fiefRecords
 	orders executionapp.NeedsOwner
+	wakes  wakeTroubles
 	// trading returns the accounts with a trading connection now.
 	trading func() []ledger.AccountID
 	// stale is how long a completed comparison is good for (GatewayParams.Stale).
@@ -202,6 +211,54 @@ func (f *fiefAttention) StandingKills(ctx context.Context) ([]attentionapp.Stand
 		}
 		at[k.Scope] = len(out)
 		out = append(out, attentionapp.StandingKill{Agent: string(k.Scope.Agent), Sleeve: string(k.Scope.Sleeve), Since: k.At, Finished: k.Finished})
+	}
+	return out, nil
+}
+
+// UnstoppedAgents returns the agents told to stop longer ago than a stop may take.
+func (f *fiefAttention) UnstoppedAgents(ctx context.Context) ([]attentionapp.UnstoppedAgent, error) {
+	found, err := f.wakes.Unstopped(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the agents that weren't stopped: %w", err)
+	}
+	out := make([]attentionapp.UnstoppedAgent, 0, len(found))
+	for i := range found {
+		u := &found[i]
+		out = append(out, attentionapp.UnstoppedAgent{Fief: string(u.Fief), Agent: string(u.Agent), Since: u.Since, Why: string(u.For)})
+	}
+	return out, nil
+}
+
+// FailingAgents returns the agents that keep failing.
+func (f *fiefAttention) FailingAgents(ctx context.Context) ([]attentionapp.FailingAgent, error) {
+	found, err := f.wakes.Failing(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the agents that keep failing: %w", err)
+	}
+	out := make([]attentionapp.FailingAgent, 0, len(found))
+	for _, a := range found {
+		out = append(out, attentionapp.FailingAgent{Fief: string(a.Fief), Since: a.Since})
+	}
+	return out, nil
+}
+
+// EventsSetAside returns the fiefs whose agent isn't told of everything any more, but for
+// those whose agent still fails: that has an item already, and this one follows it.
+func (f *fiefAttention) EventsSetAside(ctx context.Context) ([]attentionapp.EventsSetAside, error) {
+	found, err := f.wakes.SetAside(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the events that were set aside: %w", err)
+	}
+	failing, err := f.wakes.Failing(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the agents that keep failing: %w", err)
+	}
+	out := make([]attentionapp.EventsSetAside, 0, len(found))
+	for _, a := range found {
+		if slices.ContainsFunc(failing, func(f orchestrationapp.Failing) bool { return f.Fief == a.Fief }) {
+			continue
+		}
+		out = append(out, attentionapp.EventsSetAside{Fief: string(a.Fief), Events: a.Events, Latest: a.Latest})
 	}
 	return out, nil
 }

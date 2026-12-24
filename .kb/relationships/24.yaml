@@ -1420,3 +1420,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf432236308a
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-unstopped
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:32:50.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51ba31e6c4e3
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-unstopped
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:32:50.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71258262cfbe

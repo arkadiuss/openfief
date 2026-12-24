@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf4b6e891b4f
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-hashof
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:31:59.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6550c9bdde9
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-hashof
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:31:59.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57f00a06e4cc

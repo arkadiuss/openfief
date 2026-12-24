@@ -1812,3 +1812,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-060b2d95d8aa
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-sayunstopped
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:31:20.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-208a19bc9fe7
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayunstopped
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:31:20.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d30b5e0be4a2

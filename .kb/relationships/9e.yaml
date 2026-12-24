@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3ddd294a13c
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-eventssetaside
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:30:49.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ba71a17853b
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-eventssetaside
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:30:49.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f1cb3e827f2

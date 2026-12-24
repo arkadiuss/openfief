@@ -17,6 +17,7 @@ import (
 // process stored something there, the next sweep finds it.
 type Trading interface {
 	TradingReports
+	TradingAgents
 
 	// SuspendedFiefs returns the suspended fiefs, but for those a kill that stands
 	// suspended: the kill's item says it.
@@ -33,6 +34,17 @@ type Trading interface {
 	BrokerDifferences(ctx context.Context) ([]BrokerDifference, error)
 	// StandingKills returns the kills the owner hasn't cleared, one for each scope.
 	StandingKills(ctx context.Context) ([]StandingKill, error)
+}
+
+// TradingAgents reads what is wrong with the agents' wakes (D-260).
+type TradingAgents interface {
+	// UnstoppedAgents returns the agents that were told to stop too long ago.
+	UnstoppedAgents(ctx context.Context) ([]UnstoppedAgent, error)
+	// EventsSetAside returns the fiefs whose agent isn't told of everything any more, but
+	// for those whose agent still fails.
+	EventsSetAside(ctx context.Context) ([]EventsSetAside, error)
+	// FailingAgents returns the agents that failed too many times in a row.
+	FailingAgents(ctx context.Context) ([]FailingAgent, error)
 }
 
 // TradingReports reads what the broker reported that is no fief's. All of it stays.
@@ -121,6 +133,28 @@ type StandingKill struct {
 	Finished      bool
 }
 
+// UnstoppedAgent is an agent that still runs though it was told to stop: since when, and
+// why as orchestration names it, empty when its time was up.
+type UnstoppedAgent struct {
+	Fief, Agent string
+	Since       time.Time
+	Why         string
+}
+
+// EventsSetAside is how many things an agent isn't told of any more, and when the latest
+// of them happened.
+type EventsSetAside struct {
+	Fief   string
+	Events int
+	Latest time.Time
+}
+
+// FailingAgent is an agent that failed each time it was woken since the time.
+type FailingAgent struct {
+	Fief  string
+	Since time.Time
+}
+
 // TradingChecks are the checks of what agent trading needs the owner for: that nothing
 // of it stops, or trades past the agents, without the owner being told.
 func TradingChecks(t Trading) []Check {
@@ -134,6 +168,9 @@ func TradingChecks(t Trading) []Check {
 		tradingCheck(attention.KindComparisonLate, t.LateComparisons, sayLate),
 		tradingCheck(attention.KindBrokerDifference, t.BrokerDifferences, sayDifference),
 		tradingCheck(attention.KindKillStands, t.StandingKills, sayKill),
+		tradingCheck(attention.KindAgentNotStopped, t.UnstoppedAgents, sayUnstopped),
+		tradingCheck(attention.KindAgentEventsSetAside, t.EventsSetAside, saySetAside),
+		tradingCheck(attention.KindAgentFailing, t.FailingAgents, sayFailing),
 	}
 }
 
@@ -171,8 +208,20 @@ func subjectOf(account ledger.AccountID, names ...string) string {
 	if s := string(account) + "/" + name; len(s) <= attention.MaxSubjectLen {
 		return s
 	}
+	return string(account) + "/" + hashOf(name)
+}
+
+// hashedIfLong is the name as a subject of its own.
+func hashedIfLong(name string) string {
+	if len(name) <= attention.MaxSubjectLen {
+		return name
+	}
+	return hashOf(name)
+}
+
+func hashOf(name string) string {
 	sum := sha256.Sum256([]byte(name))
-	return string(account) + "/" + hex.EncodeToString(sum[:])
+	return hex.EncodeToString(sum[:])
 }
 
 // maxNameInText is how many bytes of a name a detail shows, so it fits
@@ -363,4 +412,38 @@ func sayKill(k *StandingKill) saying {
 		how = "It isn't finished: OpenFief is still stopping fiefs, so an order may still trade. If this stays, cancel the open orders at the broker yourself."
 	}
 	return saying{subject, fmt.Sprintf("A kill of %s stands since %s. %s", of, atText(k.Since), how)}
+}
+
+// sayUnstopped says that the agent can't trade meanwhile: its calls are refused.
+func sayUnstopped(u *UnstoppedAgent) saying {
+	why := ""
+	switch u.Why {
+	case "":
+		why = " because its time was up"
+	case "agents_off":
+		why = " because agents are switched off"
+	case "no_permissions":
+		why = " because permissions aren't enforced as agents need them"
+	case "kill":
+		why = " because it was killed"
+	}
+	return saying{hashedIfLong(u.Fief), fmt.Sprintf("The agent of fief %q was told to stop at %s%s, and still runs. OpenFief refuses every call it makes, so it can't trade, and tries to stop it again every minute. "+
+		"Check the cluster it runs in and end it there. Until then no agent is woken for this fief.",
+		cut(u.Fief, maxNameInText), atText(u.Since), why)}
+}
+
+func sayFailing(f *FailingAgent) saying {
+	return saying{hashedIfLong(f.Fief), fmt.Sprintf("The agent of fief %q has failed each time it was woken since %s. The fief keeps what it holds, and its orders stay as they are, "+
+		"but nobody looks after it. The agent is woken again as planned, and this closes once it works. Find out why it fails, or revoke the fief.",
+		cut(f.Fief, maxNameInText), atText(f.Since))}
+}
+
+func saySetAside(e *EventsSetAside) saying {
+	what := "one thing that happened"
+	if e.Events != 1 {
+		what = fmt.Sprintf("%d things that happened, the latest", e.Events)
+	}
+	return saying{hashedIfLong(e.Fief), fmt.Sprintf("The agent of fief %q isn't told any more of %s %s: several of its wakes failed with it. "+
+		"The books have all of it, but the agent may decide without knowing. Find out why its wakes failed, and revoke the fief if you don't trust it to go on. Then resolve this.",
+		cut(e.Fief, maxNameInText), what, atText(e.Latest))}
 }

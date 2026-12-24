@@ -45,6 +45,15 @@ const (
 	KindBrokerDifference = "broker-difference"
 	// KindKillStands is a kill the owner hasn't cleared (D-275). Subject: its scope.
 	KindKillStands = "kill-stands"
+	// KindAgentNotStopped is an agent that still runs some minutes after it was told
+	// to stop. It clears once its wake has ended. Subject: the fief.
+	KindAgentNotStopped = "agent-not-stopped"
+	// KindAgentEventsSetAside is what an agent isn't told of any more, since its
+	// wakes kept failing with it (D-260). It stands for good. Subject: the fief.
+	KindAgentEventsSetAside = "agent-events-set-aside"
+	// KindAgentFailing is an agent that failed in its last wakes, three in a row unless
+	// the install says otherwise. It clears once a wake is done. Subject: the fief.
+	KindAgentFailing = "agent-wakes-failing"
 )
 
 // TradingKinds returns every kind of what agent trading needs the owner for.
@@ -52,19 +61,22 @@ func TradingKinds() []Kind {
 	return []Kind{
 		KindDirectTrade, KindOutsideFiefFill, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
 		KindBrokerReportUnbooked, KindComparisonLate, KindBrokerDifference, KindKillStands,
+		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
 	}
 }
 
 // tradingEvent says whether k is a kind of something that happened and stays so: no
 // check clears its item, so the owner resolves it.
 func tradingEvent(k Kind) bool {
-	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked
+	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside
 }
 
 // tradingAccount returns the account an item of a trading kind is tied to, empty for
-// a kill and for any other kind.
+// a kill, for what an agent's wakes need, whose subject is the fief, and for any other
+// kind.
 func tradingAccount(k Kind, subject string) string {
-	if k == KindKillStands || !slices.Contains(TradingKinds(), k) {
+	noAccount := []Kind{KindKillStands, KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing}
+	if slices.Contains(noAccount, k) || !slices.Contains(TradingKinds(), k) {
 		return ""
 	}
 	account, _, _ := strings.Cut(subject, "/")

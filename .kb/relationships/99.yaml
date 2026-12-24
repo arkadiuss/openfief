@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-646eb1a89203
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-wakeattention-test-testowneristoldofanagentthatisnotstopped
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:36:56.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02526ae1c7c0

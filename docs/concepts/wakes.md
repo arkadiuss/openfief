@@ -29,7 +29,7 @@ A suspension stops nobody either: the agent is told of the breach at its next wa
 
 **A time limit.** An agent works 30 minutes in one wake at most, and is stopped then.
 
-**An agent that keeps failing.** A failed wake isn't tried again. After three failures in a row `Wakes.Failing` names the fief, with when they began, for the owner to be told once. A wake that is done ends them. One that was stopped or cut short by the core doesn't count.
+**An agent that keeps failing.** A failed wake isn't tried again. After three failures in a row `Wakes.Failing` names the fief, with when they began, and the owner is told once. A wake that is done ends them. One that was stopped or cut short by the core doesn't count.
 
 ## How it works
 
@@ -103,7 +103,7 @@ Whether a fief that becomes active wakes at once is open. Until the author decid
 ## Not built yet
 
 - What really wakes an agent: the pods, the API an agent calls, and its model access and spend.
-- Telling the owner that an agent keeps failing or can't be stopped, or that an event was set aside. All of it is stored.
+- The [attention items](attention.md#agent-trading) in the running core. Their checks exist for an agent that keeps failing, one that still runs five minutes after it was told to stop (`Wakes.Unstopped`), and events that were set aside (`Wakes.SetAside`).
 - What serves an agent's calls, and so passes them through `Wakes.Call`. Only the gateway's own check of intents exists.
 - A limit on how long events and wakes are kept. Proposed: an event 90 days after a wake took it, a wake for a year; the audit log keeps the states of each. What was set aside stays until the owner has seen it.
 - The sources of the events. The gateway, the kills, the approvals and the rules don't send any yet, so a kill is only seen by the next look, and there are no price triggers, reader or feedback.

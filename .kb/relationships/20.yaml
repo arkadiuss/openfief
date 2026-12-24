@@ -1280,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35f2b48f9380
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-hashediflong
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:31:49.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7275dc3ab73d
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-hashediflong
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:31:49.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb94b81402e1

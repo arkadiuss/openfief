@@ -22,6 +22,9 @@ type fakeTrading struct {
 	late            []app.LateComparison
 	differences     []app.BrokerDifference
 	kills           []app.StandingKill
+	unstopped       []app.UnstoppedAgent
+	aside           []app.EventsSetAside
+	failing         []app.FailingAgent
 	err             error
 }
 
@@ -57,6 +60,18 @@ func (f *fakeTrading) BrokerDifferences(context.Context) ([]app.BrokerDifference
 
 func (f *fakeTrading) StandingKills(context.Context) ([]app.StandingKill, error) {
 	return f.kills, f.err
+}
+
+func (f *fakeTrading) UnstoppedAgents(context.Context) ([]app.UnstoppedAgent, error) {
+	return f.unstopped, f.err
+}
+
+func (f *fakeTrading) EventsSetAside(context.Context) ([]app.EventsSetAside, error) {
+	return f.aside, f.err
+}
+
+func (f *fakeTrading) FailingAgents(context.Context) ([]app.FailingAgent, error) {
+	return f.failing, f.err
 }
 
 // told returns what the checks find, by kind and subject.
@@ -97,6 +112,11 @@ func everything(name string) *fakeTrading {
 		late:    []app.LateComparison{{Account: "a"}, {Account: "b", Last: at, NoBroker: true}, {Account: "c", Last: at, NoBooks: true}},
 		kills:   []app.StandingKill{{Since: at, Finished: true}, {Agent: name, Since: at}, {Sleeve: name, Since: at, Finished: true}},
 	}
+	for _, why := range []string{"", "agents_off", "no_permissions", "kill", "unheard_of"} {
+		f.unstopped = append(f.unstopped, app.UnstoppedAgent{Fief: name + why, Agent: name, Since: at, Why: why})
+	}
+	f.failing = []app.FailingAgent{{Fief: name, Since: at}}
+	f.aside = []app.EventsSetAside{{Fief: name, Events: 1, Latest: at}, {Fief: name + "1", Events: 1200, Latest: at}}
 	for _, why := range []string{"kill", "lease_breach", "drawdown_limit", "reconciliation_mismatch", "unheard_of"} {
 		f.suspended = append(f.suspended, app.SuspendedFief{Account: "a", Fief: name + why, Why: why, Reapproved: at})
 	}
@@ -122,7 +142,7 @@ func TestTradingItemsFit(t *testing.T) {
 	for _, name := range []string{"fief-of-tech", longest()} {
 		f := everything(name)
 		items := told(t, f)
-		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.kills)
+		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing)
 		if len(items) != want {
 			t.Errorf("%d items, want %d", len(items), want)
 		}
@@ -145,6 +165,8 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 		direct:    []app.OutsideTrade{{Account: "account-1", Order: "order-7", Sold: true, Symbol: "ETF1", Fills: 2, First: at}},
 		suspended: []app.SuspendedFief{{Account: "account-1", Fief: "fief-1", Why: "drawdown_limit"}},
 		kills:     []app.StandingKill{{Since: at, Finished: true}},
+		unstopped: []app.UnstoppedAgent{{Fief: "fief-1", Agent: "agent-1", Since: at, Why: "agents_off"}},
+		aside:     []app.EventsSetAside{{Fief: "fief-1", Events: 2, Latest: at}},
 	})
 	for subject, want := range map[string]string{
 		"direct-trade account-1/order-7": "Somebody traded in this broker account directly, not through OpenFief: sold ETF1, 2 fills, the first 2026-03-02 09:04 UTC. " +
@@ -155,6 +177,12 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 			"Decide whether to sell what it holds, approve it again with a wider limit, or revoke it.",
 		"kill-stands everything": "A kill of everything stands since 2026-03-02 09:04 UTC. Its fiefs are suspended and keep what they hold; nothing was sold. " +
 			"No agent in it is woken or can trade. To go on, clear the kill, then approve each fief again: clearing starts nothing by itself.",
+		"agent-not-stopped fief-1": `The agent of fief "fief-1" was told to stop at 2026-03-02 09:04 UTC because agents are switched off, and still runs. ` +
+			"OpenFief refuses every call it makes, so it can't trade, and tries to stop it again every minute. " +
+			"Check the cluster it runs in and end it there. Until then no agent is woken for this fief.",
+		"agent-events-set-aside fief-1": `The agent of fief "fief-1" isn't told any more of 2 things that happened, the latest 2026-03-02 09:04 UTC: ` +
+			"several of its wakes failed with it. The books have all of it, but the agent may decide without knowing. " +
+			"Find out why its wakes failed, and revoke the fief if you don't trust it to go on. Then resolve this.",
 	} {
 		if items[subject] != want {
 			t.Errorf("%s says\n%s\nwant\n%s", subject, items[subject], want)

@@ -1245,3 +1245,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b74fde610179
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-postgres-needsowner-store-setasideevents
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:33:37.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b935e73c348d
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-postgres-needsowner-store-setasideevents
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:33:37.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff7f1b4b3f57
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-anowner
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T22:34:01.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96083b336e1b
