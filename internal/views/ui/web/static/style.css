@@ -529,3 +529,19 @@ textarea {
 .thesis-card { margin-top: var(--space-3); padding: var(--space-4); border: 1.5px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); }
 .thesis-card .actions { margin-top: var(--space-3); }
 .thesis-card .help { margin-top: var(--space-2); }
+
+/* Approvals (D-244): what waits for the owner, and the text they sign. Each line is isolated by its own direction, and a
+   character that would not show has a sign in its place. */
+.approvals > li { padding: var(--space-4) 0; border-bottom: 1px solid var(--border); }
+.approvals > li:last-child { border-bottom: 0; }
+.approvals h3 { margin: var(--space-2) 0; }
+.shown-text { display: block; width: fit-content; max-width: 100%; padding: var(--space-1) var(--space-2); background: var(--sunken); border: 1px solid var(--border-strong); border-radius: var(--radius-input); }
+.shown-content .shown-text { width: auto; padding: 0; background: none; border: 0; }
+.shown-line { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+.shown-sign { color: var(--warn-text); background: var(--warn-soft); border-radius: var(--radius-input); font-family: var(--font-mono); font-size: 0.85em; }
+.shown-content { padding: var(--space-3) var(--space-4); margin: 0 0 var(--space-4); background: var(--sunken); border-radius: var(--radius); font-family: var(--font-mono); font-size: 0.9rem; }
+/* The signed text stands in stored order: letters written from right to left turn nothing around. */
+.shown-content .shown-line { direction: ltr; unicode-bidi: isolate-override; }
+.decide-head { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); }
+.decide-head h2 { margin: 0; }
+.decide-help { margin-top: var(--space-3); }

@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42f586984769
+  - type: executable_for
+    from: SYM-m1-execution-brokertest-market-test-testmarketfillsbythedaysprices
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:32:38.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f98a9390aba

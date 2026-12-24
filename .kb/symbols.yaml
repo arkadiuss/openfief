@@ -26339,17 +26339,18 @@ symbols:
         target: REQ-demo-real-pipelines
   - id: SYM-demo-seed-load
     title: load
-    sourceFile: cmd/demo-seed/load.go
     status: active
+    sourceFile: cmd/demo-seed/load.go
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-28T09:50:48.777Z
+      ref: Author decisions D-18, D-36, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's market, 2026-12-24
+      recorded_at: 2026-12-24T14:22:58.832Z
     relationships:
       - type: covered_by
         target: TEST-demo-seed-load
       - type: implements
-        target: REQ-demo-idempotent-per-day
+        target: REQ-demo-later-day-continues
       - type: implements
         target: REQ-demo-real-pipelines
   - id: SYM-demo-seed-new-loader
@@ -103562,30 +103563,32 @@ symbols:
         target: REQ-demo-fx-rates-cover-lot-tax-dates
   - id: SYM-demo-seed-top-up
     title: topUp
-    sourceFile: cmd/demo-seed/load.go
     status: active
+    sourceFile: cmd/demo-seed/load.go
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-31T12:17:59.910Z
+      ref: Author decisions D-18, D-36, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's market, 2026-12-24
+      recorded_at: 2026-12-24T14:23:05.201Z
     relationships:
       - type: covered_by
         target: TEST-demo-seed-top-up
       - type: implements
-        target: REQ-demo-top-up-loaded-inputs
+        target: REQ-demo-later-day-continues
   - id: SYM-demo-seed-loaded-dataset
     title: loadedDataset
-    sourceFile: cmd/demo-seed/guard.go
     status: active
+    sourceFile: cmd/demo-seed/guard.go
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-31T12:18:15.438Z
+      ref: Author decisions D-18, D-36, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's market, 2026-12-24
+      recorded_at: 2026-12-24T14:23:11.187Z
     relationships:
       - type: covered_by
         target: TEST-demo-seed-top-up
       - type: implements
-        target: REQ-demo-top-up-loaded-inputs
+        target: REQ-demo-later-day-continues
   - id: SYM-demo-test-fx-from-covers-every-foreign-lot
     title: TestFXFromCoversEveryForeignLot
     sourceFile: internal/demo/demo_test.go
@@ -103631,17 +103634,1088 @@ symbols:
         target: REQ-demo-real-pipelines
   - id: SYM-demo-seed-top-up-another-dataset
     title: topUpAnotherDataset
-    sourceFile: cmd/demo-seed/load.go
     status: active
+    sourceFile: cmd/demo-seed/load.go
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-31T12:31:47.520Z
+      ref: Author decisions D-18, D-36, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the demo's market, 2026-12-24
+      recorded_at: 2026-12-24T14:23:16.739Z
     relationships:
       - type: covered_by
         target: TEST-demo-seed-top-up
       - type: implements
-        target: REQ-demo-top-up-loaded-inputs
+        target: REQ-demo-later-day-continues
+  - id: SYM-m1-cmd-core-demomarket-test-democloses
+    title: demoCloses
+    status: active
+    sourceFile: cmd/core/demomarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:23.228Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-market
+  - id: SYM-m1-cmd-core-demomarket-test-democloses-closes
+    title: demoCloses.Closes
+    status: active
+    sourceFile: cmd/core/demomarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:30.194Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-market
+  - id: SYM-m1-cmd-core-demomarket-test-testthesimulatedbrokertradesthedemosprices
+    title: TestTheSimulatedBrokerTradesTheDemosPrices
+    status: active
+    sourceFile: cmd/core/demomarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:37.984Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-market
+  - id: SYM-m1-cmd-core-demomarket-test-firstfill
+    title: firstFill
+    status: active
+    sourceFile: cmd/core/demomarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:44.129Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-market
+  - id: SYM-m1-cmd-core-demomarket-test-checkfirstlowenough
+    title: checkFirstLowEnough
+    status: active
+    sourceFile: cmd/core/demomarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:50.146Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-market
+  - id: SYM-m1-cmd-core-demoprices-test-recordedprices
+    title: recordedPrices
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:25:55.428Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-recordedprices-recordpriceschanged
+    title: recordedPrices.RecordPricesChanged
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:00.605Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-demodate
+    title: demoDate
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:05.542Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-testdemopricesworker
+    title: TestDemoPricesWorker
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:10.607Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-testdemopricesjobsareademosalone
+    title: TestDemoPricesJobsAreADemosAlone
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:15.726Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-markdemo
+    title: markDemo
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:20.910Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-testloadeddemo
+    title: TestLoadedDemo
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:26.641Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-checkloadeddemo
+    title: checkLoadedDemo
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:31.790Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-testcoreaddsthedemosdailyprices
+    title: TestCoreAddsTheDemosDailyPrices
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:36.979Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-test-storedprices
+    title: storedPrices
+    status: active
+    sourceFile: cmd/core/demoprices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:42.655Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-demo-prices
+  - id: SYM-m1-cmd-core-demoprices-adddemoprices
+    title: addDemoPrices
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:48.086Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-adddemoprices-kind
+    title: addDemoPrices.Kind
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:26:54.227Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-adddemoprices-insertopts
+    title: addDemoPrices.InsertOpts
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:00.072Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demopricerecorder
+    title: demoPriceRecorder
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:06.353Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demoload
+    title: demoLoad
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:12.985Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demopricesworker
+    title: demoPricesWorker
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:22.762Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demopricesworker-timeout
+    title: demoPricesWorker.Timeout
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:33.058Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demopricesworker-work
+    title: demoPricesWorker.Work
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:42.018Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-loadeddemo
+    title: loadedDemo
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:51.157Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-parsedemoload
+    title: parseDemoLoad
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:27:59.149Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-core-demoprices-demopricesjobs
+    title: demoPricesJobs
+    status: active
+    sourceFile: cmd/core/demoprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:06.820Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-prices
+      - type: implements
+        target: REQ-demo-price-each-trading-day
+  - id: SYM-m1-cmd-demo-seed-guard-test-testmarkercontinuedby
+    title: TestMarkerContinuedBy
+    status: active
+    sourceFile: cmd/demo-seed/guard_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:14.192Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-continued
+  - id: SYM-m1-cmd-demo-seed-guard-marker
+    title: marker
+    status: active
+    sourceFile: cmd/demo-seed/guard.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:21.167Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-continued
+      - type: covered_by
+        target: TEST-demo-seed-top-up
+      - type: implements
+        target: REQ-demo-later-day-continues
+  - id: SYM-m1-cmd-demo-seed-guard-marker-continuedby
+    title: marker.continuedBy
+    status: active
+    sourceFile: cmd/demo-seed/guard.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:29.015Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-continued
+      - type: covered_by
+        target: TEST-demo-seed-top-up
+      - type: implements
+        target: REQ-demo-later-day-continues
+  - id: SYM-m1-cmd-demo-seed-load-test-checkotherdatasetsrefused
+    title: checkOtherDatasetsRefused
+    status: active
+    sourceFile: cmd/demo-seed/load_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:38.246Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-top-up
+  - id: SYM-m1-demo-crosscheck-test-flaggedmarks
+    title: flaggedMarks
+    status: active
+    sourceFile: internal/demo/crosscheck_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:28:49.944Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-cross-checks
+  - id: SYM-m1-demo-crosscheck-flaggedday
+    title: flaggedDay
+    status: active
+    sourceFile: internal/demo/crosscheck.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:00.529Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-cross-checks
+      - type: implements
+        target: REQ-demo-dataset-flagged-price-check
+  - id: SYM-m1-demo-prices-test-seriesday
+    title: seriesDay
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:09.887Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-marketdata
+    title: marketData
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:20.013Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-testadaysmarketdataneverchanges
+    title: TestADaysMarketDataNeverChanges
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:31.191Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-testpricesgolden
+    title: TestPricesGolden
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:41.015Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-pricesof
+    title: pricesOf
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:48.484Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-testpricesarethedatasets
+    title: TestPricesAreTheDatasets
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:29:59.263Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-test-testpricesstayplausible
+    title: TestPricesStayPlausible
+    status: active
+    sourceFile: internal/demo/prices_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:10.472Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-prices
+  - id: SYM-m1-demo-prices-firsttradingday
+    title: firstTradingDay
+    status: active
+    sourceFile: internal/demo/prices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:22.010Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-prices
+      - type: implements
+        target: REQ-demo-prices-fixed-by-day
+  - id: SYM-m1-demo-prices-walkof
+    title: walkOf
+    status: active
+    sourceFile: internal/demo/prices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:32.051Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-prices
+      - type: implements
+        target: REQ-demo-prices-fixed-by-day
+  - id: SYM-m1-demo-prices-cut
+    title: cut
+    status: active
+    sourceFile: internal/demo/prices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:42.644Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-prices
+      - type: implements
+        target: REQ-demo-prices-fixed-by-day
+  - id: SYM-m1-demo-prices-prices
+    title: Prices
+    status: active
+    sourceFile: internal/demo/prices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:51.571Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-prices
+      - type: implements
+        target: REQ-demo-prices-fixed-by-day
+  - id: SYM-m1-execution-brokertest-market-test-week
+    title: week
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:30:59.588Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-week-closes
+    title: week.Closes
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:08.473Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-day
+    title: day
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:17.202Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-newweek
+    title: newWeek
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:26.513Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-at
+    title: at
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:34.510Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-marketat
+    title: marketAt
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:43.430Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-newmarket
+    title: newMarket
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:31:52.654Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-marketat-order
+    title: marketAt.order
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:01.920Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-fill
+    title: fill
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:11.603Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-marketat-fills
+    title: marketAt.fills
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:18.906Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testfirstreached
+    title: TestFirstReached
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:26.601Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testmarketfillsbythedaysprices
+    title: TestMarketFillsByTheDaysPrices
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:33.705Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-marketat-checkleft
+    title: marketAt.checkLeft
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:41.003Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testmarketdatesafillofitsplacementday
+    title: TestMarketDatesAFillOfItsPlacementDay
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:48.697Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testmarketcancelcomesafterthedaysfills
+    title: TestMarketCancelComesAfterTheDaysFills
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:32:56.380Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testmarketwithoutprices
+    title: TestMarketWithoutPrices
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:03.979Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testmarketrejects
+    title: TestMarketRejects
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:11.228Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-test-testnewmarketrefusespricesitcantuse
+    title: TestNewMarketRefusesPricesItCantUse
+    status: active
+    sourceFile: internal/execution/brokertest/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:20.697Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-close
+    title: Close
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:34.637Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-closes
+    title: Closes
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:45.056Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-firstreached
+    title: FirstReached
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:33:57.717Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market
+    title: Market
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:34:09.482Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-newmarket
+    title: NewMarket
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:34:19.761Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-place
+    title: Market.Place
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:34:29.707Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-cancel
+    title: Market.Cancel
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:34:43.985Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-orders
+    title: Market.Orders
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:34:58.103Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-remembers
+    title: Market.Remembers
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:35:12.747Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-openorders
+    title: Market.OpenOrders
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:35:28.205Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-holdings
+    title: Market.Holdings
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:35:37.893Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-cash
+    title: Market.Cash
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:35:49.893Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-events
+    title: Market.Events
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:36:04.560Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-settled
+    title: settled
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:36:17.731Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-due
+    title: due
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:36:32.580Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-settle
+    title: Market.settle
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:36:46.708Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-fill
+    title: Market.fill
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:37:00.335Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-market-closes
+    title: Market.closes
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:37:15.515Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-broker-setnext
+    title: Broker.setNext
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:37:28.137Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
+  - id: SYM-m1-execution-brokertest-market-dayof
+    title: dayOf
+    status: active
+    sourceFile: internal/execution/brokertest/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T14:37:40.583Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-demo-market
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-market
   - id: SYM-demo-seed-test-helper-check-three-values
     title: checkThreeValues
     sourceFile: cmd/demo-seed/load_test.go
@@ -285109,6 +286183,8 @@ symbols:
       recorded_at: 2026-12-23T18:39:05.418Z
     relationships:
       - type: executable_for
+        target: TEST-core-approval-service-mount
+      - type: executable_for
         target: TEST-core-approvals
   - id: SYM-approval-cmd-core-approvals-test-refuseall
     title: refuseAll
@@ -285144,7 +286220,11 @@ symbols:
       recorded_at: 2026-12-23T18:39:22.439Z
     relationships:
       - type: covered_by
+        target: TEST-core-approval-service-mount
+      - type: covered_by
         target: TEST-core-approvals
+      - type: implements
+        target: REQ-core-no-approval-service-without-kind
       - type: implements
         target: REQ-identity-approval-built-in-ui-only
   - id: SYM-approval-identity-connectapi-handler-newapprovals
@@ -302142,6 +303222,1242 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-passkey-check
+  - id: SYM-approval-views-ui-approvals-inboxcount
+    title: inboxCount
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:50:45.297Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-inboxcount-total
+    title: inboxCount.Total
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:50:53.017Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-approvalscount
+    title: approvalsCount
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:00.379Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-approvalscount-waiting
+    title: approvalsCount.Waiting
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:07.816Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-approvalstatus
+    title: approvalStatus
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:14.941Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalstatus-pill
+    title: approvalStatus.Pill
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:23.142Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalrow
+    title: approvalRow
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:33.560Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalsdata
+    title: approvalsData
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:41.392Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalfact
+    title: approvalFact
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:51:51.239Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvaldata
+    title: approvalData
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:00.618Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-server-approvalroutes
+    title: server.approvalRoutes
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:09.776Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvals-approvalpath
+    title: approvalPath
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:18.501Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-server-openapprovals
+    title: server.openApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:31.619Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-follow-the-core
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-server-approvalspage
+    title: server.approvalsPage
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:44.566Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-follow-the-core
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-approvals-server-approvalpage
+    title: server.approvalPage
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:52:56.149Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvals-server-getapproval
+    title: server.getApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:07.888Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvals-server-describeapproval
+    title: server.describeApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:18.824Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-exactly
+    title: exactly
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:29.319Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalstatuses
+    title: approvalStatuses
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:38.592Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-statusof
+    title: statusOf
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:46.141Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-approvalstart
+    title: approvalStart
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:51.836Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-server-approvalbegin
+    title: server.approvalBegin
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:53:57.624Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-approvals-server-approvalfinish
+    title: server.approvalFinish
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:03.374Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+      - type: implements
+        target: REQ-ui-lost-answer
+  - id: SYM-approval-views-ui-approvals-server-denyapproval
+    title: server.denyApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:08.947Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvals-server-withdrawapproval
+    title: server.withdrawApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:14.544Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvals-server-decideapproval
+    title: server.decideApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:20.440Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+      - type: implements
+        target: REQ-ui-lost-answer
+  - id: SYM-approval-views-ui-approvals-server-approvalfailed
+    title: server.approvalFailed
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:26.236Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-decided-by-the-owner
+  - id: SYM-approval-views-ui-approvalview-approvalview
+    title: ApprovalView
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:32.171Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-approvalwords
+    title: ApprovalWords
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:38.207Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-approvalfact
+    title: ApprovalFact
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:43.779Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-approvalformat
+    title: approvalFormat
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:49.303Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-approvalviewsof
+    title: approvalViewsOf
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:54:55.090Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-ownwords
+    title: ownWords
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:00.278Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-approvalwords-complete
+    title: ApprovalWords.complete
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:05.619Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-server-readapproval
+    title: server.readApproval
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:11.293Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-content-reencoded
+      - type: implements
+        target: REQ-ui-approval-only-what-it-reads
+  - id: SYM-approval-views-ui-approvalview-showndigest
+    title: shownDigest
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:17.148Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-page-shows-what-is-signed
+  - id: SYM-approval-views-ui-showntext-textpart
+    title: textPart
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:22.522Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-showntext-showntext
+    title: shownText
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:28.046Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-showntext-shownline
+    title: shownLine
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:33.506Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-showntext-signof
+    title: signOf
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:39.037Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-showntext-unseen
+    title: unseen
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:44.564Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-approvals-test-testapprovalsneedacorethatasks
+    title: TestApprovalsNeedACoreThatAsks
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:50.080Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalslinkoutlivesafailure
+    title: TestApprovalsLinkOutlivesAFailure
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:55:55.750Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testinboxgathersapprovals
+    title: TestInboxGathersApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:01.517Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalspagelistswhatwaits
+    title: TestApprovalsPageListsWhatWaits
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:07.149Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalspagehaspages
+    title: TestApprovalsPageHasPages
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:12.564Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalpageshowswhatissigned
+    title: TestApprovalPageShowsWhatIsSigned
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:18.005Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testdecidedapprovalsoffernothing
+    title: TestDecidedApprovalsOfferNothing
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:23.908Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testunreadableapprovalscantbeapproved
+    title: TestUnreadableApprovalsCantBeApproved
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:29.656Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalsignature
+    title: TestApprovalSignature
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:35.407Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testdenyandwithdraw
+    title: TestDenyAndWithdraw
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:41.369Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testopeninganapprovaldecidesnothing
+    title: TestOpeningAnApprovalDecidesNothing
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:47.241Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalsaretheownersalone
+    title: TestApprovalsAreTheOwnersAlone
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:53.083Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovaltextissetapart
+    title: TestApprovalTextIsSetApart
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:56:59.496Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testshowntext
+    title: TestShownText
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:05.354Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testapprovalviewsarewhole
+    title: TestApprovalViewsAreWhole
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:11.386Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-testapprovalview
+    title: testApprovalView
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:16.753Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-approvalsnow
+    title: approvalsNow
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:22.371Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-askedfor
+    title: askedFor
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:28.629Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-instate
+    title: inState
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:35.196Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals
+    title: fakeApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:42.435Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-listapprovals
+    title: fakeApprovals.ListApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:48.984Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-getapproval
+    title: fakeApprovals.GetApproval
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:57:54.848Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-beginapproval
+    title: fakeApprovals.BeginApproval
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:00.490Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-finishapproval
+    title: fakeApprovals.FinishApproval
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:06.071Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-denyapproval
+    title: fakeApprovals.DenyApproval
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:11.691Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-withdrawapproval
+    title: fakeApprovals.WithdrawApproval
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:17.275Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-locked
+    title: fakeApprovals.locked
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:23.507Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-enter
+    title: fakeApprovals.enter
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:29.147Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-find
+    title: fakeApprovals.find
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:34.776Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-move
+    title: fakeApprovals.move
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:40.431Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-newapprovalsharness
+    title: newApprovalsHarness
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:46.073Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-decisions
+    title: fakeApprovals.decisions
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:51.709Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-browserapprovals
+    title: browserApprovals
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:58:57.436Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-browser-test-browserharness
+    title: browserHarness
+    status: active
+    sourceFile: internal/views/ui/browser_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:59:03.153Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals-browser
+  - id: SYM-approval-views-ui-inbox-toneclass
+    title: toneClass
+    status: active
+    sourceFile: internal/views/ui/inbox.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:59:08.913Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-identity-app-ownerapprovals-auth-servesapprovals
+    title: Auth.ServesApprovals
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T11:59:14.737Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-service-mount
+      - type: implements
+        target: REQ-core-no-approval-service-without-kind
+  - id: SYM-approval-cmd-core-approvals-test-authserving
+    title: authServing
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:08:05.931Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approval-service-mount
+  - id: SYM-approval-cmd-core-approvals-test-testnoapprovalservicewithoutakind
+    title: TestNoApprovalServiceWithoutAKind
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:08:11.719Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approval-service-mount
+  - id: SYM-approval-views-ui-approvalview-approvalcodec
+    title: ApprovalCodec
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:59:23.996Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-content-reencoded
+  - id: SYM-approval-views-ui-approvalview-newapprovalview
+    title: NewApprovalView
+    status: active
+    sourceFile: internal/views/ui/approvalview.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:59:29.836Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-content-reencoded
+  - id: SYM-approval-views-ui-approvals-unsurepath
+    title: unsurePath
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:59:41.674Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-lost-answer
+  - id: SYM-approval-views-ui-approvals-clearlyrefused
+    title: clearlyRefused
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T12:59:47.615Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-lost-answer
+  - id: SYM-approval-views-ui-approvals-server-listedapproval
+    title: server.listedApproval
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:05.436Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approvals-in-inbox
+  - id: SYM-approval-views-ui-showntext-codesign
+    title: codeSign
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:11.473Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-showntext-isoverlay
+    title: isOverlay
+    status: active
+    sourceFile: internal/views/ui/showntext.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:17.376Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approvals
+      - type: implements
+        target: REQ-ui-approval-foreign-text-marked
+  - id: SYM-approval-views-ui-approvals-test-testviewthatkeepsthecontent
+    title: TestViewThatKeepsTheContent
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:23.928Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testlostanswerisnofailure
+    title: TestLostAnswerIsNoFailure
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:29.753Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testoneunreadrequesthidesnoother
+    title: TestOneUnreadRequestHidesNoOther
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:35.606Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testwhatissignedisnamedalone
+    title: TestWhatIsSignedIsNamedAlone
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:41.352Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-test-testsignsmatchthecore
+    title: TestSignsMatchTheCore
+    status: active
+    sourceFile: internal/views/ui/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:47.129Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-testchange
+    title: testChange
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:52.929Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-encodetestchange
+    title: encodeTestChange
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:00:58.666Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-decodetestchange
+    title: decodeTestChange
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:01:04.529Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-views-ui-approvals-fakes-test-wordtestchange
+    title: wordTestChange
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:01:10.460Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
+  - id: SYM-approval-identity-app-approvaltakerlimit-test-testtakerleavestheuitime
+    title: TestTakerLeavesTheUITime
+    status: active
+    sourceFile: internal/identity/app/approvaltakerlimit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:01:16.747Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taker-limit-app
   - id: SYM-gateway-cmd-core-gateway-held-test-testdelayedorderisadoptednotsenttwice
     title: TestDelayedOrderIsAdoptedNotSentTwice
     status: active
@@ -302191,6 +304507,17 @@ symbols:
         target: REQ-execution-order-placed-once
       - type: implements
         target: REQ-execution-routed-orders-wait
+  - id: SYM-approval-views-ui-home-unit-test-teststatuscountsapprovals
+    title: TestStatusCountsApprovals
+    status: active
+    sourceFile: internal/views/ui/home_unit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the approvals page, 2026-12-24
+      recorded_at: 2026-12-24T13:14:44.796Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approvals
   - id: SYM-m1-cmd-core-budgetledger-test-ledgersources-sleeveaccounts
     title: ledgerSources.SleeveAccounts
     status: active

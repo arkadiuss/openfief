@@ -1231,3 +1231,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8dfc5c77c05
+  - type: executable_for
+    from: SYM-m1-cmd-core-demomarket-test-democloses-closes
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:25:36.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39e010baeace
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-showndigest
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:55:20.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40370c5ccbf7
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-showndigest
+    to: REQ-ui-approval-page-shows-what-is-signed
+    created_at: 2026-12-24T11:55:20.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ab687e969eb

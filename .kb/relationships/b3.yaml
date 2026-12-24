@@ -1315,3 +1315,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1688e5e9af56
+  - type: implements
+    from: SYM-m1-execution-brokertest-market-market-remembers
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T14:35:23.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4251912589bb
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-market-remembers
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T14:35:23.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-420142d9f85d
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-market-market-remembers
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:35:23.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e10b6b348cb4

@@ -1721,3 +1721,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8823e9d72bab
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-beginapproval
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:58:03.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d4bfadc7883

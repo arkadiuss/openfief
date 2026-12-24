@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0f8aa9b24074
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testapprovalspagehaspages
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:56:15.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dd73da94988

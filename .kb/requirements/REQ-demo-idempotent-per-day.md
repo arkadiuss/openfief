@@ -1,6 +1,6 @@
 ---
 title: Loading the same seed and day's dataset into a demo database again must change nothing, and loading another day's dataset without --reset-demo must fail with an error that asks for --reset-demo.
-status: open
+status: closed
 text_ref: docs/DESIGN.md#D-18
 tags:
   - strict-modeling

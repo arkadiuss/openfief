@@ -1224,6 +1224,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-907144b88107
+  - type: specified_by
+    from: REQ-ui-approvals-follow-the-core
+    to: SCEN-ui-approvals-follow-the-core
+    created_at: 2026-12-24T11:50:08.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9fbb9fe5a4d
   - type: covered_by
     from: SYM-gateway-execution-postgres-store-unresolvedof
     to: TEST-core-gateway-kept-fills
@@ -1252,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef3c2ae94c7a
+  - type: executable_for
+    from: SYM-m1-demo-prices-test-testpricesgolden
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:29:46.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69cc53bbce62

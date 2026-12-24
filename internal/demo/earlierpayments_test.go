@@ -13,7 +13,7 @@ import (
 // opening cash, as the opening batch books them.
 func TestBondsEarlierPayments(t *testing.T) {
 	t.Parallel()
-	today, err := kernel.ParseDate("2026-03-02")
+	today, err := kernel.ParseDate("2027-03-02")
 	if err != nil {
 		t.Fatal(err)
 	}

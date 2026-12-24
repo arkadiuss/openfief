@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-04a46a418018
+  - type: verified_by
+    from: SCEN-ui-approval-only-what-it-reads
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:50:24.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4551eefa603
+  - type: verified_by
+    from: SCEN-ui-approval-only-what-it-reads
+    to: TEST-ui-approvals-browser
+    created_at: 2026-12-24T11:50:25.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cca16df651d

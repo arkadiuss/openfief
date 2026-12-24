@@ -1497,3 +1497,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-317bebd5c156
+  - type: executable_for
+    from: SYM-m1-cmd-core-demomarket-test-testthesimulatedbrokertradesthedemosprices
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:25:42.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a33be2defff
+  - type: executable_for
+    from: SYM-m1-cmd-core-demomarket-test-firstfill
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:25:48.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e99ffb2f7b35
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-ownwords
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:55:03.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49fe25c84b38
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-ownwords
+    to: REQ-ui-approval-only-what-it-reads
+    created_at: 2026-12-24T11:55:03.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f11590d511b1
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testapprovalspagelistswhatwaits
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:56:10.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-650fbef37023

@@ -413,20 +413,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3e30c347c586
   - type: implements
-    from: SYM-demo-seed-top-up
-    to: REQ-demo-top-up-loaded-inputs
-    created_at: 2026-10-31T12:18:03.022Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0229fee5b278
-  - type: covered_by
-    from: SYM-demo-seed-top-up
-    to: TEST-demo-seed-top-up
-    created_at: 2026-10-31T12:18:03.089Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-70c4ee26ccb5
-  - type: implements
     from: SYM-ingest-app-holdings-scope-held-accounts
     to: REQ-ingest-sync-carries-holdings
     created_at: 2026-10-31T13:48:45.595Z
@@ -1035,3 +1021,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20477c9ac70e
+  - type: implements
+    from: SYM-demo-seed-top-up
+    to: REQ-demo-later-day-continues
+    created_at: 2026-12-24T14:23:09.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16a1d2c97989
+  - type: covered_by
+    from: SYM-demo-seed-top-up
+    to: TEST-demo-seed-top-up
+    created_at: 2026-12-24T14:23:09.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70c4ee26ccb5
