@@ -64,7 +64,7 @@ cache_key() {
     # Tracked and untracked-but-not-ignored .kb files: kibi reads both.
     {
       git ls-files -z --cached --others --exclude-standard -- .kb
-      printf '%s\0' patches/kibi-cli+*.patch patches/kibi-core+*.patch
+      printf '%s\0' patches/kibi-*.patch
     } | sort -zu >"$work/inputs"
     : >"$work/present"
     while IFS= read -r -d '' f; do

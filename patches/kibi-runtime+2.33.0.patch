@@ -1,0 +1,26 @@
+diff --git a/node_modules/kibi-runtime/dist/engine-daemon.js b/node_modules/kibi-runtime/dist/engine-daemon.js
+index 00fbf10..285d3d8 100755
+--- a/node_modules/kibi-runtime/dist/engine-daemon.js
++++ b/node_modules/kibi-runtime/dist/engine-daemon.js
+@@ -1244,7 +1244,7 @@ function utf8ChunkDecoder() {
+ 
+ // ../cli/src/prolog.ts
+ var importMetaDir = path4.dirname(fileURLToPath2(import.meta.url));
+-var DEFAULT_PROLOG_OUTPUT_MAX_BUFFER_BYTES = 8 * 1024 * 1024;
++var DEFAULT_PROLOG_OUTPUT_MAX_BUFFER_BYTES = 64 * 1024 * 1024;
+ var PROLOG_OUTPUT_OVERFLOW_ERROR = "Query exceeded bounded Prolog output capacity (ENOBUFS); narrow the operation or reduce stored entity size";
+ var INTERACTIVE_QUERY_FRAME_END = "__KIBI_QUERY_FRAME_END__";
+ var INTERACTIVE_QUERY_FRAME_TERMINATOR = `${INTERACTIVE_QUERY_FRAME_END}
+diff --git a/node_modules/kibi-runtime/dist/index.js b/node_modules/kibi-runtime/dist/index.js
+index 87afdc1..29e9621 100644
+--- a/node_modules/kibi-runtime/dist/index.js
++++ b/node_modules/kibi-runtime/dist/index.js
+@@ -9796,7 +9796,7 @@ var init_prolog = __esm(() => {
+   init_swipl_resolver();
+   init_utf8_transport();
+   importMetaDir = path5.dirname(fileURLToPath2(import.meta.url));
+-  DEFAULT_PROLOG_OUTPUT_MAX_BUFFER_BYTES = 8 * 1024 * 1024;
++  DEFAULT_PROLOG_OUTPUT_MAX_BUFFER_BYTES = 64 * 1024 * 1024;
+   INTERACTIVE_QUERY_FRAME_TERMINATOR = `${INTERACTIVE_QUERY_FRAME_END}
+ true.
+ 
