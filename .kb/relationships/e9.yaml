@@ -896,6 +896,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7bbe5c00fdac
   - type: implements
+    from: SYM-m1-execution-app-ledger-new
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:14:22.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb75fc284a78
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-new
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:14:22.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cf6776abeab
+  - type: implements
     from: SYM-m1-execution-intent-intent-kill
     to: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
     created_at: 2026-12-23T11:01:51.195Z
@@ -930,3 +944,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a76d99f447db
+  - type: implements
+    from: SYM-m1-execution-intent-intent-kill
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:31.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d77cb8610aea
+  - type: implements
+    from: SYM-m1-execution-intent-intent-kill
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:49:09.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44fc54cc574d

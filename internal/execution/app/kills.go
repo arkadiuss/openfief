@@ -1,0 +1,335 @@
+package app
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"slices"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+)
+
+// The bounds of a kill's transactions, whatever the connection's own timeouts say,
+// so that nothing stuck holds one up: how long each waits for a lock, a statement
+// takes, and the whole transaction may.
+const (
+	killStatement = 5 * time.Second
+	killStep      = 15 * time.Second
+	// barrierWait is also the longest a change that asks for authority waits behind
+	// a kill, only to be refused.
+	barrierWait = 2 * time.Second
+)
+
+// fiefWaits returns how long a kill waits for a fief's row each time it tries: the
+// first is short, so that a stuck fief holds up the others for a moment only.
+func fiefWaits() []time.Duration { return []time.Duration{200 * time.Millisecond, 3 * time.Second} }
+
+// Told is given a fief a kill stopped, or couldn't, with its orders to cancel, as
+// soon as that is so. A fief it couldn't stop at first may be told again.
+type Told func(fief fiefs.ID, out Outcome)
+
+// Kill takes the authority of every fief in scope and says, for each, which orders
+// to cancel (D-245, D-275): an active fief is suspended, its agent's intents not
+// yet routed are released, those waiting for the owner included, and a fief
+// approved and not yet active goes back to proposed. It sells nothing.
+//
+// It is KillEach, with all the outcomes at the end. An error leaves the kill
+// standing and unfinished, unless it couldn't be recorded, and the caller cancels
+// every outcome's orders whatever the error.
+func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope) (map[fiefs.ID]Outcome, error) {
+	out := map[fiefs.ID]Outcome{}
+	err := l.KillEach(ctx, scope, func(fief fiefs.ID, o Outcome) { out[fief] = o })
+	return out, err
+}
+
+// KillEach is Kill, telling each fief's outcome as soon as the fief is done.
+//
+// The kill is recorded first, in a transaction of its own that waits for no other
+// and needs no outbox. From its commit it stands until ClearKill: every change that
+// gives authority, an intent taken or routed among them, reads it itself, whatever
+// the fief's state still says, and is refused. Every kill is recorded, also of a
+// scope that is killed already.
+//
+// Then it waits for the changes that read the kills before that, a short while
+// (fiefsapp.Kills), and stops each fief in a transaction of its own, waiting for no
+// lock for long. So one fief that is stuck, or a change of any other, holds up none.
+// What it couldn't do it returns as an error: the kill then stays unfinished, which
+// is stored, and ResumeKills goes on with it, in any replica. It ends when no fief
+// in the scope is active or approved and none can become so.
+//
+// The end of ctx stops none of it. Call it outside any transaction: in one, the
+// kill would stand only once that commits. A scope of an agent and a sleeve at once
+// fails with fiefsapp.ErrInvalidScope. A kill that can't be recorded still stops the
+// fiefs it finds, but doesn't stand.
+func (l *BudgetLedger) KillEach(ctx context.Context, scope fiefsapp.Scope, tell Told) error {
+	if err := scope.Check(); err != nil {
+		return fmt.Errorf("killing: %w", err)
+	}
+	ctx = context.WithoutCancel(ctx)
+	unrecorded := l.recordKill(ctx, scope)
+	if err := errors.Join(unrecorded, l.finishKill(ctx, scope, unrecorded == nil, tell)); err != nil {
+		return fmt.Errorf("killing: %w", err)
+	}
+	return nil
+}
+
+// ResumeKills goes on with every kill that stands and isn't finished, as KillEach
+// does after recording one, and tells each fief's outcome, whose orders the caller
+// cancels. It is safe to repeat and to run in several replicas at once. Whatever
+// runs the gateway calls it at its start and every few seconds, until it returns no
+// error. A fief whose rows can't be read is stopped too, so only a lock that is held
+// or a database or an outbox that fails keeps a kill unfinished.
+func (l *BudgetLedger) ResumeKills(ctx context.Context, tell Told) error {
+	kills, err := l.standing(ctx)
+	if err != nil {
+		return fmt.Errorf("resuming the kills: %w", err)
+	}
+	var (
+		scopes []fiefsapp.Scope
+		failed []error
+	)
+	for i := range kills {
+		if k := &kills[i]; !k.Finished && !slices.Contains(scopes, k.Scope) {
+			scopes = append(scopes, k.Scope)
+			failed = append(failed, l.finishKill(context.WithoutCancel(ctx), k.Scope, true, tell))
+		}
+	}
+	if err := errors.Join(failed...); err != nil {
+		return fmt.Errorf("resuming the kills: %w", err)
+	}
+	return nil
+}
+
+// ClearKill ends the kill of the scope that the owner saw, on their approval by,
+// with those of that scope that stood when it was recorded, and no other: a fief under two scopes' stays
+// killed until both are cleared, and a kill that began since keeps standing and
+// fails this with fiefsapp.ErrKillChanged. seen is the newest one the owner was
+// shown (fiefsapp.Fiefs.Kills).
+//
+// It activates no fief: each stays suspended until the owner approves it again
+// (Reapprove), which is another approval. It fails with fiefsapp.ErrKillUnfinished
+// until the kill is finished (ResumeKills). An approval is used once (D-276): the same
+// clear on it again changes nothing, and another fails with
+// fiefsapp.ErrApprovalUsed.
+func (l *BudgetLedger) ClearKill(ctx context.Context, scope fiefsapp.Scope, seen fiefsapp.KillID, by fiefs.Approval) error {
+	if by == "" {
+		return fmt.Errorf("clearing a kill: %w", fiefs.ErrApprovalNeeded)
+	}
+	if err := scope.Check(); err != nil {
+		return fmt.Errorf("clearing a kill: %w", err)
+	}
+	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		at, err := l.now(ctx)
+		if err != nil {
+			return err
+		}
+		changed, err := l.fiefs.ClearKill(ctx, &fiefsapp.KillClear{Scope: scope, Seen: seen, Approval: by, At: at})
+		if err != nil || !changed {
+			return err //nolint:wrapcheck // wrapped below
+		}
+		return l.publish(ctx, []fiefsapp.Event{{Kind: "kill.cleared", Scope: scope, Kill: seen, Approval: by, At: at}})
+	})
+	if err != nil {
+		return fmt.Errorf("clearing a kill: %w", err)
+	}
+	return nil
+}
+
+// within runs one bounded transaction of a kill, waiting for a lock for wait.
+func (l *BudgetLedger) within(ctx context.Context, wait time.Duration, fn func(ctx context.Context) error) error {
+	ctx, cancel := context.WithTimeout(ctx, killStep)
+	defer cancel()
+	return l.fiefs.InTxWithin(ctx, wait, killStatement, fn) //nolint:wrapcheck // the caller says what failed
+}
+
+// recordKill records the kill in its own transaction. What has to be there exactly
+// when the kill is, as its audit entry will (D-250), belongs in it; what may fail or
+// wait, such as the outbox, doesn't.
+func (l *BudgetLedger) recordKill(ctx context.Context, scope fiefsapp.Scope) error {
+	err := l.within(ctx, barrierWait, func(ctx context.Context) error {
+		_, err := l.fiefs.RecordKill(ctx, scope)
+		return err //nolint:wrapcheck // wrapped below
+	})
+	if err != nil {
+		return fmt.Errorf("recording the kill: %w", err)
+	}
+	return nil
+}
+
+// standing lists the kills not cleared, in a bounded transaction.
+func (l *BudgetLedger) standing(ctx context.Context) ([]fiefsapp.StandingKill, error) {
+	var out []fiefsapp.StandingKill
+	err := l.within(ctx, barrierWait, func(ctx context.Context) error {
+		var err error
+		out, err = l.fiefs.StandingKills(ctx)
+		return err //nolint:wrapcheck // wrapped below
+	})
+	if err != nil {
+		return nil, fmt.Errorf("listing the kills: %w", err)
+	}
+	return out, nil
+}
+
+// finishKill does all that recording a kill of the scope leaves to do, and records
+// that the scope's kills are finished if all of it went well. Only the kills listed
+// before the barrier are: a later one has a barrier of its own to pass. recorded
+// says that it is for a kill that was recorded, so it stops nothing once that is
+// cleared.
+func (l *BudgetLedger) finishKill(ctx context.Context, scope fiefsapp.Scope, recorded bool, tell Told) error {
+	ids, untold := l.tellKills(ctx, scope)
+	unpassed := l.within(ctx, barrierWait, func(ctx context.Context) error { return l.fiefs.PassBarrier(ctx, scope) })
+	missed := l.stopScope(ctx, scope, recorded, tell)
+	if failed := errors.Join(untold, unpassed, missed); failed != nil || len(ids) == 0 {
+		return failed
+	}
+	err := l.within(ctx, barrierWait, func(ctx context.Context) error {
+		if cleared := l.checkStands(ctx, scope); cleared != nil {
+			return cleared
+		}
+		return l.fiefs.FinishKills(ctx, scope, ids)
+	})
+	if err != nil && !errors.Is(err, errCleared) {
+		return fmt.Errorf("finishing the kill: %w", err)
+	}
+	return nil
+}
+
+// tellKills returns the kills of the scope that aren't finished, each told, and an
+// error for those that couldn't be.
+func (l *BudgetLedger) tellKills(ctx context.Context, scope fiefsapp.Scope) ([]fiefsapp.KillID, error) {
+	all, err := l.standing(ctx)
+	failed := []error{err}
+	var ids []fiefsapp.KillID
+	for i := range all {
+		k := &all[i]
+		if k.Scope != scope || k.Finished {
+			continue
+		}
+		ids = append(ids, k.ID)
+		if !k.Told {
+			failed = append(failed, l.tellKill(ctx, k))
+		}
+	}
+	return ids, errors.Join(failed...)
+}
+
+// tellKill puts the kill's event in the outbox, once.
+func (l *BudgetLedger) tellKill(ctx context.Context, k *fiefsapp.StandingKill) error {
+	err := l.within(ctx, barrierWait, func(ctx context.Context) error {
+		if first, err := l.fiefs.TellKill(ctx, k.ID); err != nil || !first {
+			return err //nolint:wrapcheck // wrapped below
+		}
+		return l.publish(ctx, []fiefsapp.Event{{Kind: "kill.stands", Scope: k.Scope, Kill: k.ID, At: k.At}})
+	})
+	if err != nil {
+		return fmt.Errorf("telling the kill: %w", err)
+	}
+	return nil
+}
+
+// stopScope stops every fief in scope that has something to stop, and tells each.
+// Those it can't lock at once are tried again after the others. recorded says that
+// it is for a kill that was recorded.
+func (l *BudgetLedger) stopScope(ctx context.Context, scope fiefsapp.Scope, recorded bool, tell Told) error {
+	var ids []fiefs.ID
+	err := l.within(ctx, barrierWait, func(ctx context.Context) error {
+		var err error
+		ids, err = l.fiefs.InScope(ctx, scope)
+		return err //nolint:wrapcheck // wrapped below
+	})
+	if err != nil {
+		return fmt.Errorf("listing the fiefs to stop: %w", err)
+	}
+	var stands func(context.Context) error
+	if recorded {
+		stands = func(ctx context.Context) error { return l.checkStands(ctx, scope) }
+	}
+	var failed []error
+	for _, wait := range fiefWaits() {
+		if ids, failed = l.stopEach(ctx, ids, wait, stands, tell); len(ids) == 0 {
+			break
+		}
+	}
+	return errors.Join(failed...)
+}
+
+// stopEach stops the fiefs, waiting for each no longer than wait, and returns those
+// it couldn't stop, with why. It ends once the kill was cleared.
+func (l *BudgetLedger) stopEach(
+	ctx context.Context, ids []fiefs.ID, wait time.Duration, stands func(context.Context) error, tell Told,
+) ([]fiefs.ID, []error) {
+	var (
+		left   []fiefs.ID
+		failed []error
+	)
+	for _, id := range ids {
+		out, err := l.stopOne(ctx, id, wait, stands)
+		if errors.Is(err, errCleared) {
+			return nil, nil
+		}
+		if err != nil {
+			left, failed = append(left, id), append(failed, fmt.Errorf("killing fief %s: %w", id, err))
+		}
+		tell(id, out)
+	}
+	return left, failed
+}
+
+// errCleared reports that another replica finished the kill and the owner cleared
+// it meanwhile.
+var errCleared = errors.New("the kill was cleared")
+
+// checkStands fails with errCleared once no kill of the scope stands.
+func (l *BudgetLedger) checkStands(ctx context.Context, scope fiefsapp.Scope) error {
+	kills, err := l.fiefs.StandingKills(ctx)
+	if err != nil {
+		return fmt.Errorf("reading the kills: %w", err)
+	}
+	if !slices.ContainsFunc(kills, func(k fiefsapp.StandingKill) bool { return k.Scope == scope }) {
+		return errCleared
+	}
+	return nil
+}
+
+// stopOne stops one fief for a kill in its own transaction, unless stands, asked
+// once the fief is stopped and held, fails: a fief approved again after the kill was
+// cleared stays active. One it can't stop has an outcome with no Fief, and its
+// orders all the same, read apart from the fief: the kill stands by then, so its
+// agent gets no other.
+func (l *BudgetLedger) stopOne(ctx context.Context, fief fiefs.ID, wait time.Duration, stands func(context.Context) error) (Outcome, error) {
+	var out Outcome
+	err := l.within(ctx, wait, func(ctx context.Context) error {
+		var err error
+		out, err = l.stop(ctx, fief, fiefs.SuspensionKill, func(_ context.Context, s *step) error { return s.kill() })
+		if err != nil || stands == nil {
+			return err
+		}
+		return stands(ctx)
+	})
+	if err == nil || errors.Is(err, errCleared) {
+		return out, err
+	}
+	out = Outcome{OpenOrders: OpenOrders{NotListed: []OpenOrder{{}}}}
+	unlisted := l.within(ctx, wait, func(ctx context.Context) error {
+		out.OpenOrders = l.openOrders(ctx, fief)
+		return nil
+	})
+	return out, errors.Join(err, unlisted)
+}
+
+// kill does to the fief what a kill does: it suspends an active one, whose agent's
+// intents not yet routed halt then releases, and voids the approval of one not yet
+// active. Any other has no authority left to take.
+func (s *step) kill() error {
+	if s.was.Fief.State != fiefs.StateApproved {
+		return s.suspend(fiefs.SuspensionKill)
+	}
+	next, err := s.was.Fief.VoidApproval(fiefs.VoidingKill)
+	if err != nil {
+		return fmt.Errorf("the fief: %w", err)
+	}
+	s.next, s.event, s.voiding = next, string(fiefs.EventVoidApproval), fiefs.VoidingKill
+	return nil
+}

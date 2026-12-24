@@ -916,6 +916,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4cb1b1aec39a
+  - type: specified_by
+    from: REQ-fiefs-global-kill-stands
+    to: SCEN-fiefs-global-kill-stands
+    created_at: 2026-12-23T12:36:58.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64fe40bab7fb
   - type: depends_on
     from: REQ-fiefs-mode
     to: REQ-decision-d235-1-every-fief-has-a-mode

@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-679efb8d0aca
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-reactivate
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:42:47.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb800b093073
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-reactivate
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:47.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d9006ff651d

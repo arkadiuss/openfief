@@ -1091,6 +1091,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-500a3ab26179
+  - type: specified_by
+    from: REQ-execution-stop-releases-intents
+    to: SCEN-execution-stop-releases-intents
+    created_at: 2026-12-23T11:07:26.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba5e26672c36
+  - type: implements
+    from: SYM-m1-execution-postgres-migrate-appliedversions
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:21:24.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c76f61b7711
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-appliedversions
+    to: TEST-execution-migrations
+    created_at: 2026-12-23T11:21:24.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80892223ab19
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-appliedversions
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:21:24.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4609e1ced8dd
+  - type: implements
+    from: SYM-m1-fiefs-record-reservationrecord
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:31:50.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efcb253c3bc4
+  - type: covered_by
+    from: SYM-m1-fiefs-record-reservationrecord
+    to: TEST-fiefs-budget-record
+    created_at: 2026-12-23T11:31:50.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99e791d2fa36
   - type: implements
     from: SYM-m1-fiefs-lease-budget-available
     to: REQ-decision-d236-4-market-value-never-counts
@@ -1105,3 +1147,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70800a1bab8e
+  - type: implements
+    from: SYM-m1-execution-correction-order-cancelconfirmed
+    to: REQ-execution-corrections
+    created_at: 2026-12-23T16:05:40.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abe4d15ae3c0
+  - type: covered_by
+    from: SYM-m1-execution-correction-order-cancelconfirmed
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:05:40.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97f5214e8f68
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-stuck
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:10:03.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7913bc976521

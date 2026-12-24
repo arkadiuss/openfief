@@ -1273,6 +1273,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1a4a71f8b92f
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgersources-policy
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:09:50.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ba9b9cf6271
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-queueholdings
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:30:33.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b80a555e780
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queueholdings
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:33.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6448f37bbe5
   - type: implements
     from: SYM-m1-fiefs-fill-budget-reserved
     to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends

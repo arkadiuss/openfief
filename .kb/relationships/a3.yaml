@@ -1547,9 +1547,156 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-37140219bc2e
   - type: implements
+    from: SYM-m1-execution-app-ports-fiefs
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:18:23.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10c7b23beb94
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-fiefs
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:18:23.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4fc6b541540
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-judge
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:19:21.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5fe947c9ff6
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-judge
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:19:21.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d806e76c0bf
+  - type: implements
+    from: SYM-m1-execution-postgres-store-decoder
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:24:03.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bf86fd061e9
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-decoder
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:24:03.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7d82df89f28
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-record
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:27:03.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fcc9523dff2
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-record
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:27:03.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44bb6303849f
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-queuehistory
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:30:43.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62ea35d3033c
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queuehistory
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:43.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d13f04fdc4b7
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queuehistory
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:30:43.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c2b687c40cb
+  - type: implements
     from: SYM-m1-execution-intent-intent-deny
     to: REQ-decision-d241-2-reservation-released-on-denial-expiry-cancel-kill
     created_at: 2026-12-23T11:01:33.702Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22d84d8157f3
+  - type: implements
+    from: SYM-m1-execution-app-settling-step-close
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:43:40.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75e751140893
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-step-close
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:43:40.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09f062ee4ef2
+  - type: implements
+    from: SYM-m1-execution-postgres-store-queueconfirmations
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:44:10.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9f320c76ad0
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-queueconfirmations
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:44:10.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32f88a2b91be
+  - type: implements
+    from: SYM-m1-execution-intent-intent-deny
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:48:56.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad3568de570b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-authorityleft
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:08:00.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25fd11ced8b9
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-recordkill
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:48:08.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5c64c004271
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-recordkill
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:48:08.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54a47d4f949f
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-recordkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:48:08.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c31ece0842ce
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-recordkill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:48:08.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adf2a3716256

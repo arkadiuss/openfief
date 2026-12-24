@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d235-4-approve-each-waits-for-the-owner",
+  "sourceFile": "internal/execution/intent.go",
+  "symbol": "Intent.Approve",
+  "verdict": "keeps",
+  "note": "Approve still needs the owner's approval of an awaiting intent and is the only way an agent's one routes in approve-each; the change adds an outcome where that approval has no effect and the intent keeps waiting.",
+  "statementHash": "sha256:5f593906caa1de887a2241747271692820fefd02c29de362f3f46f27517340ef",
+  "codeHash": "sha256:3728188d42c6486e8152c67ca8d30d390d0b1610c8f6def2b3452ab0a0d353dd",
+  "startLine": 281,
+  "endLine": 305,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

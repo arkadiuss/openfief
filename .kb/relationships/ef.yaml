@@ -1140,3 +1140,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c68423f93ac
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgersources-beforeflow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:18:45.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d06444de01af
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-bookorrefuse
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T18:23:54.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c1d1521dcaa
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-bookorrefuse
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:23:54.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f2bddd59c9e
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-wantended
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:41:49.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64535e24d8b8

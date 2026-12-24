@@ -1407,20 +1407,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-95ac910dc479
   - type: covered_by
-    from: SYM-m1-execution-rules-activity-since
-    to: TEST-execution-rules
-    created_at: 2026-12-23T10:26:08.105Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-89321652c41b
-  - type: implements
-    from: SYM-m1-execution-rules-activity-since
-    to: REQ-execution-rule-types
-    created_at: 2026-12-23T10:26:08.148Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4b0001b64565
-  - type: covered_by
     from: SYM-m1-execution-rules-priceband
     to: TEST-execution-rules
     created_at: 2026-12-23T10:27:11.616Z
@@ -1434,6 +1420,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d105120d20ba
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-testmodeloweredwhileintentsreserveappliestoallofthem
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:09:00.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40ef60952dae
   - type: depends_on
     from: REQ-execution-lifecycle
     to: REQ-decision-d249-1-intent-lifecycle
@@ -1462,3 +1455,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0da50ab29d29
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-ownersessionid
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T15:34:05.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfa6b76ff940
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-ownersessionid
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:34:05.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0e37421373f
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-kindof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:26:16.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e71d47f089fd
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-end
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:10:20.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-021ce076748e
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:39:05.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96b15dc47d62
+  - type: depends_on
+    from: REQ-execution-lifecycle
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:24:35.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dc32c80ecf2
+  - type: depends_on
+    from: REQ-execution-lifecycle
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:49:11.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d30c4950d10
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-decision-d278-2-last-close-outside-a-session
+    created_at: 2026-12-23T20:50:49.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2e6ec806174
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-decision-d278-3-last-close-in-a-session-without-a-quote
+    created_at: 2026-12-23T20:51:07.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef8400bb7229
+  - type: implements
+    from: SYM-m1-execution-rules-priceband
+    to: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+    created_at: 2026-12-23T20:51:39.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfcf71fb2af8
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testholdinggoneisdamage
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:27.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d98f7cbb1952

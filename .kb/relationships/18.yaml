@@ -1386,12 +1386,61 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-23f0f447a821
   - type: implements
+    from: SYM-m1-execution-app-orders-dayof
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:16:43.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8475208d1b3
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-dayof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:16:43.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31d6b76709b8
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-dayof
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:16:43.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fda9b8274348
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-submit
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:19:02.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36e7b422311f
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-submit
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:19:02.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53d8ee372228
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-submit
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:19:02.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6abc8164e691
+  - type: implements
     from: SYM-m1-execution-order-order-unfilled
     to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled
     created_at: 2026-12-23T11:04:21.330Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d864dcb11a4
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-raise
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:18:59.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28717663abce
   - type: implements
     from: SYM-m1-execution-order-order-unfilled
     to: REQ-decision-d249-8-cancelled-released-or-committed
@@ -1399,3 +1448,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-444d5909cbe6
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-killsover
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:29:16.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfe2e37c697e
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-killsover
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:29:16.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7abdb7c140d
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-killsover
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:29:16.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b97ee2045ee
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapproval
+    to: REQ-fiefs-voided-approval-stored
+    created_at: 2026-12-23T22:09:41.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10bc0fb199d9
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-voidapproval
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:09:41.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5947533cde07

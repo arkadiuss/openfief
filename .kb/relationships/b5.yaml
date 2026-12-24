@@ -1280,3 +1280,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7ea07b80006
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgersources-sleevecash
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:10:06.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdb68a0d6572
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-tradeddaily
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T12:55:16.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c70ff67cc567
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testtopupstayswithinthesleevescash
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:08:53.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a9a52815bf8
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-refused-test-testrefusedfilliskeptoncewhenreportedatonce
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:23:32.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95f0b5eb1320
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-refusal
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T18:24:05.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2e5bf608126
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-refusal
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:24:05.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca14ab9e1ac5
+  - type: implements
+    from: SYM-m1-execution-intent-approvaloutcome
+    to: REQ-execution-rules-at-routing
+    created_at: 2026-12-23T18:16:54.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f765db6288a6
+  - type: implements
+    from: SYM-m1-execution-intent-approvaloutcome
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:16:54.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb526f28fb4f
+  - type: covered_by
+    from: SYM-m1-execution-intent-approvaloutcome
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:16:54.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a957306f70c
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-testapprovalnottakenwritesnothing
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T19:32:22.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f296d3be0c7c
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-clearkill
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T23:43:32.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adf653338032
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-clearkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:32.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81a01100bef4
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-clearkill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:32.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7064759314cd

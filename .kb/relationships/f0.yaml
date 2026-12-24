@@ -1238,3 +1238,143 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58462ca68b40
+  - type: implements
+    from: SYM-m1-execution-app-submit-reject
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T11:20:32.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ecc0db68ec3
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-reject
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:20:32.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35b7d0d8e4e7
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-reject
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:20:32.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c883d5285f1e
+  - type: implements
+    from: SYM-m1-execution-app-unreadable-asdamage
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T16:59:41.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11ce73526fbe
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-asdamage
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:59:41.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7e32481a265
+  - type: covered_by
+    from: SYM-m1-execution-app-unreadable-asdamage
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:59:41.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03f993556e1b
+  - type: implements
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: REQ-execution-owner-settles
+    created_at: 2026-12-23T16:05:34.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd71a6369473
+  - type: covered_by
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:05:34.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5cb750c389b
+  - type: specified_by
+    from: REQ-execution-rules-at-routing
+    to: SCEN-execution-rules-at-routing
+    created_at: 2026-12-23T17:24:36.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6e143543337
+  - type: depends_on
+    from: REQ-execution-rules-at-routing
+    to: REQ-decision-d249-9-awaiting-intent-released
+    created_at: 2026-12-23T20:49:14.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e13d74fccbd8
+  - type: depends_on
+    from: REQ-execution-rules-at-routing
+    to: REQ-decision-d277-1-rules-checked-again-at-approval
+    created_at: 2026-12-23T20:49:28.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-476283d797d0
+  - type: depends_on
+    from: REQ-execution-rules-at-routing
+    to: REQ-decision-d277-2-denied-at-approval-releases
+    created_at: 2026-12-23T20:49:42.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d3f21a5c20a
+  - type: depends_on
+    from: REQ-execution-rules-at-routing
+    to: REQ-decision-d277-4-routing-follows-at-once
+    created_at: 2026-12-23T20:50:12.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1a047a84360
+  - type: depends_on
+    from: REQ-execution-rules-at-routing
+    to: REQ-decision-d277-5-rate-limit-judged-when-sent
+    created_at: 2026-12-23T20:50:25.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92fd0eb9a951
+  - type: implements
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: REQ-decision-d279-4-nothing-released-on-a-timer
+    created_at: 2026-12-23T20:53:09.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c064e7385cd
+  - type: implements
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: REQ-decision-d279-5-owner-settles-at-what-is-booked
+    created_at: 2026-12-23T20:53:23.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6aecb9f7063
+  - type: implements
+    from: SYM-m1-execution-correction-order-settleatbooked
+    to: REQ-decision-d279-6-settling-is-the-one-exception
+    created_at: 2026-12-23T20:53:35.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41a1422bb278
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-fiefs-kills
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T23:47:02.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0f8ae6e11f0
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-fiefs-kills
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:02.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a3d9a81cd88
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-fiefs-kills
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:47:02.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cbca688038b

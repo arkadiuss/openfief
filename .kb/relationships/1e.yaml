@@ -1302,12 +1302,103 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-21e97659c768
   - type: implements
+    from: SYM-m1-execution-app-orders-ordersof
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:17:56.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5131df591f2f
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-ordersof
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:17:56.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a09716a378b
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-send
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:23:11.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec649950361f
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-send
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:23:11.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-737f051c9c5c
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-send
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:23:11.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cb4ca8a25b1
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-insert
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:31:22.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec4d6dbe46d1
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-insert
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:31:22.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d576dc245dd
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-insert
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:31:23.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d494b3492942
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-lock
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:31:27.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b4218b95f57
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-lock
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:31:27.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cc664ebc822
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-lock
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:31:27.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dce5349eb536
+  - type: implements
     from: SYM-m1-fiefs-lease-reservation-uses
     to: REQ-decision-d241-5-sell-reserves-only-the-fee-past-the-held-one
     created_at: 2026-12-23T11:11:40.192Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e311da1755c7
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-keepunbooked
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T15:46:08.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d3c7ae62f4e
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-keepunbooked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:46:08.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9026f75ede2
   - type: depends_on
     from: REQ-identity-audit-chain-one-writer
     to: REQ-decision-d250-2-entry-carries-the-previous-hash

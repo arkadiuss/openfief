@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d268-1-mode-read-when-routing",
+  "sourceFile": "internal/execution/intent.go",
+  "symbol": "Intent.Approve",
+  "verdict": "keeps",
+  "note": "Approve still reads the mode from the fief as it is now, through moveIn, before anything else.",
+  "statementHash": "sha256:274aec00a8a51a44a0b86cb8da2c15a78c150fcf3e1a71db779277900591634d",
+  "codeHash": "sha256:3728188d42c6486e8152c67ca8d30d390d0b1610c8f6def2b3452ab0a0d353dd",
+  "startLine": 281,
+  "endLine": 305,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

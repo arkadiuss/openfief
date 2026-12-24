@@ -1469,3 +1469,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aef42e85f2f2
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-approve
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:15:37.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-637163ee767c
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-approve
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:15:37.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6772d2b13225
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-num
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:29:52.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97f71f90425e
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-num
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:29:52.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db287e1c0be2
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-confirmedat
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:06:33.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7081749d99c1

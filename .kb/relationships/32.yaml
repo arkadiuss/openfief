@@ -1196,3 +1196,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d72c8597ab27
+  - type: implements
+    from: SYM-m1-execution-correction-settlement
+    to: REQ-execution-owner-settles
+    created_at: 2026-12-23T16:05:22.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b930d432c5a
+  - type: covered_by
+    from: SYM-m1-execution-correction-settlement
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:05:22.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d10109aa1e92
+  - type: implements
+    from: SYM-m1-execution-correction-confirmation-same
+    to: REQ-execution-newest-confirmation
+    created_at: 2026-12-23T16:50:18.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2d407a8825f
+  - type: covered_by
+    from: SYM-m1-execution-correction-confirmation-same
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:50:18.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ad59cc14fff
+  - type: specified_by
+    from: REQ-decision-d279-4-nothing-released-on-a-timer
+    to: SCEN-execution-owner-settles
+    created_at: 2026-12-23T20:53:01.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa9ee6e5d28d
+  - type: implements
+    from: SYM-m1-execution-app-control-step-suspend
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:42:42.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0c31723d16d
+  - type: covered_by
+    from: SYM-m1-execution-app-control-step-suspend
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:42:42.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7acb9c5c5c2c
+  - type: covered_by
+    from: SYM-m1-execution-app-control-step-suspend
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:42.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-750bc659e294
+  - type: covered_by
+    from: SYM-m1-execution-app-control-step-suspend
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:42:42.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-341f88e738d7

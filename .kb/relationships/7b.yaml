@@ -1175,6 +1175,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b04201e4b9db
+  - type: implements
+    from: SYM-m1-fiefs-postgres-read-breachrow
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:39.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58470f26031d
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-breachrow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:39.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c22a952cfbb3
   - type: executable_for
     from: SYM-m1-fiefs-sellall-test-testsellallofoneisinundertwosymbols
     to: TEST-fiefs-sellall
@@ -1196,3 +1210,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e0ddf163836
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-bookedon
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:10:15.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d04624057b9
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-testcorrectionafterthereleaseissettled
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:41:54.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3479a8c20c5

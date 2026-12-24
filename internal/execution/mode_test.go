@@ -272,7 +272,7 @@ func checkRoutes(t *testing.T, f *fiefs.Fief, i *execution.Intent) {
 		route execution.Route
 	}{
 		{"AutoApprove", (*execution.Intent).AutoApprove, execution.StateReserved, []fiefs.Mode{fiefs.ModeAutotrade}, execution.RouteBroker},
-		{"Approve", (*execution.Intent).Approve, execution.StateAwaitingApproval, []fiefs.Mode{fiefs.ModeApproveEach, fiefs.ModeAutotrade}, execution.RouteBroker},
+		{"Approve", approveNow(t), execution.StateAwaitingApproval, []fiefs.Mode{fiefs.ModeApproveEach, fiefs.ModeAutotrade}, execution.RouteBroker},
 		{"PlaceByHand", (*execution.Intent).PlaceByHand, execution.StateAwaitingApproval, []fiefs.Mode{fiefs.ModeManual}, execution.RouteByHand},
 	}
 	for _, s := range steps {
@@ -387,7 +387,7 @@ func TestChangeModeRefuses(t *testing.T) {
 // mode doesn't apply to the owner's own action.
 func TestChangeModeLeavesTheSellAll(t *testing.T) {
 	t.Parallel()
-	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}}
+	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), Basis: fiefs.QuoteSession}}
 	f, intents, _, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, fiefs.ConnectionNone, flatFee{})
 	if err != nil {
 		t.Fatal(err)
@@ -410,7 +410,7 @@ func TestChangeModeLeavesTheSellAll(t *testing.T) {
 // out an open reservation's intent; placed by hand it no longer waits.
 func TestLeavingManual(t *testing.T) {
 	t.Parallel()
-	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}}
+	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), Basis: fiefs.QuoteSession}}
 	selling, sales, _, err := execution.SellAll(holding(t, fiefs.ModeManual), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, fiefs.ConnectionNone, flatFee{})
 	if err != nil {
 		t.Fatal(err)
@@ -530,7 +530,7 @@ func TestSellAll(t *testing.T) {
 // connection account, and checks that its one intent is left in state want.
 func checkSellAll(t *testing.T, mode fiefs.Mode, account fiefs.Connection, want execution.State) {
 	t.Helper()
-	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}}
+	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), Basis: fiefs.QuoteSession}}
 	next, intents, _, err := execution.SellAll(holding(t, mode), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, account, flatFee{})
 	if err != nil || len(intents) != 1 {
 		t.Fatalf("SellAll = %v, %v", intents, err)
@@ -547,7 +547,7 @@ func checkSellAll(t *testing.T, mode fiefs.Mode, account fiefs.Connection, want 
 // intent.
 func TestSellAllRefuses(t *testing.T) {
 	t.Parallel()
-	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}}
+	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), Basis: fiefs.QuoteSession}}
 	if _, intents, _, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, fiefs.ConnectionTrading, flatFee{}); !errors.Is(err, fiefs.ErrApprovalNeeded) || intents != nil {
 		t.Errorf("a sell-all with no approval: %v, %v; want ErrApprovalNeeded and no intent", intents, err)
 	}
@@ -603,7 +603,7 @@ func TestUnsoldOf(t *testing.T) {
 // sellAllIntents returns the intents of a sell-all of 10 units of TESTA, routed.
 func sellAllIntents(t *testing.T) []execution.Intent {
 	t.Helper()
-	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), CurrentTradingDay: true}}
+	quotes := map[ledger.Instrument]fiefs.Quote{instrument(t): {Price: pln(t, "100"), Basis: fiefs.QuoteSession}}
 	_, intents, _, err := execution.SellAll(holding(t, fiefs.ModeAutotrade), &fiefs.SellAllRequest{ID: "sa-1", Approval: "passkey-2", BelowPercent: kernel.NewDecimal(10, 0), Quotes: quotes}, fiefs.ConnectionTrading, flatFee{})
 	if err != nil {
 		t.Fatal(err)
@@ -619,7 +619,7 @@ func checkSellAllStarts(t *testing.T, i *execution.Intent, f *fiefs.Fief) {
 	order := &execution.Order{BrokerID: "b-1", Quantity: i.Quantity, Limit: i.Limit}
 	start := (*execution.Intent).Accept
 	if i.State == execution.StateAwaitingApproval {
-		if _, err := i.Approve(f); !errors.Is(err, execution.ErrTransition) {
+		if _, err := approveNow(t)(i, f); !errors.Is(err, execution.ErrTransition) {
 			t.Errorf("Approve: err = %v; want ErrTransition", err)
 		}
 		placed, err := i.PlaceByHand(f)
@@ -674,11 +674,11 @@ func TestCancelWithNothingFilled(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			return confirmedCancel(t)(o.Kill(units(0)))
+			return confirmedCancel(t)(o.Kill(confirms(0, "ref-0", 0)))
 		},
 		"killed before its order was accepted": func(t *testing.T, i *execution.Intent) execution.Order {
 			t.Helper()
-			o, err := i.CancelBeforeAccept(execution.EventKill)
+			o, err := i.CancelBeforeAccept(execution.EventKill, confirms(0, "ref-0", 0))
 			if err != nil {
 				t.Fatal(err)
 			}

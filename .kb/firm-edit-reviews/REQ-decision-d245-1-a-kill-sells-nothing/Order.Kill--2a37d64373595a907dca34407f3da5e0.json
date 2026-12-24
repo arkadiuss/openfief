@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d245-1-a-kill-sells-nothing",
+  "sourceFile": "internal/execution/order.go",
+  "symbol": "Order.Kill",
+  "verdict": "keeps",
+  "note": "Order.Kill still only records the broker's confirmation that a kill cancelled the rest of the order, and makes no order or sale; it now takes the whole confirmation instead of its quantity.",
+  "statementHash": "sha256:f3fd5b071ccd95d62bca131493993db7f5b1a5979e68d08f0ec257ebbf1d87fd",
+  "codeHash": "sha256:fff3f68b35b0902a947860fea23db3af149f3ef46861fccae1a427c73a1adb06",
+  "startLine": 157,
+  "endLine": 159,
+  "recordedAt": "2026-12-23T17:06:53.048Z"
+}

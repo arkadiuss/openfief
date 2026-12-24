@@ -1133,6 +1133,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-507a86c39296
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgersources
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:09:45.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1142717a5e63
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-reapprove
+    to: REQ-fiefs-reactivation-needs-exit-reserve
+    created_at: 2026-12-23T11:14:07.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb1d2ca017d4
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-reapprove
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:14:07.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c68aa73ada8d
+  - type: implements
+    from: SYM-m1-execution-app-ledger-placed-event
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:15:31.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30e0c7ea749e
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-placed-event
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:15:31.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7631c2f408c7
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-insert
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:22:29.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fadb7630a1d
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-insert
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:22:29.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b536518a761f
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-insert
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:22:29.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed1d2ae6300a
   - type: specified_by
     from: REQ-decision-d249-4-each-fill-commits-its-notional
     to: SCEN-fiefs-lease-within-limit
@@ -1147,3 +1203,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e51cfb649f07
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-waits
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:26:44.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae8eeca5af6d
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-rulebook
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T18:43:55.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c80515f9ad85
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-rulebook
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:43:55.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1342c1427afd
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-authority-wantstoppedafter
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:04.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-499943876070

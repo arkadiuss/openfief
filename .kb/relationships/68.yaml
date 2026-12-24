@@ -1154,6 +1154,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9a066199c7f
+  - type: implements
+    from: SYM-m1-execution-app-ledger-budgetledger
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:14:15.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f32ea2607646
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-budgetledger
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:14:15.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ca200bff66e
   - type: depends_on
     from: REQ-fiefs-lease-within-limit
     to: REQ-decision-d236-3-what-usage-is
@@ -1175,3 +1189,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f879eb89070b
+  - type: implements
+    from: SYM-m1-execution-correction-order-checkcorrection
+    to: REQ-execution-corrections
+    created_at: 2026-12-23T16:06:13.801Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-813649679f68
+  - type: covered_by
+    from: SYM-m1-execution-correction-order-checkcorrection
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:06:13.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-064648de8c50
+  - type: implements
+    from: SYM-m1-fiefs-pricing-quotebases
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:38:32.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d440def2dcd
+  - type: covered_by
+    from: SYM-m1-fiefs-pricing-quotebases
+    to: TEST-fiefs-sellall
+    created_at: 2026-12-23T18:38:32.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8751dde94039
+  - type: implements
+    from: SYM-m1-execution-correction-order-checkcorrection
+    to: REQ-decision-d279-1-later-confirmation-corrects
+    created_at: 2026-12-23T20:52:21.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-213251b0e17e
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-tellkill
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:44:02.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-985f0839edbd
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-tellkill
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:44:02.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72a11ab6b053
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-tellkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:44:02.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf65f00e71f0
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-tellkill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:44:02.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8d7d0e4b703

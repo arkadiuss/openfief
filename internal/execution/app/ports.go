@@ -1,0 +1,306 @@
+// Package app holds the execution context's use cases over the budget ledger
+// (docs/DESIGN.md D-241, D-247 to D-249): an agent's intent, checked by the
+// fief's rules and reserved, its way to an order, the order's fills and cancel,
+// and the changes of a fief that touch its open intents: its mode, its
+// settings, a kill, a suspension, a revoke, a hand-over and a reactivation.
+//
+// It sends no order and asks no broker: the gateway, not built yet, does what
+// an Outcome says to cancel and reports back what the broker confirmed. Nor
+// does it check who calls: an approval is the reference of one the core
+// verified (fiefs.Approval, D-244).
+package app
+
+import (
+	"context"
+	"errors"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// Errors of the use cases and the store. None quotes an amount or a quantity
+// (GR-12).
+var (
+	// ErrUnknownIntent reports an intent ID with no intent.
+	ErrUnknownIntent = errors.New("unknown intent")
+	// ErrIntentExists reports an intent sent under an ID that is taken.
+	ErrIntentExists = errors.New("the intent already exists")
+	// ErrNoOrder reports a settlement of an intent with no order, or a cancel
+	// that confirms units filled of one: what the broker did is recorded first
+	// (BudgetLedger.Accept, BudgetLedger.Fill).
+	ErrNoOrder = errors.New("the intent has no order")
+	// ErrCorrupt reports stored rows that make no intent or order, or take no
+	// more of what they should. A fill they refuse is kept (BudgetLedger.Fill).
+	ErrCorrupt = errors.New("corrupt intent rows")
+	// ErrOtherAccount reports an order on another account than the fief's other
+	// orders are on. A fill on one is kept (WhyOtherAccount).
+	ErrOtherAccount = errors.New("the fief trades on another account")
+	// ErrUnavailable reports an intent refused because what it is checked
+	// against, the rules, the market data or the fees, can't be read now
+	// (D-248). Nothing is stored, and it may be sent again.
+	ErrUnavailable = errors.New("the intent can't be checked now")
+	// ErrExpired reports an intent past its own expiry, which is neither approved nor
+	// routed any more. It holds its reservation until BudgetLedger.Expire.
+	ErrExpired = errors.New("the intent has expired")
+)
+
+// Placed is an intent with the order it became, nil until it has one.
+type Placed struct {
+	Intent execution.Intent
+	Order  *execution.Order
+	// ExpiresAt is the intent's own expiry, zero for one sent without.
+	ExpiresAt time.Time
+	// Approval is the owner's approval that the routing decision was made on, empty
+	// without one.
+	Approval fiefs.Approval
+}
+
+// NewIntent is an intent to store for the first time.
+type NewIntent struct {
+	Intent execution.Intent
+	// ExpiresAt is its own expiry, zero for none, and MaxFee the fee its agent expects,
+	// zero for the owner's own.
+	ExpiresAt time.Time
+	MaxFee    kernel.Money
+}
+
+// Waiting is an intent that holds a reservation and is no order yet: reserved, and
+// to be routed, or awaiting the owner. ExpiresAt is zero for one with no expiry of
+// its own.
+type Waiting struct {
+	Intent      execution.IntentID
+	Fief        fiefs.ID
+	State       execution.State
+	SubmittedAt time.Time
+	ExpiresAt   time.Time
+}
+
+// Why says why no fief took a fill. A fill kept for any of these reasons that is
+// booked to an order afterwards, on another report of it, is no longer open.
+type Why string
+
+// The reasons, a closed set.
+const (
+	// WhyOutsideFief: the fief is handed over or closed, so the fill belongs to
+	// the account, outside any fief, and needs an attention item (D-247).
+	WhyOutsideFief Why = "outside_fief"
+	// WhyUnexplained: its intent was never routed, so no order of it can be at
+	// the broker. The reconciler has to explain it.
+	WhyUnexplained Why = "unexplained"
+	// WhyUnreadable: rows of its fief, its intent or its order can't be read or
+	// take no fill. It is kept until they are repaired (BudgetLedger.BookKept).
+	WhyUnreadable Why = "unreadable"
+	// WhyOtherAccount: it is on another account than the fief's other orders are
+	// on.
+	WhyOtherAccount Why = "other_account"
+	// WhyUnknownIntent: there is no intent of the ID it names, or it names none.
+	WhyUnknownIntent Why = "unknown_intent"
+	// WhyInvalidOrder: the order it names, by its broker ID, account, quantity or
+	// currency, can't be its intent's.
+	WhyInvalidOrder Why = "invalid_order"
+	// WhyFee: its fee is below zero, a rebate, or in another currency than its
+	// price. How such a fee counts against the lease isn't decided.
+	WhyFee Why = "fee_not_bookable"
+	// WhyNoTime: it has no time, or one of no year from 1 to 9999, so its lot has no day.
+	WhyNoTime Why = "no_time"
+)
+
+// UnbookedFill is a fill no fief took, kept with all that booking it to the
+// account's ledger, or later to its fief, takes: the broker's order it names,
+// with its account, and the intent with its fief, side and instrument. Of an
+// intent that can't be read, only its ID and its fief are known; the rest is in
+// its rows once they are repaired. Of an unknown one there is the ID alone, and
+// the order may lack what made it invalid. Nothing books one to the account yet.
+type UnbookedFill struct {
+	Why    Why
+	Intent execution.Intent
+	// Order is the order as the report named it: its broker ID, account,
+	// quantity and limit price.
+	Order execution.Order
+	Fill  execution.Fill
+}
+
+// Store keeps the intents, their policy decisions, orders and fills. Its
+// methods join the transaction ctx carries (Fiefs.InTx). A fief's intents
+// change only while the fief is locked, or with its version.
+type Store interface {
+	Listings
+
+	// Insert stores a new intent with its policy decision, or fails with
+	// ErrIntentExists.
+	Insert(ctx context.Context, i *NewIntent, at time.Time) error
+	// Fief returns the fief of an intent, which never changes, or fails with
+	// ErrUnknownIntent.
+	Fief(ctx context.Context, id execution.IntentID) (fiefs.ID, error)
+	// Intent returns an intent with its order and fills.
+	Intent(ctx context.Context, id execution.IntentID) (Placed, error)
+	// Open returns every intent of the fief that holds a reservation: reserved,
+	// awaiting the owner, or routed with an order not yet settled.
+	Open(ctx context.Context, fief fiefs.ID) ([]Placed, error)
+	// SubmittedSince returns the intents the fief's agent submitted since from,
+	// whatever became of them.
+	SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]execution.Submission, error)
+	// Save stores where an intent and its order are now, the intent's routing
+	// decision with its approval, and the order's new fills and confirmations. It
+	// fails with fiefsapp.ErrFillElsewhere for a fill whose execution ID is booked to
+	// another order, and with fiefsapp.ErrApprovalUsed for an approval of another
+	// intent.
+	Save(ctx context.Context, p *Placed, at time.Time) error
+	// KeepUnbooked stores a fill no fief took, and says whether it did: false
+	// for one it has for the same intent already, booked or kept, though one kept
+	// as WhyUnreadable is kept again for the reason found since. It fails with
+	// fiefsapp.ErrFillElsewhere for one another intent has.
+	KeepUnbooked(ctx context.Context, u *UnbookedFill, at time.Time) (bool, error)
+	// Unreadable returns the fief's fills kept as WhyUnreadable that aren't
+	// booked or kept as another kind since, oldest first. Their intents have
+	// their ID and fief alone.
+	Unreadable(ctx context.Context, fief fiefs.ID) ([]UnbookedFill, error)
+	// Account returns the account the fief's orders are on, empty before the
+	// first.
+	Account(ctx context.Context, fief fiefs.ID) (ledger.AccountID, error)
+}
+
+// Listings name intents and orders by their rows' names, states and times alone:
+// what else of them, or of their fief, can't be read doesn't matter. Each is oldest
+// first.
+type Listings interface {
+	// Waiting returns every fief's intents that hold a reservation and are no order
+	// yet.
+	Waiting(ctx context.Context) ([]Waiting, error)
+	// Unrouted returns those of them that are the fief's agent's.
+	Unrouted(ctx context.Context, fief fiefs.ID) ([]execution.IntentID, error)
+	// OpenOrders returns the fief's orders that may still be filled.
+	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
+}
+
+// Fiefs is what the use cases need of the fiefs' store
+// (internal/fiefs/app.Store).
+type Fiefs interface {
+	fiefsapp.Kills
+	fiefsapp.Clock
+	fiefsapp.Decisions
+	Stopping
+
+	InTx(ctx context.Context, fn func(ctx context.Context) error) error
+	Read(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
+	Lock(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
+	Save(ctx context.Context, c *fiefsapp.Change) error
+	// Reserve stores the new reservation id of c in one conditional update of
+	// the fief (D-241), and says whether it did: false when the fief changed
+	// since it was read or has no room for it any more.
+	Reserve(ctx context.Context, c *fiefsapp.Change, id fiefs.ReservationID) (bool, error)
+}
+
+// Stopping is what takes a fief's authority whatever else can't be done.
+type Stopping interface {
+	// InTxWithin is InTx with no statement waiting longer than wait for a lock, and
+	// none taking longer than all.
+	InTxWithin(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error
+	// InScope returns the fiefs a kill of scope has to stop, always in one order.
+	InScope(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
+	// Active says whether the fief is active, by its state alone, and false for one
+	// there is no row of.
+	Active(ctx context.Context, id fiefs.ID) (bool, error)
+	// Stop suspends the fief if it is active, by its state alone, whatever else of
+	// its rows can't be read, and for a kill voids the approval of one approved. It
+	// returns the state the fief is in then and whether that changed it.
+	Stop(ctx context.Context, id fiefs.ID, why fiefs.Suspension, at time.Time) (fiefs.State, bool, error)
+}
+
+// Money is what the use cases ask about a fief's money of the fiefs' own
+// (fiefsapp.Fiefs).
+type Money interface {
+	// Valuation returns the fief's peak and value now, or fails with
+	// fiefsapp.ErrFlowUnvalued.
+	Valuation(ctx context.Context, r *fiefsapp.Record) (fiefs.Valuation, error)
+	// ValueFlows gives the fief's cash flows that have no value theirs.
+	ValueFlows(ctx context.Context, fief fiefs.ID) error
+	// CheckTopUp fails with fiefsapp.ErrSleeveCash when the fief's sleeve can't
+	// afford to top it up (D-238).
+	CheckTopUp(ctx context.Context, r *fiefsapp.Record) error
+}
+
+// Policy is what the owner set for a fief's rules (D-242): the parameters of
+// each, under the version of this set of them.
+type Policy struct {
+	Version string
+	Params  map[execution.RuleID]execution.RuleParams
+}
+
+// Market is what the rules read of an instrument (D-243). Quote is its latest
+// one, with its basis and its age by the instrument's trading calendar, and nil
+// when the owner's connector has none. Turnover has the trading days there are,
+// however few, and is nil only when they couldn't be read: a short history denies
+// an intent, and a missing one leaves an owner's approval not taken.
+type Market struct {
+	Quote    *fiefs.Quote
+	Turnover *execution.Turnover
+}
+
+// Sources tells what an intent is checked against. Every method but PolicyVersion
+// is asked before the transaction opens, so it may go over the network. An error
+// refuses the intent (D-248), never a missing check.
+type Sources interface {
+	// PolicyVersion returns the version of the fief's policy now. It is asked again
+	// inside the transaction, once the fief is held, so it makes no network call.
+	PolicyVersion(ctx context.Context, fief fiefs.ID) (string, error)
+	// Policy returns the policy of the fief.
+	Policy(ctx context.Context, fief fiefs.ID) (Policy, error)
+	// Market returns the market data of the instrument.
+	Market(ctx context.Context, in ledger.Instrument) (Market, error)
+	// Fees returns the fee schedule of the fief's broker.
+	Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error)
+}
+
+// OpenOrder is an order that may still be filled at the broker, with what a
+// cancel of it needs, so that the gateway reads no row again. Of one the broker
+// hasn't accepted yet only the intent is known.
+type OpenOrder struct {
+	Intent  execution.IntentID
+	Broker  execution.BrokerOrderID
+	Account ledger.AccountID
+}
+
+// OpenOrders are a fief's orders that may still be filled.
+type OpenOrders struct {
+	// Cancel are those the gateway cancels by their name.
+	Cancel []OpenOrder
+	// NotListed are those whose rows don't say which order it is, each with what
+	// they do say. One with no intent stands for all the orders of a fief that
+	// couldn't be read at all. While there is any, the gateway asks the broker for
+	// its open orders and cancels the fief's among them.
+	NotListed []OpenOrder
+}
+
+// Outcome is what a change left for the gateway: the state of the fief, the
+// intents released before they became an order, and, once the fief isn't active,
+// its orders to cancel at the broker (D-245). Fief is empty for one a kill
+// couldn't stop, and proposed for one whose approval it voided.
+type Outcome struct {
+	OpenOrders
+
+	Fief     fiefs.State
+	Released []execution.IntentID
+	// Unreleased are the intents of a fief just stopped that couldn't be released,
+	// since rows can't be read: they still hold their reservations, and are never
+	// routed. Once the rows are repaired, suspending the fief again (Suspend, for its
+	// cause) releases them. It can't list them for a fief that can't be read itself.
+	Unreleased []execution.IntentID
+	// Unvalued says that a gain a fill swept has no value yet, since the fief
+	// couldn't be valued, so the drawdown limit's peak isn't moved for it (D-272).
+	// The caller raises it: until fiefsapp.Fiefs.ValueFlow or ValueFlows gives it
+	// one, nothing that needs the fief's peak goes through.
+	Unvalued bool
+	// Unbooked says why no fief took the fill that came, which is kept
+	// (UnbookedFill), and is empty for one that was booked. The caller raises an
+	// attention item (D-247), and for WhyUnreadable has the rows repaired and then
+	// calls BudgetLedger.BookKept. Fief is empty but for WhyOutsideFief and
+	// WhyUnexplained, and once the fill suspended the fief: every fill kept for
+	// another reason than WhyOutsideFief and WhyUnknownIntent does, since the fief's
+	// books then miss what the broker did.
+	Unbooked Why
+}

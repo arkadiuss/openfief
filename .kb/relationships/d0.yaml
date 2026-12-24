@@ -1084,6 +1084,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9bd057f4c6b6
+  - type: implements
+    from: SYM-m1-execution-app-ports-sources
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:18:43.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-875f75ced08a
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-sources
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:18:43.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e7a3ee8457f
   - type: covered_by
     from: SYM-ab3-internal-views-ui-askmodel-go-askconversation-answered
     to: TEST-ui-ask-model-loop
@@ -1154,3 +1168,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddbae3d0eca2
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-moveas
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T15:34:01.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb827e78be4d
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-moveas
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:34:01.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-caaab914408d
+  - type: specified_by
+    from: REQ-execution-decision-quote-stored
+    to: SCEN-execution-decision-quote-stored
+    created_at: 2026-12-23T19:30:41.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc17911d95ef
+  - type: implements
+    from: SYM-m1-fiefs-lifecycle-voiding
+    to: REQ-fiefs-voided-approval
+    created_at: 2026-12-23T20:24:49.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-689d6f7c226d
+  - type: covered_by
+    from: SYM-m1-fiefs-lifecycle-voiding
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T20:24:49.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b982170d63c
+  - type: specified_by
+    from: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
+    to: SCEN-execution-approval-not-taken
+    created_at: 2026-12-23T20:48:13.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bafea16efea9
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-stopunread
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:42:37.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-997788eeef1b
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-stopunread
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:37.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2c66770a4d4

@@ -1063,6 +1063,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c910c3ea2c12
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-testratelimitholdsacrossconcurrentintents
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:08:48.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0ff07e26205
   - type: implements
     from: SYM-m1-fiefs-fief-fief-limitwidened
     to: REQ-fiefs-reactivation-limit
@@ -1092,6 +1099,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3c61da4ce02b
   - type: implements
+    from: SYM-m1-fiefs-app-ports-ownersessionid-actor
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T15:34:10.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f14ac33552d3
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-ownersessionid-actor
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:34:10.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87ab8a99f893
+  - type: implements
     from: SYM-m1-execution-intent-intent-releasecancelled
     to: REQ-execution-lifecycle
     created_at: 2026-12-23T15:33:47.126Z
@@ -1119,3 +1140,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-558c5513b38f
+  - type: implements
+    from: SYM-m1-execution-postgres-store-confirmationrow
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:44:21.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51526d00f718
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-confirmationrow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:44:21.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0072389e6cd

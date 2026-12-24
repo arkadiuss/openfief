@@ -1294,3 +1294,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6016c71e5fb4
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-openorders
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T18:12:17.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-593fbe267947
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-openorders
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:12:17.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51a60b5da5f2
+  - type: implements
+    from: SYM-m1-execution-postgres-store-nulltime
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:46:01.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d005be1970f9
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-nulltime
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:46:01.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed26413755fb
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-stop
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:49:18.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b96a2cf9b31
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-stop
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:49:18.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86ebefce7f0c

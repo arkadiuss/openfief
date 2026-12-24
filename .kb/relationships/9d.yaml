@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ce7ae17eeb0
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-now
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:49:08.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86be009ecda7
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-now
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:49:08.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f8aa9b24074

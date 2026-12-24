@@ -1245,3 +1245,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4bc90d7f703b
+  - type: implements
+    from: SYM-m1-fiefs-app-flows-record-checkpeak
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T13:19:39.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9de23e750b7
+  - type: covered_by
+    from: SYM-m1-fiefs-app-flows-record-checkpeak
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:19:39.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d788e34b07e6
+  - type: implements
+    from: SYM-m1-fiefs-pricing-sellallrequest-limitfor
+    to: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
+    created_at: 2026-12-23T20:51:58.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-525d09802f7f
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-killsteps-test-ledgerfixture-holdrow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:25.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2cdd7fa1f27
+  - type: implements
+    from: SYM-m1-execution-app-kills-fiefwaits
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:07.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-840e6af0968d
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-fiefwaits
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:07.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-736fae72b42b
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-fiefwaits
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:07.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38d44704ede9
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-fiefwaits
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:07.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c427f9bfee21

@@ -59,6 +59,10 @@ type Fief struct {
 	// owner sees, a reconciliation mismatch whenever one of its breaches calls
 	// for one (SuspensionFor).
 	Suspension Suspension
+	// Voided is why the fief's last approval was voided (VoidApproval), while it
+	// is proposed again. Empty for a fief never approved, and once it leaves
+	// proposed.
+	Voided Voiding
 	// Breaches is the fief's history of breaches, every one of them, in the
 	// order they were raised: those of one booking together, and those raised
 	// after it was suspended, which change its headline only from a lease
@@ -142,6 +146,30 @@ func (f *Fief) Activate() (Fief, error) { return f.move(EventActivate) }
 
 // Expire closes an approved fief that was not activated in time.
 func (f *Fief) Expire() (Fief, error) { return f.move(EventExpire) }
+
+// VoidApproval returns an approved fief that isn't active yet to proposed, for a
+// kill in whose scope it is or the removal of the passkey that signed its approval
+// (D-239, D-275, D-276), and records why (Voided). What the approval set, the
+// mode, the gains setting with its ceiling and the drawdown limit, is gone, and the
+// lease asked for stays: the fief needs a new approval, with new terms.
+//
+// The caller finds the fiefs: this package knows neither a kill's scope nor which
+// passkey signed. An approval already acted on stands, so an active fief is
+// refused with a *TransitionError; a kill suspends it instead (Suspend). A cause
+// outside the set fails with ErrInvalidFief.
+func (f *Fief) VoidApproval(why Voiding) (Fief, error) {
+	if !slices.Contains(Voidings(), why) {
+		return Fief{}, fmt.Errorf("%w: unknown cause of a voided approval", ErrInvalidFief)
+	}
+	next, err := f.move(EventVoidApproval)
+	if err != nil {
+		return Fief{}, err
+	}
+	next.Mode, next.DrawdownLimit = "", kernel.Decimal{}
+	next.Budget = NewBudget(f.Budget.Lease())
+	next.Voided = why
+	return next, nil
+}
 
 // ChangeLease replaces an active fief's lease with the owner's passkey
 // approval by, and fails with ErrApprovalNeeded without one: D-239's own
@@ -649,7 +677,8 @@ func (f *Fief) settledOrders(orders []BrokerOrder) error {
 }
 
 // move applies event to the fief's state, and clears the cause of a
-// suspension once the fief leaves suspended.
+// suspension once the fief leaves suspended, and that of a voided approval once it
+// leaves proposed.
 func (f *Fief) move(event Event) (Fief, error) {
 	to, err := Transition(f.State, event)
 	if err != nil {
@@ -659,6 +688,9 @@ func (f *Fief) move(event Event) (Fief, error) {
 	next.State = to
 	if to != StateSuspended {
 		next.Suspension = ""
+	}
+	if to != StateProposed {
+		next.Voided = ""
 	}
 	return next, nil
 }

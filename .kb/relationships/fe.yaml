@@ -875,6 +875,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4af5beafff26
   - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-ledgerfixture-submitall
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:08:22.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a3946ce59ee
+  - type: implements
+    from: SYM-m1-fiefs-postgres-migrate-migrations
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:07.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33b9b4120412
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-migrations
+    to: TEST-fiefs-migrations
+    created_at: 2026-12-23T11:28:07.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7a640c44253
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-migrations
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:07.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87376434765d
+  - type: executable_for
     from: SYM-m1-fiefs-sellall-test-testsellallwithnoprices
     to: TEST-fiefs-sellall
     created_at: 2026-12-23T11:44:04.682Z
@@ -888,3 +916,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2f8aa5851af
+  - type: specified_by
+    from: REQ-execution-approval-not-taken
+    to: SCEN-execution-approval-not-taken
+    created_at: 2026-12-23T18:14:56.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-252a8d90a458
+  - type: depends_on
+    from: REQ-execution-approval-not-taken
+    to: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
+    created_at: 2026-12-23T20:48:33.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70ab3226d735
+  - type: depends_on
+    from: REQ-execution-approval-not-taken
+    to: REQ-decision-d277-3-missing-data-leaves-the-approval-untaken
+    created_at: 2026-12-23T20:50:00.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78cd60920ed3
+  - type: depends_on
+    from: REQ-execution-approval-not-taken
+    to: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+    created_at: 2026-12-23T20:51:48.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2167e547a3f
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-tellkills
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:57.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-534a23893a60
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-tellkills
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:57.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48734c87a51a
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-tellkills
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:57.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce5c8a5d2ed3
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-tellkills
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:57.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa348313a47d

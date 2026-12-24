@@ -1343,3 +1343,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58945f79f71a
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-wantkilled
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:26:48.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2535067c3481
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-asked
+    to: REQ-fiefs-approval-used-once
+    created_at: 2026-12-23T23:47:08.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccdce44595b4
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-asked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:08.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2b1d33224cb

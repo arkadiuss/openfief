@@ -1399,6 +1399,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eaa1526fca70
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-events
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:38.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7b97ac7d14f
+  - type: implements
+    from: SYM-m1-fiefs-app-lots-openlot
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:26:28.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17eca1fdd8fa
+  - type: covered_by
+    from: SYM-m1-fiefs-app-lots-openlot
+    to: TEST-fiefs-lots
+    created_at: 2026-12-23T11:26:28.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f8002f03484
+  - type: covered_by
+    from: SYM-m1-fiefs-app-lots-openlot
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:26:28.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8081ec511a9f
   - type: implements
     from: SYM-m1-fiefs-valuation-valuation-check
     to: REQ-fiefs-drawdown-per-unit
@@ -1413,3 +1441,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-72aacf00a5ab
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testflowisvaluedonceinorder
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:18:50.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a201c8e04fb
+  - type: implements
+    from: SYM-m1-execution-rules-activity-unread
+    to: REQ-execution-rule-types
+    created_at: 2026-12-23T17:25:15.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de0a979e534e
+  - type: covered_by
+    from: SYM-m1-execution-rules-activity-unread
+    to: TEST-execution-rules
+    created_at: 2026-12-23T17:25:15.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b75058ef7f6
+  - type: specified_by
+    from: REQ-decision-d278-1-latest-quote-is-the-latest-price
+    to: SCEN-fiefs-latest-quote
+    created_at: 2026-12-23T20:50:28.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46aaae0a44d5
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-approvals-test-leaseto
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:39:00.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86665973f2e2
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-testkillisrecordedfirstandeachfiefalone
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:42:21.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-604715883697

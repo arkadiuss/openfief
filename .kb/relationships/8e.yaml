@@ -1476,6 +1476,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f72e41edee44
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-flowstore
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T13:20:01.469Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-041c4a34a463
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-flowstore
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:20:01.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d944fd356e37
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-scanscope
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:29:38.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcd6a3dc80c0
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-scanscope
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:29:38.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92d20bb557ad
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-scanscope
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:29:38.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d1f11ae6f1b
+  - type: implements
+    from: SYM-m1-execution-app-submit-rulebook
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T18:43:50.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49673e0c00f4
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-rulebook
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:43:50.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8993a1e40b77
   - type: depends_on
     from: REQ-identity-audit-chain-link
     to: REQ-decision-d250-2-entry-carries-the-previous-hash

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d273-3-liquidity-too-few-days-denies",
+  "sourceFile": "internal/execution/rules.go",
+  "symbol": "minimumLiquidity",
+  "verdict": "keeps",
+  "note": "A turnover of fewer than 20 days still denies, at both checks (a test has zero days at approval); only a turnover that couldn't be read at all is missing data, which still denies an intent when it is sent.",
+  "statementHash": "sha256:4a91b6ffe22969b05d97c926fc3213af3d82a6d3d00397c3b7e7bec7f332f971",
+  "codeHash": "sha256:76f43e6d344a66956c0863e361521445744120fc8fc710a40a91b5f9c974efcb",
+  "startLine": 357,
+  "endLine": 381,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

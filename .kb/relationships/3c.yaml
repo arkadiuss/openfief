@@ -1147,6 +1147,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05f2c451eef8
+  - type: implements
+    from: SYM-m1-execution-app-orders-booked
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:16:17.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1803330de83
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-booked
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:16:17.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cee0a8cb92bd
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-booked
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:16:17.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3a3331d0120
   - type: depends_on
     from: REQ-fiefs-round-trip-reserve
     to: REQ-decision-d241-3-buy-reserves-its-exit-fee
@@ -1168,3 +1189,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd9ce250b45a
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testlotkeepswhenitwasopened
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:22.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9919342c332b

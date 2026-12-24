@@ -1301,3 +1301,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-767575f209c1
+  - type: implements
+    from: SYM-m1-fiefs-record-budget-record
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:31:59.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9018c5d43d12
+  - type: covered_by
+    from: SYM-m1-fiefs-record-budget-record
+    to: TEST-fiefs-budget-record
+    created_at: 2026-12-23T11:31:59.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c3dc473df64
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-checkaccount
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T16:59:21.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7c92d77d243
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-checkaccount
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:59:21.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e87f29247b0
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-checkaccount
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:59:21.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e28e841b91f
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-corrected
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:09:30.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97e5fd1edee7
+  - type: implements
+    from: SYM-m1-execution-app-ports-listings
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T23:45:32.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81df8625214a
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-listings
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:45:32.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cc52f45083d

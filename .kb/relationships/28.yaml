@@ -1427,6 +1427,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00f36f2ec68e
+  - type: implements
+    from: SYM-m1-execution-app-ledger-budgetledger-commit
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:15:12.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f11b49fb660
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-budgetledger-commit
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:15:12.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-465373a5c5de
+  - type: implements
+    from: SYM-m1-execution-app-submit-submission
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:18:56.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d841b1cf02d
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-submission
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:18:56.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0abf6095427e
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-submission
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:18:56.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5f998dd8afa
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-violates
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:31:13.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d361d7b446ac
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-violates
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:31:13.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f7df08a348d
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-violates
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:31:13.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bdcde70ca2c
   - type: verified_by
     from: SCEN-models-ask-concurrent-calls
     to: TEST-ask-core-question

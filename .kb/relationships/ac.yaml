@@ -1126,6 +1126,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a10a8fafe492
+  - type: implements
+    from: SYM-m1-fiefs-postgres-reserve-store-expectone
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:29:41.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d2523ca30bd
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-reserve-store-expectone
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:29:41.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ac5b9e09869
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-reserve-store-expectone
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:29:41.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a70bbaf4052a
+  - type: implements
+    from: SYM-m1-fiefs-app-flows-change-flows
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:43:22.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b55ba5746050
+  - type: covered_by
+    from: SYM-m1-fiefs-app-flows-change-flows
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:43:22.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f9c367601bb
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-waiting
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:41:58.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30c9c0f72292
+  - type: executable_for
+    from: SYM-m1-execution-routing-test-rulesagain
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:17:42.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf49e063e808
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-everything
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T19:32:18.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b743fe668273
   - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog
     to: TEST-core-audit-upgrade
@@ -1133,3 +1189,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-efe6165a2765
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-waiting
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T23:45:17.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c38c6291d675
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-waiting
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:45:17.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a6d676ce74f

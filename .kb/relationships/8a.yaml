@@ -1246,6 +1246,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5a62d290a9d0
   - type: implements
+    from: SYM-m1-execution-app-orders-step-book
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:16:37.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87d306fc33c0
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-step-book
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:16:37.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f79e953576d
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-step-book
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:16:37.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b16d377818f
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-onintent
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T11:17:37.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-765ea4c9c704
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-onintent
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:17:37.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c9a1ef25a74
+  - type: implements
     from: SYM-m1-execution-intent-intent-autoapprove
     to: REQ-decision-d235-4-approve-each-waits-for-the-owner
     created_at: 2026-12-23T11:01:23.031Z
@@ -1273,3 +1308,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4993ad448db8
+  - type: specified_by
+    from: REQ-execution-corrections
+    to: SCEN-execution-corrections
+    created_at: 2026-12-23T16:04:44.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-053edaf4fc6f
+  - type: specified_by
+    from: REQ-decision-d277-5-rate-limit-judged-when-sent
+    to: SCEN-execution-rules-at-routing
+    created_at: 2026-12-23T20:50:15.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3827bfcbe227
+  - type: depends_on
+    from: REQ-execution-corrections
+    to: REQ-decision-d279-1-later-confirmation-corrects
+    created_at: 2026-12-23T20:52:23.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f9da222d5b9
+  - type: depends_on
+    from: REQ-execution-corrections
+    to: REQ-decision-d279-2-each-correction-its-own-record
+    created_at: 2026-12-23T20:52:35.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afa4533d9be0
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-stop
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:42:31.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-501c46098295
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-stop
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:42:31.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-930e26796705

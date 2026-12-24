@@ -1175,6 +1175,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4806d254ab9
+  - type: implements
+    from: SYM-m1-execution-postgres-migrate-migrate
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:21:06.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-727d4c8e514d
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-migrate
+    to: TEST-execution-migrations
+    created_at: 2026-12-23T11:21:06.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b941f59c6437
+  - type: covered_by
+    from: SYM-m1-execution-postgres-migrate-migrate
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:21:06.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-999d06cdcd4a
   - type: specified_by
     from: REQ-decision-d237-4-shortfall-filled-before-sweeping
     to: SCEN-fiefs-gains-swept

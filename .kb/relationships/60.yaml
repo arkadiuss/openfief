@@ -1238,6 +1238,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32630c4b8ddd
+  - type: implements
+    from: SYM-m1-fiefs-postgres-read-holdingrow
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:28.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f498a29fc6ac
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-holdingrow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:28.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe0ef96a75d1
   - type: validates
     from: TEST-fiefs-sellall
     to: REQ-decision-d245-2-selling-everything-is-confirmed-separately
@@ -1273,3 +1287,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-142009417bc7
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-testcorrectaftersettling
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:09:58.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-def3921b919d
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:38:17.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4536078f06e2
+  - type: implements
+    from: SYM-m1-execution-postgres-store-queuerouting
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T19:32:38.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b319e285279
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-queuerouting
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T19:32:38.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b4d552f5cbb
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d278-1-latest-quote-is-the-latest-price
+    created_at: 2026-12-23T20:50:32.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fc8f6913d6e
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d278-2-last-close-outside-a-session
+    created_at: 2026-12-23T20:50:45.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcb4bc89e678
+  - type: validates
+    from: TEST-fiefs-sellall
+    to: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
+    created_at: 2026-12-23T20:51:54.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32823778af7f
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-recordkill
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:42.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e529ea364f6
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-recordkill
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:42.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82c94fc5e4d8
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-recordkill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:42.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97e3a8837e8b
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-recordkill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:42.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3eee807689d

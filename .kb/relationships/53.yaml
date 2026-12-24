@@ -1161,6 +1161,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6d4f00c8cc3
+  - type: verified_by
+    from: SCEN-fiefs-sleeve-cash
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:07:08.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5054072bd5a2
+  - type: verified_by
+    from: SCEN-fiefs-sleeve-cash
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:07:08.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d76689212bcc
   - type: validates
     from: TEST-fiefs-lifecycle
     to: REQ-decision-d239-1-fief-lifecycle-states
@@ -1196,3 +1210,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-55866108080d
+  - type: validates
+    from: TEST-fiefs-lifecycle
+    to: REQ-decision-d239-13-approved-back-to-proposed
+    created_at: 2026-12-23T20:24:02.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abddd286ea6b
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-sleeveleases
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-23T23:47:28.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d7093a78188
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-sleeveleases
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:28.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99e86f0c5030
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-sleeveleases
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:47:28.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4957e28f3290

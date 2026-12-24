@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d242-1-six-rule-types-as-pure-functions",
+  "sourceFile": "internal/execution/rules.go",
+  "symbol": "priceBand",
+  "verdict": "keeps",
+  "note": "The same six types as pure functions; priceBand reports a price that is too old as missing data with its age instead of denying itself, and Policy.Evaluate still denies a sent intent for it.",
+  "statementHash": "sha256:1bbef71ddcc9fb967b68e508dccc043729c49831fd045151f2a156b111ec520f",
+  "codeHash": "sha256:6e38dba8d1152f6214417169a17a9bb483e6c1fd07a000868e5b629f9db56baa",
+  "startLine": 280,
+  "endLine": 309,
+  "recordedAt": "2026-12-23T19:16:04.825Z"
+}

@@ -1057,6 +1057,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-aca4fee4883f
   - type: implements
+    from: SYM-m1-execution-app-ledger-step
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:14:29.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a73a9fa214e7
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:14:29.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-771b7a576486
+  - type: implements
     from: SYM-m1-execution-policy-policydecision
     to: REQ-decision-d242-3-decision-names-rules-and-version
     created_at: 2026-12-23T11:04:42.341Z
@@ -1070,3 +1084,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0dfba7f4a97
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-refused-test-testonlywhatisnofillfails
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:23:38.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aae3b69dce1
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-teststuckorderends
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:10:26.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b0f7f78fe62
+  - type: executable_for
+    from: SYM-m1-execution-routing-test-rulesnow
+    to: TEST-execution-routing
+    created_at: 2026-12-23T17:25:43.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e763db235371
+  - type: implements
+    from: SYM-m1-execution-policy-policydecision
+    to: REQ-execution-band-quote-recorded
+    created_at: 2026-12-23T18:39:16.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc4f0469f6a7
+  - type: verified_by
+    from: SCEN-execution-decision-quote-stored
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T19:30:41.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0de6ff38ee0
+  - type: implements
+    from: SYM-m1-execution-app-orders-step-approved
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T19:32:34.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49c2012dfd49
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-step-approved
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T19:32:34.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c50c106893d3
+  - type: implements
+    from: SYM-m1-execution-policy-policydecision
+    to: REQ-decision-d278-4-decision-says-its-price-and-age
+    created_at: 2026-12-23T20:51:26.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b69338c1a9ab

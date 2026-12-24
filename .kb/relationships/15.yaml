@@ -1379,6 +1379,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-6a1519eabefa
   - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-rule
+    to: REQ-execution-policy-decision
+    created_at: 2026-12-23T11:20:09.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15de3263664a
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-rule
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:20:09.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21ff60f45c76
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-rule
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:20:09.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2112f8497a0e
+  - type: implements
     from: SYM-m1-execution-intent-submit
     to: REQ-decision-d235-2-draft-only-places-nothing
     created_at: 2026-12-23T11:02:24.846Z

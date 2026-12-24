@@ -1343,6 +1343,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30789c7013ad
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-columns
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:30:02.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bf8be557752
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-columns
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:02.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82534f9e6cd6
+  - type: implements
+    from: SYM-m1-fiefs-app-flows-flowvalue
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:43:11.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaafd4edd06d
+  - type: covered_by
+    from: SYM-m1-fiefs-app-flows-flowvalue
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:43:11.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96c104f2a2e7
   - type: executable_for
     from: SYM-m1-fiefs-sellall-test-checkunpriced
     to: TEST-fiefs-sellall
@@ -1350,3 +1378,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30f172f5a0d9
+  - type: implements
+    from: SYM-m1-execution-app-orders-named
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T18:23:59.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f79465e60ef
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-named
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:23:59.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f16a37c1d171
+  - type: implements
+    from: SYM-m1-execution-postgres-store-routingrow
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T18:44:15.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bff0717b324
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-routingrow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:44:15.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4cf25c1b40f

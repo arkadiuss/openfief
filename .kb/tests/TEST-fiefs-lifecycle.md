@@ -10,4 +10,4 @@ origin:
 id: TEST-fiefs-lifecycle
 type: test
 ---
-Checks every pair of a fief state and an event against D-239's edges and a suspended fief's lowered mode, fifteen in all, written out in the test so it does not read the table it checks, and that every other pair, including unknown states and events, is refused with a *TransitionError; also counts the edges and checks final states have none out. A false pass would need the test's own copy of the diagram to drift together with the code.
+Checks every pair of a fief state and an event against D-239's edges and a suspended fief's lowered mode and tightened setting, seventeen in all, written out in the test so it does not read the table it checks, and that every other pair, including unknown states and events, is refused with a *TransitionError; also counts the edges and checks final states have none out. A false pass would need the test's own copy of the diagram to drift together with the code.

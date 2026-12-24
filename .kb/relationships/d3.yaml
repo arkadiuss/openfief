@@ -1469,3 +1469,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3acf8ef73d94
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-execution-corrections
+    created_at: 2026-12-23T16:04:59.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-812d64107291
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-execution-owner-settles
+    created_at: 2026-12-23T16:04:59.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97a2ad8398dd
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-execution-settled-late-fill
+    created_at: 2026-12-23T16:04:59.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd622d4cc9f8
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-execution-newest-confirmation
+    created_at: 2026-12-23T16:49:54.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-381764ca2ef5
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-1-later-confirmation-corrects
+    created_at: 2026-12-23T20:52:12.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-369731257a5c
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-2-each-correction-its-own-record
+    created_at: 2026-12-23T20:52:29.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab7db95e856b
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-3-older-confirmation-undoes-nothing
+    created_at: 2026-12-23T20:52:41.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce436becb4dc
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-4-nothing-released-on-a-timer
+    created_at: 2026-12-23T20:53:05.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa0768fa50c1
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-5-owner-settles-at-what-is-booked
+    created_at: 2026-12-23T20:53:19.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d73a6b2caef
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-6-settling-is-the-one-exception
+    created_at: 2026-12-23T20:53:32.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e488ccf4e45f
+  - type: validates
+    from: TEST-execution-correction
+    to: REQ-decision-d279-7-missing-fill-found-is-booked
+    created_at: 2026-12-23T20:54:06.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dbb65757e63
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-testcorruptapprovedfiefholdsupnokill
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:08:15.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-570339c4a355
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-intxwithin
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:49:03.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ceda27192719
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-intxwithin
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:49:03.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f8885e4940c
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-intxwithin
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:49:03.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45b9872e1d96
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-intxwithin
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:49:03.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f74a01ca5fb3

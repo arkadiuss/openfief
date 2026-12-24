@@ -10,4 +10,4 @@ origin:
 id: TEST-fiefs-sellall
 type: test
 ---
-Prices sales at percentages in, at and past the range, from quotes with and without a tick, of zero, negative and from an earlier day; sells all of a suspended and a revoked fief at its full lease, twice; sells a holding with no quote only at the price the owner confirmed; and refuses a sell-all without an approval, an ID, a percentage in range or a price, or in another state.
+Prices sales at percentages in, at and past the range, from quotes with and without a tick, of zero, negative and from an earlier day; sells all of a suspended and a revoked fief at its full lease, twice; sells a holding with no quote only at the price the owner confirmed; and refuses a sell-all without an approval, an ID, a percentage in range or a price, or in another state. Checks which quotes price an order, by what the price is and its age in trading days.

@@ -4,10 +4,10 @@
   "sourceFile": "internal/execution/order.go",
   "symbol": "Order.Pending",
   "verdict": "keeps",
-  "note": "A late fill is measured against what the cancel confirmed filled in every state after it, committed and reconciled included, where a committed order expected none before.",
+  "note": "A fill after the cancel is still measured against what the broker confirmed filled, as last corrected, also once the owner settled the order; only whether missing fills are awaited changes when the owner settles it.",
   "statementHash": "sha256:862ac4f33387146cdb2bebd44da6aa9b884d7ad0696000938ed87c3b041c7a65",
-  "codeHash": "sha256:79dd0ca2ae26266458a95286cead2513945eca29e7c72b7bb06238dc587dffaf",
-  "startLine": 179,
-  "endLine": 189,
-  "recordedAt": "2026-12-23T15:23:48.403Z"
+  "codeHash": "sha256:669caebbd45ed162b7defd24ee6727c2233e42de7473e6a782f3ac0b4bfb4c31",
+  "startLine": 189,
+  "endLine": 194,
+  "recordedAt": "2026-12-23T16:18:59.084Z"
 }

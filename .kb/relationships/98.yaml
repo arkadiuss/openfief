@@ -1168,6 +1168,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8f04ff034bb7
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-new
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:31:08.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c202ed1761b
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-new
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:31:08.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76dd2c89eddf
   - type: specified_by
     from: REQ-decision-d235-6-mode-picked-at-approval
     to: SCEN-fiefs-mode
@@ -1231,3 +1245,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4cadff0ede55
+  - type: implements
+    from: SYM-m1-fiefs-postgres-kills-store-clearable
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T23:48:44.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53014e931622
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-clearable
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:48:44.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739b656251ed
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-kills-store-clearable
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:48:44.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-880912d895a7

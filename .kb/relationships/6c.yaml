@@ -1301,3 +1301,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3d5a3093575d
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-fills-test-ledgerfixture-checkkept
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:45:40.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54027b2ae3a8
+  - type: implements
+    from: SYM-m1-execution-app-ledger-step-checkkills
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:27:42.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ca67366f631
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-checkkills
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:27:42.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fe94af7a911
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-checkkills
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:27:42.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2d99b4d45f7
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-standing
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:28:41.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-506c5ec010f2
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-standing
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:28:41.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1f130dc39ac
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-standing
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:28:41.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb91fbe03229

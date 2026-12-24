@@ -1169,6 +1169,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-2edebd70b194
   - type: implements
+    from: SYM-m1-execution-app-ports-store
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:18:15.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dd5a5b96b55
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-store
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:18:15.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ddf9664108f
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-decision
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:43:37.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41c2de1ac61c
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-decision
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:43:37.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cefd5aaba8a8
+  - type: implements
     from: SYM-m1-execution-order-order-fill
     to: REQ-decision-d247-2-fill-keyed-by-execution-id
     created_at: 2026-12-23T11:03:35.701Z
@@ -1196,3 +1224,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8671f74e2aa
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-scopekind
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:27:59.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cb30cca899c
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-scopekind
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:27:59.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-287e17ea38e2
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-scopekind
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:27:59.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c265ae87fa7
+  - type: implements
+    from: SYM-m1-execution-order-order-fill
+    to: REQ-decision-d279-7-missing-fill-found-is-booked
+    created_at: 2026-12-23T20:54:10.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab364ff8bf12
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-storeddecision
+    to: REQ-fiefs-approval-used-once
+    created_at: 2026-12-23T23:47:18.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebc892bcafb1
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-storeddecision
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:47:18.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a379615e567

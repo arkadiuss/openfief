@@ -1371,3 +1371,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b8c29ad0798
+  - type: implements
+    from: SYM-m1-execution-correction-confirmation
+    to: REQ-execution-corrections
+    created_at: 2026-12-23T16:05:04.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ddee4622ae3
+  - type: covered_by
+    from: SYM-m1-execution-correction-confirmation
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:05:04.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4db64ab94d9
+  - type: verified_by
+    from: SCEN-execution-kill-recorded-first
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:32:24.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b5caa66f711
+  - type: verified_by
+    from: SCEN-execution-kill-recorded-first
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:32:24.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fd87ec3ab7e

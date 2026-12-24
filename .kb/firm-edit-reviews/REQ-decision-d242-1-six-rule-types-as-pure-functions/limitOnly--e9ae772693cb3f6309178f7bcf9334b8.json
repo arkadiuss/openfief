@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d242-1-six-rule-types-as-pure-functions",
+  "sourceFile": "internal/execution/rules.go",
+  "symbol": "limitOnly",
+  "verdict": "keeps",
+  "note": "The same six types, still pure functions over the intent, the fief and the prices in the state; allowList, limitOnly, noLeverage and rateLimit are only wrapped, and priceBand and minimumLiquidity now say that their data is missing instead of denying themselves.",
+  "statementHash": "sha256:1bbef71ddcc9fb967b68e508dccc043729c49831fd045151f2a156b111ec520f",
+  "codeHash": "sha256:a8452b34e0c0ec36606ce91a6b18e66addb042e97489366c239a6ab06e64ef48",
+  "startLine": 265,
+  "endLine": 267,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

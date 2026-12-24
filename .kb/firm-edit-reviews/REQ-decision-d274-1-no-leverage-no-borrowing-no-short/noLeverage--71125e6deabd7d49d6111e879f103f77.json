@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d274-1-no-leverage-no-borrowing-no-short",
+  "sourceFile": "internal/execution/rules.go",
+  "symbol": "noLeverage",
+  "verdict": "keeps",
+  "note": "noLeverage's checks of a buy against what is available and of a sale against the unreserved units are unchanged; the function is only wrapped.",
+  "statementHash": "sha256:dff47bd0019cee0f16918a995da044dd1aa9fe73a1c3af14a61b62c7cc30d1f4",
+  "codeHash": "sha256:d18d6bbd23e1d1324ef267ac74e0061424f3cded6468540e9a0bb89a004fce00",
+  "startLine": 334,
+  "endLine": 348,
+  "recordedAt": "2026-12-23T18:32:44.951Z"
+}

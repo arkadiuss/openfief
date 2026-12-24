@@ -1287,6 +1287,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2e488af17a1d
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-apply
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:26:15.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f77395abc83c
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-apply
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:26:15.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4ff78e7650f
   - type: validates
     from: TEST-fiefs-budget-property
     to: REQ-decision-d236-3-what-usage-is
@@ -1337,9 +1351,107 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-36e79a0b8092
   - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-unreadable-test-testfieftradesononeaccount
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:58:54.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cbe21229644
+  - type: implements
+    from: SYM-m1-execution-app-ledger-step-changes
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:42:34.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8215e467fb1c
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-changes
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:42:34.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ace02154e78
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-state
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-23T18:44:00.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fc1836980d6
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-state
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:44:00.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cf421dbc754
+  - type: implements
+    from: SYM-m1-execution-postgres-store-intentrow-confirm
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:44:26.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aa1c77a8ba8
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-intentrow-confirm
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:44:26.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3bfed39a142
+  - type: implements
+    from: SYM-m1-execution-intent-approvalresult
+    to: REQ-execution-rules-at-routing
+    created_at: 2026-12-23T18:17:02.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e2d0e76bf5f
+  - type: implements
+    from: SYM-m1-execution-intent-approvalresult
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:17:03.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cd010301cb1
+  - type: covered_by
+    from: SYM-m1-execution-intent-approvalresult
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:17:03.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec036f208f65
+  - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-waituntil
     to: TEST-core-audit-upgrade
     created_at: 2026-12-23T18:35:02.745Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af217411d3ee
+  - type: executable_for
+    from: SYM-m1-fiefs-fief-test-testvoidapproval
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T20:25:13.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0220217e3a52
+  - type: specified_by
+    from: REQ-execution-kill-recorded-first
+    to: SCEN-execution-kill-recorded-first
+    created_at: 2026-12-23T23:32:24.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-440ffd38bdf9
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-approvals-test-testvoidedapprovalisnotusedagain
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:39:31.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2a22d431160
+  - type: supersedes
+    from: REQ-execution-kill-recorded-first
+    to: REQ-execution-kill-one-transaction
+    created_at: 2026-12-23T23:54:37.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f534f620b83a

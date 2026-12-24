@@ -103,8 +103,40 @@ type Intent struct {
 	Origin Origin
 	State  State
 	// Route is how the intent was routed, empty until it is.
-	Route    Route
+	Route Route
+	// Decision is the policy's decision when the intent was submitted, which
+	// names its reservation.
 	Decision PolicyDecision
+	// RoutingDecision is the policy's second decision, made when the owner
+	// approved the intent (Approve): an allow for one that was routed, or the
+	// deny, naming its rules, that released it. It is empty for any other.
+	RoutingDecision PolicyDecision
+}
+
+// ApprovalOutcome is what came of the owner's approval of an intent.
+type ApprovalOutcome string
+
+// The outcomes of an approval, a closed set.
+const (
+	// ApprovalRouted: every rule still allows the intent, and it is routed.
+	ApprovalRouted ApprovalOutcome = "routed"
+	// ApprovalDenied: a rule denies the intent now. It is released, and its
+	// reservation is to release.
+	ApprovalDenied ApprovalOutcome = "denied"
+	// ApprovalNotTaken: a rule couldn't be checked for want of data. The intent
+	// keeps waiting with its reservation, and the owner has to approve it again.
+	ApprovalNotTaken ApprovalOutcome = "not_taken"
+)
+
+// ApprovalResult is what Intent.Approve did: its outcome, and the intent after it.
+// The intent's RoutingDecision has the second decision for a routed or a denied
+// one, whose rules the agent and the owner are told. Missing has, for an approval
+// not taken, each rule that couldn't be checked and the data it lacked, for the
+// screen to show.
+type ApprovalResult struct {
+	Outcome ApprovalOutcome
+	Intent  Intent
+	Missing []Missing
 }
 
 // Submit returns a submitted intent of the agent of the fief f for r, which
@@ -227,18 +259,49 @@ func (i *Intent) AwaitApproval(f *fiefs.Fief) (Intent, error) {
 }
 
 // AutoApprove routes a reserved intent whose fief f is in autotrade mode now,
-// within the lease and the rules, without the owner. One of a fief in any
+// within the lease and the rules, without the owner. The rules aren't checked
+// again, as it hasn't waited: its decision was just made. One of a fief in any
 // other mode is refused with a *TransitionError, and one of a fief that isn't
 // active with fiefs.ErrNotActive.
 func (i *Intent) AutoApprove(f *fiefs.Fief) (Intent, error) {
 	return i.moveIn(f, EventAutoApprove, RouteBroker)
 }
 
-// Approve routes an awaiting intent the owner approved with a passkey, whose
-// fief f is in approve_each mode now, or in autotrade since the mode was raised
+// Approve takes the owner's passkey approval of an awaiting intent, whose fief
+// s.Fief is in approve_each mode now, or in autotrade since the mode was raised
 // while the intent awaited the owner: a raise never routes it for them (D-268).
-func (i *Intent) Approve(f *fiefs.Fief) (Intent, error) {
-	return i.moveIn(f, EventApprove, RouteBroker)
+//
+// The intent has waited, so p, the fief's policy, checks it once more on s, the
+// state as it is now (D-277, Policy.EvaluateAtRouting). What came of it is the
+// result's outcome: ApprovalRouted when every rule allows it, and it routes at
+// once; ApprovalDenied when a rule denies it, on the edge an awaiting intent denied
+// by its owner takes; or ApprovalNotTaken when none denies and one can't be
+// checked for want of data. The approval then has no effect, and the owner approves
+// again later. An evaluation that fails is an error, with nothing changed either.
+func (i *Intent) Approve(p *Policy, s *RuleState) (ApprovalResult, error) {
+	if s == nil {
+		return ApprovalResult{}, fmt.Errorf("%w: no state to evaluate", ErrInvalidDecision)
+	}
+	next, err := i.moveIn(s.Fief, EventApprove, RouteBroker)
+	if err != nil {
+		return ApprovalResult{}, err
+	}
+	d, missing, err := p.EvaluateAtRouting(i, s)
+	if err != nil {
+		return ApprovalResult{}, err
+	}
+	if len(missing) > 0 {
+		return ApprovalResult{Outcome: ApprovalNotTaken, Intent: *i, Missing: missing}, nil
+	}
+	outcome := ApprovalRouted
+	if d.Outcome == OutcomeDeny {
+		outcome = ApprovalDenied
+		if next, err = i.Deny(); err != nil {
+			return ApprovalResult{}, err
+		}
+	}
+	next.RoutingDecision = d
+	return ApprovalResult{Outcome: outcome, Intent: next}, nil
 }
 
 // PlaceByHand records that the owner placed an awaiting intent's order by hand
@@ -246,12 +309,17 @@ func (i *Intent) Approve(f *fiefs.Fief) (Intent, error) {
 // a sell-all's of an account with no trading connection, whatever f's mode:
 // it is routed, and its order starts once it is handed in (HandIn). Its
 // reservation stays until then.
+//
+// The rules don't check it again here: the order is at the institution already, so
+// a deny would only release the reservation its fills need. A screen that shows an
+// awaiting intent to place can ask Policy.EvaluateAtRouting first, as a warning.
 func (i *Intent) PlaceByHand(f *fiefs.Fief) (Intent, error) {
 	return i.moveIn(f, EventPlaceByHand, RouteByHand)
 }
 
 // Deny ends an intent the owner denied, or in manual mode dismissed without
-// placing it; its reservation is to release.
+// placing it; its reservation is to release. One the rules deny when the owner
+// approves it ends the same way (Approve), with a RoutingDecision that says so.
 func (i *Intent) Deny() (Intent, error) { return i.move("", EventDeny) }
 
 // Expire ends an intent whose approval expired, or that expired before it
@@ -315,14 +383,22 @@ func (i *Intent) HandIn(o *Order) (Order, error) {
 }
 
 // CancelBeforeAccept returns the cancelled order of a routed intent whose kill
-// or expiry (event) the broker confirmed before it accepted the order. Nothing
-// is filled, so the whole reservation is released (ReleaseCancelled). Any other event
-// is refused with a *TransitionError.
-func (i *Intent) CancelBeforeAccept(event Event) (Order, error) {
+// or expiry (event) the broker confirmed, as c, before it accepted the order.
+// Nothing is filled, so the whole reservation is released (ReleaseCancelled). Any
+// other event is refused with a *TransitionError, and a c that confirms units
+// filled with ErrInvalidConfirmation: those prove the broker accepted the order, so
+// the caller takes the acceptance first (Accept) and then the cancel.
+func (i *Intent) CancelBeforeAccept(event Event, c *Confirmation) (Order, error) {
 	if event != EventKill && event != EventExpire {
 		return Order{}, &TransitionError{Route: i.Route, From: i.State, Event: event}
 	}
-	return i.start(event, &Order{Quantity: i.Quantity, Limit: i.Limit})
+	if err := c.check(); err != nil {
+		return Order{}, err
+	}
+	if !c.Filled.IsZero() {
+		return Order{}, fmt.Errorf("%w: an order never accepted has nothing filled", ErrInvalidConfirmation)
+	}
+	return i.start(event, &Order{Quantity: i.Quantity, Limit: i.Limit, Confirmations: []Confirmation{*c}})
 }
 
 // Fill books a fill the broker reports for an intent that has no order yet, and
@@ -444,6 +520,7 @@ func (i *Intent) move(mode fiefs.Mode, event Event) (Intent, error) {
 	}
 	next := *i
 	next.Decision.Rules = slices.Clone(i.Decision.Rules)
+	next.RoutingDecision.Rules = slices.Clone(i.RoutingDecision.Rules)
 	next.State = to
 	return next, nil
 }

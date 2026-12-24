@@ -1511,3 +1511,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c7a68444802
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-unreadable-test-testkeptfillendswhereitbelongs
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:58:41.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bad09cd2176
+  - type: verified_by
+    from: SCEN-execution-newest-confirmation
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:49:46.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69353fa2fd8d
+  - type: implements
+    from: SYM-m1-execution-app-settling-step-correct
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:43:17.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64e41679a97b
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-step-correct
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:43:17.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44d8734aebb5
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-fiefs-latest-quote
+    created_at: 2026-12-23T18:38:16.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60885ed5a03f
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-execution-band-quote-recorded
+    created_at: 2026-12-23T18:38:16.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-428cc99b2e5d
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d278-1-latest-quote-is-the-latest-price
+    created_at: 2026-12-23T20:50:32.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50eb4ac64784
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d278-2-last-close-outside-a-session
+    created_at: 2026-12-23T20:50:44.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b4b41d821c9
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d278-3-last-close-in-a-session-without-a-quote
+    created_at: 2026-12-23T20:51:02.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f541f62f149
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d278-4-decision-says-its-price-and-age
+    created_at: 2026-12-23T20:51:15.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2b23f7cb673
+  - type: validates
+    from: TEST-execution-rules
+    to: REQ-decision-d278-5-five-trading-days-old-is-no-quote
+    created_at: 2026-12-23T20:51:34.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0f8472366a7
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-approvals-test-limitto
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:39:09.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-119531c54b00

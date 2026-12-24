@@ -14,9 +14,9 @@ var ErrOwnerNeeded = errors.New("only the owner may do this")
 // context makes it (identity.IDBytes).
 const sessionIDLen = 16
 
-// OwnerActor is the owner, acting in a session, as the actor of a step on a
-// fief that only they may take and that needs no passkey approval: Fief.Revoke
-// and Fief.Close. It is who the step's audit entry names (D-250), and no
+// OwnerActor is the owner, acting in a session, as the actor of a step that only
+// they may take and that needs no passkey approval: Fief.Revoke, Fief.Close and
+// settling an order at what is booked (execution.Order.SettleAtBooked). It is who the step's audit entry names (D-250), and no
 // Approval.
 //
 // An agent isn't one: it has no session. The type has no exported field, so

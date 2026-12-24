@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/lifecycle.go",
   "symbol": "lifecycle",
   "verdict": "keeps",
-  "note": "No state is reached by a new way: the added edge keeps a suspended fief suspended when a setting is tightened, as lowering its mode does. The diagram draws neither.",
+  "note": "lifecycle gains the one edge D-239's diagram now draws, approved to proposed, and no other; TestTransitionFollowsD239 checks every pair of a state and an event against a copy of the diagram.",
   "statementHash": "sha256:13206627cf10a6b57aeaa04a4f3f4f266dd22a705678720d8040b08eed775f7d",
-  "codeHash": "sha256:a0a2497dd08ed1d9c2284f535b8191d66ad0d484d4f943c4afe7d1a3bf6f9a15",
-  "startLine": 146,
-  "endLine": 165,
-  "recordedAt": "2026-12-23T11:56:50.313Z"
+  "codeHash": "sha256:827dc9242abc061d4892c4587514e0e723cab3cb85640a5fc0c891fe8a94d0fd",
+  "startLine": 162,
+  "endLine": 182,
+  "recordedAt": "2026-12-23T20:43:17.881Z"
 }

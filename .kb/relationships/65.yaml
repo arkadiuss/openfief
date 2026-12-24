@@ -1259,6 +1259,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af4c10757f3e
+  - type: implements
+    from: SYM-m1-fiefs-postgres-read-decoder-money
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:29:21.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eba091781775
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-decoder-money
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:29:21.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb83f21fe3e3
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-store-save
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:30:12.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc4f08311c99
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-store-save
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:12.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b50e568adbc
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-scope
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:27:50.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7463c209e3d
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-scope
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:27:50.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75336c3cc280
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-scope
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:27:50.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79aa605049bc
   - type: covered_by
     from: SYM-d225-internal-views-ui-askprompt-askopinionsdeclineclasses
     to: TEST-ui-ask-prompt
@@ -1273,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d2a35754d3b
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-active
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T23:49:13.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b797ad7ec2f3
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-active
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:49:13.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ff2dc805276

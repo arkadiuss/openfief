@@ -1168,6 +1168,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2c94e4b7931
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testfailureanywherechangesnothing
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:12:18.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d2b7f8304d2
+  - type: implements
+    from: SYM-m1-fiefs-record-restorebudget
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:32:04.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f007d31e7bd
+  - type: covered_by
+    from: SYM-m1-fiefs-record-restorebudget
+    to: TEST-fiefs-budget-record
+    created_at: 2026-12-23T11:32:04.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbfd1b0e7a35
   - type: implements
     from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-withheld-get-data
     to: REQ-models-ask-box-model-through-router
@@ -1203,3 +1224,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa600f2aa20d
+  - type: specified_by
+    from: REQ-execution-owner-settles
+    to: SCEN-execution-owner-settles
+    created_at: 2026-12-23T16:04:50.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65594471283f
+  - type: depends_on
+    from: REQ-execution-owner-settles
+    to: REQ-decision-d279-4-nothing-released-on-a-timer
+    created_at: 2026-12-23T20:53:12.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f2766e16dce
+  - type: depends_on
+    from: REQ-execution-owner-settles
+    to: REQ-decision-d279-5-owner-settles-at-what-is-booked
+    created_at: 2026-12-23T20:53:25.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8fdc9cbaf49
+  - type: depends_on
+    from: REQ-execution-owner-settles
+    to: REQ-decision-d279-6-settling-is-the-one-exception
+    created_at: 2026-12-23T20:53:37.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d7cd7999ec7
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-testrulesthatchangedmeanwhiledecidenothing
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:13.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9686e60d3ee9

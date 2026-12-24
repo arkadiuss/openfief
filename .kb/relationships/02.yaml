@@ -1413,6 +1413,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a506b6cdca2d
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-testreapprovalneedsalimitwiderthanthefall
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:27:31.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-423635000037
   - type: specified_by
     from: REQ-decision-d246-4-limit-above-zero-at-most-100
     to: SCEN-fiefs-drawdown-limit
@@ -1420,3 +1427,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0a8c2d12cea
+  - type: implements
+    from: SYM-m1-execution-policy-missingdataerror-error
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:15:47.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8ff91e0c3e0
+  - type: covered_by
+    from: SYM-m1-execution-policy-missingdataerror-error
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:15:47.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ded358403c63
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-voided-test-lessee-active
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T22:07:11.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b74839dfb316

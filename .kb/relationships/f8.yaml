@@ -1273,3 +1273,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d175d2e6fc8b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-get
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:11:27.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b893c2727c65
+  - type: implements
+    from: SYM-m1-execution-postgres-store-new
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:22:04.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb9042647cad
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-new
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:22:04.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7545738f0a89
+  - type: implements
+    from: SYM-m1-execution-app-settling-cancelled
+    to: REQ-execution-corrections-stored
+    created_at: 2026-12-23T18:43:10.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c82c7d236956
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-cancelled
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:43:10.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c53205ce247

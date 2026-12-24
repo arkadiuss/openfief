@@ -1161,6 +1161,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-481d8b0044a4
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgersources-check
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:10:11.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7760392c621f
+  - type: implements
+    from: SYM-m1-fiefs-app-ports-event
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:27:36.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a6f43d31ace
+  - type: covered_by
+    from: SYM-m1-fiefs-app-ports-event
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:27:36.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef6e3e37221d
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-store-send
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:30:54.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5f721344d9e
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-store-send
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:54.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e9c4e6a5c55
   - type: depends_on
     from: REQ-fiefs-sale-price
     to: REQ-decision-d245-2-selling-everything-is-confirmed-separately
@@ -1189,3 +1224,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ff805822c30
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-testmissingfillturnsup
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:10:43.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff10b522d848
+  - type: depends_on
+    from: REQ-fiefs-sale-price
+    to: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
+    created_at: 2026-12-23T20:52:06.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edb73da71bdf

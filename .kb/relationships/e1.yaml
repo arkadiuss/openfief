@@ -1085,6 +1085,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8b19dc8a870a
   - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-fiefoutbox-enqueue
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:09:40.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47b58e6756fa
+  - type: executable_for
     from: SYM-m1-fiefs-valuation-test-testtopupdoesntliftasuspension
     to: TEST-fiefs-valuation
     created_at: 2026-12-23T11:42:45.910Z
@@ -1105,3 +1112,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ea4ef3c2c93
+  - type: implements
+    from: SYM-m1-execution-app-ports-openorders
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-23T18:12:11.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-536cbd3a7c83
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-openorders
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:12:11.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5533603a256
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-voidapproval
+    to: REQ-fiefs-voided-approval
+    created_at: 2026-12-23T20:25:05.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f58c3e01208
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-voidapproval
+    to: REQ-decision-d239-13-approved-back-to-proposed
+    created_at: 2026-12-23T20:25:05.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff6fb4e0adfc
+  - type: implements
+    from: SYM-m1-fiefs-fief-fief-voidapproval
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T20:25:05.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c1e1457e9f8
+  - type: covered_by
+    from: SYM-m1-fiefs-fief-fief-voidapproval
+    to: TEST-fiefs-fief
+    created_at: 2026-12-23T20:25:05.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2578a310e2b

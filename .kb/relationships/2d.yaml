@@ -1364,6 +1364,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19966b6848d8
+  - type: implements
+    from: SYM-m1-execution-postgres-store-fillrow
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:23:43.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd3ba69f8da5
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-fillrow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:23:43.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adbc208093c7
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-fillrow
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:23:43.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1038644b0d36
   - type: executable_for
     from: SYM-m1-fiefs-valuation-test-revalued
     to: TEST-fiefs-valuation
@@ -1371,6 +1392,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d7dbbb50bf5
+  - type: implements
+    from: SYM-m1-fiefs-app-flows-nextflow
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T13:19:52.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4bab079cd1e
+  - type: covered_by
+    from: SYM-m1-fiefs-app-flows-nextflow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:19:52.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09c330ebc8ca
   - type: specified_by
     from: REQ-fiefs-fill-out-of-turn
     to: SCEN-fiefs-fill-out-of-turn
@@ -1378,3 +1413,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3d4bfd5243b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-reservedfor
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:40:57.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7e8a9087aeb
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-approvals-test-testapprovalofachangeisusedonce
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:39:22.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0270ece2e9c0
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-killsteps-test-ledgerfixture-wantunfinished
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:40:29.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c858e63a0990

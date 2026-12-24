@@ -1476,6 +1476,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c174e68e172
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-atonce
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:08:15.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b0bfb4eb8ca
   - type: implements
     from: SYM-m1-fiefs-fill-budget-commit
     to: REQ-decision-d241-3-buy-reserves-its-exit-fee
@@ -1525,3 +1532,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-422deea48371
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-testretriedfillracingthebookingcallisbookedonce
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:56:43.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ff581bed527
+  - type: implements
+    from: SYM-m1-execution-policy-bandquote
+    to: REQ-execution-band-quote-recorded
+    created_at: 2026-12-23T18:39:10.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5420e80ccf81
+  - type: covered_by
+    from: SYM-m1-execution-policy-bandquote
+    to: TEST-execution-rules
+    created_at: 2026-12-23T18:39:10.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d791bd0cb0a
+  - type: implements
+    from: SYM-m1-execution-policy-bandquote
+    to: REQ-decision-d278-4-decision-says-its-price-and-age
+    created_at: 2026-12-23T20:51:20.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1dd2ba645b5
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-stillholds
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:45:42.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8aaf0f5347e
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-stillholds
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:45:42.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b98ce951ab33

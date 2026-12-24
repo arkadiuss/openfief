@@ -1308,6 +1308,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-29d7f4f11c95
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-proposal
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-23T11:24:41.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d25c1f03df77
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-proposal
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:24:41.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e395a833ca5a
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-publish
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:26:21.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10706f03345e
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-publish
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:26:21.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3824ae47bc2
+  - type: implements
+    from: SYM-m1-fiefs-postgres-migrate-migrate
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:27:52.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d802b1168ac
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-migrate
+    to: TEST-fiefs-migrations
+    created_at: 2026-12-23T11:27:52.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b45db76630d
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-migrate-migrate
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:27:52.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df62d3aec222
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-queuelots
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:30:38.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d75f7accf20
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queuelots
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:30:38.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2e93d0efcfd
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queuelots
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:30:38.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90440e8b5c5e
+  - type: executable_for
+    from: SYM-m1-fiefs-record-test-testrestorebudgetrefuseswhatnobudgethas
+    to: TEST-fiefs-budget-record
+    created_at: 2026-12-23T11:32:32.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8c186d42b27
   - type: specified_by
     from: REQ-decision-d237-1-sweep-is-the-default
     to: SCEN-fiefs-gains-swept
@@ -1350,6 +1427,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b40ca971ae4a
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-race-test-testnofiefescapesakill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:27:26.274Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc1205ee8a85
   - type: verified_by
     from: SCEN-identity-audit-chain-core-replaced
     to: TEST-core-audit-upgrade
@@ -1357,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae4b5afe848c
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-notkilled
+    to: REQ-execution-lifecycle
+    created_at: 2026-12-23T23:45:02.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-469cfcbe2e72
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-notkilled
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:45:02.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a613cccc703e

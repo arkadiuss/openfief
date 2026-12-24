@@ -61,6 +61,9 @@ const (
 	// EventExpire: an approved fief was not activated before its approval
 	// expired.
 	EventExpire Event = "expire"
+	// EventVoidApproval: a kill, or the removal of the passkey that approved it,
+	// voids an approved fief's approval (Voiding says which).
+	EventVoidApproval Event = "void_approval"
 	// EventChangeLease: the owner approved a change of an active fief's lease.
 	EventChangeLease Event = "change_lease"
 	// EventChangeMode: the owner changes an active fief's mode, with a
@@ -85,7 +88,7 @@ const (
 // Events returns every event, in the order of D-239's diagram.
 func Events() []Event {
 	return []Event{
-		EventApprove, EventReject, EventWithdraw, EventActivate, EventExpire,
+		EventApprove, EventReject, EventWithdraw, EventActivate, EventExpire, EventVoidApproval,
 		EventChangeLease, EventChangeMode, EventChangeSettings, EventSuspend, EventReapprove, EventRevoke, EventClose,
 	}
 }
@@ -118,6 +121,20 @@ func Suspensions() []Suspension {
 	return []Suspension{SuspensionKill, SuspensionLeaseBreach, SuspensionDrawdownLimit, SuspensionReconciliation}
 }
 
+// Voiding is why an approval not yet acted on was voided (D-239, D-275, D-276).
+type Voiding string
+
+// The causes of a voiding, a closed set.
+const (
+	// VoidingKill: a kill with the fief in its scope.
+	VoidingKill Voiding = "kill"
+	// VoidingPasskeyRemoved: the passkey that signed the approval was removed.
+	VoidingPasskeyRemoved Voiding = "passkey_removed"
+)
+
+// Voidings returns every cause of a voiding.
+func Voidings() []Voiding { return []Voiding{VoidingKill, VoidingPasskeyRemoved} }
+
 // TransitionError is an event the lifecycle does not allow in a state. It
 // wraps ErrTransition.
 type TransitionError struct {
@@ -149,6 +166,7 @@ func lifecycle() map[edge]State {
 		{StateProposed, EventWithdraw}:        StateClosed,
 		{StateApproved, EventActivate}:        StateActive,
 		{StateApproved, EventExpire}:          StateClosed,
+		{StateApproved, EventVoidApproval}:    StateProposed,
 		{StateActive, EventChangeLease}:       StateActive,
 		{StateActive, EventChangeMode}:        StateActive,
 		{StateActive, EventChangeSettings}:    StateActive,

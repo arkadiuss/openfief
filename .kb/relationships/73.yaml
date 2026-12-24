@@ -1001,6 +1001,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-862ce30f98ed
   - type: implements
+    from: SYM-m1-fiefs-postgres-read-store-read
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:44.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-631573510958
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-store-read
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:44.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6bce07862aa
+  - type: implements
+    from: SYM-m1-fiefs-postgres-save-queuedecision
+    to: REQ-fiefs-flows-and-decisions-kept
+    created_at: 2026-12-23T11:44:04.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bd776a94127
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-save-queuedecision
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:44:04.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddce7ae0fdf0
+  - type: implements
     from: SYM-m1-fiefs-valuation-quoup
     to: REQ-fiefs-drawdown-per-unit
     created_at: 2026-12-23T11:40:44.006Z
@@ -1028,3 +1056,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f2e05a3766f
+  - type: executable_for
+    from: SYM-m1-execution-correction-test-checkrecorded
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:09:14.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be913e1b8be3

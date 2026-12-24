@@ -1371,3 +1371,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c425c7bf46db
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-fills-test-testcommittedordertakesafillitscancelconfirmed
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:26:16.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44294e069f0a
+  - type: implements
+    from: SYM-m1-fiefs-app-kills-kills
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T17:28:54.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81cbc69acceb
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-kills
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T17:28:54.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e14878d658b3
+  - type: covered_by
+    from: SYM-m1-fiefs-app-kills-kills
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T17:28:54.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-209dbce8acd0
+  - type: validates
+    from: TEST-core-voided-approvals
+    to: REQ-decision-d275-1-kill-voids-approvals
+    created_at: 2026-12-23T22:05:13.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49a61250b51c
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-approvals-test-modeto
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:39:04.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d462b6e19e04

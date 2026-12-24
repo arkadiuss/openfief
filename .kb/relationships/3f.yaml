@@ -1406,3 +1406,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3126bcf8c49c
+  - type: implements
+    from: SYM-m1-execution-app-submit-submission-check
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:19:08.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bc48211400f
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-submission-check
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:19:08.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-696f213b4ec2
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-unreadable-test-damages
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:57:20.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75551a8e0cff
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-bookfill
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T16:59:07.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7a2fe3365d3
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-bookfill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T16:59:07.601Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56b47958d2aa
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-bookfill
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T16:59:07.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdfcaa8e565f
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-corrections-test-ledgerfixture-wantcorrectedfills
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T18:41:17.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8437ade011e
+  - type: implements
+    from: SYM-m1-execution-policy-data
+    to: REQ-execution-approval-not-taken
+    created_at: 2026-12-23T18:15:19.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b0b5c578f76
+  - type: covered_by
+    from: SYM-m1-execution-policy-data
+    to: TEST-execution-routing
+    created_at: 2026-12-23T18:15:19.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63cb38e73ecd

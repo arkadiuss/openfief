@@ -1266,3 +1266,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9540e1d31dc3
+  - type: implements
+    from: SYM-m1-execution-app-ports-market
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T11:18:37.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0959433a37ea
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-market
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:18:37.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41218d766ab0
+  - type: implements
+    from: SYM-m1-fiefs-postgres-read-fiefrow
+    to: REQ-fiefs-budget-stored-whole
+    created_at: 2026-12-23T11:28:17.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3464774da047
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-read-fiefrow
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:28:17.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bdcf5d71249
+  - type: implements
+    from: SYM-m1-fiefs-postgres-store-db
+    to: REQ-fiefs-reservation-atomic
+    created_at: 2026-12-23T11:31:04.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c1f8e69b026
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-db
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:31:04.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc955aa79c1f
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-db
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:31:04.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-357aa8a0beb8
+  - type: implements
+    from: SYM-m1-execution-app-kills-budgetledger-killeach
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-23T23:43:22.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e0356593ba7
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-killeach
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-23T23:43:22.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aebe61caa792
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-killeach
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:43:22.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ca7ce334539
+  - type: covered_by
+    from: SYM-m1-execution-app-kills-budgetledger-killeach
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T23:43:22.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a4e4936c94c
+  - type: implements
+    from: SYM-m1-execution-app-ledger-placed-as
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-23T23:44:52.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8286d8938810
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-placed-as
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:44:52.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24eb00497a6b

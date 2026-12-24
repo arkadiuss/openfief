@@ -965,3 +965,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b748bc63987
+  - type: implements
+    from: SYM-m1-execution-app-ledger-placed-routes
+    to: REQ-fiefs-global-kill-stands
+    created_at: 2026-12-23T12:37:32.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61ad416a2c62
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-placed-routes
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T12:37:32.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0fd1e4597e0
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-placed-routes
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T12:37:32.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cbd69471f0b
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-fills-test-testunexplainedfilldoesnotblockitsrealintent
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:45:52.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c1704158efd
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-fill
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:46:04.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e245add99d94

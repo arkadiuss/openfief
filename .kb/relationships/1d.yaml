@@ -1707,6 +1707,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7cd079d00922
+  - type: implements
+    from: SYM-m1-execution-correction-confirmation-check
+    to: REQ-execution-newest-confirmation
+    created_at: 2026-12-23T16:50:10.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7db406d3a469
+  - type: covered_by
+    from: SYM-m1-execution-correction-confirmation-check
+    to: TEST-execution-correction
+    created_at: 2026-12-23T16:50:10.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a00f79ec27b
+  - type: specified_by
+    from: REQ-execution-corrections-stored
+    to: SCEN-execution-corrections-stored
+    created_at: 2026-12-23T18:37:35.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d5c54e69fdc
   - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-migrationfile
     to: TEST-core-audit-upgrade

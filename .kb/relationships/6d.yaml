@@ -1539,3 +1539,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56b9dc60028b
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-intent
+    to: REQ-execution-fill-booked-in-one-transaction
+    created_at: 2026-12-23T11:22:58.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d24579e0e53
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-intent
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T11:22:58.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-676dc2896f4b
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-intent
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-23T11:22:59.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dad3907cb39a
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-valueatonce
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T13:18:55.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-173f0b0b60d9
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-fills-test-settled
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T15:45:19.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16ebc977283f
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-recheck-test-ledgerfixture-damagedsibling
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-23T23:41:45.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dfba8e43f87
