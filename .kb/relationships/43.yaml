@@ -1196,3 +1196,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dd7c72d79164
+  - type: specified_by
+    from: REQ-identity-agent-rights
+    to: SCEN-identity-agent-own-fief
+    created_at: 2026-12-24T16:53:23.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e41b79390398
+  - type: depends_on
+    from: REQ-identity-agent-rights
+    to: REQ-identity-authz-spicedb-schema
+    created_at: 2026-12-24T16:53:23.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0954c130d757

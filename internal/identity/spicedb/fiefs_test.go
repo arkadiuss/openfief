@@ -1,0 +1,135 @@
+package spicedb_test
+
+import (
+	"context"
+	"errors"
+	"testing"
+	"time"
+
+	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
+	"github.com/google/go-cmp/cmp"
+
+	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/identity/spicedb"
+	"github.com/arkadiuss/openfief/internal/kernel"
+)
+
+// loadFiefs returns a load that answers with fiefs and err.
+func loadFiefs(err error, fiefs ...identity.FiefLinks) func(context.Context) ([]identity.FiefLinks, error) {
+	return func(context.Context) ([]identity.FiefLinks, error) { return fiefs, err }
+}
+
+// TestFiefRightsFailClosed checks that every way SpiceDB can fail to answer, and
+// everything it can't be asked, is a refusal with its reason: an agent acts only
+// on a yes.
+func TestFiefRightsFailClosed(t *testing.T) {
+	t.Parallel()
+	own := identity.FiefRecord{Kind: identity.FiefRecordFief, ID: "f1"}
+	owner := identity.Caller{Holder: identity.HolderOwner, ID: "s"}
+	yes := v1.CheckPermissionResponse_PERMISSIONSHIP_HAS_PERMISSION
+	for name, tt := range map[string]struct {
+		spice  *fake
+		agent  identity.AgentID
+		record identity.FiefRecord
+		want   bool
+		err    error
+	}{
+		"a yes":                 {&fake{check: yes}, "agent-one", own, true, nil},
+		"a no":                  {&fake{check: v1.CheckPermissionResponse_PERMISSIONSHIP_NO_PERMISSION}, "agent-one", own, false, nil},
+		"it depends":            {&fake{check: v1.CheckPermissionResponse_PERMISSIONSHIP_CONDITIONAL_PERMISSION}, "agent-one", own, false, nil},
+		"no answer":             {&fake{}, "agent-one", own, false, nil},
+		"an error":              {&fake{check: yes, err: errSpiceDB}, "agent-one", own, false, kernel.ErrAuthzUnavailable},
+		"a timeout":             {&fake{check: yes, block: true}, "agent-one", own, false, kernel.ErrAuthzUnavailable},
+		"no agent":              {&fake{check: yes}, "", own, false, identity.ErrInvalidFief},
+		"every agent":           {&fake{check: yes}, "*", own, false, identity.ErrInvalidFief},
+		"a fief without an ID":  {&fake{check: yes}, "agent-one", identity.FiefRecord{Kind: identity.FiefRecordFief}, false, identity.ErrInvalidFief},
+		"an account for a fief": {&fake{check: yes}, "agent-one", identity.FiefRecord{Kind: "account", ID: "a"}, false, identity.ErrInvalidFief},
+	} {
+		z := spicedb.NewAuthorizer(tt.spice, spicedb.WithTimeout(20*time.Millisecond))
+		if ok, err := z.AgentMayAct(t.Context(), tt.agent, tt.record); ok != tt.want || !errors.Is(err, tt.err) {
+			t.Errorf("%s: AgentMayAct = %v, %v; want %v, %v", name, ok, err, tt.want, tt.err)
+		}
+		if tt.agent != "agent-one" {
+			continue
+		}
+		if ok, err := z.MayOnFief(t.Context(), owner, identity.FiefActionChange, tt.record); ok != tt.want || !errors.Is(err, tt.err) {
+			t.Errorf("%s: MayOnFief = %v, %v; want %v, %v", name, ok, err, tt.want, tt.err)
+		}
+	}
+}
+
+// TestNobodyAndNothingAreRefusedUnasked checks that a caller that is none and an
+// action that is none are refused without asking SpiceDB.
+func TestNobodyAndNothingAreRefusedUnasked(t *testing.T) {
+	t.Parallel()
+	own := identity.FiefRecord{Kind: identity.FiefRecordFief, ID: "f1"}
+	owner := identity.Caller{Holder: identity.HolderOwner, ID: "s"}
+	spice := &fake{check: v1.CheckPermissionResponse_PERMISSIONSHIP_HAS_PERMISSION}
+	z := spicedb.NewAuthorizer(spice)
+	if ok, err := z.MayOnFief(t.Context(), identity.Caller{}, identity.FiefActionChange, own); ok || err != nil {
+		t.Errorf("nobody may change = %v, %v; want a refusal", ok, err)
+	}
+	if ok, err := z.MayOnFief(t.Context(), owner, 0, own); ok || err != nil {
+		t.Errorf("an action that is none = %v, %v; want a refusal", ok, err)
+	}
+	if ok, err := z.MayOnFief(t.Context(), identity.Caller{Holder: identity.HolderScriptToken}, identity.FiefActionChange, own); ok || err == nil {
+		t.Errorf("a token without an ID = %v, %v; want a refusal", ok, err)
+	}
+	if len(spice.checks) != 0 {
+		t.Errorf("SpiceDB was asked %d times about nobody and nothing", len(spice.checks))
+	}
+}
+
+// TestAgentsEnforced checks that agents' rights hold only while SpiceDB answers a
+// check of them, whatever the answer.
+func TestAgentsEnforced(t *testing.T) {
+	t.Parallel()
+	if err := spicedb.NewAuthorizer(&fake{check: v1.CheckPermissionResponse_PERMISSIONSHIP_NO_PERMISSION}).AgentsEnforced(t.Context()); err != nil {
+		t.Errorf("AgentsEnforced = %v, want nil", err)
+	}
+	if err := spicedb.NewAuthorizer(&fake{err: errSpiceDB}).AgentsEnforced(t.Context()); !errors.Is(err, kernel.ErrAuthzUnavailable) {
+		t.Errorf("AgentsEnforced = %v, want ErrAuthzUnavailable", err)
+	}
+}
+
+// TestFiefsAreProjected checks the relationships of a fief: the household, whose
+// owner changes it, its thesis and, until it is over, its agent; that the
+// reconcile leaves the accounts' alone; and that nothing is written when the
+// fiefs can't be loaded or one is none.
+func TestFiefsAreProjected(t *testing.T) {
+	t.Parallel()
+	account := spicedb.Tuple{Resource: "account:a", Relation: "household", Subject: "household:home"}
+	spice := &fake{tuples: []spicedb.Tuple{account, {Resource: "fief:gone", Relation: "agent", Subject: "agent:agent-one"}}}
+	s := spicedb.NewSyncer(spice)
+	held := func(step string, want ...string) {
+		t.Helper()
+		if diff := cmp.Diff(want, spice.held()); diff != "" {
+			t.Errorf("%s (-want +got):\n%s", step, diff)
+		}
+	}
+	if err := s.ReconcileFiefs(t.Context(), loadFiefs(errSpiceDB)); !errors.Is(err, errSpiceDB) {
+		t.Errorf("ReconcileFiefs = %v, want the load's error", err)
+	}
+	if err := s.ReconcileFiefs(t.Context(), loadFiefs(nil, identity.FiefLinks{ID: "f1", Thesis: "t1"}, identity.FiefLinks{ID: "f2"})); !errors.Is(err, identity.ErrInvalidFief) {
+		t.Errorf("ReconcileFiefs = %v, want ErrInvalidFief", err)
+	}
+	held("nothing changed", "account:a#household@household:home", "fief:gone#agent@agent:agent-one")
+	fiefs := loadFiefs(nil, identity.FiefLinks{ID: "f1", Agent: "agent-one", Thesis: "t1"}, identity.FiefLinks{ID: "f 2", Thesis: "t1"})
+	for range 2 {
+		if err := s.ReconcileFiefs(t.Context(), fiefs); err != nil {
+			t.Fatal(err)
+		}
+	}
+	held("reconciled", "account:a#household@household:home", "fief:f1#agent@agent:agent-one", "fief:f1#household@household:home",
+		"fief:f=202#household@household:home", "thesis:t1#fief@fief:f1", "thesis:t1#fief@fief:f=202")
+	if len(spice.writes) != 1 {
+		t.Errorf("%d writes, want one: the second time nothing is left to do", len(spice.writes))
+	}
+	if err := s.PlaceFief(t.Context(), identity.FiefLinks{ID: "f1"}); !errors.Is(err, identity.ErrInvalidFief) {
+		t.Errorf("PlaceFief = %v, want ErrInvalidFief", err)
+	}
+	spice.err = errSpiceDB
+	if err := s.PlaceFief(t.Context(), identity.FiefLinks{ID: "f1", Thesis: "t1"}); err == nil {
+		t.Error("PlaceFief = nil with SpiceDB down")
+	}
+}

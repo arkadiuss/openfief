@@ -9,7 +9,8 @@
 // name (D-209); and demo sessions hold the household grant (D-163). The contract
 // test (internal/identity/spicedb) checks that SpiceDB answers as identity.MayAct
 // does when every holder of read access has the household grant; GrantPolicy's
-// tests check narrower grants.
+// tests check narrower grants. Agents and the fiefs they hold are SpiceDB's
+// alone (D-261): the policy knows no agent and refuses each.
 
 // person is someone with their own passkey: the owner, and from the second
 // alpha the viewers the owner enrolls (D-65).
@@ -23,6 +24,11 @@ definition view_plugin {}
 
 // demo_session is a read-scoped session from the demo authenticator.
 definition demo_session {}
+
+// agent is an agent, by its instance's name (D-27). It is a principal of its own
+// and stands in no relation but fief#agent: it views and changes no account, and
+// no grant can name it (D-163, D-261).
+definition agent {}
 
 // sleeve is one of the household's sleeves (D-71). A grant of a sleeve
 // covers every account in it, those placed there later too (D-209).
@@ -71,4 +77,33 @@ definition account {
 	// view is reading the account and everything recorded in it: the
 	// owner's, a grant of the account, of its sleeve or of the household.
 	permission view = change + viewer + sleeve->view + household->view_accounts
+}
+
+// fief is an agent's mandate over a part of an account (D-228).
+definition fief {
+	relation household: household
+
+	// agent is the one agent the fief is leased to; a fief that is over has none.
+	relation agent: agent
+
+	// act is what the fief's agent may ask of the gateway for it, and nobody
+	// else, the owner included. What it then may do is the gateway's to say
+	// (D-240).
+	permission act = agent
+
+	// change is deciding anything about the fief, the owner's alone (D-163).
+	permission change = household->change_accounts
+}
+
+// thesis is what a fief is for (D-229). A thesis with no fief has no
+// relationships, so nobody does anything with it through this model.
+definition thesis {
+	// fief is a fief that is for the thesis.
+	relation fief: fief
+
+	// act is what the agent of a fief for the thesis may do with it.
+	permission act = fief->act
+
+	// change is deciding anything about the thesis, the owner's alone.
+	permission change = fief->change
 }

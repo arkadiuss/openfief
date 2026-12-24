@@ -22,8 +22,26 @@ relationships: |-
   account:later#sleeve@sleeve:core
   account:moved#household@household:home
   account:unplaced#household@household:home
+  fief:one#household@household:home
+  fief:one#agent@agent:agent-one
+  fief:two#household@household:home
+  fief:two#agent@agent:agent-two
+  fief:over#household@household:home
+  thesis:one#fief@fief:one
+  thesis:one#fief@fief:over
+  thesis:two#fief@fief:two
+  thesis:over#fief@fief:over
 assertions:
   assertTrue:
+    # An agent acts on its own fief and the thesis it is for (D-261); the owner changes both.
+    - fief:one#act@agent:agent-one
+    - thesis:one#act@agent:agent-one
+    - fief:two#act@agent:agent-two
+    - thesis:two#act@agent:agent-two
+    - fief:one#change@person:owner
+    - fief:over#change@person:owner
+    - thesis:one#change@person:owner
+    - thesis:over#change@person:owner
     # The owner views and changes every account, whatever its sleeve.
     - account:brokerage#view@person:owner
     - account:brokerage#change@person:owner
@@ -55,6 +73,33 @@ assertions:
     - account:brokerage#view@person:sleeve_viewer
     - account:later#view@person:sleeve_viewer
   assertFalse:
+    # An agent acts on no other agent's fief or thesis, on none that is over and on none the model
+    # doesn't know, such as a draft thesis; and it changes nothing the owner decides.
+    - fief:two#act@agent:agent-one
+    - thesis:two#act@agent:agent-one
+    - fief:over#act@agent:agent-one
+    - thesis:over#act@agent:agent-one
+    - thesis:draft#act@agent:agent-one
+    - fief:one#change@agent:agent-one
+    - thesis:one#change@agent:agent-one
+    # An agent holds nothing of the accounts, its fief's included.
+    - account:brokerage#view@agent:agent-one
+    - account:brokerage#change@agent:agent-one
+    - household:home#view_accounts@agent:agent-one
+    - household:home#change_accounts@agent:agent-one
+    # Nobody but the agent acts as it, not even the owner, and nobody but the owner changes a fief,
+    # whatever grant they hold.
+    - fief:one#act@person:owner
+    - fief:one#act@script_token:nightly
+    - fief:one#act@view_plugin:ui
+    - fief:one#act@demo_session:demo
+    - fief:one#change@person:family
+    - fief:one#change@script_token:nightly
+    - fief:one#change@view_plugin:ui
+    - fief:one#change@demo_session:demo
+    - thesis:one#change@person:family
+    - thesis:one#change@script_token:nightly
+    - thesis:draft#change@person:owner
     # No holder of read access changes anything, whatever grant it holds: a viewer grant only ever
     # gives view.
     - account:brokerage#change@script_token:nightly

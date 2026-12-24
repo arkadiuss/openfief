@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd4634944a31
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-fiefs-test-fiefholders
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:56:49.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-543c02eee950

@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f03e4b0fc48
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-agentsenforced
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:57:32.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-775c086f5ed7
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-agentsenforced
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:57:32.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c0f91e49288

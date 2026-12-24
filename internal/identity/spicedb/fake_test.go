@@ -157,10 +157,9 @@ func matches(flt *v1.RelationshipFilter, t spicedb.Tuple) bool {
 		return false
 	case flt.GetOptionalRelation() != "" && t.Relation != flt.GetOptionalRelation():
 		return false
-	case flt.GetOptionalSubjectFilter() != nil && sub[0] != flt.GetOptionalSubjectFilter().GetSubjectType():
-		return false
 	}
-	return true
+	of := flt.GetOptionalSubjectFilter()
+	return of == nil || sub[0] == of.GetSubjectType() && (of.GetOptionalSubjectId() == "" || sub[1] == of.GetOptionalSubjectId())
 }
 
 // splitRef splits "type:id".

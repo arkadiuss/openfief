@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2dd73da94988
+  - type: covered_by
+    from: SYM-rights-internal-identity-fief-fieflinks-validate
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:53:41.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce28f32c83c3
+  - type: implements
+    from: SYM-rights-internal-identity-fief-fieflinks-validate
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:53:41.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da3f125ea71e

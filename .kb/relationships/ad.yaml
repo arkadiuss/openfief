@@ -1770,3 +1770,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ae9872cc5ed
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-mayonfief
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:56:19.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40054a1da1d6
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-mayonfief
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:56:19.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23d74a0e7335

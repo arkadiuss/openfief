@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70ce348b9a75
+  - type: covered_by
+    from: SYM-rights-cmd-core-agents-gatedauthorizer-agentsenforced
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:03:14.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b35bdd3720c7
+  - type: implements
+    from: SYM-rights-cmd-core-agents-gatedauthorizer-agentsenforced
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:03:14.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46cf055c261f

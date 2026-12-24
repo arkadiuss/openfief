@@ -1273,3 +1273,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7be7fe7c41b9
+  - type: covered_by
+    from: SYM-rights-internal-identity-fief-fieflinks
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:54:32.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f04de9ac54e9
+  - type: implements
+    from: SYM-rights-internal-identity-fief-fieflinks
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:54:32.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aedcab361b68

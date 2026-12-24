@@ -304713,3 +304713,1067 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-mcp
+  - id: SYM-rights-internal-identity-fief-agentid-validate
+    title: AgentID.Validate
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:53:27.533Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-fiefrecord-validate
+    title: FiefRecord.Validate
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:53:32.776Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-fieflinks-validate
+    title: FiefLinks.Validate
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:53:37.969Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-fieflinks-holds
+    title: FiefLinks.Holds
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:53:43.885Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-fieflinks-agentmayact
+    title: FiefLinks.AgentMayAct
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:53:49.762Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-fiefaction-string
+    title: FiefAction.String
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:53:57.735Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-fieflinks-mayonfief
+    title: FiefLinks.MayOnFief
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:54:03.528Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-agentid
+    title: AgentID
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:54:09.096Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-fiefrecordkind
+    title: FiefRecordKind
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:54:14.727Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-fiefrecord
+    title: FiefRecord
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:54:20.763Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-fieflinks
+    title: FiefLinks
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:54:28.590Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-fiefaction
+    title: FiefAction
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:54:34.456Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-fief-test-ownfief
+    title: ownFief
+    status: active
+    sourceFile: internal/identity/fief_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:54:42.056Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-fief-test-fiefrecord
+    title: fiefRecord
+    status: active
+    sourceFile: internal/identity/fief_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:54:50.319Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-fief-test-thesisrecord
+    title: thesisRecord
+    status: active
+    sourceFile: internal/identity/fief_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:54:59.440Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-fief-test-testagentmayact
+    title: TestAgentMayAct
+    status: active
+    sourceFile: internal/identity/fief_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:55:08.605Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-fief-test-testmayonfiefchange
+    title: TestMayOnFiefChange
+    status: active
+    sourceFile: internal/identity/fief_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:55:18.788Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-fief-test-testfiefvalidate
+    title: TestFiefValidate
+    status: active
+    sourceFile: internal/identity/fief_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:55:28.541Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-app-fiefs-fiefrights
+    title: FiefRights
+    status: active
+    sourceFile: internal/identity/app/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:55:35.117Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-app-fiefs-nofiefs-agentsenforced
+    title: noFiefs.AgentsEnforced
+    status: active
+    sourceFile: internal/identity/app/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:55:40.732Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-app-fiefs-nofiefs-agentmayact
+    title: noFiefs.AgentMayAct
+    status: active
+    sourceFile: internal/identity/app/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:55:47.433Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-app-fiefs-nofiefs-mayonfief
+    title: noFiefs.MayOnFief
+    status: active
+    sourceFile: internal/identity/app/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:55:54.262Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-app-fiefs-grantpolicy-agentsenforced
+    title: GrantPolicy.AgentsEnforced
+    status: active
+    sourceFile: internal/identity/app/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:56:01.272Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-app-fiefs-grantpolicy-agentmayact
+    title: GrantPolicy.AgentMayAct
+    status: active
+    sourceFile: internal/identity/app/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:56:08.080Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-app-fiefs-grantpolicy-mayonfief
+    title: GrantPolicy.MayOnFief
+    status: active
+    sourceFile: internal/identity/app/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:56:15.395Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-app-fiefs-fiefauthorizer
+    title: FiefAuthorizer
+    status: active
+    sourceFile: internal/identity/app/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:56:22.092Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-app-fiefs-fiefprojector
+    title: FiefProjector
+    status: active
+    sourceFile: internal/identity/app/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:56:29.164Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-app-fiefs-nofiefs
+    title: noFiefs
+    status: active
+    sourceFile: internal/identity/app/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:56:36.603Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-app-fiefs-test-fiefholders
+    title: fiefHolders
+    status: active
+    sourceFile: internal/identity/app/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:56:43.954Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-app-fiefs-test-testpolicyknowsnoagent
+    title: TestPolicyKnowsNoAgent
+    status: active
+    sourceFile: internal/identity/app/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:56:51.776Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-app-fiefs-test-testpolicyrefuseswhatisnone
+    title: TestPolicyRefusesWhatIsNone
+    status: active
+    sourceFile: internal/identity/app/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:57:01.519Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-app-fiefs-test-testanauthorizerwithoutfiefsrefuses
+    title: TestAnAuthorizerWithoutFiefsRefuses
+    status: active
+    sourceFile: internal/identity/app/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:57:12.500Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-authorizer-agentsenforced
+    title: Authorizer.AgentsEnforced
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:57:23.802Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-authorizer-agentmayact
+    title: Authorizer.AgentMayAct
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:57:35.774Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-authorizer-mayonfief
+    title: Authorizer.MayOnFief
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:57:46.692Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-authorizer-check
+    title: Authorizer.check
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:57:54.749Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-recordobject
+    title: recordObject
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:58:03.591Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-fieftuples
+    title: fiefTuples
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:58:13.101Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-syncer-placefief
+    title: Syncer.PlaceFief
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:58:23.559Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-syncer-reconcilefiefs
+    title: Syncer.ReconcileFiefs
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:58:34.224Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-syncer-replace
+    title: Syncer.replace
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:58:43.308Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-rights
+      - type: implements
+        target: REQ-identity-agent-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-test-loadfiefs
+    title: loadFiefs
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:58:52.647Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-test-testfiefrightsfailclosed
+    title: TestFiefRightsFailClosed
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:59:02.359Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-test-testnobodyandnothingarerefusedunasked
+    title: TestNobodyAndNothingAreRefusedUnasked
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:59:13.816Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-test-testagentsenforced
+    title: TestAgentsEnforced
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:59:24.636Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-test-testfiefsareprojected
+    title: TestFiefsAreProjected
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:59:35.712Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contractfiefs
+    title: contractFiefs
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:59:44.513Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contractrecords
+    title: contractRecords
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T16:59:52.721Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contractreaders
+    title: contractReaders
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:00:02.775Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-householdgrants
+    title: householdGrants
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:00:14.711Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-reconcilefiefs
+    title: contract.reconcileFiefs
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:00:25.586Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-agentmay
+    title: contract.agentMay
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:00:36.785Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-holds
+    title: contract.holds
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:00:44.870Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-newfiefcontract
+    title: newFiefContract
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:00:51.940Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-testcontractagentactsonitsownfief
+    title: TestContractAgentActsOnItsOwnFief
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:00:58.490Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-testcontractnobodyelseactsasanagent
+    title: TestContractNobodyElseActsAsAnAgent
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:01:05.861Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-testcontractafiefchangeshands
+    title: TestContractAFiefChangesHands
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:01:14.210Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-accountsoffiefs
+    title: accountsOfFiefs
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:01:22.862Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-cmd-core-agents-newagentgate
+    title: newAgentGate
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:01:31.984Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-agentgate-mayrun
+    title: agentGate.MayRun
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:01:41.292Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-agentstoggled
+    title: agentsToggled
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:01:49.605Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-agentgate-agentson
+    title: agentGate.AgentsOn
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:01:58.806Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-agentgate-permissionsenforced
+    title: agentGate.PermissionsEnforced
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:02:07.739Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-agentgate-enforced
+    title: agentGate.enforced
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:02:17.043Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-monitored-agentsenforced
+    title: monitored.AgentsEnforced
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:02:26.132Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-monitored-agentmayact
+    title: monitored.AgentMayAct
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:02:36.708Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-monitored-mayonfief
+    title: monitored.MayOnFief
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:02:48.192Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-gatedauthorizer-rights
+    title: gatedAuthorizer.rights
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:02:58.970Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-gatedauthorizer-agentsenforced
+    title: gatedAuthorizer.AgentsEnforced
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:03:07.749Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-gatedauthorizer-agentmayact
+    title: gatedAuthorizer.AgentMayAct
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:03:17.730Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-gatedauthorizer-mayonfief
+    title: gatedAuthorizer.MayOnFief
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:03:29.105Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-gatedsyncer-placefief
+    title: gatedSyncer.PlaceFief
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:03:40.859Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-gatedsyncer-reconcilefiefs
+    title: gatedSyncer.ReconcileFiefs
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:03:54.760Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-agentgate
+    title: agentGate
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:04:08.472Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-gate
+      - type: implements
+        target: REQ-core-agents-gate
+  - id: SYM-rights-cmd-core-agents-test-fiefknower-agentsenforced
+    title: fiefKnower.AgentsEnforced
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:04:18.069Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-gate
+  - id: SYM-rights-cmd-core-agents-test-fiefknower-agentmayact
+    title: fiefKnower.AgentMayAct
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:04:27.331Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-gate
+  - id: SYM-rights-cmd-core-agents-test-fiefknower-mayonfief
+    title: fiefKnower.MayOnFief
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:04:39.478Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-gate
+  - id: SYM-rights-cmd-core-agents-test-testagentsrunonlywheretheirrightshold
+    title: TestAgentsRunOnlyWhereTheirRightsHold
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:04:51.702Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-gate
+  - id: SYM-rights-cmd-core-agents-test-testwrapperspassonfiefrights
+    title: TestWrappersPassOnFiefRights
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:05:04.052Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-gate
+  - id: SYM-rights-cmd-core-agents-test-testnofiefiswrittenwithoutthekey
+    title: TestNoFiefIsWrittenWithoutTheKey
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:05:16.111Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-gate
+  - id: SYM-rights-cmd-core-agents-test-wantnorights
+    title: wantNoRights
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:05:24.950Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-gate
+  - id: SYM-rights-cmd-core-agents-test-fiefknower
+    title: fiefKnower
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T17:05:32.677Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-gate
+  - id: SYM-rights-internal-identity-spicedb-fake-test-matches
+    title: matches
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on an agent's rights, 2026-12-24
+      recorded_at: 2026-12-24T18:38:47.853Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights

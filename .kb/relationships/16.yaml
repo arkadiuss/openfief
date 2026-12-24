@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b02cdc7b2af
+  - type: executable_for
+    from: SYM-rights-internal-identity-fief-test-fiefrecord
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:54:57.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2e435ce04b2

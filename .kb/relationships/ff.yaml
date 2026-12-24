@@ -1651,3 +1651,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcc87b1af98b
+  - type: covered_by
+    from: SYM-rights-internal-identity-fief-fiefaction-string
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:54:01.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9f1dd89fffa
+  - type: implements
+    from: SYM-rights-internal-identity-fief-fiefaction-string
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:54:01.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1d2fb32fd64
+  - type: executable_for
+    from: SYM-rights-cmd-core-agents-test-testnofiefiswrittenwithoutthekey
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:05:22.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b70b07e8ae40

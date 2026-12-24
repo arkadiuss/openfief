@@ -1343,3 +1343,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4f13f517cf6
+  - type: specified_by
+    from: REQ-core-agents-gate
+    to: SCEN-core-agents-may-run
+    created_at: 2026-12-24T16:53:26.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7386f83b656b
+  - type: depends_on
+    from: REQ-core-agents-gate
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:53:26.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00f61999695b

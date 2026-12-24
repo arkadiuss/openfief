@@ -1448,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f654498b2483
+  - type: covered_by
+    from: SYM-rights-internal-identity-fief-fiefrecord
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:54:26.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8c6615b2c67
+  - type: implements
+    from: SYM-rights-internal-identity-fief-fiefrecord
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:54:26.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e60104a53d35
