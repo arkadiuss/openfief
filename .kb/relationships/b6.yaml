@@ -1224,3 +1224,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-511eb9b27caf
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalcontent-checktext
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-24T04:42:23.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-727024a4ec46
+  - type: implements
+    from: SYM-approval-identity-approval-approvalcontent-checktext
+    to: REQ-identity-approval-content-ascii
+    created_at: 2026-12-24T04:42:23.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a60ca9a8325e

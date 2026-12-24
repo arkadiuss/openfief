@@ -1420,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3eee807689d
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-testtakerthatwaitedpasttheexpiry
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T04:43:12.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e93e89e1b189

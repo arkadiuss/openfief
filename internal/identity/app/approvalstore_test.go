@@ -82,6 +82,12 @@ func (m *memAuthStore) CountPendingApprovals(_ context.Context, kind identity.Ap
 	})), nil
 }
 
+func (m *memAuthStore) CountApprovalRequests(_ context.Context, kind identity.ApprovalKind, subject string, since time.Time) (int, error) {
+	return len(m.approvalsWhere(func(a *identity.Approval) bool {
+		return a.Request.Item.Kind == kind && a.Request.Item.Subject == subject && a.Request.RequestedAt.After(since)
+	})), nil
+}
+
 func (m *memAuthStore) ApprovalStands(ctx context.Context, id identity.ApprovalID) (bool, error) {
 	a, err := m.Approval(ctx, id)
 	return err == nil && m.stands(&a), err

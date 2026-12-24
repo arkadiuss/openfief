@@ -1217,3 +1217,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bccf817f3cf3
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-recordnottaken
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-24T04:42:12.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-599dd62b8162
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-recordnottaken
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T04:42:12.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32cb45e58268
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-recordnottaken
+    to: REQ-identity-approval-spent-signature
+    created_at: 2026-12-24T04:42:12.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6a9e9aaa8de

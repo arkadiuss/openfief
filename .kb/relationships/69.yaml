@@ -1182,3 +1182,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c87a88fd9677
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-checkrate
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-24T04:41:55.100Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-915d95c63f01
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-checkrate
+    to: REQ-identity-approval-subject-rate
+    created_at: 2026-12-24T04:41:55.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8dfc5c77c05

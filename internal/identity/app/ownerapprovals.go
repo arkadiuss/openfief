@@ -1,6 +1,7 @@
 package app
 
 import (
+	"bytes"
 	"cmp"
 	"context"
 	"crypto/subtle"
@@ -179,7 +180,7 @@ func (a *Auth) FinishApproval(ctx context.Context, origin, token, ceremonyID str
 	case errors.Is(err, ErrAuthenticationFailed):
 		return FinishedApproval{}, a.approvalRefused(ctx, &s, c.Approval, err)
 	case err != nil && signed != nil:
-		return FinishedApproval{}, a.approvalSpent(ctx, &s, c.Approval, signed, err)
+		return a.approvalSpent(ctx, &s, c.Approval, signed, err)
 	case err != nil:
 		return FinishedApproval{}, err
 	}
@@ -325,16 +326,58 @@ func (a *Auth) approvalRefused(ctx context.Context, s *identity.Session, id iden
 	return err
 }
 
-// approvalSpent returns err, for which the good signature signed of the approval
-// id was dropped, after entering in the audit log that it was spent and changed
-// nothing. The entry is written even when the owner's browser gave up.
-func (a *Auth) approvalSpent(ctx context.Context, s *identity.Session, id identity.ApprovalID, signed *signedApproval, err error) error {
-	auditErr := a.record(context.WithoutCancel(ctx), ownerActor(s), identity.ActionApprovalNotTaken, identity.OutcomeRefused,
-		approvalRef(id), identity.Ref{Kind: identity.RefPasskey, ID: signed.by.used.ID()})
-	if auditErr != nil {
-		return fmt.Errorf("%w (the spent signature could not be audited: %w)", err, auditErr)
+// approvalSpent returns what became of the approval id after err, for which its
+// good signature signed was dropped: err, after entering in the audit log that the
+// signature was spent and changed nothing. The entry is written even when the
+// owner's browser gave up.
+//
+// But err may be that the database's answer to the commit got lost, and the
+// approval stands. So the approval is read back first, once whatever is still
+// running with it ended: when it holds this signature it was given, and there is
+// no error. When it can't be read nobody knows, and there is no entry.
+func (a *Auth) approvalSpent(ctx context.Context, s *identity.Session, id identity.ApprovalID, signed *signedApproval, err error) (FinishedApproval, error) {
+	ctx = context.WithoutCancel(ctx)
+	var given *identity.Approval
+	auditErr := within(ctx, a.store, func(ctx context.Context) error {
+		if !errors.Is(err, ErrTakerTimeout) { // that one is never kept, and its transaction may hold the approval still
+			stored, readErr := a.holdBriefly(ctx, id)
+			if readErr != nil {
+				return readErr
+			}
+			if stored.Signature != nil && bytes.Equal(stored.Signature.Nonce, signed.signature.Nonce) {
+				given = &stored
+				return nil
+			}
+		}
+		return a.recordNotTaken(ctx, s, id, signed)
+	})
+	switch {
+	case auditErr != nil:
+		return FinishedApproval{}, fmt.Errorf("%w (whether the signature was spent for nothing could not be audited: %w)", err, auditErr)
+	case given != nil:
+		return FinishedApproval{Approval: *given}, nil
 	}
-	return err
+	return FinishedApproval{}, err
+}
+
+// holdBriefly returns the approval id, held until the transaction ctx carries
+// ends, waiting for no longer than the owner does for a context.
+func (a *Auth) holdBriefly(ctx context.Context, id identity.ApprovalID) (identity.Approval, error) {
+	if err := a.store.LimitTransaction(ctx, ownerPatience); err != nil {
+		return identity.Approval{}, fmt.Errorf("limiting the transaction: %w", err)
+	}
+	stored, err := a.store.HoldApproval(ctx, id)
+	if err != nil {
+		return identity.Approval{}, fmt.Errorf("reading approval %s back: %w", id, err)
+	}
+	return stored, nil
+}
+
+// recordNotTaken enters that the owner's good signature signed of the approval id,
+// given in the session s, was spent without the approval being taken.
+func (a *Auth) recordNotTaken(ctx context.Context, s *identity.Session, id identity.ApprovalID, signed *signedApproval) error {
+	return a.record(ctx, ownerActor(s), identity.ActionApprovalNotTaken, identity.OutcomeRefused,
+		approvalRef(id), identity.Ref{Kind: identity.RefPasskey, ID: signed.by.used.ID()})
 }
 
 // DenyApproval denies the open request id in the owner session of token on the

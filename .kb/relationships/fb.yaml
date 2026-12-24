@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-324051c48884
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-testusethatwaitedpasttheexpiry
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-24T04:43:06.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef5b1ceaa73f

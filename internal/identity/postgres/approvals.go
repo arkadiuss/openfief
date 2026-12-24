@@ -263,6 +263,17 @@ func (t approvalTable) CountPendingApprovals(ctx context.Context, kind identity.
 	return n, nil
 }
 
+// CountApprovalRequests returns how many approvals of kind were requested for
+// subject since since.
+func (t approvalTable) CountApprovalRequests(ctx context.Context, kind identity.ApprovalKind, subject string, since time.Time) (int, error) {
+	var n int
+	if err := t.on(ctx).QueryRow(ctx, `SELECT count(*) FROM identity.approvals WHERE kind = $1 AND subject = $2 AND requested_at > $3`,
+		string(kind), subject, since).Scan(&n); err != nil {
+		return 0, fmt.Errorf("counting the requests for a subject: %w", err)
+	}
+	return n, nil
+}
+
 // standing holds for an approved approval a that may still be used: its passkey
 // works, and its round runs.
 const standing = `EXISTS (SELECT FROM identity.passkeys p WHERE p.credential_id = a.credential_id AND p.disabled_at IS NULL)

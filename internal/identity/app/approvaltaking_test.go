@@ -150,7 +150,7 @@ func TestApprovalRefusedByARule(t *testing.T) {
 	_, err := f.begin(t, local, f.token, id)
 	wantErr(t, "beginning again", err, app.ErrApprovalNotOpen)
 	f.wantUse(t, "it", id, item, identity.ErrNotApproved)
-	f.wantEntries(t, id, "system approval_requested ok", "system approval_refused ok")
+	f.wantEntries(t, id, "system approval_requested ok", "owner approval_not_taken refused", "system approval_refused ok")
 }
 
 // TestTakerThatBreaksItsContract checks that nothing a taker did stays when

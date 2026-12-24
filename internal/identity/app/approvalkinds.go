@@ -15,9 +15,21 @@ import (
 // enough that whatever asks without end doesn't bury the others.
 const DefaultMaxPending = 100
 
-// ErrTooManyApprovals reports a request of a kind that has as many pending as it
-// may (ApprovalRules.MaxPending).
-var ErrTooManyApprovals = errors.New("too many approval requests of this kind are pending")
+// DefaultMaxPerHour is how many requests of one kind one subject may have in an
+// hour, unless its rules say otherwise: more often than an owner can read what
+// changed. Every request is kept for good, so this also bounds what whatever asks
+// without end can store.
+const DefaultMaxPerHour = 20
+
+var (
+	// ErrTooManyApprovals reports a request of a kind that has as many pending as
+	// it may (ApprovalRules.MaxPending), or for a subject that had as many in the
+	// last hour as it may (ApprovalRules.MaxPerHour).
+	ErrTooManyApprovals = errors.New("too many approval requests")
+	// ErrKindWithoutTaker reports a kind whose rules are to be checked again as
+	// the owner approves, without the part that does it.
+	ErrKindWithoutTaker = errors.New("a kind of approval that is checked again as the owner approves has no taker")
+)
 
 // ApprovalKinds are the kinds of approval the core serves (D-244), each with
 // the rules of the context that asks for it. The owner's side
@@ -35,9 +47,25 @@ type ApprovalRules struct {
 	// MaxPending is how many requests of the kind may be pending at once; zero is
 	// DefaultMaxPending.
 	MaxPending int
+	// MaxPerHour is how many requests one subject may have in an hour, not
+	// counting one that asks again for what already waits; zero is
+	// DefaultMaxPerHour.
+	MaxPerHour int
+	// MaxContent is how many bytes of content a request may hold; zero is
+	// identity.MaxApprovalContent, which is also the most. A kind sets it near what its
+	// largest honest request takes.
+	MaxContent int
+	// Text is which characters the content may hold; zero is
+	// identity.ApprovalTextASCII. Only a kind that carries free text of a person's or an
+	// agent's sets another, and its page isolates and marks that text
+	// (approval.proto).
+	Text identity.ApprovalText
+	// RecheckAtApproval is set by a kind whose rules must be checked again as the
+	// owner approves, which every kind that authorizes orders is (D-277). The core
+	// doesn't start with one that has no Taker.
+	RecheckAtApproval bool
 	// Taker acts on the approval in the transaction that gives it. Without one
-	// an approval waits, approved, for the context to use it (Approvals.Use). A
-	// kind that authorizes orders must have one (ApprovalTaker).
+	// an approval waits, approved, for the context to use it (Approvals.Use).
 	Taker ApprovalTaker
 	// TakerTimeout is how long Taker may take; zero is DefaultTakerTimeout, and
 	// more than half a minute counts as that.
@@ -89,6 +117,16 @@ func WithApprovalKinds(kinds ApprovalKinds, callbacks *Callbacks) AuthOption {
 	return func(a *Auth) { a.kinds, a.callbacks = kinds, cmp.Or(callbacks, NewCallbacks(0)) }
 }
 
+// Validate returns nil when every kind has what its rules need.
+func (k ApprovalKinds) Validate() error {
+	for kind, rules := range k {
+		if rules.RecheckAtApproval && rules.Taker == nil {
+			return fmt.Errorf("%w: %s", ErrKindWithoutTaker, kind)
+		}
+	}
+	return nil
+}
+
 // lifetimes returns how long a request of each kind lives.
 func (k ApprovalKinds) lifetimes() identity.ApprovalLifetimes {
 	out := make(identity.ApprovalLifetimes, len(k))
@@ -104,6 +142,18 @@ func (k ApprovalKinds) maxPending(kind identity.ApprovalKind) int {
 		return n
 	}
 	return DefaultMaxPending
+}
+
+// checkContent returns nil when item's content is one its kind may have.
+func (k ApprovalKinds) checkContent(item *identity.ApprovalItem) error {
+	rules := k[item.Kind]
+	if limit := cmp.Or(rules.MaxContent, identity.MaxApprovalContent); len(item.Content.Bytes) > limit {
+		return fmt.Errorf("%w: a request of kind %s holds at most %d bytes", identity.ErrInvalidApproval, item.Kind, limit)
+	}
+	if err := item.Content.CheckText(rules.Text); err != nil {
+		return fmt.Errorf("a request of kind %s: %w", item.Kind, err)
+	}
+	return nil
 }
 
 // check returns nil when the core serves kind.

@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-133d05de3329
+  - type: specified_by
+    from: REQ-identity-approval-content-ascii
+    to: SCEN-identity-approval-readable-content
+    created_at: 2026-12-24T04:41:05.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5cf579bcc3c

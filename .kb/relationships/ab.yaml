@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73752f5374cd
+  - type: executable_for
+    from: SYM-approval-identity-app-approvallist-test-testrepeatedrequestisone
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-24T04:41:26.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-853527d8f268

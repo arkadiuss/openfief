@@ -10,6 +10,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/identity/app"
+	"github.com/arkadiuss/openfief/internal/identity/webauthn"
 )
 
 // TestListApprovalsInPages checks that the pages give every approval once, in
@@ -153,4 +154,103 @@ func TestUseOfAKindTheCoreDoesNotServe(t *testing.T) {
 	if err := f.approvals.Use(t.Context(), id, item, func(context.Context) error { return errChange }); !errors.Is(err, identity.ErrUnknownApprovalKind) {
 		t.Errorf("Use = %v, want %v", err, identity.ErrUnknownApprovalKind)
 	}
+}
+
+// TestRepeatedRequestIsOne checks that asking again for exactly what is open stores
+// nothing and returns that request; and that one that would outlive the new one,
+// one for something else and one the owner approved are superseded.
+func TestRepeatedRequestIsOne(t *testing.T) {
+	t.Parallel()
+	f := newApprovalFixture(t)
+	first := f.request(t, changeItem("subject-1", "b"))
+	f.clock.set(f.clock.now().Add(time.Minute))
+	if again := f.request(t, changeItem("subject-1", "b")); again != first {
+		t.Errorf("asking again gave %s, want %s", again, first)
+	}
+	f.wantEntries(t, first, "system approval_requested ok")
+
+	r, err := f.approvals.Request(t.Context(), changeItem("subject-1", "b"), f.clock.now().Add(time.Minute))
+	if err != nil || r.ID == first || !r.ExpiresAt.Equal(f.clock.now().Add(time.Minute)) {
+		t.Errorf("asking for less time = %+v, %v; want another request", r, err)
+	}
+	f.wantState(t, first, identity.ApprovalSuperseded)
+	if next := f.request(t, changeItem("subject-1", "c")); next == r.ID {
+		t.Error("another content has the same request")
+	}
+	f.wantState(t, r.ID, identity.ApprovalSuperseded)
+
+	approved := f.request(t, changeItem("subject-2", "b"))
+	f.approve(t, approved)
+	if again := f.request(t, changeItem("subject-2", "b")); again == approved {
+		t.Error("the owner's yes to one request was given to a later one")
+	}
+	f.wantState(t, approved, identity.ApprovalSuperseded)
+}
+
+// TestRequestsForASubjectAreFew checks that a subject has no more requests in an
+// hour than its kind lets it, though each takes the place of the last: the one
+// that waits then stays, for the owner to sign.
+func TestRequestsForASubjectAreFew(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct{ rule, want int }{"the kind's bound": {3, 3}, "the default": {0, app.DefaultMaxPerHour}} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newApprovalFixture(t)
+			f.serve(app.ApprovalKinds{kindChange: {Lifetime: lifetime, MaxPerHour: tt.rule, Ender: f.ended}})
+			var last identity.ApprovalID
+			for i := range tt.want {
+				last = f.request(t, changeItem("subject-1", strconv.Itoa(i)))
+			}
+			told := len(f.ended.told)
+			_, err := f.approvals.Request(t.Context(), changeItem("subject-1", "more"), time.Time{})
+			wantErr(t, "one more", err, app.ErrTooManyApprovals)
+			f.request(t, changeItem("subject-2", "b"))
+			if again := f.request(t, changeItem("subject-1", strconv.Itoa(tt.want-1))); again != last {
+				t.Errorf("asking again for what waits gave %s, want %s", again, last)
+			}
+			if len(f.ended.told) != told {
+				t.Error("the refused request had the consumer let go of the one that waits")
+			}
+			f.clock.set(f.clock.now().Add(time.Hour))
+			f.request(t, changeItem("subject-1", "more"))
+		})
+	}
+}
+
+// TestContentOfAKind checks that a request holds only what its kind's rules let
+// it: ASCII unless they say otherwise, and no more bytes than they say.
+func TestContentOfAKind(t *testing.T) {
+	t.Parallel()
+	f := newApprovalFixture(t)
+	f.serve(app.ApprovalKinds{kindChange: {Lifetime: lifetime, MaxContent: 12}, kindTold: {Lifetime: lifetime, Text: identity.ApprovalTextUnicode}})
+	for _, tt := range []struct {
+		kind identity.ApprovalKind
+		to   string
+		want error
+	}{
+		{kindChange, "bbb", nil},
+		{kindChange, "bbbb", identity.ErrInvalidApproval},
+		{kindChange, "\u05d0", identity.ErrInvalidApproval},
+		{kindTold, "\u05d0", nil},
+	} {
+		item := &identity.ApprovalItem{Kind: tt.kind, Subject: "subject-1", Content: identity.ApprovalContent{Format: "test.change.v1", Bytes: []byte(`{"to":"` + tt.to + `"}`)}}
+		_, err := f.approvals.Request(t.Context(), item, time.Time{})
+		wantErr(t, string(tt.kind)+" of "+tt.to, err, tt.want)
+	}
+}
+
+// TestKindThatNeedsATaker checks that the core doesn't start with a kind that is
+// checked again as the owner approves and has nothing to check it.
+func TestKindThatNeedsATaker(t *testing.T) {
+	t.Parallel()
+	f := newApprovalFixture(t)
+	start := func(rules app.ApprovalRules) error {
+		_, err := app.NewAuth(f.store, webauthn.New("OpenFief"), app.NewTokens(newMemStore(), f.clock.now, nil), nil,
+			app.AuthConfig{Origins: f.origins, Sessions: identity.DefaultSessionPolicy()}, f.clock.now, nil,
+			app.WithApprovalKinds(app.ApprovalKinds{kindChange: rules}, app.NewCallbacks(1)))
+		return wrap(err)
+	}
+	wantErr(t, "a kind without a taker", start(app.ApprovalRules{RecheckAtApproval: true}), app.ErrKindWithoutTaker)
+	must(t, "a kind with one", start(app.ApprovalRules{RecheckAtApproval: true, Taker: &taker{}}))
+	must(t, "a kind that isn't checked again", start(app.ApprovalRules{}))
 }

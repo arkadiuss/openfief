@@ -55,9 +55,11 @@ type ApprovalKind string
 // ApprovalContent is exactly what the owner approves, as the consumer encodes
 // it: canonical bytes, so the same thing always has the same ones, and the
 // versioned name of the encoding, such as "execution.intent.v1". The bytes are
-// UTF-8 text without a character that hides or reorders others, so what is read
-// is what is signed. An encoding that escapes characters, as JSON does, refuses
-// the same ones itself: here the escape is only plain letters.
+// UTF-8 text without a character that hides, imitates a blank or commands others.
+// Letters of a script written from right to left still turn the digits and signs
+// next to them around: only a kind that asks for ApprovalTextUnicode may hold
+// them, and its page isolates such text. An encoding that escapes characters, as
+// JSON does, refuses the same ones itself: here the escape is only plain letters.
 type ApprovalContent struct {
 	Format string
 	Bytes  []byte
@@ -83,19 +85,86 @@ func (c *ApprovalContent) Validate() error {
 		return fmt.Errorf("%w: the content is not UTF-8 text", ErrInvalidApproval)
 	case bytes.ContainsFunc(c.Bytes, misleads):
 		return fmt.Errorf("%w: the content has a control or an invisible character", ErrInvalidApproval)
+	case hasLongGap(c.Bytes):
+		return fmt.Errorf("%w: the content has more than %d blanks or %d line breaks in a row", ErrInvalidApproval, maxBlanks, maxLineBreaks)
 	}
 	return nil
 }
 
-// misleads reports whether r can make a text show something else than it holds:
-// a control character but newline and tab, a format character, which every
-// bidirectional override and zero-width character is, a line or paragraph
-// separator, or another character that shows as nothing.
-func misleads(r rune) bool {
-	if r == '\n' || r == '\t' {
-		return false
+// ApprovalText is which characters the contents of a kind may hold.
+type ApprovalText int
+
+const (
+	// ApprovalTextASCII is what a keyboard types: the visible ASCII characters,
+	// the space, newline and tab. No letter of it looks like another script's, and
+	// none turns the text around. It is what a kind has unless it says otherwise.
+	ApprovalTextASCII ApprovalText = iota
+	// ApprovalTextUnicode is everything ApprovalContent.Validate accepts, for a
+	// kind that carries what a person or an agent wrote.
+	ApprovalTextUnicode
+)
+
+// CheckText returns nil when c holds only what text allows.
+func (c *ApprovalContent) CheckText(text ApprovalText) error {
+	if text == ApprovalTextUnicode {
+		return nil
 	}
-	return unicode.In(r, unicode.Cc, unicode.Cf, unicode.Zl, unicode.Zp, unicode.Other_Default_Ignorable_Code_Point, unicode.Variation_Selector)
+	if bytes.ContainsFunc(c.Bytes, func(r rune) bool { return r != '\n' && r != '\t' && (r < ' ' || r > '~') }) {
+		return fmt.Errorf("%w: the content has a character that isn't ASCII", ErrInvalidApproval)
+	}
+	return nil
+}
+
+const (
+	// maxBlanks and maxLineBreaks are how many spaces and tabs, and how many
+	// newlines, a content may have in a row. More pushes what follows out of sight.
+	maxBlanks     = 64
+	maxLineBreaks = 3
+)
+
+// isOverlay reports whether r is a mark that strikes through the character before
+// it, so that a 0 passes for a crossed one or a sign for another.
+func isOverlay(r rune) bool {
+	return r >= '\u0334' && r <= '\u0338' || r >= '\u20d2' && r <= '\u20d3' || r >= '\u20d8' && r <= '\u20da' ||
+		r >= '\u20e5' && r <= '\u20e6' || r >= '\u20ea' && r <= '\u20eb'
+}
+
+// brailleBlank is the braille character without dots, which counts as a symbol.
+const brailleBlank = '\u2800'
+
+// misleads reports whether r can make a text show something else than it holds:
+// it has no agreed look, as a control character but newline and tab, a format
+// character, which every bidirectional override and zero-width character is, a
+// line or paragraph separator, and a private or unassigned character; it shows as
+// nothing, or as a blank that isn't the space; or it covers the one before.
+func misleads(r rune) bool {
+	switch r {
+	case '\n', '\t', ' ':
+		return false
+	case brailleBlank:
+		return true
+	}
+	return !unicode.IsGraphic(r) || isOverlay(r) || unicode.In(r, unicode.Zs, unicode.Me, unicode.Other_Default_Ignorable_Code_Point, unicode.Variation_Selector)
+}
+
+// hasLongGap reports whether text has more blanks or line breaks in a row than a
+// content may, whichever way they are mixed.
+func hasLongGap(text []byte) bool {
+	blanks, breaks := 0, 0
+	for _, b := range text {
+		switch b {
+		case ' ', '\t':
+			blanks++
+		case '\n':
+			blanks, breaks = 0, breaks+1
+		default:
+			blanks, breaks = 0, 0
+		}
+		if blanks > maxBlanks || breaks > maxLineBreaks {
+			return true
+		}
+	}
+	return false
 }
 
 // ApprovalItem is what an approval is of: the kind, the record it is about by
@@ -193,6 +262,13 @@ func (r *ApprovalRequest) Validate() error {
 // ExpiredAt reports whether r has expired at now: its expiry is the first
 // moment it is no longer good.
 func (r *ApprovalRequest) ExpiredAt(now time.Time) bool { return !now.Before(r.ExpiresAt) }
+
+// Covers reports whether r already asks for all that another request does: the
+// same item, for no longer.
+func (r *ApprovalRequest) Covers(other *ApprovalRequest) bool {
+	return r.Item.Kind == other.Item.Kind && r.Item.Subject == other.Item.Subject && r.Item.Content.Equal(&other.Item.Content) &&
+		!r.ExpiredAt(other.RequestedAt) && !r.ExpiresAt.After(other.ExpiresAt)
+}
 
 // ApprovalCursor is a place in a list of requests, which are ordered by expiry,
 // then ID. The zero value is before the first.

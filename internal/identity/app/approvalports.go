@@ -63,6 +63,9 @@ type ApprovalLists interface {
 	// CountPendingApprovals returns how many approvals of kind PendingApprovals
 	// has at at.
 	CountPendingApprovals(ctx context.Context, kind identity.ApprovalKind, at time.Time) (int, error)
+	// CountApprovalRequests returns how many approvals of kind were requested for
+	// subject since since, whatever became of them.
+	CountApprovalRequests(ctx context.Context, kind identity.ApprovalKind, subject string, since time.Time) (int, error)
 	// ApprovalStands reports whether the passkey that signed the approval id
 	// still works, and no EndApprovalRound came since it was given. It has
 	// nothing wait. A transaction that gives or uses an approval that no longer

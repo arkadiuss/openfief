@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32e414f639c6
+  - type: specified_by
+    from: REQ-identity-approval-recheck-taker
+    to: SCEN-identity-approval-recheck-taker
+    created_at: 2026-12-24T04:41:08.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c84aa837c460

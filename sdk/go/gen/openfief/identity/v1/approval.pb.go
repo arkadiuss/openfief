@@ -25,6 +25,14 @@
 // content it reads, such as a field it doesn't know, counts as unable to render
 // it.
 //
+// Most kinds hold printable ASCII alone. The core refuses the characters that hide
+// or command others in every kind, but one that carries free text may hold any
+// script. So a page shows every piece of free text apart from its own words, in an
+// element of its own isolated by direction (dir="auto" or <bdi>), so that letters
+// written from right to left don't turn the digits beside it around; it makes
+// leading, trailing and repeated blanks and empty lines visible; and it never cuts
+// text short without saying so.
+//
 // No other call approves anything. A notification or a link may carry an
 // approval's ID, to open its page; it never carries a ceremony, a credential
 // or anything else that decides.
@@ -432,7 +440,8 @@ func (x *GetApprovalRequest) GetApprovalId() string {
 type GetApprovalResponse struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	Approval *Approval              `protobuf:"bytes,1,opt,name=approval,proto3" json:"approval,omitempty"`
-	// What the owner approves: UTF-8 text, exactly as signed and applied.
+	// What the owner approves: UTF-8 text, exactly as signed and applied. How a page
+	// shows free text in it is at the top of this file.
 	Content       []byte `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6568be8e5b3a
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-holdbriefly
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T04:42:06.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93cbc462f010
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-holdbriefly
+    to: REQ-identity-approval-spent-signature
+    created_at: 2026-12-24T04:42:06.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2087f6a0790

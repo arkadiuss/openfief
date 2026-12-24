@@ -399,11 +399,60 @@ func TestContentThatMisleads(t *testing.T) {
 		"a right-to-left override": 0x202e, "a left-to-right embedding": 0x202a, "a pop": 0x202c, "an isolate": 0x2066, "its end": 0x2069,
 		"a right-to-left mark": 0x200f, "an Arabic letter mark": 0x061c,
 		"a zero-width space": 0x200b, "a zero-width joiner": 0x200d, "a word joiner": 0x2060, "a byte order mark": 0xfeff, "a soft hyphen": 0xad,
+		"a private character": 0xe000, "a private character of a higher plane": 0xf0000, "an unassigned character": 0x0378,
+		"a blank braille pattern": 0x2800, "a no-break space": 0xa0, "an ideographic space": 0x3000, "a thin space": 0x2009,
+		"a solidus over the character": 0x0338, "a stroke over it": 0x0336, "a circle around it": 0x20dd,
 		"a line separator": 0x2028, "a filler": 0x3164, "a variation selector": 0xfe0f, "a tag": 0xe0041,
 	} {
 		c := identity.ApprovalContent{Format: "test.change.v1", Bytes: []byte("1" + string(r) + "000")}
 		if err := c.Validate(); !errors.Is(err, identity.ErrInvalidApproval) {
 			t.Errorf("content with %s (%U) = %v, want %v", name, r, err, identity.ErrInvalidApproval)
+		}
+	}
+}
+
+// TestContentWithALongGap checks that no content pushes what follows out of sight.
+func TestContentWithALongGap(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct {
+		name, gap string
+		ok        bool
+	}{
+		{"deep indentation", "\n" + strings.Repeat(" ", 64), true},
+		{"two empty lines", "\n\n\n", true},
+		{"65 spaces", strings.Repeat(" ", 65), false},
+		{"65 spaces and tabs", strings.Repeat(" ", 33) + strings.Repeat("\t", 32), false},
+		{"three empty lines", "\n\n\n\n", false},
+		{"60,000 newlines", strings.Repeat("\n", 60000), false},
+		{"empty lines with a blank in each", strings.Repeat(" \n", 4), false},
+	} {
+		c := identity.ApprovalContent{Format: "test.change.v1", Bytes: []byte("buy 1" + tt.gap + "000")}
+		if err := c.Validate(); (err == nil) != tt.ok || (err != nil && !errors.Is(err, identity.ErrInvalidApproval)) {
+			t.Errorf("content with %s = %v, want ok %t", tt.name, err, tt.ok)
+		}
+	}
+}
+
+// TestCheckText checks which characters a kind's content may hold.
+func TestCheckText(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct {
+		text           string
+		ascii, unicode bool
+	}{
+		{"{\n\t\"note\": \"~ buy 1\"}", true, true},
+		{"za\u017c\u00f3\u0142\u0107", false, true},
+		{"\u05d0 100", false, true}, // Hebrew, which turns the digits around
+		{"\u0430pple", false, true}, // a Cyrillic letter that looks like an a
+	} {
+		c := identity.ApprovalContent{Format: "test.change.v1", Bytes: []byte(tt.text)}
+		if err := c.Validate(); err != nil {
+			t.Errorf("Validate of %q = %v", tt.text, err)
+		}
+		for set, ok := range map[identity.ApprovalText]bool{identity.ApprovalTextASCII: tt.ascii, identity.ApprovalTextUnicode: tt.unicode} {
+			if err := c.CheckText(set); (err == nil) != ok || (err != nil && !errors.Is(err, identity.ErrInvalidApproval)) {
+				t.Errorf("CheckText(%d) of %q = %v, want ok %t", set, tt.text, err, ok)
+			}
 		}
 	}
 }

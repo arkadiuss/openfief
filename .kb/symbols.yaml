@@ -292013,3 +292013,340 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-identity-callbacks-app
+  - id: SYM-approval-identity-app-approvalkinds-approvalkinds-validate
+    title: ApprovalKinds.Validate
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:41:13.019Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-recheck-taker
+  - id: SYM-approval-identity-app-approvalkinds-approvalkinds-checkcontent
+    title: ApprovalKinds.checkContent
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:41:18.565Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-content-ascii
+  - id: SYM-approval-identity-app-approvallist-test-testrepeatedrequestisone
+    title: TestRepeatedRequestIsOne
+    status: active
+    sourceFile: internal/identity/app/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:41:24.022Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-approvallist-test-testrequestsforasubjectarefew
+    title: TestRequestsForASubjectAreFew
+    status: active
+    sourceFile: internal/identity/app/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:41:29.410Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-approvallist-test-testcontentofakind
+    title: TestContentOfAKind
+    status: active
+    sourceFile: internal/identity/app/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:41:34.838Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-approvallist-test-testkindthatneedsataker
+    title: TestKindThatNeedsATaker
+    status: active
+    sourceFile: internal/identity/app/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:41:40.551Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-approvals-approvals-newrequest
+    title: Approvals.newRequest
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:41:46.300Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-expires
+  - id: SYM-approval-identity-app-approvals-approvals-checkrate
+    title: Approvals.checkRate
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:41:52.008Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-subject-rate
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-countapprovalrequests
+    title: memAuthStore.CountApprovalRequests
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:41:57.643Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-app
+  - id: SYM-approval-identity-app-ownerapprovals-auth-holdbriefly
+    title: Auth.holdBriefly
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:03.256Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-postgres
+      - type: implements
+        target: REQ-identity-approval-spent-signature
+  - id: SYM-approval-identity-app-ownerapprovals-auth-recordnottaken
+    title: Auth.recordNotTaken
+    status: active
+    sourceFile: internal/identity/app/ownerapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:08.908Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-taking-app
+      - type: covered_by
+        target: TEST-identity-approval-taking-postgres
+      - type: implements
+        target: REQ-identity-approval-spent-signature
+  - id: SYM-approval-identity-approval-approvaltext
+    title: ApprovalText
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:14.432Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-content-ascii
+  - id: SYM-approval-identity-approval-approvalcontent-checktext
+    title: ApprovalContent.CheckText
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:20.085Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-content-ascii
+  - id: SYM-approval-identity-approval-isoverlay
+    title: isOverlay
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:25.697Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-readable-content
+  - id: SYM-approval-identity-approval-haslonggap
+    title: hasLongGap
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:31.115Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-domain
+      - type: implements
+        target: REQ-identity-approval-readable-content
+  - id: SYM-approval-identity-approval-approvalrequest-covers
+    title: ApprovalRequest.Covers
+    status: active
+    sourceFile: internal/identity/approval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:36.667Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-changed-content
+  - id: SYM-approval-identity-approval-test-testcontentwithalonggap
+    title: TestContentWithALongGap
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:42.234Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-approval-test-testchecktext
+    title: TestCheckText
+    status: active
+    sourceFile: internal/identity/approval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:47.729Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-domain
+  - id: SYM-approval-identity-postgres-approvallist-test-testshutouttakeswhatexpiredhere
+    title: TestShutOutTakesWhatExpiredHere
+    status: active
+    sourceFile: internal/identity/postgres/approvallist_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:53.024Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-list-postgres
+  - id: SYM-approval-identity-postgres-approvals-approvaltable-countapprovalrequests
+    title: approvalTable.CountApprovalRequests
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:42:58.817Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-approval-list-app
+      - type: implements
+        target: REQ-identity-approval-subject-rate
+  - id: SYM-approval-identity-postgres-approvals-test-testusethatwaitedpasttheexpiry
+    title: TestUseThatWaitedPastTheExpiry
+    status: active
+    sourceFile: internal/identity/postgres/approvals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:43:04.073Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-testtakerthatwaitedpasttheexpiry
+    title: TestTakerThatWaitedPastTheExpiry
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:43:09.401Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-testlostcommitanswer
+    title: TestLostCommitAnswer
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:43:14.826Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-losecommit
+    title: approvalWorld.loseCommit
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:43:20.333Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-losingconn
+    title: losingConn
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:43:25.512Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-losingconn-write
+    title: losingConn.Write
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:43:30.834Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres
+  - id: SYM-approval-identity-postgres-approvaltaking-test-losingconn-read
+    title: losingConn.Read
+    status: active
+    sourceFile: internal/identity/postgres/approvaltaking_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second security review of approvals, decisions D-183, D-244 and D-276, docs/DESIGN.md, 2026-12-24
+      recorded_at: 2026-12-24T04:43:36.186Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-taking-postgres

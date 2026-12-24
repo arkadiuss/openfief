@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb5a08c8b494
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-losingconn-write
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T04:43:33.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-813beef35b5c

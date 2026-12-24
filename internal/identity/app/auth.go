@@ -117,6 +117,9 @@ func NewAuth(store AuthStore, ceremonies Ceremonies, tokens *Tokens, demo DemoMa
 	for _, o := range opts {
 		o(a)
 	}
+	if err := a.kinds.Validate(); err != nil {
+		return nil, fmt.Errorf("auth: %w", err)
+	}
 	return a, nil
 }
 

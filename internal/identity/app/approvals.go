@@ -49,27 +49,32 @@ func NewApprovals(store ApprovalStore, verifier ApprovalVerifier, audit EntryQue
 // still holds for an earlier request for the subject is let go of first, and
 // when that fails, so does this (ApprovalEnder).
 //
-// When the kind has as many pending as it may (ApprovalRules.MaxPending) it
-// fails with an error wrapping ErrTooManyApprovals, and a request that would
-// have been superseded stays. Requests made at the same moment don't see each
-// other, so there may be a few more than that.
+// Asking again for exactly what is open stores nothing and returns that request,
+// with its ID, unless it would live longer than this one: so its ExpiresAt may be
+// earlier than asked for. Asking again for what was approved and not used is a new
+// request like any other: the owner's yes is for the one they saw.
+//
+// A content that its kind may not have is refused with identity.ErrInvalidApproval
+// (ApprovalRules.Text, MaxContent). When the kind has as many pending as it may
+// (ApprovalRules.MaxPending), or the subject had as many requests in the last hour
+// as it may (ApprovalRules.MaxPerHour), it fails with an error wrapping
+// ErrTooManyApprovals, and a request that would have been superseded stays.
+// Requests made at the same moment don't see each other, so there may be a few more
+// than that.
 func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, until time.Time) (identity.ApprovalRequest, error) {
 	now := a.now().UTC()
-	expires, err := a.kinds.lifetimes().Expiry(item.Kind, now, until)
-	if err != nil {
-		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: %w", err)
-	}
-	id := make([]byte, identity.IDBytes)
-	if _, readErr := io.ReadFull(a.random, id); readErr != nil {
-		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: random ID: %w", readErr)
-	}
-	r, err := identity.NewApprovalRequest(identity.ApprovalID(hex.EncodeToString(id)), item, now, expires)
+	r, err := a.newRequest(item, now, until)
 	if err != nil {
 		return identity.ApprovalRequest{}, fmt.Errorf("requesting an approval: %w", err)
 	}
 	err = within(ctx, a.store, func(ctx context.Context) error {
-		if dropErr := a.supersede(ctx, item, now); dropErr != nil {
+		same, dropErr := a.supersede(ctx, &r, now)
+		if dropErr != nil {
 			return dropErr
+		}
+		if same != nil {
+			r = *same
+			return nil
 		}
 		if owedErr := a.settleSubject(ctx, item); owedErr != nil {
 			return owedErr
@@ -117,11 +122,11 @@ func (a *Approvals) Request(ctx context.Context, item *identity.ApprovalItem, un
 // before the core acts on any.
 func (a *Approvals) Use(ctx context.Context, id identity.ApprovalID, item *identity.ApprovalItem, change func(ctx context.Context) error) error {
 	err := within(ctx, a.store, func(ctx context.Context) error {
-		stored, err := a.Approval(ctx, id)
+		stored, err := a.store.HoldApproval(ctx, id)
 		if err != nil {
-			return err
+			return fmt.Errorf("reading approval %s: %w", id, err)
 		}
-		now := a.now().UTC()
+		now := a.now().UTC() // after the wait for whoever held it: it may have expired meanwhile
 		used, err := stored.Use(now, item)
 		if err != nil {
 			return fmt.Errorf("approval %s: %w", id, err)
@@ -351,17 +356,57 @@ func (a *Approvals) expire(ctx context.Context, stored *identity.Approval, now t
 	return true, nil
 }
 
-// supersede ends the pending approval of item's kind for its subject, if there
-// is one, for a new request made at now.
-func (a *Approvals) supersede(ctx context.Context, item *identity.ApprovalItem, now time.Time) error {
-	pending, err := a.store.PendingApproval(ctx, item.Kind, item.Subject)
-	if errors.Is(err, ErrUnknownApproval) {
-		return nil
-	}
+// newRequest returns the request for item, made at now, that expires when its
+// kind's lifetime ends or at until.
+func (a *Approvals) newRequest(item *identity.ApprovalItem, now, until time.Time) (identity.ApprovalRequest, error) {
+	expires, err := a.kinds.lifetimes().Expiry(item.Kind, now, until)
 	if err != nil {
-		return fmt.Errorf("looking for a pending request: %w", err)
+		return identity.ApprovalRequest{}, fmt.Errorf("its expiry: %w", err)
 	}
-	return a.drop(ctx, &pending, identity.ApprovalSuperseded, now)
+	if textErr := a.kinds.checkContent(item); textErr != nil {
+		return identity.ApprovalRequest{}, textErr
+	}
+	id := make([]byte, identity.IDBytes)
+	if _, readErr := io.ReadFull(a.random, id); readErr != nil {
+		return identity.ApprovalRequest{}, fmt.Errorf("random ID: %w", readErr)
+	}
+	r, err := identity.NewApprovalRequest(identity.ApprovalID(hex.EncodeToString(id)), item, now, expires)
+	if err != nil {
+		return identity.ApprovalRequest{}, fmt.Errorf("the request: %w", err)
+	}
+	return r, nil
+}
+
+// supersede ends the pending approval of r's kind for its subject, if there is
+// one, for r, a new request made at now. When that one is open and asks for the same
+// it stays, and is returned. When the subject had too many requests lately, it
+// stays too, and r is refused.
+func (a *Approvals) supersede(ctx context.Context, r *identity.ApprovalRequest, now time.Time) (*identity.ApprovalRequest, error) {
+	pending, err := a.store.PendingApproval(ctx, r.Item.Kind, r.Item.Subject)
+	none := errors.Is(err, ErrUnknownApproval)
+	if err != nil && !none {
+		return nil, fmt.Errorf("looking for a pending request: %w", err)
+	}
+	if !none && pending.State == identity.ApprovalOpen && pending.Request.Covers(r) {
+		return &pending.Request, nil
+	}
+	if err := a.checkRate(ctx, &r.Item, now); err != nil || none {
+		return nil, err
+	}
+	return nil, a.drop(ctx, &pending, identity.ApprovalSuperseded, now)
+}
+
+// checkRate returns nil when the subject of item had fewer requests in the hour
+// before now than it may.
+func (a *Approvals) checkRate(ctx context.Context, item *identity.ApprovalItem, now time.Time) error {
+	n, err := a.store.CountApprovalRequests(ctx, item.Kind, item.Subject, now.Add(-time.Hour))
+	if err != nil {
+		return fmt.Errorf("counting the subject's requests: %w", err)
+	}
+	if n >= cmp.Or(a.kinds[item.Kind].MaxPerHour, DefaultMaxPerHour) {
+		return fmt.Errorf("%w: %d of kind %s for this subject within an hour", ErrTooManyApprovals, n, item.Kind)
+	}
+	return nil
 }
 
 // checkRoom returns nil when one more request of kind may be pending at now.

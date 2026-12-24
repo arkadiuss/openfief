@@ -310,6 +310,34 @@ func TestApprovalUsedInTheConsumersTransaction(t *testing.T) {
 	}
 }
 
+// TestUseThatWaitedPastTheExpiry has a second consumer ask to use an approval
+// before it expires, and wait for a first one that fails after that: it makes no
+// change.
+func TestUseThatWaitedPastTheExpiry(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	item := testItem("subject-1", "b")
+	id := w.approved(t, item)
+	inside, held := make(chan struct{}), make(chan struct{})
+	release := sync.OnceFunc(func() { close(held) })
+	defer release()
+	first, second := make(chan error, 1), make(chan error, 1)
+	go func() {
+		first <- w.approvals.Use(t.Context(), id, item, func(context.Context) error { close(inside); <-held; return errConsumer })
+	}()
+	<-inside
+	go func() { second <- w.approvals.Use(t.Context(), id, item, w.apply) }()
+	w.awaitBlocked(t)
+	w.set(issuedAt().Add(time.Hour))
+	release()
+	if err := <-first; !errors.Is(err, errConsumer) {
+		t.Errorf("the first: %v, want %v", err, errConsumer)
+	}
+	if err := <-second; !errors.Is(err, identity.ErrApprovalExpired) || w.lines(t, "applied") != 0 {
+		t.Errorf("the second: %v with %d changes, want %v", err, w.lines(t, "applied"), identity.ErrApprovalExpired)
+	}
+}
+
 // TestApprovalUsedOnceByTwoConsumers has a second consumer use an approval
 // while the first one's transaction is open: it waits, and is refused when the
 // first commits, or makes its change when the first rolls back. Exactly one

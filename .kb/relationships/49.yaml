@@ -1105,3 +1105,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3fffd15f753
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-validate
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-24T04:41:16.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-defbee69c1c3
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-validate
+    to: REQ-identity-approval-recheck-taker
+    created_at: 2026-12-24T04:41:16.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78dcaf768c9f

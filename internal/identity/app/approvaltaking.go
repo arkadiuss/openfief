@@ -60,8 +60,9 @@ type Approve func(ctx context.Context, item *identity.ApprovalItem) error
 // but the first is the signature kept or ever accepted again, and the audit log
 // says that it was spent.
 //
-// A kind that authorizes orders must have a taker: without one the approval
-// waits to be used, and no rule is checked at the moment the owner gives it.
+// A kind that authorizes orders must have a taker, and says so
+// (ApprovalRules.RecheckAtApproval): without one the approval waits to be used,
+// and no rule is checked at the moment the owner gives it.
 type ApprovalTaker interface {
 	TakeApproval(ctx context.Context, request *identity.ApprovalRequest, approve Approve) (identity.ApprovalVerdict, error)
 }
@@ -145,15 +146,14 @@ func (a *Auth) takeApproval(ctx context.Context, t *try, s *identity.Session, st
 	switch {
 	case errors.Is(err, errVerdictNotTaken):
 		signed.notTaken = &verdict
-		if recordErr := a.record(ctx, ownerActor(s), identity.ActionApprovalNotTaken, identity.OutcomeRefused,
-			approvalRef(id), identity.Ref{Kind: identity.RefPasskey, ID: signed.by.used.ID()}); recordErr != nil {
+		if recordErr := a.recordNotTaken(ctx, s, id, signed); recordErr != nil {
 			return identity.Approval{}, recordErr
 		}
 		return a.approval(ctx, id)
 	case err != nil:
 		return identity.Approval{}, err
 	case verdict.Outcome == identity.ApprovalRuledOut:
-		return a.refuseByRule(ctx, stored, verdict.Rule)
+		return a.refuseByRule(ctx, s, stored, signed, verdict.Rule)
 	}
 	return a.takenApproval(ctx, id)
 }
@@ -203,6 +203,11 @@ func checkVerdict(id identity.ApprovalID, verdict identity.ApprovalVerdict, call
 
 // approveAndUse stores signed's approval of stored and its use for item.
 func (a *Auth) approveAndUse(ctx context.Context, s *identity.Session, stored *identity.Approval, signed *signedApproval, item *identity.ApprovalItem) error {
+	// The wait for whoever holds the request comes before the clock is read: it
+	// may expire meanwhile.
+	if _, err := a.store.HoldApproval(ctx, stored.Request.ID); err != nil {
+		return fmt.Errorf("holding approval %s: %w", stored.Request.ID, err)
+	}
 	used, err := signed.approval.Use(a.now().UTC(), item)
 	if err != nil {
 		return fmt.Errorf("approval %s: %w", stored.Request.ID, err)
@@ -213,11 +218,15 @@ func (a *Auth) approveAndUse(ctx context.Context, s *identity.Session, stored *i
 	return a.endApproval(ctx, identity.ApprovalApproved, &used)
 }
 
-// refuseByRule ends the open request stored, which rule denies.
-func (a *Auth) refuseByRule(ctx context.Context, stored *identity.Approval, rule string) (identity.Approval, error) {
+// refuseByRule ends the open request stored, which rule denies, and enters that
+// the owner's signature was spent on it.
+func (a *Auth) refuseByRule(ctx context.Context, s *identity.Session, stored *identity.Approval, signed *signedApproval, rule string) (identity.Approval, error) {
 	refused, err := stored.Refuse(a.now().UTC(), rule)
 	if err != nil {
 		return identity.Approval{}, fmt.Errorf("%w: %w", ErrApprovalNotOpen, err)
+	}
+	if err := a.recordNotTaken(ctx, s, stored.Request.ID, signed); err != nil {
+		return identity.Approval{}, err
 	}
 	if err := a.endApproval(ctx, stored.State, &refused); err != nil {
 		return identity.Approval{}, err

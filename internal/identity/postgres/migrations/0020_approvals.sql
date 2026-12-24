@@ -47,6 +47,8 @@ CREATE TABLE identity.approvals (
 
 -- At most one approval of a kind for a subject may still lead to a change.
 CREATE UNIQUE INDEX approvals_pending_key ON identity.approvals (kind, subject) WHERE state IN ('open', 'approved');
+-- How many requests a subject had lately.
+CREATE INDEX approvals_requested_idx ON identity.approvals (kind, subject, requested_at);
 -- What waits for the owner, and what is due to expire.
 CREATE INDEX approvals_pending_expiry_idx ON identity.approvals (expires_at, id) WHERE state IN ('open', 'approved');
 

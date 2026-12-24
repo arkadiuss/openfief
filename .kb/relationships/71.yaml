@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58f464fb1a6a
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvallist-test-testshutouttakeswhatexpiredhere
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-24T04:42:55.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e237fdbe5f86

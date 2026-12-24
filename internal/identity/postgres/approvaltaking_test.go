@@ -1,10 +1,17 @@
 package postgres_test
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"io"
+	"net"
 	"sync"
+	"sync/atomic"
 	"testing"
+	"time"
+
+	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/identity/app"
@@ -318,4 +325,93 @@ func TestKillAgainstAnApprovalToUseLater(t *testing.T) {
 		w := newApprovalWorld(t)
 		w.killFirst(t, testItem("subject-1", "b"))
 	})
+}
+
+// TestTakerThatWaitedPastTheExpiry has a taker approve while something else holds
+// the request until it expired: nothing is taken.
+func TestTakerThatWaitedPastTheExpiry(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	w.serve(t, app.ApprovalKinds{"test.order": {Lifetime: time.Hour, Taker: w, TakerTimeout: 30 * time.Second, Ender: w}})
+	item := orderItem()
+	id := w.request(t, item)
+	w.take = w.takes(item, nothing)
+	proof, finished := w.sign(t, id), make(chan error, 1)
+	release := w.holding(t, `SELECT FROM identity.approvals FOR UPDATE`)
+	defer release()
+	go func() { finished <- w.finish(t.Context(), proof) }()
+	w.awaitBlocked(t)
+	w.set(issuedAt().Add(time.Hour))
+	release()
+	if err := <-finished; !errors.Is(err, app.ErrApprovalNotOpen) {
+		t.Errorf("FinishApproval = %v, want %v", err, app.ErrApprovalNotOpen)
+	}
+	w.wantApplied(t, id, identity.ApprovalOpen, 0)
+}
+
+// TestLostCommitAnswer has the connection drop after the approval committed and
+// before the core heard so: the owner is told it is approved, and the log doesn't
+// say it wasn't.
+func TestLostCommitAnswer(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	id := w.request(t, testItem("subject-1", "b"))
+	proof := w.sign(t, id)
+	w.loseCommit(t)
+	got, err := w.auth.FinishApproval(t.Context(), localUI, w.session, proof.CeremonyID, proof.Credential)
+	if err != nil || got.Approval.State != identity.ApprovalApproved {
+		t.Errorf("FinishApproval = %+v, %v; want it approved", got, err)
+	}
+	w.wantState(t, id, identity.ApprovalApproved)
+	var n int
+	if err := w.db.QueryRow(t.Context(), `SELECT count(*) FROM identity.audit_log WHERE action = 'approval_not_taken'`).Scan(&n); err != nil || n != 0 {
+		t.Errorf("%d entries say it was not taken, %v", n, err)
+	}
+}
+
+// loseCommit has w run on connections of its own from now on, of which the first
+// that commits an approval loses the database's answer to that, once.
+func (w *approvalWorld) loseCommit(t *testing.T) {
+	t.Helper()
+	var lost atomic.Bool
+	w.onPool(t, func(cfg *pgxpool.Config) {
+		cfg.ConnConfig.DialFunc = func(ctx context.Context, network, addr string) (net.Conn, error) {
+			conn, err := (&net.Dialer{}).DialContext(ctx, network, addr)
+			return &losingConn{Conn: conn, lost: &lost}, wrap(err)
+		}
+	})
+	w.serve(t, app.ApprovalKinds{"test.change": {Lifetime: time.Hour, Ender: w}})
+	t.Cleanup(func() {
+		if !lost.Load() {
+			t.Error("no commit lost its answer")
+		}
+	})
+}
+
+// losingConn is a connection that breaks as the answer to the commit of an
+// approval comes, unless another one did.
+type losingConn struct {
+	net.Conn
+
+	approved, losing bool
+	lost             *atomic.Bool
+}
+
+func (c *losingConn) Write(b []byte) (int, error) {
+	switch {
+	case bytes.Contains(b, []byte("SET CONSTRAINTS identity.approvals_in_force")):
+		c.approved = true
+	case c.approved && bytes.Contains(b, []byte("commit")):
+		c.losing = c.lost.CompareAndSwap(false, true)
+	}
+	n, err := c.Conn.Write(b)
+	return n, wrap(err)
+}
+
+func (c *losingConn) Read(b []byte) (int, error) {
+	n, err := c.Conn.Read(b) // the answer: it is committed
+	if c.losing {
+		return 0, wrap(errors.Join(io.ErrUnexpectedEOF, c.Close()))
+	}
+	return n, wrap(err)
 }

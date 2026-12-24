@@ -67,6 +67,26 @@ func TestPendingApprovalsOfAKind(t *testing.T) {
 	}
 }
 
+// TestShutOutTakesWhatExpiredHere has the owner sign out on a replica whose clock
+// says that an approval expired already: it is ended for good all the same,
+// since another replica's clock may still let it be used.
+func TestShutOutTakesWhatExpiredHere(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	item := testItem("subject-1", "b")
+	id := w.approved(t, item)
+	w.set(issuedAt().Add(time.Hour))
+	out, err := w.auth.SignOutEverywhere(t.Context(), localUI, w.session, true)
+	if err != nil || out.Approvals != 1 {
+		t.Errorf("SignOutEverywhere = %+v, %v; want 1 approval", out, err)
+	}
+	w.wantLetGo(t, id, identity.ApprovalExpired, 1)
+	w.set(issuedAt())
+	if err := w.approvals.Use(t.Context(), id, item, w.apply); !errors.Is(err, identity.ErrApprovalExpired) {
+		t.Errorf("Use on a slower clock = %v, want %v", err, identity.ErrApprovalExpired)
+	}
+}
+
 // TestSignOutEverywhereAgainstAnApprovalBeingFinished has the owner sign out
 // everywhere, taking back what they approved, while an approval is stored but
 // not committed: it waits, and takes that one back too.

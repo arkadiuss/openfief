@@ -1742,3 +1742,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f352cc4ecd5
+  - type: covered_by
+    from: SYM-approval-identity-approval-isoverlay
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-24T04:42:28.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f765cb5edfa
+  - type: implements
+    from: SYM-approval-identity-approval-isoverlay
+    to: REQ-identity-approval-readable-content
+    created_at: 2026-12-24T04:42:28.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b02a7e990d46
