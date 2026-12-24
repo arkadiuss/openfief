@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"slices"
@@ -26,6 +27,47 @@ import (
 // attention items and publishes the outbox's events (D-130).
 const attentionEvery = time.Minute
 
+// newPasskeys announces the owner's new passkeys from the identity context's
+// records, and asks it which session may put a notice away (D-183).
+type newPasskeys struct{ auth *identityapp.Auth }
+
+// NewPasskeys implements attentionapp.NewPasskeySource.
+func (n newPasskeys) NewPasskeys(ctx context.Context) ([]attentionapp.NewPasskey, error) {
+	added, err := n.auth.AddedPasskeys(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the records of added passkeys: %w", err)
+	}
+	out := make([]attentionapp.NewPasskey, 0, len(added))
+	for i := range added {
+		a := &added[i]
+		out = append(out, attentionapp.NewPasskey{ID: a.ID, Name: a.Name, Host: a.Host, How: passkeyWayText(a.Way), AddedAt: a.AddedAt})
+	}
+	return out, nil
+}
+
+// MayDismissNewPasskey implements attentionapp.NewPasskeyNotices.
+func (n newPasskeys) MayDismissNewPasskey(ctx context.Context, origin, sessionToken, id string) (bool, error) {
+	ok, err := n.auth.MayDismissAddedPasskey(ctx, origin, sessionToken, id)
+	if err != nil {
+		return false, fmt.Errorf("asking who may dismiss an added passkey: %w", err)
+	}
+	return ok, nil
+}
+
+// passkeyWayText says how a passkey was added, for its notice.
+func passkeyWayText(w identity.PasskeyWay) string {
+	switch w {
+	case identity.WaySession:
+		return "in a signed-in session, confirmed with another passkey"
+	case identity.WayOwnerLink:
+		return "with a link made in a signed-in session"
+	case identity.WayCommandLine:
+		return "with a link from the command line"
+	case identity.WayLink:
+	}
+	return "with an enrollment link"
+}
+
 // attention is the wired attention context: the items with every check
 // that needs the owner, and the relay that publishes the outbox's events.
 type attention struct {
@@ -46,11 +88,11 @@ func attentionOwners(auth *identityapp.Auth, origins identity.Origins) *ownerSes
 // mismatched cash checkpoints (D-158), instruments to classify for a
 // yearly tax (D-148), held bonds whose early-redemption fee is assumed
 // (D-97) and held bond series still without their ISIN or terms after a
-// week (D-214), the extra checks other contexts bring, such as the model
+// week (D-214), the owner's new passkeys (D-183), the extra checks other contexts bring, such as the model
 // routes in use (D-196), and hands the items to l, which raises a mismatched
 // cash checkpoint's at once. Its events go to a log publisher.
 func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.Store, checks *valuationapp.CrossChecks,
-	owners *ownerSessions, now func() time.Time, log *slog.Logger, extra ...attentionapp.Check,
+	auth *identityapp.Auth, owners *ownerSessions, now func() time.Time, log *slog.Logger, extra ...attentionapp.Check,
 ) *attention {
 	store := attentionpg.New(joined(pool))
 	imports := ingestpg.New(joined(pool))
@@ -68,11 +110,12 @@ func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.S
 		attentionapp.CashCheckpoints(l),
 		attentionapp.UnclassifiedInstruments(l, vstore, vstore, jurisdictionPack()),
 		attentionapp.AssumedBondFees(l, vstore, vstore),
+		attentionapp.NewPasskeys(newPasskeys{auth: auth}),
 		// Seven days are counted in UTC: a day either way changes nothing
 		// that matters to a wait of a week (D-214).
 		attentionapp.IncompleteBondSeries(l, vstore, valuationpg.TodayIn(time.UTC, now)),
 	}
-	items := attentionapp.New(store, owners, now, slices.Concat(all, extra)...).WithAudit(owners)
+	items := attentionapp.New(store, owners, now, slices.Concat(all, extra)...).WithAudit(owners).WithNewPasskeyNotices(newPasskeys{auth: auth})
 	l.WithAttention(ledgerAttention{items: items})
 	return &attention{items: items, relay: &attentionapp.Relay{Outbox: store, Publisher: attentionapp.LogPublisher{Log: log}, Now: now}}
 }

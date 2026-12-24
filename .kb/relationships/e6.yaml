@@ -1469,6 +1469,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fe6320418e4
+  - type: covered_by
+    from: SYM-approval-identity-approval-approval-approve
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:13:47.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96439cb50e5f
+  - type: implements
+    from: SYM-approval-identity-approval-approval-approve
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:13:47.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf657483d215
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-testapprovalneedstheownerssession
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:44:37.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0542a8ed1d06
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-protomessage
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:50:36.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a937361ea24a
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-protomessage
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:50:36.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3c03f9fb282
+  - type: specified_by
+    from: REQ-ui-signature-pages
+    to: SCEN-identity-add-passkey-signed
+    created_at: 2026-12-23T20:34:05.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e37e65a4d43
+  - type: specified_by
+    from: REQ-ui-signature-pages
+    to: SCEN-identity-link-signed
+    created_at: 2026-12-23T20:34:05.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c48e4449455c
+  - type: depends_on
+    from: REQ-ui-signature-pages
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:34:05.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8cca784d174
+  - type: depends_on
+    from: REQ-ui-signature-pages
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:34:05.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0316bfa4f127
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-killsteps-test-testslowreplicaleavesafiefapprovedagain
     to: TEST-core-budget-ledger
@@ -1490,3 +1553,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4df112672f9b
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-countapprovalrequests
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-24T04:42:00.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24129e64ad1f

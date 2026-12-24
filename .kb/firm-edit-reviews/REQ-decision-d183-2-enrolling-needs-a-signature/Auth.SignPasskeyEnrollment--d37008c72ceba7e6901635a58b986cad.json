@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.SignPasskeyEnrollment",
+  "verdict": "keeps",
+  "note": "Stores nothing but the ceremony; the challenge covers the new credential's ID, public key, name, host and session. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:d6f7361b329633d867e6470060aa9c1e02cf9ac6080f662a48ef31a9c5fbb090",
+  "startLine": 115,
+  "endLine": 153,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

@@ -79,12 +79,13 @@ func TestViewerSeesOnlyWhatTheyAreGranted(t *testing.T) {
 	_, srv, pool := startCoreForUI(t, dsn, func(*serveConfig) {})
 	loadDemo(t, pool)
 	c := authClient(srv.URL, srv.Client(), uiCaller)
-	ownerSession := passkeyLogin(t, c, passkeyEnroll(t, c, ownerCode))
+	ownerKey := passkeyEnroll(t, c, ownerCode)
+	ownerSession := passkeyLogin(t, c, ownerKey)
 	all := []string{string(demo.BondsAccount), string(demo.IBKRAccount), string(demo.XTBAccount)}
 	if got := accountIDs(t, srv, ownerSession); !slices.Equal(got, all) {
 		t.Fatalf("the owner sees %v, want %v", got, all)
 	}
-	code := inviteAlice(t, c, ownerSession)
+	code := inviteAlice(t, c, ownerKey, ownerSession)
 	dev, reg := viewerEnroll(t, c, code)
 	viewer := reg.GetSessionToken()
 	if reg.GetSession().GetScope() != identityv1.SessionScope_SESSION_SCOPE_READ || reg.GetSession().GetPersonId() == "owner" {
@@ -107,16 +108,28 @@ func TestViewerSeesOnlyWhatTheyAreGranted(t *testing.T) {
 	checkRefused(t, srv, again, "a revoked viewer's second session")
 }
 
-// inviteAlice has the owner of session invite Alice with the defensive sleeve
-// and returns the code of the link.
-func inviteAlice(t *testing.T, c authAPI, session string) string {
+// inviteAlice has the owner of session invite Alice with the defensive sleeve,
+// signed by their passkey on dev, and returns the code of the link.
+func inviteAlice(t *testing.T, c authAPI, dev *virtual.Authenticator, session string) string {
 	t.Helper()
-	invite, err := c.InviteViewer(t.Context(), connect.NewRequest(&identityv1.InviteViewerRequest{
-		Origin: localUI, SessionToken: session, Name: "Alice",
-		Grants: []*identityv1.GrantTarget{{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_SLEEVE, Id: string(demo.DefensiveSleeve)}},
+	begun, err := c.BeginEnrollmentLink(t.Context(), connect.NewRequest(&identityv1.BeginEnrollmentLinkRequest{
+		Origin: localUI, SessionToken: session, Viewer: &identityv1.InvitedViewer{
+			Name:   "Alice",
+			Grants: []*identityv1.GrantTarget{{Kind: identityv1.GrantTargetKind_GRANT_TARGET_KIND_SLEEVE, Id: string(demo.DefensiveSleeve)}},
+		},
 	}))
 	if err != nil {
-		t.Fatalf("InviteViewer: %v", err)
+		t.Fatalf("BeginEnrollmentLink: %v", err)
+	}
+	assertion, err := dev.Get([]byte(begun.Msg.GetOptionsJson()), localUI)
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	invite, err := c.FinishEnrollmentLink(t.Context(), connect.NewRequest(&identityv1.FinishEnrollmentLinkRequest{
+		Origin: localUI, SessionToken: session, CeremonyId: begun.Msg.GetCeremonyId(), CredentialJson: string(assertion),
+	}))
+	if err != nil || invite.Msg.GetViewerName() != "Alice" {
+		t.Fatalf("FinishEnrollmentLink = %v, %v; want Alice's link", invite, err)
 	}
 	code, ok := strings.CutPrefix(invite.Msg.GetUrl(), localUI+"/enroll#code=")
 	if !ok {
@@ -183,8 +196,10 @@ func checkViewerRefusedEverywhere(t *testing.T, srv *httptest.Server, c authAPI,
 	if _, err := c.CreateScriptToken(ctx, connect.NewRequest(&identityv1.CreateScriptTokenRequest{Origin: localUI, SessionToken: viewer, Name: "x"})); connect.CodeOf(err) != connect.CodePermissionDenied {
 		t.Errorf("CreateScriptToken by a viewer = %v, want permission_denied", err)
 	}
-	if _, err := c.InviteViewer(ctx, connect.NewRequest(&identityv1.InviteViewerRequest{Origin: localUI, SessionToken: viewer, Name: "Eve"})); connect.CodeOf(err) != connect.CodePermissionDenied {
-		t.Errorf("InviteViewer by a viewer = %v, want permission_denied", err)
+	if _, err := c.BeginEnrollmentLink(ctx, connect.NewRequest(&identityv1.BeginEnrollmentLinkRequest{
+		Origin: localUI, SessionToken: viewer, Viewer: &identityv1.InvitedViewer{Name: "Eve"},
+	})); connect.CodeOf(err) != connect.CodePermissionDenied {
+		t.Errorf("BeginEnrollmentLink by a viewer = %v, want permission_denied", err)
 	}
 	if _, err := c.ListPeople(ctx, connect.NewRequest(&identityv1.ListPeopleRequest{Origin: localUI, SessionToken: viewer})); connect.CodeOf(err) != connect.CodePermissionDenied {
 		t.Errorf("ListPeople by a viewer = %v, want permission_denied", err)

@@ -69,9 +69,10 @@ func TestPasskeyStore(t *testing.T) {
 	if err := store.SavePasskey(ctx, &p); err == nil {
 		t.Error("SavePasskey stored a duplicate credential")
 	}
+	was := p
 	p.SignCount, p.BackupState, p.LastUsedAt = 5, true, issuedAt().Add(time.Hour)
-	if err := store.UpdatePasskeyUse(ctx, &p); err != nil {
-		t.Fatalf("UpdatePasskeyUse: %v", err)
+	if err := store.UsePasskey(ctx, &was, &p); err != nil {
+		t.Fatalf("UsePasskey: %v", err)
 	}
 	keys, err := store.Passkeys(ctx)
 	if err != nil {

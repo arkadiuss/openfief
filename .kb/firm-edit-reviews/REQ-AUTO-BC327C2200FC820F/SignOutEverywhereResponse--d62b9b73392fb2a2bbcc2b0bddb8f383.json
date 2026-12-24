@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-BC327C2200FC820F",
+  "sourceFile": "sdk/go/gen/openfief/identity/v1/auth.pb.go",
+  "symbol": "SignOutEverywhereResponse",
+  "verdict": "keeps",
+  "note": "The UI still hears it from the core as a generated protobuf message over Connect. The message only gained a fourth field, the viewers' invitations left. Agent's review, not shown to the author.",
+  "statementHash": "sha256:2f2b0c8cde618cc68530c24b25a4c6187b030163f811b8c48b2c0d11db1f010e",
+  "codeHash": "sha256:9e952380cc74f3e1e85fce17fcbfa3bf33b808443340a01381de23aa4d85c2de",
+  "startLine": 3442,
+  "endLine": 3457,
+  "recordedAt": "2026-12-24T08:30:52.359Z"
+}

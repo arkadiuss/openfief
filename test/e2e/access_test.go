@@ -46,6 +46,8 @@ type ownerAPI struct {
 	auth     identityv1connect.AuthServiceClient
 	accounts ingestv1connect.AccountServiceClient
 	session  string
+	// device holds the owner's passkey: it signs what a session alone may not do (D-183).
+	device *virtual.Authenticator
 	// base is the address of the port-forward to the core's plugin port.
 	base string
 }
@@ -85,6 +87,7 @@ func newOwnerAPI(t *testing.T, k *kube) *ownerAPI {
 	if err != nil {
 		t.Fatalf("a virtual authenticator: %v", err)
 	}
+	o.device = device
 	credential, err := device.Create([]byte(begin.Msg.GetOptionsJson()), origin)
 	if err != nil {
 		t.Fatalf("creating a passkey: %v", err)

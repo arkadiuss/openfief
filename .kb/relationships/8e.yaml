@@ -1567,3 +1567,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc5c8645c8fb
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-descriptor
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:43:25.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e10065ee63a9
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-descriptor
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:43:25.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29713cc4532d
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-owedends
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:40:23.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4463c091e834
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalcontainment-test-approvalworld-wantcontained
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:42:46.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68bfb5e56bb3
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalcontainment-test-testkindnobodyservesneverkeepsapasskey
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:42:53.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ff35e689942
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-signature-test-testinvalidsigning
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:48:15.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2aa7d4f7e1ff
+  - type: executable_for
+    from: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-finishenrollmentlink
+    to: TEST-ui-enrollment
+    created_at: 2026-12-23T20:56:32.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32dfd26a5772
+  - type: executable_for
+    from: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-finishenrollmentlink
+    to: TEST-ui-unused-links
+    created_at: 2026-12-24T02:14:24.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eba8d1cd6d9a
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkresponse-string
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:40:36.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9beeb23b5722
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkresponse-string
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:05:54.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-223f8790fe49
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-approvalworld-awaitheld
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T04:00:04.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-857e7954cffc
+  - type: verified_by
+    from: SCEN-identity-approval-use-limited
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T05:39:34.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7043dbc96ed

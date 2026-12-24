@@ -10,15 +10,13 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity/webauthn/virtual"
 )
 
-// protectedActions are the actions D-183 protects with a recent passkey
-// check: enrolling a passkey with a session, issuing an enrollment link and
-// creating a script token. Removing a passkey is checked in
-// TestPasskeyCheckGuardsRemoval, since it needs a second passkey.
+// protectedActions are the actions D-183 protects with a recent passkey check:
+// creating a script token here, and removing a passkey, which is checked in
+// TestPasskeyCheckGuardsRemoval since it needs a second passkey.
 func protectedActions() []ownerAction {
 	var out []ownerAction
 	for _, a := range ownerActions() {
-		switch a.name {
-		case "CreateScriptToken", "CreateEnrollmentLink", "BeginRegistration":
+		if a.name == "CreateScriptToken" {
 			out = append(out, a)
 		}
 	}
@@ -111,7 +109,7 @@ func TestPasskeyCheckGuardsRemoval(t *testing.T) {
 	t.Parallel()
 	f := newAuthFixture(t, demoConfig{})
 	dev, ns := f.enroll(t)
-	if _, _, err := f.register(t, local, app.RegistrationGrant{SessionToken: ns.Token}); err != nil {
+	if _, _, err := f.addPasskey(t, ns.Token); err != nil {
 		t.Fatalf("adding a passkey: %v", err)
 	}
 	second := f.store.passkeys[1].ID()
@@ -175,9 +173,7 @@ func TestPasskeyCheckCeremonyRefused(t *testing.T) {
 	if _, err := f.passkeyCheck(t, &elsewhere, ns.Token); !errors.Is(err, app.ErrAuthenticationFailed) {
 		t.Errorf("a check with an assertion for another host = %v, want %v", err, app.ErrAuthenticationFailed)
 	}
-	if _, err := f.auth.CreateEnrollmentLink(t.Context(), local, ns.Token, "", 0); !errors.Is(err, app.ErrPasskeyCheckRequired) {
-		t.Errorf("CreateEnrollmentLink after a failed check = %v, want %v", err, app.ErrPasskeyCheckRequired)
-	}
+	f.wantProtected(t, "after a failed check", ns.Token, app.ErrPasskeyCheckRequired)
 }
 
 // TestSignOutEverywhere checks that the owner can revoke every session at
@@ -195,13 +191,13 @@ func TestSignOutEverywhere(t *testing.T) {
 	if demoErr != nil {
 		t.Fatalf("demo login: %v", demoErr)
 	}
-	if _, err := f.auth.SignOutEverywhere(t.Context(), devo, read.Token); !errors.Is(err, identity.ErrSessionScope) {
+	if _, err := f.auth.SignOutEverywhere(t.Context(), devo, read.Token, false); !errors.Is(err, identity.ErrSessionScope) {
 		t.Errorf("SignOutEverywhere with a read session = %v, want %v", err, identity.ErrSessionScope)
 	}
 	// Long after signing in: no passkey check is needed to sign out.
 	f.clock.set(authStart().Add(time.Hour))
-	if n, err := f.auth.SignOutEverywhere(t.Context(), local, other.Token); err != nil || n != 3 {
-		t.Errorf("SignOutEverywhere = %d, %v; want 3 sessions revoked", n, err)
+	if out, err := f.auth.SignOutEverywhere(t.Context(), local, other.Token, false); err != nil || out.Sessions != 3 {
+		t.Errorf("SignOutEverywhere = %+v, %v; want 3 sessions revoked", out, err)
 	}
 	for _, s := range []struct{ origin, token string }{{local, ns.Token}, {local, other.Token}, {devo, read.Token}} {
 		if _, _, err := f.auth.WhoAmI(t.Context(), s.origin, s.token); !errors.Is(err, identity.ErrSessionRevoked) {

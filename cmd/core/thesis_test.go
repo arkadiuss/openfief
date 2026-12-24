@@ -34,8 +34,9 @@ func TestDraftThesesAreTheOwnersAlone(t *testing.T) {
 		t.Fatalf("writing the demo marker: %v", err)
 	}
 	auth := authClient(srv.URL, srv.Client(), uiCaller)
-	owner := passkeyLogin(t, auth, passkeyEnroll(t, auth, code))
-	_, reg := viewerEnroll(t, auth, inviteAlice(t, auth, owner))
+	ownerKey := passkeyEnroll(t, auth, code)
+	owner := passkeyLogin(t, auth, ownerKey)
+	_, reg := viewerEnroll(t, auth, inviteAlice(t, auth, ownerKey, owner))
 	demoSession, err := auth.CreateDemoSession(t.Context(), connect.NewRequest(&identityv1.CreateDemoSessionRequest{Origin: localUI}))
 	if err != nil {
 		t.Fatalf("CreateDemoSession: %v", err)

@@ -1546,6 +1546,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6e4d9a0cfe9
+  - type: verified_by
+    from: SCEN-identity-approval-changed-content
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:32:42.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e52e111335bb
+  - type: verified_by
+    from: SCEN-identity-approval-changed-content
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:32:42.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5af7dfde977e
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-consumerdb
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:49:01.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ebf6163bb60
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-kill
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:23:45.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4be27de31351
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-descriptor
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:54:23.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11b00cdb0cc9
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-descriptor
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:54:23.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-128f010d9046
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-denyapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:56:27.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-293733ae0039
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-unimplementedapprovalservicehandler-denyapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:56:27.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8aef3faf3702
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-getoptionsjson
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:58:15.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fee8be26b38
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-getoptionsjson
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:58:15.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d604f6406a8
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-unreadable-test-testkeptfillanotherorderhasholdsupnoother
     to: TEST-core-budget-ledger
@@ -1588,3 +1658,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0bd459821f25
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-invites-test-invitestore-enrollmentcode
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T02:42:27.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-daba77ebd53d
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-testhungusesleavetheownerin
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T05:39:45.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7790e9b862ef

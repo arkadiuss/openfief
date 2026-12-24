@@ -192,9 +192,8 @@ func TestEnrollment(t *testing.T) {
 
 	rec = h.serve(t, request(http.MethodPost, "/enroll/begin", `{"code":"synthetic-code"}`))
 	wantStatus(t, rec, http.StatusOK)
-	code, sess := seenOne(h.auth, func() string { return h.auth.enrollCode }), seenOne(h.auth, func() string { return h.auth.regSession })
-	if code != "synthetic-code" || sess != "" {
-		t.Errorf("BeginRegistration got code %q and session %q, want only the code", code, sess)
+	if code := seenOne(h.auth, func() string { return h.auth.enrollCode }); code != "synthetic-code" {
+		t.Errorf("BeginRegistration got code %q, want the link's", code)
 	}
 	rec = h.serve(t, request(http.MethodPost, "/enroll/finish", `{"ceremonyId":"c-reg","credential":"{}","name":"laptop"}`))
 	wantStatus(t, rec, http.StatusOK)
@@ -204,28 +203,25 @@ func TestEnrollment(t *testing.T) {
 	}
 }
 
-// TestRegisterWithSession checks adding a passkey on this host from the
-// owner's session: BeginRegistration gets the session, not a code, and
-// finishing goes back to the settings without a new cookie; without a code
-// or a session the request is refused before reaching the core.
-func TestRegisterWithSession(t *testing.T) {
+// TestRegisterNeedsACode checks that /enroll/begin takes an enrollment code
+// alone: a session, which a page from before D-183's signature sends nothing
+// but, is refused before reaching the core.
+func TestRegisterNeedsACode(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
-	rec := h.serve(t, withSession(request(http.MethodPost, "/enroll/begin", `{}`), ownerSession))
-	wantStatus(t, rec, http.StatusOK)
-	code, sess := seenOne(h.auth, func() string { return h.auth.enrollCode }), seenOne(h.auth, func() string { return h.auth.regSession })
-	if sess != ownerSession || code != "" {
-		t.Errorf("BeginRegistration got session %q and code %q, want only the session", sess, code)
+	for _, r := range []*http.Request{
+		request(http.MethodPost, "/enroll/begin", `{}`),
+		withSession(request(http.MethodPost, "/enroll/begin", `{}`), ownerSession),
+	} {
+		rec := h.serve(t, r)
+		wantStatus(t, rec, http.StatusBadRequest)
+		wantBody(t, rec, "it has no code")
 	}
-	rec = h.serve(t, withSession(request(http.MethodPost, "/enroll/finish", `{"ceremonyId":"c-reg","credential":"{}"}`), ownerSession))
-	wantStatus(t, rec, http.StatusOK)
-	wantBody(t, rec, `"redirect":"/settings"`)
-	if responseCookie(rec) != nil {
-		t.Error("a registration from a session set a new cookie")
-	}
-
-	rec = h.serve(t, request(http.MethodPost, "/enroll/begin", `{}`))
-	wantStatus(t, rec, http.StatusBadRequest)
+	h.auth.locked(func() {
+		if h.auth.registrations != 0 {
+			t.Errorf("%d registrations without a code reached the core", h.auth.registrations)
+		}
+	})
 }
 
 // TestLogout checks that logging out revokes the session at the core and

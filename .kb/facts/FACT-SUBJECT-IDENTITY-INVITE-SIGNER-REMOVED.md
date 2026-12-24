@@ -1,0 +1,13 @@
+---
+title: Invite Signer Removed
+status: active
+fact_kind: subject
+subject_key: identity.invite_signer_removed
+origin:
+  kind: agent
+  ref: docs/DESIGN.md at 538e5107, whose texts the author approved on 2026-12-24
+  recorded_at: '2026-12-24T09:07:43.343Z'
+id: FACT-SUBJECT-IDENTITY-INVITE-SIGNER-REMOVED
+type: fact
+---
+What happens to an unused invitation when the passkey that signed it is removed, as D-295 states it.

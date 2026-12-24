@@ -132,7 +132,7 @@ const (
 	ActionPasskeyAdded AuditAction = "passkey_added"
 	// ActionPasskeyRemoved is a passkey removed.
 	ActionPasskeyRemoved AuditAction = "passkey_removed"
-	// ActionEnrollmentLinkIssued is a one-time enrollment link issued.
+	// ActionEnrollmentLinkIssued is a one-time enrollment link issued, naming the passkey that signed it if one did.
 	ActionEnrollmentLinkIssued AuditAction = "enrollment_link_issued"
 	// ActionEnrollmentLinkUsed is an enrollment link used up to create a
 	// passkey.
@@ -210,7 +210,7 @@ func actionKinds() map[AuditAction][]RefKind {
 		ActionSignOutEverywhere:       nil,
 		ActionPasskeyAdded:            {RefPasskey, RefPerson},
 		ActionPasskeyRemoved:          {RefPasskey, RefPerson},
-		ActionEnrollmentLinkIssued:    {RefEnrollmentCode},
+		ActionEnrollmentLinkIssued:    {RefEnrollmentCode, RefPasskey},
 		ActionEnrollmentLinkUsed:      {RefEnrollmentCode, RefPasskey, RefPerson},
 		ActionEnrollmentLinkCancelled: {RefEnrollmentCode},
 		ActionPersonCreated:           {RefPerson, RefEnrollmentCode},
@@ -230,6 +230,7 @@ func actionKinds() map[AuditAction][]RefKind {
 		ActionMCPCall:                     {RefMCPTool},
 	}
 	maps.Copy(out, changeActionKinds())
+	maps.Copy(out, approvalActionKinds())
 	return out
 }
 
@@ -346,7 +347,7 @@ type Ref struct {
 // Validate returns nil when r's ID has the shape its kind's IDs have.
 func (r Ref) Validate() error {
 	switch r.Kind {
-	case RefSession, RefEnrollmentCode, RefScriptToken, RefMaintainerRun:
+	case RefSession, RefEnrollmentCode, RefScriptToken, RefMaintainerRun, RefApproval:
 		if !isHexID(r.ID) {
 			return fmt.Errorf("%w: a %s reference is its ID", ErrInvalidAuditEntry, r.Kind)
 		}
@@ -398,7 +399,7 @@ func (r Ref) validateGrantRef() error {
 		ok = r.ID == HouseholdID
 	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefModelRole, RefModel, RefModelCall, RefModelError, RefMaintainerRun, RefModelSetting, RefMCPTool,
 		RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
-		RefThesis, RefThesisVersion:
+		RefThesis, RefThesisVersion, RefApproval:
 	}
 	if !ok {
 		return fmt.Errorf("%w: a %s reference is the ID of its shape", ErrInvalidAuditEntry, r.Kind)
@@ -425,7 +426,7 @@ func (r Ref) validateModel() error {
 		ok = validMCPTool(r.ID)
 	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefAccount, RefSleeve, RefHousehold, RefMaintainerRun, RefModelSetting,
 		RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
-		RefThesis, RefThesisVersion:
+		RefThesis, RefThesisVersion, RefApproval:
 	}
 	if !ok {
 		return fmt.Errorf("%w: a %s reference is a role, a provider/model, a call ID or an error class of its shape", ErrInvalidAuditEntry, r.Kind)
@@ -653,6 +654,8 @@ func (e *AuditEntry) validateShape() error {
 		return validateMCPEntry(e)
 	case isChangeAction(e.Action):
 		return validateChange(e)
+	case isApprovalAction(e.Action):
+		return validateApprovalEntry(e)
 	case e.Action == ActionMaintainerRun, e.Action == ActionMaintainerProposalDropped,
 		e.Action == ActionMaintainerProposalApplied, e.Action == ActionMaintainerProposalDismissed:
 		return validateMaintainerEntry(e)

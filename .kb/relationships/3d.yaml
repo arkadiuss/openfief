@@ -1294,3 +1294,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e81a0c77096
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-finishapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:36:42.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17467494cb60
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-finishapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:36:42.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4b3c754a454
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-approvalstands
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-24T03:54:59.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a076492470ab
+  - type: specified_by
+    from: REQ-decision-d295-1-open-invitations-shown
+    to: SCEN-ui-sign-out-says-invites
+    created_at: 2026-12-24T09:07:49.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1275f9e40498

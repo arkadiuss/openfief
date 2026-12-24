@@ -52,6 +52,15 @@ func New(auth *app.Auth, callers Callers, log *slog.Logger) (string, http.Handle
 		connect.WithInterceptors(NewCallerInterceptor(callers, log)), connect.WithReadMaxBytes(maxRequestBytes))
 }
 
+// NewApprovals returns the ApprovalService's path and HTTP handler over auth
+// (D-244), admitting only the callers the Callers port accepts, which must be
+// the plugin that serves the owner's browser alone, and logging to log. What is
+// asked for approval is never logged.
+func NewApprovals(auth *app.Auth, callers Callers, log *slog.Logger) (string, http.Handler) {
+	return identityv1connect.NewApprovalServiceHandler(&approvalService{auth: auth, log: log},
+		connect.WithInterceptors(NewCallerInterceptor(callers, log)), connect.WithReadMaxBytes(maxRequestBytes))
+}
+
 // CallerInterceptor admits only verified view plugins.
 type CallerInterceptor struct {
 	callers Callers
@@ -140,6 +149,8 @@ func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.E
 		class error
 		code  connect.Code
 	}{
+		// First: a refused signature may wrap the reason a login would be refused for.
+		{app.ErrSignatureRefused, connect.CodeFailedPrecondition},
 		{app.ErrInvalidSession, connect.CodeUnauthenticated},
 		{app.ErrAuthenticationFailed, connect.CodeUnauthenticated},
 		{app.ErrForbidden, connect.CodePermissionDenied},
@@ -147,8 +158,12 @@ func toConnectError(ctx context.Context, log *slog.Logger, err error) *connect.E
 		{app.ErrInvalidRequest, connect.CodeInvalidArgument},
 		{app.ErrCeremony, connect.CodeFailedPrecondition},
 		{app.ErrPasskeyCheckRequired, connect.CodeFailedPrecondition},
+		{app.ErrApprovalNotOpen, connect.CodeFailedPrecondition},
+		{app.ErrSignatureRequired, connect.CodeFailedPrecondition},
+		{app.ErrNoPasskeyHere, connect.CodeFailedPrecondition},
 		{app.ErrLastPasskey, connect.CodeFailedPrecondition},
 		{app.ErrNotFound, connect.CodeNotFound},
+		{app.ErrTakerTimeout, connect.CodeUnavailable},
 		{app.ErrGrantNotProjected, connect.CodeUnavailable},
 		{app.ErrDirectoryUnknown, connect.CodeUnavailable},
 	}

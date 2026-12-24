@@ -27,10 +27,12 @@
 {{with .Data}}
 {{if .Error}}<p class="alert alert-error" role="alert">{{.Error}}</p>{{end}}
 
+{{with .ToSign}}{{template "link-to-sign" .}}{{end}}
+
 {{with .PasskeyCheck}}
 <section class="card notice" aria-labelledby="check-title">
   <h2 id="check-title">Confirm with your passkey</h2>
-  <p>{{.What}} needs a passkey check made in the last five minutes, so a stolen session can't add a way in. Confirm with your passkey and it goes ahead.</p>
+  <p>{{.What}} needs a passkey check made in the last five minutes, so a stolen session can't make one alone. Confirm with your passkey and it goes ahead.</p>
   <form method="post" action="{{.Action}}" id="passkey-check-retry">
     {{range .Fields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
     <div class="actions"><button type="button" data-webauthn="check" data-retry="passkey-check-retry">Confirm with your passkey</button></div>
@@ -50,8 +52,8 @@
 
 {{with .Invite.Link}}
 <section class="card notice" aria-labelledby="invite-link-title">
-  <h2 id="invite-link-title">Invitation for {{$.Data.Invite.LinkName}} created</h2>
-  <p>Send {{$.Data.Invite.LinkName}} this link. They open it, create a passkey of their own and are signed in. It works once, until <span class="mono">{{.ExpiresAt.AsTime.Format "2006-01-02 15:04 MST"}}</span>, and it is shown only this once.</p>
+  <h2 id="invite-link-title">Invitation for {{.ViewerName}} created</h2>
+  <p>Send {{.ViewerName}} this link. They open it, create a passkey of their own and are signed in. It works once, until <span class="mono">{{.ExpiresAt.AsTime.Format "2006-01-02 15:04 MST"}}</span>, and it is shown only this once.</p>
   <p><code class="secret">{{.Url}}</code></p>
 </section>
 {{end}}
@@ -126,7 +128,7 @@
       </div>
     </div>
     {{template "grant-choices" .Invite.Choices}}
-    <p class="help">Check nothing and they see nothing until you grant them something. Creating the link asks you to confirm with your passkey first.</p>
+    <p class="help">Check nothing and they see nothing until you grant them something. The link is made once you confirm exactly this invitation with your passkey.</p>
     <div class="actions"><button type="submit" class="primary">Create invitation link</button></div>
   </form>
 </section>

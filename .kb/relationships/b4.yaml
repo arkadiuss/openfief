@@ -1294,6 +1294,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6016c71e5fb4
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalports-approvalverifier
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:36:40.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4070e1f01efe
+  - type: implements
+    from: SYM-approval-identity-app-approvalports-approvalverifier
+    to: REQ-identity-approval-verifiable-later
+    created_at: 2026-12-23T17:36:40.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d8f83e72eef
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltaking-test-takes
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:21:18.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c954c3b66506
+  - type: verified_by
+    from: SCEN-identity-approval-end-told
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:00:13.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fab34d9e8cc
+  - type: verified_by
+    from: SCEN-identity-approval-end-told
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:00:13.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d7229fe090c
+  - type: verified_by
+    from: SCEN-identity-approval-end-told
+    to: TEST-core-approvals
+    created_at: 2026-12-23T20:00:13.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5db60617d7d5
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-withdrawapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:42:54.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34c0b92f3fbb
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient-withdrawapproval
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:42:54.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fb6de1d5b7b
+  - type: specified_by
+    from: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    to: SCEN-identity-approval-used-once
+    created_at: 2026-12-23T21:39:55.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4050303f7af
+  - type: specified_by
+    from: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    to: SCEN-identity-approval-rules-checked-again
+    created_at: 2026-12-23T21:39:55.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80fac4453cbe
+  - type: specified_by
+    from: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    to: SCEN-identity-approval-verifiable-later
+    created_at: 2026-12-23T21:39:55.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3239445047f5
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-testremovedpasskeysignsnothing
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:44:43.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bf97fcb9e93
   - type: implements
     from: SYM-m1-execution-postgres-store-store-openorders
     to: REQ-execution-stop-releases-intents
@@ -1385,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6ccff06712f6
+  - type: specified_by
+    from: REQ-identity-sign-out-ends-sign-ins
+    to: SCEN-identity-sign-out-ends-sign-ins
+    created_at: 2026-12-24T05:22:22.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe7dc022db42

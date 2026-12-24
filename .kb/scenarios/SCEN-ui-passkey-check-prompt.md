@@ -7,4 +7,4 @@ origin:
 id: SCEN-ui-passkey-check-prompt
 type: scenario
 ---
-Given the owner's settings page and a session whose passkey check is stale, when the owner creates a script token, issues an enrollment link, removes a passkey or adds a passkey on this host, then the UI shows Confirm with your passkey, runs the assertion with the browser's authenticator on the button, and posts the same action again, which then goes ahead; in Chromium with a virtual authenticator the token's secret is shown after the check.
+Given the owner's settings page and a session whose passkey check is stale, when the owner creates a script token or removes a passkey, then the UI shows Confirm with your passkey, runs the assertion with the browser's authenticator on the button, and posts the same action again, which then goes ahead; in Chromium with a virtual authenticator the token's secret is shown after the check.

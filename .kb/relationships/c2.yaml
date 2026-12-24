@@ -1239,6 +1239,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8044118b1928
   - type: executable_for
+    from: SYM-approval-identity-app-approvalending-test-testexpiredue
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:01:50.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c62adb07592b
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-newrequest
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:36:08.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ead738584cc0
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-failingexpirer-settleends
+    to: TEST-core-approvals
+    created_at: 2026-12-23T22:36:56.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7950c7e0287e
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-recheck-test-unreleasable
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T23:41:41.090Z
@@ -1266,3 +1287,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59456900fdcd
+  - type: verified_by
+    from: SCEN-identity-unused-links-listed
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:06:32.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d71ace56c16
+  - type: verified_by
+    from: SCEN-identity-unused-links-listed
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T02:06:32.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1aa8caa9424
+  - type: verified_by
+    from: SCEN-identity-unused-links-listed
+    to: TEST-ui-unused-links
+    created_at: 2026-12-24T02:06:32.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-738aa2c01fd7
+  - type: covered_by
+    from: SYM-approval-identity-postgres-auth-store-usecode
+    to: TEST-identity-unused-links-postgres
+    created_at: 2026-12-24T02:11:19.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1995b8eba201
+  - type: implements
+    from: SYM-approval-identity-postgres-auth-store-usecode
+    to: REQ-identity-unused-links-end
+    created_at: 2026-12-24T02:11:19.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-816ef423e5dd
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-approvalworld-within
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T03:59:14.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8fdb33ee337
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-approvalson
+    to: TEST-core-approvals
+    created_at: 2026-12-24T07:16:43.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec4565bdda55
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-approvalson
+    to: REQ-core-approvals-database-version
+    created_at: 2026-12-24T07:16:43.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1ab66fd46a7
+  - type: verified_by
+    from: SCEN-deploy-database-major-pinned
+    to: TEST-core-approvals
+    created_at: 2026-12-24T09:07:53.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef794588a7fa

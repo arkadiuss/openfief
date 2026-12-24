@@ -1182,6 +1182,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df1c231797c3
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalid
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:09:27.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f84bc55677f
+  - type: implements
+    from: SYM-approval-identity-approval-approvalid
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:09:27.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b6fb6bb8d04
+  - type: executable_for
+    from: SYM-approval-identity-approval-test-testapprovalsteps
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:16:16.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ddcb74f9d45
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-refused-test-refusedfills
     to: TEST-core-budget-ledger
@@ -1238,6 +1259,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89b1c3ab34d5
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksrequest-getsessiontoken
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:34:59.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7a338adc59d
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksrequest-getsessiontoken
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:01:58.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d74107b7dc20
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-keptfills-test-ledgerfixture-wanttaken
     to: TEST-core-budget-ledger
@@ -1273,3 +1308,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06ac4b5fa66b
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalforce-test-testdecisiongivesup
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T05:48:14.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef8f962e43c3
+  - type: covered_by
+    from: SYM-ui-server-login-page
+    to: TEST-ui-passkey-check
+    created_at: 2026-12-24T06:44:13.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-678635c70a30
+  - type: implements
+    from: SYM-ui-server-login-page
+    to: REQ-ui-sign-out-says-invites
+    created_at: 2026-12-24T06:44:13.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c9be6d9142b
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-testserverefusesapprovalsonanolddatabase
+    to: TEST-core-approvals
+    created_at: 2026-12-24T07:17:01.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a74beb5807d4

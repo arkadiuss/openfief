@@ -342,6 +342,9 @@ func (s *server) routes(static fs.FS) *http.ServeMux {
 	mux.HandleFunc("POST /enroll/begin", s.registerBegin)
 	mux.HandleFunc("POST /enroll/finish", s.registerFinish)
 	mux.HandleFunc("POST /logout", s.logout)
+	// The address of the page that lists the invitations left, without a script.
+	// Opening it signs nobody out.
+	mux.Handle("GET /logout", http.RedirectHandler("/login", http.StatusSeeOther))
 	mux.HandleFunc("POST /passkey-check/begin", s.passkeyCheckBegin)
 	mux.HandleFunc("POST /passkey-check/finish", s.passkeyCheckFinish)
 	mux.HandleFunc("GET /{$}", s.withSession(s.overview))
@@ -386,7 +389,10 @@ func (s *server) recordRoutes(mux *http.ServeMux) {
 func (s *server) settingsRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /settings", s.withOwner(s.settingsPage))
 	mux.HandleFunc("POST /settings/passkeys/{id}/remove", s.withOwner(s.removePasskey))
+	s.passkeyEnrollmentRoutes(mux)
 	mux.HandleFunc("POST /settings/enrollment-links", s.withOwner(s.createEnrollmentLink))
+	mux.HandleFunc("POST "+issueLinkPath, s.withOwner(s.issueEnrollmentLink))
+	mux.HandleFunc("POST /settings/enrollment-links/{id}/cancel", s.withOwner(s.cancelEnrollmentLink))
 	mux.HandleFunc("POST /settings/model", s.withOwner(s.saveModel))
 	mux.HandleFunc("POST /settings/market-data", s.withOwner(s.rankSources))
 	mux.HandleFunc("POST /settings/market-data/gap", s.withOwner(s.setGapThreshold))

@@ -1406,6 +1406,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9dfc43759942
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-approval
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:47:33.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3fa1be936ba
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-approval
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:47:33.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef42ccdd76d2
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-testapprovalservicerefusesothercallers
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:38:49.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-278db6c8bf4e
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-string
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:44:53.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ca2fa003dc5
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-listapprovalsrequest-string
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:44:54.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b02ecce048fd
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-protoreflect
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:00:48.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee502a948147
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-protoreflect
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:00:48.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77a313c2710d
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-getorigin
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:00:59.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-931766edc802
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-getorigin
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:00:59.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1531b30680f
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-corrections-test-testcorrectionracingafilladdsup
     to: TEST-core-budget-ledger

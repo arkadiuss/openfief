@@ -1407,6 +1407,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-225aa1c40837
   - type: executable_for
+    from: SYM-approval-identity-auditapproval-test-testapprovalstateisclosed
+    to: TEST-identity-approval-audit-domain
+    created_at: 2026-12-23T17:33:56.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bf9800372b1
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvallist-test-withdrawalorder
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:34:55.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa111db133d0
+  - type: executable_for
+    from: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-beginenrollmentlink
+    to: TEST-ui-enrollment
+    created_at: 2026-12-23T20:56:27.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57ca06229cb8
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-corrections-test-testrulesarecheckedagainatapproval
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T18:42:08.903Z
@@ -1455,3 +1476,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b66b3581ea5
+  - type: executable_for
+    from: SYM-enrolsig-internal-views-ui-enrollment-test-fakeauth-beginenrollmentlink
+    to: TEST-ui-unused-links
+    created_at: 2026-12-24T02:14:14.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c67601dff1d
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-protoreflect
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:38:06.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-815b76a3f048
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-protoreflect
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:03:59.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6ce8e5ca4ae

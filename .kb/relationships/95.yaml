@@ -1189,3 +1189,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b144e42f826
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-move
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:38:00.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e1b0ede4e52
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-move
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:38:00.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b28a09c71edf
+  - type: specified_by
+    from: REQ-identity-approval-requests-bounded
+    to: SCEN-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:30:09.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c3a8a07011b
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalending-test-approvalfixture-wanttold
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T22:38:34.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71454099f8f9
+  - type: covered_by
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskeysource
+    to: TEST-attention-new-passkeys
+    created_at: 2026-12-23T20:38:07.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00bf6c881802
+  - type: implements
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskeysource
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:38:07.216Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ced31eea629
+  - type: implements
+    from: SYM-enrolsig-internal-attention-app-newpasskeys-newpasskeysource
+    to: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    created_at: 2026-12-23T20:38:07.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bccf817f3cf3
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-recordnottaken
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-24T04:42:12.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-599dd62b8162
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-recordnottaken
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T04:42:12.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32cb45e58268
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-recordnottaken
+    to: REQ-identity-approval-spent-signature
+    created_at: 2026-12-24T04:42:12.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6a9e9aaa8de

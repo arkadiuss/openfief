@@ -11,6 +11,8 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 
 	"github.com/arkadiuss/openfief/internal/attention"
+	"github.com/arkadiuss/openfief/internal/identity"
+	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/ingest"
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -619,5 +621,30 @@ func TestPriceChecksOfAnInstrument(t *testing.T) {
 	}
 	if len(list.Checks) != 2 || list.Checks[1].CrossCheck.Instrument != isinIE+"/ETF2" {
 		t.Errorf("checks of %s = %+v", isinIE, list.Checks)
+	}
+}
+
+// TestNewPasskeysNoticeIsTheOwners checks that the notice of a new passkey is
+// listed and counted for the owner's own session alone (D-183).
+func TestNewPasskeysNoticeIsTheOwners(t *testing.T) {
+	t.Parallel()
+	f := newFixture(t)
+	v, err := app.New(f.ledger, f.valuations, f.statuses, f.rates, cur(t, "PLN"), cur(t, "PLN"),
+		app.WithAttention(fakeItems{item(1, attention.KindPasskeyAdded, "0123456789abcdef", attention.StateOpen, "phone")}),
+		app.WithAuthorizer(&denyingAuthorizer{}))
+	if err != nil {
+		t.Fatalf("app.New: %v", err)
+	}
+	for holder, want := range map[identity.Holder]int{
+		identity.HolderOwner: 1, identity.HolderDemoSession: 0, identity.HolderViewer: 0, identity.HolderScriptToken: 0, identity.HolderViewPlugin: 0,
+	} {
+		ctx := identityapp.WithCaller(t.Context(), identity.Caller{Holder: holder, ID: "test"})
+		list, err := v.Attention(ctx, &app.AttentionQuery{})
+		if err != nil {
+			t.Fatalf("Attention: %v", err)
+		}
+		if len(list.Items) != want || list.Open != want {
+			t.Errorf("holder %v reads %d items and is told of %d, want %d", holder, len(list.Items), list.Open, want)
+		}
 	}
 }

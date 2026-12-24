@@ -1168,6 +1168,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddbae3d0eca2
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-testrulerefusalstored
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:24:26.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6225549803cf
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-end
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:02:11.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f7f6d2c4d50
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-end
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:02:11.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a1fc3d9e337
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-end
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:02:11.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-759e6fb567d0
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-approvalstore-pendingapprovals
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:36:00.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-829bc31d90ee
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-gettargetorigin
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:04:25.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96182360dc73
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-gettargetorigin
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:04:25.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0031711c5224
   - type: specified_by
     from: REQ-execution-decision-quote-stored
     to: SCEN-execution-decision-quote-stored
@@ -1252,3 +1301,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d299f6ef1c6
+  - type: covered_by
+    from: SYM-approval-identity-app-approvaltries-callbacks-taken
+    to: TEST-identity-callbacks-app
+    created_at: 2026-12-24T06:06:36.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10a5424c9777
+  - type: implements
+    from: SYM-approval-identity-app-approvaltries-callbacks-taken
+    to: REQ-identity-approval-call-per-kind
+    created_at: 2026-12-24T06:06:36.326Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59157a1505d6

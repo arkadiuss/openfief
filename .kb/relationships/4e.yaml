@@ -1126,6 +1126,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c47933548d5d
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalsignature
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:12:22.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99901a2ff463
+  - type: implements
+    from: SYM-approval-identity-approval-approvalsignature
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:12:23.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02ee50d3a2ed
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-testfinishapprovalrefuses
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:35:55.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0578b751b0a8
+  - type: executable_for
+    from: SYM-approval-identity-app-approvallist-test-testuseofakindthecoredoesnotserve
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:33:11.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51b47342d97b
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-ends-letgoapart
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T23:16:54.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-297a8e163b9c
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-ends-letgoapart
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T23:16:54.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e1ecd9a5219
+  - type: implements
+    from: SYM-approval-identity-app-approvalends-ends-letgoapart
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T23:16:54.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df44eb1c35cf
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-beginpasskeyenrollment
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:40:35.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce52be46991e
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-beginpasskeyenrollment
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:40:35.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81811bbb3441
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-beginpasskeyenrollment
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:40:35.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f11948b6a72
   - type: specified_by
     from: REQ-decision-d277-3-missing-data-leaves-the-approval-untaken
     to: SCEN-execution-approval-not-taken

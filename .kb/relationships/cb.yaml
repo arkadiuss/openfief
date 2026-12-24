@@ -1231,6 +1231,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1f8ed38b5dd
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-addedpasskeys
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:21.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7376be534cda
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-addedpasskeys
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:41:21.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-486be400b2e9
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-addedpasskeys
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:41:21.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc7a929d8845
   - type: implements
     from: SYM-m1-execution-correction-confirmation-after
     to: REQ-execution-newest-confirmation
@@ -1280,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b08de940b14
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvallist-test-approvalworld-withdrawvoid
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-24T03:57:05.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b1a82a6cd30

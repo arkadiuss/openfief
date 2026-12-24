@@ -1,5 +1,5 @@
 ---
-title: The owner invites a viewer with a name and grants; a bad name, an unknown target, a viewer's or demo session and a stale passkey check store no link
+title: The owner invites a viewer with a name and grants; a bad name, an unknown target, a viewer's or demo session and a missing signature store no link
 status: active
 origin:
   kind: agent
@@ -8,4 +8,4 @@ origin:
 id: SCEN-identity-viewer-invite-link
 type: scenario
 ---
-InviteViewer with a valid name and targets that exist stores one enrollment code with the viewer's name and grants and an enrollment_link_issued entry. An empty or unprintable name, a sleeve that is not there, a viewer's session, no session and an owner session whose last passkey check is older than five minutes are each refused and store nothing.
+BeginEnrollmentLink with a valid name and targets that exist stores nothing, and FinishEnrollmentLink with the owner's passkey's signature of exactly that invitation stores one enrollment code with the viewer's name and grants and an enrollment_link_issued entry. An empty or unprintable name, a sleeve that is not there, a viewer's session, no session and an owner session without the signature, however recent its passkey check, are each refused and store nothing.

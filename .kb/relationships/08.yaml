@@ -1483,3 +1483,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-384204ed35fa
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-pbfinished
+    to: TEST-identity-approval-connectapi-mapping
+    created_at: 2026-12-23T18:36:49.513Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f49decd14fa
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-pbfinished
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T18:36:49.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f921a6a3947
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-refuseall
+    to: TEST-core-approvals
+    created_at: 2026-12-23T18:39:13.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c983d2165ce
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:54:52.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d3ce28ef693
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-approvalserviceclient
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:54:52.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bdb4f948db7
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-signpasskeyenrollment
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:45:37.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-582036b962c7
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-signpasskeyenrollment
+    to: TEST-identity-enrollment-connectapi
+    created_at: 2026-12-23T20:45:37.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4808e313deb1
+  - type: implements
+    from: SYM-enrolsig-internal-identity-connectapi-enrollment-authservice-signpasskeyenrollment
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:45:37.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f76a020f442
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-getceremonyid
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:01:10.285Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efe1774f0d91
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-finishpasskeyenrollmentrequest-getceremonyid
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:01:10.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a025ba96bbea

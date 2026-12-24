@@ -1063,3 +1063,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-67cb1ac58fea
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-decide
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:40:02.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3918d373b874
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-decide
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-23T17:40:02.710Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71194f600e7c
+  - type: covered_by
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-denyapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:36:55.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faaf70c5e0cc
+  - type: implements
+    from: SYM-approval-identity-connectapi-approvals-approvalservice-denyapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:36:56.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a86e3bc336c
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-listapprovals
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:31:39.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2e2fd27b0b4
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-listapprovals
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:31:39.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-346656932b06
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-listapprovals
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:31:39.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e213870c61c
+  - type: covered_by
+    from: SYM-approval-identity-webauthn-signature-ownersassertion
+    to: TEST-identity-signature-separation-webauthn
+    created_at: 2026-12-24T00:08:06.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f176baf012d
+  - type: covered_by
+    from: SYM-approval-identity-webauthn-signature-ownersassertion
+    to: TEST-identity-signature-separation-app
+    created_at: 2026-12-24T00:08:06.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f943262bf29
+  - type: implements
+    from: SYM-approval-identity-webauthn-signature-ownersassertion
+    to: REQ-identity-signature-separation
+    created_at: 2026-12-24T00:08:06.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b8b3ff3b32e

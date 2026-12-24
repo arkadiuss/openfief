@@ -10,4 +10,4 @@ verification_scope: integration
 id: TEST-ui-people
 type: test
 ---
-Serves the UI over fake Connect servers and checks the People section's rows, marks and forms, the InviteViewer request and its one-time link, the passkey check prompt and retry, the revoke confirmation, UpdateGrants of a viewer, refusals of viewer, read and demo sessions and the empty pages of a viewer granted nothing.
+Serves the UI over fake Connect servers and checks the People section's rows, marks and forms, the BeginEnrollmentLink request, what is shown for signing and the one-time link after it, a refused signature, the revoke confirmation, UpdateGrants of a viewer, refusals of viewer, read and demo sessions and the empty pages of a viewer granted nothing.

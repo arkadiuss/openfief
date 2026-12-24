@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-a-link-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "keptInvite",
+  "verdict": "keeps",
+  "note": "Keeps the invited viewer as signed. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:dace1380c3f6fcdb95a0dbbd190edfa18de7b953535ac7e7a84102edad886c29",
+  "codeHash": "sha256:e68d9826845b7e8eb69ebfad0b53d6be34e09a5fe37b56e41dd5949f80f93670",
+  "startLine": 66,
+  "endLine": 69,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

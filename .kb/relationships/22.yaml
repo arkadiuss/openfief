@@ -1288,6 +1288,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1b03912b9acd
   - type: specified_by
+    from: REQ-identity-approval-built-in-ui-only
+    to: SCEN-identity-approval-built-in-ui-only
+    created_at: 2026-12-23T18:36:07.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c73f0079965
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalrequest-showndigest
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T20:30:17.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb8a0467bb51
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalrequest-showndigest
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T20:30:17.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73660d448d55
+  - type: implements
+    from: SYM-approval-identity-approval-approvalrequest-showndigest
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T20:30:17.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afe2ed5d193f
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-owedendsof
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:40:29.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8ce4b3c68be
+  - type: specified_by
     from: REQ-execution-fill-booked-in-one-transaction
     to: SCEN-execution-fill-booked-in-one-transaction
     created_at: 2026-12-23T11:07:28.305Z
@@ -1301,3 +1336,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-502d47f0f023
+  - type: executable_for
+    from: SYM-cmd-core-authzmonitor-test-testauthzmonitorprobeseveryoutage
+    to: TEST-core-authz-outage
+    created_at: 2026-12-24T05:57:26.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad01f3bd6467
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-descriptor
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:38:14.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8cdd1599eab
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-descriptor
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:04:06.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67508195595a

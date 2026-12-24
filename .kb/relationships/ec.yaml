@@ -1512,6 +1512,104 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-2c7a68444802
   - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-testapprovaloptions
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:35:35.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e1f081a564f
+  - type: executable_for
+    from: SYM-approval-identity-webauthn-approval-test-testbeginapprovalneedsapasskeyandanonce
+    to: TEST-identity-approval-webauthn
+    created_at: 2026-12-23T17:35:46.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f3a7ee45b4a
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-dueapprovals
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:47:56.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23f0a8ae4639
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-dueapprovals
+    to: REQ-identity-approval-expires
+    created_at: 2026-12-23T17:47:56.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7587dbb927b1
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-testapprovalusedintheconsumerstransaction
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:51:10.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2880857820e7
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltaking-test-testtakerthatbreaksitscontract
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:22:16.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b458bfbad54
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getrequestedat
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:44:09.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-339311110892
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getrequestedat
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:44:09.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b88be6c9c74
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-dueapprovals
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:02:38.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df890304dfa6
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-dueapprovals
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:02:38.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de0fdf55e474
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-dueapprovals
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:02:38.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9316f98e5fcf
+  - type: executable_for
+    from: SYM-approval-identity-app-approvallist-test-testownerwithdraws
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:32:54.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e24ce06788c
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-scansummary
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:34:14.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a219bded8789
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-scansummary
+    to: REQ-identity-approval-requests-bounded
+    created_at: 2026-12-23T20:34:14.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5001fe38d8e8
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-unreadable-test-testkeptfillendswhereitbelongs
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T16:58:41.361Z
@@ -1630,3 +1728,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0303f7888996
+  - type: executable_for
+    from: SYM-approval-identity-app-enrollmentlinks-test-testshuttingoutendsunusedlinks
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:08:24.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44160fe2f79c

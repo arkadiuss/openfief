@@ -1182,3 +1182,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f2630f6ea91
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-newapprovalserviceclient
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:54:58.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e51902b075e9
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-identityv1connect-approval.connect-newapprovalserviceclient
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:54:58.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35cef1fd2542
+  - type: covered_by
+    from: SYM-approval-identity-enrollment-enrollmentcode-invites
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T02:06:54.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5e5b8724eb5
+  - type: implements
+    from: SYM-approval-identity-enrollment-enrollmentcode-invites
+    to: REQ-identity-unused-links-end
+    created_at: 2026-12-24T02:06:54.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cdd87cbaf87
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-reset
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:35:24.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-429cf6aa0e03
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-reset
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:02:11.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b68aef8036a9

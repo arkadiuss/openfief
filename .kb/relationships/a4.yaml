@@ -1392,6 +1392,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-443c6382fbbc
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-approvalrefused
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:40:24.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a79952071404
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-approvalrefused
+    to: REQ-identity-approval-audited
+    created_at: 2026-12-23T17:40:24.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5b1ad12f9e3
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-pendingapproval
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:45:52.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-154392e4e445
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-internal-test-testfinishedapprovalonthecontract
+    to: TEST-identity-approval-connectapi-mapping
+    created_at: 2026-12-23T18:36:13.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-104e152b6fff
+  - type: executable_for
+    from: SYM-approval-identity-connectapi-approvals-test-approvalstore
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:37:23.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0162d4b0f03c
+  - type: verified_by
+    from: SCEN-identity-approval-readable-content
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T19:43:41.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f04f0044dce
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-lifetimes
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:01:00.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f40bd4780434
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-lifetimes
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:01:00.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10fed2885990
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalending-test-testexpiryagainstanapprovalbeingtaken
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T20:03:10.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cac332cfeb9
+  - type: specified_by
+    from: REQ-identity-approval-end-stands
+    to: SCEN-identity-approval-end-stands
+    created_at: 2026-12-23T22:34:36.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8bcabc4b3e4
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-protomessage
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:03:54.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-046aeb740788
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkresponse-protomessage
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:03:54.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d136be3c174
   - type: executable_for
     from: SYM-m1-execution-rules-test-policyof
     to: TEST-execution-rules
@@ -1441,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-975cbd0e9d77
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-countapprovalrequests
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-24T04:43:01.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e525b18e3305
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-countapprovalrequests
+    to: REQ-identity-approval-subject-rate
+    created_at: 2026-12-24T04:43:01.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-064d90cc295f

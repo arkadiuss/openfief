@@ -1273,3 +1273,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6998009cb398
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-evidencecolumns
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:48:14.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-607f50445522
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-evidencecolumns
+    to: REQ-identity-approval-verifiable-later
+    created_at: 2026-12-23T17:48:14.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0052f00f2e1
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-consumertx
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:48:55.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e51768910775
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getdecidedat
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:44:29.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62a0009c18f8
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getdecidedat
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:44:29.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36e0fa02c009
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-check
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T20:01:05.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bd35cc03c29
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalkinds-check
+    to: REQ-identity-approval-end-told
+    created_at: 2026-12-23T20:01:05.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2b3a31cab79
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-approvalnotsigned
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-24T03:56:44.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8c659c822d7
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-approvalnotsigned
+    to: REQ-identity-approval-owner-passkey-only
+    created_at: 2026-12-24T03:56:44.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70ce348b9a75

@@ -11,6 +11,9 @@ metadata:
   name: openfief-db
   namespace: openfief
 spec:
+  # PostgreSQL's major version is pinned, so that no other CloudNativePG picks another one: approvals need 17 or
+  # newer (D-244). Changing the major upgrades the database in place, with it stopped; back it up first.
+  imageName: ghcr.io/cloudnative-pg/postgresql:18-system-trixie
   instances: 1
   resources:
     requests:

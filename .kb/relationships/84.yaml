@@ -1462,6 +1462,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3835fc334d91
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalending-test-approvalfixture-settle
+    to: TEST-identity-approval-ending-app
+    created_at: 2026-12-23T22:38:27.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63376508be99
   - type: implements
     from: SYM-m1-fiefs-postgres-kills-store-standingkills
     to: REQ-fiefs-global-kill-stands

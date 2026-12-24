@@ -1,7 +1,7 @@
 // Package virtual is a software WebAuthn authenticator for tests: it holds
 // one ES256 passkey and answers creation and request options the way a
 // browser and a platform authenticator would, with attestation "none", user
-// presence and user verification. It signs with crypto/ecdsa and encodes
+// presence and, unless told otherwise, user verification. It signs with crypto/ecdsa and encodes
 // with go-webauthn's CBOR settings; it is never used outside tests.
 package virtual
 
@@ -57,6 +57,12 @@ type Authenticator struct {
 	// RPID, when set, replaces the relying party ID the options name, to
 	// test a passkey answering for another host.
 	RPID string
+	// Unverified makes it answer without verifying the user, as an
+	// authenticator that ignores what the options require would.
+	Unverified bool
+	// CrossOrigin makes the client data say that another site's page framed the
+	// one that signs.
+	CrossOrigin bool
 }
 
 // New returns an authenticator with a new ES256 key and credential ID from
@@ -103,7 +109,7 @@ func (a *Authenticator) Create(optionsJSON []byte, origin string) ([]byte, error
 		return nil, fmt.Errorf("%w: user ID", ErrBadOptions)
 	}
 	a.userHandle = handle
-	clientData, err := clientDataJSON("webauthn.create", opts.Challenge, origin)
+	clientData, err := a.clientDataJSON("webauthn.create", opts.Challenge, origin)
 	if err != nil {
 		return nil, err
 	}
@@ -142,7 +148,7 @@ func (a *Authenticator) Get(optionsJSON []byte, origin string) ([]byte, error) {
 	if err := json.Unmarshal(optionsJSON, &opts); err != nil || opts.Challenge == "" {
 		return nil, fmt.Errorf("%w: request options", ErrBadOptions)
 	}
-	clientData, err := clientDataJSON("webauthn.get", opts.Challenge, origin)
+	clientData, err := a.clientDataJSON("webauthn.get", opts.Challenge, origin)
 	if err != nil {
 		return nil, err
 	}
@@ -172,6 +178,9 @@ func (a *Authenticator) authData(rpID string, extra byte) []byte {
 	}
 	hash := sha256.Sum256([]byte(rpID))
 	flags := byte(flagUP|flagUV) | extra
+	if a.Unverified {
+		flags &^= flagUV
+	}
 	if a.Synced {
 		flags |= flagBE | flagBS
 	}
@@ -208,8 +217,8 @@ func (a *Authenticator) response(resp map[string]any) ([]byte, error) {
 }
 
 // clientDataJSON returns the client data a browser collects.
-func clientDataJSON(typ, challenge, origin string) ([]byte, error) {
-	out, err := json.Marshal(map[string]any{"type": typ, "challenge": challenge, "origin": origin, "crossOrigin": false})
+func (a *Authenticator) clientDataJSON(typ, challenge, origin string) ([]byte, error) {
+	out, err := json.Marshal(map[string]any{"type": typ, "challenge": challenge, "origin": origin, "crossOrigin": a.CrossOrigin})
 	if err != nil {
 		return nil, fmt.Errorf("encoding client data: %w", err)
 	}

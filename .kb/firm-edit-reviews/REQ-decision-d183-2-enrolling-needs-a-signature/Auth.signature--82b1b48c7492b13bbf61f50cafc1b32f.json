@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.signature",
+  "verdict": "keeps",
+  "note": "Still verifies the assertion over this challenge against the owner's passkeys on the host and refuses a counter that went back; it now also returns the passkey as it was read. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:d20787d71bb0b03ca090c434690fd9ea6b621b7de6b78863145417808086efed",
+  "startLine": 449,
+  "endLine": 463,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

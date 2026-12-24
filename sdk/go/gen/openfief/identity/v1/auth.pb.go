@@ -32,13 +32,20 @@
 //   UNAUTHENTICATED: the view plugin drops its cookie and shows the login.
 //   A read-scoped session calling an owner-only method fails with
 //   PERMISSION_DENIED.
-// - Enrolling or removing a passkey, issuing an enrollment link and
-//   creating a script token also need a passkey check made in the same
-//   session within the last five minutes (D-183): logging in with a passkey
-//   counts, and so does BeginPasskeyCheck then FinishPasskeyCheck. Without
-//   one they fail with FAILED_PRECONDITION and a PasskeyCheckRequired error
-//   detail: the view plugin asks the owner to confirm with their passkey,
-//   runs the check and asks again.
+// - Removing a passkey and creating a script token also need a passkey check
+//   made in the same session within the last five minutes (D-183): logging in
+//   with a passkey counts, and so does BeginPasskeyCheck then
+//   FinishPasskeyCheck. Without one they fail with FAILED_PRECONDITION and a
+//   PasskeyCheckRequired error detail: the view plugin asks the owner to
+//   confirm with their passkey, runs the check and asks again.
+// - Adding a passkey of the owner's and issuing an enrollment link, a viewer's
+//   included, need more (D-183): a signature by a passkey the owner already
+//   has on origin's host, the user verified, over a challenge made from exactly
+//   that new passkey or link, the session and a random nonce. The core keeps
+//   what is signed between the steps, so the finishing call carries the
+//   signature alone. A signature is good once, for five minutes, in the session
+//   that began it, and is no passkey check. Without one, a passkey or a link is
+//   never made; only the command line's one-time link needs none.
 // - WebAuthn options and credentials travel as JSON text in the WebAuthn
 //   Level 3 JSON forms, so the browser uses
 //   PublicKeyCredential.parseCreationOptionsFromJSON,
@@ -495,6 +502,27 @@ const (
 	// The owner editing a draft thesis, which keeps the earlier versions
 	// (D-229): names the thesis and the new version, never its text.
 	AuditAction_AUDIT_ACTION_THESIS_EDITED AuditAction = 67
+	// The core asked the owner to approve something (D-244). This and the other
+	// actions of an approval name it by its ID.
+	AuditAction_AUDIT_ACTION_APPROVAL_REQUESTED AuditAction = 68
+	// The owner approved a request with the passkey named, or, refused, a
+	// signature that didn't verify.
+	AuditAction_AUDIT_ACTION_APPROVAL_APPROVED AuditAction = 69
+	// The owner denied a request.
+	AuditAction_AUDIT_ACTION_APPROVAL_DENIED AuditAction = 70
+	// What an approval was for was done with it.
+	AuditAction_AUDIT_ACTION_APPROVAL_USED AuditAction = 71
+	// A request, or an approval not used yet, expired.
+	AuditAction_AUDIT_ACTION_APPROVAL_EXPIRED AuditAction = 72
+	// A later request for the same subject took its place.
+	AuditAction_AUDIT_ACTION_APPROVAL_SUPERSEDED AuditAction = 73
+	// The core no longer asks.
+	AuditAction_AUDIT_ACTION_APPROVAL_WITHDRAWN AuditAction = 74
+	// A rule denied a request when the owner approved it.
+	AuditAction_AUDIT_ACTION_APPROVAL_REFUSED AuditAction = 75
+	// The owner approved a request with the passkey named, and it was not taken,
+	// because a rule could not be checked. The request stays open.
+	AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN AuditAction = 76
 )
 
 // Enum value maps for AuditAction.
@@ -555,6 +583,15 @@ var (
 		65: "AUDIT_ACTION_MCP_CALL",
 		66: "AUDIT_ACTION_THESIS_SAVED",
 		67: "AUDIT_ACTION_THESIS_EDITED",
+		68: "AUDIT_ACTION_APPROVAL_REQUESTED",
+		69: "AUDIT_ACTION_APPROVAL_APPROVED",
+		70: "AUDIT_ACTION_APPROVAL_DENIED",
+		71: "AUDIT_ACTION_APPROVAL_USED",
+		72: "AUDIT_ACTION_APPROVAL_EXPIRED",
+		73: "AUDIT_ACTION_APPROVAL_SUPERSEDED",
+		74: "AUDIT_ACTION_APPROVAL_WITHDRAWN",
+		75: "AUDIT_ACTION_APPROVAL_REFUSED",
+		76: "AUDIT_ACTION_APPROVAL_NOT_TAKEN",
 	}
 	AuditAction_value = map[string]int32{
 		"AUDIT_ACTION_UNSPECIFIED":                   0,
@@ -612,6 +649,15 @@ var (
 		"AUDIT_ACTION_MCP_CALL":                      65,
 		"AUDIT_ACTION_THESIS_SAVED":                  66,
 		"AUDIT_ACTION_THESIS_EDITED":                 67,
+		"AUDIT_ACTION_APPROVAL_REQUESTED":            68,
+		"AUDIT_ACTION_APPROVAL_APPROVED":             69,
+		"AUDIT_ACTION_APPROVAL_DENIED":               70,
+		"AUDIT_ACTION_APPROVAL_USED":                 71,
+		"AUDIT_ACTION_APPROVAL_EXPIRED":              72,
+		"AUDIT_ACTION_APPROVAL_SUPERSEDED":           73,
+		"AUDIT_ACTION_APPROVAL_WITHDRAWN":            74,
+		"AUDIT_ACTION_APPROVAL_REFUSED":              75,
+		"AUDIT_ACTION_APPROVAL_NOT_TAKEN":            76,
 	}
 )
 
@@ -764,6 +810,8 @@ const (
 	AuditRefKind_AUDIT_REF_KIND_THESIS AuditRefKind = 42
 	// The version of a draft thesis, a decimal number from 1.
 	AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION AuditRefKind = 43
+	// An approval request, and the approval it becomes (D-244).
+	AuditRefKind_AUDIT_REF_KIND_APPROVAL AuditRefKind = 44
 )
 
 // Enum value maps for AuditRefKind.
@@ -797,6 +845,7 @@ var (
 		41: "AUDIT_REF_KIND_MCP_TOOL",
 		42: "AUDIT_REF_KIND_THESIS",
 		43: "AUDIT_REF_KIND_THESIS_VERSION",
+		44: "AUDIT_REF_KIND_APPROVAL",
 	}
 	AuditRefKind_value = map[string]int32{
 		"AUDIT_REF_KIND_UNSPECIFIED":       0,
@@ -827,6 +876,7 @@ var (
 		"AUDIT_REF_KIND_MCP_TOOL":          41,
 		"AUDIT_REF_KIND_THESIS":            42,
 		"AUDIT_REF_KIND_THESIS_VERSION":    43,
+		"AUDIT_REF_KIND_APPROVAL":          44,
 	}
 )
 
@@ -1100,8 +1150,7 @@ func (x *Session) GetPersonId() string {
 
 // PasskeyCheckRequired is the error detail of a FAILED_PRECONDITION from an
 // action that needs a passkey check made in the same session within the
-// last five minutes (D-183): enrolling or removing a passkey, issuing an
-// enrollment link or creating a script token.
+// last five minutes (D-183): removing a passkey or creating a script token.
 type PasskeyCheckRequired struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// How recent the check must be: five minutes.
@@ -1686,7 +1735,7 @@ type BeginRegistrationRequest_EnrollmentCode struct {
 }
 
 type BeginRegistrationRequest_SessionToken struct {
-	// An owner-scoped session issued on origin's host.
+	// An owner-scoped session: always refused (D-183).
 	SessionToken string `protobuf:"bytes,3,opt,name=session_token,json=sessionToken,proto3,oneof"`
 }
 
@@ -1842,8 +1891,7 @@ func (x *FinishRegistrationRequest) GetName() string {
 type FinishRegistrationResponse struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	Passkey *Passkey               `protobuf:"bytes,1,opt,name=passkey,proto3" json:"passkey,omitempty"`
-	// Set only when the registration used an enrollment code: a new
-	// owner-scoped session, shown only here.
+	// A new session, shown only here.
 	SessionToken  string   `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	Session       *Session `protobuf:"bytes,3,opt,name=session,proto3" json:"session,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -3329,11 +3377,15 @@ func (x *FinishPasskeyCheckResponse) GetSession() *Session {
 }
 
 type SignOutEverywhereRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Origin        string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
-	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	// Also takes back every approval the owner gave that wasn't used yet, in the
+	// same step (ApprovalService.WithdrawApproval, D-244): the end of a session
+	// leaves what was approved in it.
+	WithdrawApprovals bool `protobuf:"varint,3,opt,name=withdraw_approvals,json=withdrawApprovals,proto3" json:"withdraw_approvals,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *SignOutEverywhereRequest) Reset() {
@@ -3380,12 +3432,28 @@ func (x *SignOutEverywhereRequest) GetSessionToken() string {
 	return ""
 }
 
+func (x *SignOutEverywhereRequest) GetWithdrawApprovals() bool {
+	if x != nil {
+		return x.WithdrawApprovals
+	}
+	return false
+}
+
 type SignOutEverywhereResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// How many sessions were revoked, the caller's own included.
 	RevokedSessions int64 `protobuf:"varint,1,opt,name=revoked_sessions,json=revokedSessions,proto3" json:"revoked_sessions,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// How many approvals were taken back; zero unless withdraw_approvals.
+	WithdrawnApprovals int64 `protobuf:"varint,2,opt,name=withdrawn_approvals,json=withdrawnApprovals,proto3" json:"withdrawn_approvals,omitempty"`
+	// How many invitations of viewers can still be used: signing out everywhere
+	// leaves them (InviteViewer).
+	PendingInvites int64 `protobuf:"varint,3,opt,name=pending_invites,json=pendingInvites,proto3" json:"pending_invites,omitempty"`
+	// Those invitations, as ListInvites returns them, oldest first: the session
+	// that could ask for them is over now, so the page that follows shows who each
+	// is for and when it ends from here. None holds its link or its code.
+	Invites       []*Invite `protobuf:"bytes,4,rep,name=invites,proto3" json:"invites,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SignOutEverywhereResponse) Reset() {
@@ -3423,6 +3491,27 @@ func (x *SignOutEverywhereResponse) GetRevokedSessions() int64 {
 		return x.RevokedSessions
 	}
 	return 0
+}
+
+func (x *SignOutEverywhereResponse) GetWithdrawnApprovals() int64 {
+	if x != nil {
+		return x.WithdrawnApprovals
+	}
+	return 0
+}
+
+func (x *SignOutEverywhereResponse) GetPendingInvites() int64 {
+	if x != nil {
+		return x.PendingInvites
+	}
+	return 0
+}
+
+func (x *SignOutEverywhereResponse) GetInvites() []*Invite {
+	if x != nil {
+		return x.Invites
+	}
+	return nil
 }
 
 // AuditActor is who made the change.
@@ -5350,6 +5439,1027 @@ func (x *RevokePersonResponse) GetGrantsEnded() int32 {
 	return 0
 }
 
+type BeginPasskeyEnrollmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Origin        string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginPasskeyEnrollmentRequest) Reset() {
+	*x = BeginPasskeyEnrollmentRequest{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginPasskeyEnrollmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginPasskeyEnrollmentRequest) ProtoMessage() {}
+
+func (x *BeginPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginPasskeyEnrollmentRequest.ProtoReflect.Descriptor instead.
+func (*BeginPasskeyEnrollmentRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *BeginPasskeyEnrollmentRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *BeginPasskeyEnrollmentRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+type BeginPasskeyEnrollmentResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Names the ceremony in SignPasskeyEnrollment; single use.
+	CeremonyId string `protobuf:"bytes,1,opt,name=ceremony_id,json=ceremonyId,proto3" json:"ceremony_id,omitempty"`
+	// PublicKeyCredentialCreationOptionsJSON, for
+	// PublicKeyCredential.parseCreationOptionsFromJSON.
+	OptionsJson   string                 `protobuf:"bytes,2,opt,name=options_json,json=optionsJson,proto3" json:"options_json,omitempty"`
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginPasskeyEnrollmentResponse) Reset() {
+	*x = BeginPasskeyEnrollmentResponse{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginPasskeyEnrollmentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginPasskeyEnrollmentResponse) ProtoMessage() {}
+
+func (x *BeginPasskeyEnrollmentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginPasskeyEnrollmentResponse.ProtoReflect.Descriptor instead.
+func (*BeginPasskeyEnrollmentResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *BeginPasskeyEnrollmentResponse) GetCeremonyId() string {
+	if x != nil {
+		return x.CeremonyId
+	}
+	return ""
+}
+
+func (x *BeginPasskeyEnrollmentResponse) GetOptionsJson() string {
+	if x != nil {
+		return x.OptionsJson
+	}
+	return ""
+}
+
+func (x *BeginPasskeyEnrollmentResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+type SignPasskeyEnrollmentRequest struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	// BeginPasskeyEnrollmentResponse.ceremony_id.
+	CeremonyId string `protobuf:"bytes,3,opt,name=ceremony_id,json=ceremonyId,proto3" json:"ceremony_id,omitempty"`
+	// RegistrationResponseJSON: the new credential's toJSON().
+	CredentialJson string `protobuf:"bytes,4,opt,name=credential_json,json=credentialJson,proto3" json:"credential_json,omitempty"`
+	// A label for the passkey, such as "laptop"; 1 to 64 printable characters.
+	// Empty names it after the host.
+	Name          string `protobuf:"bytes,5,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignPasskeyEnrollmentRequest) Reset() {
+	*x = SignPasskeyEnrollmentRequest{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignPasskeyEnrollmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignPasskeyEnrollmentRequest) ProtoMessage() {}
+
+func (x *SignPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignPasskeyEnrollmentRequest.ProtoReflect.Descriptor instead.
+func (*SignPasskeyEnrollmentRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *SignPasskeyEnrollmentRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *SignPasskeyEnrollmentRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+func (x *SignPasskeyEnrollmentRequest) GetCeremonyId() string {
+	if x != nil {
+		return x.CeremonyId
+	}
+	return ""
+}
+
+func (x *SignPasskeyEnrollmentRequest) GetCredentialJson() string {
+	if x != nil {
+		return x.CredentialJson
+	}
+	return ""
+}
+
+func (x *SignPasskeyEnrollmentRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type SignPasskeyEnrollmentResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Names the ceremony in FinishPasskeyEnrollment; single use.
+	CeremonyId string `protobuf:"bytes,1,opt,name=ceremony_id,json=ceremonyId,proto3" json:"ceremony_id,omitempty"`
+	// PublicKeyCredentialRequestOptionsJSON, for
+	// PublicKeyCredential.parseRequestOptionsFromJSON. It names the passkeys the
+	// owner has on this host, and its challenge is made from the new one.
+	OptionsJson string                 `protobuf:"bytes,2,opt,name=options_json,json=optionsJson,proto3" json:"options_json,omitempty"`
+	ExpiresAt   *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	// The name and the host that are signed.
+	Name          string `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	RpId          string `protobuf:"bytes,5,opt,name=rp_id,json=rpId,proto3" json:"rp_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignPasskeyEnrollmentResponse) Reset() {
+	*x = SignPasskeyEnrollmentResponse{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignPasskeyEnrollmentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignPasskeyEnrollmentResponse) ProtoMessage() {}
+
+func (x *SignPasskeyEnrollmentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignPasskeyEnrollmentResponse.ProtoReflect.Descriptor instead.
+func (*SignPasskeyEnrollmentResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *SignPasskeyEnrollmentResponse) GetCeremonyId() string {
+	if x != nil {
+		return x.CeremonyId
+	}
+	return ""
+}
+
+func (x *SignPasskeyEnrollmentResponse) GetOptionsJson() string {
+	if x != nil {
+		return x.OptionsJson
+	}
+	return ""
+}
+
+func (x *SignPasskeyEnrollmentResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *SignPasskeyEnrollmentResponse) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SignPasskeyEnrollmentResponse) GetRpId() string {
+	if x != nil {
+		return x.RpId
+	}
+	return ""
+}
+
+type FinishPasskeyEnrollmentRequest struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	// SignPasskeyEnrollmentResponse.ceremony_id.
+	CeremonyId string `protobuf:"bytes,3,opt,name=ceremony_id,json=ceremonyId,proto3" json:"ceremony_id,omitempty"`
+	// AuthenticationResponseJSON: the assertion's toJSON().
+	CredentialJson string `protobuf:"bytes,4,opt,name=credential_json,json=credentialJson,proto3" json:"credential_json,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *FinishPasskeyEnrollmentRequest) Reset() {
+	*x = FinishPasskeyEnrollmentRequest{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishPasskeyEnrollmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishPasskeyEnrollmentRequest) ProtoMessage() {}
+
+func (x *FinishPasskeyEnrollmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishPasskeyEnrollmentRequest.ProtoReflect.Descriptor instead.
+func (*FinishPasskeyEnrollmentRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *FinishPasskeyEnrollmentRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *FinishPasskeyEnrollmentRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+func (x *FinishPasskeyEnrollmentRequest) GetCeremonyId() string {
+	if x != nil {
+		return x.CeremonyId
+	}
+	return ""
+}
+
+func (x *FinishPasskeyEnrollmentRequest) GetCredentialJson() string {
+	if x != nil {
+		return x.CredentialJson
+	}
+	return ""
+}
+
+type FinishPasskeyEnrollmentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Passkey       *Passkey               `protobuf:"bytes,1,opt,name=passkey,proto3" json:"passkey,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishPasskeyEnrollmentResponse) Reset() {
+	*x = FinishPasskeyEnrollmentResponse{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishPasskeyEnrollmentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishPasskeyEnrollmentResponse) ProtoMessage() {}
+
+func (x *FinishPasskeyEnrollmentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishPasskeyEnrollmentResponse.ProtoReflect.Descriptor instead.
+func (*FinishPasskeyEnrollmentResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *FinishPasskeyEnrollmentResponse) GetPasskey() *Passkey {
+	if x != nil {
+		return x.Passkey
+	}
+	return nil
+}
+
+// InvitedViewer is who an enrollment link invites.
+type InvitedViewer struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// What the owner calls the viewer: 1 to 64 printable characters.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// The grants the viewer starts with, made when they enroll: accounts,
+	// sleeves or the household. None leaves a viewer who sees nothing until the
+	// owner grants them something.
+	Grants        []*GrantTarget `protobuf:"bytes,2,rep,name=grants,proto3" json:"grants,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InvitedViewer) Reset() {
+	*x = InvitedViewer{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvitedViewer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvitedViewer) ProtoMessage() {}
+
+func (x *InvitedViewer) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvitedViewer.ProtoReflect.Descriptor instead.
+func (*InvitedViewer) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *InvitedViewer) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *InvitedViewer) GetGrants() []*GrantTarget {
+	if x != nil {
+		return x.Grants
+	}
+	return nil
+}
+
+type BeginEnrollmentLinkRequest struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	// The origin the new passkey is for, such as "https://dev.openfief.dev"; it
+	// must be on the allow-list. Empty is origin itself.
+	TargetOrigin string `protobuf:"bytes,3,opt,name=target_origin,json=targetOrigin,proto3" json:"target_origin,omitempty"`
+	// How long the link is valid, at most 24 hours; unset is 15 minutes, and one
+	// hour for a viewer's.
+	Ttl *durationpb.Duration `protobuf:"bytes,4,opt,name=ttl,proto3" json:"ttl,omitempty"`
+	// Set for a link that invites a viewer; unset for a passkey of the owner's.
+	Viewer        *InvitedViewer `protobuf:"bytes,5,opt,name=viewer,proto3" json:"viewer,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginEnrollmentLinkRequest) Reset() {
+	*x = BeginEnrollmentLinkRequest{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginEnrollmentLinkRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginEnrollmentLinkRequest) ProtoMessage() {}
+
+func (x *BeginEnrollmentLinkRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginEnrollmentLinkRequest.ProtoReflect.Descriptor instead.
+func (*BeginEnrollmentLinkRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *BeginEnrollmentLinkRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *BeginEnrollmentLinkRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+func (x *BeginEnrollmentLinkRequest) GetTargetOrigin() string {
+	if x != nil {
+		return x.TargetOrigin
+	}
+	return ""
+}
+
+func (x *BeginEnrollmentLinkRequest) GetTtl() *durationpb.Duration {
+	if x != nil {
+		return x.Ttl
+	}
+	return nil
+}
+
+func (x *BeginEnrollmentLinkRequest) GetViewer() *InvitedViewer {
+	if x != nil {
+		return x.Viewer
+	}
+	return nil
+}
+
+type BeginEnrollmentLinkResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Names the ceremony in FinishEnrollmentLink; single use.
+	CeremonyId string `protobuf:"bytes,1,opt,name=ceremony_id,json=ceremonyId,proto3" json:"ceremony_id,omitempty"`
+	// PublicKeyCredentialRequestOptionsJSON, for
+	// PublicKeyCredential.parseRequestOptionsFromJSON. Its challenge is made from
+	// the link.
+	OptionsJson string `protobuf:"bytes,2,opt,name=options_json,json=optionsJson,proto3" json:"options_json,omitempty"`
+	// When the ceremony expires.
+	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	// The origin the link works on, and until when, as they are signed.
+	TargetOrigin  string                 `protobuf:"bytes,4,opt,name=target_origin,json=targetOrigin,proto3" json:"target_origin,omitempty"`
+	LinkExpiresAt *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=link_expires_at,json=linkExpiresAt,proto3" json:"link_expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginEnrollmentLinkResponse) Reset() {
+	*x = BeginEnrollmentLinkResponse{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginEnrollmentLinkResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginEnrollmentLinkResponse) ProtoMessage() {}
+
+func (x *BeginEnrollmentLinkResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginEnrollmentLinkResponse.ProtoReflect.Descriptor instead.
+func (*BeginEnrollmentLinkResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *BeginEnrollmentLinkResponse) GetCeremonyId() string {
+	if x != nil {
+		return x.CeremonyId
+	}
+	return ""
+}
+
+func (x *BeginEnrollmentLinkResponse) GetOptionsJson() string {
+	if x != nil {
+		return x.OptionsJson
+	}
+	return ""
+}
+
+func (x *BeginEnrollmentLinkResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *BeginEnrollmentLinkResponse) GetTargetOrigin() string {
+	if x != nil {
+		return x.TargetOrigin
+	}
+	return ""
+}
+
+func (x *BeginEnrollmentLinkResponse) GetLinkExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LinkExpiresAt
+	}
+	return nil
+}
+
+type FinishEnrollmentLinkRequest struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	// BeginEnrollmentLinkResponse.ceremony_id.
+	CeremonyId string `protobuf:"bytes,3,opt,name=ceremony_id,json=ceremonyId,proto3" json:"ceremony_id,omitempty"`
+	// AuthenticationResponseJSON: the assertion's toJSON().
+	CredentialJson string `protobuf:"bytes,4,opt,name=credential_json,json=credentialJson,proto3" json:"credential_json,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *FinishEnrollmentLinkRequest) Reset() {
+	*x = FinishEnrollmentLinkRequest{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishEnrollmentLinkRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishEnrollmentLinkRequest) ProtoMessage() {}
+
+func (x *FinishEnrollmentLinkRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishEnrollmentLinkRequest.ProtoReflect.Descriptor instead.
+func (*FinishEnrollmentLinkRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *FinishEnrollmentLinkRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *FinishEnrollmentLinkRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+func (x *FinishEnrollmentLinkRequest) GetCeremonyId() string {
+	if x != nil {
+		return x.CeremonyId
+	}
+	return ""
+}
+
+func (x *FinishEnrollmentLinkRequest) GetCredentialJson() string {
+	if x != nil {
+		return x.CredentialJson
+	}
+	return ""
+}
+
+type FinishEnrollmentLinkResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// <target_origin>/enroll#code=<code>, shown once. The code is in the
+	// fragment, so the browser never sends it in a request line or a Referer: the
+	// enrollment page reads it and passes it to BeginRegistration.
+	Url       string                 `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
+	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	// The name of the viewer it invites; empty for the owner's.
+	ViewerName    string `protobuf:"bytes,3,opt,name=viewer_name,json=viewerName,proto3" json:"viewer_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishEnrollmentLinkResponse) Reset() {
+	*x = FinishEnrollmentLinkResponse{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishEnrollmentLinkResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishEnrollmentLinkResponse) ProtoMessage() {}
+
+func (x *FinishEnrollmentLinkResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishEnrollmentLinkResponse.ProtoReflect.Descriptor instead.
+func (*FinishEnrollmentLinkResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *FinishEnrollmentLinkResponse) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *FinishEnrollmentLinkResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *FinishEnrollmentLinkResponse) GetViewerName() string {
+	if x != nil {
+		return x.ViewerName
+	}
+	return ""
+}
+
+type ListEnrollmentLinksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Origin        string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEnrollmentLinksRequest) Reset() {
+	*x = ListEnrollmentLinksRequest{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEnrollmentLinksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEnrollmentLinksRequest) ProtoMessage() {}
+
+func (x *ListEnrollmentLinksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEnrollmentLinksRequest.ProtoReflect.Descriptor instead.
+func (*ListEnrollmentLinksRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *ListEnrollmentLinksRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *ListEnrollmentLinksRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+// PendingLink is an enrollment link for a passkey of the owner's that nobody
+// used yet.
+type PendingLink struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The enrollment code's ID, which the audit log names the link by and
+	// CancelEnrollmentLink takes; it is not secret and cannot open the link.
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// The origin it works on.
+	TargetOrigin string                 `protobuf:"bytes,2,opt,name=target_origin,json=targetOrigin,proto3" json:"target_origin,omitempty"`
+	CreatedAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	// When it stops working.
+	ExpiresAt *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	// The Passkey.id of the owner's passkey that signed it, which may be removed
+	// since; empty on a link from before the core kept it.
+	SignedBy      string `protobuf:"bytes,5,opt,name=signed_by,json=signedBy,proto3" json:"signed_by,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PendingLink) Reset() {
+	*x = PendingLink{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PendingLink) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PendingLink) ProtoMessage() {}
+
+func (x *PendingLink) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PendingLink.ProtoReflect.Descriptor instead.
+func (*PendingLink) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *PendingLink) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PendingLink) GetTargetOrigin() string {
+	if x != nil {
+		return x.TargetOrigin
+	}
+	return ""
+}
+
+func (x *PendingLink) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *PendingLink) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
+func (x *PendingLink) GetSignedBy() string {
+	if x != nil {
+		return x.SignedBy
+	}
+	return ""
+}
+
+type ListEnrollmentLinksResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Links         []*PendingLink         `protobuf:"bytes,1,rep,name=links,proto3" json:"links,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListEnrollmentLinksResponse) Reset() {
+	*x = ListEnrollmentLinksResponse{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEnrollmentLinksResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEnrollmentLinksResponse) ProtoMessage() {}
+
+func (x *ListEnrollmentLinksResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEnrollmentLinksResponse.ProtoReflect.Descriptor instead.
+func (*ListEnrollmentLinksResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{83}
+}
+
+func (x *ListEnrollmentLinksResponse) GetLinks() []*PendingLink {
+	if x != nil {
+		return x.Links
+	}
+	return nil
+}
+
+type CancelEnrollmentLinkRequest struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	// A PendingLink.id.
+	LinkId        string `protobuf:"bytes,3,opt,name=link_id,json=linkId,proto3" json:"link_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelEnrollmentLinkRequest) Reset() {
+	*x = CancelEnrollmentLinkRequest{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[84]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelEnrollmentLinkRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelEnrollmentLinkRequest) ProtoMessage() {}
+
+func (x *CancelEnrollmentLinkRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[84]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelEnrollmentLinkRequest.ProtoReflect.Descriptor instead.
+func (*CancelEnrollmentLinkRequest) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{84}
+}
+
+func (x *CancelEnrollmentLinkRequest) GetOrigin() string {
+	if x != nil {
+		return x.Origin
+	}
+	return ""
+}
+
+func (x *CancelEnrollmentLinkRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+func (x *CancelEnrollmentLinkRequest) GetLinkId() string {
+	if x != nil {
+		return x.LinkId
+	}
+	return ""
+}
+
+type CancelEnrollmentLinkResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelEnrollmentLinkResponse) Reset() {
+	*x = CancelEnrollmentLinkResponse{}
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[85]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelEnrollmentLinkResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelEnrollmentLinkResponse) ProtoMessage() {}
+
+func (x *CancelEnrollmentLinkResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_identity_v1_auth_proto_msgTypes[85]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelEnrollmentLinkResponse.ProtoReflect.Descriptor instead.
+func (*CancelEnrollmentLinkResponse) Descriptor() ([]byte, []int) {
+	return file_openfief_identity_v1_auth_proto_rawDescGZIP(), []int{85}
+}
+
 var File_openfief_identity_v1_auth_proto protoreflect.FileDescriptor
 
 const file_openfief_identity_v1_auth_proto_rawDesc = "" +
@@ -5529,12 +6639,16 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"ceremonyId\x12'\n" +
 	"\x0fcredential_json\x18\x04 \x01(\tR\x0ecredentialJson\"U\n" +
 	"\x1aFinishPasskeyCheckResponse\x127\n" +
-	"\asession\x18\x01 \x01(\v2\x1d.openfief.identity.v1.SessionR\asession\"W\n" +
+	"\asession\x18\x01 \x01(\v2\x1d.openfief.identity.v1.SessionR\asession\"\x86\x01\n" +
 	"\x18SignOutEverywhereRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
-	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"F\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12-\n" +
+	"\x12withdraw_approvals\x18\x03 \x01(\bR\x11withdrawApprovals\"\xd8\x01\n" +
 	"\x19SignOutEverywhereResponse\x12)\n" +
-	"\x10revoked_sessions\x18\x01 \x01(\x03R\x0frevokedSessions\"s\n" +
+	"\x10revoked_sessions\x18\x01 \x01(\x03R\x0frevokedSessions\x12/\n" +
+	"\x13withdrawn_approvals\x18\x02 \x01(\x03R\x12withdrawnApprovals\x12'\n" +
+	"\x0fpending_invites\x18\x03 \x01(\x03R\x0ependingInvites\x126\n" +
+	"\ainvites\x18\x04 \x03(\v2\x1c.openfief.identity.v1.InviteR\ainvites\"s\n" +
 	"\n" +
 	"AuditActor\x128\n" +
 	"\x04kind\x18\x01 \x01(\x0e2$.openfief.identity.v1.AuditActorKindR\x04kind\x12\x0e\n" +
@@ -5680,7 +6794,86 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x14RevokePersonResponse\x12%\n" +
 	"\x0esessions_ended\x18\x01 \x01(\x05R\rsessionsEnded\x12+\n" +
 	"\x11passkeys_disabled\x18\x02 \x01(\x05R\x10passkeysDisabled\x12!\n" +
-	"\fgrants_ended\x18\x03 \x01(\x05R\vgrantsEnded*^\n" +
+	"\fgrants_ended\x18\x03 \x01(\x05R\vgrantsEnded\"\\\n" +
+	"\x1dBeginPasskeyEnrollmentRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"\x9f\x01\n" +
+	"\x1eBeginPasskeyEnrollmentResponse\x12\x1f\n" +
+	"\vceremony_id\x18\x01 \x01(\tR\n" +
+	"ceremonyId\x12!\n" +
+	"\foptions_json\x18\x02 \x01(\tR\voptionsJson\x129\n" +
+	"\n" +
+	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xb9\x01\n" +
+	"\x1cSignPasskeyEnrollmentRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1f\n" +
+	"\vceremony_id\x18\x03 \x01(\tR\n" +
+	"ceremonyId\x12'\n" +
+	"\x0fcredential_json\x18\x04 \x01(\tR\x0ecredentialJson\x12\x12\n" +
+	"\x04name\x18\x05 \x01(\tR\x04name\"\xc7\x01\n" +
+	"\x1dSignPasskeyEnrollmentResponse\x12\x1f\n" +
+	"\vceremony_id\x18\x01 \x01(\tR\n" +
+	"ceremonyId\x12!\n" +
+	"\foptions_json\x18\x02 \x01(\tR\voptionsJson\x129\n" +
+	"\n" +
+	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12\x13\n" +
+	"\x05rp_id\x18\x05 \x01(\tR\x04rpId\"\xa7\x01\n" +
+	"\x1eFinishPasskeyEnrollmentRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1f\n" +
+	"\vceremony_id\x18\x03 \x01(\tR\n" +
+	"ceremonyId\x12'\n" +
+	"\x0fcredential_json\x18\x04 \x01(\tR\x0ecredentialJson\"Z\n" +
+	"\x1fFinishPasskeyEnrollmentResponse\x127\n" +
+	"\apasskey\x18\x01 \x01(\v2\x1d.openfief.identity.v1.PasskeyR\apasskey\"^\n" +
+	"\rInvitedViewer\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x129\n" +
+	"\x06grants\x18\x02 \x03(\v2!.openfief.identity.v1.GrantTargetR\x06grants\"\xe8\x01\n" +
+	"\x1aBeginEnrollmentLinkRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12#\n" +
+	"\rtarget_origin\x18\x03 \x01(\tR\ftargetOrigin\x12+\n" +
+	"\x03ttl\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\x03ttl\x12;\n" +
+	"\x06viewer\x18\x05 \x01(\v2#.openfief.identity.v1.InvitedViewerR\x06viewer\"\x85\x02\n" +
+	"\x1bBeginEnrollmentLinkResponse\x12\x1f\n" +
+	"\vceremony_id\x18\x01 \x01(\tR\n" +
+	"ceremonyId\x12!\n" +
+	"\foptions_json\x18\x02 \x01(\tR\voptionsJson\x129\n" +
+	"\n" +
+	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12#\n" +
+	"\rtarget_origin\x18\x04 \x01(\tR\ftargetOrigin\x12B\n" +
+	"\x0flink_expires_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\rlinkExpiresAt\"\xa4\x01\n" +
+	"\x1bFinishEnrollmentLinkRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1f\n" +
+	"\vceremony_id\x18\x03 \x01(\tR\n" +
+	"ceremonyId\x12'\n" +
+	"\x0fcredential_json\x18\x04 \x01(\tR\x0ecredentialJson\"\x8c\x01\n" +
+	"\x1cFinishEnrollmentLinkResponse\x12\x10\n" +
+	"\x03url\x18\x01 \x01(\tR\x03url\x129\n" +
+	"\n" +
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x1f\n" +
+	"\vviewer_name\x18\x03 \x01(\tR\n" +
+	"viewerName\"Y\n" +
+	"\x1aListEnrollmentLinksRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"\xd5\x01\n" +
+	"\vPendingLink\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\rtarget_origin\x18\x02 \x01(\tR\ftargetOrigin\x129\n" +
+	"\n" +
+	"created_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"\n" +
+	"expires_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x1b\n" +
+	"\tsigned_by\x18\x05 \x01(\tR\bsignedBy\"V\n" +
+	"\x1bListEnrollmentLinksResponse\x127\n" +
+	"\x05links\x18\x01 \x03(\v2!.openfief.identity.v1.PendingLinkR\x05links\"s\n" +
+	"\x1bCancelEnrollmentLinkRequest\x12\x16\n" +
+	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
+	"\alink_id\x18\x03 \x01(\tR\x06linkId\"\x1e\n" +
+	"\x1cCancelEnrollmentLinkResponse*^\n" +
 	"\fSessionScope\x12\x1d\n" +
 	"\x19SESSION_SCOPE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12SESSION_SCOPE_READ\x10\x01\x12\x17\n" +
@@ -5708,7 +6901,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x17AUDIT_ACTOR_KIND_VIEWER\x10\x05\x12\x1d\n" +
 	"\x19AUDIT_ACTOR_KIND_OPERATOR\x10\x06\x12\x1a\n" +
 	"\x16AUDIT_ACTOR_KIND_ADMIN\x10\a\x12!\n" +
-	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b*\xbb\x0f\n" +
+	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b*\xfc\x11\n" +
 	"\vAuditAction\x12\x1c\n" +
 	"\x18AUDIT_ACTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14AUDIT_ACTION_SIGN_IN\x10\x01\x12\x19\n" +
@@ -5765,13 +6958,22 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1dAUDIT_ACTION_CONNECTOR_SYNCED\x10@\x12\x19\n" +
 	"\x15AUDIT_ACTION_MCP_CALL\x10A\x12\x1d\n" +
 	"\x19AUDIT_ACTION_THESIS_SAVED\x10B\x12\x1e\n" +
-	"\x1aAUDIT_ACTION_THESIS_EDITED\x10C*\x90\x01\n" +
+	"\x1aAUDIT_ACTION_THESIS_EDITED\x10C\x12#\n" +
+	"\x1fAUDIT_ACTION_APPROVAL_REQUESTED\x10D\x12\"\n" +
+	"\x1eAUDIT_ACTION_APPROVAL_APPROVED\x10E\x12 \n" +
+	"\x1cAUDIT_ACTION_APPROVAL_DENIED\x10F\x12\x1e\n" +
+	"\x1aAUDIT_ACTION_APPROVAL_USED\x10G\x12!\n" +
+	"\x1dAUDIT_ACTION_APPROVAL_EXPIRED\x10H\x12$\n" +
+	" AUDIT_ACTION_APPROVAL_SUPERSEDED\x10I\x12#\n" +
+	"\x1fAUDIT_ACTION_APPROVAL_WITHDRAWN\x10J\x12!\n" +
+	"\x1dAUDIT_ACTION_APPROVAL_REFUSED\x10K\x12#\n" +
+	"\x1fAUDIT_ACTION_APPROVAL_NOT_TAKEN\x10L*\x90\x01\n" +
 	"\fAuditOutcome\x12\x1d\n" +
 	"\x19AUDIT_OUTCOME_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +
 	"\x15AUDIT_OUTCOME_REFUSED\x10\x02\x12\x18\n" +
 	"\x14AUDIT_OUTCOME_FAILED\x10\x03\x12\x16\n" +
-	"\x12AUDIT_OUTCOME_SENT\x10\x04*\xef\x06\n" +
+	"\x12AUDIT_OUTCOME_SENT\x10\x04*\x8c\a\n" +
 	"\fAuditRefKind\x12\x1e\n" +
 	"\x1aAUDIT_REF_KIND_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16AUDIT_REF_KIND_SESSION\x10\x01\x12\x1a\n" +
@@ -5801,7 +7003,8 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x19AUDIT_REF_KIND_SYNC_COUNT\x10(\x12\x1b\n" +
 	"\x17AUDIT_REF_KIND_MCP_TOOL\x10)\x12\x19\n" +
 	"\x15AUDIT_REF_KIND_THESIS\x10*\x12!\n" +
-	"\x1dAUDIT_REF_KIND_THESIS_VERSION\x10+*\x99\x01\n" +
+	"\x1dAUDIT_REF_KIND_THESIS_VERSION\x10+\x12\x1b\n" +
+	"\x17AUDIT_REF_KIND_APPROVAL\x10,*\x99\x01\n" +
 	"\x0fGrantHolderKind\x12!\n" +
 	"\x1dGRANT_HOLDER_KIND_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18GRANT_HOLDER_KIND_PERSON\x10\x01\x12\"\n" +
@@ -5811,7 +7014,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1dGRANT_TARGET_KIND_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19GRANT_TARGET_KIND_ACCOUNT\x10\x01\x12\x1c\n" +
 	"\x18GRANT_TARGET_KIND_SLEEVE\x10\x02\x12\x1f\n" +
-	"\x1bGRANT_TARGET_KIND_HOUSEHOLD\x10\x032\xd2\x17\n" +
+	"\x1bGRANT_TARGET_KIND_HOUSEHOLD\x10\x032\xda\x1e\n" +
 	"\vAuthService\x12n\n" +
 	"\x0fGetLoginMethods\x12,.openfief.identity.v1.GetLoginMethodsRequest\x1a-.openfief.identity.v1.GetLoginMethodsResponse\x12t\n" +
 	"\x11BeginRegistration\x12..openfief.identity.v1.BeginRegistrationRequest\x1a/.openfief.identity.v1.BeginRegistrationResponse\x12w\n" +
@@ -5843,7 +7046,14 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\fCancelInvite\x12).openfief.identity.v1.CancelInviteRequest\x1a*.openfief.identity.v1.CancelInviteResponse\x12_\n" +
 	"\n" +
 	"ListPeople\x12'.openfief.identity.v1.ListPeopleRequest\x1a(.openfief.identity.v1.ListPeopleResponse\x12e\n" +
-	"\fRevokePerson\x12).openfief.identity.v1.RevokePersonRequest\x1a*.openfief.identity.v1.RevokePersonResponseB\xe1\x01\n" +
+	"\fRevokePerson\x12).openfief.identity.v1.RevokePersonRequest\x1a*.openfief.identity.v1.RevokePersonResponse\x12\x83\x01\n" +
+	"\x16BeginPasskeyEnrollment\x123.openfief.identity.v1.BeginPasskeyEnrollmentRequest\x1a4.openfief.identity.v1.BeginPasskeyEnrollmentResponse\x12\x80\x01\n" +
+	"\x15SignPasskeyEnrollment\x122.openfief.identity.v1.SignPasskeyEnrollmentRequest\x1a3.openfief.identity.v1.SignPasskeyEnrollmentResponse\x12\x86\x01\n" +
+	"\x17FinishPasskeyEnrollment\x124.openfief.identity.v1.FinishPasskeyEnrollmentRequest\x1a5.openfief.identity.v1.FinishPasskeyEnrollmentResponse\x12z\n" +
+	"\x13BeginEnrollmentLink\x120.openfief.identity.v1.BeginEnrollmentLinkRequest\x1a1.openfief.identity.v1.BeginEnrollmentLinkResponse\x12}\n" +
+	"\x14FinishEnrollmentLink\x121.openfief.identity.v1.FinishEnrollmentLinkRequest\x1a2.openfief.identity.v1.FinishEnrollmentLinkResponse\x12z\n" +
+	"\x13ListEnrollmentLinks\x120.openfief.identity.v1.ListEnrollmentLinksRequest\x1a1.openfief.identity.v1.ListEnrollmentLinksResponse\x12}\n" +
+	"\x14CancelEnrollmentLink\x121.openfief.identity.v1.CancelEnrollmentLinkRequest\x1a2.openfief.identity.v1.CancelEnrollmentLinkResponseB\xe1\x01\n" +
 	"\x18com.openfief.identity.v1B\tAuthProtoP\x01ZHgithub.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1;identityv1\xa2\x02\x03OIX\xaa\x02\x14Openfief.Identity.V1\xca\x02\x14Openfief\\Identity\\V1\xe2\x02 Openfief\\Identity\\V1\\GPBMetadata\xea\x02\x16Openfief::Identity::V1b\x06proto3"
 
 var (
@@ -5859,232 +7069,275 @@ func file_openfief_identity_v1_auth_proto_rawDescGZIP() []byte {
 }
 
 var file_openfief_identity_v1_auth_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
-var file_openfief_identity_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 70)
+var file_openfief_identity_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 86)
 var file_openfief_identity_v1_auth_proto_goTypes = []any{
-	(SessionScope)(0),                    // 0: openfief.identity.v1.SessionScope
-	(Authenticator)(0),                   // 1: openfief.identity.v1.Authenticator
-	(PersonKind)(0),                      // 2: openfief.identity.v1.PersonKind
-	(ScriptTokenStatus)(0),               // 3: openfief.identity.v1.ScriptTokenStatus
-	(AuditActorKind)(0),                  // 4: openfief.identity.v1.AuditActorKind
-	(AuditAction)(0),                     // 5: openfief.identity.v1.AuditAction
-	(AuditOutcome)(0),                    // 6: openfief.identity.v1.AuditOutcome
-	(AuditRefKind)(0),                    // 7: openfief.identity.v1.AuditRefKind
-	(GrantHolderKind)(0),                 // 8: openfief.identity.v1.GrantHolderKind
-	(GrantTargetKind)(0),                 // 9: openfief.identity.v1.GrantTargetKind
-	(*Session)(nil),                      // 10: openfief.identity.v1.Session
-	(*PasskeyCheckRequired)(nil),         // 11: openfief.identity.v1.PasskeyCheckRequired
-	(*Owner)(nil),                        // 12: openfief.identity.v1.Owner
-	(*Person)(nil),                       // 13: openfief.identity.v1.Person
-	(*Passkey)(nil),                      // 14: openfief.identity.v1.Passkey
-	(*ScriptToken)(nil),                  // 15: openfief.identity.v1.ScriptToken
-	(*GetLoginMethodsRequest)(nil),       // 16: openfief.identity.v1.GetLoginMethodsRequest
-	(*GetLoginMethodsResponse)(nil),      // 17: openfief.identity.v1.GetLoginMethodsResponse
-	(*BeginRegistrationRequest)(nil),     // 18: openfief.identity.v1.BeginRegistrationRequest
-	(*BeginRegistrationResponse)(nil),    // 19: openfief.identity.v1.BeginRegistrationResponse
-	(*FinishRegistrationRequest)(nil),    // 20: openfief.identity.v1.FinishRegistrationRequest
-	(*FinishRegistrationResponse)(nil),   // 21: openfief.identity.v1.FinishRegistrationResponse
-	(*BeginLoginRequest)(nil),            // 22: openfief.identity.v1.BeginLoginRequest
-	(*BeginLoginResponse)(nil),           // 23: openfief.identity.v1.BeginLoginResponse
-	(*FinishLoginRequest)(nil),           // 24: openfief.identity.v1.FinishLoginRequest
-	(*FinishLoginResponse)(nil),          // 25: openfief.identity.v1.FinishLoginResponse
-	(*CreateDemoSessionRequest)(nil),     // 26: openfief.identity.v1.CreateDemoSessionRequest
-	(*CreateDemoSessionResponse)(nil),    // 27: openfief.identity.v1.CreateDemoSessionResponse
-	(*LogoutRequest)(nil),                // 28: openfief.identity.v1.LogoutRequest
-	(*LogoutResponse)(nil),               // 29: openfief.identity.v1.LogoutResponse
-	(*WhoAmIRequest)(nil),                // 30: openfief.identity.v1.WhoAmIRequest
-	(*WhoAmIResponse)(nil),               // 31: openfief.identity.v1.WhoAmIResponse
-	(*ListPasskeysRequest)(nil),          // 32: openfief.identity.v1.ListPasskeysRequest
-	(*ListPasskeysResponse)(nil),         // 33: openfief.identity.v1.ListPasskeysResponse
-	(*RemovePasskeyRequest)(nil),         // 34: openfief.identity.v1.RemovePasskeyRequest
-	(*RemovePasskeyResponse)(nil),        // 35: openfief.identity.v1.RemovePasskeyResponse
-	(*CreateScriptTokenRequest)(nil),     // 36: openfief.identity.v1.CreateScriptTokenRequest
-	(*CreateScriptTokenResponse)(nil),    // 37: openfief.identity.v1.CreateScriptTokenResponse
-	(*ListScriptTokensRequest)(nil),      // 38: openfief.identity.v1.ListScriptTokensRequest
-	(*ListScriptTokensResponse)(nil),     // 39: openfief.identity.v1.ListScriptTokensResponse
-	(*RevokeScriptTokenRequest)(nil),     // 40: openfief.identity.v1.RevokeScriptTokenRequest
-	(*RevokeScriptTokenResponse)(nil),    // 41: openfief.identity.v1.RevokeScriptTokenResponse
-	(*CreateEnrollmentLinkRequest)(nil),  // 42: openfief.identity.v1.CreateEnrollmentLinkRequest
-	(*CreateEnrollmentLinkResponse)(nil), // 43: openfief.identity.v1.CreateEnrollmentLinkResponse
-	(*BeginPasskeyCheckRequest)(nil),     // 44: openfief.identity.v1.BeginPasskeyCheckRequest
-	(*BeginPasskeyCheckResponse)(nil),    // 45: openfief.identity.v1.BeginPasskeyCheckResponse
-	(*FinishPasskeyCheckRequest)(nil),    // 46: openfief.identity.v1.FinishPasskeyCheckRequest
-	(*FinishPasskeyCheckResponse)(nil),   // 47: openfief.identity.v1.FinishPasskeyCheckResponse
-	(*SignOutEverywhereRequest)(nil),     // 48: openfief.identity.v1.SignOutEverywhereRequest
-	(*SignOutEverywhereResponse)(nil),    // 49: openfief.identity.v1.SignOutEverywhereResponse
-	(*AuditActor)(nil),                   // 50: openfief.identity.v1.AuditActor
-	(*AuditRef)(nil),                     // 51: openfief.identity.v1.AuditRef
-	(*AuditEntry)(nil),                   // 52: openfief.identity.v1.AuditEntry
-	(*ListAuditEntriesRequest)(nil),      // 53: openfief.identity.v1.ListAuditEntriesRequest
-	(*ListAuditEntriesResponse)(nil),     // 54: openfief.identity.v1.ListAuditEntriesResponse
-	(*Grant)(nil),                        // 55: openfief.identity.v1.Grant
-	(*GrantTarget)(nil),                  // 56: openfief.identity.v1.GrantTarget
-	(*CreateGrantRequest)(nil),           // 57: openfief.identity.v1.CreateGrantRequest
-	(*CreateGrantResponse)(nil),          // 58: openfief.identity.v1.CreateGrantResponse
-	(*RevokeGrantRequest)(nil),           // 59: openfief.identity.v1.RevokeGrantRequest
-	(*RevokeGrantResponse)(nil),          // 60: openfief.identity.v1.RevokeGrantResponse
-	(*ListGrantsRequest)(nil),            // 61: openfief.identity.v1.ListGrantsRequest
-	(*ListGrantsResponse)(nil),           // 62: openfief.identity.v1.ListGrantsResponse
-	(*UpdateGrantsRequest)(nil),          // 63: openfief.identity.v1.UpdateGrantsRequest
-	(*UpdateGrantsResponse)(nil),         // 64: openfief.identity.v1.UpdateGrantsResponse
-	(*ListViewPluginsRequest)(nil),       // 65: openfief.identity.v1.ListViewPluginsRequest
-	(*ViewPlugin)(nil),                   // 66: openfief.identity.v1.ViewPlugin
-	(*ListViewPluginsResponse)(nil),      // 67: openfief.identity.v1.ListViewPluginsResponse
-	(*InviteViewerRequest)(nil),          // 68: openfief.identity.v1.InviteViewerRequest
-	(*InviteViewerResponse)(nil),         // 69: openfief.identity.v1.InviteViewerResponse
-	(*ListInvitesRequest)(nil),           // 70: openfief.identity.v1.ListInvitesRequest
-	(*Invite)(nil),                       // 71: openfief.identity.v1.Invite
-	(*ListInvitesResponse)(nil),          // 72: openfief.identity.v1.ListInvitesResponse
-	(*CancelInviteRequest)(nil),          // 73: openfief.identity.v1.CancelInviteRequest
-	(*CancelInviteResponse)(nil),         // 74: openfief.identity.v1.CancelInviteResponse
-	(*ListPeopleRequest)(nil),            // 75: openfief.identity.v1.ListPeopleRequest
-	(*PersonAccess)(nil),                 // 76: openfief.identity.v1.PersonAccess
-	(*ListPeopleResponse)(nil),           // 77: openfief.identity.v1.ListPeopleResponse
-	(*RevokePersonRequest)(nil),          // 78: openfief.identity.v1.RevokePersonRequest
-	(*RevokePersonResponse)(nil),         // 79: openfief.identity.v1.RevokePersonResponse
-	(*timestamppb.Timestamp)(nil),        // 80: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),          // 81: google.protobuf.Duration
+	(SessionScope)(0),                       // 0: openfief.identity.v1.SessionScope
+	(Authenticator)(0),                      // 1: openfief.identity.v1.Authenticator
+	(PersonKind)(0),                         // 2: openfief.identity.v1.PersonKind
+	(ScriptTokenStatus)(0),                  // 3: openfief.identity.v1.ScriptTokenStatus
+	(AuditActorKind)(0),                     // 4: openfief.identity.v1.AuditActorKind
+	(AuditAction)(0),                        // 5: openfief.identity.v1.AuditAction
+	(AuditOutcome)(0),                       // 6: openfief.identity.v1.AuditOutcome
+	(AuditRefKind)(0),                       // 7: openfief.identity.v1.AuditRefKind
+	(GrantHolderKind)(0),                    // 8: openfief.identity.v1.GrantHolderKind
+	(GrantTargetKind)(0),                    // 9: openfief.identity.v1.GrantTargetKind
+	(*Session)(nil),                         // 10: openfief.identity.v1.Session
+	(*PasskeyCheckRequired)(nil),            // 11: openfief.identity.v1.PasskeyCheckRequired
+	(*Owner)(nil),                           // 12: openfief.identity.v1.Owner
+	(*Person)(nil),                          // 13: openfief.identity.v1.Person
+	(*Passkey)(nil),                         // 14: openfief.identity.v1.Passkey
+	(*ScriptToken)(nil),                     // 15: openfief.identity.v1.ScriptToken
+	(*GetLoginMethodsRequest)(nil),          // 16: openfief.identity.v1.GetLoginMethodsRequest
+	(*GetLoginMethodsResponse)(nil),         // 17: openfief.identity.v1.GetLoginMethodsResponse
+	(*BeginRegistrationRequest)(nil),        // 18: openfief.identity.v1.BeginRegistrationRequest
+	(*BeginRegistrationResponse)(nil),       // 19: openfief.identity.v1.BeginRegistrationResponse
+	(*FinishRegistrationRequest)(nil),       // 20: openfief.identity.v1.FinishRegistrationRequest
+	(*FinishRegistrationResponse)(nil),      // 21: openfief.identity.v1.FinishRegistrationResponse
+	(*BeginLoginRequest)(nil),               // 22: openfief.identity.v1.BeginLoginRequest
+	(*BeginLoginResponse)(nil),              // 23: openfief.identity.v1.BeginLoginResponse
+	(*FinishLoginRequest)(nil),              // 24: openfief.identity.v1.FinishLoginRequest
+	(*FinishLoginResponse)(nil),             // 25: openfief.identity.v1.FinishLoginResponse
+	(*CreateDemoSessionRequest)(nil),        // 26: openfief.identity.v1.CreateDemoSessionRequest
+	(*CreateDemoSessionResponse)(nil),       // 27: openfief.identity.v1.CreateDemoSessionResponse
+	(*LogoutRequest)(nil),                   // 28: openfief.identity.v1.LogoutRequest
+	(*LogoutResponse)(nil),                  // 29: openfief.identity.v1.LogoutResponse
+	(*WhoAmIRequest)(nil),                   // 30: openfief.identity.v1.WhoAmIRequest
+	(*WhoAmIResponse)(nil),                  // 31: openfief.identity.v1.WhoAmIResponse
+	(*ListPasskeysRequest)(nil),             // 32: openfief.identity.v1.ListPasskeysRequest
+	(*ListPasskeysResponse)(nil),            // 33: openfief.identity.v1.ListPasskeysResponse
+	(*RemovePasskeyRequest)(nil),            // 34: openfief.identity.v1.RemovePasskeyRequest
+	(*RemovePasskeyResponse)(nil),           // 35: openfief.identity.v1.RemovePasskeyResponse
+	(*CreateScriptTokenRequest)(nil),        // 36: openfief.identity.v1.CreateScriptTokenRequest
+	(*CreateScriptTokenResponse)(nil),       // 37: openfief.identity.v1.CreateScriptTokenResponse
+	(*ListScriptTokensRequest)(nil),         // 38: openfief.identity.v1.ListScriptTokensRequest
+	(*ListScriptTokensResponse)(nil),        // 39: openfief.identity.v1.ListScriptTokensResponse
+	(*RevokeScriptTokenRequest)(nil),        // 40: openfief.identity.v1.RevokeScriptTokenRequest
+	(*RevokeScriptTokenResponse)(nil),       // 41: openfief.identity.v1.RevokeScriptTokenResponse
+	(*CreateEnrollmentLinkRequest)(nil),     // 42: openfief.identity.v1.CreateEnrollmentLinkRequest
+	(*CreateEnrollmentLinkResponse)(nil),    // 43: openfief.identity.v1.CreateEnrollmentLinkResponse
+	(*BeginPasskeyCheckRequest)(nil),        // 44: openfief.identity.v1.BeginPasskeyCheckRequest
+	(*BeginPasskeyCheckResponse)(nil),       // 45: openfief.identity.v1.BeginPasskeyCheckResponse
+	(*FinishPasskeyCheckRequest)(nil),       // 46: openfief.identity.v1.FinishPasskeyCheckRequest
+	(*FinishPasskeyCheckResponse)(nil),      // 47: openfief.identity.v1.FinishPasskeyCheckResponse
+	(*SignOutEverywhereRequest)(nil),        // 48: openfief.identity.v1.SignOutEverywhereRequest
+	(*SignOutEverywhereResponse)(nil),       // 49: openfief.identity.v1.SignOutEverywhereResponse
+	(*AuditActor)(nil),                      // 50: openfief.identity.v1.AuditActor
+	(*AuditRef)(nil),                        // 51: openfief.identity.v1.AuditRef
+	(*AuditEntry)(nil),                      // 52: openfief.identity.v1.AuditEntry
+	(*ListAuditEntriesRequest)(nil),         // 53: openfief.identity.v1.ListAuditEntriesRequest
+	(*ListAuditEntriesResponse)(nil),        // 54: openfief.identity.v1.ListAuditEntriesResponse
+	(*Grant)(nil),                           // 55: openfief.identity.v1.Grant
+	(*GrantTarget)(nil),                     // 56: openfief.identity.v1.GrantTarget
+	(*CreateGrantRequest)(nil),              // 57: openfief.identity.v1.CreateGrantRequest
+	(*CreateGrantResponse)(nil),             // 58: openfief.identity.v1.CreateGrantResponse
+	(*RevokeGrantRequest)(nil),              // 59: openfief.identity.v1.RevokeGrantRequest
+	(*RevokeGrantResponse)(nil),             // 60: openfief.identity.v1.RevokeGrantResponse
+	(*ListGrantsRequest)(nil),               // 61: openfief.identity.v1.ListGrantsRequest
+	(*ListGrantsResponse)(nil),              // 62: openfief.identity.v1.ListGrantsResponse
+	(*UpdateGrantsRequest)(nil),             // 63: openfief.identity.v1.UpdateGrantsRequest
+	(*UpdateGrantsResponse)(nil),            // 64: openfief.identity.v1.UpdateGrantsResponse
+	(*ListViewPluginsRequest)(nil),          // 65: openfief.identity.v1.ListViewPluginsRequest
+	(*ViewPlugin)(nil),                      // 66: openfief.identity.v1.ViewPlugin
+	(*ListViewPluginsResponse)(nil),         // 67: openfief.identity.v1.ListViewPluginsResponse
+	(*InviteViewerRequest)(nil),             // 68: openfief.identity.v1.InviteViewerRequest
+	(*InviteViewerResponse)(nil),            // 69: openfief.identity.v1.InviteViewerResponse
+	(*ListInvitesRequest)(nil),              // 70: openfief.identity.v1.ListInvitesRequest
+	(*Invite)(nil),                          // 71: openfief.identity.v1.Invite
+	(*ListInvitesResponse)(nil),             // 72: openfief.identity.v1.ListInvitesResponse
+	(*CancelInviteRequest)(nil),             // 73: openfief.identity.v1.CancelInviteRequest
+	(*CancelInviteResponse)(nil),            // 74: openfief.identity.v1.CancelInviteResponse
+	(*ListPeopleRequest)(nil),               // 75: openfief.identity.v1.ListPeopleRequest
+	(*PersonAccess)(nil),                    // 76: openfief.identity.v1.PersonAccess
+	(*ListPeopleResponse)(nil),              // 77: openfief.identity.v1.ListPeopleResponse
+	(*RevokePersonRequest)(nil),             // 78: openfief.identity.v1.RevokePersonRequest
+	(*RevokePersonResponse)(nil),            // 79: openfief.identity.v1.RevokePersonResponse
+	(*BeginPasskeyEnrollmentRequest)(nil),   // 80: openfief.identity.v1.BeginPasskeyEnrollmentRequest
+	(*BeginPasskeyEnrollmentResponse)(nil),  // 81: openfief.identity.v1.BeginPasskeyEnrollmentResponse
+	(*SignPasskeyEnrollmentRequest)(nil),    // 82: openfief.identity.v1.SignPasskeyEnrollmentRequest
+	(*SignPasskeyEnrollmentResponse)(nil),   // 83: openfief.identity.v1.SignPasskeyEnrollmentResponse
+	(*FinishPasskeyEnrollmentRequest)(nil),  // 84: openfief.identity.v1.FinishPasskeyEnrollmentRequest
+	(*FinishPasskeyEnrollmentResponse)(nil), // 85: openfief.identity.v1.FinishPasskeyEnrollmentResponse
+	(*InvitedViewer)(nil),                   // 86: openfief.identity.v1.InvitedViewer
+	(*BeginEnrollmentLinkRequest)(nil),      // 87: openfief.identity.v1.BeginEnrollmentLinkRequest
+	(*BeginEnrollmentLinkResponse)(nil),     // 88: openfief.identity.v1.BeginEnrollmentLinkResponse
+	(*FinishEnrollmentLinkRequest)(nil),     // 89: openfief.identity.v1.FinishEnrollmentLinkRequest
+	(*FinishEnrollmentLinkResponse)(nil),    // 90: openfief.identity.v1.FinishEnrollmentLinkResponse
+	(*ListEnrollmentLinksRequest)(nil),      // 91: openfief.identity.v1.ListEnrollmentLinksRequest
+	(*PendingLink)(nil),                     // 92: openfief.identity.v1.PendingLink
+	(*ListEnrollmentLinksResponse)(nil),     // 93: openfief.identity.v1.ListEnrollmentLinksResponse
+	(*CancelEnrollmentLinkRequest)(nil),     // 94: openfief.identity.v1.CancelEnrollmentLinkRequest
+	(*CancelEnrollmentLinkResponse)(nil),    // 95: openfief.identity.v1.CancelEnrollmentLinkResponse
+	(*timestamppb.Timestamp)(nil),           // 96: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),             // 97: google.protobuf.Duration
 }
 var file_openfief_identity_v1_auth_proto_depIdxs = []int32{
 	0,   // 0: openfief.identity.v1.Session.scope:type_name -> openfief.identity.v1.SessionScope
 	1,   // 1: openfief.identity.v1.Session.authenticator:type_name -> openfief.identity.v1.Authenticator
-	80,  // 2: openfief.identity.v1.Session.created_at:type_name -> google.protobuf.Timestamp
-	80,  // 3: openfief.identity.v1.Session.last_seen_at:type_name -> google.protobuf.Timestamp
-	80,  // 4: openfief.identity.v1.Session.idle_expires_at:type_name -> google.protobuf.Timestamp
-	80,  // 5: openfief.identity.v1.Session.expires_at:type_name -> google.protobuf.Timestamp
-	80,  // 6: openfief.identity.v1.Session.passkey_checked_at:type_name -> google.protobuf.Timestamp
-	81,  // 7: openfief.identity.v1.PasskeyCheckRequired.window:type_name -> google.protobuf.Duration
-	80,  // 8: openfief.identity.v1.Owner.created_at:type_name -> google.protobuf.Timestamp
+	96,  // 2: openfief.identity.v1.Session.created_at:type_name -> google.protobuf.Timestamp
+	96,  // 3: openfief.identity.v1.Session.last_seen_at:type_name -> google.protobuf.Timestamp
+	96,  // 4: openfief.identity.v1.Session.idle_expires_at:type_name -> google.protobuf.Timestamp
+	96,  // 5: openfief.identity.v1.Session.expires_at:type_name -> google.protobuf.Timestamp
+	96,  // 6: openfief.identity.v1.Session.passkey_checked_at:type_name -> google.protobuf.Timestamp
+	97,  // 7: openfief.identity.v1.PasskeyCheckRequired.window:type_name -> google.protobuf.Duration
+	96,  // 8: openfief.identity.v1.Owner.created_at:type_name -> google.protobuf.Timestamp
 	2,   // 9: openfief.identity.v1.Person.kind:type_name -> openfief.identity.v1.PersonKind
-	80,  // 10: openfief.identity.v1.Person.created_at:type_name -> google.protobuf.Timestamp
-	80,  // 11: openfief.identity.v1.Person.revoked_at:type_name -> google.protobuf.Timestamp
-	80,  // 12: openfief.identity.v1.Passkey.created_at:type_name -> google.protobuf.Timestamp
-	80,  // 13: openfief.identity.v1.Passkey.last_used_at:type_name -> google.protobuf.Timestamp
-	80,  // 14: openfief.identity.v1.ScriptToken.created_at:type_name -> google.protobuf.Timestamp
-	80,  // 15: openfief.identity.v1.ScriptToken.expires_at:type_name -> google.protobuf.Timestamp
-	80,  // 16: openfief.identity.v1.ScriptToken.revoked_at:type_name -> google.protobuf.Timestamp
+	96,  // 10: openfief.identity.v1.Person.created_at:type_name -> google.protobuf.Timestamp
+	96,  // 11: openfief.identity.v1.Person.revoked_at:type_name -> google.protobuf.Timestamp
+	96,  // 12: openfief.identity.v1.Passkey.created_at:type_name -> google.protobuf.Timestamp
+	96,  // 13: openfief.identity.v1.Passkey.last_used_at:type_name -> google.protobuf.Timestamp
+	96,  // 14: openfief.identity.v1.ScriptToken.created_at:type_name -> google.protobuf.Timestamp
+	96,  // 15: openfief.identity.v1.ScriptToken.expires_at:type_name -> google.protobuf.Timestamp
+	96,  // 16: openfief.identity.v1.ScriptToken.revoked_at:type_name -> google.protobuf.Timestamp
 	3,   // 17: openfief.identity.v1.ScriptToken.status:type_name -> openfief.identity.v1.ScriptTokenStatus
 	55,  // 18: openfief.identity.v1.ScriptToken.grants:type_name -> openfief.identity.v1.Grant
-	80,  // 19: openfief.identity.v1.BeginRegistrationResponse.expires_at:type_name -> google.protobuf.Timestamp
+	96,  // 19: openfief.identity.v1.BeginRegistrationResponse.expires_at:type_name -> google.protobuf.Timestamp
 	14,  // 20: openfief.identity.v1.FinishRegistrationResponse.passkey:type_name -> openfief.identity.v1.Passkey
 	10,  // 21: openfief.identity.v1.FinishRegistrationResponse.session:type_name -> openfief.identity.v1.Session
-	80,  // 22: openfief.identity.v1.BeginLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	96,  // 22: openfief.identity.v1.BeginLoginResponse.expires_at:type_name -> google.protobuf.Timestamp
 	10,  // 23: openfief.identity.v1.FinishLoginResponse.session:type_name -> openfief.identity.v1.Session
 	10,  // 24: openfief.identity.v1.CreateDemoSessionResponse.session:type_name -> openfief.identity.v1.Session
 	12,  // 25: openfief.identity.v1.WhoAmIResponse.owner:type_name -> openfief.identity.v1.Owner
 	10,  // 26: openfief.identity.v1.WhoAmIResponse.session:type_name -> openfief.identity.v1.Session
 	13,  // 27: openfief.identity.v1.WhoAmIResponse.person:type_name -> openfief.identity.v1.Person
 	14,  // 28: openfief.identity.v1.ListPasskeysResponse.passkeys:type_name -> openfief.identity.v1.Passkey
-	81,  // 29: openfief.identity.v1.CreateScriptTokenRequest.ttl:type_name -> google.protobuf.Duration
+	97,  // 29: openfief.identity.v1.CreateScriptTokenRequest.ttl:type_name -> google.protobuf.Duration
 	56,  // 30: openfief.identity.v1.CreateScriptTokenRequest.grants:type_name -> openfief.identity.v1.GrantTarget
 	15,  // 31: openfief.identity.v1.CreateScriptTokenResponse.token:type_name -> openfief.identity.v1.ScriptToken
 	15,  // 32: openfief.identity.v1.ListScriptTokensResponse.tokens:type_name -> openfief.identity.v1.ScriptToken
-	81,  // 33: openfief.identity.v1.CreateEnrollmentLinkRequest.ttl:type_name -> google.protobuf.Duration
-	80,  // 34: openfief.identity.v1.CreateEnrollmentLinkResponse.expires_at:type_name -> google.protobuf.Timestamp
-	80,  // 35: openfief.identity.v1.BeginPasskeyCheckResponse.expires_at:type_name -> google.protobuf.Timestamp
+	97,  // 33: openfief.identity.v1.CreateEnrollmentLinkRequest.ttl:type_name -> google.protobuf.Duration
+	96,  // 34: openfief.identity.v1.CreateEnrollmentLinkResponse.expires_at:type_name -> google.protobuf.Timestamp
+	96,  // 35: openfief.identity.v1.BeginPasskeyCheckResponse.expires_at:type_name -> google.protobuf.Timestamp
 	10,  // 36: openfief.identity.v1.FinishPasskeyCheckResponse.session:type_name -> openfief.identity.v1.Session
-	4,   // 37: openfief.identity.v1.AuditActor.kind:type_name -> openfief.identity.v1.AuditActorKind
-	7,   // 38: openfief.identity.v1.AuditRef.kind:type_name -> openfief.identity.v1.AuditRefKind
-	80,  // 39: openfief.identity.v1.AuditEntry.at:type_name -> google.protobuf.Timestamp
-	50,  // 40: openfief.identity.v1.AuditEntry.actor:type_name -> openfief.identity.v1.AuditActor
-	5,   // 41: openfief.identity.v1.AuditEntry.action:type_name -> openfief.identity.v1.AuditAction
-	6,   // 42: openfief.identity.v1.AuditEntry.outcome:type_name -> openfief.identity.v1.AuditOutcome
-	51,  // 43: openfief.identity.v1.AuditEntry.refs:type_name -> openfief.identity.v1.AuditRef
-	4,   // 44: openfief.identity.v1.ListAuditEntriesRequest.actor_kind:type_name -> openfief.identity.v1.AuditActorKind
-	5,   // 45: openfief.identity.v1.ListAuditEntriesRequest.action:type_name -> openfief.identity.v1.AuditAction
-	80,  // 46: openfief.identity.v1.ListAuditEntriesRequest.from:type_name -> google.protobuf.Timestamp
-	80,  // 47: openfief.identity.v1.ListAuditEntriesRequest.to:type_name -> google.protobuf.Timestamp
-	6,   // 48: openfief.identity.v1.ListAuditEntriesRequest.outcome:type_name -> openfief.identity.v1.AuditOutcome
-	5,   // 49: openfief.identity.v1.ListAuditEntriesRequest.actions:type_name -> openfief.identity.v1.AuditAction
-	52,  // 50: openfief.identity.v1.ListAuditEntriesResponse.entries:type_name -> openfief.identity.v1.AuditEntry
-	8,   // 51: openfief.identity.v1.Grant.holder_kind:type_name -> openfief.identity.v1.GrantHolderKind
-	9,   // 52: openfief.identity.v1.Grant.target_kind:type_name -> openfief.identity.v1.GrantTargetKind
-	80,  // 53: openfief.identity.v1.Grant.created_at:type_name -> google.protobuf.Timestamp
-	80,  // 54: openfief.identity.v1.Grant.revoked_at:type_name -> google.protobuf.Timestamp
-	9,   // 55: openfief.identity.v1.GrantTarget.kind:type_name -> openfief.identity.v1.GrantTargetKind
-	8,   // 56: openfief.identity.v1.CreateGrantRequest.holder_kind:type_name -> openfief.identity.v1.GrantHolderKind
-	9,   // 57: openfief.identity.v1.CreateGrantRequest.target_kind:type_name -> openfief.identity.v1.GrantTargetKind
-	55,  // 58: openfief.identity.v1.CreateGrantResponse.grant:type_name -> openfief.identity.v1.Grant
-	8,   // 59: openfief.identity.v1.RevokeGrantRequest.holder_kind:type_name -> openfief.identity.v1.GrantHolderKind
-	9,   // 60: openfief.identity.v1.RevokeGrantRequest.target_kind:type_name -> openfief.identity.v1.GrantTargetKind
-	8,   // 61: openfief.identity.v1.ListGrantsRequest.holder_kind:type_name -> openfief.identity.v1.GrantHolderKind
-	55,  // 62: openfief.identity.v1.ListGrantsResponse.grants:type_name -> openfief.identity.v1.Grant
-	8,   // 63: openfief.identity.v1.UpdateGrantsRequest.holder_kind:type_name -> openfief.identity.v1.GrantHolderKind
-	56,  // 64: openfief.identity.v1.UpdateGrantsRequest.add:type_name -> openfief.identity.v1.GrantTarget
-	56,  // 65: openfief.identity.v1.UpdateGrantsRequest.remove:type_name -> openfief.identity.v1.GrantTarget
-	55,  // 66: openfief.identity.v1.UpdateGrantsResponse.grants:type_name -> openfief.identity.v1.Grant
-	55,  // 67: openfief.identity.v1.ViewPlugin.grants:type_name -> openfief.identity.v1.Grant
-	66,  // 68: openfief.identity.v1.ListViewPluginsResponse.plugins:type_name -> openfief.identity.v1.ViewPlugin
-	56,  // 69: openfief.identity.v1.InviteViewerRequest.grants:type_name -> openfief.identity.v1.GrantTarget
-	81,  // 70: openfief.identity.v1.InviteViewerRequest.ttl:type_name -> google.protobuf.Duration
-	80,  // 71: openfief.identity.v1.InviteViewerResponse.expires_at:type_name -> google.protobuf.Timestamp
-	56,  // 72: openfief.identity.v1.Invite.grants:type_name -> openfief.identity.v1.GrantTarget
-	80,  // 73: openfief.identity.v1.Invite.created_at:type_name -> google.protobuf.Timestamp
-	80,  // 74: openfief.identity.v1.Invite.expires_at:type_name -> google.protobuf.Timestamp
-	71,  // 75: openfief.identity.v1.ListInvitesResponse.invites:type_name -> openfief.identity.v1.Invite
-	13,  // 76: openfief.identity.v1.PersonAccess.person:type_name -> openfief.identity.v1.Person
-	55,  // 77: openfief.identity.v1.PersonAccess.grants:type_name -> openfief.identity.v1.Grant
-	76,  // 78: openfief.identity.v1.ListPeopleResponse.people:type_name -> openfief.identity.v1.PersonAccess
-	16,  // 79: openfief.identity.v1.AuthService.GetLoginMethods:input_type -> openfief.identity.v1.GetLoginMethodsRequest
-	18,  // 80: openfief.identity.v1.AuthService.BeginRegistration:input_type -> openfief.identity.v1.BeginRegistrationRequest
-	20,  // 81: openfief.identity.v1.AuthService.FinishRegistration:input_type -> openfief.identity.v1.FinishRegistrationRequest
-	22,  // 82: openfief.identity.v1.AuthService.BeginLogin:input_type -> openfief.identity.v1.BeginLoginRequest
-	24,  // 83: openfief.identity.v1.AuthService.FinishLogin:input_type -> openfief.identity.v1.FinishLoginRequest
-	26,  // 84: openfief.identity.v1.AuthService.CreateDemoSession:input_type -> openfief.identity.v1.CreateDemoSessionRequest
-	28,  // 85: openfief.identity.v1.AuthService.Logout:input_type -> openfief.identity.v1.LogoutRequest
-	30,  // 86: openfief.identity.v1.AuthService.WhoAmI:input_type -> openfief.identity.v1.WhoAmIRequest
-	32,  // 87: openfief.identity.v1.AuthService.ListPasskeys:input_type -> openfief.identity.v1.ListPasskeysRequest
-	34,  // 88: openfief.identity.v1.AuthService.RemovePasskey:input_type -> openfief.identity.v1.RemovePasskeyRequest
-	36,  // 89: openfief.identity.v1.AuthService.CreateScriptToken:input_type -> openfief.identity.v1.CreateScriptTokenRequest
-	38,  // 90: openfief.identity.v1.AuthService.ListScriptTokens:input_type -> openfief.identity.v1.ListScriptTokensRequest
-	40,  // 91: openfief.identity.v1.AuthService.RevokeScriptToken:input_type -> openfief.identity.v1.RevokeScriptTokenRequest
-	42,  // 92: openfief.identity.v1.AuthService.CreateEnrollmentLink:input_type -> openfief.identity.v1.CreateEnrollmentLinkRequest
-	44,  // 93: openfief.identity.v1.AuthService.BeginPasskeyCheck:input_type -> openfief.identity.v1.BeginPasskeyCheckRequest
-	46,  // 94: openfief.identity.v1.AuthService.FinishPasskeyCheck:input_type -> openfief.identity.v1.FinishPasskeyCheckRequest
-	48,  // 95: openfief.identity.v1.AuthService.SignOutEverywhere:input_type -> openfief.identity.v1.SignOutEverywhereRequest
-	53,  // 96: openfief.identity.v1.AuthService.ListAuditEntries:input_type -> openfief.identity.v1.ListAuditEntriesRequest
-	57,  // 97: openfief.identity.v1.AuthService.CreateGrant:input_type -> openfief.identity.v1.CreateGrantRequest
-	59,  // 98: openfief.identity.v1.AuthService.RevokeGrant:input_type -> openfief.identity.v1.RevokeGrantRequest
-	61,  // 99: openfief.identity.v1.AuthService.ListGrants:input_type -> openfief.identity.v1.ListGrantsRequest
-	63,  // 100: openfief.identity.v1.AuthService.UpdateGrants:input_type -> openfief.identity.v1.UpdateGrantsRequest
-	65,  // 101: openfief.identity.v1.AuthService.ListViewPlugins:input_type -> openfief.identity.v1.ListViewPluginsRequest
-	68,  // 102: openfief.identity.v1.AuthService.InviteViewer:input_type -> openfief.identity.v1.InviteViewerRequest
-	70,  // 103: openfief.identity.v1.AuthService.ListInvites:input_type -> openfief.identity.v1.ListInvitesRequest
-	73,  // 104: openfief.identity.v1.AuthService.CancelInvite:input_type -> openfief.identity.v1.CancelInviteRequest
-	75,  // 105: openfief.identity.v1.AuthService.ListPeople:input_type -> openfief.identity.v1.ListPeopleRequest
-	78,  // 106: openfief.identity.v1.AuthService.RevokePerson:input_type -> openfief.identity.v1.RevokePersonRequest
-	17,  // 107: openfief.identity.v1.AuthService.GetLoginMethods:output_type -> openfief.identity.v1.GetLoginMethodsResponse
-	19,  // 108: openfief.identity.v1.AuthService.BeginRegistration:output_type -> openfief.identity.v1.BeginRegistrationResponse
-	21,  // 109: openfief.identity.v1.AuthService.FinishRegistration:output_type -> openfief.identity.v1.FinishRegistrationResponse
-	23,  // 110: openfief.identity.v1.AuthService.BeginLogin:output_type -> openfief.identity.v1.BeginLoginResponse
-	25,  // 111: openfief.identity.v1.AuthService.FinishLogin:output_type -> openfief.identity.v1.FinishLoginResponse
-	27,  // 112: openfief.identity.v1.AuthService.CreateDemoSession:output_type -> openfief.identity.v1.CreateDemoSessionResponse
-	29,  // 113: openfief.identity.v1.AuthService.Logout:output_type -> openfief.identity.v1.LogoutResponse
-	31,  // 114: openfief.identity.v1.AuthService.WhoAmI:output_type -> openfief.identity.v1.WhoAmIResponse
-	33,  // 115: openfief.identity.v1.AuthService.ListPasskeys:output_type -> openfief.identity.v1.ListPasskeysResponse
-	35,  // 116: openfief.identity.v1.AuthService.RemovePasskey:output_type -> openfief.identity.v1.RemovePasskeyResponse
-	37,  // 117: openfief.identity.v1.AuthService.CreateScriptToken:output_type -> openfief.identity.v1.CreateScriptTokenResponse
-	39,  // 118: openfief.identity.v1.AuthService.ListScriptTokens:output_type -> openfief.identity.v1.ListScriptTokensResponse
-	41,  // 119: openfief.identity.v1.AuthService.RevokeScriptToken:output_type -> openfief.identity.v1.RevokeScriptTokenResponse
-	43,  // 120: openfief.identity.v1.AuthService.CreateEnrollmentLink:output_type -> openfief.identity.v1.CreateEnrollmentLinkResponse
-	45,  // 121: openfief.identity.v1.AuthService.BeginPasskeyCheck:output_type -> openfief.identity.v1.BeginPasskeyCheckResponse
-	47,  // 122: openfief.identity.v1.AuthService.FinishPasskeyCheck:output_type -> openfief.identity.v1.FinishPasskeyCheckResponse
-	49,  // 123: openfief.identity.v1.AuthService.SignOutEverywhere:output_type -> openfief.identity.v1.SignOutEverywhereResponse
-	54,  // 124: openfief.identity.v1.AuthService.ListAuditEntries:output_type -> openfief.identity.v1.ListAuditEntriesResponse
-	58,  // 125: openfief.identity.v1.AuthService.CreateGrant:output_type -> openfief.identity.v1.CreateGrantResponse
-	60,  // 126: openfief.identity.v1.AuthService.RevokeGrant:output_type -> openfief.identity.v1.RevokeGrantResponse
-	62,  // 127: openfief.identity.v1.AuthService.ListGrants:output_type -> openfief.identity.v1.ListGrantsResponse
-	64,  // 128: openfief.identity.v1.AuthService.UpdateGrants:output_type -> openfief.identity.v1.UpdateGrantsResponse
-	67,  // 129: openfief.identity.v1.AuthService.ListViewPlugins:output_type -> openfief.identity.v1.ListViewPluginsResponse
-	69,  // 130: openfief.identity.v1.AuthService.InviteViewer:output_type -> openfief.identity.v1.InviteViewerResponse
-	72,  // 131: openfief.identity.v1.AuthService.ListInvites:output_type -> openfief.identity.v1.ListInvitesResponse
-	74,  // 132: openfief.identity.v1.AuthService.CancelInvite:output_type -> openfief.identity.v1.CancelInviteResponse
-	77,  // 133: openfief.identity.v1.AuthService.ListPeople:output_type -> openfief.identity.v1.ListPeopleResponse
-	79,  // 134: openfief.identity.v1.AuthService.RevokePerson:output_type -> openfief.identity.v1.RevokePersonResponse
-	107, // [107:135] is the sub-list for method output_type
-	79,  // [79:107] is the sub-list for method input_type
-	79,  // [79:79] is the sub-list for extension type_name
-	79,  // [79:79] is the sub-list for extension extendee
-	0,   // [0:79] is the sub-list for field type_name
+	71,  // 37: openfief.identity.v1.SignOutEverywhereResponse.invites:type_name -> openfief.identity.v1.Invite
+	4,   // 38: openfief.identity.v1.AuditActor.kind:type_name -> openfief.identity.v1.AuditActorKind
+	7,   // 39: openfief.identity.v1.AuditRef.kind:type_name -> openfief.identity.v1.AuditRefKind
+	96,  // 40: openfief.identity.v1.AuditEntry.at:type_name -> google.protobuf.Timestamp
+	50,  // 41: openfief.identity.v1.AuditEntry.actor:type_name -> openfief.identity.v1.AuditActor
+	5,   // 42: openfief.identity.v1.AuditEntry.action:type_name -> openfief.identity.v1.AuditAction
+	6,   // 43: openfief.identity.v1.AuditEntry.outcome:type_name -> openfief.identity.v1.AuditOutcome
+	51,  // 44: openfief.identity.v1.AuditEntry.refs:type_name -> openfief.identity.v1.AuditRef
+	4,   // 45: openfief.identity.v1.ListAuditEntriesRequest.actor_kind:type_name -> openfief.identity.v1.AuditActorKind
+	5,   // 46: openfief.identity.v1.ListAuditEntriesRequest.action:type_name -> openfief.identity.v1.AuditAction
+	96,  // 47: openfief.identity.v1.ListAuditEntriesRequest.from:type_name -> google.protobuf.Timestamp
+	96,  // 48: openfief.identity.v1.ListAuditEntriesRequest.to:type_name -> google.protobuf.Timestamp
+	6,   // 49: openfief.identity.v1.ListAuditEntriesRequest.outcome:type_name -> openfief.identity.v1.AuditOutcome
+	5,   // 50: openfief.identity.v1.ListAuditEntriesRequest.actions:type_name -> openfief.identity.v1.AuditAction
+	52,  // 51: openfief.identity.v1.ListAuditEntriesResponse.entries:type_name -> openfief.identity.v1.AuditEntry
+	8,   // 52: openfief.identity.v1.Grant.holder_kind:type_name -> openfief.identity.v1.GrantHolderKind
+	9,   // 53: openfief.identity.v1.Grant.target_kind:type_name -> openfief.identity.v1.GrantTargetKind
+	96,  // 54: openfief.identity.v1.Grant.created_at:type_name -> google.protobuf.Timestamp
+	96,  // 55: openfief.identity.v1.Grant.revoked_at:type_name -> google.protobuf.Timestamp
+	9,   // 56: openfief.identity.v1.GrantTarget.kind:type_name -> openfief.identity.v1.GrantTargetKind
+	8,   // 57: openfief.identity.v1.CreateGrantRequest.holder_kind:type_name -> openfief.identity.v1.GrantHolderKind
+	9,   // 58: openfief.identity.v1.CreateGrantRequest.target_kind:type_name -> openfief.identity.v1.GrantTargetKind
+	55,  // 59: openfief.identity.v1.CreateGrantResponse.grant:type_name -> openfief.identity.v1.Grant
+	8,   // 60: openfief.identity.v1.RevokeGrantRequest.holder_kind:type_name -> openfief.identity.v1.GrantHolderKind
+	9,   // 61: openfief.identity.v1.RevokeGrantRequest.target_kind:type_name -> openfief.identity.v1.GrantTargetKind
+	8,   // 62: openfief.identity.v1.ListGrantsRequest.holder_kind:type_name -> openfief.identity.v1.GrantHolderKind
+	55,  // 63: openfief.identity.v1.ListGrantsResponse.grants:type_name -> openfief.identity.v1.Grant
+	8,   // 64: openfief.identity.v1.UpdateGrantsRequest.holder_kind:type_name -> openfief.identity.v1.GrantHolderKind
+	56,  // 65: openfief.identity.v1.UpdateGrantsRequest.add:type_name -> openfief.identity.v1.GrantTarget
+	56,  // 66: openfief.identity.v1.UpdateGrantsRequest.remove:type_name -> openfief.identity.v1.GrantTarget
+	55,  // 67: openfief.identity.v1.UpdateGrantsResponse.grants:type_name -> openfief.identity.v1.Grant
+	55,  // 68: openfief.identity.v1.ViewPlugin.grants:type_name -> openfief.identity.v1.Grant
+	66,  // 69: openfief.identity.v1.ListViewPluginsResponse.plugins:type_name -> openfief.identity.v1.ViewPlugin
+	56,  // 70: openfief.identity.v1.InviteViewerRequest.grants:type_name -> openfief.identity.v1.GrantTarget
+	97,  // 71: openfief.identity.v1.InviteViewerRequest.ttl:type_name -> google.protobuf.Duration
+	96,  // 72: openfief.identity.v1.InviteViewerResponse.expires_at:type_name -> google.protobuf.Timestamp
+	56,  // 73: openfief.identity.v1.Invite.grants:type_name -> openfief.identity.v1.GrantTarget
+	96,  // 74: openfief.identity.v1.Invite.created_at:type_name -> google.protobuf.Timestamp
+	96,  // 75: openfief.identity.v1.Invite.expires_at:type_name -> google.protobuf.Timestamp
+	71,  // 76: openfief.identity.v1.ListInvitesResponse.invites:type_name -> openfief.identity.v1.Invite
+	13,  // 77: openfief.identity.v1.PersonAccess.person:type_name -> openfief.identity.v1.Person
+	55,  // 78: openfief.identity.v1.PersonAccess.grants:type_name -> openfief.identity.v1.Grant
+	76,  // 79: openfief.identity.v1.ListPeopleResponse.people:type_name -> openfief.identity.v1.PersonAccess
+	96,  // 80: openfief.identity.v1.BeginPasskeyEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	96,  // 81: openfief.identity.v1.SignPasskeyEnrollmentResponse.expires_at:type_name -> google.protobuf.Timestamp
+	14,  // 82: openfief.identity.v1.FinishPasskeyEnrollmentResponse.passkey:type_name -> openfief.identity.v1.Passkey
+	56,  // 83: openfief.identity.v1.InvitedViewer.grants:type_name -> openfief.identity.v1.GrantTarget
+	97,  // 84: openfief.identity.v1.BeginEnrollmentLinkRequest.ttl:type_name -> google.protobuf.Duration
+	86,  // 85: openfief.identity.v1.BeginEnrollmentLinkRequest.viewer:type_name -> openfief.identity.v1.InvitedViewer
+	96,  // 86: openfief.identity.v1.BeginEnrollmentLinkResponse.expires_at:type_name -> google.protobuf.Timestamp
+	96,  // 87: openfief.identity.v1.BeginEnrollmentLinkResponse.link_expires_at:type_name -> google.protobuf.Timestamp
+	96,  // 88: openfief.identity.v1.FinishEnrollmentLinkResponse.expires_at:type_name -> google.protobuf.Timestamp
+	96,  // 89: openfief.identity.v1.PendingLink.created_at:type_name -> google.protobuf.Timestamp
+	96,  // 90: openfief.identity.v1.PendingLink.expires_at:type_name -> google.protobuf.Timestamp
+	92,  // 91: openfief.identity.v1.ListEnrollmentLinksResponse.links:type_name -> openfief.identity.v1.PendingLink
+	16,  // 92: openfief.identity.v1.AuthService.GetLoginMethods:input_type -> openfief.identity.v1.GetLoginMethodsRequest
+	18,  // 93: openfief.identity.v1.AuthService.BeginRegistration:input_type -> openfief.identity.v1.BeginRegistrationRequest
+	20,  // 94: openfief.identity.v1.AuthService.FinishRegistration:input_type -> openfief.identity.v1.FinishRegistrationRequest
+	22,  // 95: openfief.identity.v1.AuthService.BeginLogin:input_type -> openfief.identity.v1.BeginLoginRequest
+	24,  // 96: openfief.identity.v1.AuthService.FinishLogin:input_type -> openfief.identity.v1.FinishLoginRequest
+	26,  // 97: openfief.identity.v1.AuthService.CreateDemoSession:input_type -> openfief.identity.v1.CreateDemoSessionRequest
+	28,  // 98: openfief.identity.v1.AuthService.Logout:input_type -> openfief.identity.v1.LogoutRequest
+	30,  // 99: openfief.identity.v1.AuthService.WhoAmI:input_type -> openfief.identity.v1.WhoAmIRequest
+	32,  // 100: openfief.identity.v1.AuthService.ListPasskeys:input_type -> openfief.identity.v1.ListPasskeysRequest
+	34,  // 101: openfief.identity.v1.AuthService.RemovePasskey:input_type -> openfief.identity.v1.RemovePasskeyRequest
+	36,  // 102: openfief.identity.v1.AuthService.CreateScriptToken:input_type -> openfief.identity.v1.CreateScriptTokenRequest
+	38,  // 103: openfief.identity.v1.AuthService.ListScriptTokens:input_type -> openfief.identity.v1.ListScriptTokensRequest
+	40,  // 104: openfief.identity.v1.AuthService.RevokeScriptToken:input_type -> openfief.identity.v1.RevokeScriptTokenRequest
+	42,  // 105: openfief.identity.v1.AuthService.CreateEnrollmentLink:input_type -> openfief.identity.v1.CreateEnrollmentLinkRequest
+	44,  // 106: openfief.identity.v1.AuthService.BeginPasskeyCheck:input_type -> openfief.identity.v1.BeginPasskeyCheckRequest
+	46,  // 107: openfief.identity.v1.AuthService.FinishPasskeyCheck:input_type -> openfief.identity.v1.FinishPasskeyCheckRequest
+	48,  // 108: openfief.identity.v1.AuthService.SignOutEverywhere:input_type -> openfief.identity.v1.SignOutEverywhereRequest
+	53,  // 109: openfief.identity.v1.AuthService.ListAuditEntries:input_type -> openfief.identity.v1.ListAuditEntriesRequest
+	57,  // 110: openfief.identity.v1.AuthService.CreateGrant:input_type -> openfief.identity.v1.CreateGrantRequest
+	59,  // 111: openfief.identity.v1.AuthService.RevokeGrant:input_type -> openfief.identity.v1.RevokeGrantRequest
+	61,  // 112: openfief.identity.v1.AuthService.ListGrants:input_type -> openfief.identity.v1.ListGrantsRequest
+	63,  // 113: openfief.identity.v1.AuthService.UpdateGrants:input_type -> openfief.identity.v1.UpdateGrantsRequest
+	65,  // 114: openfief.identity.v1.AuthService.ListViewPlugins:input_type -> openfief.identity.v1.ListViewPluginsRequest
+	68,  // 115: openfief.identity.v1.AuthService.InviteViewer:input_type -> openfief.identity.v1.InviteViewerRequest
+	70,  // 116: openfief.identity.v1.AuthService.ListInvites:input_type -> openfief.identity.v1.ListInvitesRequest
+	73,  // 117: openfief.identity.v1.AuthService.CancelInvite:input_type -> openfief.identity.v1.CancelInviteRequest
+	75,  // 118: openfief.identity.v1.AuthService.ListPeople:input_type -> openfief.identity.v1.ListPeopleRequest
+	78,  // 119: openfief.identity.v1.AuthService.RevokePerson:input_type -> openfief.identity.v1.RevokePersonRequest
+	80,  // 120: openfief.identity.v1.AuthService.BeginPasskeyEnrollment:input_type -> openfief.identity.v1.BeginPasskeyEnrollmentRequest
+	82,  // 121: openfief.identity.v1.AuthService.SignPasskeyEnrollment:input_type -> openfief.identity.v1.SignPasskeyEnrollmentRequest
+	84,  // 122: openfief.identity.v1.AuthService.FinishPasskeyEnrollment:input_type -> openfief.identity.v1.FinishPasskeyEnrollmentRequest
+	87,  // 123: openfief.identity.v1.AuthService.BeginEnrollmentLink:input_type -> openfief.identity.v1.BeginEnrollmentLinkRequest
+	89,  // 124: openfief.identity.v1.AuthService.FinishEnrollmentLink:input_type -> openfief.identity.v1.FinishEnrollmentLinkRequest
+	91,  // 125: openfief.identity.v1.AuthService.ListEnrollmentLinks:input_type -> openfief.identity.v1.ListEnrollmentLinksRequest
+	94,  // 126: openfief.identity.v1.AuthService.CancelEnrollmentLink:input_type -> openfief.identity.v1.CancelEnrollmentLinkRequest
+	17,  // 127: openfief.identity.v1.AuthService.GetLoginMethods:output_type -> openfief.identity.v1.GetLoginMethodsResponse
+	19,  // 128: openfief.identity.v1.AuthService.BeginRegistration:output_type -> openfief.identity.v1.BeginRegistrationResponse
+	21,  // 129: openfief.identity.v1.AuthService.FinishRegistration:output_type -> openfief.identity.v1.FinishRegistrationResponse
+	23,  // 130: openfief.identity.v1.AuthService.BeginLogin:output_type -> openfief.identity.v1.BeginLoginResponse
+	25,  // 131: openfief.identity.v1.AuthService.FinishLogin:output_type -> openfief.identity.v1.FinishLoginResponse
+	27,  // 132: openfief.identity.v1.AuthService.CreateDemoSession:output_type -> openfief.identity.v1.CreateDemoSessionResponse
+	29,  // 133: openfief.identity.v1.AuthService.Logout:output_type -> openfief.identity.v1.LogoutResponse
+	31,  // 134: openfief.identity.v1.AuthService.WhoAmI:output_type -> openfief.identity.v1.WhoAmIResponse
+	33,  // 135: openfief.identity.v1.AuthService.ListPasskeys:output_type -> openfief.identity.v1.ListPasskeysResponse
+	35,  // 136: openfief.identity.v1.AuthService.RemovePasskey:output_type -> openfief.identity.v1.RemovePasskeyResponse
+	37,  // 137: openfief.identity.v1.AuthService.CreateScriptToken:output_type -> openfief.identity.v1.CreateScriptTokenResponse
+	39,  // 138: openfief.identity.v1.AuthService.ListScriptTokens:output_type -> openfief.identity.v1.ListScriptTokensResponse
+	41,  // 139: openfief.identity.v1.AuthService.RevokeScriptToken:output_type -> openfief.identity.v1.RevokeScriptTokenResponse
+	43,  // 140: openfief.identity.v1.AuthService.CreateEnrollmentLink:output_type -> openfief.identity.v1.CreateEnrollmentLinkResponse
+	45,  // 141: openfief.identity.v1.AuthService.BeginPasskeyCheck:output_type -> openfief.identity.v1.BeginPasskeyCheckResponse
+	47,  // 142: openfief.identity.v1.AuthService.FinishPasskeyCheck:output_type -> openfief.identity.v1.FinishPasskeyCheckResponse
+	49,  // 143: openfief.identity.v1.AuthService.SignOutEverywhere:output_type -> openfief.identity.v1.SignOutEverywhereResponse
+	54,  // 144: openfief.identity.v1.AuthService.ListAuditEntries:output_type -> openfief.identity.v1.ListAuditEntriesResponse
+	58,  // 145: openfief.identity.v1.AuthService.CreateGrant:output_type -> openfief.identity.v1.CreateGrantResponse
+	60,  // 146: openfief.identity.v1.AuthService.RevokeGrant:output_type -> openfief.identity.v1.RevokeGrantResponse
+	62,  // 147: openfief.identity.v1.AuthService.ListGrants:output_type -> openfief.identity.v1.ListGrantsResponse
+	64,  // 148: openfief.identity.v1.AuthService.UpdateGrants:output_type -> openfief.identity.v1.UpdateGrantsResponse
+	67,  // 149: openfief.identity.v1.AuthService.ListViewPlugins:output_type -> openfief.identity.v1.ListViewPluginsResponse
+	69,  // 150: openfief.identity.v1.AuthService.InviteViewer:output_type -> openfief.identity.v1.InviteViewerResponse
+	72,  // 151: openfief.identity.v1.AuthService.ListInvites:output_type -> openfief.identity.v1.ListInvitesResponse
+	74,  // 152: openfief.identity.v1.AuthService.CancelInvite:output_type -> openfief.identity.v1.CancelInviteResponse
+	77,  // 153: openfief.identity.v1.AuthService.ListPeople:output_type -> openfief.identity.v1.ListPeopleResponse
+	79,  // 154: openfief.identity.v1.AuthService.RevokePerson:output_type -> openfief.identity.v1.RevokePersonResponse
+	81,  // 155: openfief.identity.v1.AuthService.BeginPasskeyEnrollment:output_type -> openfief.identity.v1.BeginPasskeyEnrollmentResponse
+	83,  // 156: openfief.identity.v1.AuthService.SignPasskeyEnrollment:output_type -> openfief.identity.v1.SignPasskeyEnrollmentResponse
+	85,  // 157: openfief.identity.v1.AuthService.FinishPasskeyEnrollment:output_type -> openfief.identity.v1.FinishPasskeyEnrollmentResponse
+	88,  // 158: openfief.identity.v1.AuthService.BeginEnrollmentLink:output_type -> openfief.identity.v1.BeginEnrollmentLinkResponse
+	90,  // 159: openfief.identity.v1.AuthService.FinishEnrollmentLink:output_type -> openfief.identity.v1.FinishEnrollmentLinkResponse
+	93,  // 160: openfief.identity.v1.AuthService.ListEnrollmentLinks:output_type -> openfief.identity.v1.ListEnrollmentLinksResponse
+	95,  // 161: openfief.identity.v1.AuthService.CancelEnrollmentLink:output_type -> openfief.identity.v1.CancelEnrollmentLinkResponse
+	127, // [127:162] is the sub-list for method output_type
+	92,  // [92:127] is the sub-list for method input_type
+	92,  // [92:92] is the sub-list for extension type_name
+	92,  // [92:92] is the sub-list for extension extendee
+	0,   // [0:92] is the sub-list for field type_name
 }
 
 func init() { file_openfief_identity_v1_auth_proto_init() }
@@ -6102,7 +7355,7 @@ func file_openfief_identity_v1_auth_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openfief_identity_v1_auth_proto_rawDesc), len(file_openfief_identity_v1_auth_proto_rawDesc)),
 			NumEnums:      10,
-			NumMessages:   70,
+			NumMessages:   86,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

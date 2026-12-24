@@ -19,6 +19,7 @@ type Items struct {
 	now    func() time.Time
 	checks []Check
 	audit  ChangeAuditor
+	keys   NewPasskeyNotices
 }
 
 // New returns the use cases over store, with the owner's sessions checked
@@ -31,6 +32,13 @@ func New(store Store, owners Owners, now func() time.Time, checks ...Check) *Ite
 // the audit log through a (D-211), and returns s.
 func (s *Items) WithAudit(a ChangeAuditor) *Items {
 	s.audit = a
+	return s
+}
+
+// WithNewPasskeyNotices asks n which sessions may settle the notice of a new
+// passkey (D-183), and returns s. Without it none may.
+func (s *Items) WithNewPasskeyNotices(n NewPasskeyNotices) *Items {
+	s.keys = n
 	return s
 }
 
@@ -113,7 +121,9 @@ func (s *Items) ownerAction(ctx context.Context, origin, sessionToken string, id
 	var out attention.Item
 	apply := func(ctx context.Context) error {
 		var err error
-		out, err = s.decide(ctx, id, action)
+		out, err = s.decide(ctx, id, func(ctx context.Context, it *attention.Item) error {
+			return s.maySettle(ctx, origin, sessionToken, it)
+		}, action)
 		return err
 	}
 	var err error
@@ -128,9 +138,31 @@ func (s *Items) ownerAction(ctx context.Context, origin, sessionToken string, id
 	return out, nil
 }
 
-// decide applies action to item id in one transaction and returns the item as
-// it stands after it. An unknown item fails with ErrUnknownItem.
-func (s *Items) decide(ctx context.Context, id int64, action func(*attention.Item, time.Time) (attention.Change, bool, error)) (attention.Item, error) {
+// maySettle checks that the owner session of sessionToken may acknowledge or
+// resolve it. A new passkey's notice is not for that passkey to settle: whoever
+// added it would hide it, and an acknowledged notice is out of the owner's sight
+// as much as a resolved one (D-183).
+func (s *Items) maySettle(ctx context.Context, origin, sessionToken string, it *attention.Item) error {
+	if it.Kind != attention.KindPasskeyAdded {
+		return nil
+	}
+	if s.keys == nil {
+		return ErrNewPasskeysNotice
+	}
+	ok, err := s.keys.MayDismissNewPasskey(ctx, origin, sessionToken, it.Subject)
+	if err != nil {
+		return fmt.Errorf("who may settle a new passkey's notice: %w", err)
+	}
+	if !ok {
+		return ErrNewPasskeysNotice
+	}
+	return nil
+}
+
+// decide applies action to item id in one transaction, once may allows it, and
+// returns the item as it stands after it. An unknown item fails with
+// ErrUnknownItem.
+func (s *Items) decide(ctx context.Context, id int64, may func(context.Context, *attention.Item) error, action func(*attention.Item, time.Time) (attention.Change, bool, error)) (attention.Item, error) {
 	var out attention.Item
 	err := s.store.InTx(ctx, func(tx Store) error {
 		if err := tx.Lock(ctx); err != nil {
@@ -142,6 +174,9 @@ func (s *Items) decide(ctx context.Context, id int64, action func(*attention.Ite
 			return fmt.Errorf("loading: %w", err)
 		case !found:
 			return ErrUnknownItem
+		}
+		if mayErr := may(ctx, &it); mayErr != nil {
+			return mayErr
 		}
 		ch, ok, err := action(&it, s.now().UTC())
 		if err != nil {

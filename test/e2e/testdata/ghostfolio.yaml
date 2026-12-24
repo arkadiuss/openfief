@@ -18,6 +18,7 @@ metadata:
   name: ghostfolio-db
   namespace: openfief-e2e-ghostfolio
 spec:
+  imageName: ghcr.io/cloudnative-pg/postgresql:18-system-trixie
   instances: 1
   storage:
     storageClass: local-path

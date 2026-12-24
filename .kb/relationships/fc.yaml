@@ -1113,6 +1113,97 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-da18ddbfe490
   - type: executable_for
+    from: SYM-approval-identity-approval-test-approvalstart
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:14:55.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5a33c7b1d63
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-approvalfixture-wantstate
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:42:18.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58dd5286faa1
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-testconsumerrollbackleavestherequestopen
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:24:06.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a78455ec665a
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-protoreflect
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:54:18.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de0d1f673f67
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-denyapprovalresponse-protoreflect
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:54:18.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1c95b3e7e46
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-approvals-settleends
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:39:33.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31ec6d356906
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-approvals-settleends
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:39:33.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65ec5b6ac8ec
+  - type: implements
+    from: SYM-approval-identity-app-approvalends-approvals-settleends
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:39:33.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be9eb3dc935e
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalending-test-approvalworld-holdlog
+    to: TEST-identity-approval-ending-postgres
+    created_at: 2026-12-23T22:43:16.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b17034448040
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-startceremony
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:42:06.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78d522af072b
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-startceremony
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:42:06.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a190a8790f2
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-startceremony
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:42:06.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fbd9cc04476
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-startceremony
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:42:06.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2ba0600516f
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-unreadable-test-ledgerfixture-fillevents
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T16:58:09.533Z
@@ -1140,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8c914250d826
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-endapprovalround
+    to: TEST-identity-approval-passkey-app
+    created_at: 2026-12-24T03:55:11.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97dab842ecdc

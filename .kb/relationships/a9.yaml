@@ -1259,6 +1259,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-53125ecc9e00
+  - type: covered_by
+    from: SYM-approval-identity-approval-approvalkind
+    to: TEST-identity-approval-domain
+    created_at: 2026-12-23T17:09:36.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cf149b62c93
+  - type: implements
+    from: SYM-approval-identity-approval-approvalkind
+    to: REQ-identity-approval-binds-content
+    created_at: 2026-12-23T17:09:36.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af04ddb01d2b
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-getapproval
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:47:56.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84e85a577bc9
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalresponse-getapproval
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:47:56.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fdd2b87b29a
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalcontainment-test-enderfunc-approvalended
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:37:37.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53ba938dc70e
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-protoreflect
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T21:02:59.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a1d9a27d05a
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginenrollmentlinkrequest-protoreflect
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T21:02:59.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c094aeeafb4
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-race-test-testnointentisleftwaitingoutsidemanual
     to: TEST-core-budget-ledger-races

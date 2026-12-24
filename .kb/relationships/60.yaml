@@ -1287,6 +1287,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-142009417bc7
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getrefusedbyrule
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:44:35.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fede1743630d
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-approval-getrefusedbyrule
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:44:35.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9426ae5c8ab
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-reset
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:50:23.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acf956dcbbde
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-finishapprovalrequest-reset
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:50:23.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a9ffb2ffe61
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalpasskey-test-testremovedpasskeyagainstause
+    to: TEST-identity-approval-passkey-postgres
+    created_at: 2026-12-23T21:22:50.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54873fe0a3a1
+  - type: covered_by
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-protoreflect
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:58:00.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42ed0a33af35
+  - type: implements
+    from: SYM-enrolsig-sdk-go-gen-openfief-identity-v1-auth-pb-beginpasskeyenrollmentresponse-protoreflect
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:58:00.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df16e46efe1b
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalenrollment-test-approvalworld-wantannounced
+    to: TEST-identity-approval-enrollment-postgres
+    created_at: 2026-12-24T00:07:36.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-940696e730ca
   - type: executable_for
     from: SYM-m1-execution-correction-test-testcorrectaftersettling
     to: TEST-execution-correction
@@ -1406,6 +1462,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74b04c91b7de
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-testtakerthatwaitedpasttheexpiry
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-24T04:43:12.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e93e89e1b189
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-keptfills-test-testfillkeptelsewhereholdsitsorderback
     to: TEST-core-budget-ledger

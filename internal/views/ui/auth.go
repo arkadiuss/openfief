@@ -30,15 +30,23 @@ type loginData struct {
 	// NeedsHTTPS is set on plain HTTP away from localhost, where the
 	// session cookie can't be kept.
 	NeedsHTTPS bool
+	// InvitesLeft are the invitations of viewers that can still be used, right
+	// after signing out everywhere (signOutEverywhere): who each is for and when it
+	// ends.
+	InvitesLeft []inviteRow
 }
 
 // loginPage shows the ways in the core offers at this origin: the passkey
 // button, and "View demo" only when the core says demo sessions work; on a
 // demo deployment whose data is still loading, a notice to refresh in a
 // minute instead. It still renders when the core can't answer, saying so.
-func (s *server) loginPage(w http.ResponseWriter, r *http.Request) {
+func (s *server) loginPage(w http.ResponseWriter, r *http.Request) { s.showLogin(w, r, nil) }
+
+// showLogin shows the login page, with the invitations left after signing out
+// everywhere, if any.
+func (s *server) showLogin(w http.ResponseWriter, r *http.Request, left []*identityv1.Invite) {
 	origin := requestOrigin(r)
-	data := loginData{NeedsHTTPS: strings.HasPrefix(origin, "http://") && !localHTTP(origin)}
+	data := loginData{NeedsHTTPS: strings.HasPrefix(origin, "http://") && !localHTTP(origin), InvitesLeft: inviteRows(left, nil, nil)}
 	methods, err := s.auth.GetLoginMethods(r.Context(), connect.NewRequest(&identityv1.GetLoginMethodsRequest{Origin: origin}))
 	if err != nil {
 		s.log.WarnContext(r.Context(), "call to the core failed", "method", "GetLoginMethods", "code", connect.CodeOf(err).String())
@@ -67,7 +75,7 @@ type ceremonyEnd struct {
 }
 
 // registerStart is the JSON a registration starts with: the enrollment
-// code from the link's fragment, or nothing for an owner's session.
+// code from the link's fragment.
 type registerStart struct {
 	Code string `json:"code"`
 }
@@ -119,34 +127,22 @@ func (s *server) enrollPage(w http.ResponseWriter, r *http.Request) {
 	s.show(w, r, http.StatusOK, "enroll", page{Title: "Create a passkey"})
 }
 
-// registerBegin starts creating a passkey on this host (BeginRegistration):
-// with the enrollment code when the browser sends one, otherwise with the
-// owner's session.
+// registerBegin starts creating a passkey on this host with the enrollment code
+// the browser sends (BeginRegistration). A session adds one in the settings
+// (passkeyEnrollmentBegin).
 func (s *server) registerBegin(w http.ResponseWriter, r *http.Request) {
 	var in registerStart
 	if !s.readJSON(w, r, &in) {
 		return
 	}
-	req := &identityv1.BeginRegistrationRequest{Origin: requestOrigin(r)}
-	switch {
-	case in.Code != "":
-		req.Authorization = &identityv1.BeginRegistrationRequest_EnrollmentCode{EnrollmentCode: in.Code}
-	case sessionToken(r) != "":
-		req.Authorization = &identityv1.BeginRegistrationRequest_SessionToken{SessionToken: sessionToken(r)}
-	default:
+	if in.Code == "" {
 		s.jsonError(w, r, http.StatusBadRequest, "Open the enrollment link again: it has no code.")
 		return
 	}
-	resp, err := s.auth.BeginRegistration(r.Context(), connect.NewRequest(req))
-	if passkeyCheckRequired(err) {
-		// Adding a passkey with a session needs a recent passkey check
-		// (D-183): the page's script runs one and begins again.
-		s.writeJSON(w, r, http.StatusForbidden, passkeyCheckAnswer{
-			Error: "Confirm with your passkey first.", PasskeyCheck: true,
-		})
-		return
-	}
-	if err != nil && in.Code != "" && connect.CodeOf(err) == connect.CodePermissionDenied {
+	resp, err := s.auth.BeginRegistration(r.Context(), connect.NewRequest(&identityv1.BeginRegistrationRequest{
+		Origin: requestOrigin(r), Authorization: &identityv1.BeginRegistrationRequest_EnrollmentCode{EnrollmentCode: in.Code},
+	}))
+	if err != nil && connect.CodeOf(err) == connect.CodePermissionDenied {
 		// A link that expired, was cancelled, was used or never existed: one plain answer that says
 		// nothing about the household or why.
 		s.jsonError(w, r, http.StatusForbidden, inviteGone)
@@ -159,10 +155,9 @@ func (s *server) registerBegin(w http.ResponseWriter, r *http.Request) {
 	s.writeJSON(w, r, http.StatusOK, ceremonyStart{CeremonyID: resp.Msg.GetCeremonyId(), Options: resp.Msg.GetOptionsJson()})
 }
 
-// registerFinish stores the new passkey (FinishRegistration). A
-// registration from an enrollment code also logs the owner in, so its
-// session goes in the cookie and the browser opens the overview; one from
-// a session goes back to the settings.
+// registerFinish stores the new passkey (FinishRegistration), which also signs
+// the person in: the session goes in the cookie and the browser opens the
+// overview.
 func (s *server) registerFinish(w http.ResponseWriter, r *http.Request) {
 	var in ceremonyEnd
 	if !s.readJSON(w, r, &in) {
@@ -171,8 +166,8 @@ func (s *server) registerFinish(w http.ResponseWriter, r *http.Request) {
 	resp, err := s.auth.FinishRegistration(r.Context(), connect.NewRequest(&identityv1.FinishRegistrationRequest{
 		Origin: requestOrigin(r), CeremonyId: in.CeremonyID, CredentialJson: in.Credential, Name: in.Name,
 	}))
-	if err != nil && sessionToken(r) == "" && connect.CodeOf(err) == connect.CodePermissionDenied {
-		// A registration from a link, which no session signs in: the link was spent or cancelled meanwhile.
+	if err != nil && connect.CodeOf(err) == connect.CodePermissionDenied {
+		// The link was spent or cancelled meanwhile.
 		s.jsonError(w, r, http.StatusForbidden, inviteGone)
 		return
 	}
@@ -180,19 +175,8 @@ func (s *server) registerFinish(w http.ResponseWriter, r *http.Request) {
 		s.jsonFailed(w, r, "FinishRegistration", err)
 		return
 	}
-	if token := resp.Msg.GetSessionToken(); token != "" {
-		setSession(w, token, resp.Msg.GetSession())
-		s.jsonRedirect(w, r, "/")
-		return
-	}
-	s.jsonRedirect(w, r, "/settings")
-}
-
-// passkeyCheckAnswer tells the page's script that the core wants a passkey
-// check before the action it asked for (D-183).
-type passkeyCheckAnswer struct {
-	Error        string `json:"error"`
-	PasskeyCheck bool   `json:"passkeyCheck"`
+	setSession(w, resp.Msg.GetSessionToken(), resp.Msg.GetSession())
+	s.jsonRedirect(w, r, "/")
 }
 
 // passkeyCheckBegin starts a passkey check in the owner's session
@@ -298,9 +282,12 @@ func (s *server) jsonFailed(w http.ResponseWriter, r *http.Request, method strin
 // D-183), on every host and of either scope, this one included, then drops
 // the cookie and opens the login page. Unlike a plain sign-out, a failure
 // is shown and the cookie kept, so the owner never believes other sessions
-// ended when they didn't; an invalid session goes to the login page.
+// ended when they didn't; an invalid session goes to the login page. When viewers'
+// invitations are left, which signing out doesn't cancel, it answers with the login
+// page itself, which lists them this once: no session can ask for them any more, and
+// they are in no address that could be kept.
 func (s *server) signOutEverywhere(w http.ResponseWriter, r *http.Request) {
-	_, err := s.auth.SignOutEverywhere(r.Context(), connect.NewRequest(&identityv1.SignOutEverywhereRequest{
+	resp, err := s.auth.SignOutEverywhere(r.Context(), connect.NewRequest(&identityv1.SignOutEverywhereRequest{
 		Origin: requestOrigin(r), SessionToken: sessionToken(r),
 	}))
 	if err != nil {
@@ -308,5 +295,9 @@ func (s *server) signOutEverywhere(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	clearSession(w)
+	if left := resp.Msg.GetInvites(); len(left) > 0 {
+		s.showLogin(w, r, left)
+		return
+	}
 	http.Redirect(w, r, "/login", http.StatusSeeOther)
 }

@@ -965,13 +965,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3518d5fe2f61
-  - type: implements
-    from: SYM-viewers-internal-identity-connectapi-people-authservice-inviteviewer
-    to: REQ-identity-viewer-invite-link
-    created_at: 2026-11-13T20:12:30.872Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f25c9a5e49e9
   - type: covered_by
     from: SYM-viewers-internal-identity-connectapi-people-authservice-inviteviewer
     to: TEST-identity-access-connectapi
@@ -1322,6 +1315,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e627072f666b
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-use
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:37:14.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc38edaea8fe
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-use
+    to: REQ-identity-approval-used-once
+    created_at: 2026-12-23T17:37:14.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-168c45558887
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvals-test-testapprovalstoredwhole
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:51:04.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18a21469ec6c
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltaking-test-approvalworld-lockfief
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:23:32.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37cc50c6eea3
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-use
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T19:44:16.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5143876ce60
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-use
+    to: REQ-identity-approval-entered-before-use
+    created_at: 2026-12-23T19:44:16.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61a5af9ef930
+  - type: executable_for
+    from: SYM-approval-identity-app-approvallist-test-testsignouteverywherewithdraws
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:33:03.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-166067c28eaa
+  - type: implements
+    from: SYM-viewers-internal-identity-connectapi-people-authservice-inviteviewer
+    to: REQ-identity-unsigned-enrollment-refused
+    created_at: 2026-12-23T21:11:33.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-550e564638f4
+  - type: covered_by
+    from: SYM-viewers-internal-identity-connectapi-people-authservice-inviteviewer
+    to: TEST-identity-enrollment-connectapi
+    created_at: 2026-12-23T21:11:33.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd7bdca55b90
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-wantuntouched
     to: TEST-core-voided-approvals
@@ -1378,3 +1434,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-39bca2163f9a
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-use
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-24T05:40:39.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97117892a914
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-use
+    to: REQ-identity-approval-use-limited
+    created_at: 2026-12-24T05:40:39.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-299516358c7f
+  - type: covered_by
+    from: SYM-approval-identity-app-people-auth-pendinginvites
+    to: TEST-identity-unused-links
+    created_at: 2026-12-24T08:21:07.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-409e19bd61de
+  - type: implements
+    from: SYM-approval-identity-app-people-auth-pendinginvites
+    to: REQ-ui-sign-out-says-invites
+    created_at: 2026-12-24T08:21:07.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55fdf031898d

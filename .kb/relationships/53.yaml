@@ -1238,6 +1238,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a211ad6424fd
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-endowing
+    to: TEST-identity-approval-containment-app
+    created_at: 2026-12-23T22:41:10.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe1081982386
+  - type: covered_by
+    from: SYM-approval-identity-app-ownerapprovals-auth-endowing
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:41:10.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0c9f69d16c2
+  - type: implements
+    from: SYM-approval-identity-app-ownerapprovals-auth-endowing
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:41:10.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86266151751f
   - type: validates
     from: TEST-fiefs-lifecycle
     to: REQ-decision-d239-13-approved-back-to-proposed
@@ -1294,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af04c5dbdcc5
+  - type: implements
+    from: SYM-ui-auth-server-sign-out-everywhere
+    to: REQ-ui-sign-out-says-invites
+    created_at: 2026-12-24T06:44:19.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fadf1f869bdc
+  - type: implements
+    from: SYM-ui-auth-server-sign-out-everywhere
+    to: REQ-decision-d295-1-open-invitations-shown
+    created_at: 2026-12-24T09:08:09.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fe29f5d0bb0

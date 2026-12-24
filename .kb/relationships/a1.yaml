@@ -1288,6 +1288,69 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e4ea9474c011
   - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-approvalfixture-approve
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:42:02.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4acccfa322fb
+  - type: verified_by
+    from: SCEN-identity-approval-kill-voids
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:18:43.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dbcbd987deb
+  - type: verified_by
+    from: SCEN-identity-approval-kill-voids
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:18:44.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1261a88005fe
+  - type: executable_for
+    from: SYM-approval-identity-app-approvaltaking-test-newtakenfixture
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:21:40.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c148f85b1a41
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-protomessage
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:41:59.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9425e018198
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-withdrawapprovalresponse-protomessage
+    to: REQ-identity-approval-owner-withdraws
+    created_at: 2026-12-23T20:41:59.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df1bea473f47
+  - type: covered_by
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys-newpasskeys
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:36:30.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03278b78a3e8
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys-newpasskeys
+    to: REQ-attention-new-passkey-notice
+    created_at: 2026-12-23T20:36:30.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69c5734316b8
+  - type: implements
+    from: SYM-enrolsig-cmd-core-attention-newpasskeys-newpasskeys
+    to: REQ-decision-d183-5-new-passkey-is-an-attention-item
+    created_at: 2026-12-23T20:36:30.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b18e3f6ee61d
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-unreadable-test-ledgerfixture-openwithorder
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T16:57:38.815Z
@@ -1329,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ed7a991a3430
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-testfullcallbacksareanerror
+    to: TEST-core-approvals
+    created_at: 2026-12-24T06:06:59.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44b736ba503e

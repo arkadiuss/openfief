@@ -938,13 +938,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-0d91ca7af460
   - type: executable_for
-    from: SYM-invites-internal-identity-app-authstore_test-memauthstore-pendinginvites
-    to: TEST-identity-invites-app
-    created_at: 2026-11-13T23:31:29.518Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-70385ede614a
-  - type: executable_for
     from: SYM-invites-internal-identity-postgres-invites_test-seedinvites
     to: TEST-identity-invites-postgres
     created_at: 2026-11-13T23:47:21.873Z
@@ -1224,6 +1217,111 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4dece66e39fe
+  - type: specified_by
+    from: REQ-identity-approval-used-once
+    to: SCEN-identity-approval-used-once
+    created_at: 2026-12-23T17:09:12.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-206f44f69074
+  - type: verified_by
+    from: SCEN-identity-approval-audited
+    to: TEST-identity-approval-audit-domain
+    created_at: 2026-12-23T17:32:43.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6df425893e69
+  - type: verified_by
+    from: SCEN-identity-approval-audited
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:32:44.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c3aac37ad88
+  - type: verified_by
+    from: SCEN-identity-approval-audited
+    to: TEST-identity-approval-postgres
+    created_at: 2026-12-23T17:32:44.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae0562e0c560
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-getsessiontoken
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T18:46:59.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba3ba120e305
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-getapprovalrequest-getsessiontoken
+    to: REQ-identity-approval-shown-is-signed
+    created_at: 2026-12-23T18:46:59.629Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32520de224e3
+  - type: relates_to
+    from: REQ-identity-approval-used-once
+    to: REQ-decision-d276-5-signature-used-once-kept-as-evidence
+    created_at: 2026-12-23T21:45:59.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e7f3762f483
+  - type: covered_by
+    from: SYM-approval-cmd-core-approvals-approvalsworker-logowed
+    to: TEST-core-approvals
+    created_at: 2026-12-23T22:36:43.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72f18ccbf90a
+  - type: implements
+    from: SYM-approval-cmd-core-approvals-approvalsworker-logowed
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:36:43.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ce1c764275d
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:41:50.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af9639d4b3aa
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: REQ-decision-d183-2-enrolling-needs-a-signature
+    created_at: 2026-12-23T20:41:50.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36c5a1689b65
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: REQ-decision-d183-2-a-link-needs-a-signature
+    created_at: 2026-12-23T20:41:50.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-388c6710f592
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:41:50.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8fe248351d2
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: TEST-identity-approval-enrollment-postgres
+    created_at: 2026-12-24T00:06:57.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7bd82970411
+  - type: implements
+    from: SYM-enrolsig-internal-identity-app-enrollment-auth-signature
+    to: REQ-identity-signer-held
+    created_at: 2026-12-24T00:06:57.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59dd56901a47
   - type: specified_by
     from: REQ-decision-d278-4-decision-says-its-price-and-age
     to: SCEN-execution-band-quote-recorded

@@ -1350,3 +1350,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-272848d35dc2
+  - type: executable_for
+    from: SYM-approval-identity-app-approvals-test-wanterr
+    to: TEST-identity-approval-app
+    created_at: 2026-12-23T17:42:51.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1a137a91ec8
+  - type: specified_by
+    from: REQ-identity-approval-taker-limit
+    to: SCEN-identity-approval-taker-limit
+    created_at: 2026-12-23T23:41:47.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed7d0ac296a7
+  - type: covered_by
+    from: SYM-enrolsig-internal-identity-webauthn-signature-ceremonies-finishsignature
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:48:39.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d5d7b5413f6
+  - type: implements
+    from: SYM-enrolsig-internal-identity-webauthn-signature-ceremonies-finishsignature
+    to: REQ-identity-signed-enrollment-challenge
+    created_at: 2026-12-23T20:48:39.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58f464fb1a6a
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvallist-test-testshutouttakeswhatexpiredhere
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-24T04:42:55.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e237fdbe5f86

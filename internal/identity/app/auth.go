@@ -42,6 +42,16 @@ var (
 	// confirms with their passkey (BeginPasskeyCheck, FinishPasskeyCheck)
 	// and asks again.
 	ErrPasskeyCheckRequired = errors.New("passkey check required")
+	// ErrSignatureRequired reports an owner's passkey or an enrollment link
+	// asked for with a session alone, as a UI from before D-183's signature
+	// does. That page shows the owner this text, so it says what to do.
+	ErrSignatureRequired = errors.New("adding a passkey or making an enrollment link now needs a signature by a passkey you already have: update the OpenFief UI, then try again")
+	// ErrNoPasskeyHere reports something to sign on a host where the owner has
+	// no passkey.
+	ErrNoPasskeyHere = errors.New("you have no passkey on this host to confirm with: open OpenFief on a host where you have one, or use the command line's one-time link")
+	// ErrSignatureRefused reports a signature that does not verify, or not for
+	// exactly this passkey or link: nothing was added, begin again.
+	ErrSignatureRefused = errors.New("your passkey did not confirm this: nothing was added or issued, start again")
 )
 
 // AuthConfig is what the auth use cases are configured with.
@@ -69,6 +79,10 @@ type Auth struct {
 	random     io.Reader
 	grants     *Grants
 	outbox     ChangeOutbox
+	kinds      ApprovalKinds
+	// contexts opens the transactions in which contexts' takers and enders run.
+	contexts  ApprovalStore
+	callbacks *Callbacks
 }
 
 // AuthOption configures the auth use cases.
@@ -101,9 +115,12 @@ func NewAuth(store AuthStore, ceremonies Ceremonies, tokens *Tokens, demo DemoMa
 	if random == nil {
 		random = rand.Reader
 	}
-	a := &Auth{store: store, ceremonies: ceremonies, tokens: tokens, demo: demo, cfg: cfg, now: now, random: random}
+	a := &Auth{store: store, ceremonies: ceremonies, tokens: tokens, demo: demo, cfg: cfg, now: now, random: random, contexts: store, callbacks: NewCallbacks(0, 0, nil)}
 	for _, o := range opts {
 		o(a)
+	}
+	if err := a.kinds.Validate(); err != nil {
+		return nil, fmt.Errorf("auth: %w", err)
 	}
 	return a, nil
 }
@@ -120,6 +137,9 @@ type Authenticated struct {
 	// Passkey is the credential ID of the passkey that proved it; nil for
 	// another authenticator.
 	Passkey []byte
+	// by is that passkey before and after this use, which is recorded with the
+	// session (issueSession); nil when the use needs no record.
+	by *signer
 }
 
 // Proof is what the browser sends to finish an authentication: the
@@ -154,7 +174,11 @@ func (a *Auth) Login(ctx context.Context, authenticator Authenticator, origin st
 	if err != nil {
 		return NewSession{}, a.refused(ctx, fmt.Errorf("authenticating: %w", err))
 	}
-	return a.issueSession(ctx, &got, o)
+	ns, err := a.issueSession(ctx, &got, o)
+	if err != nil {
+		return NewSession{}, a.refused(ctx, err)
+	}
+	return ns, nil
 }
 
 // Session returns the session of token when it may be used now on origin's
@@ -241,27 +265,58 @@ func (a *Auth) Identify(ctx context.Context, origin, token string) (identity.Own
 	return owner, s, person, nil
 }
 
+// SignedOut is what SignOutEverywhere ended.
+type SignedOut struct {
+	// Sessions is how many sessions it revoked.
+	Sessions int
+	// Approvals is how many approvals it took back.
+	Approvals int
+	// Invites are the invitations of viewers it left that can still be used, oldest
+	// first.
+	Invites []Invite
+}
+
 // SignOutEverywhere revokes every session, on every host and of either
 // scope, the owner session of token among them (D-183), and returns how
-// many it revoked. It needs an owner session but no recent passkey check:
-// it only takes ways in away.
-func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string) (int, error) {
+// many it revoked. With withdraw it also takes back every approval the owner
+// gave that wasn't used yet (WithdrawApproval), which a session that ends does
+// not. The owner's own unused links that a session issued are cancelled with them
+// (endLinks): each is a way back in. Viewers' invitations stay, and it returns those
+// that can still be used. It needs an owner session but no recent
+// passkey check: it only takes ways in away.
+func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, withdraw bool) (SignedOut, error) {
 	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
 	if err != nil {
-		return 0, err
+		return SignedOut{}, err
 	}
-	var n int
+	var out SignedOut
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		var revokeErr error
-		if n, revokeErr = a.store.RevokeSessions(ctx, a.now().UTC()); revokeErr != nil {
+		if out.Sessions, revokeErr = a.store.RevokeSessions(ctx, a.now().UTC()); revokeErr != nil {
 			return fmt.Errorf("revoking every session: %w", revokeErr)
 		}
-		return a.record(ctx, ownerActor(&s), identity.ActionSignOutEverywhere, identity.OutcomeOK)
+		if withdraw {
+			if endErr := a.store.EndApprovalRound(ctx); endErr != nil {
+				return fmt.Errorf("taking every approval back: %w", endErr)
+			}
+		}
+		if recordErr := a.record(ctx, ownerActor(&s), identity.ActionSignOutEverywhere, identity.OutcomeOK); recordErr != nil {
+			return recordErr
+		}
+		if endErr := a.endLinks(ctx, &s, nil); endErr != nil {
+			return endErr
+		}
+		var listErr error
+		out.Invites, listErr = a.pendingInvites(ctx)
+		return listErr
 	})
 	if err != nil {
-		return 0, fmt.Errorf("signing out everywhere: %w", err)
+		return SignedOut{}, fmt.Errorf("signing out everywhere: %w", err)
 	}
-	return n, nil
+	if withdraw {
+		out.Approvals = a.withdrawVoidSoon(ctx, ownerActor(&s))
+	}
+	return out, nil
 }
 
 // Principal is who a read API bearer token stands for: the owner or a viewer
@@ -416,7 +471,10 @@ func (d DemoAuthenticator) Authenticate(ctx context.Context, _ identity.Origin, 
 	return Authenticated{Owner: owner, Scope: identity.SessionScopeRead, Authenticator: identity.AuthenticatorDemo}, nil
 }
 
-// issueSession stores a new session for got on o's host.
+// issueSession stores a new session for got on o's host, in one transaction with
+// its audit entry and the use of the passkey that signed it in. So a passkey that
+// was removed since it was checked signs nothing in, and one removed after ends
+// this session too (RemovePasskey).
 func (a *Auth) issueSession(ctx context.Context, got *Authenticated, o identity.Origin) (NewSession, error) {
 	id, err := a.randomHex(identity.IDBytes)
 	if err != nil {
@@ -433,7 +491,12 @@ func (a *Auth) issueSession(ctx context.Context, got *Authenticated, o identity.
 	if s, err = signedIn(&s, got); err != nil {
 		return NewSession{}, fmt.Errorf("issuing a session: %w", err)
 	}
-	err = within(ctx, a.store, func(ctx context.Context) error {
+	err = a.briefly(ctx, func(ctx context.Context) error {
+		if got.by != nil {
+			if useErr := a.usePasskey(ctx, got.by); useErr != nil {
+				return useErr
+			}
+		}
 		if saveErr := a.store.SaveSession(ctx, &s, identity.HashKey(key)); saveErr != nil {
 			return fmt.Errorf("saving the session: %w", saveErr)
 		}
@@ -472,15 +535,15 @@ func signedIn(s *identity.Session, got *Authenticated) (identity.Session, error)
 // token on it, which must have had a passkey check within
 // identity.PasskeyCheckWindow (D-183); otherwise the error wraps
 // ErrPasskeyCheckRequired.
-func (a *Auth) recentOwner(ctx context.Context, origin, token string) (identity.Origin, identity.Session, error) {
-	o, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
+func (a *Auth) recentOwner(ctx context.Context, origin, token string) (identity.Session, error) {
+	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
 	if err != nil {
-		return identity.Origin{}, identity.Session{}, err
+		return identity.Session{}, err
 	}
 	if err := s.CheckRecentPasskey(a.now().UTC()); err != nil {
-		return identity.Origin{}, identity.Session{}, fmt.Errorf("%w: %w", ErrPasskeyCheckRequired, err)
+		return identity.Session{}, fmt.Errorf("%w: %w", ErrPasskeyCheckRequired, err)
 	}
-	return o, s, nil
+	return s, nil
 }
 
 // sessionOn checks the allowed origin text and the session of token on it

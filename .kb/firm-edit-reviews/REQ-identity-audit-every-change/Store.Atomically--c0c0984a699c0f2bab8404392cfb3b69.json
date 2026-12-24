@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/postgres/store.go",
   "symbol": "Store.Atomically",
   "verdict": "keeps",
-  "note": "The outermost transaction writes the queued entries before it commits and rolls back if that fails; a rolled-back savepoint drops its own entries with its changes, a kept one hands them to the outer change.",
+  "note": "The entries are still appended in the transaction of the change they record, nested ones included. New is only that the database's check of an approval runs just before that; when it fails, nothing is kept. Agent's review, not shown to the author.",
   "statementHash": "sha256:76bda3d68b663230d6c32dc1fc9044d5b5901518976a1dc3b8395be0cced9c11",
-  "codeHash": "sha256:f57e2bb1bc63a9767647b90975cda5ef731c74e287f7de30344ee167c12c6b83",
-  "startLine": 65,
-  "endLine": 88,
-  "recordedAt": "2026-12-23T16:20:25.548Z"
+  "codeHash": "sha256:9aa71df52d50e87afea90a6275339d432e29a716084e5f9021b627652860ffcd",
+  "startLine": 71,
+  "endLine": 101,
+  "recordedAt": "2026-12-24T04:03:51.418Z"
 }

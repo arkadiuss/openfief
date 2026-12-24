@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-passkey-new-hostname",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.BeginEnrollmentLink",
+  "verdict": "keeps",
+  "note": "A logged-in owner session still gets a one-time link for a passkey on another allowed host; it starts here and now needs the owner's signature (D-60, D-183). Agent's review, not shown to the author.",
+  "statementHash": "sha256:0b021fe24d31725881c4f926d0dcbe7942ae62a2a2ef7626188ff8facfa7636e",
+  "codeHash": "sha256:36074ad9781b821a53d0eb20b92c78c8260739df1e263dead31306f97ad2d0b7",
+  "startLine": 220,
+  "endLine": 253,
+  "recordedAt": "2026-12-23T21:21:19.385Z"
+}

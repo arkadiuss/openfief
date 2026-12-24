@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.FinishPasskeyEnrollment",
+  "verdict": "keeps",
+  "note": "The database now ends the transaction that stores the passkey after five seconds. The signature by an enabled passkey, tied to the new key, is unchanged, and nothing is stored without it. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:e40dc2297f465618e01931f156f901d2a18469fc97faf85a554f0947ff645ccd",
+  "startLine": 159,
+  "endLine": 193,
+  "recordedAt": "2026-12-24T05:27:52.025Z"
+}

@@ -1309,6 +1309,55 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e3d0bb32f5dd
   - type: executable_for
+    from: SYM-approval-identity-app-approvaltaking-test-testapprovalnottakenisgivenagain
+    to: TEST-identity-approval-taking-app
+    created_at: 2026-12-23T18:21:54.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b0c5e2d652b
+  - type: covered_by
+    from: SYM-approval-identity-approvalend-owedend-overdue
+    to: TEST-identity-approval-owed-end-domain
+    created_at: 2026-12-23T22:41:49.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bd27a2ac34e
+  - type: covered_by
+    from: SYM-approval-identity-approvalend-owedend-overdue
+    to: TEST-identity-approval-containment-postgres
+    created_at: 2026-12-23T22:41:49.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d05eb3a761f
+  - type: implements
+    from: SYM-approval-identity-approvalend-owedend-overdue
+    to: REQ-identity-approval-end-stands
+    created_at: 2026-12-23T22:41:49.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb0f728ac4d3
+  - type: executable_for
+    from: SYM-enrolsig-cmd-core-newpasskeys-test-testnewpasskeysareannounced
+    to: TEST-core-new-passkeys
+    created_at: 2026-12-23T20:37:10.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87a931928d62
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-testpendingrecordchanged
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:45:03.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07a4d36cba0f
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-signature-test-testaddedpasskeyways
+    to: TEST-identity-signature-domain
+    created_at: 2026-12-23T20:48:27.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ee281f2ec9a
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-kills-test-authority
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T17:26:23.085Z
@@ -1350,6 +1399,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-685da79be163
+  - type: executable_for
+    from: SYM-approval-identity-app-approvallist-test-testrepeatedrequestisone
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-24T04:41:26.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-853527d8f268
   - type: implements
     from: SYM-m1-fiefs-app-ports-keptfills
     to: REQ-execution-kept-fill-holds-back

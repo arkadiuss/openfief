@@ -284,12 +284,14 @@ func oldColumns(t *testing.T, pool *pgxpool.Pool) []string {
 
 // tamper runs sql on the log as the database's administrator can: with the
 // append-only trigger off and the constraints that would refuse it gone.
+// PostgreSQL 18 lists NOT NULL among the constraints, and refuses to drop the
+// primary key's; the second loop drops the others on every version.
 func tamper(t *testing.T, pool *pgxpool.Pool, sql string) {
 	t.Helper()
 	if _, err := pool.Exec(t.Context(), `
 		ALTER TABLE identity.audit_log DISABLE TRIGGER audit_log_append_only;
 		DO $$ DECLARE c record; BEGIN
-			FOR c IN SELECT conname FROM pg_constraint WHERE conrelid = 'identity.audit_log'::regclass LOOP
+			FOR c IN SELECT conname FROM pg_constraint WHERE conrelid = 'identity.audit_log'::regclass AND contype <> 'n' LOOP
 				EXECUTE format('ALTER TABLE identity.audit_log DROP CONSTRAINT IF EXISTS %I', c.conname);
 			END LOOP;
 			FOR c IN SELECT attname FROM pg_attribute WHERE attrelid = 'identity.audit_log'::regclass AND attnum > 0 AND NOT attisdropped LOOP

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d183-2-enrolling-needs-a-signature",
+  "sourceFile": "internal/identity/app/enrollment.go",
+  "symbol": "Auth.createdPasskey",
+  "verdict": "keeps",
+  "note": "Still verifies the created key and refuses one the owner has. Merged as the enrollment branch has it, next to approvals. Agent's review, not shown to the author.",
+  "statementHash": "sha256:4b0a7f5f6311fb5ed1d5306b5e92f53d064a62818d237430ce9bb811333c31ea",
+  "codeHash": "sha256:291c7cd91ef1ba21132647e50e839010c3bb30710c5701ff6e62f2fc35753a3d",
+  "startLine": 404,
+  "endLine": 413,
+  "recordedAt": "2026-12-24T00:34:20.994Z"
+}

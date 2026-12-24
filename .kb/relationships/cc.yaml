@@ -1063,6 +1063,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-432556b534d8
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-joinedtaker
+    to: TEST-identity-approval-taking-postgres
+    created_at: 2026-12-23T18:22:50.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8dad85f08d03
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-joinedtaker
+    to: REQ-identity-approval-rules-checked-again
+    created_at: 2026-12-23T18:22:50.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a844a6cb77c
+  - type: executable_for
+    from: SYM-approval-cmd-core-approvals-test-approveinui
+    to: TEST-core-approvals
+    created_at: 2026-12-23T18:39:02.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48d1acd53ec0
+  - type: verified_by
+    from: SCEN-identity-approval-requests-bounded
+    to: TEST-identity-approval-list-app
+    created_at: 2026-12-23T20:29:54.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3935e0c83a9
+  - type: verified_by
+    from: SCEN-identity-approval-requests-bounded
+    to: TEST-identity-approval-list-postgres
+    created_at: 2026-12-23T20:29:55.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16bf2ef2138b
+  - type: verified_by
+    from: SCEN-identity-approval-requests-bounded
+    to: TEST-identity-approval-connectapi
+    created_at: 2026-12-23T20:29:55.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53a94e78a64b
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-app-enrollment-test-testmaydismissaddedpasskey
+    to: TEST-identity-enrollment-app
+    created_at: 2026-12-23T20:45:18.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05b1cb3c9926
+  - type: executable_for
+    from: SYM-enrolsig-internal-identity-connectapi-invites-test-invitestore-saveenrollmentcode
+    to: TEST-identity-invites-connectapi
+    created_at: 2026-12-23T20:46:00.367Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3625c79247fd
   - type: verified_by
     from: SCEN-execution-corrections
     to: TEST-execution-correction
@@ -1112,3 +1168,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-775c6cc1c1dd
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest
+    to: REQ-identity-unused-links-listed
+    created_at: 2026-12-24T02:38:32.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcb8fd3ee5c6
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-cancelenrollmentlinkrequest
+    to: TEST-identity-links-api
+    created_at: 2026-12-24T03:04:23.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-358d8909d303

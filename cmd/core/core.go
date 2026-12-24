@@ -200,8 +200,8 @@ func historyOptions(pool *pgxpool.Pool, vstore *valuationpg.Store) viewsapp.Opti
 // TransferService (D-105), the AttentionService (D-130) and the
 // CashCheckpointService (D-158), to the view
 // plugins callers accepts (D-69, D-79, D-115), and the AskModelService
-// (D-203) to the plugins askCallers accepts, the one that serves browsers
-// alone. The read API
+// (D-203) and the ApprovalService (D-244) to the plugins askCallers accepts,
+// the one that serves browsers alone. The read API
 // lists the installed plugins from installed, and without it, outside a
 // cluster, answers that they are unknown. Start the River client to run
 // the workers.
@@ -219,7 +219,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		return nil, err
 	}
 	authz := acc.authorizer
-	auth, changes, err := newAuthWithOutbox(pool, &cfg.Auth, now, acc.grants)
+	auth, changes, err := newAuthWithOutbox(pool, &cfg.Auth, now, acc.grants, log)
 	if err != nil {
 		return nil, err
 	}
@@ -257,7 +257,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		attention: attn.items, names: names, rekeyers: rekeyers(vstore, portfoliopg.New(joined(pool)), names, l),
 		providers: agents.providers,
 	}
-	plugin, owners := withPortfolioServices(withAuthService(apis.plugin, auth, callers, log), models, newMaintainer(pool, rv, agents, attn, views, auth, cfg.Auth.Origins, l, authz, now), callers, log), ingestOwners(auth, cfg.Auth.Origins, authz)
+	plugin, owners := withPortfolioServices(withApprovalService(withAuthService(apis.plugin, auth, callers, log), auth, askCallers, log), models, newMaintainer(pool, rv, agents, attn, views, auth, cfg.Auth.Origins, l, authz, now), callers, log), ingestOwners(auth, cfg.Auth.Origins, authz)
 	plugin = withIngestServices(plugin, deps, owners, callers, log)
 	plugin = withOnboardingServices(plugin, newSleeves(acc.sleeves, auth, cfg.Auth.Origins),
 		newAccounts(deps, owners, accountTerms{recorder, vstore}), auth, callers, log)
