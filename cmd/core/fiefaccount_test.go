@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"sync"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -242,6 +243,79 @@ func TestConcurrentApprovalsNeverPassTheAccountsCash(t *testing.T) {
 		if passed != 1 {
 			t.Errorf("run %d: %d of the approvals passed, want 1", run, passed)
 		}
+	}
+}
+
+// TestReapprovalStaysWithinTheAccountsCash checks that a suspended fief is active again
+// only while its account covers what its fiefs have left to spend, with what a top-up gives
+// back, or without one (D-285), and that a repeat on the same approval asks nothing again.
+func TestReapprovalStaysWithinTheAccountsCash(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.open(t, "fief-2", "3000", fiefs.ModeAutotrade)
+	f.sellAt(t, "lost", "95")
+	lost := f.get(t, "fief-1")
+	// 10 units bought at 100 PLN and sold at 95, with a fee of 1 each time.
+	if left := lost.Fief.Budget.LeftToSpend(); !left.Equal(zloty(t, "4948")) {
+		t.Fatalf("the fief has %v left to spend, want 4,948 PLN", left)
+	}
+	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
+	noErr(t, "suspending", err)
+	reapprove := func(cash, topUp string, by fiefs.Approval) error {
+		f.sources.accountCash["account-1"] = zloty(t, cash)
+		_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: by, Account: fiefs.ConnectionTrading, TopUp: zloty(t, topUp)})
+		return err //nolint:wrapcheck // the test reads the ledger's own error
+	}
+	if err = reapprove("7947.99", "0", newApproval()); !errors.Is(err, fiefs.ErrAccountCash) {
+		t.Errorf("reapproving a grosz past the cash: %v, want ErrAccountCash", err)
+	}
+	if err = reapprove("7999.99", "52", newApproval()); !errors.Is(err, fiefs.ErrAccountCash) {
+		t.Errorf("topping up a grosz past the cash: %v, want ErrAccountCash", err)
+	}
+	f.sources.down = "account cash"
+	if err = reapprove("8000", "0", newApproval()); !errors.Is(err, errSourceDown) {
+		t.Errorf("reapproving with the account's cash unknown: %v, want it refused", err)
+	}
+	f.sources.down = ""
+	if s := f.get(t, "fief-1").Fief.State; s != fiefs.StateSuspended {
+		t.Fatalf("the refused fief is %s, want it suspended", s)
+	}
+	noErr(t, "reapproving at exactly the cash", reapprove("7948", "0", newApproval()))
+	_, err = f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
+	noErr(t, "suspending again", err)
+	by := newApproval()
+	noErr(t, "topping up to exactly the cash", reapprove("8000", "52", by))
+	noErr(t, "repeating it", reapprove("0", "52", by))
+}
+
+// TestReapprovalWaitsForAnApproval tops a suspended fief up while a fief of another sleeve
+// is being approved on the same account and has read its cash: the top-up waits for it,
+// and is then refused, since the cash covers only one of the two (D-285).
+func TestReapprovalWaitsForAnApproval(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.sellAt(t, "lost", "95")
+	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
+	noErr(t, "suspending", err)
+	f.proposeOf(t, "fief-2", "agent-2", "sleeve-2")
+	f.sources.accountCash["account-1"] = zloty(t, "9999")
+	toppedUp := make(chan error, 1)
+	var once sync.Once
+	f.sources.onAccountCash = func() {
+		once.Do(func() {
+			go func() {
+				_, err := f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), Account: fiefs.ConnectionTrading, TopUp: zloty(t, "52")})
+				toppedUp <- err
+			}()
+			f.until(t, `SELECT EXISTS (SELECT FROM pg_locks JOIN pg_database d ON d.oid = database
+				WHERE locktype = 'advisory' AND NOT granted AND datname = current_database())`)
+		})
+	}
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeAutotrade)))
+	if err := <-toppedUp; !errors.Is(err, fiefs.ErrAccountCash) {
+		t.Errorf("topping up once the other fief is approved: %v, want ErrAccountCash", err)
 	}
 }
 

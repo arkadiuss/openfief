@@ -251,13 +251,31 @@ func (s *Fiefs) Close(ctx context.Context, id fiefs.ID, ownerSession OwnerSessio
 	})
 }
 
-// CheckTopUp fails with ErrSleeveCash when the sleeve can't afford a top-up of
-// the fief r (D-238): when its leases, this fief's among them, are more than its
-// cash. A top-up only gives the fief back what its lease lost, so what the
-// leases may hold together covers every top-up of theirs. It changes neither the
-// leases nor what the cash counts, so it needs no lock on the sleeve.
-func (s *Fiefs) CheckTopUp(ctx context.Context, r *Record) error {
-	return s.fits(ctx, r, r.Fief.Budget.Lease().Amount())
+// LockCash holds the cash of the fief's sleeve and account against every other approval
+// until the transaction ctx carries ends. It comes before the kills over the fief and the
+// fief itself.
+func (s *Fiefs) LockCash(ctx context.Context, id fiefs.ID) error {
+	r, err := s.Get(ctx, id)
+	if err != nil {
+		return err
+	}
+	return s.lockCash(ctx, id, r.Sleeve, r.Fief.Account)
+}
+
+// CheckReapproval fails with fiefs.ErrAccountCash when the account's cash doesn't cover
+// what its fiefs have left to spend, that of the fief as it is active again included
+// (D-285), with a top-up or without: what the account lacks isn't spendable again. With a
+// top-up it also fails with ErrSleeveCash when the sleeve's leases, this fief's among
+// them, are more than its cash (D-238): a top-up only gives the fief back what its lease
+// lost, so what the leases may hold together covers every top-up of theirs. The caller
+// holds the locks of both (LockCash).
+func (s *Fiefs) CheckReapproval(ctx context.Context, was *Record, next *fiefs.Fief, toppedUp bool) error {
+	if toppedUp {
+		if err := s.fits(ctx, was, was.Fief.Budget.Lease().Amount()); err != nil {
+			return err
+		}
+	}
+	return s.backed(ctx, next)
 }
 
 // voidApproval voids the approval of one fief for a removed passkey.

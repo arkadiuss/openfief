@@ -1476,20 +1476,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6e1b4a8d0614
-  - type: implements
-    from: SYM-m1-fiefs-app-fiefs-fiefs-checktopup
-    to: REQ-fiefs-sleeve-cash
-    created_at: 2026-12-23T16:09:02.209Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7731302b094a
-  - type: covered_by
-    from: SYM-m1-fiefs-app-fiefs-fiefs-checktopup
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T16:09:02.237Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-876ebfeb3576
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-kills-test-killscopes
     to: TEST-core-budget-ledger

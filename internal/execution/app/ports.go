@@ -255,9 +255,13 @@ type Money interface {
 	Valuation(ctx context.Context, r *fiefsapp.Record) (fiefs.Valuation, error)
 	// ValueFlows gives the fief's cash flows that have no value theirs.
 	ValueFlows(ctx context.Context, fief fiefs.ID) error
-	// CheckTopUp fails with fiefsapp.ErrSleeveCash when the fief's sleeve can't
-	// afford to top it up (D-238).
-	CheckTopUp(ctx context.Context, r *fiefsapp.Record) error
+	// LockCash holds the cash of the fief's sleeve and account until the transaction
+	// ends. It comes before the kills over the fief and the fief itself.
+	LockCash(ctx context.Context, fief fiefs.ID) error
+	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't
+	// cover it as next, active again (D-285), and with fiefsapp.ErrSleeveCash when its
+	// sleeve can't afford the top-up in it, if there is one (D-238).
+	CheckReapproval(ctx context.Context, was *fiefsapp.Record, next *fiefs.Fief, toppedUp bool) error
 }
 
 // Policy is what the owner set for a fief's rules (D-242): the parameters of

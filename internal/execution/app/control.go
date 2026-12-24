@@ -216,8 +216,11 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 // Reapprove makes a suspended fief active again on the owner's approval of r
 // (fiefs.Fief.ReapproveWith), once its orders are done and settled. It returns
 // what of a top-up stays in the sleeve, and fails with fiefsapp.ErrSleeveCash
-// for one while the sleeve's leases are more than its cash (D-238). The mode and settings r carries are kept
-// with its approval as one decision (D-267, D-270). The fief's peak and value are
+// for one while the sleeve's leases are more than its cash (D-238). With a top-up or
+// without, it fails with fiefs.ErrAccountCash while the account's cash doesn't cover what
+// its fiefs have left to spend, this one's included (D-285). It takes the locks of an
+// approval in their order: the sleeve, the account, the kills, the fief. The mode and
+// settings r carries are kept with its approval as one decision (D-267, D-270). The fief's peak and value are
 // read here, so r.Now is ignored, and a drawdown limit the domain doesn't find
 // wide enough for them fails with fiefs.ErrLimitNotWider.
 //
@@ -228,7 +231,13 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Reactivation) (kernel.Money, error) {
 	var rest kernel.Money
 	d := &fiefsapp.Decision{Event: fiefs.EventReapprove, Approval: r.Approval, Connection: r.Account, Asked: askedReactivation(r)}
-	_, err := l.authorize(ctx, fief, func(ctx context.Context, s *step) error {
+	over := func(ctx context.Context, fief fiefs.ID) (fiefsapp.Standing, error) {
+		if err := l.money.LockCash(ctx, fief); err != nil {
+			return fiefsapp.Standing{}, fmt.Errorf("holding the cash: %w", err)
+		}
+		return l.fiefs.KillsOver(ctx, fief)
+	}
+	_, err := l.changeUnder(ctx, fief, over, func(ctx context.Context, s *step) error {
 		done, err := l.decided(ctx, s, d)
 		if err != nil {
 			return err
@@ -266,10 +275,8 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	if kept := l.noneKept(ctx, s.was.Fief.ID, anyKept); kept != nil {
 		return kept
 	}
-	if r.TopUp.Sign() > 0 {
-		if err = l.money.CheckTopUp(ctx, s.was); err != nil {
-			return fmt.Errorf("topping up: %w", err)
-		}
+	if err = l.money.CheckReapproval(ctx, s.was, &next, r.TopUp.Sign() > 0); err != nil {
+		return fmt.Errorf("comparing with the cash: %w", err)
 	}
 	s.next, s.value = next, fiefsapp.ValueAround(&now, &did.Now)
 	d.Rest = did.Rest

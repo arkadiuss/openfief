@@ -271239,20 +271239,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-fiefs-sleeve-cash
-  - id: SYM-m1-fiefs-app-fiefs-fiefs-checktopup
-    title: Fiefs.CheckTopUp
-    status: active
-    sourceFile: internal/fiefs/app/fiefs.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T16:08:59.365Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-fiefs-sleeve-cash
   - id: SYM-m1-fiefs-app-fiefs-fiefs-fits
     title: Fiefs.fits
     status: active
@@ -287363,13 +287349,13 @@ symbols:
       - type: implements
         target: REQ-fiefs-account-named-for-good
   - id: SYM-m1-fiefs-app-fiefs-fiefs-lockcash
-    title: Fiefs.lockCash
+    title: Fiefs.LockCash
     status: active
     sourceFile: internal/fiefs/app/fiefs.go
     origin:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-24T09:06:38.484Z
+      recorded_at: 2026-12-24T10:04:13.896Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -287517,6 +287503,44 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-24T09:07:21.855Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: covered_by
+        target: TEST-fiefs-account
+      - type: implements
+        target: REQ-fiefs-account-cash
+  - id: SYM-m1-cmd-core-fiefaccount-test-testreapprovalstayswithintheaccountscash
+    title: TestReapprovalStaysWithinTheAccountsCash
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:03:58.128Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-cmd-core-fiefaccount-test-testreapprovalwaitsforanapproval
+    title: TestReapprovalWaitsForAnApproval
+    status: active
+    sourceFile: cmd/core/fiefaccount_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:04:06.086Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-accounts
+  - id: SYM-m1-fiefs-app-fiefs-fiefs-checkreapproval
+    title: Fiefs.CheckReapproval
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
+      recorded_at: 2026-12-24T10:04:21.693Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
