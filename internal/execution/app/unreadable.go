@@ -311,5 +311,5 @@ func anyKept(*KeptName) bool { return true }
 // that named no account may be of any.
 func (p *Placed) names(k *KeptName) bool {
 	return k.Intent == p.Intent.ID ||
-		(k.Order != "" && k.Order == p.Order.BrokerID && (k.Account == "" || k.Account == p.Order.Account))
+		(k.Order != "" && p.Order != nil && k.Order == p.Order.BrokerID && (k.Account == "" || k.Account == p.Order.Account))
 }

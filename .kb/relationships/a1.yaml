@@ -1357,6 +1357,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-721494402a0b
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-pop
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:50:54.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7144362381a2
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-pop
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:50:54.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d18ac331a05f
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-brokerevent-wellformed
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:28:37.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2ad14f44774
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-brokerevent-wellformed
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:28:38.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3e9aa4f088a
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testslowreadingdoesntmovethecursorback
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:00.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed7a991a3430
   - type: executable_for
     from: SYM-approval-cmd-core-approvals-test-testfullcallbacksareanerror
     to: TEST-core-approvals

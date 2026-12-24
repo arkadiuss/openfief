@@ -1336,6 +1336,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7bf22ee6c871
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-gatewayfixture-holds
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:19:25.274Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-899b69e4d9c3
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-begin
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:35:30.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-652f932510c8
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-begin
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:35:30.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0669c4e69de6
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-routed
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:37:21.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ccea7b412ad
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-routed
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T23:37:21.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6fecaab4bb2
+  - type: verified_by
+    from: SCEN-execution-kill-to-repeat
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:31:38.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efc015aa2ec7
   - type: covered_by
     from: SYM-approval-views-ui-enrollment-server-loadsignins
     to: TEST-ui-unused-links
@@ -1378,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24d5201249ce
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-limits-test-testsettlingcountseveryorderunderthereference
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T04:57:51.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33dcf7824a45

@@ -1,16 +1,17 @@
 ---
 title: Approvals happen in the built-in UI, in an owner session, with a passkey signature (D-26) bound to the hash of the exact intent or change.
 status: open
-firmness: exploratory
+firmness: firm
 tags:
   - approvals
   - decision:D-244
 semantic_text: Approvals happen in the built-in UI, in an owner session, with a passkey signature (D-26) bound to the hash of the exact intent or change.
 rationale: Reason not stated beyond the decision's own text.
 origin:
-  kind: agent
-  ref: design-decisions, docs/DESIGN.md at 9c839c5b, with the coordinator session's brief for approvals, 2026-12-23
-  recorded_at: '2026-12-23T21:39:44.579Z'
+  kind: import
+  ref: design-decisions:D-244#1
+  approved_by: author, 2026-12-23
+  recorded_at: '2026-12-24T10:41:05.000Z'
 semantic_inventory:
   - claim_key: CLAIM-1FD0100E16DFCD43
     claim_text: Approvals happen in the built-in UI, in an owner session, with a passkey signature (D-26) bound to the hash of the exact intent or change
@@ -28,6 +29,9 @@ logic_claims:
   - CLAIM-1FD0100E16DFCD43
 id: REQ-decision-d244-1-signature-bound-to-the-exact-change
 type: req
+required_evidence: asserted
+text_ref: design-decisions:D-244#1
+approved_by: author, 2026-12-23
 ---
 Approvals happen in the built-in UI, in an owner session, with a passkey signature (D-26) bound to the hash of the exact intent or change.
 

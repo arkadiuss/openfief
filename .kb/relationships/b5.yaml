@@ -1371,6 +1371,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f296d3be0c7c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testmissingcashsuspendsthefiefsthatneedit
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:21:01.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a66baa077ee
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-due
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:33:44.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3044c07e16a
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-due
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:33:45.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ed61ff8fe6d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-runboth
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T23:40:38.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e7932aa3429
   - type: implements
     from: SYM-m1-execution-app-kills-budgetledger-clearkill
     to: REQ-fiefs-global-kill-stands
@@ -1393,6 +1421,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7064759314cd
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-wantsales
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:49:24.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5d314e9338d
+  - type: executable_for
     from: SYM-approval-views-ui-enrollment-test-fakeauth-listenrollmentlinks
     to: TEST-ui-unused-links
     created_at: 2026-12-24T02:14:33.577Z
@@ -1413,3 +1448,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b8d712c5197
+  - type: specified_by
+    from: REQ-decision-d245-3-kill-cancels-agents-orders-and-suspends
+    to: SCEN-execution-kill-spares-sales
+    created_at: 2026-12-24T10:29:59.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b641d790251

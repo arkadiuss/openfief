@@ -1147,6 +1147,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb548a9f83c1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testorderwhoseeventsarelostisfinished
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:42:38.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14076d051f73
   - type: implements
     from: SYM-a1-sdk-go-gen-openfief-models-v1-ask-pb-ask-question-response-get-cards
     to: REQ-models-ask-box-model-through-router
@@ -1189,6 +1196,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a35a10fdf71c
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-waits
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T09:22:53.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a468b363b782
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-waits
+    to: REQ-execution-routed-orders-wait
+    created_at: 2026-12-24T09:22:53.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-630a14057dc3
   - type: executable_for
     from: SYM-approval-identity-postgres-approvalforce-test-testconsumerthatchecksatonce
     to: TEST-identity-approval-force-postgres

@@ -1525,6 +1525,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fb9c15152ba
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-disconnect
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:49:42.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5544ca62e083
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-disconnect
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:49:42.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-256513cc642f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-gatewayfixture-findings
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:19:42.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b0ac11f8a24
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-withdrawlocked
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:36:35.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdf68e60d1c2
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-withdrawlocked
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T23:36:35.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3a180f4f197
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testeventofareconciledorderhasitcomparedagain
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:13.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ac3b8ec4475
   - type: depends_on
     from: REQ-identity-audit-chain-upgrade
     to: REQ-decision-d250-2-entry-carries-the-previous-hash
@@ -1644,6 +1686,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56f0eb31fe6d
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-withdrawlocked
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:14:38.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-191c5ce537ec
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-withdrawlocked
+    to: REQ-execution-agent-withdraws-before-fill
+    created_at: 2026-12-24T07:14:38.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7adc914019e7
   - type: executable_for
     from: SYM-approval-identity-approval-test-testchecktext
     to: TEST-identity-approval-domain
@@ -1651,3 +1707,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ecf7c82ed2c9
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-routeduntil
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T10:38:28.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39f55c355920

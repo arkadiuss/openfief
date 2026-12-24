@@ -1448,6 +1448,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-27829b04233b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-killsales-test-testcorethatdiesinakillleavestheownerssale
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:50:01.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea7f2d4cd880
   - type: specified_by
     from: REQ-identity-shut-out-waits-for-none
     to: SCEN-identity-shut-out-waits-for-none

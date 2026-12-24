@@ -1238,6 +1238,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-487dcbf68b81
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gateway
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:23:39.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce1399b2849e
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gateway
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:23:39.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cc18023bef7
   - type: validates
     from: TEST-execution-routing
     to: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
@@ -1315,6 +1329,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a942af6ed4da
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-bookof
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T05:00:38.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92472df20199
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-bookof
+    to: REQ-execution-settling-needs-proof
+    created_at: 2026-12-24T05:00:38.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6368d30e75b2
   - type: implements
     from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-listenrollmentlinksresponse-getlinks
     to: REQ-identity-unused-links-listed

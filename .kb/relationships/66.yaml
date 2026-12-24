@@ -1197,6 +1197,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f9f2d0a49262
   - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-beginfirst
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:27:14.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-018f281619f5
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-beginfirst
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:27:14.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33af69331c64
+  - type: covered_by
     from: SYM-approval-identity-app-approvaltaking-taking
     to: TEST-identity-approval-taking-app
     created_at: 2026-12-23T19:44:48.477Z
@@ -1252,3 +1266,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71676c58e545
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-closepools
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T02:45:00.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cd2202bf4f1
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-auditlog
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T09:43:31.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-683c8ed64fba
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-auditlog
+    to: REQ-execution-routed-orders-wait
+    created_at: 2026-12-24T09:43:31.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00fd1af69e59

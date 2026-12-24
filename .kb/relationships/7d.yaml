@@ -1539,6 +1539,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9fa9f30f747e
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-fill-exported
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:57:17.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25edef92c599
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-fill-exported
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:57:17.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7575da5d886f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-submitone
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:22:05.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64a7ebc62d6d
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-scanreceived
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:37:13.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6921bf554e4
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-scanreceived
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:37:13.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1033af9cc7a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-request
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:37:30.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a9cf7087bda
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-request
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:37:30.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-424f85fb90a2
   - type: specified_by
     from: REQ-decision-d250-2-a-command-verifies-the-chain
     to: SCEN-identity-audit-chain-verify
@@ -1546,6 +1595,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9ec0335b47d
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-givesup
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T05:00:05.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7bb0dcde9c1
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-givesup
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-24T05:00:05.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75d021e611ff
   - type: executable_for
     from: SYM-approval-identity-app-approvals-test-testrequestlifetimes
     to: TEST-identity-approval-app

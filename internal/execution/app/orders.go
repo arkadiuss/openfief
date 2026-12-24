@@ -209,6 +209,12 @@ func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outco
 	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Expire) })
 }
 
+// Withdraw ends an intent its agent withdrew before it was routed and releases its
+// reservation. A routed one's withdrawal cancels its order (Gateway.Cancel).
+func (l *BudgetLedger) Withdraw(ctx context.Context, id execution.IntentID) (Outcome, error) {
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Withdraw) })
+}
+
 // BrokerReject ends a routed intent whose order the broker refused and releases
 // its reservation. It is refused once the broker has accepted the order.
 func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) (Outcome, error) {
@@ -445,7 +451,7 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 // accepted it learns here which one it was.
 func (p *Placed) fill(o *execution.Order, f *execution.Fill) (execution.Order, execution.FillBooking, error) {
 	if p.Order == nil {
-		return p.Intent.Fill(o, f) //nolint:wrapcheck // the caller says what failed
+		return p.Intent.Fill(p.filledIn(o), f) //nolint:wrapcheck // the caller says what failed
 	}
 	order := *p.Order
 	if order.BrokerID == "" {
@@ -455,6 +461,20 @@ func (p *Placed) fill(o *execution.Order, f *execution.Fill) (execution.Order, e
 		return execution.Order{}, execution.FillBooking{}, fmt.Errorf("%w: the fill is of another order than the intent's", execution.ErrInvalidOrder)
 	}
 	return order.Fill(f) //nolint:wrapcheck // the caller says what failed
+}
+
+// filledIn returns the order o that a report names with what it leaves out, its
+// limit or its quantity, taken from the intent: the report may be the first the
+// ledger hears of the order.
+func (p *Placed) filledIn(o *execution.Order) *execution.Order {
+	out := *o
+	if out.Limit.Currency().IsZero() && out.Limit.IsZero() {
+		out.Limit = p.Intent.Limit
+	}
+	if out.Quantity.IsZero() {
+		out.Quantity = p.Intent.Quantity
+	}
+	return &out
 }
 
 // book books the fill f of i, with the breaches the order found, to the fief's

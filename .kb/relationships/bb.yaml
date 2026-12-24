@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c7dcea660f3
+  - type: specified_by
+    from: REQ-decision-d282-1-kill-leaves-the-owners-sale-working
+    to: SCEN-execution-kill-spares-sales
+    created_at: 2026-12-24T10:30:12.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28922e12f188

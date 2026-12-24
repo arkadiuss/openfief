@@ -1231,6 +1231,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f003a6fa7c5d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testkillsweepsoncemore
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:44:48.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aee6ff47a755
   - type: covered_by
     from: SYM-approval-identity-app-ownerapprovals-auth-approval
     to: TEST-identity-approval-app

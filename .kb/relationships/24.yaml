@@ -1253,6 +1253,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-74df93cd96ed
   - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-repeat
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:50:05.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3804eb80605d
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-repeat
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:50:05.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d552379262bc
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testorderwithoutananswerislookedupbeforeitisplacedagain
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:17:08.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6998009cb398
+  - type: covered_by
     from: SYM-approval-identity-postgres-approvals-evidencecolumns
     to: TEST-identity-approval-postgres
     created_at: 2026-12-23T17:48:14.148Z

@@ -1378,6 +1378,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3a003d635e2
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-brokerevent-key
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:28:52.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a8341984b6c
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-brokerevent-key
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:28:52.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-504c2e709449
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-brokerevent-key
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:39:20.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba2c9dfacb72
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-brokerevent-key
+    to: REQ-execution-fill-not-lost
+    created_at: 2026-12-24T02:39:20.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5aa253365230
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-tryend
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T09:13:28.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f08fd4448323
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-tryend
+    to: REQ-execution-every-cancel-goes-out
+    created_at: 2026-12-24T09:13:28.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bf34bfc5c1a
   - type: implements
     from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-gettargetorigin
     to: REQ-identity-unused-links-listed

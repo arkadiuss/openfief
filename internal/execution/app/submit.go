@@ -40,10 +40,11 @@ type Submission struct {
 //
 // An intent that can't be judged is an error and leaves no trace: one that is
 // malformed or whose ID is taken, one of a fief that isn't active or is in
-// draft_only mode, or one whose rules, market data or fees can't be read, with
-// ErrUnavailable (D-248), as is one whose rules changed or whose market data grew
-// old before it was stored. While a kill stands over the fief every intent fails
-// with fiefsapp.ErrKilled.
+// draft_only mode, or one whose rules, market data or fees can't be read, or whose
+// account wasn't reconciled lately, or while the audit log can take no entry, with
+// ErrUnavailable (D-248), as is one whose rules changed or whose market data grew old
+// before it was stored. While a kill stands over the fief every intent fails with
+// fiefsapp.ErrKilled.
 //
 // The reservation is tried without the fief's lock first: the intent is judged
 // on the fief as it was read, and the update that reserves takes effect only if
@@ -117,11 +118,18 @@ type rulebook struct {
 }
 
 // rulebook reads the fief's rules and the instrument's market data, or fails with
-// ErrUnavailable.
+// ErrUnavailable, also while the fief's reconciliation is stale or the audit log can
+// take no entry.
 func (l *BudgetLedger) rulebook(ctx context.Context, fief fiefs.ID, in ledger.Instrument) (*rulebook, error) {
 	at, err := l.now(ctx)
 	if err != nil {
 		return nil, err
+	}
+	if err = l.sources.Reconciled(ctx, fief); err != nil {
+		return nil, fmt.Errorf("%w: the reconciliation: %w", ErrUnavailable, err)
+	}
+	if err = l.sources.AuditLog(ctx); err != nil {
+		return nil, fmt.Errorf("%w: the audit log: %w", ErrUnavailable, err)
 	}
 	set, err := l.sources.Policy(ctx, fief)
 	if err != nil {

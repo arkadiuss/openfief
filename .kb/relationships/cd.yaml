@@ -1428,6 +1428,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9f89224be62d
   - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-orders
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:51:16.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12d60cb02fc7
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-orders
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:51:16.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc3465680608
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-giveup
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:35:39.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6eba810f79cc
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-giveup
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T23:35:39.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-156eb1cc5e6b
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-endorders
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:38:16.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c88e8e5b934
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-endorders
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T23:38:16.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e30979f99a89
+  - type: covered_by
     from: SYM-approval-identity-auditapproval-isapprovalaction
     to: TEST-identity-approval-audit-domain
     created_at: 2026-12-23T17:33:13.045Z
@@ -1560,6 +1602,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f7a76f56c35
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-endorders
+    to: REQ-execution-lost-end
+    created_at: 2026-12-24T09:52:49.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fee50720b68
   - type: covered_by
     from: SYM-approval-identity-app-approvaltries-callbacks-counthung
     to: TEST-identity-callbacks-app
@@ -1595,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09e8dc7a8c0c
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-endorders
+    to: REQ-decision-d293-1-brokers-list-ends-an-order
+    created_at: 2026-12-24T10:31:35.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3dc1a9895910

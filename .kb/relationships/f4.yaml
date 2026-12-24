@@ -1085,6 +1085,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-80d26ee38bb1
   - type: covered_by
+    from: SYM-gateway-execution-app-broker-brokerevent
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:52:50.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7fd064c131e
+  - type: implements
+    from: SYM-gateway-execution-app-broker-brokerevent
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:52:50.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bbce65781d1
+  - type: covered_by
     from: SYM-approval-identity-postgres-approvals-store-usepasskey
     to: TEST-identity-approval-postgres
     created_at: 2026-12-23T17:48:44.446Z
@@ -1189,6 +1203,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fde11e237a5e
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelall
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T01:32:28.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e088476ab77
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelall
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T01:32:28.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e54671a9718f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-testcorrectedreportofakeptfillisbooked
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:44:04.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07548a453a18
   - type: covered_by
     from: SYM-approval-views-ui-enrollment-server-cancelenrollmentlink
     to: TEST-ui-unused-links

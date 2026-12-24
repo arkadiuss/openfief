@@ -1546,6 +1546,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9860f2510a9
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-fill
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:50:43.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94bfefb5ad81
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-fill
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:50:43.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57e9ee7d1e3c
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gateway-run
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:23:57.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eea3c07ebd40
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gateway-run
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:23:58.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5b01b9d0772
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connections-connections-of
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:30:31.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0630aa0d3947
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connections-connections-of
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T23:30:31.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ba1132e97e9
+  - type: executable_for
+    from: SYM-gateway-execution-brokertest-connection-test-testconnectionrejectslate
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:30:37.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-231a430a8072
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-testfillsofabusyfiefarebookedlater
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:44:22.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6644fd1d1cc
   - type: executable_for
     from: SYM-approval-identity-postgres-invites-test-testpendingcodes
     to: TEST-identity-unused-links-postgres

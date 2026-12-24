@@ -1505,6 +1505,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-38560841cacb
   - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-books
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:34:31.288Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bed454bf4623
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-books
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:34:31.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9db26cb7737b
+  - type: covered_by
     from: SYM-approval-identity-app-approvalports-approvalstore
     to: TEST-identity-approval-app
     created_at: 2026-12-23T17:36:33.531Z
@@ -1560,6 +1574,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-159489ef5218
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-checkorders
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T05:00:49.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9903f70a9fbe
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-checkorders
+    to: REQ-execution-fill-not-lost
+    created_at: 2026-12-24T05:00:49.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85c1092b212c
+  - type: covered_by
+    from: SYM-gateway-execution-clientref-clientref-ofintent
+    to: TEST-execution-client-reference
+    created_at: 2026-12-24T06:52:43.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-273f26bc3d51
+  - type: implements
+    from: SYM-gateway-execution-clientref-clientref-ofintent
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-24T06:52:43.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7604e573e25d
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-known
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:19:26.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6597d2db3761
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-known
+    to: REQ-execution-every-cancel-goes-out
+    created_at: 2026-12-24T08:19:26.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4121ea35bc0
   - type: executable_for
     from: SYM-approval-views-ui-fakes-test-invitesleft
     to: TEST-ui-passkey-check

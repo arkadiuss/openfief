@@ -1386,6 +1386,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-73752f5374cd
   - type: executable_for
+    from: SYM-gateway-execution-clientref-test-testclientrefisofoneintentofonefief
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:46:45.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-018bd1953219
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-placed
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:16:22.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-685da79be163
+  - type: executable_for
     from: SYM-approval-identity-app-approvallist-test-testrepeatedrequestisone
     to: TEST-identity-approval-list-app
     created_at: 2026-12-24T04:41:26.939Z
@@ -1427,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4317f013aac3
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-testagentwithdrawsanorderthebrokerhas
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:14:02.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebb2be5da22a
+  - type: specified_by
+    from: REQ-execution-gateway-durations
+    to: SCEN-execution-gateway-durations
+    created_at: 2026-12-24T08:06:06.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00a6b5f67f53

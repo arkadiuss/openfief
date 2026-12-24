@@ -327,6 +327,11 @@ func (i *Intent) Deny() (Intent, error) { return i.move("", EventDeny) }
 // expiry cancels its order: CancelBeforeAccept, or Order.Expire.
 func (i *Intent) Expire() (Intent, error) { return i.move("", EventExpire) }
 
+// Withdraw ends an intent its agent withdrew before it was routed; its
+// reservation is released outright. A routed intent's withdrawal cancels its
+// order: CancelBeforeAccept, or Order.Cancel.
+func (i *Intent) Withdraw() (Intent, error) { return i.move("", EventCancel) }
+
 // Kill ends an intent awaiting approval or not yet routed, as a kill does
 // (D-245); its reservation is released outright. A routed intent's kill
 // cancels its order: CancelBeforeAccept, or Order.Kill.
@@ -373,8 +378,8 @@ func (i *Intent) Accept(o *Order) (Order, error) {
 // whatever its fief's mode became since: the order under the ID its import
 // gives it, for the intent's quantity and limit price, whose fills, handed
 // in, are booked against the intent's reservation as a routed order's are.
-// Which imported transaction is the order is decided outside this package,
-// and how is not decided (P-70): nothing here matches.
+// Which imported transaction is the order is decided outside this package
+// (D-291), which isn't built yet: nothing here matches.
 func (i *Intent) HandIn(o *Order) (Order, error) {
 	if o.BrokerID == "" || !o.Quantity.Equal(i.Quantity) || !o.Limit.Equal(i.Limit) {
 		return Order{}, fmt.Errorf("%w: the imported order is not the intent's", ErrInvalidOrder)
@@ -382,14 +387,15 @@ func (i *Intent) HandIn(o *Order) (Order, error) {
 	return i.start(EventHandIn, o)
 }
 
-// CancelBeforeAccept returns the cancelled order of a routed intent whose kill
-// or expiry (event) the broker confirmed, as c, before it accepted the order.
+// CancelBeforeAccept returns the cancelled order of a routed intent whose kill,
+// expiry or withdrawal by its agent (event) was confirmed, as c, before the broker
+// accepted the order.
 // Nothing is filled, so the whole reservation is released (ReleaseCancelled). Any
 // other event is refused with a *TransitionError, and a c that confirms units
 // filled with ErrInvalidConfirmation: those prove the broker accepted the order, so
 // the caller takes the acceptance first (Accept) and then the cancel.
 func (i *Intent) CancelBeforeAccept(event Event, c *Confirmation) (Order, error) {
-	if event != EventKill && event != EventExpire {
+	if event != EventKill && event != EventExpire && event != EventCancel {
 		return Order{}, &TransitionError{Route: i.Route, From: i.State, Event: event}
 	}
 	if err := c.check(); err != nil {

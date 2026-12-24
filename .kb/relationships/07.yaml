@@ -1147,6 +1147,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9ca7a8313de
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-comparisons-store-comparison
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:38:26.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56d19c02a124
+  - type: implements
+    from: SYM-gateway-execution-postgres-comparisons-store-comparison
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:38:26.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73b3681aeafe
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testordersentduringacomparisonisnodifference
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:31.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-241beca65f7d
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-wantleftalone
     to: TEST-core-voided-approvals
@@ -1168,6 +1189,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3193b17333e3
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testkillgoesononceastuckfiefisfree
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T01:09:22.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ce5dce08af0
   - type: verified_by
     from: SCEN-identity-approval-recheck-taker
     to: TEST-identity-approval-list-app

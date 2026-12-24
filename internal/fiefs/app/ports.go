@@ -286,7 +286,8 @@ type Event struct {
 	// Kind is what changed and how: "fief." with the lifecycle's event,
 	// "intent." or "order." with the state it is in now, "order.corrected" and
 	// "order.settled_at_booked", "fill.booked", or "fill." with why no fief took
-	// it, "breach." with the breach, "flow.valued". "kill.stands" and
+	// it, "breach." with the breach, "flow.valued", "reconciliation." with the
+	// kind of difference, "broker_event.refused". "kill.stands" and
 	// "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
 	// intent.
 	Kind string
@@ -307,7 +308,10 @@ type Event struct {
 	// Session is the owner's session behind a revoke, a close or an order settled
 	// at what is booked, which need no approval, for the audit entry (D-250).
 	Session OwnerSessionID
-	At      time.Time
+	// Reconciliation is the ID of the record that says what differed from the
+	// broker, if the change is one. The numbers are in the record alone.
+	Reconciliation string
+	At             time.Time
 }
 
 // Outbox takes a change's events into the core's outbox (D-241), in the

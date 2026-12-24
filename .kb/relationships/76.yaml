@@ -1435,6 +1435,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9cc4d670106e
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-brokerfills
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:16:33.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c82724459ceb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testfiefhaltedelsewherehasitsorderscancelled
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:18:19.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4fe30e462c1
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-unmatched
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:36:17.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2deb2c1f181d
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-unmatched
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:36:17.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90dbd7daa3ac
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-voided-test-ledgerfixture-lease
     to: TEST-core-voided-approvals
     created_at: 2026-12-23T22:07:27.558Z

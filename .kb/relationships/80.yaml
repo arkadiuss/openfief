@@ -1015,6 +1015,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-38c1482e5486
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-working
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:14:55.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c35f1722648
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gatewayparams-check
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:23:33.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7208c2490ff0
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gatewayparams-check
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:23:33.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ed877c5b646
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-reached
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:39:02.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e7b10a208ad
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-reached
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T23:39:02.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b7003df74f4
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testorderonitswayisntplacedagain
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:44:23.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d2fdfb4ed45
+  - type: executable_for
     from: SYM-a1-internal-ask-app-harness-test-loop-fixture-run-tool
     to: TEST-ui-ask-model-loop
     created_at: 2026-12-23T10:17:54.169Z
@@ -1126,3 +1168,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ed78f4dbac1
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gatewayparams-check
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-24T08:06:11.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-568e42abdf8a
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gatewayparams-check
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-24T08:06:12.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-596838d6fb23
+  - type: specified_by
+    from: REQ-execution-routed-orders-wait
+    to: SCEN-execution-routed-orders-wait
+    created_at: 2026-12-24T08:18:56.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d112875a4be

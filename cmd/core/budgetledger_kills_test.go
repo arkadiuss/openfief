@@ -466,6 +466,8 @@ func TestKillListsEveryOpenOrder(t *testing.T) {
 			want: executionapp.OpenOrders{NotListed: []executionapp.OpenOrder{{}}},
 		},
 	}
+	sale := executionapp.OpenOrders{Cancel: both.Cancel[:1:1], Sales: []executionapp.OpenOrder{onItsWay}}
+	tests["an order of the owner's sale"] = row{do: []string{"UPDATE execution.intent SET origin = 'sell_all' WHERE intent_id = 'buy-2'"}, want: sale}
 	for name, d := range damages() {
 		tests[name] = row{do: d.do, want: both}
 	}

@@ -1287,6 +1287,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1b51f0dcb02
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:15:38.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4ed9b04368f
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-brokerevent-whole
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:28:44.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c91041204b8e
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-brokerevent-whole
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:28:45.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f14e11b76b58
   - type: verified_by
     from: SCEN-identity-shut-out-waits-for-none
     to: TEST-identity-approval-force-postgres

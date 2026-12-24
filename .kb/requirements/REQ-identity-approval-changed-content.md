@@ -49,7 +49,8 @@ pair_reviews:
       - claim_key: CLAIM-DB87106BABE9E718
     origin:
       kind: agent
-      ref: Agent's review of the pair after the exception for an unchanged request was added, not shown to the author, 2026-12-24
+      ref: 'The author''s answer to the coordinator, 2026-12-24: "Yes, no conflict" to the four approval pairs'
+      approved_by: author, 2026-12-24
 ---
 A request's content must never change; a new request for the same kind and subject must supersede the one that is open, or approved and not used, so that at most one of them can lead to a change, except that one for exactly what is open must return that request.
 

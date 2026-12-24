@@ -1224,6 +1224,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f48a3bf6cdb3
+  - type: verified_by
+    from: SCEN-execution-order-named-by-client-reference
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:46:26.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e2f92b3e031
   - type: depends_on
     from: REQ-fiefs-latest-quote
     to: REQ-decision-d278-1-latest-quote-is-the-latest-price
@@ -1273,6 +1280,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90d4a51eda49
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-books-stillabout
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T06:18:42.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edd649711272
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-books-stillabout
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T06:18:42.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de32e76ac719
+  - type: implements
+    from: SYM-gateway-execution-reconcile-books-stillabout
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-24T06:18:42.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c28326e8d318
+  - type: implements
+    from: SYM-gateway-execution-reconcile-books-stillabout
+    to: REQ-execution-settling-needs-proof
+    created_at: 2026-12-24T06:18:42.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06ac4b5fa66b
   - type: executable_for
     from: SYM-approval-identity-postgres-approvalforce-test-testdecisiongivesup
     to: TEST-identity-approval-force-postgres
@@ -1301,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a74beb5807d4
+  - type: specified_by
+    from: REQ-decision-d287-1-held-order-stays-until-recovery
+    to: SCEN-execution-routed-orders-wait
+    created_at: 2026-12-24T10:30:44.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f08e05143505

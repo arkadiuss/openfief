@@ -1595,6 +1595,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c605ebe4ca22
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-kill
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:30:52.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13db89c587fb
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-kill
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:30:52.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54f0a4faa8b8
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopunstored
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:32:46.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e54da9b0618a
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopunstored
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:32:46.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90d1d01662c5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testorderheldisntplacedonaretry
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:44:42.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbe3fcd8a41a
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-kill
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T04:59:07.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bab89be43dc2
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-kill
+    to: REQ-execution-kill-spares-sales
+    created_at: 2026-12-24T06:47:56.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1196361a4722
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-halted
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:48:47.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ac88b82ba16
   - type: executable_for
     from: SYM-approval-identity-approval-test-testapprovalstepsrefusebadarguments
     to: TEST-identity-approval-domain
@@ -1749,3 +1805,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf27b39882c1
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-kill
+    to: REQ-decision-d245-3-kill-cancels-agents-orders-and-suspends
+    created_at: 2026-12-24T10:31:14.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e4978f84c6d
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-kill
+    to: REQ-decision-d282-1-kill-leaves-the-owners-sale-working
+    created_at: 2026-12-24T10:31:14.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b415a104a987

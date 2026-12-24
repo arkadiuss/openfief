@@ -390,26 +390,30 @@ func (s *Store) Owners(ctx context.Context, o *execution.Order) ([]fiefs.ID, err
 	return out, nil
 }
 
-// Unresolved reads the names of the kept fills that may be the fief's: those kept
-// under it, and those kept elsewhere whose report named an order of its, on its account
-// or on none. A report is done once its execution ID is booked for its intent or to the
-// broker's order it named, whatever else of it was wrong; one booked to any other order
-// may be another fill. So may one booked to an order of the ID it named when it named no
-// account and several have one: only its intent tells then.
-func (s *Store) Unresolved(ctx context.Context, fief fiefs.ID) ([]app.KeptName, error) {
-	rows, err := s.db.Query(ctx, `
+// unresolvedOf selects the names of the kept fills that may be of fief, an SQL
+// expression: those kept under it, and those kept elsewhere whose report named an order
+// of its, on its account or on none. A report is done once its execution ID is booked
+// for its intent or to the broker's order it named, whatever else of it was wrong; one
+// booked to any other order may be another fill. So may one booked to an order of the ID
+// it named when it named no account and several have one: only its intent tells then.
+func unresolvedOf(fief string) string {
+	return `
 		SELECT u.execution_id, u.intent_id, u.broker_order_id, u.account_id
 		FROM (
-			SELECT execution_id, intent_id, broker_order_id, account_id FROM execution.unbooked_fill WHERE fief_id = $1 AND why <> 'outside_fief'
+			SELECT execution_id, intent_id, broker_order_id, account_id FROM execution.unbooked_fill WHERE fief_id = ` + fief + ` AND why <> 'outside_fief'
 			UNION
 			SELECT k.execution_id, k.intent_id, k.broker_order_id, k.account_id
 			FROM execution.intent i JOIN execution.broker_order o USING (intent_id) JOIN execution.unbooked_fill k USING (broker_order_id)
-			WHERE i.fief_id = $1 AND o.broker_order_id <> '' AND k.account_id IN ('', o.account_id) AND k.fief_id IS DISTINCT FROM $1) u
+			WHERE i.fief_id = ` + fief + ` AND o.broker_order_id <> '' AND k.account_id IN ('', o.account_id) AND k.fief_id IS DISTINCT FROM ` + fief + `) u
 		WHERE NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.execution_id = u.execution_id
 			AND (f.intent_id = u.intent_id
 				OR (o.broker_order_id = u.broker_order_id AND o.broker_order_id <> '' AND (u.account_id = f.account_id
-					OR (u.account_id = '' AND 1 = (SELECT count(*) FROM execution.broker_order n WHERE n.broker_order_id = u.broker_order_id))))))
-		ORDER BY u.execution_id, u.intent_id, u.broker_order_id, u.account_id`, string(fief))
+					OR (u.account_id = '' AND 1 = (SELECT count(*) FROM execution.broker_order n WHERE n.broker_order_id = u.broker_order_id))))))`
+}
+
+// Unresolved reads the names of the kept fills that may be the fief's (unresolvedOf).
+func (s *Store) Unresolved(ctx context.Context, fief fiefs.ID) ([]app.KeptName, error) {
+	rows, err := s.db.Query(ctx, unresolvedOf("$1")+" ORDER BY execution_id, intent_id, broker_order_id, account_id", string(fief))
 	if err != nil {
 		return nil, fmt.Errorf("listing the kept fills: %w", err)
 	}
@@ -561,10 +565,10 @@ func (s *Store) Open(ctx context.Context, fief fiefs.ID) ([]app.Placed, error) {
 func (s *Store) OpenOrders(ctx context.Context, fief fiefs.ID) (app.OpenOrders, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT i.intent_id, COALESCE(o.broker_order_id, ''), COALESCE(o.account_id, ''),
-			o.intent_id IS NULL OR (o.broker_order_id <> '' AND o.account_id <> '')
+			o.intent_id IS NULL OR (o.broker_order_id <> '' AND o.account_id <> ''), i.origin = $2
 		FROM execution.intent i LEFT JOIN execution.broker_order o USING (intent_id)
 		WHERE i.fief_id = $1 AND CASE WHEN o.intent_id IS NULL THEN i.state = 'routed' ELSE o.state IN ('working', 'partially_filled') END
-		ORDER BY i.submitted_at, i.intent_id`, string(fief))
+		ORDER BY i.submitted_at, i.intent_id`, string(fief), string(execution.OriginSellAll))
 	if err != nil {
 		return app.OpenOrders{}, fmt.Errorf("listing the open orders: %w", err)
 	}
@@ -572,11 +576,15 @@ func (s *Store) OpenOrders(ctx context.Context, fief fiefs.ID) (app.OpenOrders, 
 		out   app.OpenOrders
 		o     app.OpenOrder
 		named bool
+		sale  bool
 	)
-	_, err = pgx.ForEachRow(rows, []any{&o.Intent, &o.Broker, &o.Account, &named}, func() error {
-		if named {
+	_, err = pgx.ForEachRow(rows, []any{&o.Intent, &o.Broker, &o.Account, &named, &sale}, func() error {
+		switch {
+		case sale:
+			out.Sales = append(out.Sales, o)
+		case named:
 			out.Cancel = append(out.Cancel, o)
-		} else {
+		default:
 			out.NotListed = append(out.NotListed, o)
 		}
 		return nil

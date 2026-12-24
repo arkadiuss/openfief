@@ -1701,6 +1701,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f05f18c1da53
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-breaksomething
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:22:37.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3874a2bb2b8e
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-lockcursor
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:39:08.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a5e60072e25
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-lockcursor
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T23:39:08.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ff3b2ac3ccf
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-fiefaccounts
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:39:36.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-745c990e4317
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-losetrack
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T23:40:49.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0294ea15d90
+  - type: executable_for
     from: SYM-approval-identity-app-approvals-test-testfailedchangekeepstheapproval
     to: TEST-identity-approval-app
     created_at: 2026-12-23T17:43:24.606Z

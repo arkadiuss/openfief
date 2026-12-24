@@ -1218,6 +1218,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3b61f5e66d81
   - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-checkorder
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:06:09.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97a5b3e369d2
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-approvals-test-reapprovein
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T23:39:13.858Z

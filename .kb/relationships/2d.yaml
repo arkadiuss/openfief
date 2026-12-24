@@ -1470,6 +1470,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c7e8a9087aeb
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testcancelisaskeduntilthebrokerconfirms
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:18:29.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a45609fa2eb3
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-approvals-test-testapprovalofachangeisusedonce
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T23:39:22.446Z
@@ -1483,6 +1490,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c858e63a0990
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-testhangingauditlogholdsupnoexpiry
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T09:43:18.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5ab80123a15
   - type: covered_by
     from: SYM-approval-identity-postgres-approvals-approvaltable-approvalstands
     to: TEST-identity-approval-force-postgres

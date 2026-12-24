@@ -33,6 +33,15 @@ var (
 	// that confirms units filled of one: what the broker did is recorded first
 	// (BudgetLedger.Accept, BudgetLedger.Fill).
 	ErrNoOrder = errors.New("the intent has no order")
+	// ErrOwnersSale reports an agent's withdrawal of an intent that isn't an agent's: an
+	// order of the owner's sell-all (OriginSellAll).
+	ErrOwnersSale = errors.New("the intent is the owner's own sale")
+	// ErrOrderNotListed reports a cancel that the ledger can't say the order of, while
+	// the broker lists none of the intent's: it may have one later (Gateway.Cancel).
+	ErrOrderNotListed = errors.New("the broker lists no order of the intent yet")
+	// ErrNotOwnersSale reports a cancel of a sale of the owner's that names an agent's
+	// order (Gateway.CancelSale).
+	ErrNotOwnersSale = errors.New("the order is no sale of the owner's")
 	// ErrCorrupt reports stored rows that make no intent or order, or take no
 	// more of what they should. A fill they refuse is kept (BudgetLedger.Fill).
 	ErrCorrupt = errors.New("corrupt intent rows")
@@ -43,8 +52,9 @@ var (
 	// reactivation fail with as well as a close.
 	ErrFillKept = fiefsapp.ErrFillKept
 	// ErrUnavailable reports an intent refused because what it is checked
-	// against, the rules, the market data or the fees, can't be read now
-	// (D-248). Nothing is stored, and it may be sent again.
+	// against, the rules, the market data or the fees, can't be read now, or
+	// because the ledger wasn't compared with the broker lately (D-248). Nothing
+	// is stored, and it may be sent again.
 	ErrUnavailable = errors.New("the intent can't be checked now")
 	// ErrExpired reports an intent past its own expiry, which is neither approved nor
 	// routed any more. It holds its reservation until BudgetLedger.Expire.
@@ -283,6 +293,11 @@ type Sources interface {
 	Market(ctx context.Context, in ledger.Instrument) (Market, error)
 	// Fees returns the fee schedule of the fief's broker.
 	Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error)
+	// Reconciled fails unless the fief's account was compared with the broker's
+	// not long ago and nothing of the fief's differed (D-247, D-248).
+	Reconciled(ctx context.Context, fief fiefs.ID) error
+	// AuditLog fails while the audit log can take no entry (D-248).
+	AuditLog(ctx context.Context) error
 }
 
 // OpenOrder is an order that may still be filled at the broker, with what a
@@ -296,18 +311,22 @@ type OpenOrder struct {
 
 // OpenOrders are a fief's orders that may still be filled.
 type OpenOrders struct {
-	// Cancel are those the gateway cancels by their name.
+	// Cancel are its agent's that the gateway cancels by their name.
 	Cancel []OpenOrder
 	// NotListed are those whose rows don't say which order it is, each with what
 	// they do say. One with no intent stands for all the orders of a fief that
 	// couldn't be read at all. While there is any, the gateway asks the broker for
-	// its open orders and cancels the fief's among them.
+	// its open orders and cancels the agent's of the fief among them.
 	NotListed []OpenOrder
+	// Sales are the owner's own (OriginSellAll), each with what its row says. No halt
+	// cancels them: a kill's screen lists them, and they stay for the owner to cancel.
+	Sales []OpenOrder
 }
 
 // Outcome is what a change left for the gateway: the state of the fief, the
 // intents released before they became an order, and, once the fief isn't active,
-// its orders to cancel at the broker (D-245). Fief is empty for one a kill
+// its agent's orders to cancel at the broker and the owner's sales that stay
+// (D-245). Fief is empty for one a kill
 // couldn't stop, and proposed for one whose approval it voided.
 type Outcome struct {
 	OpenOrders

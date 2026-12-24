@@ -1651,6 +1651,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-428cc99b2e5d
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-place
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:50:59.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c34a53dee334
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-place
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:50:59.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10069bdeb448
   - type: validates
     from: TEST-execution-rules
     to: REQ-decision-d278-1-latest-quote-is-the-latest-price
@@ -1693,6 +1707,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-119531c54b00
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-testreportunderatakenidstopsitsfief
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:44:12.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-676d240e86ef
+  - type: verified_by
+    from: SCEN-execution-kill-sales-resumed
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T04:57:08.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d6c0d16112f
+  - type: verified_by
+    from: SCEN-execution-kill-sales-resumed
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T04:57:08.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0303f7888996
   - type: executable_for
     from: SYM-approval-identity-app-enrollmentlinks-test-testshuttingoutendsunusedlinks
     to: TEST-identity-unused-links

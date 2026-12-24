@@ -1322,6 +1322,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1d20c58a65f
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-reportedorder
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:07:15.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cb09775091f
+  - type: implements
+    from: SYM-gateway-execution-reconcile-reportedorder
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:07:15.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b0a64f99441
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-sent-matches
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:08:27.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4c58acdc6ba
+  - type: implements
+    from: SYM-gateway-execution-reconcile-sent-matches
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:08:27.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52c40c20de21
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-follow
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:37:59.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92ee0b6fd983
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-follow
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T23:38:00.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2586f94a4e52
   - type: specified_by
     from: REQ-decision-d279-5-owner-settles-at-what-is-booked
     to: SCEN-execution-owner-settles
@@ -1350,3 +1392,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2bd05f2f087b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testkillstopsafiefwhileanothersbrokerhangs
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:51:54.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-762bb6deaddb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testshortagesuspendsthoughcomparisonsfail
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-24T09:06:17.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c6806e84a27

@@ -1266,6 +1266,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a9b97f212a5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testdifferenceofamomentsuspendsnobody
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:20:17.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f8f635fcbfd
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testkeptfillisbookedbeforethenextevent
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:19.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e2a70f8d505
   - type: covered_by
     from: SYM-approval-identity-approval-approvalrequest-challenge
     to: TEST-identity-approval-domain
@@ -1350,6 +1364,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6be364c07640
+  - type: executable_for
+    from: SYM-gateway-execution-brokertest-connection-test-testconnectionsayswhatitremembers
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-24T01:35:06.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af9256d59b7f
+  - type: verified_by
+    from: SCEN-execution-lost-end
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-24T09:52:39.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d11ee337e0f1
   - type: executable_for
     from: SYM-approval-identity-postgres-enrollmentlinks-test-shutouts
     to: TEST-identity-unused-links-postgres

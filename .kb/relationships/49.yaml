@@ -1105,6 +1105,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3fffd15f753
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testkillnevercancelsasaleconfirmedafterit
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:43:15.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdb479e26a9a
   - type: covered_by
     from: SYM-approval-identity-app-approvalkinds-approvalkinds-validate
     to: TEST-identity-approval-list-app

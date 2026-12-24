@@ -272,6 +272,25 @@ func TestReportThatNamedTheWrongOrderIsDone(t *testing.T) {
 	noErr(t, "approving again", reapproveIn(fiefs.ModeAutotrade)(t.Context(), t, f, "fief-1", newApproval()))
 }
 
+// TestOrderIsNotReconciledOverAKeptFill keeps a fill of an order that is committed.
+func TestOrderIsNotReconciledOverAKeptFill(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	i := f.route(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	order, rebate := orderOf(&i), f.fillOf(t, "exec-2", 1)
+	rebate.Fee = zloty(t, "-1")
+	_, err := f.ledger.Fill(t.Context(), i.ID, order, f.fillOf(t, "exec-1", 1))
+	noErr(t, "filling", err)
+	_, err = f.ledger.Settle(t.Context(), i.ID)
+	noErr(t, "settling", err)
+	_, err = f.ledger.Fill(t.Context(), i.ID, order, rebate)
+	noErr(t, "filling again", err)
+	if _, err := f.ledger.Reconcile(t.Context(), i.ID); !errors.Is(err, executionapp.ErrFillKept) {
+		t.Errorf("reconciling: %v, want ErrFillKept", err)
+	}
+}
+
 // TestFillThatIsNotKeptIsNotRefused holds a fief once a fill was found to be none of
 // its order's, or its rows unreadable, and before it is kept: the error says that the
 // ledger was busy and nothing else a caller could act on, so the fill is reported

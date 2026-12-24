@@ -1546,6 +1546,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b75058ef7f6
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testkillendseveryintentwhereveritis
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:39:32.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c04e0364f21a
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-attempt-event
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:35:45.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23b3501dbacd
+  - type: implements
+    from: SYM-gateway-execution-app-placing-attempt-event
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T23:35:45.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c22b9f130bb
   - type: specified_by
     from: REQ-decision-d278-1-latest-quote-is-the-latest-price
     to: SCEN-fiefs-latest-quote
@@ -1595,6 +1616,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-296aba149ad2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-testrefusedcancelisforgotten
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T09:13:22.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e0f464cdedc
   - type: covered_by
     from: SYM-approval-identity-app-approvals-approvals-holdforuse
     to: TEST-identity-approval-force-postgres

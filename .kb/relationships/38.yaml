@@ -1483,6 +1483,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a1b0c3716f3
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-share
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:07:26.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b85f2c449d5e
+  - type: implements
+    from: SYM-gateway-execution-reconcile-share
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:07:26.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-217a6bf667c6
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-refused
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:29:25.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4bfe3bbd0d0
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-refused
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:29:25.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3c610bc15e3
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-enter
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:40:27.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bea5b3090ae1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testhaltbetweentheattemptandthecallplacesnothing
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:44:29.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f340228e25fe
   - type: implements
     from: SYM-m1-execution-app-kills-budgetledger-checkstands
     to: REQ-execution-kill-recorded-first
@@ -1512,6 +1554,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c5d3d421cc9e
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-ownersunits
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T01:37:27.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ab3b111d0cc
+  - type: executable_for
     from: SYM-approval-identity-postgres-enrollmentlinks-test-approvalworld-pending
     to: TEST-identity-unused-links-postgres
     created_at: 2026-12-24T02:11:47.528Z
@@ -1525,3 +1574,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe6b32d473fd
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-refused
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:40:26.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afbc244dd707
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-refused
+    to: REQ-execution-fill-not-lost
+    created_at: 2026-12-24T02:40:26.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f5c4b4de971

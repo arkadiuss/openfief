@@ -1183,6 +1183,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b743fe668273
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-onlyint
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:43:02.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c50af90d922d
+  - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-prechainlog
     to: TEST-core-audit-upgrade
     created_at: 2026-12-23T18:34:13.334Z
@@ -1245,6 +1252,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a6d676ce74f
+  - type: covered_by
+    from: SYM-gateway-execution-app-orders-budgetledger-withdraw
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:14:44.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26b77fc7b1c3
+  - type: implements
+    from: SYM-gateway-execution-app-orders-budgetledger-withdraw
+    to: REQ-execution-agent-withdraws-before-fill
+    created_at: 2026-12-24T07:14:44.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4060858d2966
   - type: specified_by
     from: REQ-decision-d296-2-manifests-pin-postgresql-18
     to: SCEN-deploy-database-major-pinned

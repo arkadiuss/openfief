@@ -37,7 +37,8 @@ pair_reviews:
       - claim_key: CLAIM-1FD0100E16DFCD43
     origin:
       kind: agent
-      ref: Agent's review of the pair as it was recorded, not shown to the author, 2026-12-23
+      ref: 'The author''s answer to the coordinator, 2026-12-24: "Yes, no conflict" to the four approval pairs'
+      approved_by: author, 2026-12-24
 ---
 The owner's passkey signature on an approval must be over the hash of the request's ID, kind, subject, exact content and times and a nonce of the ceremony, so that it approves no other request, nor the same content asked for again.
 

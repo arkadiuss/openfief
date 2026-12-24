@@ -972,6 +972,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50f508e82210
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-testjudgeconfirmswhatstays
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:06:48.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24be37bcace3
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-comparison
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:25:29.629Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65055843daa3
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-comparison
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:25:29.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a267b97fb856
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-endunreported
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:38:51.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b721b9d97c2
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-endunreported
+    to: REQ-execution-owner-settles-unknown-order
+    created_at: 2026-12-23T23:38:51.437Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeb65aabee17
   - type: specified_by
     from: REQ-decision-d250-2-entry-carries-the-previous-hash
     to: SCEN-identity-audit-chain-link
@@ -979,6 +1014,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc822ed8e8b0
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-testfillkeptelsewherehasitsordercomparedon
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T03:35:40.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72e5f0969605
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopkilled
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T04:59:31.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7688faba2be5
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopkilled
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T04:59:31.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ccfb5d69dfa
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopkilled
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T04:59:31.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a1dc005409f
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-teststillabout
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T06:18:47.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0791d66eea9d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-wantcancelled
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:22:38.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e92dd75d8587
   - type: covered_by
     from: SYM-approval-identity-app-approvals-approvals-supersede
     to: TEST-identity-approval-app

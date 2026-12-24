@@ -1407,12 +1407,82 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-145cdff86aa9
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-wantnocancelleft
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:18:08.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c036c5e3296
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-settle
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:30:35.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e642f75f8472
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-settle
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:30:35.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c06aebd075b
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-scanplacement
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:35:04.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bf6ae4d92b3
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-scanplacement
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:35:04.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8baf629ab411
+  - type: executable_for
+    from: SYM-gateway-execution-clientref-test-testsalerefsaysthatitistheowners
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T23:31:09.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99547d99ed6a
+  - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-outboxfixture-loggedas
     to: TEST-core-audit-upgrade
     created_at: 2026-12-23T18:34:42.478Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97e158679b09
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-settle
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:40:39.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb22644e2e93
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-settle
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T02:40:39.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-959b8c608a61
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-cancelsale-test-testownercancelsasaleonlythebrokerlists
+    to: TEST-core-gateway-cancel-sale
+    created_at: 2026-12-24T07:50:17.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2576972dff0
+  - type: specified_by
+    from: REQ-execution-shortage-lasts
+    to: SCEN-execution-shortage-lasts
+    created_at: 2026-12-24T08:55:21.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-384204ed35fa
   - type: covered_by
     from: SYM-approval-identity-connectapi-approvals-pbfinished
     to: TEST-identity-approval-connectapi-mapping

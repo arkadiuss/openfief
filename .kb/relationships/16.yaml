@@ -1407,6 +1407,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d2d409d7d465
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-historysize
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:21:27.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-859c8aab8340
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopfiefs
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:36:23.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b68a4409ac00
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopfiefs
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T23:36:23.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40d8f3c630e3
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-all
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:36:53.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4037ade6de2a
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-all
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T23:36:53.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9f8a2af501f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testservecancelswhileanorderisplaced
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:43.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d12894384fc8
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-kills-test-ledgerfixture-clear
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T23:39:50.180Z
@@ -1455,3 +1497,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5996c3a2303
+  - type: specified_by
+    from: REQ-decision-d286-1-stale-after-15-minutes
+    to: SCEN-execution-gateway-durations
+    created_at: 2026-12-24T10:30:32.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b02cdc7b2af

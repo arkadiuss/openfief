@@ -1308,3 +1308,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14d855339718
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-cut
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-24T01:34:46.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb5d730cb735
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-cut
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-24T01:34:46.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c98ab3411ef
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-limits-test-testoddnumberfailsonecomparison
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T04:58:01.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bafc4d74d61
+  - type: specified_by
+    from: REQ-decision-d283-3-nothing-released-while-a-call-is-unanswered
+    to: SCEN-execution-agent-withdraws-before-fill
+    created_at: 2026-12-24T10:30:26.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcea2af4daab

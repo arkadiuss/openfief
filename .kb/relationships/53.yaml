@@ -1211,6 +1211,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-55866108080d
   - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-answered
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:26:48.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f53306a6d75f
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-answered
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:26:48.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5960fc009b01
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-wait
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:29:29.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1623d2b690a7
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-wait
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T23:29:29.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a211ad6424fd
+  - type: covered_by
     from: SYM-approval-identity-app-ownerapprovals-auth-endowing
     to: TEST-identity-approval-containment-app
     created_at: 2026-12-23T22:41:10.011Z
@@ -1259,6 +1287,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4957e28f3290
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopopen
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T04:59:37.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba9aeb58a69a
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopopen
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T04:59:37.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9071376acfd
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopopen
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T04:59:37.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac8af136ef80
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-killwiththepoolfull
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T05:01:21.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af04c5dbdcc5
   - type: implements
     from: SYM-ui-auth-server-sign-out-everywhere
     to: REQ-ui-sign-out-says-invites

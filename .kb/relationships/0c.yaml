@@ -1112,3 +1112,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af6ddf1cb1a8
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-eventoutcome
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:25:04.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c45e8ae39aea
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-eventoutcome
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:25:04.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97cb5e6310ca
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-toledger
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:29:31.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1362afbf30f7
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-toledger
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:29:31.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b215cf9c8262
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-remember
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:32:40.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86b9be72e275
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-remember
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:32:40.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ae2d1455968
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stophalted
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:36:18.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fb8d0552915
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stophalted
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T23:36:18.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e20d9e69017
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stophalted
+    to: TEST-core-gateway-finished-kill
+    created_at: 2026-12-24T02:41:44.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5fb29f9211e

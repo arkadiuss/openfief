@@ -1197,6 +1197,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-be5617be44b4
   - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-report
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:52:01.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b72fcb2ec949
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-report
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:52:01.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94ae702b0266
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testsuspensionthatfailedisdonebythenextrun
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:21:22.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a02d9fd1e89c
+  - type: covered_by
     from: SYM-approval-identity-webauthn-approval-ceremonies-beginapproval
     to: TEST-identity-approval-webauthn
     created_at: 2026-12-23T17:34:04.581Z

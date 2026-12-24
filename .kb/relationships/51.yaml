@@ -1252,6 +1252,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9aa14d1a0979
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-sent
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:07:32.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c107c5e2c25
+  - type: implements
+    from: SYM-gateway-execution-reconcile-sent
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:07:32.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c44b53e6666
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-placementstate
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:24:28.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45ba14d832e3
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-placementstate
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:24:28.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd8e3be1b7d0
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-neverwas
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:30:05.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-239060734d52
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-neverwas
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:30:05.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa54899d971f
   - type: implements
     from: SYM-m1-fiefs-lifecycle-lifecycle
     to: REQ-decision-d239-13-approved-back-to-proposed

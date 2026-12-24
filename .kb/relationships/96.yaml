@@ -1224,6 +1224,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-722af51243c1
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-peraccount
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:37:07.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef3235031fd0
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-peraccount
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T23:37:07.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b05811575b3
   - type: implements
     from: SYM-m1-fiefs-postgres-store-option
     to: REQ-execution-kill-recorded-first
@@ -1238,3 +1252,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-86b9d511123b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-testkeptfillholdsupnootherevent
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:42:47.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e91bd197dc53

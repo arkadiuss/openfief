@@ -1420,6 +1420,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97e5fd1edee7
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testownersownholdingsarenodifference
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:19:54.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f51b29f4862c
   - type: implements
     from: SYM-m1-execution-app-ports-listings
     to: REQ-execution-approval-rechecks-rules
@@ -1434,6 +1441,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1cc52f45083d
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-checkfigures
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T05:00:54.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ab07055b804
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-checkfigures
+    to: REQ-execution-fill-not-lost
+    created_at: 2026-12-24T05:00:54.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f3994f0e8f1
   - type: verified_by
     from: SCEN-identity-unused-links-end
     to: TEST-identity-unused-links

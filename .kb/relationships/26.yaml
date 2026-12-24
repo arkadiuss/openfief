@@ -1308,6 +1308,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c1af1ca8623
+  - type: specified_by
+    from: REQ-execution-order-placed-once
+    to: SCEN-execution-order-placed-once
+    created_at: 2026-12-23T21:13:17.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13a06308ce40
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testorderthatexpiresonitswayiscancelled
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:18:24.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b6f9d36665b
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connections-connections-openorders
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:30:07.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f14ef6707361
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connections-connections-openorders
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T23:30:07.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b3142400491
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gateway-serve
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:37:14.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5025828c36e6
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gateway-serve
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T23:37:14.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-861a993a20e6
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-lockedfief
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:55.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f16c240af4c5
   - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-identitymigration
     to: TEST-core-audit-upgrade

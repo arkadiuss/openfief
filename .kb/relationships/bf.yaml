@@ -1567,6 +1567,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e7754b6a14b
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-sent-compare
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:08:34.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-716fe2089c98
+  - type: implements
+    from: SYM-gateway-execution-reconcile-sent-compare
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:08:34.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ea784e702ee
   - type: implements
     from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getexpiresat
     to: REQ-identity-unused-links-listed

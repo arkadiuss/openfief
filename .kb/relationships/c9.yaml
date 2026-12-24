@@ -1441,6 +1441,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8056dfa18c3
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-stoppednow
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:27:33.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2908171e911a
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-stoppednow
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:27:33.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2061d9551a3a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-comparisons-scanfinding
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:38:33.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bed3bd56474
+  - type: implements
+    from: SYM-gateway-execution-postgres-comparisons-scanfinding
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:38:33.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a23cd6e4b7f
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-notended
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:38:57.116Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bd116297874
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-notended
+    to: REQ-execution-owner-settles-unknown-order
+    created_at: 2026-12-23T23:38:57.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-157050645efe
   - type: specified_by
     from: REQ-identity-approval-rules-checked-again
     to: SCEN-identity-approval-rules-checked-again
@@ -1525,3 +1567,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64ec0d29a28c
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-resumekills
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T01:08:51.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfe614363220
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-resumekills
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-24T01:08:51.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15ea2e8ba741
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-resumekills
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T01:08:51.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31a61520f4e1
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-resumekills
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T04:59:12.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07f518f3d2a1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-gatewayfixture-wantfree
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:13:37.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4081b5ce5e83

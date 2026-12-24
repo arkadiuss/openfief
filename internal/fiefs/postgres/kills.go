@@ -250,3 +250,25 @@ func (s *Store) noneMissed(ctx context.Context, scope app.Scope) error {
 	}
 	return nil
 }
+
+// Halted returns the fiefs whose orders are to be cancelled, or of those only
+// the one named: suspended or revoked and not handed over, or active under a
+// kill that stands but couldn't suspend them. It reads names and states alone, so
+// damage to the rest of a fief hides none, and holds nothing.
+func (s *Store) Halted(ctx context.Context, fief fiefs.ID) ([]app.Owned, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT f.fief_id, f.agent_id, f.sleeve_id FROM fiefs.fief f
+		WHERE ($1 = '' OR f.fief_id = $1) AND f.handed_over_at IS NULL AND (f.state IN ('suspended', 'revoked') OR (f.state = 'active' AND EXISTS (
+			SELECT FROM fiefs.kill k
+			WHERE (k.scope = 'global' OR (k.scope = 'agent' AND k.scope_id = f.agent_id) OR (k.scope = 'sleeve' AND k.scope_id = f.sleeve_id))
+				AND NOT EXISTS (SELECT FROM fiefs.kill_clear c WHERE c.kill_id = k.kill_id))))
+		ORDER BY f.fief_id`, string(fief))
+	if err != nil {
+		return nil, fmt.Errorf("listing the halted fiefs: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[app.Owned])
+	if err != nil {
+		return nil, fmt.Errorf("listing the halted fiefs: %w", err)
+	}
+	return out, nil
+}

@@ -1490,6 +1490,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c4805445cf5
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-some
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:37:00.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa464bc40b92
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-some
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T23:37:00.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-397a871fa76e
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testordersthatlagbehindtheeventsareexplained
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:42:31.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e90eee1d6421
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-kills-test-testkillandauthoritymeet
     to: TEST-core-budget-ledger

@@ -1224,6 +1224,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d345fbb421f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testreplicasplaceanorderonce
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:17:37.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-315460ac88ed
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-movecursor
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:39:13.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bb27c5ddb57
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-movecursor
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T23:39:13.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-540f4c35c6fa
   - type: implements
     from: SYM-m1-fiefs-fief-fief-reject
     to: REQ-fiefs-lifecycle
@@ -1420,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99232d4fa9b5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-testdelayedorderisadoptednotsenttwice
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T10:38:23.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb0e4d4c936e

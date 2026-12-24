@@ -1301,6 +1301,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d788e34b07e6
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-difference-key
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:08:16.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf0a1b686f49
+  - type: implements
+    from: SYM-gateway-execution-reconcile-difference-key
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:08:16.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-164ae832f729
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testclock
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:13:43.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3664f77394a
   - type: implements
     from: SYM-m1-fiefs-pricing-sellallrequest-limitfor
     to: REQ-decision-d278-6-owners-sale-prices-from-the-same-quote
@@ -1357,3 +1378,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e06de481087a
+  - type: specified_by
+    from: REQ-execution-kill-to-repeat
+    to: SCEN-execution-kill-to-repeat
+    created_at: 2026-12-24T01:31:42.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ef88bf24102
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-difference-key
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-24T08:55:37.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-567c37afc8e7
+  - type: implements
+    from: SYM-gateway-execution-reconcile-difference-key
+    to: REQ-execution-shortage-lasts
+    created_at: 2026-12-24T08:55:37.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26c4f39bf925
+  - type: implements
+    from: SYM-gateway-execution-reconcile-difference-key
+    to: REQ-execution-lost-end
+    created_at: 2026-12-24T09:52:55.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fec98b3f9954

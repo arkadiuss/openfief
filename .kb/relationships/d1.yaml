@@ -1224,3 +1224,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a251445bf41e
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-each
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:33:24.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e59b487e603
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-each
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:33:25.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36788e62cf33

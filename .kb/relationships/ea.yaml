@@ -1112,6 +1112,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70b69e02947b
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-thaw
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:50:16.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5be5aa7b27d4
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-thaw
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:50:16.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc3f148a4b25
+  - type: validates
+    from: TEST-execution-broker-connection
+    to: SCEN-execution-simulated-broker
+    created_at: 2026-12-23T21:01:32.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d006562a2ad1
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-orderkey
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:24:45.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b82b8297f47c
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-orderkey
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:24:45.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87edfa126b5d
   - type: verified_by
     from: SCEN-identity-approval-owner-passkey-only
     to: TEST-identity-approval-app
@@ -1203,6 +1238,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6ae5ba737189
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-testwithdrawalfindsanattemptthatjustbegan
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:13:56.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5056351d882
   - type: covered_by
     from: SYM-approval-identity-app-approvaltries-fullcallbacks
     to: TEST-identity-callbacks-app

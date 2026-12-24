@@ -1077,6 +1077,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7be2618cc54
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-halted
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:27:46.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f5133646bd5
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-halted
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:27:46.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9672a526e3dc
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-haltedby
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:29:19.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93191e955174
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-haltedby
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:29:19.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d036f676d29f
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-haltedby
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T04:17:59.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dc92e587bac
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-cancelsale-test-testownercancelsasaleunderakill
+    to: TEST-core-gateway-cancel-sale
+    created_at: 2026-12-24T07:50:10.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d5f0ace6fc4
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-testcancelgoesoutwithouttheledger
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:20:22.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96f9b03c306d
   - type: executable_for
     from: SYM-enrolsig-internal-views-app-uiv2-test-testnewpasskeysnoticeistheowners
     to: TEST-views-app-uiv2

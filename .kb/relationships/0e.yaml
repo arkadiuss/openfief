@@ -1322,6 +1322,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-228ac6b3a54f
+  - type: verified_by
+    from: SCEN-execution-order-placed-once
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:13:15.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c0c1bc47f74
+  - type: verified_by
+    from: SCEN-execution-order-placed-once
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:13:15.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18b8c2ef68ca
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayparams
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:15:26.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98fccbe6b2b0
+  - type: verified_by
+    from: SCEN-execution-order-placed-once
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:34:51.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a89b7ad3d40
+  - type: verified_by
+    from: SCEN-execution-order-placed-once
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:34:51.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f331dc15dfa4
   - type: implements
     from: SYM-m1-execution-intent-intent-approve
     to: REQ-decision-d242-5-unchecked-rule-leaves-the-approval-untaken
@@ -1329,13 +1364,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6ab198c41d2
-  - type: implements
-    from: SYM-m1-execution-intent-intent-approve
-    to: REQ-decision-d249-9-awaiting-intent-released
-    created_at: 2026-12-23T20:48:49.750Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-48908f21811d
   - type: implements
     from: SYM-m1-execution-intent-intent-approve
     to: REQ-decision-d277-1-rules-checked-again-at-approval
@@ -1392,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a653cefd3f9
+  - type: implements
+    from: SYM-m1-execution-intent-intent-approve
+    to: REQ-decision-d249-9-awaiting-intent-released-or-withdrawn
+    created_at: 2026-12-24T11:11:44.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c35d70cd58e8

@@ -1477,12 +1477,103 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ded358403c63
   - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-sentorder
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:05:42.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2de6c0b7664f
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-compare
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:08:21.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a5091c02799
+  - type: implements
+    from: SYM-gateway-execution-reconcile-compare
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:08:22.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c89c5fbf710
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelscope
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:31:01.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b5c422b11af
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelscope
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:31:01.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afdb9ebf2183
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-comparisons-insertfinding
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:38:09.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb18f2f64f35
+  - type: implements
+    from: SYM-gateway-execution-postgres-comparisons-insertfinding
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:38:09.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0734da20cf6
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-resume
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:29:17.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba47d2875009
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-resume
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T23:29:17.100Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6ff55adbd69
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-voided-test-lessee-active
     to: TEST-core-voided-approvals
     created_at: 2026-12-23T22:07:11.930Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b74839dfb316
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-tobook
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T01:09:03.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca1129698085
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-tobook
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-24T01:09:03.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-741fc7f3b985
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelscope
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:48:02.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b378bd225f4c
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelscope
+    to: REQ-execution-kill-spares-sales
+    created_at: 2026-12-24T06:48:02.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb74e366412e
   - type: executable_for
     from: SYM-approval-identity-postgres-enrollmentlinks-test-testlinkstoredwithitssigner
     to: TEST-identity-unused-links-postgres

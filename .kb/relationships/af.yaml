@@ -1616,6 +1616,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d791bd0cb0a
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testhaltduringthecallcancelstheorder
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:18:02.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcd7f2a0a970
   - type: implements
     from: SYM-m1-execution-policy-bandquote
     to: REQ-decision-d278-4-decision-says-its-price-and-age

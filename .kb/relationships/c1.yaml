@@ -1434,6 +1434,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-209dbce8acd0
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-fault
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:48:53.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d20c60ea13c9
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-fault
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:48:53.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02ea1a0ec7c9
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-failedside
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:25:23.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-618af8d2d612
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-failedside
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:25:23.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67b85777629b
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-cancelled
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:30:20.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ea206cff691
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-cancelled
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:30:20.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfc03a7368d6
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-changed
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:35:23.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f618e7cb3e19
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-changed
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:35:23.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6467ed26e151
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testrejectionthebrokerrepeatsreleasestheintent
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:41:53.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f11689a653e
   - type: validates
     from: TEST-core-voided-approvals
     to: REQ-decision-d275-1-kill-voids-approvals
@@ -1448,6 +1511,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d462b6e19e04
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-bookunless
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:39:41.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57114d55a440
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-bookunless
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-24T02:39:41.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-968cd44ad3a9
   - type: executable_for
     from: SYM-approval-identity-postgres-approvalforce-test-testonlyanapprovedrequestisused
     to: TEST-identity-approval-force-postgres

@@ -166,6 +166,13 @@ type Kills interface {
 	ClearKill(ctx context.Context, c *KillClear) (bool, error)
 }
 
+// Owned is a fief with the agent and the sleeve that a kill reaches it by.
+type Owned struct {
+	Fief   fiefs.ID
+	Agent  AgentID
+	Sleeve SleeveID
+}
+
 // CheckAuthority returns ErrKilled when a kill stands and next has authority was
 // didn't: the owner's approval of the fief, or being active.
 func CheckAuthority(kills Standing, was, next *fiefs.Fief) error {

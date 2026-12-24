@@ -1148,6 +1148,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4b48c99ff2d1
   - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopstray
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:31:46.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce7a0fd03c76
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopstray
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:31:46.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c60bffe306ae
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-cancel-unexported
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:32:20.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2daafb371031
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancel-unexported
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:32:20.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f561c2dbaf38
+  - type: covered_by
     from: SYM-d225-internal-views-ui-askrun-askcheckthesis
     to: TEST-ui-opinions-ask
     created_at: 2026-12-23T10:31:01.205Z
@@ -1217,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8a3d8dc7d28
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-keepsnothing
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:43:19.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6d708b8c314
+  - type: specified_by
+    from: REQ-execution-lost-end
+    to: SCEN-execution-lost-end
+    created_at: 2026-12-24T09:52:40.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1c9d480e853

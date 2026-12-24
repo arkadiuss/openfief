@@ -1182,3 +1182,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93db554b3c6e
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-killfails
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:54:59.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d665f0ea424d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-testauditlogbreaksinthemiddleofarun
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T10:47:31.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd7c72d79164

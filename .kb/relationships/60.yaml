@@ -1371,6 +1371,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b4d552f5cbb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-fillone
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:22:12.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b9950a03cee
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-placements
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:24:51.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9283d4ed2920
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-placements
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:24:51.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b4a1d1fe30e
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stoprouted
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:36:29.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ced97f9e5e2
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stoprouted
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T23:36:29.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1020e69e00f1
   - type: validates
     from: TEST-fiefs-sellall
     to: REQ-decision-d278-1-latest-quote-is-the-latest-price
@@ -1421,6 +1456,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c3eee807689d
   - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-testmayhavefilled
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T01:37:49.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74b04c91b7de
+  - type: executable_for
     from: SYM-approval-identity-postgres-approvaltaking-test-testtakerthatwaitedpasttheexpiry
     to: TEST-identity-approval-taking-postgres
     created_at: 2026-12-24T04:43:12.356Z
@@ -1434,3 +1476,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d0be618e5f4
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-placements
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:48:20.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d40d027e88bc
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-placements
+    to: REQ-execution-kill-spares-sales
+    created_at: 2026-12-24T06:48:20.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b1a0ddc115d

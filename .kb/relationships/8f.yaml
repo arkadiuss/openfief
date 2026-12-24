@@ -1196,6 +1196,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c50c106893d3
+  - type: covered_by
+    from: SYM-gateway-execution-clientref-newclientref
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:48:09.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d795aeaa1cf5
+  - type: implements
+    from: SYM-gateway-execution-clientref-newclientref
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-23T20:48:10.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17741ac6cab6
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-status
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:29:36.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ca1d00c6adf
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-status
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T23:29:36.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd44f4d95360
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-once
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:40:22.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1eff47abfbc2
   - type: implements
     from: SYM-m1-execution-policy-policydecision
     to: REQ-decision-d278-4-decision-says-its-price-and-age
@@ -1203,6 +1238,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b69338c1a9ab
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testkillvoidsanapprovedfief
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T01:09:16.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0321f03e5c5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-gatewayfixture-withdraw
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:13:32.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f3e57cab17d
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-testnothingsuspendssoonerthantheownerset
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T08:07:00.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-460e1a28ea4f
+  - type: verified_by
+    from: SCEN-execution-every-cancel-goes-out
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:18:54.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c813580fba6b
   - type: executable_for
     from: SYM-approval-identity-app-approvallist-test-testrequestsforasubjectarefew
     to: TEST-identity-approval-list-app

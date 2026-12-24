@@ -1232,6 +1232,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-22ff4c7324fe
   - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-remembers
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-24T01:34:58.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fbc4717d5e1
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-remembers
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-24T01:34:58.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8558cea7bf1
+  - type: covered_by
     from: SYM-approval-identity-postgres-auth-store-pendingcodes
     to: TEST-identity-unused-links-postgres
     created_at: 2026-12-24T02:11:10.641Z
@@ -1252,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7f2794247d0
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-patience-ends
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T09:53:19.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53c75c78bf48
+  - type: implements
+    from: SYM-gateway-execution-reconcile-patience-ends
+    to: REQ-execution-lost-end
+    created_at: 2026-12-24T09:53:19.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35f2b48f9380

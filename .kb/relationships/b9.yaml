@@ -1588,6 +1588,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a0ceeac175eb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-wantmaybeopen
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:39:58.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bcf5f8b92f0
   - type: covered_by
     from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-init-unexported
     to: TEST-identity-approval-connectapi

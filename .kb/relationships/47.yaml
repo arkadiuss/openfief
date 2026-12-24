@@ -1302,6 +1302,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1540966b951f
   - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-forestall
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:32:06.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e68f474ae235
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-forestall
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:32:06.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13fe0a50ce20
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-teststrayorderofasuspendedfiefiscancelled
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:44:54.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61ba38d18bbc
+  - type: covered_by
     from: SYM-approval-identity-app-approvaltaking-auth-asktaker
     to: TEST-identity-approval-taking-app
     created_at: 2026-12-23T19:48:08.808Z
@@ -1364,3 +1385,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d1038d9e995
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-testkillthatisnotrecordedistriedagain
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T03:35:48.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7bab5dbf002
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-killsales-test-testkillleavestheownersopensale
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:49:32.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acae4e2ee5e6
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-killsales-test-testkillleavesasaleconfirmedwhileitruns
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:49:40.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3ed94935dce

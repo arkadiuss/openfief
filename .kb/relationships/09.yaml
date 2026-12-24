@@ -1399,6 +1399,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-739596ff9b0e
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-figures
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:07:20.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac13cc4c36f1
+  - type: implements
+    from: SYM-gateway-execution-reconcile-figures
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:07:20.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-477d2d8b2a3e
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-stopintent
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:32:00.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fb61ba26481
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-stopintent
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-23T21:32:00.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-248b02b34a3f
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-deafen
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:29:05.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f341c19bd0bd
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-deafen
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T23:29:05.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5191d8a8afab
   - type: implements
     from: SYM-m1-fiefs-pricing-quote-tooold
     to: REQ-decision-d278-5-five-trading-days-old-is-no-quote

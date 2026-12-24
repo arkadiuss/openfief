@@ -35,9 +35,9 @@ func (f *ledgerFixture) takeEveryConnection(t *testing.T, id fiefs.ID) func() {
 	go func() {
 		defer close(done)
 		atOnce(len(subs), func(i int) {
-			// One that asked for the kills before may still be taken: the kill waits for it.
-			if _, err := f.ledger.Submit(t.Context(), subs[i]); err != nil && !errors.Is(err, fiefsapp.ErrKilled) {
-				t.Errorf("submitting %s: %v, want it taken or ErrKilled", subs[i].Request.ID, err)
+			// One that asked for the kills before may still be taken, or find the fief stopped.
+			if _, err := f.ledger.Submit(t.Context(), subs[i]); err != nil && !errors.Is(err, fiefsapp.ErrKilled) && !errors.Is(err, fiefs.ErrNotActive) {
+				t.Errorf("submitting %s: %v, want it taken or refused", subs[i].Request.ID, err)
 			}
 		})
 	}()

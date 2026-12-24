@@ -1525,6 +1525,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b97ee2045ee
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-books-compareunits
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:08:58.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb742a2eb7a3
+  - type: implements
+    from: SYM-gateway-execution-reconcile-books-compareunits
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:08:58.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83b5b71f0bba
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-routed
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:16:10.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8bb160fbd13
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-reached
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:37:32.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc6e5d32d39c
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-reached
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T23:37:32.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85dd62adf61b
   - type: implements
     from: SYM-m1-fiefs-app-fiefs-fiefs-voidapproval
     to: REQ-fiefs-voided-approval-stored
@@ -1539,6 +1574,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5947533cde07
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-testeventwaitsforafillthatcouldnotbekept
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:43:56.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2fb93bd45f9
   - type: implements
     from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-string
     to: REQ-identity-unused-links-listed
@@ -1567,3 +1609,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce4309aa4a43
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-testagentwithdrawsanintentthatisnoorderyet
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:13:44.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79942bb90cd0
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testlatefillisunexplainedintheend
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-24T09:28:51.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85dbc29a69b0
+  - type: specified_by
+    from: REQ-decision-d296-1-approvals-need-postgresql-17
+    to: SCEN-core-approvals-database-version
+    created_at: 2026-12-24T10:41:07.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90e63e5ffc9b

@@ -1364,6 +1364,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a6e143543337
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gatewayparams
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:23:27.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb16376ad28a
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gatewayparams
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:23:27.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-097267de0379
   - type: depends_on
     from: REQ-execution-rules-at-routing
     to: REQ-decision-d249-9-awaiting-intent-released
@@ -1441,6 +1455,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7cbca688038b
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gatewayparams
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-24T08:06:23.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15b3085c0029
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gatewayparams
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-24T08:06:23.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f48de6fbce4
   - type: executable_for
     from: SYM-approval-identity-app-approvalstore-test-memauthstore-stands
     to: TEST-identity-approval-passkey-app

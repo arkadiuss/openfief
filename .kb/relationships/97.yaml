@@ -1308,6 +1308,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09bae0307aca
+  - type: executable_for
+    from: SYM-gateway-execution-brokertest-connection-test-testconnectionreportsanorderslife
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:47:27.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-375313a74300
+  - type: specified_by
+    from: REQ-execution-broker-events-once
+    to: SCEN-execution-broker-events-once
+    created_at: 2026-12-23T21:13:32.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eca1bccaca0
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-gatewayfixture-wantfindings
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:19:48.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8f495e2a591
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-freshness-check
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:24:22.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b208774ff926
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-freshness-check
+    to: REQ-execution-needs-fresh-reconciliation
+    created_at: 2026-12-23T21:24:22.383Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-488f43f410e5
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-placement-order
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:24:39.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b218e76c44a9
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-placement-order
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:24:39.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c0fa1fa485f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-placementof
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:40:05.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f3880a43952
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-hang
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T23:40:16.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-236039ca6233
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testdifferenceisntconfirmedacrossanoutage
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:44:05.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d111e5073c11
   - type: covered_by
     from: SYM-approval-identity-postgres-approvals-store-holdpasskey
     to: TEST-identity-approval-taking-postgres

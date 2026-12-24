@@ -1140,6 +1140,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-baa14786f52b
+  - type: specified_by
+    from: REQ-execution-cancel-without-ledger
+    to: SCEN-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:13:26.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2718fd2352
   - type: implements
     from: SYM-auditchain-cmd-core-auditverify-verifyaudit
     to: REQ-decision-d250-2-a-command-verifies-the-chain
@@ -1210,6 +1217,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ae26793a365
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-checkover
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:33:05.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-989f78c9c1c6
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-checkover
+    to: REQ-execution-settling-needs-proof
+    created_at: 2026-12-24T01:33:06.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48a5cf39444a
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-checkover
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:41:14.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54ca51ffeb56
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-checkover
+    to: REQ-execution-kept-fill-holds-back
+    created_at: 2026-12-24T02:41:14.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e1617bcac68
   - type: executable_for
     from: SYM-approval-identity-postgres-approvalforce-test-testheldapprovaldelaysnoother
     to: TEST-identity-approval-force-postgres

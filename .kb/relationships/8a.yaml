@@ -1420,6 +1420,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-053edaf4fc6f
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-place
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:26:24.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-000faaf133a9
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-place
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-23T21:26:25.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cd823a9f87e
   - type: specified_by
     from: REQ-decision-d277-5-rate-limit-judged-when-sent
     to: SCEN-execution-rules-at-routing

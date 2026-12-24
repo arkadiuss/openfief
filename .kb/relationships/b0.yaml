@@ -1280,6 +1280,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e47968138be7
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-sent-unsure
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:08:52.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87a890e7c0f2
+  - type: implements
+    from: SYM-gateway-execution-reconcile-sent-unsure
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:08:52.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d22a30ffc54
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testhaltedfiefssalestayswhateverfails
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:43:40.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb916d2cd996
   - type: executable_for
     from: SYM-a1-internal-ask-connectapi-ask-test-each-named
     to: TEST-models-connectapi-ask

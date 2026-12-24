@@ -1175,6 +1175,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1337955377bd
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connect
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:49:13.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-158002e2c2d3
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connect
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:49:13.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e2dd704bca7
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-comparisons
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:25:48.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0938306dc000
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-comparisons
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:25:48.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b75a07fec1a3
   - type: executable_for
     from: SYM-approval-identity-app-approvals-test-testfinishapprovalrefuses
     to: TEST-identity-approval-app

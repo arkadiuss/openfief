@@ -1329,6 +1329,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3be703a55799
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-take
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:52:18.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-100e1ed7f285
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-take
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:52:18.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e87c892ddce
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-gateway-store-keepunreadable
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:39:19.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efdceeec7baa
+  - type: implements
+    from: SYM-gateway-execution-postgres-gateway-store-keepunreadable
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T23:39:19.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a722a6a86c72
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-keptfills-test-testreportthatnamedthewrongorderisdone
     to: TEST-core-budget-ledger
@@ -1336,6 +1364,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce9353101497
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-newgatewayfixtureon
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T02:44:52.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9ada8f17fce
   - type: covered_by
     from: SYM-approval-identity-app-approvaltaking-auth-refusebyrule
     to: TEST-identity-approval-taking-postgres

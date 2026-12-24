@@ -1267,12 +1267,61 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d1088b5a8497
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-runone
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:22:18.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-271d42754ca4
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-newfreshness
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:24:10.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-567dc7d1ef8c
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-newfreshness
+    to: REQ-execution-needs-fresh-reconciliation
+    created_at: 2026-12-23T21:24:10.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa0ee6ecb63f
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-thaworders
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:28:49.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-352e353b465c
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-thaworders
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T23:28:49.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e9b4a4c56de
+  - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-testanoldcoreaftertheupgrade
     to: TEST-core-audit-upgrade
     created_at: 2026-12-23T18:35:16.856Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2ece5343a34
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-newfreshness
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-24T08:06:28.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61c9f6629424
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-newfreshness
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-24T08:06:28.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5cf926f7426
   - type: specified_by
     from: REQ-identity-approval-binds-content
     to: SCEN-identity-approval-binds-content

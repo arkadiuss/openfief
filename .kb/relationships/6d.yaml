@@ -1645,6 +1645,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-16ebc977283f
   - type: executable_for
+    from: SYM-gateway-execution-brokertest-connection-test-noerr
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:47:13.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93794fdec2da
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-reconciledue
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:33:38.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85888c6758f3
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-reconciledue
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:33:38.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a1c631658ed
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-recheck-test-ledgerfixture-damagedsibling
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T23:41:45.911Z
@@ -1672,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74bf636a08ca
+  - type: verified_by
+    from: SCEN-execution-routed-orders-wait
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:18:53.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22073047eec9

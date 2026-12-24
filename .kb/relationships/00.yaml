@@ -1182,6 +1182,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c6ab752a840
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-wantkillsays
+    to: TEST-core-order-gateway
+    created_at: 2026-12-24T01:09:28.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6eac13208e8e
   - type: implements
     from: SYM-m1-execution-app-unreadable-budgetledger-stopmissing
     to: REQ-execution-kept-fill-holds-back
@@ -1196,3 +1203,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f84a3047c61
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-expire
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T04:59:54.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24445b6fa440
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-expire
+    to: REQ-execution-expired-not-placed
+    created_at: 2026-12-24T04:59:54.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdaaadce8242

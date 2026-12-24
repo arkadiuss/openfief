@@ -1406,6 +1406,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8aea2d585ec
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-wantagreement
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:23:15.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a15f6cc91a9d
   - type: covered_by
     from: SYM-approval-identity-webauthn-approval-verifyapproval
     to: TEST-identity-approval-webauthn

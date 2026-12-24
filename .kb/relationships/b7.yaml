@@ -1288,6 +1288,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-494274b2423e
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testorderthatlandstoolateisfoundtwice
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:20:55.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88dee3ad3568
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testreplicathatstoodstillplacesnothing
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:44:36.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a76c2143ed24
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-approvals-test-approvedchange-wantusedonce
     to: TEST-core-budget-ledger
     created_at: 2026-12-23T23:39:27.031Z

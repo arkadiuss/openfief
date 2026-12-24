@@ -1469,3 +1469,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4bc2056e16e5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-fail
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:15:10.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1f42309db85
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-addshare
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:34:37.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfc346c10f4b
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-addshare
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:34:37.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdce8f0749d7
+  - type: covered_by
+    from: SYM-gateway-execution-clientref-clientref-ownerssale
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T23:31:04.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f18b7c557d12
+  - type: implements
+    from: SYM-gateway-execution-clientref-clientref-ownerssale
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-23T23:31:04.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e377dbe66bf5
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-checkseveral
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T05:00:21.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe52b9ed922a
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-checkseveral
+    to: REQ-execution-settling-needs-proof
+    created_at: 2026-12-24T05:00:21.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99b74c222c1a
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-testorderendsonitsownclock
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T09:53:25.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c8f91a04965

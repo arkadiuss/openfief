@@ -1504,6 +1504,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8467459ec90a
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore-request
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:14:48.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c270c0dc386
   - type: implements
     from: SYM-m1-execution-app-kills-told
     to: REQ-execution-kill-recorded-first
@@ -1532,6 +1539,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-55ca593bd513
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-sent-compareend
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T09:53:13.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0b18d93ea21
+  - type: implements
+    from: SYM-gateway-execution-reconcile-sent-compareend
+    to: REQ-execution-lost-end
+    created_at: 2026-12-24T09:53:14.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a7dfdf0075b
   - type: implements
     from: SYM-approval-sdk-go-gen-openfief-identity-v1-auth.pb-pendinglink-getsignedby
     to: REQ-identity-unused-links-listed

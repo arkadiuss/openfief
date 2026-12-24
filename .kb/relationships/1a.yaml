@@ -1231,6 +1231,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9e018745373
+  - type: covered_by
+    from: SYM-gateway-execution-clientref-clientref-offief
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:48:39.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbddfdb61395
+  - type: implements
+    from: SYM-gateway-execution-clientref-clientref-offief
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-23T20:48:39.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce9fba02d37d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-gatewayfixture-wantfief
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:16:50.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cb6937a8e04
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-publish
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:28:12.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95d87f740e38
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-publish
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:28:12.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75d34d6348b1
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-donein
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:38:21.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e06d027305d7
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-donein
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T23:38:21.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71d0083d0fad
   - type: executable_for
     from: SYM-auditchain-cmd-core-auditupgrade-test-execer
     to: TEST-core-audit-upgrade
@@ -1302,9 +1351,23 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-16e284919d00
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-newimpatientfixture
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:43:07.013Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8f7209cc9a5
+  - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-misreported-test-ledgerfixture-wantsuspended
     to: TEST-core-budget-ledger
     created_at: 2026-12-24T03:53:44.758Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7454e4b4d7c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-limits-test-testrepairedfillthatbreachescancelsatonce
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T04:58:34.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dab313b8be0b

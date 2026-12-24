@@ -1217,6 +1217,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ac5271d24ab
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-matched
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:45:06.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e32a488f2612
   - type: implements
     from: SYM-m1-fiefs-postgres-kills-store-nonemissed
     to: REQ-execution-kill-recorded-first
@@ -1252,3 +1259,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dec709033aaf
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-placewaiting
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T10:38:33.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc857e1c413e
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-placewaiting
+    to: REQ-execution-routed-orders-wait
+    created_at: 2026-12-24T10:38:33.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de632addaec2
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-placewaiting
+    to: REQ-execution-order-placed-once
+    created_at: 2026-12-24T10:38:33.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c11bdea24467

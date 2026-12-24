@@ -1469,6 +1469,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71291913e807
+  - type: covered_by
+    from: SYM-gateway-execution-clientref-clientref-ofsleeve
+    to: TEST-execution-client-reference
+    created_at: 2026-12-23T20:48:31.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3280f25ff12
+  - type: implements
+    from: SYM-gateway-execution-clientref-clientref-ofsleeve
+    to: REQ-execution-order-named-by-client-reference
+    created_at: 2026-12-23T20:48:31.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-255cd2438ae3
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-ids
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:50:38.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfead07325b6
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-ids
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:50:38.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c54e3734fe33
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-connection-event
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:51:55.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40fe2754f9b0
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-connection-event
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:51:55.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6beca96a6641
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-share
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:06:28.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d878782e4fd4
   - type: executable_for
     from: SYM-enrolsig-internal-views-ui-people-test-signedform
     to: TEST-ui-people
@@ -1525,6 +1574,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-45859697bb94
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-quickly
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T04:59:01.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31bbe813f2d1
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-quickly
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T06:48:08.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-816d166fb554
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-quickly
+    to: REQ-execution-halt-stops-orders
+    created_at: 2026-12-24T06:48:08.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2feed4ea2cdc
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-testwithdrawalreleasesnothingwhileacallisunanswered
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:13:50.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f43782274cd
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-held-test-testroutedorderswaitwhilesomethingisunavailable
+    to: TEST-core-gateway-held-orders
+    created_at: 2026-12-24T08:19:53.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87eb4da5a204
   - type: covered_by
     from: SYM-approval-identity-app-audit-auth-briefly
     to: TEST-identity-unused-links-postgres

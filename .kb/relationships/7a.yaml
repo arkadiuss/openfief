@@ -1315,6 +1315,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1342c1427afd
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-rulebook
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:38:55.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89236ce997ac
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-rulebook
+    to: REQ-execution-needs-fresh-reconciliation
+    created_at: 2026-12-23T21:38:55.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16936d87f21d
+  - type: executable_for
+    from: SYM-gateway-execution-brokertest-connection-test-testconnectionforgetsandlags
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:30:42.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8026c5b85478
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-kills-test-authority-wantstoppedafter
     to: TEST-core-budget-ledger
@@ -1322,6 +1343,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-499943876070
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-withdraw-test-testagentwithdrawswhiletheintentgoeson
+    to: TEST-core-gateway-withdrawals
+    created_at: 2026-12-24T07:14:08.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a96c1f1edc7
   - type: covered_by
     from: SYM-approval-identity-postgres-auth-scancode
     to: TEST-identity-unused-links-postgres
@@ -1350,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-382de1678eed
+  - type: specified_by
+    from: REQ-decision-d248-2-cancellations-still-go-through
+    to: SCEN-execution-every-cancel-goes-out
+    created_at: 2026-12-24T10:30:08.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e71dff4d4b88

@@ -1413,6 +1413,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99fcbef67af3
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connection-figures
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:49:06.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63162f1641a3
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connection-figures
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T20:49:07.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fbb53ed6ccb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-test-flakystore
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:14:30.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd7ea4cc7f99
   - type: implements
     from: SYM-m1-execution-app-kills-budgetledger-stopeach
     to: REQ-execution-kill-recorded-first

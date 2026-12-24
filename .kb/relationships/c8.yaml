@@ -1399,6 +1399,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-559ba0ad308e
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-testfiefwithnothingintheaccountlacksnothing
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:06:41.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8db8b3bf1f9
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-book
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:28:58.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cc582a7a047
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-book
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:28:59.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f44bdda76490
+  - type: covered_by
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelopen
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:33:02.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bc709f5664b
+  - type: implements
+    from: SYM-gateway-execution-app-cancelling-gateway-cancelopen
+    to: REQ-execution-cancel-without-ledger
+    created_at: 2026-12-23T21:33:02.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ea6628f93d1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-outage-test-testsalewithoutananswerexplainsitsunits
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:42:19.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d73ede96b6af
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-book
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:39:33.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8181dcd797b3
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-expired
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T04:59:48.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-566426471ee8
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-expired
+    to: REQ-execution-expired-not-placed
+    created_at: 2026-12-24T04:59:48.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d19c224f38c
   - type: covered_by
     from: SYM-approval-identity-app-enrollmentlinks-auth-cancelenrollmentlink
     to: TEST-identity-unused-links

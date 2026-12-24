@@ -973,6 +973,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c7a2082ca08a
   - type: executable_for
+    from: SYM-gateway-execution-brokertest-connection-test-testconnectionfailswithoutdoinganything
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T20:47:52.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbae6cc3bb95
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-reconcile-test-testfiguresthatlagbehindafillareexplained
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:20:24.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91143e251029
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-received-order
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:29:44.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29f2d0faa3ee
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-received-order
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:29:44.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2aa7228be3aa
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-acceptfirst
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:30:27.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64fee5770fba
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-acceptfirst
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:30:27.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76bd420f01ac
+  - type: executable_for
     from: SYM-a1-internal-ask-reply-test-answer-json
     to: TEST-ui-ask-structured
     created_at: 2026-12-23T10:30:32.114Z
@@ -993,6 +1035,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c8459e5e7ad
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-gatewayfixture-settleoncecancelled
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:35:19.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84383348f013
   - type: executable_for
     from: SYM-approval-identity-app-approvals-test-testviewerapprovesnothing
     to: TEST-identity-approval-app

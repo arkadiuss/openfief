@@ -1504,6 +1504,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d42cda9d07a
+  - type: verified_by
+    from: SCEN-execution-reconciled-with-broker
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-23T21:05:33.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ced33ba37416
+  - type: verified_by
+    from: SCEN-execution-reconciled-with-broker
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:13:39.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bc0dc7a6222
+  - type: verified_by
+    from: SCEN-execution-reconciled-with-broker
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-23T21:13:39.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-654516992767
+  - type: verified_by
+    from: SCEN-execution-reconciled-with-broker
+    to: TEST-core-gateway-outages
+    created_at: 2026-12-23T23:35:04.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdd745235d87
+  - type: verified_by
+    from: SCEN-execution-reconciled-with-broker
+    to: TEST-core-gateway-races
+    created_at: 2026-12-23T23:35:04.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8405f3ac92bf
   - type: validates
     from: TEST-execution-lifecycle
     to: REQ-decision-d275-1-kill-voids-approvals
@@ -1546,6 +1581,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51cc1de55003
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-agreedon
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T02:42:10.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dedded4b9249
   - type: executable_for
     from: SYM-approval-identity-postgres-approvaltaking-test-testrulerefusalafteritssignerisgone
     to: TEST-identity-approval-taking-postgres

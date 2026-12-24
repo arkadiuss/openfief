@@ -1350,3 +1350,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-03b5cb231bc3
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-reconcileaccount
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-23T21:33:58.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52b01b337179
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-reconcileaccount
+    to: REQ-execution-reconciled-with-broker
+    created_at: 2026-12-23T21:33:58.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-995988011e65
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-connections-connections-place
+    to: TEST-execution-broker-connection
+    created_at: 2026-12-23T23:29:48.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd66e74baf39
+  - type: implements
+    from: SYM-gateway-execution-brokertest-connections-connections-place
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-23T23:29:48.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e897b74f616
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-races-test-testunreportedfillkeepsanorderfrombeingsettled
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T01:35:43.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33976a33d319
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-cancelsale-test-gatewayfixture-saleid
+    to: TEST-core-gateway-cancel-sale
+    created_at: 2026-12-24T07:50:02.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f7518974d8d

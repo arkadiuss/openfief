@@ -1259,6 +1259,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa9f3daac37e
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-gateway-notplaced
+    to: TEST-core-order-gateway
+    created_at: 2026-12-23T21:29:37.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f0942205305
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-gateway-notplaced
+    to: REQ-execution-broker-events-once
+    created_at: 2026-12-23T21:29:37.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18099355c35b
   - type: executable_for
     from: SYM-m1-cmd-core-budgetledger-killsteps-test-authority-wantmissedandcaught
     to: TEST-core-budget-ledger
@@ -1280,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d3207c8e58aa
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-killsales-test-gatewayfixture-opensale
+    to: TEST-core-gateway-kill-sales
+    created_at: 2026-12-24T06:49:16.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82d0ba77cd98
