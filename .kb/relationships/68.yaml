@@ -1336,3 +1336,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f6204a53e96
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-patience-counts
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-24T08:06:34.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65aaf36a3432
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-patience-counts
+    to: TEST-core-gateway-reconciliation
+    created_at: 2026-12-24T08:06:34.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ddd9247fd43
+  - type: implements
+    from: SYM-gateway-execution-reconcile-patience-counts
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-24T08:06:34.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b758aa256bb
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-patience-counts
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-24T08:07:06.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5073fba79d6f

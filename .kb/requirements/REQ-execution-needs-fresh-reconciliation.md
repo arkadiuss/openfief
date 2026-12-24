@@ -5,48 +5,58 @@ firmness: exploratory
 tags:
   - control-plane
   - decision:D-248
-semantic_text: A new intent is refused while the latest reconciliation of its fief's account failed or is older than a limit, or found a difference of the fief's that nothing explains; a cancel never is.
-rationale: The gateway rejects every new intent while the reconciliation state is unavailable or stale (D-248).
+semantic_text: A new intent is refused while the last completed reconciliation of its fief's account is older than a limit, or found a difference of the fief's that nothing explains; one that failed since doesn't count as completed; a cancel is never refused for it.
+rationale: The gateway rejects every new intent while the reconciliation state is unavailable or stale (D-248), and it is stale once the last completed comparison is too old.
 origin:
   kind: agent
-  ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-  recorded_at: '2026-12-23T21:13:37.651Z'
+  ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+  recorded_at: '2026-12-24T08:06:01.625Z'
 semantic_inventory:
-  - claim_key: CLAIM-5BF837F6A4F536F9
-    claim_text: A new intent is refused while the latest reconciliation of its fief's account failed or is older than a limit, or found a difference of the fief's that nothing explains
+  - claim_key: CLAIM-5A77BAAF3D7248CB
+    claim_text: A new intent is refused while the last completed reconciliation of its fief's account is older than a limit, or found a difference of the fief's that nothing explains
     role: descriptive
     status: missing
     span:
       start: 0
-      end: 168
+      end: 166
     subjects:
       - execution.fresh_reconciliation
-  - claim_key: CLAIM-ECF7EEC1265C2773
-    claim_text: a cancel never is
+  - claim_key: CLAIM-1174B10F1BEE03F3
+    claim_text: one that failed since doesn't count as completed
     role: descriptive
     status: missing
     span:
-      start: 170
-      end: 187
+      start: 168
+      end: 216
+    subjects:
+      - execution.fresh_reconciliation
+  - claim_key: CLAIM-F0F17009BD118540
+    claim_text: a cancel is never refused for it
+    role: descriptive
+    status: missing
+    span:
+      start: 218
+      end: 250
     subjects:
       - execution.fresh_reconciliation
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: f9ed89b466b9a936a3eddb7650227e3ec3c061fe382f8d0ba0f815e3149d0705
+semantic_source_hash: 3bc80999a3756dc26120d58f50365c512cef2a97be35c5ee9ccc968caf908de8
 logic_claims:
-  - CLAIM-5BF837F6A4F536F9
-  - CLAIM-ECF7EEC1265C2773
+  - CLAIM-5A77BAAF3D7248CB
+  - CLAIM-1174B10F1BEE03F3
+  - CLAIM-F0F17009BD118540
 id: REQ-execution-needs-fresh-reconciliation
 type: req
 ---
-A new intent is refused while the latest reconciliation of its fief's account failed or is older than a limit, or found a difference of the fief's that nothing explains; a cancel never is.
+A new intent is refused while the last completed reconciliation of its fief's account is older than a limit, or found a difference of the fief's that nothing explains; one that failed since doesn't count as completed; a cancel is never refused for it.
 
 ## Context
 
-The gateway rejects every new intent while the reconciliation state is unavailable or stale (D-248).
+The gateway rejects every new intent while the reconciliation state is unavailable or stale (D-248), and it is stale once the last completed comparison is too old.
 
 ## Source
 
-> **[D-248]** If the budget ledger, the rules, the audit log or the reconciliation state is unavailable or stale, the gateway rejects every new intent. Cancellations still go through.
+> Reconciliation is stale (D-248) once the last completed comparison of a fief's account is more than 15 minutes old.
 
-Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23.
+The author's decision on the gateway's two durations, 2026-12-24, given in the coordinator session's brief.

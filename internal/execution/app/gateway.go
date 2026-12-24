@@ -13,9 +13,20 @@ import (
 )
 
 // ErrInvalidParams reports GatewayParams that can't be worked with.
-var ErrInvalidParams = errors.New("the gateway's durations are positive, a difference is confirmed after any delay, and allows for the calls, the settling and the lag")
+var ErrInvalidParams = errors.New("the gateway's durations are positive, no difference suspends before the calls, the settling and the lag are over, and the comparisons are no further apart than one may be old")
 
-// GatewayParams are the gateway's durations. None is decided yet.
+// The defaults of the two durations that are the owner's to set (D-248, D-247). They
+// are to be checked on a paper account before any live fief.
+const (
+	// DefaultStale is how old the last completed comparison may be.
+	DefaultStale = 15 * time.Minute
+	// DefaultConfirm is how long an unexplained difference lasts before it suspends.
+	DefaultConfirm = 30 * time.Minute
+)
+
+// GatewayParams are the gateway's durations. Two are the owner's to set, Stale and
+// Patience.Confirm, with a default each. The others are the install's, and their
+// defaults aren't decided yet.
 type GatewayParams struct {
 	// CallTimeout is how long a call to the broker may take.
 	CallTimeout time.Duration
@@ -24,31 +35,37 @@ type GatewayParams struct {
 	// broker may differ, together.
 	Settle time.Duration
 	// Every is how often an account is compared with the broker, besides after each
-	// fill.
+	// fill. It is no longer than Stale.
 	Every time.Duration
 	// Lag is how long the broker's orders, holdings and cash may take to show what
 	// it reported.
 	Lag time.Duration
+	// Stale is how old the last completed comparison of an account may be for its fiefs
+	// to trade (Freshness).
+	Stale time.Duration
 	// Patience is how long a difference stays before it suspends a fief.
 	Patience execution.Patience
 }
 
 // check fails with ErrInvalidParams unless each duration is long enough for what
-// the others may take.
+// the others may take, and the schedule no slower than a comparison grows stale.
 func (p *GatewayParams) check() error {
-	for _, d := range []time.Duration{p.CallTimeout, p.Settle, p.Every, p.Lag} {
+	for _, d := range []time.Duration{p.CallTimeout, p.Settle, p.Every, p.Lag, p.Stale} {
 		if d <= 0 {
 			return ErrInvalidParams
 		}
 	}
 	// What a call, the broker's lists and an order on its way can make look like a
 	// difference has to be over before one is confirmed.
-	late := p.CallTimeout + p.Settle + p.Lag
-	if p.Patience.Confirm < late || p.Patience.InFlight < p.Patience.Confirm {
+	if late := p.late(); p.Patience.Confirm < late || p.Patience.InFlight < late || p.Every > p.Stale {
 		return ErrInvalidParams
 	}
 	return nil
 }
+
+// late is how long what isn't there yet may look like a difference: a call, the time
+// until the broker knows its order, and what its lists lag behind.
+func (p *GatewayParams) late() time.Duration { return p.CallTimeout + p.Settle + p.Lag }
 
 // Gateway is the broker side of the order gateway (D-234, D-240): it carries the
 // intents the budget ledger routed to the broker, cancels what a kill or a
@@ -146,16 +163,21 @@ type Freshness struct {
 	now      func() time.Time
 }
 
-// NewFreshness returns the check of comparisons in store no older than limit.
-func NewFreshness(accounts Accounts, store Comparisons, limit time.Duration, now func() time.Time) *Freshness {
-	return &Freshness{accounts: accounts, store: store, limit: limit, now: now}
+// NewFreshness returns the check of the comparisons in store, which the gateway makes
+// with the same params, or fails with ErrInvalidParams.
+func NewFreshness(accounts Accounts, store Comparisons, params GatewayParams, now func() time.Time) (*Freshness, error) {
+	if err := params.check(); err != nil {
+		return nil, err
+	}
+	return &Freshness{accounts: accounts, store: store, limit: params.Stale, now: now}, nil
 }
 
-// Reconciled fails with ErrNotReconciled unless the latest comparison of the
-// fief's account didn't fail, began no longer than the limit ago, and found
-// nothing of the fief's that differs without an explanation. Another fief's
-// difference is that fief's alone. An account with no trading connection has no
-// broker to be compared with, and passes.
+// Reconciled fails with ErrNotReconciled unless the last completed comparison of the
+// fief's account began no longer than GatewayParams.Stale ago, and found nothing of the
+// fief's that differs without an explanation. One that failed since changes nothing: it
+// says no more than that none was completed. Another fief's difference is that fief's
+// alone. An account with no trading connection has no broker to be compared with, and
+// passes.
 func (f *Freshness) Reconciled(ctx context.Context, fief fiefs.ID) error {
 	account, err := f.accounts.Account(ctx, fief)
 	if errors.Is(err, ErrNoConnection) {
@@ -168,7 +190,7 @@ func (f *Freshness) Reconciled(ctx context.Context, fief fiefs.ID) error {
 	if err != nil {
 		return fmt.Errorf("reading the latest comparison: %w", err)
 	}
-	return f.check(&latest.Last, fief)
+	return f.check(&latest.Complete, fief)
 }
 
 // check fails with ErrNotReconciled unless the comparison is good enough for the
@@ -177,10 +199,8 @@ func (f *Freshness) check(last *Comparison, fief fiefs.ID) error {
 	switch {
 	case last.ID == 0:
 		return fmt.Errorf("%w: it never was", ErrNotReconciled)
-	case last.Failed != "":
-		return fmt.Errorf("%w: the latest comparison failed", ErrNotReconciled)
 	case f.now().Sub(last.Started) > f.limit:
-		return fmt.Errorf("%w: the latest comparison is too old", ErrNotReconciled)
+		return fmt.Errorf("%w: the last completed comparison is too old", ErrNotReconciled)
 	}
 	for i := range last.Findings {
 		d := &last.Findings[i]

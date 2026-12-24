@@ -225,6 +225,24 @@ func TestJudgeConfirmsWhatStays(t *testing.T) {
 	}
 }
 
+// TestNothingSuspendsSoonerThanTheOwnerSet checks that a difference something on its way
+// explains counts after the longer of the two durations, whichever that is.
+func TestNothingSuspendsSoonerThanTheOwnerSet(t *testing.T) {
+	t.Parallel()
+	at := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	patience := execution.Patience{Confirm: 30 * time.Minute, InFlight: 2 * time.Minute}
+	for _, kind := range execution.DifferenceKinds() {
+		found := []execution.Difference{{Kind: kind, Fief: "fief-1", Intent: "i"}}
+		first := execution.Judge(found, nil, 0, at, patience)
+		if execution.Judge(found, first, 0, at.Add(30*time.Minute-time.Second), patience)[0].Confirmed {
+			t.Errorf("%s counts before the 30 minutes are over", kind)
+		}
+		if !execution.Judge(found, first, 0, at.Add(30*time.Minute), patience)[0].Confirmed {
+			t.Errorf("%s doesn't count after 30 minutes", kind)
+		}
+	}
+}
+
 // TestTimeNobodyComparedDoesntConfirm checks that a difference seen at both ends of
 // an outage is confirmed only by the time it was seen in, and that one confirmed
 // before stays so.

@@ -275008,6 +275008,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-order-gateway
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
       - type: implements
         target: REQ-execution-order-placed-once
   - id: SYM-gateway-execution-app-gateway-gatewayparams-check
@@ -275022,6 +275026,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-order-gateway
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
       - type: implements
         target: REQ-execution-order-placed-once
   - id: SYM-gateway-execution-app-gateway-gateway
@@ -275109,6 +275117,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-reconciliation
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
       - type: implements
         target: REQ-execution-needs-fresh-reconciliation
   - id: SYM-gateway-execution-app-gateway-freshness-reconciled
@@ -286728,3 +286740,68 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-cancel-sale
+  - id: SYM-gateway-execution-app-gateway-gatewayparams-late
+    title: GatewayParams.late
+    status: active
+    sourceFile: internal/execution/app/gateway.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:06:14.520Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
+  - id: SYM-gateway-execution-reconcile-patience-counts
+    title: Patience.Counts
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:06:31.457Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-reconciliation
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
+  - id: SYM-gateway-execution-app-gatewayparams-test-testgatewayparamsfittogether
+    title: TestGatewayParamsFitTogether
+    status: active
+    sourceFile: internal/execution/app/gatewayparams_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:06:37.140Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-gateway-durations
+  - id: SYM-gateway-cmd-core-gateway-reconcile-test-testdefaultsoftheownerstwodurations
+    title: TestDefaultsOfTheOwnersTwoDurations
+    status: active
+    sourceFile: cmd/core/gateway_reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:06:42.764Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-reconciliation
+  - id: SYM-gateway-execution-reconcile-test-testnothingsuspendssoonerthantheownerset
+    title: TestNothingSuspendsSoonerThanTheOwnerSet
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway, fifth round, after the author approved the wording of D-282, D-286 and D-287, 2026-12-24
+      recorded_at: 2026-12-24T08:06:57.495Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker

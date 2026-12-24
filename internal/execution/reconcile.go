@@ -416,10 +416,21 @@ func instruments(units map[ledger.Instrument]kernel.Quantity) []ledger.Instrumen
 
 // Patience is how long a difference has to stay as it is before it counts: one
 // nothing explains for Confirm, and one that something on its way explains for
-// InFlight.
+// InFlight, if that is longer. So the owner sets the one (D-247) whatever the install
+// has set for the other.
 type Patience struct {
 	Confirm  time.Duration
 	InFlight time.Duration
+}
+
+// Counts says whether the finding, which is still as it was since Finding.Since, has
+// stayed for long enough at the time at.
+func (p Patience) Counts(f *Finding, at time.Time) bool {
+	wait := p.Confirm
+	if f.Kind.Explained() {
+		wait = max(p.Confirm, p.InFlight)
+	}
+	return at.Sub(f.Since) >= wait
 }
 
 // Finding is a difference a comparison found: since when it has been there
@@ -447,15 +458,13 @@ func Judge(found []Difference, before []Finding, unseen time.Duration, now time.
 	}
 	out := make([]Finding, 0, len(found))
 	for i := range found {
-		wait := patience.Confirm
-		if found[i].Kind.Explained() {
-			wait = patience.InFlight
-		}
 		first, seen := since[found[i].key()]
 		if !seen {
 			first = now
 		}
-		out = append(out, Finding{Difference: found[i], Since: first, Confirmed: seen && now.Sub(first) >= wait})
+		f := Finding{Difference: found[i], Since: first}
+		f.Confirmed = seen && patience.Counts(&f, now)
+		out = append(out, f)
 	}
 	return out
 }

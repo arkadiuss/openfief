@@ -280,8 +280,8 @@ func TestMissingCashSuspendsTheFiefsThatNeedIt(t *testing.T) {
 }
 
 // TestIntentsNeedARecentReconciliation checks that intents are refused, and
-// routed ones held, until the account was reconciled and again once that is old
-// or fails, and that the owner's cancels aren't.
+// routed ones held, until the account was reconciled and again once that is old, also
+// when later ones failed, and that cancels aren't.
 func TestIntentsNeedARecentReconciliation(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
@@ -304,11 +304,14 @@ func TestIntentsNeedARecentReconciliation(t *testing.T) {
 	noErr(t, "reconciling", err)
 	noErr(t, "placing", f.gateway.Place(t.Context(), id))
 	f.wantBroker(t, 2, 2)
+	f.clock.pass(freshFor - time.Minute)
 	f.conn.Disconnect()
 	if _, err := f.gateway.ReconcileAccount(t.Context(), gatewayAccount); !errors.Is(err, brokertest.ErrDisconnected) {
 		t.Errorf("reconciling while disconnected: %v, want it to fail", err)
 	}
-	refused("failed", "e")
+	f.submit(t, "fief-1", "failed, with the last completed recent", execution.SideBuy, 1)
+	f.clock.pass(time.Minute + time.Second)
+	refused("failed lately, and the last completed too old", "e")
 	f.conn.Reconnect()
 	noErr(t, "cancelling", f.gateway.Cancel(t.Context(), "b", execution.EventCancel))
 	if s, err := f.broker.Status(open); err != nil || s.State != brokertest.OrderCancelled {
@@ -329,8 +332,47 @@ func TestFiefThatCannotBeReadFailsTheReconciliation(t *testing.T) {
 	if err == nil || c.Failed != executionapp.FailedLedger {
 		t.Fatalf("reconciling: failed %q with %v, want the ledger's side to fail", c.Failed, err)
 	}
+	f.clock.pass(freshFor + time.Second)
 	if _, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-2", "buy", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
 		t.Errorf("an intent: %v, want ErrUnavailable", err)
+	}
+}
+
+// TestDefaultsOfTheOwnersTwoDurations has the owner sell some of a fief's units by hand and
+// the broker go away later, with the two durations at their defaults: the fief is suspended
+// once the difference has lasted 30 minutes, and another fief's intents are refused once the
+// last completed comparison is more than 15 minutes old.
+func TestDefaultsOfTheOwnersTwoDurations(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.params.Stale, f.params.Patience.Confirm = executionapp.DefaultStale, executionapp.DefaultConfirm
+	f.replica = f.newReplica(t)
+	f.ledgerFixture.ledger = f.replica.ledger
+	f.trading(t, "fief-2")
+	f.holds(t)
+	f.ownerTrades(t, execution.SideSell, 4)
+	f.clock.pass(time.Minute)
+	f.run(t)
+	f.wantFindings(t, "missing_units fief-1 10/6")
+	before := one[int](t, f.ledgerFixture, "SELECT count(*) FROM execution.reconciliation")
+	f.clock.pass(10 * time.Second)
+	_, err := f.gateway.ReconcileAccount(t.Context(), gatewayAccount) // so that none is due by chance at the half hour
+	noErr(t, "reconciling", err)
+	f.runFor(t, 30*time.Minute-20*time.Second)
+	f.wantFief(t, "fief-1", fiefs.StateActive, "")
+	if n := one[int](t, f.ledgerFixture, "SELECT count(*) FROM execution.reconciliation") - before; n > 75 {
+		t.Errorf("%d comparisons in half an hour, want about one in 25 seconds", n)
+	}
+	f.runFor(t, 10*time.Second)
+	f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+	f.wantFief(t, "fief-2", fiefs.StateActive, "")
+	_, err = f.gateway.ReconcileAccount(t.Context(), gatewayAccount)
+	noErr(t, "reconciling", err)
+	f.clock.pass(15 * time.Minute)
+	f.submit(t, "fief-2", "just in time", execution.SideBuy, 1)
+	f.clock.pass(time.Second)
+	if _, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-2", "too late", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
+		t.Errorf("an intent after 15 minutes without a comparison: %v, want ErrUnavailable", err)
 	}
 }
 

@@ -205,16 +205,16 @@ func (s *flakyStore) enter(ctx context.Context, method string) error {
 	return nil
 }
 
+// freshFor is how old a comparison may be for a new intent.
+const freshFor = 5 * time.Minute
+
 // gatewayParams are the durations of the tests.
 func gatewayParams() executionapp.GatewayParams {
 	return executionapp.GatewayParams{
-		CallTimeout: 5 * time.Second, Settle: 10 * time.Second, Every: time.Minute, Lag: 10 * time.Second,
+		CallTimeout: 5 * time.Second, Settle: 10 * time.Second, Every: time.Minute, Lag: 10 * time.Second, Stale: freshFor,
 		Patience: execution.Patience{Confirm: 30 * time.Second, InFlight: 2 * time.Minute},
 	}
 }
-
-// freshFor is how old a comparison may be for a new intent.
-const freshFor = 5 * time.Minute
 
 // past is longer than a placement without an answer waits before it is looked up.
 const past = 16 * time.Second
@@ -277,7 +277,8 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	t.Helper()
 	db := joined(f.pool)
 	fiefStore, store := &clockedStore{Store: fiefspg.New(db, fiefspg.WithKillPools(joined(f.kills.recording), joined(f.kills.stopping))), now: now}, &flakyStore{Store: executionpg.New(db)}
-	fresh := executionapp.NewFreshness(f.accounts, store, freshFor, now)
+	fresh, err := executionapp.NewFreshness(f.accounts, store, f.params, now)
+	noErr(t, "the check of the comparisons", err)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
 	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, store.Store, f.outbox), f.outbox)
 	g, err := executionapp.NewGateway(&executionapp.GatewayDeps{

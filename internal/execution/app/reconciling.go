@@ -16,7 +16,7 @@ import (
 
 // reconcileDue compares the accounts that are due: never compared, or not since
 // GatewayParams.Every, or not since a fill was booked, or whose last comparison
-// failed, or left a difference to confirm or a fief to suspend.
+// failed, or left a fief to suspend, or a difference that may be gone or count by now.
 func (g *Gateway) reconcileDue(ctx context.Context) error {
 	return all(g.accounts.Trading(), func(account ledger.AccountID) error {
 		due, err := g.due(ctx, account)
@@ -41,7 +41,7 @@ func (g *Gateway) due(ctx context.Context, account ledger.AccountID) (bool, erro
 		return true, nil
 	}
 	for i := range last.Findings {
-		if left, bad := g.unfinished(ctx, &last.Findings[i]); bad != nil || left {
+		if left, bad := g.unfinished(ctx, &last.Findings[i], last.Started); bad != nil || left {
 			return left, bad
 		}
 	}
@@ -54,12 +54,18 @@ func (g *Gateway) due(ctx context.Context, account ledger.AccountID) (bool, erro
 	return filled, nil
 }
 
-// unfinished says whether the finding is still to be confirmed, or its fief still
-// active: the suspension failed, or the owner ended it and the difference is to
-// be judged again.
-func (g *Gateway) unfinished(ctx context.Context, f *execution.Finding) (bool, error) {
-	if !f.Confirmed || f.Fief == "" {
-		return !f.Confirmed, nil
+// unfinished says whether the finding, of a comparison begun at last, is to be judged
+// again now. One not confirmed is once it has stayed for long enough, and until then as
+// often as it takes for what only looks like a difference to be over: its fief takes no
+// new intent meanwhile. One confirmed is while its fief is active: the suspension
+// failed, or the owner ended it.
+func (g *Gateway) unfinished(ctx context.Context, f *execution.Finding, last time.Time) (bool, error) {
+	if !f.Confirmed {
+		now := g.now()
+		return g.params.Patience.Counts(f, now) || !now.Before(last.Add(g.params.late())), nil
+	}
+	if f.Fief == "" {
+		return false, nil
 	}
 	r, err := g.fiefs.Read(ctx, f.Fief)
 	if err != nil {
@@ -80,7 +86,7 @@ func (g *Gateway) unfinished(ctx context.Context, f *execution.Finding) (bool, e
 // another attempt, counts for nothing: the difference starts anew.
 //
 // A comparison that can't read one of the two sides fails, and new intents are
-// refused until one succeeds (D-248). It is kept as failed, unless the one before
+// refused once the last that didn't is too old (Freshness). It is kept as failed, unless the one before
 // failed the same way. One that another replica's overtook isn't kept either, and
 // neither has an ID.
 func (g *Gateway) ReconcileAccount(ctx context.Context, account ledger.AccountID) (Comparison, error) {

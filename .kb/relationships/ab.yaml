@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ebb2be5da22a
+  - type: specified_by
+    from: REQ-execution-gateway-durations
+    to: SCEN-execution-gateway-durations
+    created_at: 2026-12-24T08:06:06.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00a6b5f67f53

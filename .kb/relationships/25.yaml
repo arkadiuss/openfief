@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2ece5343a34
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-newfreshness
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-24T08:06:28.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61c9f6629424
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-newfreshness
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-24T08:06:28.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5cf926f7426
