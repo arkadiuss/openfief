@@ -170,11 +170,33 @@ func (s *Store) Fief(ctx context.Context, id execution.IntentID) (fiefs.ID, erro
 	return fiefs.ID(fief), nil
 }
 
-// SubmittedSince returns the intents the fief's agent submitted since from.
-func (s *Store) SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]execution.Submission, error) {
+// Attempt records that the fief's agent sends an intent. The lock makes one fief's
+// attempts take their numbers in the order they are committed.
+func (s *Store) Attempt(ctx context.Context, fief fiefs.ID, id execution.IntentID, at time.Time) (app.AttemptID, error) {
+	var n app.AttemptID
+	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		if _, err := tx.Exec(ctx, "SELECT pg_advisory_xact_lock(hashtextextended('execution.attempt:' || $1, 0))", string(fief)); err != nil {
+			return fmt.Errorf("holding the fief's attempts: %w", err)
+		}
+		return tx.QueryRow(ctx, "INSERT INTO execution.attempt (fief_id, intent_id, attempted_at) VALUES ($1, $2, $3) RETURNING attempt_id",
+			string(fief), string(id), at).Scan(&n)
+	})
+	if err != nil {
+		return 0, fmt.Errorf("recording the attempt: %w", err)
+	}
+	return n, nil
+}
+
+// SubmittedSince returns every time the fief's agent sent an intent since from, before
+// the attempt numbered before.
+func (s *Store) SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time, before app.AttemptID) ([]execution.Submission, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT intent_id, submitted_at FROM execution.intent WHERE fief_id = $1 AND submitted_at >= $2 AND origin = 'agent' ORDER BY submitted_at`,
-		string(fief), from)
+		SELECT intent_id, attempted_at AS at FROM execution.attempt WHERE fief_id = $1 AND attempted_at >= $2 AND attempt_id < $3
+		UNION ALL
+		SELECT intent_id, submitted_at FROM execution.intent i WHERE fief_id = $1 AND submitted_at >= $2 AND origin = 'agent'
+			AND NOT EXISTS (SELECT FROM execution.attempt a WHERE a.intent_id = i.intent_id AND a.fief_id = i.fief_id)
+		ORDER BY at`,
+		string(fief), from, int64(before))
 	if err != nil {
 		return nil, fmt.Errorf("reading the fief's activity: %w", err)
 	}

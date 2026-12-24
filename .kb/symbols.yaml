@@ -305272,20 +305272,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-missing-account
-  - id: SYM-m1-execution-app-submit-budgetledger-lasting
-    title: BudgetLedger.lasting
-    status: active
-    sourceFile: internal/execution/app/submit.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-24T11:41:22.952Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-execution-ledger-fails-closed
   - id: SYM-gateway-cmd-core-gateway-held-test-gatewayfixture-expiresaway
     title: gatewayFixture.expiresAway
     status: active
@@ -307500,3 +307486,565 @@ symbols:
         target: TEST-valuation-price-volume
       - type: implements
         target: REQ-valuation-price-volume
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testcorruptrulesetisreplacedonanapproval
+    title: TestCorruptRuleSetIsReplacedOnAnApproval
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:49:48.472Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testintentneveroutlivesitsruleset
+    title: TestIntentNeverOutlivesItsRuleSet
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:49:56.643Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testintentsfrombeforeattemptscount
+    title: TestIntentsFromBeforeAttemptsCount
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:50:04.137Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testmarketisaskedlast
+    title: TestMarketIsAskedLast
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:50:11.199Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testnochangeundoesatighteningunseen
+    title: TestNoChangeUndoesATighteningUnseen
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:50:19.834Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testnoreactivationwithoutrules
+    title: TestNoReactivationWithoutRules
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:50:28.947Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testroutingasksnomarketforwhatisnolongerallowed
+    title: TestRoutingAsksNoMarketForWhatIsNoLongerAllowed
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:50:37.524Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testuncheckedintentscountfortherate
+    title: TestUncheckedIntentsCountForTheRate
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:50:46.396Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testvoidedrulesetjudgesnothing
+    title: TestVoidedRuleSetJudgesNothing
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:50:55.766Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-ledgerfixture-changerulesets
+    title: ledgerFixture.changeRuleSets
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:51:07.404Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-ledgerfixture-countsmarket
+    title: ledgerFixture.countsMarket
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:51:17.866Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-ledgerfixture-openwith
+    title: ledgerFixture.openWith
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:51:27.854Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrules-test-seen
+    title: seen
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:51:38.358Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-execution-app-agentview-agentanswer
+    title: AgentAnswer
+    status: active
+    sourceFile: internal/execution/app/agentview.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:51:48.659Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-agent-view
+      - type: implements
+        target: REQ-execution-agent-told-codes
+  - id: SYM-m1-execution-app-agentview-agentcode
+    title: AgentCode
+    status: active
+    sourceFile: internal/execution/app/agentview.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T20:19:41.641Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-agent-view
+      - type: implements
+        target: REQ-execution-agent-told-codes
+  - id: SYM-m1-execution-app-agentview-foragent
+    title: ForAgent
+    status: active
+    sourceFile: internal/execution/app/agentview.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:52:07.090Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-agent-view
+      - type: implements
+        target: REQ-execution-agent-told-codes
+  - id: SYM-m1-execution-app-agentview-test-testagentistoldcodesalone
+    title: TestAgentIsToldCodesAlone
+    status: active
+    sourceFile: internal/execution/app/agentview_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:52:27.563Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-agent-view
+  - id: SYM-m1-execution-app-agentview-test-testagentistoldrulenamesalone
+    title: TestAgentIsToldRuleNamesAlone
+    status: active
+    sourceFile: internal/execution/app/agentview_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:52:41.417Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-agent-view
+  - id: SYM-m1-execution-app-control-budgetledger-hasrules
+    title: BudgetLedger.hasRules
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:52:58.858Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-execution-app-ports-attemptid
+    title: AttemptID
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:53:19.578Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-execution-market-asked-last
+  - id: SYM-m1-execution-app-submit-budgetledger-askmarket
+    title: BudgetLedger.askMarket
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:53:29.470Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-execution-market-asked-last
+  - id: SYM-m1-execution-app-submit-budgetledger-rulebooktoroute
+    title: BudgetLedger.rulebookToRoute
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:53:43.214Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-execution-market-asked-last
+  - id: SYM-m1-execution-app-submit-rulebook-beforemarket
+    title: rulebook.beforeMarket
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:53:53.191Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-execution-market-asked-last
+  - id: SYM-m1-execution-app-submit-submission-expired
+    title: Submission.expired
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:54:04.566Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-app-submit-judge-expiresat
+    title: judge.expiresAt
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:54:16.454Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-beforemarket-policy-beforemarket
+    title: Policy.BeforeMarket
+    status: active
+    sourceFile: internal/execution/beforemarket.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:54:29.066Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-before-market
+      - type: implements
+        target: REQ-execution-market-asked-last
+  - id: SYM-m1-execution-beforemarket-needsnomarket
+    title: needsNoMarket
+    status: active
+    sourceFile: internal/execution/beforemarket.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:54:40.691Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-before-market
+      - type: implements
+        target: REQ-execution-market-asked-last
+  - id: SYM-m1-execution-beforemarket-test-testbeforemarketjudgeswithoutmarketdata
+    title: TestBeforeMarketJudgesWithoutMarketData
+    status: active
+    sourceFile: internal/execution/beforemarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:54:57.882Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-before-market
+  - id: SYM-m1-execution-latestprice-calendar
+    title: Calendar
+    status: active
+    sourceFile: internal/execution/latestprice.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:55:09.780Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-latest-price
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-execution-latestprice-test-testquoteatofacalendarthatends
+    title: TestQuoteAtOfACalendarThatEnds
+    status: active
+    sourceFile: internal/execution/latestprice_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:55:21.695Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-latest-price
+  - id: SYM-m1-execution-postgres-store-store-attempt
+    title: Store.Attempt
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:55:42.581Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-execution-market-asked-last
+  - id: SYM-m1-fiefs-app-rulesets-askedrules
+    title: AskedRules
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:55:59.248Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-rulesnow
+    title: RulesNow
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:56:16.491Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-app-rulesets-storedruleset-inforce
+    title: StoredRuleSet.InForce
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:56:37.689Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-ruleset-listable
+    title: listable
+    status: active
+    sourceFile: internal/fiefs/ruleset.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:56:56.570Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-testrulechangecanonical
+    title: TestRuleChangeCanonical
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:57:16.418Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-ruleset-test-listing
+    title: listing
+    status: active
+    sourceFile: internal/fiefs/ruleset_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:57:35.284Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-rule-set
+  - id: SYM-m1-fiefs-rulesetchange-rulechange
+    title: RuleChange
+    status: active
+    sourceFile: internal/fiefs/rulesetchange.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:57:50.969Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-fiefs-rulesetchange-rulechange-canonical
+    title: RuleChange.Canonical
+    status: active
+    sourceFile: internal/fiefs/rulesetchange.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T19:58:02.263Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-rule-set
+      - type: implements
+        target: REQ-fiefs-rule-set
+  - id: SYM-m1-execution-app-agentview-agentcode-of-error
+    title: agentCode
+    status: active
+    sourceFile: internal/execution/app/agentview.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T20:19:53.012Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-agent-view
+      - type: implements
+        target: REQ-execution-agent-told-codes
+  - id: SYM-m1-execution-app-fiefrules-test-parsed
+    title: parsed
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T20:20:03.831Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-agent-view
+      - type: executable_for
+        target: TEST-execution-market-data
+  - id: SYM-m1-execution-app-submit-budgetledger-consult
+    title: BudgetLedger.consult
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T20:20:14.351Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-execution-market-asked-last
+  - id: SYM-m1-execution-beforemarket-test-outcomeof
+    title: outcomeOf
+    status: active
+    sourceFile: internal/execution/beforemarket_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T20:20:26.315Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-before-market
+  - id: SYM-m1-fiefs-app-rulesets-fiefs-replacerules
+    title: Fiefs.replaceRules
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T20:20:36.992Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-fiefs-rule-set-approved

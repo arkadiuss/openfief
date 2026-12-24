@@ -3,6 +3,7 @@ package execution
 import (
 	"fmt"
 	"maps"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -77,7 +78,9 @@ func ParamsOf(r *fiefs.RuleSet) map[RuleID]RuleParams {
 	s := r.Spec()
 	isins, sides := make([]string, 0, len(s.Instruments)), make([]string, 0, len(s.Sides))
 	for _, i := range s.Instruments {
-		isins = append(isins, i.String())
+		if code := i.ISIN.String(); !slices.Contains(isins, code) {
+			isins = append(isins, code)
+		}
 	}
 	for _, side := range s.Sides {
 		sides = append(sides, string(side))
@@ -97,7 +100,7 @@ func ParamsOf(r *fiefs.RuleSet) map[RuleID]RuleParams {
 
 // PolicyVersion names a fief's policy: the version of its rule set and those of the
 // rules that read it, in the order they are checked, such as
-// "rule-set-3/rules-1.1.1.1.1.2.1.1.2". So it changes with the owner's parameters and with
+// "rule-set-3/rules-1.1.1.1.1.2.2.1.2". So it changes with the owner's parameters and with
 // what a release of OpenFief makes of them, and a decision that names it says both.
 func PolicyVersion(ruleSet int) string {
 	rules := append(scopeRules(), builtIn()...)

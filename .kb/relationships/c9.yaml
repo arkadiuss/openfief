@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a485c206716
+  - type: specified_by
+    from: REQ-execution-agent-told-codes
+    to: SCEN-execution-agent-told-codes
+    created_at: 2026-12-24T19:49:29.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d14bc788ccb
+  - type: constrains
+    from: REQ-execution-agent-told-codes
+    to: FACT-SUBJECT-EXECUTION-AGENT-ANSWER
+    created_at: 2026-12-24T19:49:29.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d495f6450fe4

@@ -3,6 +3,7 @@ package fiefs
 import (
 	"fmt"
 	"slices"
+	"strconv"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
@@ -71,6 +72,39 @@ func adds[T comparable](was, to []T) bool {
 func atMost(a, b kernel.Money) bool {
 	over, err := a.Cmp(b)
 	return err == nil && over <= 0
+}
+
+// RuleChange is a rule set the owner gives a fief, and the version of the one they saw it
+// have when they decided, zero for a fief with none. It takes effect only while that
+// version still holds, so what tightened the rules meanwhile is never undone by an owner
+// who didn't know of it.
+//
+// This is the one place that says what an owner's approval covers of a fief's rules
+// (D-244):
+//
+//   - of a new fief: the Terms and the rule set's Canonical, both. Nothing is seen
+//     before it, since no earlier rule set of the fief counts any more.
+//   - of a change of the rules: the fief and the whole Canonical of the RuleChange,
+//     which has the version seen in it.
+//
+// Whoever makes the text the owner signs puts these in it unchanged, and whoever takes
+// the approval compares them with what is about to be done.
+type RuleChange struct {
+	Seen int
+	To   RuleSet
+}
+
+// RuleChangeFormat names the encoding of RuleChange.Canonical.
+const RuleChangeFormat = "fiefs.rule-change.v1"
+
+// Canonical returns the change as text, the same for two that say the same and different
+// for any others: the format's name, the version seen as "seen=number", each on a line of
+// its own, and then the rule set's Canonical. It is empty for no rule set.
+func (c *RuleChange) Canonical() string {
+	if c.To.IsZero() {
+		return ""
+	}
+	return RuleChangeFormat + "\nseen=" + strconv.Itoa(c.Seen) + "\n" + c.To.Canonical()
 }
 
 // ChangeRules checks that an active or suspended fief's rule set may change from was to

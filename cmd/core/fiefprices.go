@@ -33,7 +33,9 @@ var _ executionapp.LatestPrices = (*connectorPrices)(nil)
 // LatestPrice returns the latest close the connector has of the instrument, which it is
 // asked for by its ISIN, with no tick, since the connector contract has none. It returns
 // nil when the connector doesn't list the instrument, or names several or another one,
-// and an error when no connector can be asked.
+// and an error when no connector can be asked. The listing it answers for has to have the
+// instrument's symbol too. A provider that writes the symbol another way than the broker
+// does has no price then: nothing maps one to the other, and it is never guessed.
 func (c *connectorPrices) LatestPrice(ctx context.Context, in ledger.Instrument) (*execution.LatestPrice, error) {
 	period, err := ingest.QuotePeriod(kernel.Date{}, kernel.Date{}, c.today())
 	if err != nil {
@@ -45,12 +47,16 @@ func (c *connectorPrices) LatestPrice(ctx context.Context, in ledger.Instrument)
 		return nil, nil //nolint:nilnil // the port says nil for none
 	case err != nil:
 		return nil, fmt.Errorf("asking the market-data connector: %w", err)
-	case answer.Quote == nil || !answer.Quote.Listing.ISIN.Equal(in.ISIN):
+	case answer.Quote == nil:
+		return nil, nil //nolint:nilnil // the port says nil for none
+	}
+	listing := ledger.Instrument{ISIN: answer.Quote.Listing.ISIN, Symbol: answer.Quote.Listing.Symbol}
+	if listing != in {
 		return nil, nil //nolint:nilnil // the port says nil for none
 	}
 	latest, ok := answer.Quote.Latest()
 	if !ok {
 		return nil, nil //nolint:nilnil // the port says nil for none
 	}
-	return &execution.LatestPrice{Price: latest.Close, Session: latest.Date, Source: answer.Source}, nil
+	return &execution.LatestPrice{Instrument: listing, Price: latest.Close, Session: latest.Date, Source: answer.Source}, nil
 }

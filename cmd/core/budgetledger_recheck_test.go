@@ -99,8 +99,10 @@ func TestWaitingIntentsOfEveryFiefAreListed(t *testing.T) {
 	f.exec(t, "UPDATE execution.intent SET isin = '?'")
 	got, err := f.ledger.Waiting(t.Context())
 	noErr(t, "listing", err)
+	scope, err := time.Parse(time.RFC3339, f.sources.params[execution.RuleScopeExpiry][execution.ParamExpires])
+	noErr(t, "the rule set's expiry", err)
 	want := []executionapp.Waiting{
-		{Intent: "awaiting", Fief: "fief-2", State: execution.StateAwaitingApproval, SubmittedAt: f.at},
+		{Intent: "awaiting", Fief: "fief-2", State: execution.StateAwaitingApproval, SubmittedAt: f.at, ExpiresAt: scope},
 		{Intent: "reserved", Fief: "fief-1", State: execution.StateReserved, SubmittedAt: f.at, ExpiresAt: expires},
 	}
 	if diff := cmp.Diff(want, got); diff != "" {

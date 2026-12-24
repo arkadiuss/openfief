@@ -1161,3 +1161,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c39a9af6c043
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-attempt
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:55:48.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2525046ca36e
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-attempt
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T19:55:48.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3871d6d6ed52

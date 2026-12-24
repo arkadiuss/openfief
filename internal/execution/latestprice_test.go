@@ -57,7 +57,7 @@ func TestQuoteAt(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			p := &execution.LatestPrice{Price: pln(t, "100"), Session: day(t, 4), Source: "market-1", Tick: kernel.NewDecimal(1, -2)}
-			q, err := execution.QuoteAt(p, sessionsOn(t, week...), tt.now)
+			q, err := execution.QuoteAt(p, &execution.Calendar{Sessions: sessionsOn(t, week...), Until: tt.now}, tt.now)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -94,8 +94,33 @@ func TestQuoteAtOfNoQuote(t *testing.T) {
 			t.Parallel()
 			p := good()
 			tt.change(p)
-			if q, err := execution.QuoteAt(p, tt.sessions, at(4, 20)); !errors.Is(err, execution.ErrUnusablePrice) || q.WellFormed() {
+			if q, err := execution.QuoteAt(p, &execution.Calendar{Sessions: tt.sessions, Until: at(4, 20)}, at(4, 20)); !errors.Is(err, execution.ErrUnusablePrice) || q.WellFormed() {
 				t.Errorf("QuoteAt = %+v, %v; want ErrUnusablePrice", q, err)
+			}
+		})
+	}
+}
+
+// TestQuoteAtOfACalendarThatEnds has a price of the 4th and a calendar that knows only that
+// week: once it has ended, the price's age isn't known, so it is no fresh one.
+func TestQuoteAtOfACalendarThatEnds(t *testing.T) {
+	t.Parallel()
+	p := &execution.LatestPrice{Price: pln(t, "100"), Session: day(t, 4), Source: "market-1"}
+	for name, tt := range map[string]struct {
+		until time.Time
+		want  error
+	}{
+		"it ends now":             {at(20, 12), nil},
+		"it ends later":           {at(21, 0), nil},
+		"it ended a moment ago":   {at(20, 12).Add(-time.Nanosecond), execution.ErrUnusablePrice},
+		"it ended weeks ago":      {at(5, 0), execution.ErrUnusablePrice},
+		"it says nothing of that": {time.Time{}, execution.ErrUnusablePrice},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			c := &execution.Calendar{Sessions: sessionsOn(t, 4), Until: tt.until}
+			if q, err := execution.QuoteAt(p, c, at(20, 12)); !errors.Is(err, tt.want) || q.WellFormed() != (tt.want == nil) {
+				t.Errorf("QuoteAt = %+v, %v; want %v", q, err, tt.want)
 			}
 		})
 	}

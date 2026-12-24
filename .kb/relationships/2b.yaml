@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf827ea231e9
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testroutingasksnomarketforwhatisnolongerallowed
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:50:41.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2064172c87f1

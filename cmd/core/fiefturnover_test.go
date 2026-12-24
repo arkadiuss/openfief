@@ -19,8 +19,10 @@ import (
 // latestOf is a connector with one price of every instrument.
 type latestOf struct{ price execution.LatestPrice }
 
-func (l *latestOf) LatestPrice(context.Context, ledger.Instrument) (*execution.LatestPrice, error) {
-	return &l.price, nil
+func (l *latestOf) LatestPrice(_ context.Context, in ledger.Instrument) (*execution.LatestPrice, error) {
+	p := l.price
+	p.Instrument = in
+	return &p, nil
 }
 
 // noTurnovers can't read a turnover.

@@ -239,6 +239,10 @@ func TestRateLimitRule(t *testing.T) {
 		{"an intent with no time", nil, after(&execution.Activity{Submitted: []execution.Submission{{Intent: "other-1"}}}), false},
 		{"an intent with no ID", nil, after(&execution.Activity{Submitted: []execution.Submission{{At: ruleNow()}}}), false},
 		{"itself and one before it", nil, after(&execution.Activity{Submitted: []execution.Submission{{Intent: "intent-1", At: ruleNow()}, {Intent: "other-1", At: ruleNow()}}}), true},
+		{"sent once before under its own ID", nil, after(&execution.Activity{Repeats: []time.Time{ruleNow().Add(-time.Minute)}}), true},
+		{"sent twice before under its own ID", nil, after(&execution.Activity{Repeats: []time.Time{ruleNow(), ruleNow().Add(-time.Hour)}}), false},
+		{"sent before the window too", nil, after(&execution.Activity{Repeats: []time.Time{ruleNow(), ruleNow().Add(-2 * time.Hour)}}), true},
+		{"sent before at no time", nil, after(&execution.Activity{Repeats: []time.Time{{}}}), false},
 		{"no current time", nil, func(_ *execution.Intent, s *execution.RuleState) { s.Now = time.Time{} }, false},
 	})
 }

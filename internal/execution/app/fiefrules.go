@@ -19,8 +19,8 @@ type RuleSets interface {
 }
 
 // FiefRules is the part of Sources that tells a fief's policy: the rule set the owner set
-// for it, as the rules read it. A fief without one, or with one that can't be read, has no
-// policy, so its intents are refused.
+// for it, as the rules read it. A fief without one, with one that can't be read, or with one whose
+// approval was voided (fiefsapp.StoredRuleSet.InForce) has no policy, so its intents are refused.
 type FiefRules struct{ sets RuleSets }
 
 // NewFiefRules returns the policies of the fiefs whose rule sets are in from.
@@ -30,6 +30,9 @@ func NewFiefRules(from RuleSets) *FiefRules { return &FiefRules{sets: from} }
 func (r *FiefRules) Policy(ctx context.Context, fief fiefs.ID) (Policy, error) {
 	set, err := r.sets.RuleSet(ctx, fief)
 	if err != nil {
+		return Policy{}, fmt.Errorf("the fief's rule set: %w", err)
+	}
+	if err := set.InForce(); err != nil {
 		return Policy{}, fmt.Errorf("the fief's rule set: %w", err)
 	}
 	return Policy{Version: execution.PolicyVersion(set.Version), Params: execution.ParamsOf(&set.Rules)}, nil
@@ -55,8 +58,9 @@ type LatestPrices interface {
 // Calendars tell when the markets of instruments are open.
 type Calendars interface {
 	// Sessions returns the sessions of the instrument's market that execution.QuoteAt needs
-	// for the price p at the time at. It fails when it doesn't know them all.
-	Sessions(ctx context.Context, in ledger.Instrument, p *execution.LatestPrice, at time.Time) ([]execution.TradingSession, error)
+	// for the price p at the time at, and until when it knows them all. It fails when it
+	// doesn't know them.
+	Sessions(ctx context.Context, in ledger.Instrument, p *execution.LatestPrice, at time.Time) (execution.Calendar, error)
 }
 
 // Turnovers tell what an instrument traded on its last trading days (D-273).
@@ -79,7 +83,7 @@ func NewMarketData(prices LatestPrices, calendars Calendars, turnovers Turnovers
 }
 
 // Market returns the instrument's market data. An instrument the connector has no price
-// of has no quote, which the price band makes a refusal, or an approval not taken
+// of, or answers for another listing of, has no quote, which the price band makes a refusal, or an approval not taken
 // (D-277, D-278). A price that can't be asked for, or that can't be told how old it is,
 // is an error, and never a quote. A turnover that can't be read is left out, for the
 // minimum-liquidity rule to judge: with a minimum of zero it reads none.
@@ -92,18 +96,18 @@ func (m *MarketData) Market(ctx context.Context, in ledger.Instrument) (Market, 
 	if err != nil {
 		return Market{}, fmt.Errorf("the latest price: %w", err)
 	}
-	if p == nil {
+	if p == nil || p.Instrument != in {
 		return out, nil
 	}
 	at, err := m.clock.Now(ctx)
 	if err != nil {
 		return Market{}, fmt.Errorf("the time: %w", err)
 	}
-	sessions, err := m.calendars.Sessions(ctx, in, p, at)
+	calendar, err := m.calendars.Sessions(ctx, in, p, at)
 	if err != nil {
 		return Market{}, fmt.Errorf("the market's sessions: %w", err)
 	}
-	q, err := execution.QuoteAt(p, sessions, at)
+	q, err := execution.QuoteAt(p, &calendar, at)
 	if err != nil {
 		return Market{}, fmt.Errorf("the latest price: %w", err)
 	}

@@ -44,7 +44,7 @@ func TestSimulatedSessionsAgeAPrice(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			q, err := execution.QuoteAt(&execution.LatestPrice{Price: pln(t, "100"), Session: day(t, 4), Source: "demo"}, sessions, tt.now)
+			q, err := execution.QuoteAt(&execution.LatestPrice{Price: pln(t, "100"), Session: day(t, 4), Source: "demo"}, &execution.Calendar{Sessions: sessions, Until: tt.now}, tt.now)
 			if err != nil || q.Basis != tt.basis || q.AgeTradingDays != tt.age {
 				t.Errorf("QuoteAt = %+v, %v; want %s aged %d", q, err, tt.basis, tt.age)
 			}

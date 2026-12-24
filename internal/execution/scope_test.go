@@ -19,7 +19,7 @@ import (
 func scopedRules(t *testing.T, change func(*fiefs.RuleSpec)) *fiefs.RuleSet {
 	t.Helper()
 	s := &fiefs.RuleSpec{
-		Instruments: []ledger.ISIN{instrument(t).ISIN}, Sides: []fiefs.Side{fiefs.SideBuy, fiefs.SideSell}, MaxNotional: pln(t, "1000"),
+		Instruments: []ledger.Instrument{instrument(t)}, Sides: []fiefs.Side{fiefs.SideBuy, fiefs.SideSell}, MaxNotional: pln(t, "1000"),
 		Expires: ruleNow().Add(time.Second), BandPercent: kernel.NewDecimal(5, 0), MaxIntents: 2, Window: time.Hour, MinTurnover: pln(t, "50000"),
 	}
 	change(s)
@@ -47,7 +47,9 @@ func TestFiefPolicyReadsTheRuleSet(t *testing.T) {
 			sell(i, s)
 			s.Fief = holding(t, fiefs.ModeAutotrade)
 		}},
-		"another instrument":         {rules: func(s *fiefs.RuleSpec) { s.Instruments = []ledger.ISIN{isinOf(t, "PLTEST000028")} }, deny: execution.RuleAllowList},
+		"another instrument": {rules: func(s *fiefs.RuleSpec) {
+			s.Instruments = []ledger.Instrument{{ISIN: isinOf(t, "PLTEST000028"), Symbol: "TESTB"}}
+		}, deny: execution.RuleAllowList},
 		"a buy where only sales are": {rules: func(s *fiefs.RuleSpec) { s.Sides = []fiefs.Side{fiefs.SideSell} }, deny: execution.RuleScopeSide},
 		"a sale where only buys are": {rules: func(s *fiefs.RuleSpec) { s.Sides = []fiefs.Side{fiefs.SideBuy} }, state: sell, deny: execution.RuleScopeSide},
 		"no side":                    {state: func(i *execution.Intent, _ *execution.RuleState) { i.Side = "" }, deny: execution.RuleScopeSide},

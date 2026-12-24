@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-deac21d3b6a2
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-seen
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T19:51:44.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-966cc8b74525

@@ -1441,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2af3181fe08
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-ledgerfixture-changerulesets
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:51:12.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf9126dbb7d

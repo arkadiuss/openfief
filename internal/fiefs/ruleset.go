@@ -29,8 +29,10 @@ const (
 // RuleSpec has the parameters of a rule set, for NewRuleSet to check. Each is
 // required.
 type RuleSpec struct {
-	// Instruments are the ISINs the agent may trade, at least one.
-	Instruments []ledger.ISIN
+	// Instruments are the instruments the agent may trade, at least one, each whole: its
+	// ISIN and the symbol of one listing, as the fief's holdings name it. Another listing
+	// of the same ISIN is another instrument.
+	Instruments []ledger.Instrument
 	// Sides are the sides it may trade on, at least one.
 	Sides []Side
 	// MaxNotional is the most one intent may be worth at its limit price, above zero. It
@@ -67,7 +69,7 @@ func NewRuleSet(s *RuleSpec, lease kernel.Currency) (RuleSet, error) {
 		of  RuleParameter
 		bad bool
 	}{
-		{ParameterInstruments, !distinct(s.Instruments, func(i ledger.ISIN) bool { return !i.IsZero() })},
+		{ParameterInstruments, !distinct(s.Instruments, listable)},
 		{ParameterSides, !distinct(s.Sides, func(side Side) bool { return side == SideBuy || side == SideSell })},
 		{ParameterMaxNotional, !amountIn(s.MaxNotional, lease) || s.MaxNotional.Sign() <= 0},
 		{ParameterExpires, !wholeSecond(s.Expires)},
@@ -94,6 +96,18 @@ func distinct[T comparable](all []T, good func(T) bool) bool {
 	return len(all) > 0
 }
 
+// maxSymbol is the longest symbol a rule set takes.
+const maxSymbol = 64
+
+// listable reports whether an instrument can be in a rule set: it has an ISIN and a
+// symbol, and nothing in the symbol could be read as the end of it where instruments
+// are listed one after another, as Canonical does. So the symbol is printable ASCII
+// without a comma, and doesn't begin or end with a space.
+func listable(in ledger.Instrument) bool {
+	odd := func(r rune) bool { return r < ' ' || r > '~' || r == ',' }
+	return in.Validate() == nil && len(in.Symbol) <= maxSymbol && !strings.ContainsFunc(in.Symbol, odd) && strings.TrimSpace(in.Symbol) == in.Symbol
+}
+
 // amountIn reports whether m is an amount in c that a store can keep.
 func amountIn(m kernel.Money, c kernel.Currency) bool {
 	return !c.IsZero() && m.Currency().Equal(c) && storable(m.Amount())
@@ -115,7 +129,7 @@ func wholeSecond(t time.Time) bool {
 // that say the same are the same.
 func (s *RuleSpec) ordered() RuleSpec {
 	out := *s
-	out.Instruments = slices.SortedFunc(slices.Values(s.Instruments), func(a, b ledger.ISIN) int { return cmp.Compare(a.String(), b.String()) })
+	out.Instruments = slices.SortedFunc(slices.Values(s.Instruments), func(a, b ledger.Instrument) int { return cmp.Compare(a.String(), b.String()) })
 	out.Sides = slices.Sorted(slices.Values(s.Sides))
 	out.Expires = s.Expires.UTC()
 	return out
@@ -136,9 +150,12 @@ const RuleSetFormat = "fiefs.rule-set.v1"
 // Canonical returns the rule set as text, the same for two that say the same and
 // different for any others. It is ASCII: the format's name and then every parameter, in
 // the order of RuleParameters, each on a line of its own as "name=value" with a newline
-// after it. Lists are sorted and separated by commas, a number has no trailing zeros, an
+// after it. Lists are sorted and separated by commas, an instrument is its ISIN, a slash
+// and its symbol, a number has no trailing zeros, an
 // amount is a number, a space and its currency, a time is RFC 3339 in UTC to the second,
 // and the window is in seconds.
+//
+// An approval of the owner's covers it as part of a larger text: RuleChange says which.
 func (r *RuleSet) Canonical() string {
 	if r.IsZero() {
 		return ""

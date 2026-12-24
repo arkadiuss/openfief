@@ -1350,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd9ba5f09a20
+  - type: verified_by
+    from: SCEN-execution-fief-scope-rules
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:49:46.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68d4690f7aaf

@@ -31,19 +31,20 @@ type simulatedVenue struct {
 var _ executionapp.Calendars = (*simulatedVenue)(nil)
 
 // Sessions returns the venue's sessions from the price's own to the one of the day it is
-// at the time at, and errNoCalendar for an instrument the venue doesn't trade.
-func (v *simulatedVenue) Sessions(_ context.Context, in ledger.Instrument, p *execution.LatestPrice, at time.Time) ([]execution.TradingSession, error) {
+// at the time at. The calendar has no end, since every Monday to Friday is a trading day,
+// so it is complete then, whenever that is. It fails with errNoCalendar for an instrument the venue doesn't trade.
+func (v *simulatedVenue) Sessions(_ context.Context, in ledger.Instrument, p *execution.LatestPrice, at time.Time) (execution.Calendar, error) {
 	if !slices.Contains(v.trades, in) {
-		return nil, fmt.Errorf("%w: %s", errNoCalendar, in)
+		return execution.Calendar{}, fmt.Errorf("%w: %s", errNoCalendar, in)
 	}
 	if p.Session.IsZero() {
-		return nil, fmt.Errorf("%w: the price has no session", execution.ErrUnusablePrice)
+		return execution.Calendar{}, fmt.Errorf("%w: the price has no session", execution.ErrUnusablePrice)
 	}
 	sessions, err := execution.SimulatedSessions(p.Session, at, v.loc)
 	if err != nil {
-		return nil, fmt.Errorf("the simulated venue's sessions: %w", err)
+		return execution.Calendar{}, fmt.Errorf("the simulated venue's sessions: %w", err)
 	}
-	return sessions, nil
+	return execution.Calendar{Sessions: sessions, Until: at}, nil
 }
 
 // TurnoverDays returns the completed trading days a turnover asked for today is of, and

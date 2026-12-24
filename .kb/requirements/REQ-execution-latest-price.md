@@ -12,12 +12,12 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-243, D-248, D-273, D-277, D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
-  recorded_at: '2026-12-24T15:46:28.607Z'
-semantic_text: A quote is the latest price the owner's connector has of the instrument, with its currency, its source and its age in trading sessions; a price of the session now open is that session's, and any other is a last close; a price without a source, or of a session the calendar doesn't know as opened, makes no quote; an instrument the connector has no price of has no quote, so its intent is denied and its approval isn't taken; a price or a calendar that can't be asked for makes the check fail; a listing with another ISIN is no price of the instrument.
+  recorded_at: '2026-12-24T19:49:06.474Z'
+semantic_text: A quote is the latest price the owner's connector has of the instrument, with its currency, its source and its age in trading sessions; a price of the session now open is that session's, and any other is a last close; a price without a source, or of a session the calendar doesn't know as opened, makes no quote; no price makes a quote once the calendar has ended; an instrument the connector has no price of has no quote, so its intent is denied and its approval isn't taken; a price or a calendar that can't be asked for makes the check fail; a listing with another ISIN or another symbol is no price of the instrument.
 rationale: An order can't be checked against a price nobody has, and one taken for fresher than it is would widen the band unseen.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 98efff193d29717009310ad836a35cf00147147887488082aece73062b5e5484
+semantic_source_hash: 27d0f1c42a5495dc270c73cc77c32baf28d1ecda4bd27966122a1b1f9ebcb4b2
 semantic_inventory:
   - claim_key: CLAIM-5380AE2722FD7F05
     claim_text: A quote is the latest price the owner's connector has of the instrument, with its currency, its source and its age in trading sessions
@@ -46,13 +46,22 @@ semantic_inventory:
       end: 311
     subjects:
       - execution.latest_price
+  - claim_key: CLAIM-36A1401D12943C3F
+    claim_text: no price makes a quote once the calendar has ended
+    role: descriptive
+    status: missing
+    span:
+      start: 313
+      end: 363
+    subjects:
+      - execution.latest_price
   - claim_key: CLAIM-3303439484385ED2
     claim_text: an instrument the connector has no price of has no quote, so its intent is denied and its approval isn't taken
     role: normative
     status: ontology_gap
     span:
-      start: 313
-      end: 423
+      start: 365
+      end: 475
     subjects:
       - execution.latest_price
   - claim_key: CLAIM-06179F0D01F627E9
@@ -60,30 +69,31 @@ semantic_inventory:
     role: normative
     status: missing
     span:
-      start: 425
-      end: 491
+      start: 477
+      end: 543
     subjects:
       - execution.latest_price
-  - claim_key: CLAIM-DAB237A3CE477EAC
-    claim_text: a listing with another ISIN is no price of the instrument
+  - claim_key: CLAIM-3F8F29555635AF13
+    claim_text: a listing with another ISIN or another symbol is no price of the instrument
     role: descriptive
     status: missing
     span:
-      start: 493
-      end: 550
+      start: 545
+      end: 620
     subjects:
       - execution.latest_price
 logic_claims:
   - CLAIM-5380AE2722FD7F05
   - CLAIM-DC085BC43B813691
   - CLAIM-B989FB50FB631C1C
+  - CLAIM-36A1401D12943C3F
   - CLAIM-3303439484385ED2
   - CLAIM-06179F0D01F627E9
-  - CLAIM-DAB237A3CE477EAC
+  - CLAIM-3F8F29555635AF13
 id: REQ-execution-latest-price
 type: req
 ---
-A quote is the latest price the owner's connector has of the instrument, with its currency, its source and its age in trading sessions; a price of the session now open is that session's, and any other is a last close; a price without a source, or of a session the calendar doesn't know as opened, makes no quote; an instrument the connector has no price of has no quote, so its intent is denied and its approval isn't taken; a price or a calendar that can't be asked for makes the check fail; a listing with another ISIN is no price of the instrument.
+A quote is the latest price the owner's connector has of the instrument, with its currency, its source and its age in trading sessions; a price of the session now open is that session's, and any other is a last close; a price without a source, or of a session the calendar doesn't know as opened, makes no quote; no price makes a quote once the calendar has ended; an instrument the connector has no price of has no quote, so its intent is denied and its approval isn't taken; a price or a calendar that can't be asked for makes the check fail; a listing with another ISIN or another symbol is no price of the instrument.
 
 ## Context
 

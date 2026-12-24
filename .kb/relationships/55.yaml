@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d75313c8ab0
+  - type: covered_by
+    from: SYM-m1-execution-app-agentview-agentcode-of-error
+    to: TEST-execution-agent-view
+    created_at: 2026-12-24T20:19:58.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8725952e10f2
+  - type: implements
+    from: SYM-m1-execution-app-agentview-agentcode-of-error
+    to: REQ-execution-agent-told-codes
+    created_at: 2026-12-24T20:19:58.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9546715a1bf6

@@ -20,6 +20,7 @@ type market struct {
 	price    *execution.LatestPrice
 	sessions []execution.TradingSession
 	at       time.Time
+	until    time.Time
 	down     string
 }
 
@@ -27,8 +28,8 @@ func (m *market) LatestPrice(context.Context, ledger.Instrument) (*execution.Lat
 	return m.price, m.fail("price")
 }
 
-func (m *market) Sessions(context.Context, ledger.Instrument, *execution.LatestPrice, time.Time) ([]execution.TradingSession, error) {
-	return m.sessions, m.fail("sessions")
+func (m *market) Sessions(context.Context, ledger.Instrument, *execution.LatestPrice, time.Time) (execution.Calendar, error) {
+	return execution.Calendar{Sessions: m.sessions, Until: m.until}, m.fail("sessions")
 }
 
 func (m *market) Turnover(context.Context, ledger.Instrument) (execution.Turnover, error) {
@@ -44,24 +45,31 @@ func (m *market) fail(part string) error {
 	return nil
 }
 
+// parsed returns what parse makes of s.
+func parsed[T any](t *testing.T, parse func(string) (T, error), s string) T { //nolint:ireturn // T is a plain value that parse returns
+	t.Helper()
+	v, err := parse(s)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return v
+}
+
 // TestMarketDataNeverGuesses checks what is told of an instrument when a part of the
 // market data is there, missing or down: a quote only with everything it is made of.
 func TestMarketDataNeverGuesses(t *testing.T) {
 	t.Parallel()
-	pln, err := kernel.ParseCurrency("PLN")
-	if err != nil {
-		t.Fatal(err)
-	}
-	day, err := kernel.ParseDate("2026-12-04")
-	if err != nil {
-		t.Fatal(err)
-	}
+	pln := parsed(t, kernel.ParseCurrency, "PLN")
+	day := parsed(t, kernel.ParseDate, "2026-12-04")
 	opens := time.Date(2026, 12, 4, 8, 0, 0, 0, time.UTC)
-	price := &execution.LatestPrice{Price: kernel.NewMoney(kernel.NewDecimal(100, 0), pln), Session: day, Source: "market-1"}
+	in := ledger.Instrument{ISIN: parsed(t, ledger.ParseISIN, "PLTEST000010"), Symbol: "TESTA"}
+	price := &execution.LatestPrice{Instrument: in, Price: kernel.NewMoney(kernel.NewDecimal(100, 0), pln), Session: day, Source: "market-1"}
+	elsewhere := *price
+	elsewhere.Instrument.Symbol = "TESTA.X"
 	for name, tt := range map[string]struct {
 		price                *execution.LatestPrice
 		down                 string
-		ago                  time.Duration
+		ago, ended           time.Duration
 		quote, turnover, bad bool
 	}{
 		"everything":            {price: price, quote: true, turnover: true},
@@ -70,15 +78,17 @@ func TestMarketDataNeverGuesses(t *testing.T) {
 		"the prices down":       {price: price, down: "price", bad: true},
 		"the calendar down":     {price: price, down: "sessions", bad: true},
 		"the time down":         {price: price, down: "time", bad: true},
+		"another listing":       {price: &elsewhere, turnover: true},
+		"a calendar that ended": {price: price, ended: time.Minute, bad: true},
 		"a price of tomorrow's": {price: price, ago: 24 * time.Hour, bad: true},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			m := &market{
 				price: tt.price, down: tt.down, at: opens.Add(time.Hour - tt.ago),
-				sessions: []execution.TradingSession{{Date: day, Opens: opens, Closes: opens.Add(8 * time.Hour)}},
+				until: opens.Add(time.Hour - tt.ago - tt.ended), sessions: []execution.TradingSession{{Date: day, Opens: opens, Closes: opens.Add(8 * time.Hour)}},
 			}
-			got, err := app.NewMarketData(m, m, m, m).Market(t.Context(), ledger.Instrument{})
+			got, err := app.NewMarketData(m, m, m, m).Market(t.Context(), in)
 			if (err != nil) != tt.bad || (got.Quote != nil) != tt.quote || (got.Turnover != nil) != tt.turnover {
 				t.Fatalf("Market = %+v, %v", got, err)
 			}

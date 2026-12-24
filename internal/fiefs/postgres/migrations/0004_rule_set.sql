@@ -8,8 +8,11 @@
 CREATE TABLE fiefs.rule_set (
     fief_id  text    NOT NULL REFERENCES fiefs.fief (fief_id),
     version  integer NOT NULL CHECK (version >= 1),
-    -- The ISINs and the sides the agent may trade.
-    instruments text[] NOT NULL CHECK (cardinality(instruments) > 0 AND array_position(instruments, NULL) IS NULL),
+    -- The instruments the agent may trade, each an ISIN and, at the same place in the other list, the symbol of the one
+    -- listing of it that is meant. Another listing of the ISIN isn't allowed by it.
+    isins       text[] NOT NULL CHECK (cardinality(isins) > 0 AND array_position(isins, NULL) IS NULL),
+    symbols     text[] NOT NULL CHECK (array_position(symbols, NULL) IS NULL AND array_position(symbols, '') IS NULL),
+    -- The sides it may trade on.
     sides       text[] NOT NULL CHECK (cardinality(sides) > 0 AND sides <@ ARRAY['buy', 'sell']),
     -- The lease's, which both amounts are in.
     currency     text NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
@@ -28,6 +31,7 @@ CREATE TABLE fiefs.rule_set (
     approval_ref text NOT NULL,
     set_at       timestamptz NOT NULL,
     PRIMARY KEY (fief_id, version),
+    CONSTRAINT rule_set_instruments_are_whole CHECK (cardinality(symbols) = cardinality(isins)),
     CONSTRAINT rule_set_first_is_approved CHECK (version > 1 OR approval_ref <> '')
 );
 CREATE TRIGGER rule_set_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON fiefs.rule_set

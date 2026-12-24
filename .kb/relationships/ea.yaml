@@ -1259,3 +1259,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5008f8dc4f6c
+  - type: executable_for
+    from: SYM-m1-execution-app-agentview-test-testagentistoldcodesalone
+    to: TEST-execution-agent-view
+    created_at: 2026-12-24T19:52:32.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c84399ea50c3
+  - type: covered_by
+    from: SYM-m1-fiefs-rulesetchange-rulechange
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T19:57:55.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe11fc15867e
+  - type: implements
+    from: SYM-m1-fiefs-rulesetchange-rulechange
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T19:57:55.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c04a5a1151fb
+  - type: implements
+    from: SYM-m1-fiefs-rulesetchange-rulechange
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T19:57:56.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46b87d1171ef

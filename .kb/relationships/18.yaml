@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-078f9888a48b
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testintentsfrombeforeattemptscount
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:50:07.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0763d4ef1a59

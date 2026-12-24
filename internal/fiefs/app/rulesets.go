@@ -18,6 +18,9 @@ var (
 	// ErrRuleSetExpired reports a new fief whose rule set would allow nothing from the
 	// start, since its expiry has come.
 	ErrRuleSetExpired = errors.New("the rule set has expired already")
+	// ErrRulesChanged reports a change of a rule set decided on another version than the
+	// one that holds now. The owner has to see that one and decide again.
+	ErrRulesChanged = errors.New("not the rule set that holds now")
 )
 
 // EventChangeRules is the event of a decision on a fief's rule set. It is no event of
@@ -32,6 +35,18 @@ type StoredRuleSet struct {
 	// Approval is the owner's approval of it, empty for one that only tightened.
 	Approval fiefs.Approval
 	SetAt    time.Time
+	// Voided says that no approval that gave the fief a rule set stands: the one it was
+	// approved with was voided, and it was approved again without any.
+	Voided bool
+}
+
+// InForce fails with ErrNoRuleSet when r is a rule set of a voided approval. Such a one
+// neither activates the fief nor judges any of its intents.
+func (r *StoredRuleSet) InForce() error {
+	if r.Voided {
+		return fmt.Errorf("%w: the approval of the one it had was voided", ErrNoRuleSet)
+	}
+	return nil
 }
 
 // RuleSets keeps every rule set of each fief. None is ever changed.
@@ -47,10 +62,13 @@ type RuleSets interface {
 	AddRuleSet(ctx context.Context, fief fiefs.ID, r *StoredRuleSet) error
 }
 
-// RuleSet returns the rule set that holds for the fief, or fails with ErrNoRuleSet.
+// RuleSet returns the rule set in force of the fief, or fails with ErrNoRuleSet.
 func (s *Fiefs) RuleSet(ctx context.Context, id fiefs.ID) (StoredRuleSet, error) {
 	r, err := s.store.RuleSet(ctx, id)
 	if err != nil {
+		return StoredRuleSet{}, fmt.Errorf("reading the fief's rule set: %w", err)
+	}
+	if err := r.InForce(); err != nil {
 		return StoredRuleSet{}, fmt.Errorf("reading the fief's rule set: %w", err)
 	}
 	return r, nil
@@ -136,77 +154,110 @@ func (s *Fiefs) addRuleSet(ctx context.Context, id fiefs.ID, r *StoredRuleSet) e
 	return nil
 }
 
-// hasApprovedRules fails with ErrNoRuleSet unless the approval that the approved fief id
-// has now gave it its rule set: one from an approval voided since doesn't count.
+// hasApprovedRules fails with ErrNoRuleSet unless the fief id has a rule set in force
+// (StoredRuleSet.InForce).
 func (s *Fiefs) hasApprovedRules(ctx context.Context, id fiefs.ID) error {
-	r, err := s.store.RuleSet(ctx, id)
-	if err != nil {
-		return fmt.Errorf("reading the rule set: %w", err)
-	}
-	d, err := s.store.Decided(ctx, r.Approval)
-	switch {
-	case err != nil:
-		return fmt.Errorf("reading what the approval decided: %w", err)
-	case d == nil || d.Fief != id || d.Event != fiefs.EventApprove || d.Replaced:
-		return fmt.Errorf("%w: the approval of the one it had was voided", ErrNoRuleSet)
-	}
-	return nil
+	_, err := s.RuleSet(ctx, id)
+	return err
 }
 
-// ChangeRules replaces the rule set of an active or suspended fief with to, whole, on
+// ChangeRules replaces the rule set of an active or suspended fief with c.To, whole, on
 // the owner's approval by, which one that loosens any parameter needs
-// (fiefs.Fief.ChangeRules). The approval is used once, as Approve says. The new rules
-// hold for every intent checked from then on, one that already waits included, and touch
-// no order already routed.
-func (s *Fiefs) ChangeRules(ctx context.Context, id fiefs.ID, to *fiefs.RuleSet, by fiefs.Approval) error {
+// (fiefs.Fief.ChangeRules) and which has to cover all of c (fiefs.RuleChange). It fails
+// with ErrRulesChanged when the version that holds isn't c.Seen, so an approval never
+// undoes a tightening the owner didn't see. The approval is used once, as Approve says.
+// The new rules hold for every intent checked from then on, one that already waits
+// included, and touch no order already routed.
+//
+// A rule set that can't be read (ErrCorrupt), or whose approval was voided, allows
+// nothing and so counts as none: any rule set loosens it.
+func (s *Fiefs) ChangeRules(ctx context.Context, id fiefs.ID, c *fiefs.RuleChange, by fiefs.Approval) error {
 	if by == "" {
 		return fmt.Errorf("changing a fief's rule set: %w", fiefs.ErrApprovalNeeded)
 	}
-	return s.changeRules(ctx, id, to, &Event{Approval: by})
+	return s.changeRules(ctx, id, c, &Event{Approval: by})
 }
 
-// TightenRules replaces the rule set of an active or suspended fief with to, whole,
+// TightenRules replaces the rule set of an active or suspended fief with c.To, whole,
 // without an approval, and fails with fiefs.ErrApprovalNeeded when that loosens any
 // parameter. Only the owner sets a fief's rules: ownerSession is the ID of their session,
 // which the caller authenticated (OwnerSessionID), and it fails with fiefs.ErrOwnerNeeded
-// without. The rule set the fief has already changes nothing.
-func (s *Fiefs) TightenRules(ctx context.Context, id fiefs.ID, to *fiefs.RuleSet, ownerSession OwnerSessionID) error {
+// without. The rule set the fief has already changes nothing, and otherwise it fails with
+// ErrRulesChanged when the version that holds isn't c.Seen.
+func (s *Fiefs) TightenRules(ctx context.Context, id fiefs.ID, c *fiefs.RuleChange, ownerSession OwnerSessionID) error {
 	if _, err := ownerSession.Actor(); err != nil {
 		return fmt.Errorf("tightening a fief's rule set: %w", err)
 	}
-	return s.changeRules(ctx, id, to, &Event{Session: ownerSession})
+	return s.changeRules(ctx, id, c, &Event{Session: ownerSession})
 }
 
-// changeRules stores to as the fief's rule set, with the event e, which names the
+// changeRules stores c.To as the fief's rule set, with the event e, which names the
 // approval or the session behind it.
-func (s *Fiefs) changeRules(ctx context.Context, id fiefs.ID, to *fiefs.RuleSet, e *Event) error {
+func (s *Fiefs) changeRules(ctx context.Context, id fiefs.ID, c *fiefs.RuleChange, e *Event) error {
 	e.Kind = "fief." + string(EventChangeRules)
-	hash := sha256.Sum256([]byte(to.Canonical()))
-	d := &Decision{Event: EventChangeRules, Approval: e.Approval, Asked: Asked(fiefs.RuleSetFormat, hex.EncodeToString(hash[:]))}
+	d := &Decision{Event: EventChangeRules, Approval: e.Approval, Asked: AskedRules(c)}
 	err := s.inTx(ctx, EventChangeRules, func(ctx context.Context) error {
 		return s.apply(ctx, id, e, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
-			was, err := s.store.RuleSet(ctx, id)
-			if err != nil && !errors.Is(err, ErrNoRuleSet) {
-				return fiefs.Fief{}, nil, fmt.Errorf("reading the rule set: %w", err)
-			}
-			next, err := r.Fief.ChangeRules(&was.Rules, to, e.Approval)
-			if err != nil {
-				return fiefs.Fief{}, nil, err //nolint:wrapcheck // the caller says which change failed
-			}
-			if e.Approval == "" && was.Rules.Equal(to) {
-				return fiefs.Fief{}, nil, errSameRules
-			}
-			at, err := s.now(ctx)
-			if err != nil {
-				return fiefs.Fief{}, nil, err
-			}
-			return next, nil, s.addRuleSet(ctx, id, &StoredRuleSet{Rules: *to, Version: was.Version + 1, Approval: e.Approval, SetAt: at})
+			next, err := s.replaceRules(ctx, &r.Fief, c, e.Approval)
+			return next, nil, err
 		})
 	})
 	if errors.Is(err, errSameRules) {
 		return nil
 	}
 	return err
+}
+
+// replaceRules stores c.To as the next version of f's rule set, approved with by unless
+// that is empty, and returns the fief with it.
+func (s *Fiefs) replaceRules(ctx context.Context, f *fiefs.Fief, c *fiefs.RuleChange, by fiefs.Approval) (fiefs.Fief, error) {
+	was, err := RulesNow(ctx, s.store, f.ID)
+	if err != nil {
+		return fiefs.Fief{}, err
+	}
+	if by == "" && was.Rules.Equal(&c.To) {
+		return fiefs.Fief{}, errSameRules
+	}
+	if was.Version != c.Seen {
+		return fiefs.Fief{}, ErrRulesChanged
+	}
+	next, err := f.ChangeRules(&was.Rules, &c.To, by)
+	if err != nil {
+		return fiefs.Fief{}, err //nolint:wrapcheck // the caller says which change failed
+	}
+	at, err := s.now(ctx)
+	if err != nil {
+		return fiefs.Fief{}, err
+	}
+	return next, s.addRuleSet(ctx, f.ID, &StoredRuleSet{Rules: c.To, Version: was.Version + 1, Approval: by, SetAt: at})
+}
+
+// AskedRules returns the change c as a Decision keeps it: the hash of what the owner's
+// approval of it covers.
+func AskedRules(c *fiefs.RuleChange) string {
+	hash := sha256.Sum256([]byte(c.Canonical()))
+	return Asked(fiefs.RuleChangeFormat, hex.EncodeToString(hash[:]))
+}
+
+// RulesNow returns the rule set in force of the fief with its version, or the zero rule
+// set for a fief with none in force, one that can't be read among them, with the version
+// of its latest one, zero when it never had any.
+func RulesNow(ctx context.Context, from RuleSets, id fiefs.ID) (StoredRuleSet, error) {
+	version, err := from.RuleSetVersion(ctx, id)
+	if errors.Is(err, ErrNoRuleSet) {
+		return StoredRuleSet{}, nil
+	}
+	if err != nil {
+		return StoredRuleSet{}, fmt.Errorf("reading the rule set's version: %w", err)
+	}
+	now, err := from.RuleSet(ctx, id)
+	if err != nil && !errors.Is(err, ErrCorrupt) {
+		return StoredRuleSet{}, fmt.Errorf("reading the rule set: %w", err)
+	}
+	if err != nil || now.InForce() != nil {
+		now = StoredRuleSet{Version: version}
+	}
+	return now, nil
 }
 
 // errSameRules ends a change to the rule set the fief has already, which stores nothing.

@@ -71,6 +71,10 @@ const liquidityVersion = "2"
 // close where the open session has no quote (D-278).
 const bandVersion = "2"
 
+// rateLimitVersion is the rate-limit rule's version: 2 since it counts the attempts that
+// came to nothing, where 1 counted the intents alone.
+const rateLimitVersion = "2"
+
 // turnoverDays is how many completed trading days the minimum-liquidity rule
 // averages the turnover over (D-273).
 const turnoverDays = 20
@@ -85,6 +89,9 @@ type Activity struct {
 	// out by its ID. Those older than the rate limit's
 	// window may be left out, and the owner's sell-all isn't the agent's (D-271).
 	Submitted []Submission
+	// Repeats are when the agent sent an intent under the ID of the one under
+	// evaluation before, which couldn't be checked then. Each counts as any other does.
+	Repeats []time.Time
 }
 
 // Submission is one intent the agent submitted, and when.
@@ -94,11 +101,16 @@ type Submission struct {
 }
 
 // others returns how many intents other than the one with ID id were submitted
-// at from or later.
+// at from or later, with how often that one was sent before.
 func (a *Activity) others(id IntentID, from time.Time) int {
 	count := 0
 	for _, s := range a.Submitted {
 		if s.Intent != id && !s.At.Before(from) {
+			count++
+		}
+	}
+	for _, at := range a.Repeats {
+		if !at.Before(from) {
 			count++
 		}
 	}
@@ -107,7 +119,7 @@ func (a *Activity) others(id IntentID, from time.Time) int {
 
 // unread says whether a submission lacks its intent's ID or its time.
 func (a *Activity) unread() bool {
-	return slices.ContainsFunc(a.Submitted, func(s Submission) bool { return s.Intent == "" || s.At.IsZero() })
+	return slices.ContainsFunc(a.Repeats, time.Time.IsZero) || slices.ContainsFunc(a.Submitted, func(s Submission) bool { return s.Intent == "" || s.At.IsZero() })
 }
 
 // TradingDay is what an instrument traded on its market in one completed
@@ -214,7 +226,7 @@ func builtIn() []builtInRule {
 		{RuleAllowList, builtInVersion, allowList},
 		{RuleLimitOnly, builtInVersion, limitOnly},
 		{RulePriceBand, bandVersion, priceBand},
-		{RuleRateLimit, builtInVersion, rateLimit},
+		{RuleRateLimit, rateLimitVersion, rateLimit},
 		{RuleNoLeverage, builtInVersion, noLeverage},
 		{RuleMinimumLiquidity, liquidityVersion, minimumLiquidity},
 	}

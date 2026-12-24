@@ -1595,3 +1595,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33544c1c3886
+  - type: covered_by
+    from: SYM-m1-execution-beforemarket-policy-beforemarket
+    to: TEST-execution-before-market
+    created_at: 2026-12-24T19:54:34.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6755276a12fb
+  - type: implements
+    from: SYM-m1-execution-beforemarket-policy-beforemarket
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T19:54:34.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b28c9eb3da2
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-listable
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T19:57:02.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a94feb3bff8
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-listable
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T19:57:03.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e442ceefb7cd

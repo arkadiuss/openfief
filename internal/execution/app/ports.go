@@ -65,7 +65,7 @@ var (
 type Placed struct {
 	Intent execution.Intent
 	Order  *execution.Order
-	// ExpiresAt is the intent's own expiry, zero for one sent without.
+	// ExpiresAt is the intent's own expiry (NewIntent), zero for none.
 	ExpiresAt time.Time
 	// Approval is the owner's approval that the routing decision was made on, empty
 	// without one.
@@ -75,7 +75,8 @@ type Placed struct {
 // NewIntent is an intent to store for the first time.
 type NewIntent struct {
 	Intent execution.Intent
-	// ExpiresAt is its own expiry, zero for none, and MaxFee the fee its agent expects,
+	// ExpiresAt is its own expiry, or its rule set's when that is earlier, and zero for
+	// none, and MaxFee the fee its agent expects,
 	// zero for the owner's own.
 	ExpiresAt time.Time
 	MaxFee    kernel.Money
@@ -138,6 +139,9 @@ type UnbookedFill struct {
 	Fill  execution.Fill
 }
 
+// AttemptID numbers the times agents sent an intent.
+type AttemptID int64
+
 // Store keeps the intents, their policy decisions, orders and fills. Its
 // methods join the transaction ctx carries (Fiefs.InTx). A fief's intents
 // change only while the fief is locked, or with its version.
@@ -155,9 +159,14 @@ type Store interface {
 	// Open returns every intent of the fief that holds a reservation: reserved,
 	// awaiting the owner, or routed with an order not yet settled.
 	Open(ctx context.Context, fief fiefs.ID) ([]Placed, error)
-	// SubmittedSince returns the intents the fief's agent submitted since from,
-	// whatever became of them.
-	SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]execution.Submission, error)
+	// Attempt records that the fief's agent sends an intent under the ID id, which stays
+	// whatever comes of it, and returns its number. A fief's attempts are numbered in the
+	// order they are committed, so one sees every one before it.
+	Attempt(ctx context.Context, fief fiefs.ID, id execution.IntentID, at time.Time) (AttemptID, error)
+	// SubmittedSince returns every time the fief's agent sent an intent since from, whatever
+	// became of it: the attempts before the one numbered before, and the intents from
+	// before attempts were recorded. An ID sent more than once is in it as often.
+	SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time, before AttemptID) ([]execution.Submission, error)
 	// Save stores where an intent and its order are now, the intent's routing
 	// decision with its approval, and the order's new fills and confirmations. It
 	// fails with fiefsapp.ErrFillElsewhere for a fill whose execution ID is booked to

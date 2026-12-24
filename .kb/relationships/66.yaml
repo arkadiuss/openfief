@@ -1322,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fbb91d0c0795
+  - type: covered_by
+    from: SYM-m1-fiefs-app-rulesets-storedruleset-inforce
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:56:43.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a50246c27834
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-storedruleset-inforce
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T19:56:43.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06bfc4b1a6e9

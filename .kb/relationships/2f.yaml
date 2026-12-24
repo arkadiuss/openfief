@@ -1161,20 +1161,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a86aed2cb66c
-  - type: implements
-    from: SYM-m1-execution-app-submit-budgetledger-lasting
-    to: REQ-execution-ledger-fails-closed
-    created_at: 2026-12-24T11:41:29.451Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6a435616fe1a
-  - type: covered_by
-    from: SYM-m1-execution-app-submit-budgetledger-lasting
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-24T11:41:29.503Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-38c3651efac1
   - type: covered_by
     from: SYM-m1-fiefs-ruleset-newruleset
     to: TEST-fiefs-rule-set

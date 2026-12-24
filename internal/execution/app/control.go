@@ -233,6 +233,9 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 // r.Account are ignored, and a drawdown limit the domain doesn't find
 // wide enough for them fails with fiefs.ErrLimitNotWider.
 //
+// A fief without a rule set in force that can be read fails with fiefsapp.ErrNoRuleSet,
+// since nothing its agent sends could be checked.
+//
 // No intent waits then: what suspended the fief released its agent's, and a
 // sell-all's still open fails it with fiefs.ErrNotSettled. While a fill of its orders
 // is kept that isn't in its books it fails with ErrFillKept, and while a kill stands
@@ -267,6 +270,9 @@ func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Re
 // reactivate makes the step the reactivation r, as the decision d, whose Rest it
 // sets.
 func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactivation, d *fiefsapp.Decision) error {
+	if err := l.hasRules(ctx, s.was.Fief.ID); err != nil {
+		return err
+	}
 	open, err := l.store.Open(ctx, s.was.Fief.ID)
 	if err != nil {
 		return fmt.Errorf("reading the fief's open intents: %w", err)
@@ -293,6 +299,19 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	s.next, s.value = next, fiefsapp.ValueAround(&now, &did.Now)
 	d.Rest = did.Rest
 	s.decide(d)
+	return nil
+}
+
+// hasRules fails with fiefsapp.ErrNoRuleSet unless the fief has a rule set in force that
+// can be read. An expired one will do: it allows nothing until the owner gives it another.
+func (l *BudgetLedger) hasRules(ctx context.Context, fief fiefs.ID) error {
+	now, err := fiefsapp.RulesNow(ctx, l.fiefs, fief)
+	if err != nil {
+		return fmt.Errorf("the fief's rules: %w", err)
+	}
+	if now.Rules.IsZero() {
+		return fiefsapp.ErrNoRuleSet
+	}
 	return nil
 }
 

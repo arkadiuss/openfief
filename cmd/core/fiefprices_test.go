@@ -40,8 +40,11 @@ func TestConnectorPrices(t *testing.T) {
 		return d
 	}
 	in := ledger.Instrument{ISIN: isin("PLTEST000010"), Symbol: "TESTA"}
+	named := func(of ledger.ISIN, symbol string, closes ...ingest.QuotePoint) ingest.QuoteAnswer {
+		return ingest.QuoteAnswer{Source: "market-1", Quote: &ingest.Quote{Listing: ingest.QuoteListing{ISIN: of, Symbol: symbol}, History: closes}}
+	}
 	answer := func(of ledger.ISIN, closes ...ingest.QuotePoint) ingest.QuoteAnswer {
-		return ingest.QuoteAnswer{Source: "market-1", Quote: &ingest.Quote{Listing: ingest.QuoteListing{ISIN: of}, History: closes}}
+		return named(of, "TESTA", closes...)
 	}
 	closes := []ingest.QuotePoint{{Date: date("2026-12-03"), Close: zloty(t, "90")}, {Date: date("2026-12-04"), Close: zloty(t, "100")}}
 	for name, tt := range map[string]struct {
@@ -51,6 +54,8 @@ func TestConnectorPrices(t *testing.T) {
 		"the latest close":     {quotes: quoteOf{answer: answer(in.ISIN, closes...)}},
 		"no close":             {quotes: quoteOf{answer: answer(in.ISIN)}, none: true},
 		"another ISIN":         {quotes: quoteOf{answer: answer(isin("PLTEST000028"), closes...)}, none: true},
+		"another listing":      {quotes: quoteOf{answer: named(in.ISIN, "TESTA.X", closes...)}, none: true},
+		"no symbol":            {quotes: quoteOf{answer: named(in.ISIN, "", closes...)}, none: true},
 		"no ISIN":              {quotes: quoteOf{answer: answer(ledger.ISIN{}, closes...)}, none: true},
 		"several listings":     {quotes: quoteOf{answer: ingest.QuoteAnswer{Source: "market-1"}}, none: true},
 		"none listed":          {quotes: quoteOf{err: ingestapp.ErrQuoteNotFound}, none: true},
@@ -67,7 +72,7 @@ func TestConnectorPrices(t *testing.T) {
 			if asked := tt.quotes.asked; asked.Query != "PLTEST000010" || !asked.To.Equal(date("2026-12-05")) {
 				t.Errorf("asked for %+v", asked)
 			}
-			want := execution.LatestPrice{Price: zloty(t, "100"), Session: date("2026-12-04"), Source: "market-1"}
+			want := execution.LatestPrice{Instrument: in, Price: zloty(t, "100"), Session: date("2026-12-04"), Source: "market-1"}
 			if got != nil && !reflect.DeepEqual(*got, want) {
 				t.Errorf("LatestPrice = %+v, want the close of the 4th", got)
 			}

@@ -3,6 +3,7 @@ package fiefs_test
 import (
 	"errors"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -23,11 +24,17 @@ func isin(t *testing.T, code string) ledger.ISIN {
 	return i
 }
 
+// listing is the instrument symbol/ISIN of the tests' ISINs.
+func listing(t *testing.T, code, symbol string) ledger.Instrument {
+	t.Helper()
+	return ledger.Instrument{ISIN: isin(t, code), Symbol: symbol}
+}
+
 // ruleSpec is a rule set's parameters with everything set, changed by change.
 func ruleSpec(t *testing.T, change func(*fiefs.RuleSpec)) *fiefs.RuleSpec {
 	t.Helper()
 	s := &fiefs.RuleSpec{
-		Instruments: []ledger.ISIN{isin(t, "PLTEST000028"), isin(t, "PLTEST000010")},
+		Instruments: []ledger.Instrument{listing(t, "PLTEST000028", "TESTB"), listing(t, "PLTEST000010", "TESTA")},
 		Sides:       []fiefs.Side{fiefs.SideSell, fiefs.SideBuy},
 		MaxNotional: pln(t, "500.50"), Expires: time.Date(2027, 1, 31, 18, 0, 0, 0, time.FixedZone("CET", 3600)),
 		BandPercent: kernel.NewDecimal(250, -2), MaxIntents: 10, Window: time.Hour, MinTurnover: pln(t, "100000"),
@@ -54,7 +61,14 @@ func TestRuleSetNeedsEveryParameterInRange(t *testing.T) {
 	for name, change := range map[string]func(*fiefs.RuleSpec){
 		"nothing set":                    func(s *fiefs.RuleSpec) { *s = fiefs.RuleSpec{} },
 		"no instrument":                  func(s *fiefs.RuleSpec) { s.Instruments = nil },
-		"an empty instrument":            func(s *fiefs.RuleSpec) { s.Instruments = []ledger.ISIN{{}} },
+		"an empty instrument":            func(s *fiefs.RuleSpec) { s.Instruments = []ledger.Instrument{{}} },
+		"an instrument without a symbol": func(s *fiefs.RuleSpec) { s.Instruments[0].Symbol = "" },
+		"an instrument without an ISIN":  func(s *fiefs.RuleSpec) { s.Instruments[0].ISIN = ledger.ISIN{} },
+		"a comma in a symbol":            func(s *fiefs.RuleSpec) { s.Instruments[0].Symbol = "A,PLTEST000010/B" },
+		"a new line in a symbol":         func(s *fiefs.RuleSpec) { s.Instruments[0].Symbol = "A\nsides=sell" },
+		"a space after a symbol":         func(s *fiefs.RuleSpec) { s.Instruments[0].Symbol = "A " },
+		"a letter outside ASCII":         func(s *fiefs.RuleSpec) { s.Instruments[0].Symbol = "\u0410" },
+		"a symbol of 65 letters":         func(s *fiefs.RuleSpec) { s.Instruments[0].Symbol = strings.Repeat("A", 65) },
 		"an instrument twice":            func(s *fiefs.RuleSpec) { s.Instruments[1] = s.Instruments[0] },
 		"no side":                        func(s *fiefs.RuleSpec) { s.Sides = nil },
 		"an unknown side":                func(s *fiefs.RuleSpec) { s.Sides = []fiefs.Side{"short"} },
@@ -99,7 +113,7 @@ func TestRuleSetNeedsEveryParameterInRange(t *testing.T) {
 func TestRuleSetCanonical(t *testing.T) {
 	t.Parallel()
 	const want = `fiefs.rule-set.v1
-instruments=PLTEST000010,PLTEST000028
+instruments=PLTEST000010/TESTA,PLTEST000028/TESTB
 sides=buy,sell
 max_notional=500.5 PLN
 expires=2027-01-31T17:00:00Z
@@ -125,6 +139,20 @@ min_turnover=100000 PLN
 	}
 }
 
+// TestRuleChangeCanonical pins the text an approval of a change of a rule set covers,
+// which says the version the owner saw. It changes only with a new
+// fiefs.RuleChangeFormat.
+func TestRuleChangeCanonical(t *testing.T) {
+	t.Parallel()
+	c := &fiefs.RuleChange{Seen: 3, To: *ruleSet(t, same)}
+	if want := "fiefs.rule-change.v1\nseen=3\n" + c.To.Canonical(); c.Canonical() != want {
+		t.Errorf("Canonical =\n%s", c.Canonical())
+	}
+	if none := (&fiefs.RuleChange{Seen: 3}); none.Canonical() != "" {
+		t.Error("a change to no rule set has a text")
+	}
+}
+
 func TestRuleSetNeverChanges(t *testing.T) {
 	t.Parallel()
 	spec := ruleSpec(t, same)
@@ -133,9 +161,9 @@ func TestRuleSetNeverChanges(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := r.Canonical()
-	spec.Instruments[0], spec.Sides[0] = isin(t, "PLTEST000036"), "short"
+	spec.Instruments[0], spec.Sides[0] = listing(t, "PLTEST000036", "TESTC"), "short"
 	got := r.Spec()
-	got.Instruments[0], got.Sides[0] = isin(t, "PLTEST000036"), "short"
+	got.Instruments[0], got.Sides[0] = listing(t, "PLTEST000036", "TESTC"), "short"
 	if r.Canonical() != want {
 		t.Errorf("the rule set changed to\n%s", r.Canonical())
 	}
@@ -150,9 +178,11 @@ func TestRuleSetLoosened(t *testing.T) {
 		loosened, tightened []fiefs.RuleParameter
 	}{
 		"nothing":              {same, nil, nil},
-		"an instrument more":   {func(s *fiefs.RuleSpec) { s.Instruments = append(s.Instruments, isin(t, "PLTEST000036")) }, params(fiefs.ParameterInstruments), nil},
+		"an instrument more":   {func(s *fiefs.RuleSpec) { s.Instruments = append(s.Instruments, listing(t, "PLTEST000036", "TESTC")) }, params(fiefs.ParameterInstruments), nil},
 		"an instrument less":   {func(s *fiefs.RuleSpec) { s.Instruments = s.Instruments[:1] }, nil, params(fiefs.ParameterInstruments)},
-		"another instrument":   {func(s *fiefs.RuleSpec) { s.Instruments[0] = isin(t, "PLTEST000036") }, params(fiefs.ParameterInstruments), params(fiefs.ParameterInstruments)},
+		"another instrument":   {func(s *fiefs.RuleSpec) { s.Instruments[0] = listing(t, "PLTEST000036", "TESTC") }, params(fiefs.ParameterInstruments), params(fiefs.ParameterInstruments)},
+		"another listing too":  {func(s *fiefs.RuleSpec) { s.Instruments = append(s.Instruments, listing(t, "PLTEST000010", "TESTA.X")) }, params(fiefs.ParameterInstruments), nil},
+		"another listing":      {func(s *fiefs.RuleSpec) { s.Instruments[1].Symbol = "TESTA.X" }, params(fiefs.ParameterInstruments), params(fiefs.ParameterInstruments)},
 		"a side less":          {func(s *fiefs.RuleSpec) { s.Sides = s.Sides[:1] }, nil, params(fiefs.ParameterSides)},
 		"a higher notional":    {func(s *fiefs.RuleSpec) { s.MaxNotional = pln(t, "500.51") }, params(fiefs.ParameterMaxNotional), nil},
 		"a lower notional":     {func(s *fiefs.RuleSpec) { s.MaxNotional = pln(t, "500.49") }, nil, params(fiefs.ParameterMaxNotional)},

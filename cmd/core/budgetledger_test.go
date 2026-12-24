@@ -389,7 +389,7 @@ func (f *ledgerFixture) open(t *testing.T, id fiefs.ID, amount string, mode fief
 func (f *ledgerFixture) rules(t *testing.T, change func(*fiefs.RuleSpec)) *fiefs.RuleSet {
 	t.Helper()
 	spec := &fiefs.RuleSpec{
-		Instruments: []ledger.ISIN{f.in.ISIN}, Sides: []fiefs.Side{fiefs.SideBuy, fiefs.SideSell}, MaxNotional: zloty(t, "2000"),
+		Instruments: []ledger.Instrument{f.in}, Sides: []fiefs.Side{fiefs.SideBuy, fiefs.SideSell}, MaxNotional: zloty(t, "2000"),
 		Expires: f.at.Add(30 * 24 * time.Hour), BandPercent: kernel.NewDecimal(10, 0), MaxIntents: 100, Window: time.Hour, MinTurnover: zloty(t, "1000"),
 	}
 	change(spec)

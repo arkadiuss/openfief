@@ -1455,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ec2f41c3b29
+  - type: executable_for
+    from: SYM-m1-execution-latestprice-test-testquoteatofacalendarthatends
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T19:55:27.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4fcb153375a
