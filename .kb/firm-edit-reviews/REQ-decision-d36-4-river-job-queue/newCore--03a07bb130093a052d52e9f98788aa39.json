@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: only the wiring of the attention checks for syncs moved to syncchecks.go. How changes enqueue revaluations in River is untouched; read in cmd/core/core.go and attention.go. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: only the core's wiring gained a field for the pricing scope; revaluations still run through River. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:0083328e668d8cd9d3ccc70cbb0845126f85afb5e65d3c26af833f245b2c82b2",
+  "codeHash": "sha256:443d881fb3aeefe0b592441b9b44bede898fd01e27f52a67b104f513281d6cef",
   "startLine": 194,
   "endLine": 256,
-  "recordedAt": "2026-12-25T17:54:18.133Z"
+  "recordedAt": "2026-12-25T19:04:01.321Z"
 }

@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-085fba6f1ef7
+  - type: implements
+    from: SYM-fp-core-pricedcloses-has
+    to: REQ-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:51:21.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-205ad461aaa5
+  - type: covered_by
+    from: SYM-fp-core-pricedcloses-has
+    to: TEST-core-priced-closes
+    created_at: 2026-12-25T18:51:22.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e49a71d7d15

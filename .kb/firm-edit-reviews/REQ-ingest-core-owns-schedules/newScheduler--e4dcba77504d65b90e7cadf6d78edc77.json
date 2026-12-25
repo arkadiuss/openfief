@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-core-owns-schedules",
+  "sourceFile": "cmd/core/connectors.go",
+  "symbol": "newScheduler",
+  "verdict": "keeps",
+  "note": "Keeps: only the core's wiring gained a field for the pricing scope; schedules, retries and batches stay the core's. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:6c5fe7cf1125cfae0e12ffd7410cc19cb4ba86ee68df3a8440640750320f0c9e",
+  "codeHash": "sha256:efbd0fc7957810ab2aedc0adf93656feee987d58793049099227f1dfb009dd50",
+  "startLine": 207,
+  "endLine": 243,
+  "recordedAt": "2026-12-25T19:04:01.321Z"
+}

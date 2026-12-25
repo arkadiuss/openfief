@@ -1714,3 +1714,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5aa00c6c8c3e
+  - type: executable_for
+    from: SYM-fp-test-core-testpricedcloses
+    to: TEST-core-priced-closes
+    created_at: 2026-12-25T18:52:08.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5bb5248a383

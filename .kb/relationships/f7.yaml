@@ -1294,3 +1294,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6f7b7e0c31a
+  - type: verified_by
+    from: SCEN-ingest-ended-holdings-priced
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T18:50:07.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdbfc7f3b3ad
+  - type: verified_by
+    from: SCEN-ingest-ended-holdings-priced
+    to: TEST-ledger-ended-holdings
+    created_at: 2026-12-25T18:58:59.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b36fc9c2f821
+  - type: verified_by
+    from: SCEN-ingest-ended-holdings-priced
+    to: TEST-core-priced-closes
+    created_at: 2026-12-25T18:58:59.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11806ee02974

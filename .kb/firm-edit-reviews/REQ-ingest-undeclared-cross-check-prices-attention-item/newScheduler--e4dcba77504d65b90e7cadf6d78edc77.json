@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-undeclared-cross-check-prices-attention-item",
+  "sourceFile": "cmd/core/connectors.go",
+  "symbol": "newScheduler",
+  "verdict": "keeps",
+  "note": "Keeps: only the core's wiring gained a field for the pricing scope; the attention item is untouched. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:bc99dc8034562dc83a09491f8fa7c9f0f4697e518a08924bc517311cc452ceeb",
+  "codeHash": "sha256:efbd0fc7957810ab2aedc0adf93656feee987d58793049099227f1dfb009dd50",
+  "startLine": 207,
+  "endLine": 243,
+  "recordedAt": "2026-12-25T19:04:01.321Z"
+}

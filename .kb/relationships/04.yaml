@@ -1560,3 +1560,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4c367339218
+  - type: executable_for
+    from: SYM-fp-test-core-pricesof
+    to: TEST-core-priced-closes
+    created_at: 2026-12-25T18:51:46.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa425b951dac

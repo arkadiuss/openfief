@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-073d1efad6a2
+  - type: implements
+    from: SYM-fp-ingest-pricing-ended
+    to: REQ-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:50:18.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ad5bffc7f13
+  - type: covered_by
+    from: SYM-fp-ingest-pricing-ended
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T18:50:18.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fe1a833f315

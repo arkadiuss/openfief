@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be9415f18310
+  - type: executable_for
+    from: SYM-fp-test-ingest-testpricingscopeafterasale
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T18:52:45.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-642c2f648322

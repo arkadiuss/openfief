@@ -340852,3 +340852,195 @@ symbols:
         target: TEST-ingest-connectrpc-missing-prices
       - type: implements
         target: REQ-ingest-secondary-missing-prices
+  - id: SYM-fp-ingest-pricing-ended
+    title: PricingScope.ended
+    status: active
+    sourceFile: internal/ingest/app/pricing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:50:13.464Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-pricing
+      - type: implements
+        target: REQ-ingest-ended-holdings-priced
+  - id: SYM-fp-ingest-pricing-withoutbonds
+    title: PricingScope.withoutBonds
+    status: active
+    sourceFile: internal/ingest/app/pricing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:50:21.762Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-pricing
+      - type: implements
+        target: REQ-ingest-ended-holdings-priced
+  - id: SYM-fp-ledger-query-endedholdings
+    title: Ledger.EndedHoldingsOn
+    status: active
+    sourceFile: internal/ledger/app/query.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:50:30.043Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-ended-holdings
+      - type: implements
+        target: REQ-ingest-ended-holdings-priced
+  - id: SYM-fp-ledger-endedholding
+    title: EndedHolding
+    status: active
+    sourceFile: internal/ledger/holding.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:50:41.247Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-ended-holdings
+      - type: implements
+        target: REQ-ingest-ended-holdings-priced
+  - id: SYM-fp-ledger-endedholdingson
+    title: EndedHoldingsOn
+    status: active
+    sourceFile: internal/ledger/holding.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:50:52.672Z
+    relationships:
+      - type: covered_by
+        target: TEST-ledger-ended-holdings
+      - type: implements
+        target: REQ-ingest-ended-holdings-priced
+  - id: SYM-fp-core-pricedcloses
+    title: pricedCloses
+    status: active
+    sourceFile: cmd/core/pricedcloses.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:51:04.201Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-priced-closes
+      - type: implements
+        target: REQ-ingest-ended-holdings-priced
+  - id: SYM-fp-core-pricedcloses-has
+    title: pricedCloses.HasCloseBetween
+    status: active
+    sourceFile: cmd/core/pricedcloses.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:51:16.116Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-priced-closes
+      - type: implements
+        target: REQ-ingest-ended-holdings-priced
+  - id: SYM-fp-ingest-storedcloses
+    title: StoredCloses
+    status: active
+    sourceFile: internal/ingest/app/pricing.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:51:26.843Z
+  - id: SYM-fp-test-core-pricesof
+    title: pricesOf
+    status: active
+    sourceFile: cmd/core/pricedcloses_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:51:38.857Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-priced-closes
+  - id: SYM-fp-test-core-pricesof-pricesbetween
+    title: pricesOf.PricesBetween
+    status: active
+    sourceFile: cmd/core/pricedcloses_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:51:51.156Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-priced-closes
+  - id: SYM-fp-test-core-testpricedcloses
+    title: TestPricedCloses
+    status: active
+    sourceFile: cmd/core/pricedcloses_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:52:00.609Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-priced-closes
+  - id: SYM-fp-test-ingest-closeson
+    title: closesOn
+    status: active
+    sourceFile: internal/ingest/app/pricing_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:52:12.045Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-pricing
+  - id: SYM-fp-test-ingest-closeson-hasclosebetween
+    title: closesOn.HasCloseBetween
+    status: active
+    sourceFile: internal/ingest/app/pricing_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:52:20.011Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-pricing
+  - id: SYM-fp-test-ingest-heldbook-endedholdingson
+    title: heldBook.EndedHoldingsOn
+    status: active
+    sourceFile: internal/ingest/app/pricing_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:52:28.783Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-pricing
+  - id: SYM-fp-test-ingest-testpricingscopeafterasale
+    title: TestPricingScopeAfterASale
+    status: active
+    sourceFile: internal/ingest/app/pricing_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:52:39.149Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-pricing
+  - id: SYM-fp-test-ledger-endedholdingson
+    title: TestEndedHoldingsOn
+    status: active
+    sourceFile: internal/ledger/holding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings in the fief's value, 2026-12-25
+      recorded_at: 2026-12-25T18:52:49.879Z
+    relationships:
+      - type: executable_for
+        target: TEST-ledger-ended-holdings

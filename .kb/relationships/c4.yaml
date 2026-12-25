@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e15aa1f787af
+  - type: constrains
+    from: REQ-ingest-ended-holdings-priced
+    to: FACT-SUBJECT-INGEST-ENDED-HOLDINGS
+    created_at: 2026-12-25T18:50:08.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f86f1aeba87e
+  - type: specified_by
+    from: REQ-ingest-ended-holdings-priced
+    to: SCEN-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:50:08.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cede43e5460
