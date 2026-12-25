@@ -1084,6 +1084,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fc91630fe89
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-wakestore
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:52:30.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed67b1a7c512
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-wakestore
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:52:30.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-974d60959897
   - type: covered_by
     from: SYM-gateway-execution-app-settlingorder-settling
     to: TEST-core-gateway-settling
@@ -1182,6 +1196,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7001309a9d0b
+  - type: implements
+    from: SYM-tradeatt-internal-attention-trading-tradingevent
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:36:40.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcad876a218d
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-trading-tradingevent
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-24T19:36:40.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6403f0708f15
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofashortage
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:41:37.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fae3e1314362
   - type: specified_by
     from: REQ-fiefs-held-is-busy
     to: SCEN-fiefs-held-is-busy

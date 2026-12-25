@@ -1721,6 +1721,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8823e9d72bab
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testreplicaswakeanagentonceatatime
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:18:32.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aaf9c819077
   - type: specified_by
     from: REQ-execution-answered-fill-outside
     to: SCEN-execution-answered-fill-outside
@@ -1735,6 +1742,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d4bfadc7883
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gateway-conflicts
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:24:18.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93090c7e113c
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gateway-conflicts
+    to: REQ-execution-settings-conflict-stops-new-orders
+    created_at: 2026-12-25T02:24:18.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70d26ac2d914
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-string
     to: REQ-views-fief-page-whole-budget
@@ -1854,3 +1875,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f12cbac47fcd
+  - type: verified_by
+    from: SCEN-attention-agent-trading
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:31:17.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52927f786ee8
+  - type: verified_by
+    from: SCEN-attention-agent-trading
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-24T20:03:50.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-231a54ca45b9
+  - type: verified_by
+    from: SCEN-attention-agent-trading
+    to: TEST-views-app-trading-titles
+    created_at: 2026-12-24T20:03:50.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78fb423ea795
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-failingagent
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:30:59.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa9091ddc78e
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-failingagent
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:30:59.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f8afe78c758
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-unwokenagent
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:17:43.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7266bfd6ab47
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unwokenagent
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:17:44.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85a0e8121a98

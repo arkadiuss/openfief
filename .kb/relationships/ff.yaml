@@ -1672,6 +1672,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-997ec31c7f60
+  - type: covered_by
+    from: SYM-m1-fiefs-app-rulesets-askedrules
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:56:05.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-052c39601998
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-askedrules
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T19:56:05.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1c7e89d301e
   - type: implements
     from: SYM-m1-views-connectapi-fiefs-fiefservice-hasfiefs
     to: REQ-views-fief-page-whole-budget
@@ -1763,6 +1777,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-641b942988bb
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-outsidetrade
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:33:18.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0f9981a8821
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-outsidetrade
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:33:18.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa894028b3c6
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-outsidetrade
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:33:18.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c36c78e1ff21
   - type: specified_by
     from: REQ-approval-formats-one-text
     to: SCEN-approval-formats-one-text
@@ -1798,3 +1833,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-821617f55981
+  - type: executable_for
+    from: SYM-mp-test-ingest-rpc-olderresponse
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:14:58.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-072934e411a3

@@ -1540,6 +1540,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-09aa77942196
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefturnover-test-noturnovers-turnover
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:37:06.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eee5fa62a80b
+  - type: executable_for
     from: SYM-m1-views-fief-test-testfiefhistorycursors
     to: TEST-views-fief
     created_at: 2026-12-24T20:36:24.566Z
@@ -1609,6 +1616,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a056b0521bc
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-calendar-check
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:46:44.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-338bcf724ca0
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-calendar-check
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:46:44.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5f901665a53
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-teststopisaskedforuntilitworks
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:07:59.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75a0f98ea85a
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-teststophasajobofitsown
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:08:14.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3057ec0173e3
   - type: covered_by
     from: SYM-gateway-execution-app-answering-budgetledger-bookanswered
     to: TEST-core-kept-fill-answers
@@ -1630,6 +1665,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5fb49958f613
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-validtradingref
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:27:34.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62c1202b63b1
+  - type: implements
+    from: SYM-gateway-identity-audittrading-validtradingref
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:27:34.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-135f56911e91
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gatewaysettings-test-testkillwhilethesettingsconflict
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:25:47.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73a04e9ec1dd
+  - type: executable_for
+    from: SYM-m1-execution-scope-test-testthescopelimitswhatisbought
+    to: TEST-execution-scope
+    created_at: 2026-12-25T09:49:04.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-486b8dd4943c
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-moved
     to: TEST-identity-reconcile-at-once

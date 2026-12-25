@@ -52,6 +52,9 @@ type Delivery struct {
 	// RegistryISINs are the registry's ISINs of instruments the sync
 	// request named as provisional (D-214), which the core re-keys to.
 	RegistryISINs []ingest.RegistryISIN
+	// MissingPrices are the instruments and indices a market-data connector
+	// got no new prices of, by reason.
+	MissingPrices []ingest.MissingPrices
 	Watermark     string
 }
 
@@ -617,6 +620,7 @@ func (c *Connectors) commit(ctx context.Context, p *PreparedDelivery) (ingest.Ba
 	batch := p.batch
 	batch.Complete(w.m, &w.imported)
 	batch.Unmapped = p.unmapped
+	batch.Prices, batch.MissingPrices = len(w.d.Prices)+len(w.d.IndexLevels), ingest.SumMissingPrices(w.d.MissingPrices)
 	return batch, nil
 }
 
@@ -715,11 +719,16 @@ func (c *Connectors) declaredCrossChecks(ctx context.Context, instance string, d
 // keepDeclared returns d with only what instance's manifest declares, as
 // declared says: without undeclared cross-check prices (D-112, D-141) and
 // without bond terms, index levels (D-179) and index readings (D-186) it
-// may not deliver.
+// may not deliver. What it says about missing prices counts only from a
+// market-data connector (D-123).
 func (c *Connectors) keepDeclared(ctx context.Context, instance string, declared *ingest.Declarations, d *Delivery, m *ingest.Mapping) (*Delivery, error) {
 	d, err := c.declaredCrossChecks(ctx, instance, declared, d, m)
 	if err != nil {
 		return nil, err
+	}
+	if !declared.MarketData && len(d.MissingPrices) > 0 {
+		out := *d
+		out.MissingPrices, d = nil, &out
 	}
 	return c.declaredDeliveries(ctx, instance, declared, d, m)
 }

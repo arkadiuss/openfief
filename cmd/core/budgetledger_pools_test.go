@@ -69,7 +69,7 @@ func TestKillIsRecordedWithThePoolFull(t *testing.T) {
 	f.open(t, "a-stuck", "5000", fiefs.ModeAutotrade)
 	f.open(t, "b-free", "5000", fiefs.ModeAutotrade)
 	letGo := f.takeEveryConnection(t, "a-stuck")
-	out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+	out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 	if err == nil || out["b-free"].Fief != fiefs.StateSuspended || out["a-stuck"].Fief != "" {
 		t.Errorf("the kill: %v, and left %+v, want the free fief suspended and the stuck one told", err, out)
 	}
@@ -140,7 +140,7 @@ func TestKillIsRecordedBehindOtherKills(t *testing.T) {
 	defer letGo()
 	done := make(chan error, 1)
 	go func() {
-		_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+		_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 		done <- err
 	}()
 	f.until(t, "SELECT EXISTS (SELECT FROM fiefs.kill)")
@@ -176,7 +176,7 @@ func TestKillsOfAScopeShareTheWork(t *testing.T) {
 		}
 	}
 	kill := func(ctx context.Context) error {
-		out, err := f.ledger.Kill(ctx, fiefsapp.Scope{})
+		out, err := f.ledger.Kill(ctx, fiefsapp.Scope{}, ownerSessionID)
 		if err == nil && (out["a"].Fief != fiefs.StateSuspended || out["b"].Fief != fiefs.StateSuspended) {
 			err = fmt.Errorf("it was told %+v, want both fiefs suspended", out) //nolint:err113 // the test prints it
 		}
@@ -229,7 +229,7 @@ func TestKillsThatShareAbandonedWorkFail(t *testing.T) {
 	}
 	scope := fiefsapp.Scope{Agent: "agent-1"}
 	go func() {
-		_, err := f.ledger.Kill(t.Context(), scope)
+		_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
 		first <- err
 	}()
 	<-started
@@ -242,7 +242,7 @@ func TestKillsThatShareAbandonedWorkFail(t *testing.T) {
 		defer close(later)
 		atOnce(kills, func(n int) {
 			defer func() { recovered[n] = recover() != nil }()
-			_, errs[n] = f.ledger.Kill(t.Context(), scope)
+			_, errs[n] = f.ledger.Kill(t.Context(), scope, ownerSessionID)
 		})
 	}()
 	f.until(t, fmt.Sprintf("SELECT count(*) = %d FROM fiefs.kill", kills+1))
@@ -276,11 +276,11 @@ func TestKillsOfOtherScopesDontWaitForEachOther(t *testing.T) {
 		}
 	}
 	go func() {
-		_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+		_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 		done <- err
 	}()
 	<-started
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-2"})
+	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-2"}, ownerSessionID)
 	noErr(t, "killing another agent", err)
 	close(release)
 	noErr(t, "killing the first", <-done)
@@ -295,7 +295,7 @@ func TestUnrecordedKillSaysOnlyThat(t *testing.T) {
 	letGo := f.holdRow(t, "stuck")
 	defer letGo()
 	f.store.refusing = errOutboxDown
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 	if !errors.Is(err, fiefsapp.ErrKillUnrecorded) || errors.Is(err, fiefsapp.ErrBusy) || errors.Is(err, fiefsapp.ErrKillUnfinished) {
 		t.Errorf("the kill: %v, want ErrKillUnrecorded alone", err)
 	}

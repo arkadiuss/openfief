@@ -56,10 +56,10 @@ func insertFinding(ctx context.Context, tx pgx.Tx, id int64, seq int, f *executi
 	}
 	_, err = tx.Exec(ctx, `
 		INSERT INTO execution.difference (
-			reconciliation_id, seq, kind, fief_id, intent_id, client_ref, isin, symbol, currency, ledger_has, broker_has, since, confirmed, broker_order_id)
-		VALUES ($1, $2, $3, NULLIF($4, ''), NULLIF($5, ''), $6, NULLIF($7, ''), NULLIF($8, ''), NULLIF($9, ''), $10, $11, $12, $13, $14)`,
+			reconciliation_id, seq, kind, fief_id, intent_id, client_ref, isin, symbol, currency, ledger_has, broker_has, since, confirmed, broker_order_id, masked)
+		VALUES ($1, $2, $3, NULLIF($4, ''), NULLIF($5, ''), $6, NULLIF($7, ''), NULLIF($8, ''), NULLIF($9, ''), $10, $11, $12, $13, $14, $15)`,
 		id, seq, string(f.Kind), string(f.Fief), string(f.Intent), string(f.Ref), f.Instrument.ISIN.String(), f.Instrument.Symbol,
-		f.Currency.String(), n[0], n[1], f.Since, f.Confirmed, string(f.Order))
+		f.Currency.String(), n[0], n[1], f.Since, f.Confirmed, string(f.Order), f.Masked)
 	if err != nil {
 		return fmt.Errorf("adding a difference: %w", err)
 	}
@@ -95,7 +95,7 @@ func (s *Store) comparison(ctx context.Context, account ledger.AccountID, comple
 	}
 	rows, err := s.db.Query(ctx, `
 		SELECT kind, COALESCE(fief_id, ''), COALESCE(intent_id, ''), client_ref, COALESCE(isin, ''), COALESCE(symbol, ''), COALESCE(currency, ''),
-			ledger_has::text, broker_has::text, since, confirmed, broker_order_id
+			ledger_has::text, broker_has::text, since, confirmed, broker_order_id, masked
 		FROM execution.difference WHERE reconciliation_id = $1 ORDER BY seq`, c.ID)
 	if err != nil {
 		return app.Comparison{}, fmt.Errorf("reading the differences: %w", err)
@@ -112,7 +112,7 @@ func scanFinding(row pgx.CollectableRow) (execution.Finding, error) {
 		f                              execution.Finding
 		isin, currency, booked, broker string
 	)
-	err := row.Scan(&f.Kind, &f.Fief, &f.Intent, &f.Ref, &isin, &f.Instrument.Symbol, &currency, &booked, &broker, &f.Since, &f.Confirmed, &f.Order)
+	err := row.Scan(&f.Kind, &f.Fief, &f.Intent, &f.Ref, &isin, &f.Instrument.Symbol, &currency, &booked, &broker, &f.Since, &f.Confirmed, &f.Order, &f.Masked)
 	if err != nil {
 		return execution.Finding{}, fmt.Errorf("scanning a difference: %w", err)
 	}

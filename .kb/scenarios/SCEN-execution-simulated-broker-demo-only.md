@@ -8,6 +8,6 @@ origin:
 id: SCEN-execution-simulated-broker-demo-only
 type: scenario
 ---
-Given an account with a waiting order, when the demo's marker is deleted or its table dropped and each call is made, then each fails, none as a rejection, and the records stay as they were. Given a database that never had the marker, when the simulated broker's schema is migrated, then it fails and there is no schema.
+Given an account with a waiting order, when the demo's marker is deleted or its table dropped and each call is made, then each fails, none as a rejection, and the records stay as they were. Given a database that never had the marker, when the simulated broker's schema is migrated, then it fails and there is no schema. Given a demo loaded with another seed than the one the broker's prices are made with, then each call fails and none as a rejection, until the seed is that one again. Given an account that is being changed, when the marker is removed meanwhile, then the removal waits.
 
 Amounts and instruments are synthetic.

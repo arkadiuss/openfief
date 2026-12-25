@@ -64,7 +64,7 @@ func Migrate(ctx context.Context, pool *pgxpool.Pool) error {
 // migrateTx applies the migrations among all that tx's database has not
 // applied, holding the migration lock until tx ends.
 func migrateTx(ctx context.Context, tx pgx.Tx, all []migration) error {
-	if err := onDemo(ctx, tx); err != nil {
+	if _, err := onDemo(ctx, tx); err != nil {
 		return err
 	}
 	if _, err := tx.Exec(ctx, "SELECT pg_advisory_xact_lock($1)", migrationLock); err != nil {

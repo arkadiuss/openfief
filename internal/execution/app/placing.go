@@ -337,7 +337,7 @@ var errAnswered = errors.New("the attempt was answered")
 // giveUp releases a routed intent whose order can't be placed, since another's has
 // its reference: it ends as one the broker rejected.
 func (g *Gateway) giveUp(ctx context.Context, id execution.IntentID) error {
-	if _, err := g.ledger.BrokerReject(ctx, id); err != nil {
+	if _, err := g.ledger.endRejected(ctx, id, fiefsapp.PartyCore); err != nil {
 		return fmt.Errorf("%w: %w", ErrReferenceTaken, err)
 	}
 	return nil
@@ -484,7 +484,7 @@ func (g *Gateway) expired(ctx context.Context, p *Placed) (bool, error) {
 // releases the intent.
 func (g *Gateway) expire(ctx context.Context, a *attempt) error {
 	if a.Attempt == 1 {
-		_, err := g.withdrawFirst(ctx, &a.intent, a.Ref, a.Account, execution.EventExpire)
+		_, err := g.withdrawFirst(ctx, &a.intent, a.Ref, a.Account, asked{event: execution.EventExpire})
 		return err
 	}
 	was, err := g.store.Placement(ctx, a.Intent)
@@ -494,8 +494,8 @@ func (g *Gateway) expire(ctx context.Context, a *attempt) error {
 	if was.Attempt != a.Attempt-1 || was.State != PlacementSending {
 		return nil
 	}
-	if err := g.store.Request(ctx, was.order(), execution.EventExpire, a.Began); err != nil {
-		return fmt.Errorf("asking for the cancel: %w", err)
+	if err := g.ask(ctx, was.order(), asked{event: execution.EventExpire}, a.Began); err != nil {
+		return err
 	}
 	return g.answered(ctx, &was, PlacementWithdrawn, notSent(was.Ref, &a.intent))
 }
@@ -517,15 +517,22 @@ func (g *Gateway) beginNext(ctx context.Context, a *attempt) (bool, error) {
 	if err != nil || (waits && was.idle()) {
 		return false, err
 	}
-	ends := a.Deadline
-	if waits {
-		ends = a.Began
-	}
-	mine, err := g.store.Retry(ctx, &was, ends, a.Began)
+	mine, err := g.store.Retry(ctx, &was, a.ends(waits), a.Began)
 	if err != nil {
 		return false, fmt.Errorf("taking the attempt over: %w", err)
 	}
-	return mine && !waits, nil
+	if !mine || waits {
+		return false, nil
+	}
+	return true, g.sending(ctx, a)
+}
+
+// ends returns when the attempt is over: at once when it only waits, as it makes no call.
+func (a *attempt) ends(waits bool) time.Time {
+	if waits {
+		return a.Began
+	}
+	return a.Deadline
 }
 
 // waits says whether the attempt a after was has to wait: it is held, and nothing ends the
@@ -563,7 +570,10 @@ func (g *Gateway) beginFirst(ctx context.Context, a *attempt) (bool, error) {
 	if err != nil {
 		return false, fmt.Errorf("storing the attempt: %w", err)
 	}
-	return mine, nil
+	if !mine {
+		return false, nil
+	}
+	return true, g.sending(ctx, a)
 }
 
 // held returns why the intent's order has to wait, nil when it doesn't, but for the audit
@@ -626,10 +636,10 @@ func (g *Gateway) auditLog(ctx context.Context) error {
 }
 
 // reported returns what a run says of an order that is held: nothing when only a
-// comparison is missing, which the run makes and reports on its own, or the intent is late,
-// which ends it.
+// comparison is missing, which the run makes and reports on its own, or the settings
+// conflict, which Serve reports once, or the intent is late, which ends it.
 func reported(held error) error {
-	if errors.Is(held, ErrNotReconciled) || errors.Is(held, errLate) {
+	if errors.Is(held, ErrNotReconciled) || errors.Is(held, ErrSettings) || errors.Is(held, errLate) {
 		return nil
 	}
 	return held

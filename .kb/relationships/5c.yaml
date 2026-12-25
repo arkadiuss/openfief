@@ -1399,6 +1399,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e65d7149184
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testcorruptrulesetisreplacedonanapproval
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:49:52.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86eec7f0e32a
   - type: implements
     from: SYM-m1-fiefs-postgres-listing-store-listed
     to: REQ-views-fief-damaged-hides-none
@@ -1413,6 +1420,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2cad6b4788be
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-decide-test-testrefofalwayspasses
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T19:03:50.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5c8082d6924
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-blame-test-testkillclearedsincestillrefusescalls
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:31:48.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38a325c5f71e
   - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-demopool
     to: TEST-core-simulated-broker
@@ -1469,6 +1490,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-207c8ae7b7e0
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-allowance-explainfees
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:39:02.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d9f7c40f343
+  - type: implements
+    from: SYM-gateway-execution-unbooked-allowance-explainfees
+    to: REQ-execution-stated-first
+    created_at: 2026-12-24T21:39:02.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-672e1d330225
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-ledgerfixture-keepssending
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T04:56:55.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6794e558c93
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-holdattempt
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T10:11:33.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-024ad25d8466
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-holdattempt
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T10:11:33.383Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ab1cfdb4ca3
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-grants-contract-test-notargets
     to: TEST-identity-sweep-without-schema
@@ -1483,3 +1539,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f272946ee156
+  - type: implements
+    from: SYM-views-pb-missing-prices-string
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:40:24.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ed7da4e9a23
+  - type: covered_by
+    from: SYM-views-pb-missing-prices-string
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:40:25.018Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93b409cec6a8
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-state-pass
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:13:08.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1aeea6a57f7a

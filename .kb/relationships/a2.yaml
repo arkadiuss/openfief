@@ -1301,6 +1301,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82d0ba77cd98
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-testfiefisjudgedbyitsruleset
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:49:23.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f727ff6e7a57
+  - type: executable_for
+    from: SYM-m1-execution-latestprice-test-at
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T15:54:01.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca69367bc8cd
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-rulespec
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T15:59:57.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87c99a630dd4
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-checkcap
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:49:45.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfb07e17719f
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-checkcap
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:49:45.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-164f57fa0b54
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-sayfailing
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:31:30.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7c28fd6c9b7
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayfailing
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:31:31.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75801835ecff
   - type: implements
     from: SYM-m1-execution-app-simbroker-book-book
     to: REQ-execution-simulated-broker
@@ -1399,3 +1448,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d769534989f
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-write
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:32:53.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b251088c6e16
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-write
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:32:53.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f10ee0c52da6
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-write
+    to: REQ-identity-audit-refused-entry
+    created_at: 2026-12-25T14:32:53.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7416a50c78f0
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-cash
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T00:58:05.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52ab4c018853
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-cash
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T00:58:05.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3cc50b3f67f
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-cash
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-25T00:58:05.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b8021fde843
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-cash
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T00:58:05.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b92055adbdf4
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-cash
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T00:58:05.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-440a166c61a7
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-new
+    to: REQ-execution-simulated-broker-demo-only
+    created_at: 2026-12-25T01:14:20.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-645b285cf923
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-new
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:14:20.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-211aaa3314e4

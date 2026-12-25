@@ -1176,12 +1176,47 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ae36d24250c9
   - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-params
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:01:23.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77744e8db3df
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-ruleset
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:02:27.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8928ca80a0b8
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-ruleset
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:02:28.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a88ff463d8e6
+  - type: executable_for
     from: SYM-rights-internal-identity-app-fiefs-test-fakefiefs-fiefsholding
     to: TEST-identity-fief-sight
     created_at: 2026-12-24T19:08:28.556Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a431f26ac551
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-decide-test-testwaketransitions
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T16:11:14.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3abc4f0ec0af
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testagentwakesonitsschedule
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:16:55.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae279716dbf6
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-modechangeof
     to: TEST-core-fief-approvals-mapping
@@ -1210,6 +1245,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b3a3058ec162
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-add
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:22:13.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b783dfd6a87d
+  - type: specified_by
+    from: REQ-valuation-price-volume
+    to: SCEN-valuation-price-volume
+    created_at: 2026-12-24T18:26:46.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42ac51ef24d6
+  - type: constrains
+    from: REQ-valuation-price-volume
+    to: FACT-SUBJECT-VALUATION-PRICE-VOLUME
+    created_at: 2026-12-24T18:26:46.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a28789863e9
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-take
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:28:00.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89273ffd4951
   - type: executable_for
     from: SYM-m1-views-ui-fiefs-test-testthehistoryswordsforachangeofstate
     to: TEST-ui-fiefs
@@ -1259,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1399876e56ee
+  - type: verified_by
+    from: SCEN-attention-difference-left
+    to: TEST-core-fief-attention
+    created_at: 2026-12-25T09:18:43.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-008779b57262

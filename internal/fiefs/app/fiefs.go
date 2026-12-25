@@ -51,6 +51,19 @@ type Proposal struct {
 	// It never changes after that (D-285), so a caller passes on no agent's choice: with
 	// none here the owner names it at the approval.
 	Account ledger.AccountID
+	// Session is the owner's session when they propose it, for the audit entry. Without
+	// one it is the agent's proposal, and the entry names the agent: a caller that acts for
+	// the owner always gives it.
+	Session OwnerSessionID
+}
+
+// proposer returns who made a change of a proposal in the owner's session: nobody else, or
+// without a session the fief's agent.
+func proposer(session OwnerSessionID) Party {
+	if session == "" {
+		return PartyAgent
+	}
+	return PartyCore
 }
 
 // Propose stores a proposed fief. It counts against no sleeve until the owner
@@ -85,7 +98,7 @@ func (s *Fiefs) Propose(ctx context.Context, p *Proposal) error {
 		if bad = s.store.Insert(ctx, r, at); bad != nil {
 			return fmt.Errorf("storing it: %w", bad)
 		}
-		return s.publish(ctx, &Event{Kind: "fief.propose", Fief: p.ID, At: at})
+		return s.publish(ctx, &Event{Kind: "fief.propose", Fief: p.ID, Thesis: p.Thesis, At: at, Session: p.Session, By: proposer(p.Session)})
 	})
 	if err != nil {
 		return fmt.Errorf("proposing a fief: %w", err)
@@ -173,31 +186,46 @@ func (s *Fiefs) ChangeLease(ctx context.Context, id fiefs.ID, l fiefs.Lease, by 
 	})
 }
 
-// Reject closes a proposed fief the owner rejected.
-func (s *Fiefs) Reject(ctx context.Context, id fiefs.ID) error {
-	return s.move(ctx, id, fiefs.EventReject, (*fiefs.Fief).Reject)
+// Reject closes a proposed fief the owner rejected, in the session ownerSession, whose ID
+// the caller authenticated. It fails with fiefs.ErrOwnerNeeded without.
+func (s *Fiefs) Reject(ctx context.Context, id fiefs.ID, ownerSession OwnerSessionID) error {
+	if _, err := ownerSession.Actor(); err != nil {
+		return fmt.Errorf("rejecting a fief: %w", err)
+	}
+	return s.move(ctx, id, &Event{Kind: "fief." + string(fiefs.EventReject), Session: ownerSession}, fiefs.EventReject, (*fiefs.Fief).Reject)
 }
 
-// Withdraw closes a proposed fief its proposer withdrew.
-func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID) error {
-	return s.move(ctx, id, fiefs.EventWithdraw, (*fiefs.Fief).Withdraw)
+// Withdraw closes a proposed fief its proposer withdrew: the owner in the session
+// ownerSession, or with none its agent. The audit entry names whichever it is, so a caller
+// that acts for the owner always gives their session.
+func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID, ownerSession OwnerSessionID) error {
+	return s.move(ctx, id, &Event{Kind: "fief." + string(fiefs.EventWithdraw), Session: ownerSession, By: proposer(ownerSession)}, fiefs.EventWithdraw, (*fiefs.Fief).Withdraw)
 }
 
-// Activate opens an approved fief's lease. It fails with ErrKilled while a
-// kill stands over the fief, and with ErrAgentsOff while agents are off (D-212).
+// Activate opens an approved fief's lease. It fails with ErrNoRuleSet unless the
+// fief's approval gave it a rule set (ApproveWithRules), since its scope is set by then
+// (D-239), with ErrKilled while a kill stands over the fief, and with ErrAgentsOff
+// while agents are off (D-212).
 func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
+	e := &Event{Kind: "fief." + string(fiefs.EventActivate)}
 	return s.inTx(ctx, fiefs.EventActivate, func(ctx context.Context) error {
 		if err := s.mayActivate(ctx); err != nil {
 			return err
 		}
-		return s.move(ctx, id, fiefs.EventActivate, (*fiefs.Fief).Activate)
+		return s.apply(ctx, id, e, nil, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+			next, err := r.Fief.Activate()
+			if err != nil {
+				return fiefs.Fief{}, nil, err //nolint:wrapcheck // the caller says which change failed
+			}
+			return next, nil, s.hasApprovedRules(ctx, id)
+		})
 	})
 }
 
 // Expire closes an approved fief that was not activated in time, which gives
 // its lease back to the sleeve.
 func (s *Fiefs) Expire(ctx context.Context, id fiefs.ID) error {
-	return s.move(ctx, id, fiefs.EventExpire, (*fiefs.Fief).Expire)
+	return s.move(ctx, id, &Event{Kind: "fief." + string(fiefs.EventExpire)}, fiefs.EventExpire, (*fiefs.Fief).Expire)
 }
 
 // VoidApprovals takes the approvals of the fiefs back when the passkey that signed
@@ -328,9 +356,8 @@ func (s *Fiefs) noneKept(ctx context.Context, id fiefs.ID) error {
 	return nil
 }
 
-// move applies change, which needs no approval and no cash.
-func (s *Fiefs) move(ctx context.Context, id fiefs.ID, event fiefs.Event, change func(*fiefs.Fief) (fiefs.Fief, error)) error {
-	e := &Event{Kind: "fief." + string(event)}
+// move applies change, which needs no approval and no cash, and announces it as e.
+func (s *Fiefs) move(ctx context.Context, id fiefs.ID, e *Event, event fiefs.Event, change func(*fiefs.Fief) (fiefs.Fief, error)) error {
 	return s.inTx(ctx, event, func(ctx context.Context) error {
 		return s.apply(ctx, id, e, nil, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 			next, err := change(&r.Fief)
@@ -551,8 +578,17 @@ func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, c
 	if err = s.store.Save(ctx, &Change{Was: &r, Next: next, Lots: r.Lots, Decision: d, Value: value, At: at}); err != nil {
 		return fmt.Errorf("storing the fief: %w", err)
 	}
-	e.Fief, e.At = id, at
+	e.Fief, e.At, e.Thesis, e.ThesisVersion = id, at, r.Thesis, approvedVersion(&r, d)
 	return s.publish(ctx, e)
+}
+
+// approvedVersion returns the number of the thesis version the fief of r is approved with
+// once d is made, or 0 when it isn't.
+func approvedVersion(r *Record, d *Decision) int {
+	if d != nil && d.Event == fiefs.EventApprove {
+		return d.Thesis.Number
+	}
+	return r.ThesisVersion.Number
 }
 
 // publish puts e in the outbox.

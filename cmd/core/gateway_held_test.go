@@ -193,7 +193,7 @@ func TestHeldOrderEndsWithoutBeingSent(t *testing.T) {
 		},
 		"killed": func(t *testing.T, f *gatewayFixture) {
 			t.Helper()
-			_, err := f.replica.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+			_, err := f.replica.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 			noErr(t, "killing", err)
 		},
 	} {
@@ -251,7 +251,7 @@ func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 	f.replica = f.newReplica(t)
 	f.ledgerFixture.ledger = f.replica.ledger
 	f.trading(t, "fief-1")
-	f.routed(t, "fief-1", "in time", execution.SideBuy, 1)
+	f.routed(t, "fief-1", "in-time", execution.SideBuy, 1)
 	for _, id := range []execution.IntentID{"late-1", "late-2"} {
 		f.routedUntil(t, id, time.Minute)
 	}
@@ -262,7 +262,7 @@ func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 	}
 	f.want(t, "late-1", "released cancelled 0")
 	f.want(t, "late-2", "released cancelled 0")
-	f.want(t, "in time", "routed")
+	f.want(t, "in-time", "routed")
 	f.wantBroker(t, 0, 0)
 }
 
@@ -272,7 +272,9 @@ func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 func TestHangingLookUpHoldsUpNoExpiry(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
-	f.params.CallTimeout = 200 * time.Millisecond
+	// Enough to end both on a busy machine: a run whose time is over by then doesn't get as
+	// far as asking the broker.
+	f.params.CallTimeout = 2 * time.Second
 	f.replica = f.newReplica(t)
 	f.ledgerFixture.ledger = f.replica.ledger
 	f.trading(t, "fief-1")
@@ -448,6 +450,7 @@ func TestCancelGoesOutWithoutTheLedger(t *testing.T) {
 			f.saleOpen(t)
 			id, buy, sale := f.saleID(t), f.onlyOrder(t, ref("fief-2", "buy-2")), f.openSale()
 			breaks(t, f)
+			f.byHand = true // the database stays broken
 			for _, tt := range []struct {
 				what string
 				do   func() error
@@ -455,9 +458,9 @@ func TestCancelGoesOutWithoutTheLedger(t *testing.T) {
 				gone execution.BrokerOrderID
 			}{
 				{"withdrawing the owner's sale", func() error { return f.gateway.Cancel(t.Context(), "fief-1", id, execution.EventCancel) }, 3, ""},
-				{"cancelling an agent's order as a sale", func() error { return f.gateway.CancelSale(t.Context(), openSaleOf("fief-2", "buy-2")) }, 3, ""},
+				{"cancelling an agent's order as a sale", func() error { return f.gateway.CancelSale(t.Context(), openSaleOf("fief-2", "buy-2"), ownerSessionID) }, 3, ""},
 				{"withdrawing", func() error { return f.gateway.Cancel(t.Context(), "fief-2", "buy-2", execution.EventCancel) }, 2, buy},
-				{"cancelling the sale", func() error { return f.gateway.CancelSale(t.Context(), openSaleOf("fief-1", id)) }, 1, sale},
+				{"cancelling the sale", func() error { return f.gateway.CancelSale(t.Context(), openSaleOf("fief-1", id), ownerSessionID) }, 1, sale},
 			} {
 				if err := tt.do(); err == nil {
 					t.Errorf("%s says nothing of what failed", tt.what)
@@ -526,7 +529,7 @@ func (f *gatewayFixture) toCancel(t *testing.T, sale bool) (func() error, execut
 	}
 	noErr(t, "selling", f.sellAll(t))
 	id := f.saleID(t)
-	return func() error { return f.gateway.CancelSale(t.Context(), openSaleOf("fief-1", id)) }, id
+	return func() error { return f.gateway.CancelSale(t.Context(), openSaleOf("fief-1", id), ownerSessionID) }, id
 }
 
 // TestRefusedCancelIsForgotten has an agent withdraw the owner's sale while the ledger

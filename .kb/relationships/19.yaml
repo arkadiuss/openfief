@@ -1350,6 +1350,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fa799eadeda
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-ruleset-store-ruleset
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:59:05.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d23b0b84df8
+  - type: implements
+    from: SYM-m1-fiefs-postgres-ruleset-store-ruleset
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:59:05.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d38594dc554
   - type: implements
     from: SYM-m1-views-fief-fief
     to: REQ-views-fief-page-whole-budget
@@ -1399,6 +1413,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-298c50837035
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:47:51.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4768b50a9ee2
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-schedule
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:51.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-747969363c33
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakelimits
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:13:35.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba7eb5e6c276
+  - type: implements
+    from: SYM-m1-orchestration-app-needsowner-wakes-unreached
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:37:29.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3756ad2f0d5f
+  - type: covered_by
+    from: SYM-m1-orchestration-app-needsowner-wakes-unreached
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:37:30.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-977da6e820ea
   - type: executable_for
     from: SYM-gateway-execution-account-test-testshareof
     to: TEST-execution-compare-account
@@ -1413,3 +1462,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51118afbd768
+  - type: executable_for
+    from: SYM-mp-test-views-api-testmissingpriceskindsmatch
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T06:16:58.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1c8cc440ac9
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractoneday
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:10:07.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d8d2da1390c
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-book-test-smallorder
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T01:15:36.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ac48d024399
+  - type: covered_by
+    from: SYM-gateway-execution-app-fiefrules-marketdata-symbols
+    to: TEST-execution-market-data
+    created_at: 2026-12-25T19:18:37.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bc29595c18a
+  - type: implements
+    from: SYM-gateway-execution-app-fiefrules-marketdata-symbols
+    to: REQ-execution-instrument-named-as-known
+    created_at: 2026-12-25T19:18:37.718Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c2bd4a1fbdb

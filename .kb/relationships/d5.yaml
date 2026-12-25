@@ -1154,6 +1154,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61e19646071c
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-ruleset-store-rulesetversion
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:59:20.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93c5a2bdac41
+  - type: implements
+    from: SYM-m1-fiefs-postgres-ruleset-store-rulesetversion
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:59:20.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f665586b70b4
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-worth-valuation-unexported
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:52:53.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76c7062006cc
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-worth-valuation-unexported
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:52:53.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f918d85c30c5
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-testnobodywaitsforever
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:29:34.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d0a3618687f
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getsuspension
     to: REQ-views-fief-page-whole-budget
@@ -1217,6 +1252,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07fbf26b390b
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-failingagents
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:32:30.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b36c6d508f8
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-failingagents
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:32:30.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74e7abfb24e7
   - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-overstores
     to: TEST-core-simulated-broker
@@ -1273,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-adc34d43f08d
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingdays-test-tradesswept-sweep
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:23:35.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b39464d2669
+  - type: specified_by
+    from: REQ-orchestration-activation
+    to: SCEN-orchestration-activation
+    created_at: 2026-12-25T11:52:48.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b607bbb18d1b

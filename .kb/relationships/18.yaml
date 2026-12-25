@@ -1616,6 +1616,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90e63e5ffc9b
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefprices-test-testconnectorprices
+    to: TEST-core-connector-prices
+    created_at: 2026-12-24T15:47:55.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4fc61909958
+  - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-testmarketdataneverguesses
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:51:50.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-078f9888a48b
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testintentsfrombeforeattemptscount
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:50:07.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0763d4ef1a59
   - type: implements
     from: SYM-m1-views-ui-fiefwords-termswords
     to: REQ-ui-fief-pages-read-only
@@ -1658,6 +1679,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3bb095c3dd8a
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-wakesfixture-recorded
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:07:29.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14c511e30f20
   - type: covered_by
     from: SYM-approval-views-ui-approvalview-fieldsreadwhole
     to: TEST-ui-approvals
@@ -1679,6 +1707,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a066a925d2c5
+  - type: executable_for
+    from: SYM-gateway-valuation-postgres-changed-test-testjobthatwaitslongisstuck
+    to: TEST-valuation-postgres-jobs-failed
+    created_at: 2026-12-25T14:31:28.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f47733dffc61
   - type: covered_by
     from: SYM-rights-cmd-core-grants-sweepgone
     to: TEST-core-deleted-sleeve-grant
@@ -1693,3 +1728,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b5d15c7a643
+  - type: executable_for
+    from: SYM-mp-test-ingest-rpc-missing
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:13:45.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c9c0e11eba4

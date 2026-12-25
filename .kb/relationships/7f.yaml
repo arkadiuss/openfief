@@ -1119,6 +1119,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70b2181fe8a5
+  - type: covered_by
+    from: SYM-m1-execution-scope-scopeexpiry
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:57:12.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bfd423977aa
+  - type: implements
+    from: SYM-m1-execution-scope-scopeexpiry
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T15:57:13.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-032cd7677fc6
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-testrulesetcanonical
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:00:43.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4184341b83dc
   - type: executable_for
     from: SYM-m1-views-app-fiefview-fiefview-test-records-any
     to: TEST-views-fief-use-cases
@@ -1154,6 +1175,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a48a45aa54bd
+  - type: implements
+    from: SYM-orch-internal-orchestration-event-eventkind-wakes
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:48:20.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2661934cdba
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-event-eventkind-wakes
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:48:20.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df41fb9bf1f4
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-misreported
     to: TEST-core-gateway-kept-fills
@@ -1161,6 +1196,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8b74921a196
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-onecause
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:42:48.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab24d4971a48
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-hold
     to: TEST-core-fief-approvals
@@ -1182,6 +1224,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ed3b2a687620
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-newgateway
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:27:35.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8fcd5c64984
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-newgateway
+    to: REQ-execution-settings-conflict-stops-new-orders
+    created_at: 2026-12-25T02:27:35.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae21294bdc30
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-newgateway
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:28:17.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3d16fd4ad58
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-newgateway
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:28:17.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e72f07c53a50
+  - type: specified_by
+    from: REQ-execution-held-instrument-sold-by-its-name
+    to: SCEN-execution-held-instrument-sold
+    created_at: 2026-12-25T17:00:31.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a346d16d18a7
   - type: executable_for
     from: SYM-rights-cmd-core-grants-test-testadeletedsleevesgrantstaysended
     to: TEST-core-deleted-sleeve-grant
@@ -1196,3 +1273,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f92398ce546b
+  - type: specified_by
+    from: REQ-fiefs-value
+    to: SCEN-fiefs-value
+    created_at: 2026-12-25T01:45:44.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13581c1fd4ad
+  - type: verified_by
+    from: REQ-fiefs-value
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:45:44.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98b982fd9be4
+  - type: constrains
+    from: REQ-fiefs-value
+    to: FACT-SUBJECT-FIEFS-VALUE
+    created_at: 2026-12-25T01:45:44.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c99a5b1b717e
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-wantwholecancel
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:09:22.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ee33de5af7d
+  - type: implements
+    from: SYM-m1-orchestration-app-wakes-wakes-unplanned
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T09:30:46.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9c369958233
+  - type: covered_by
+    from: SYM-m1-orchestration-app-wakes-wakes-unplanned
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T09:30:46.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4c0efe402d0
+  - type: implements
+    from: SYM-orch-internal-orchestration-event-eventkind-wakes
+    to: REQ-orchestration-activation
+    created_at: 2026-12-25T11:56:49.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7005952c4488
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-event-eventkind-wakes
+    to: TEST-core-wakes-activation
+    created_at: 2026-12-25T11:56:49.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f930fb5a7f5

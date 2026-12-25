@@ -392,11 +392,10 @@ func (s *Store) Booked(ctx context.Context, r *app.Received, outcome app.EventOu
 }
 
 // Request stores that the order is to be cancelled, unless it is there.
-func (s *Store) Request(ctx context.Context, o app.OrderKey, event execution.Event, at time.Time) error {
-	_, err := s.changed(ctx, "asking for the cancel", `
+func (s *Store) Request(ctx context.Context, o app.OrderKey, event execution.Event, at time.Time) (bool, error) {
+	return s.changed(ctx, "asking for the cancel", `
 		INSERT INTO execution.cancel_request (account_id, client_ref, event, requested_at) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING`,
 		string(o.Account), string(o.Ref), string(event), at)
-	return err
 }
 
 // Requested returns the event the order's cancel was asked on.

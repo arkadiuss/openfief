@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Only the handler of the plugin port is wrapped, to serve the owner's fief pages. The River client, its workers and the revaluation jobs are as they were. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the merge only adds the writer of the outbox's audit entries to the returned core; revaluations still run through River's client and workers. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:82e5acfcea9f57556a77217d58d937b66b591d5842e970064e2fc1330fa6d98a",
-  "startLine": 194,
-  "endLine": 256,
-  "recordedAt": "2026-12-25T00:19:45.643Z"
+  "codeHash": "sha256:f6ed2002071d7bd3572c26fac2b6d753650eb67d9cb27736d5c89dc12a0c2599",
+  "startLine": 196,
+  "endLine": 258,
+  "recordedAt": "2026-12-25T20:14:47.273Z"
 }

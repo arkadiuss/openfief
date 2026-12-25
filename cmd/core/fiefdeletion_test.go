@@ -36,7 +36,7 @@ func TestAnAccountAnApprovedFiefNamedStays(t *testing.T) {
 	_, err := f.fiefs.VoidApprovals(t.Context(), []fiefs.ID{"f1"})
 	noErr(t, "voiding", err)
 	stays("proposed again")
-	noErr(t, "rejecting", f.fiefs.Reject(t.Context(), "f1"))
+	noErr(t, "rejecting", f.fiefs.Reject(t.Context(), "f1", ownerSessionID))
 	stays("over")
 	noErr(t, "deleting another account", remove("account-2"))
 	broken, stop := context.WithCancel(t.Context())

@@ -1161,20 +1161,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ee89dde277d
-  - type: implements
-    from: SYM-s9b-status-store-jobs-failed-at-least
-    to: REQ-attention-audit-log-behind
-    created_at: 2026-11-14T06:56:57.424Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ed6fe8d11483
-  - type: covered_by
-    from: SYM-s9b-status-store-jobs-failed-at-least
-    to: TEST-valuation-postgres-jobs-failed
-    created_at: 2026-11-14T06:56:57.468Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d75d26e29279
   - type: executable_for
     from: SYM-askbench-errors-test-status-labels
     to: TEST-askbench-errors
@@ -1477,6 +1463,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-14a2afe27796
   - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-listing
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T19:57:43.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-959a5119e2f5
+  - type: executable_for
     from: SYM-m1-views-app-fiefview-fiefview-test-records-fief
     to: TEST-views-fief-use-cases
     created_at: 2026-12-24T20:29:11.452Z
@@ -1616,6 +1609,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7d59bf7b4a1
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-suspendedfiefs
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:32:14.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e747475ff54
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-suspendedfiefs
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:32:14.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3ddd294a13c
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-eventssetaside
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:30:49.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ba71a17853b
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-eventssetaside
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:30:49.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f1cb3e827f2
   - type: executable_for
     from: SYM-approval-views-ui-fiefapprovals-test-signednewfief
     to: TEST-ui-fief-approvals
@@ -1637,6 +1658,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df55350ab708
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaysettings-gatewayparams-fit
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:26:45.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f80528b9825
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaysettings-gatewayparams-fit
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-25T02:26:45.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5155007e3d57
+  - type: verified_by
+    from: SCEN-execution-instrument-named-as-known
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T17:00:21.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29fac43dc50d
+  - type: verified_by
+    from: SCEN-execution-instrument-named-as-known
+    to: TEST-execution-intent
+    created_at: 2026-12-25T17:00:21.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40480ff6c6e6
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaysettings-gatewayparams-fit
+    to: REQ-execution-lag-of-zero
+    created_at: 2026-12-25T17:04:15.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f59019fba20
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-newdrawdowns
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:58:33.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-316e36be407a
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-newdrawdowns
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:58:33.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a63e3f21a77
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-closes
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:27:52.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-362c82340deb
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-crossing
     to: TEST-identity-reconcile-at-once
@@ -1658,3 +1735,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e22de49c409
+  - type: verified_by
+    from: SCEN-execution-instrument-named-as-known
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-25T19:14:24.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13443be4df5d

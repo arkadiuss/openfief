@@ -251,6 +251,9 @@ func queueHistory(b *pgx.Batch, c *app.Change) error {
 	if err := queueFlows(b, c); err != nil {
 		return err
 	}
+	if err := queueBook(b, c); err != nil {
+		return err
+	}
 	return queueDecision(b, c)
 }
 

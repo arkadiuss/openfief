@@ -150,7 +150,7 @@ func (g *Gateway) bookDirect(ctx context.Context, account ledger.AccountID, e *B
 	if !booked {
 		return false, nil
 	}
-	return true, g.publish(ctx, &fiefsapp.Event{Kind: "direct_trade.booked", Fill: e.Fill.ID, At: at})
+	return true, g.publish(ctx, &fiefsapp.Event{Kind: "direct_trade.booked", Account: account, Fill: e.Fill.ID, By: fiefsapp.PartyBroker, At: at})
 }
 
 // keepUnreadable stores an event that can't be booked, and announces it once.
@@ -163,7 +163,7 @@ func (g *Gateway) keepUnreadable(ctx context.Context, account ledger.AccountID, 
 	if !first {
 		return nil
 	}
-	out := &fiefsapp.Event{Kind: "broker_event.unreadable", At: at}
+	out := &fiefsapp.Event{Kind: "broker_event.unreadable", Account: account, By: fiefsapp.PartyBroker, At: at}
 	p, err := g.store.PlacementOf(ctx, execution.ClientRef(u.Ref))
 	if err != nil && !errors.Is(err, ErrNoPlacement) {
 		return fmt.Errorf("reading the placement: %w", err)
@@ -369,7 +369,7 @@ func (g *Gateway) follow(ctx context.Context, r *Received, outcome EventOutcome)
 		failed = g.settle(ctx, r.Intent)
 	}
 	if outcome == OutcomeRefused && r.Kind == EventAccepted {
-		failed = errors.Join(failed, g.stopAll(ctx, []OrderKey{{Account: r.Account, Ref: r.Ref}}, execution.EventKill))
+		failed = errors.Join(failed, g.stopAll(ctx, []OrderKey{{Account: r.Account, Ref: r.Ref}}, stopped()))
 	}
 	return failed
 }
@@ -382,7 +382,7 @@ func (g *Gateway) finish(ctx context.Context, r *Received, outcome EventOutcome)
 		if err != nil || !first || outcome != OutcomeRefused {
 			return err //nolint:wrapcheck // wrapped below
 		}
-		e := &fiefsapp.Event{Kind: "broker_event.refused", Intent: string(r.Intent), At: at}
+		e := &fiefsapp.Event{Kind: "broker_event.refused", Intent: string(r.Intent), Account: r.Account, By: fiefsapp.PartyBroker, At: at}
 		if r.Intent != "" {
 			if e.Fief, err = g.intents.Fief(ctx, r.Intent); err != nil {
 				return fmt.Errorf("finding the intent: %w", err)
@@ -568,7 +568,7 @@ func (g *Gateway) cancelled(ctx context.Context, r *Received) (EventOutcome, err
 		}
 	}
 	did, err := g.ledger.ConfirmCancel(ctx, r.Intent, &Cancellation{
-		Event:        event,
+		Event: event, By: r.cancelledBy(),
 		Confirmation: execution.Confirmation{Filled: r.Filled, Reference: r.Reference, At: r.At, Received: r.Received},
 	})
 	if err != nil {
@@ -578,6 +578,15 @@ func (g *Gateway) cancelled(ctx context.Context, r *Received) (EventOutcome, err
 		return OutcomeRepeated, nil
 	}
 	return OutcomeBooked, nil
+}
+
+// cancelledBy returns whose word the end of the order is: the broker's, or the core's where
+// it never sent the order or the owner settled it.
+func (r *Received) cancelledBy() fiefsapp.Party {
+	if r.Kind == eventNotSent || r.Reference == ownersWord {
+		return fiefsapp.PartyCore
+	}
+	return fiefsapp.PartyBroker
 }
 
 // acceptFirst records the order of a cancel whose acceptance hasn't come. It

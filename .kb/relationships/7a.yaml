@@ -1385,6 +1385,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e71dff4d4b88
+  - type: covered_by
+    from: SYM-m1-fiefs-app-rulesets-fiefs-addruleset
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:58:21.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ec8ebe0691f
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-fiefs-addruleset
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:58:21.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d694108d7be9
   - type: implements
     from: SYM-m1-cmd-core-fiefpages-fiefpages-any
     to: REQ-views-fief-page-whole-budget
@@ -1483,6 +1497,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9a2659b6827
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-authority
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:50:37.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34b0482821cd
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-authority
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:50:37.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3f960620d61
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-same
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:56:08.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c99b251bb02
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-same
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:56:08.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92327b162432
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-owner-wakes-setschedule
+    to: REQ-orchestration-owner-settings
+    created_at: 2026-12-24T15:56:40.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd2752e2b810
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-owner-wakes-setschedule
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:56:40.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6e41e08a777
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-record
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:59:04.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3ef8d6d8663
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-record
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:59:04.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f08be7cbef78
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-forget
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-25T01:14:15.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c25525ecb7f4
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-contractdirect
     to: TEST-execution-simulated-broker-contract
@@ -1567,6 +1644,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84d799c01705
+  - type: specified_by
+    from: REQ-execution-stored-closes
+    to: SCEN-execution-stored-closes
+    created_at: 2026-12-25T01:46:14.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22effba8120a
+  - type: verified_by
+    from: REQ-execution-stored-closes
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:46:14.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e907b794b550
+  - type: constrains
+    from: REQ-execution-stored-closes
+    to: FACT-SUBJECT-EXECUTION-STORED-CLOSES
+    created_at: 2026-12-25T01:46:14.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23d7da190ad0
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-looks
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:58:05.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-703a4b16387f
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-looks
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:58:05.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d239333f04a5
   - type: implements
     from: SYM-m1-fiefs-postgres-listing-store-any
     to: REQ-ui-fiefs-under-accounts
@@ -1588,3 +1700,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4084d42f2122
+  - type: covered_by
+    from: SYM-m1-execution-postgres-attempts-door
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:01:53.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-100a3b662574
+  - type: implements
+    from: SYM-m1-execution-postgres-attempts-door
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T06:01:53.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a90b712b572f
+  - type: implements
+    from: SYM-m1-execution-postgres-attempts-door
+    to: REQ-decision-d250-3-refused-submission-is-not-recorded
+    created_at: 2026-12-25T09:08:35.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9420ac1e5a69

@@ -1246,6 +1246,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-98ff7cc7e568
   - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-testdefaultschedulefollowsthehorizon
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:09:03.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a96fcfd9cdb5
+  - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-contractweekend
     to: TEST-execution-simulated-broker-contract
     created_at: 2026-12-24T17:00:09.757Z
@@ -1386,6 +1393,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-98fd3ddcdbb1
   - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-suspendedfiefs
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:43:58.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0fd3af21b1b
+  - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld
     to: TEST-core-fief-approvals
     created_at: 2026-12-24T14:52:47.886Z
@@ -1413,3 +1427,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d178d5a37c3d
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-attempted
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:00:46.326Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a55bb2c63deb
+  - type: implements
+    from: SYM-m1-execution-app-ports-attempted
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T06:00:46.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-049412f5ade8
+  - type: specified_by
+    from: REQ-demo-reset-empties-agent-trading
+    to: SCEN-demo-reset-empties-agent-trading
+    created_at: 2026-12-25T00:58:42.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f447a0efdf6

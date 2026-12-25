@@ -661,6 +661,10 @@ enum AuditActorKind {
   // A script token calling the MCP server (D-213); the actor's id is the
   // token's id, never its secret.
   AUDIT_ACTOR_KIND_SCRIPT_TOKEN = 8;
+  // An agent that was leased a fief; the actor's id is its instance's id.
+  AUDIT_ACTOR_KIND_AGENT = 9;
+  // The broker, by what it reported; the id is "broker".
+  AUDIT_ACTOR_KIND_BROKER = 10;
 }
 
 // AuditAction is what an audit entry records, a closed set: it carries no
@@ -827,6 +831,30 @@ enum AuditAction {
   AUDIT_ACTION_THESIS_GRANT_CREATED = 77;
   // Such a grant ended; the entry names its holder, then its target.
   AUDIT_ACTION_THESIS_GRANT_REVOKED = 78;
+  // An agent sent an intent and the rules decided on it (D-242, D-250): ok when
+  // they allowed it, refused with the rule that denied it. This and the other
+  // trading actions name their records by ID, never an amount.
+  AUDIT_ACTION_INTENT_SUBMITTED = 79;
+  // An intent came to another state, which the entry names.
+  AUDIT_ACTION_INTENT_CHANGED = 80;
+  // An intent's order was sent or came to another state, which the entry names.
+  AUDIT_ACTION_ORDER_CHANGED = 81;
+  // A fill booked to the fief of its order.
+  AUDIT_ACTION_FILL_BOOKED = 82;
+  // A fill its fief can't take, kept aside for the cause the entry names.
+  AUDIT_ACTION_FILL_KEPT = 83;
+  // A fill of an order the core didn't send, booked outside any fief.
+  AUDIT_ACTION_DIRECT_TRADE_BOOKED = 84;
+  // A fief's lifecycle, lease, mode or settings changed, as the entry names.
+  AUDIT_ACTION_FIEF_CHANGED = 85;
+  // A kill began to stand; the entry names its number and its scope.
+  AUDIT_ACTION_KILL_RECORDED = 86;
+  // The owner cleared a kill, with the approval the entry names.
+  AUDIT_ACTION_KILL_CLEARED = 87;
+  // A confirmed difference between the ledger and the broker.
+  AUDIT_ACTION_BROKER_DIFFERENCE = 88;
+  // A report of the broker's that couldn't be booked.
+  AUDIT_ACTION_BROKER_REPORT_KEPT = 89;
 }
 
 // AuditOutcome is how the recorded change ended.
@@ -904,6 +932,28 @@ enum AuditRefKind {
   AUDIT_REF_KIND_THESIS_VERSION = 43;
   // An approval request, and the approval it becomes (D-244).
   AUDIT_REF_KIND_APPROVAL = 44;
+  // A fief, by its id.
+  AUDIT_REF_KIND_FIEF = 45;
+  // An agent's instance, by its id.
+  AUDIT_REF_KIND_AGENT = 46;
+  // An intent, and the order it became, by its id.
+  AUDIT_REF_KIND_INTENT = 47;
+  // A fill, by its execution id at the broker.
+  AUDIT_REF_KIND_FILL = 48;
+  // A kill, by its number.
+  AUDIT_REF_KIND_KILL = 49;
+  // The version of the rules a decision was made with.
+  AUDIT_REF_KIND_POLICY_VERSION = 50;
+  // A rule that denied an intent, by its name.
+  AUDIT_REF_KIND_RULE = 51;
+  // A finding of a comparison with the broker, as "<comparison>/<finding>".
+  AUDIT_REF_KIND_RECONCILIATION = 52;
+  // What became of the record: a word of a closed set, such as "routed".
+  AUDIT_REF_KIND_CHANGE = 53;
+  // Why: a word of a closed set, such as "kill".
+  AUDIT_REF_KIND_CAUSE = 54;
+  // An order whose intent isn't known, by OpenFief's reference of it at the broker.
+  AUDIT_REF_KIND_ORDER = 55;
 }
 
 // AuditActor is who made the change.

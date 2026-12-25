@@ -99,9 +99,10 @@ func TestWaitingIntentsOfEveryFiefAreListed(t *testing.T) {
 	f.exec(t, "UPDATE execution.intent SET isin = '?'")
 	got, err := f.ledger.Waiting(t.Context())
 	noErr(t, "listing", err)
+	ends := time.Date(2036, time.January, 1, 0, 0, 0, 0, time.UTC)
 	want := []executionapp.Waiting{
-		{Intent: "awaiting", Fief: "fief-2", State: execution.StateAwaitingApproval, SubmittedAt: f.at},
-		{Intent: "reserved", Fief: "fief-1", State: execution.StateReserved, SubmittedAt: f.at, ExpiresAt: expires},
+		{Intent: "awaiting", Fief: "fief-2", Origin: execution.OriginAgent, State: execution.StateAwaitingApproval, SubmittedAt: f.at, ScopeEndsAt: ends},
+		{Intent: "reserved", Fief: "fief-1", Origin: execution.OriginAgent, State: execution.StateReserved, SubmittedAt: f.at, ExpiresAt: expires, ScopeEndsAt: ends},
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("the waiting intents (-want +got):\n%s", diff)
@@ -287,7 +288,7 @@ func TestDamagedIntentKeepsNoFiefFromBeingStopped(t *testing.T) {
 		},
 		"kill": func(t *testing.T, f *ledgerFixture, _ *execution.Order) (executionapp.Outcome, error) {
 			t.Helper()
-			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 			return out["fief-1"], err //nolint:wrapcheck // the test reads the ledger's own error
 		},
 		"a breaching fill": func(t *testing.T, f *ledgerFixture, o *execution.Order) (executionapp.Outcome, error) {

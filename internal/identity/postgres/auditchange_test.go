@@ -3,6 +3,7 @@ package postgres_test
 import (
 	"errors"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -14,7 +15,7 @@ import (
 )
 
 // TestAuditLogTakesEveryDomainAction checks that the database's closed set of
-// actions is the domain's (migrations 0014 to 0016): a row of every action
+// actions is the domain's (migrations 0014 to 0022): a row of every action
 // identity.AuditActions lists is accepted, and the operator is an actor with
 // its own ID and no other.
 func TestAuditLogTakesEveryDomainAction(t *testing.T) {
@@ -42,11 +43,44 @@ func TestAuditLogTakesEveryDomainAction(t *testing.T) {
 		{name: "a script token, by its ID", kind: "script_token", id: "0123456789abcdef"},
 		{name: "a script token with no ID", kind: "script_token", id: "", wantErr: true},
 		{name: "a script token as the core", kind: "script_token", id: "core", wantErr: true},
+		{name: "an agent, by its instance", kind: "agent", id: "Agent_1.b"},
+		{name: "an agent called as the core", kind: "agent", id: "core"},
+		{name: "an agent called as the broker", kind: "agent", id: "broker"},
+		{name: "an agent with no ID", kind: "agent", id: "", wantErr: true},
+		{name: "an agent whose ID is a text", kind: "agent", id: "an agent", wantErr: true},
+		{name: "the broker", kind: "broker", id: "broker"},
+		{name: "the broker as the core", kind: "broker", id: "core", wantErr: true},
+		{name: "the core as the broker", kind: "system", id: "broker", wantErr: true},
 	} {
 		_, err := pool.Exec(t.Context(), insert, tc.kind, tc.id, "plugin_installed", "ok")
 		if gotErr := err != nil; gotErr != tc.wantErr {
 			t.Errorf("%s: error = %v, want an error: %v", tc.name, err, tc.wantErr)
 		}
+	}
+}
+
+// TestAuditLogTakesEveryEntryTheDomainDoes writes the longest entry the domain builds: one
+// the log refused would wait in the outbox for ever.
+func TestAuditLogTakesEveryEntryTheDomainDoes(t *testing.T) {
+	t.Parallel()
+	store := postgres.New(newPool(t))
+	long := strings.Repeat("a", 128)
+	refs := []identity.Ref{
+		{Kind: identity.RefFief, ID: long}, {Kind: identity.RefIntent, ID: long}, {Kind: identity.RefPolicyVersion, ID: long}, {Kind: identity.RefChange, ID: "rejected"},
+	}
+	for len(refs) < 32 {
+		refs = append(refs, identity.Ref{Kind: identity.RefRule, ID: strings.Repeat("a", 32) + strings.Repeat("b", len(refs))})
+	}
+	at := time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)
+	e, err := identity.NewAuditEntry(at, identity.Actor{Kind: identity.ActorAgent, ID: long}, identity.ActionIntentSubmitted, identity.OutcomeRefused, refs...)
+	if err != nil {
+		t.Fatalf("the longest entry: %v", err)
+	}
+	if wrote, err := store.AppendAuditOnce(t.Context(), 1, &e); err != nil || !wrote {
+		t.Errorf("writing the longest entry: %v, %v", wrote, err)
+	}
+	if _, err := identity.NewAuditEntry(at, e.Actor, e.Action, e.Outcome, append(refs, identity.Ref{Kind: identity.RefRule, ID: "one-more"})...); !errors.Is(err, identity.ErrInvalidAuditEntry) {
+		t.Errorf("one of 33 records: %v, want ErrInvalidAuditEntry", err)
 	}
 }
 

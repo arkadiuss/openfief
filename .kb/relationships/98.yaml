@@ -1434,6 +1434,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4ee74afbb60
+  - type: specified_by
+    from: REQ-identity-audit-log-in-order
+    to: SCEN-identity-audit-log-catches-up
+    created_at: 2026-12-25T14:27:57.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b761c3cdf12e
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-waitingentries
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:32:12.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-139200dd61c1
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-waitingentries
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:32:12.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-796321b77b50
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-failinglog-appendauditonce
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:35:34.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4358b7e06bbf
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-testasyncthatfetchednothingfails
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:29:25.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-387723f6e494
   - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-testarevokedviewersgrantwrittenlategoes
     to: TEST-identity-grants-at-once
@@ -1469,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28a04a63b7ec
+  - type: executable_for
+    from: SYM-mp-test-ingest-rpc-answering-sync
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:14:10.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05f9de407ebe

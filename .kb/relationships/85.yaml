@@ -1063,6 +1063,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c47a629eaf7a
+  - type: implements
+    from: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-accountsinuse
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:40:03.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b58c872a2463
+  - type: covered_by
+    from: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-accountsinuse
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:03.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25b85a9dc91f
+  - type: executable_for
+    from: SYM-m1-orchestration-repeat-test-testunheard
+    to: TEST-orchestration-repeat
+    created_at: 2026-12-25T06:33:18.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12ef40b3fba1
   - type: executable_for
     from: SYM-m1-execution-app-simbroker-market-test-pln
     to: TEST-execution-simulated-market
@@ -1098,3 +1119,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8bfa75b91240
+  - type: executable_for
+    from: SYM-mp-test-ingest-rpc-testmissingpricesfrom
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:13:53.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8dcc8bc80628
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-saidstep
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:22:16.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9568aab43750
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-saidstep
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:22:17.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-887502e3db40

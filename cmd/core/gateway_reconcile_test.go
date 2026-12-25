@@ -306,16 +306,16 @@ func TestLateFillIsUnexplainedInTheEnd(t *testing.T) {
 	f.run(t)
 	f.wantFindings(t, "unreported_fill fief-1 0/4")
 	f.clock.pass(2*time.Minute - time.Second)
-	f.submit(t, "fief-1", "in time", execution.SideBuy, 1)
+	f.submit(t, "fief-1", "in-time", execution.SideBuy, 1)
 	f.clock.pass(time.Second)
-	if _, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-1", "too late", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
+	if _, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-1", "too-late", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
 		t.Errorf("an intent once nothing on its way explains the difference: %v, want ErrUnavailable", err)
 	}
 	f.run(t)
 	f.wantFief(t, "fief-1", fiefs.StateActive, "")
 	f.conn.Release()
 	f.runFor(t, time.Minute)
-	f.submit(t, "fief-1", "after it came", execution.SideBuy, 1)
+	f.submit(t, "fief-1", "after-it-came", execution.SideBuy, 1)
 }
 
 // TestOverReportedCancelWaitsForTheCorrection has a cancel confirmed with more
@@ -436,7 +436,7 @@ func TestIntentsNeedARecentReconciliation(t *testing.T) {
 	if _, err := f.gateway.ReconcileAccount(t.Context(), gatewayAccount); !errors.Is(err, brokertest.ErrDisconnected) {
 		t.Errorf("reconciling while disconnected: %v, want it to fail", err)
 	}
-	f.submit(t, "fief-1", "failed, with the last completed recent", execution.SideBuy, 1)
+	f.submit(t, "fief-1", "last-completed-recent", execution.SideBuy, 1)
 	f.clock.pass(time.Minute + time.Second)
 	refused("failed lately, and the last completed too old", "e")
 	f.conn.Reconnect()
@@ -496,9 +496,9 @@ func TestDefaultsOfTheOwnersTwoDurations(t *testing.T) {
 	_, err = f.gateway.ReconcileAccount(t.Context(), gatewayAccount)
 	noErr(t, "reconciling", err)
 	f.clock.pass(15 * time.Minute)
-	f.submit(t, "fief-2", "just in time", execution.SideBuy, 1)
+	f.submit(t, "fief-2", "just-in-time", execution.SideBuy, 1)
 	f.clock.pass(time.Second)
-	if _, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-2", "too late", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
+	if _, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-2", "too-late", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
 		t.Errorf("an intent after 15 minutes without a comparison: %v, want ErrUnavailable", err)
 	}
 }

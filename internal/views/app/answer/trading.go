@@ -1,0 +1,43 @@
+package answer
+
+// The kinds of attention items about what agent trading needs the owner for
+// (attention.TradingKinds, D-281, D-292, D-294). Only the owner's own session is shown
+// them.
+const (
+	KindDirectTrade          = "direct-trade"
+	KindOutsideFiefFill      = "fill-outside-fief"
+	KindFiefSuspended        = "fief-suspended"
+	KindOrderUnaccounted     = "order-unaccounted"
+	KindFillKept             = "fill-kept"
+	KindBrokerReportUnbooked = "broker-report-unbooked"
+	KindComparisonLate       = "broker-comparison-late"
+	KindBrokerDifference     = "broker-difference"
+	KindBrokerDifferenceLeft = "broker-difference-left"
+	KindKillStands           = "kill-stands"
+	KindAgentNotStopped      = "agent-not-stopped"
+	KindAgentEventsSetAside  = "agent-events-set-aside"
+	KindAgentFailing         = "agent-wakes-failing"
+	KindAgentNotWoken        = "agent-not-woken"
+	KindFiefUnvalued         = "fief-value-unknown"
+)
+
+// tradingTitles are the titles of those kinds: each says what happened.
+func tradingTitles() map[string]string {
+	return map[string]string{
+		KindDirectTrade:          "Somebody traded directly at your broker",
+		KindOutsideFiefFill:      "An order filled after its fief had ended",
+		KindFiefSuspended:        "A fief is suspended",
+		KindOrderUnaccounted:     "Nobody can say what became of an order",
+		KindFillKept:             "A fill isn't in the books yet",
+		KindBrokerReportUnbooked: "The broker reported something that can't be booked",
+		KindComparisonLate:       "An account isn't being compared with the broker",
+		KindBrokerDifference:     "The broker and OpenFief's books disagree",
+		KindBrokerDifferenceLeft: "A broker's difference that nobody checks any more",
+		KindKillStands:           "A kill stands",
+		KindAgentNotStopped:      "An agent was told to stop and still runs",
+		KindAgentEventsSetAside:  "An agent isn't told of everything any more",
+		KindAgentFailing:         "An agent keeps failing",
+		KindAgentNotWoken:        "An agent wasn't woken",
+		KindFiefUnvalued:         "A fief's value isn't known",
+	}
+}

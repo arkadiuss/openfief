@@ -4,10 +4,10 @@
   "sourceFile": "internal/execution/rules.go",
   "symbol": "allowList",
   "verdict": "keeps",
-  "note": "The same six types, still pure functions over the intent, the fief and the prices in the state; allowList, limitOnly, noLeverage and rateLimit are only wrapped, and priceBand and minimumLiquidity now say that their data is missing instead of denying themselves.",
+  "note": "Still one of the six types and a pure function of its parameters and the intent. It compares the whole instrument now, not only its ISIN. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:1bbef71ddcc9fb967b68e508dccc043729c49831fd045151f2a156b111ec520f",
-  "codeHash": "sha256:8313e403bd748c32e2a3452fab78b3dfc84bb0d963a244aa1b528d62bd20ef5a",
-  "startLine": 245,
-  "endLine": 260,
-  "recordedAt": "2026-12-23T18:32:44.951Z"
+  "codeHash": "sha256:ee34281234d6128ef713a9c5e8c58033c257ab8d8ec57efd76798d0aaf180aae",
+  "startLine": 266,
+  "endLine": 284,
+  "recordedAt": "2026-12-25T01:15:35.229Z"
 }

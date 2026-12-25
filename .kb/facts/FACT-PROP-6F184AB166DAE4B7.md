@@ -16,8 +16,8 @@ canonical_key: mcp-kibi-model-requirement:plugins.eodhd_connector:syncs_per_seri
 operator: eq
 value_type: bool
 value_bool: true
-claim_key: CLAIM-A90B0A001F621EC3
-claim_text: The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must report an unlisted, ambiguous or unknown series as an ingest problem and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
+claim_key: CLAIM-263A2DC251BBDE01
+claim_text: The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must count an unlisted, ambiguous or unknown series among the delivery's missing prices and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
 origin:
   kind: agent
   recorded_at: '2026-10-28T21:37:42.137Z'

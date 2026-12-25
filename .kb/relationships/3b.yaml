@@ -1504,3 +1504,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f89de101661
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-failinglog
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:35:24.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f4debe67e79
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldthatnothingiscompared
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:41:54.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30d6db0d81ed
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-standingkills
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:33.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f99922bf7532
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-waiting
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T01:07:29.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04c140de93ab
+  - type: implements
+    from: SYM-tooling-kibi-coverage-kb-key
+    to: REQ-tooling-kibi-coverage-cache
+    created_at: 2026-12-25T13:42:27.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d014ef26d59
+  - type: covered_by
+    from: SYM-tooling-kibi-coverage-kb-key
+    to: TEST-tooling-kibi-coverage
+    created_at: 2026-12-25T13:42:27.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee159cecb727

@@ -1469,6 +1469,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49334c49d2ed
+  - type: covered_by
+    from: SYM-m1-valuation-app-record-checkprice
+    to: TEST-valuation-price-volume
+    created_at: 2026-12-24T18:41:51.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55e82f8a50e4
+  - type: implements
+    from: SYM-m1-valuation-app-record-checkprice
+    to: REQ-valuation-price-volume
+    created_at: 2026-12-24T18:41:51.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ec2f41c3b29
+  - type: executable_for
+    from: SYM-m1-execution-latestprice-test-testquoteatofacalendarthatends
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T19:55:27.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4fcb153375a
   - type: specified_by
     from: REQ-ui-fief-pages-read-only
     to: SCEN-ui-fief-pages-read-only
@@ -1539,6 +1560,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8349a336a430
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofareportthatcannotberead
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:42:42.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ff3192cd03c
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unwokenagents
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:18:30.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52b908430495
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unwokenagents
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:18:31.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26945affb901
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-asknewfief
     to: TEST-core-fief-approvals

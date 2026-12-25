@@ -1581,6 +1581,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-72984d72c438
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-scheduleof
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:55:45.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc6665b97166
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-scheduleof
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:55:45.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd4226343c9d
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-moneyifany
     to: TEST-core-fief-approvals-mapping
@@ -1603,6 +1617,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-14f45c63695f
   - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-listings
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:27:39.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bf0963ee682
+  - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-testanewtokensgrantendedwhileitismade
     to: TEST-identity-grants-at-once
     created_at: 2026-12-24T23:42:47.125Z
@@ -1623,3 +1644,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8601a91bc3f5
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-drawdown-suspendedatlimit
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T13:18:11.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bf5c91d4ba4
+  - type: implements
+    from: SYM-fiefvalue-fiefs-drawdown-suspendedatlimit
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T13:18:12.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-127aef53017a
+  - type: implements
+    from: SYM-mp-attention-condition-nomorethan
+    to: REQ-attention-missing-prices-item
+    created_at: 2026-12-25T06:10:07.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0829b1c10ea5
+  - type: implements
+    from: SYM-mp-attention-condition-nomorethan
+    to: REQ-attention-reconcile
+    created_at: 2026-12-25T06:10:07.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17c976410911
+  - type: covered_by
+    from: SYM-mp-attention-condition-nomorethan
+    to: TEST-attention-rules
+    created_at: 2026-12-25T06:10:07.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed28cec790eb

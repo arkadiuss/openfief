@@ -1315,6 +1315,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-add2fbffa496
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-ledgerfixture-wantrejected
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:49:15.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c11eb51b9a52
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-fiefrules
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:52:12.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4509ca3bdabd
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-fiefrules
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T15:52:12.165Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bde7dab1d95
+  - type: specified_by
+    from: REQ-execution-stored-turnover
+    to: SCEN-execution-stored-turnover
+    created_at: 2026-12-24T18:26:54.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-792e05a99440
+  - type: constrains
+    from: REQ-execution-stored-turnover
+    to: FACT-SUBJECT-EXECUTION-STORED-TURNOVER
+    created_at: 2026-12-24T18:26:54.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fbe4d4d9b8e
+  - type: verified_by
+    from: SCEN-execution-simulated-calendar
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:27:21.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9c524dbf4de
+  - type: verified_by
+    from: SCEN-execution-simulated-calendar
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:27:21.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c6f4164c6db
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-string
     to: REQ-views-fief-page-whole-budget
@@ -1378,6 +1427,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8e5a819fa76
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saying
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:58:26.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a9001476321
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saying
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:58:26.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4decf53ce6e
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:07.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-712f10b92462
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:07.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af7ca29f9c42
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:07.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e16ae85734e3
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-break
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:06:01.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f2afc5045b5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-break
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:06:01.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ccfcaca8d80
   - type: specified_by
     from: REQ-ui-fief-approval-words
     to: SCEN-ui-fief-approval-words
@@ -1413,3 +1511,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3941088296b
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:21:28.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a42de4e7d0b9
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:21:28.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2680d1b6e7a
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-therest-named
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:22:57.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f41413571112
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-therest-named
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:22:57.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31ed4c885220

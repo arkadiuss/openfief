@@ -1707,6 +1707,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28bfef64a0e9
+  - type: covered_by
+    from: SYM-m1-execution-scope-paramsof
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:56:34.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5729767fa69
+  - type: implements
+    from: SYM-m1-execution-scope-paramsof
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T15:56:34.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06da00d6e4d3
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-start
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:55:00.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83c15e21bed9
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-start
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:55:00.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc951c83543f
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:08:06.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b1cbf01cf2b
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:08:06.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-556755c6776d
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-test-history-tradeunreported
     to: TEST-core-gateway-random-faults
@@ -1728,6 +1770,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-824b85320d23
+  - type: covered_by
+    from: SYM-m1-valuation-postgres-store-scantraded
+    to: TEST-valuation-price-volume
+    created_at: 2026-12-24T19:17:15.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4e011191ec2
+  - type: implements
+    from: SYM-m1-valuation-postgres-store-scantraded
+    to: REQ-valuation-price-volume
+    created_at: 2026-12-24T19:17:15.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e24c3d7003ce
   - type: implements
     from: SYM-m1-views-ui-fiefs-server-fiefpage
     to: REQ-ui-fief-pages-read-only
@@ -1819,3 +1875,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef8a5020f139
+  - type: executable_for
+    from: SYM-mp-test-attention-app-reconcileinto
+    to: TEST-attention-app-missing-prices
+    created_at: 2026-12-25T06:16:23.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07678459ac71
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-proto-reflect
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:34:49.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e5543d63822
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-proto-reflect
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:34:49.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e65013094e7a

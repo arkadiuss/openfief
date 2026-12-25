@@ -1441,3 +1441,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1dacebaa8d23
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-readrules
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-25T03:36:00.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaafa9dc89ed
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-readrules
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-25T03:36:00.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-185251b151c8
+  - type: implements
+    from: SYM-mp-ingest-rpc-missingpriceskinds
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:09:25.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27862b5f0475
+  - type: covered_by
+    from: SYM-mp-ingest-rpc-missingpriceskinds
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:09:25.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61c1392a9515

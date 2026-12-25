@@ -1546,6 +1546,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9709ea5c1369
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-shortage-test-teststeadytradinghidesnoshortageforgood
+    to: TEST-core-gateway-shortages
+    created_at: 2026-12-25T07:49:15.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-598d6d64bbf2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-failinglog-appendauditbatch
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:35:43.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c33c87c8aa67
+  - type: verified_by
+    from: SCEN-fiefs-rule-set-approved
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:47:18.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06e65e7e1561
+  - type: executable_for
+    from: SYM-m1-execution-simulatedvenue-test-testsimulatedsessionsageaprice
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:39:51.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4989eb3edbb7
+  - type: verified_by
+    from: SCEN-fiefs-rule-set-approved
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:49:44.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79aa9fc6ffc3
   - type: implements
     from: SYM-m1-fiefs-postgres-listing-store-list
     to: REQ-views-fief-damaged-hides-none
@@ -1588,3 +1623,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a9253ff6f51c
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-interruptedmoney
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:22:38.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-add8f6a070af
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-testascopeextendedmeanwhileendsnointent
+    to: TEST-core-fief-rules
+    created_at: 2026-12-25T15:55:17.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7653c095e1a9
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-changed
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:58:24.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab6ece6a0e10
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-changed
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:58:24.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a77b03151848
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-dated
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:16:34.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f28319c6519
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-dated
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:16:35.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82a037e7f3b1
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-policyversionid
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-25T19:20:42.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02ba837e578c
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-policyversionid
+    to: TEST-core-trading-audit
+    created_at: 2026-12-25T19:20:42.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bc3acd00aa5
+  - type: implements
+    from: SYM-gateway-identity-audittrading-policyversionid
+    to: REQ-core-trading-audit-foreign-ids
+    created_at: 2026-12-25T19:20:43.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1bc3eb6b051
+  - type: implements
+    from: SYM-gateway-identity-audittrading-policyversionid
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-25T19:20:43.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2b3643570f9

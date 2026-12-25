@@ -322,12 +322,12 @@ func refusedChanges() map[string]refusedChange {
 		"new: it isn't connected":        {"new fief", accounts(fiefs.SleeveAccount{ID: "account-1", Connection: fiefs.ConnectionNone}), "account_connection", ""},
 		"new: a kill stands": {"new fief", func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
-			_, err := w.ledger.Kill(t.Context(), fiefsapp.Scope{})
+			_, err := w.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 			noErr(t, "killing", err)
 		}, "kill", ""},
 		"new: withdrawn": {"new fief", func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
-			noErr(t, "withdrawing", w.fiefs.Withdraw(t.Context(), "fief-1"))
+			noErr(t, "withdrawing", w.fiefs.Withdraw(t.Context(), "fief-1", ""))
 		}, "fief_state", ""},
 		"new: another text under the version": {"new fief", func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
@@ -440,7 +440,7 @@ func TestLeavingManualWaitsForItsIntents(t *testing.T) {
 	if mode := w.get(t, "fief-1").Fief.Mode; mode != fiefs.ModeManual {
 		t.Errorf("the fief is in %s, want manual", mode)
 	}
-	_, err = w.ledger.Deny(t.Context(), "buy-1")
+	_, err = w.ledger.Deny(t.Context(), "buy-1", ownerSessionID)
 	noErr(t, "denying the intent", err)
 	w.wantTaken(t, id)
 }
@@ -586,6 +586,12 @@ func TestFiefKeepsTheVersionItWasApprovedWith(t *testing.T) {
 	noErr(t, "asking again", err)
 	_, err = w.approve(t, id)
 	noErr(t, "approving again", err)
+	if early := w.fiefs.Activate(t.Context(), "fief-1"); !errors.Is(early, fiefsapp.ErrNoRuleSet) {
+		t.Errorf("activating on an approval that signs no rule set: %v, want ErrNoRuleSet", early)
+	}
+	by := one[string](t, w.ledgerFixture, "SELECT approval_ref FROM fiefs.decision WHERE event = 'approve' ORDER BY decision_id DESC LIMIT 1")
+	set := &fiefsapp.StoredRuleSet{Rules: *w.rules(t, func(*fiefs.RuleSpec) {}), Version: 1, Approval: fiefs.Approval(by), SetAt: w.at}
+	noErr(t, "giving it the rule set", w.store.AddRuleSet(t.Context(), "fief-1", set))
 	noErr(t, "activating", w.fiefs.Activate(t.Context(), "fief-1"))
 	if v := w.get(t, "fief-1").ThesisVersion; v.Number != 3 {
 		t.Errorf("the fief has version %d once active, want 3", v.Number)
@@ -598,6 +604,7 @@ func TestFiefKeepsTheVersionItWasApprovedWith(t *testing.T) {
 func TestThesisVersionMigration(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
+	f.byHand = true
 	f.propose(t, "proposed", "5000")
 	f.open(t, "active", "5000", fiefs.ModeApproveEach)
 	f.exec(t, "ALTER TABLE fiefs.fief DROP COLUMN thesis_version CASCADE, DROP COLUMN thesis_sha256 CASCADE",

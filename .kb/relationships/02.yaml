@@ -1588,6 +1588,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b41cd0e86841
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefturnover-storedturnovers
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:36:16.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac2708ccb5bd
+  - type: implements
+    from: SYM-m1-cmd-core-fiefturnover-storedturnovers
+    to: REQ-execution-stored-turnover
+    created_at: 2026-12-24T18:36:16.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8712b9e5be9
   - type: implements
     from: SYM-m1-views-connectapi-fiefs-pbmode
     to: REQ-views-fief-page-whole-budget
@@ -1679,6 +1693,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc4fb0670afc
+  - type: implements
+    from: SYM-tradeatt-internal-execution-app-needsowner-unaccountedorder
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:37:11.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec5d3a6ad06a
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-app-needsowner-unaccountedorder
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:37:11.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ef591d2f76d
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-heldfills
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:38:51.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aa39d9b14a4
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-heldfills
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:38:51.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cea68abbe415
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-dayof
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:47:39.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1b212a05b90
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-dayof
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:39.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e74fc26c1f64
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-wakeid
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:51:18.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a1a27d8b60c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-wakeid
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:51:18.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbd2f3ae2605
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-fiefview
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:52:40.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf12889d632
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-fiefview
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:52:40.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a3ddba0fae7
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-testfiefkeepstheversionitwasapprovedwith
     to: TEST-core-fief-approvals
@@ -1686,6 +1770,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0782d4aa5b1
+  - type: specified_by
+    from: REQ-core-trading-audit-actors
+    to: SCEN-core-trading-audit-actors
+    created_at: 2026-12-24T20:17:16.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cef4db447553
+  - type: specified_by
+    from: REQ-decision-d250-3-refused-submission-is-not-recorded
+    to: SCEN-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T09:08:11.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed2024c0a31e
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-syncer-test-testsyncerfails
     to: TEST-identity-spicedb-syncer
@@ -1707,3 +1805,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-77997188c192
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-book-dayvalue
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:47:36.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cd0f933d2e8
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-dayvalue
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:47:36.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e74202e06519

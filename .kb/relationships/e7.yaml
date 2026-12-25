@@ -1658,6 +1658,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7790e9b862ef
+  - type: covered_by
+    from: SYM-m1-execution-turnover-turnoverof
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:41:05.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47ad4417b1de
+  - type: implements
+    from: SYM-m1-execution-turnover-turnoverof
+    to: REQ-execution-stored-turnover
+    created_at: 2026-12-24T18:41:06.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-749bb2326b01
   - type: implements
     from: SYM-m1-fiefs-app-listing-decisionentry
     to: REQ-fiefs-transitions-kept
@@ -1721,3 +1735,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9adc1cb452a
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-trading-migratetrading
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-25T01:03:28.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c2e8a023a04
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-trading-migratetrading
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T01:03:28.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69bc845334bc
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-schemascreatedin
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T07:42:56.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b99ca2cfaa5d
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeattention-unwoken-test-testowneristoldofawakeadeploystopped
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T09:28:15.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1de1302014f9

@@ -277,6 +277,7 @@ func TestAttentionKindOf(t *testing.T) {
 		{"instrument-unclassified", attentionKind{"Instrument to classify", "/settings", "Classify it in the settings"}},
 		{"market-data-gap", attentionKind{"Market data stopped arriving", "/settings#series-sources-title", "Open the sources"}},
 		{"connector-sync-failing", attentionKind{"Sync keeps failing", "/plugins", "Open the plugins"}},
+		{"prices-missing", attentionKind{"Prices missing", "/plugins", "Open the plugins"}},
 		{"cash-checkpoint-mismatch", attentionKind{Label: "Cash balance differs"}},
 		{"model-route-broken", attentionKind{"Model route names a missing provider instance", "/settings/models#routes-title", "Fix the route"}},
 		{"view-plugin-ungranted", attentionKind{Label: "View plugin without access to any account", Page: "/access#view-plugins-title", Action: "Open Access"}},

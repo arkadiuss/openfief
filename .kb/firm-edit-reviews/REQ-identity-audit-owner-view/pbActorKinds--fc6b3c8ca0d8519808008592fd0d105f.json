@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-owner-view",
+  "sourceFile": "internal/identity/connectapi/service.go",
+  "symbol": "pbActorKinds",
+  "verdict": "keeps",
+  "note": "Adds the agent and the broker, so that the log shows and filters them. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:30fa4044defc81449034bfbbfd0c5174601da18c85196f28e942a315aab40ab3",
+  "codeHash": "sha256:b17d54267519f8ecdfbffda744952651a212be08327151ecc711f10dc78f9557",
+  "startLine": 314,
+  "endLine": 327,
+  "recordedAt": "2026-12-25T01:03:03.244Z"
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-no-amount-secret-text",
+  "sourceFile": "internal/identity/audit.go",
+  "symbol": "knownActorKind",
+  "verdict": "keeps",
+  "note": "Lets the filter take the two new actor kinds; it only reads the log. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:39c118a32c41e7232a23f8070b847ccf1c5cdfa4dbaa78796663a1efa79c133e",
+  "codeHash": "sha256:cb21eb87dc51fa25f95e099c01acc778517453ca965dd3892d66b4f5fad17b20",
+  "startLine": 828,
+  "endLine": 834,
+  "recordedAt": "2026-12-25T01:03:03.244Z"
+}

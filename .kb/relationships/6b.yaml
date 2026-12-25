@@ -1546,13 +1546,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07233f88e090
-  - type: executable_for
-    from: SYM-m1-cmd-core-budgetledger-kills-test-row
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T18:07:27.908Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9867d9617a0e
   - type: covered_by
     from: SYM-gateway-execution-app-reconciling-gateway-figures
     to: TEST-core-gateway-reconciliation
@@ -1610,12 +1603,40 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b424cbed1f12
   - type: executable_for
+    from: SYM-m1-execution-scope-test-testpolicyversionnamestherulesetandtherules
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:56:10.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d6dc834d8c3
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-testrulesetloosenedwherenothingcompares
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:01:35.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1a99bf9fad8
+  - type: executable_for
     from: SYM-gateway-cmd-core-budgetledger-misreported-test-testfillofanotherorderisnotthewithdrawnones
     to: TEST-core-budget-ledger
     created_at: 2026-12-24T14:47:18.373Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12c409897054
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-lostreports
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:39:00.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc31454d661b
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-lostreports
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:39:00.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccac6ca62dd7
   - type: covered_by
     from: SYM-approval-kernel-id-isalnum
     to: TEST-kernel-record-id
@@ -1637,6 +1658,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-301b5578aef7
+  - type: covered_by
+    from: SYM-gateway-identity-postgres-audit-store-appendauditbatch
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:31:09.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34b58e3d4ada
+  - type: implements
+    from: SYM-gateway-identity-postgres-audit-store-appendauditbatch
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:31:09.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-257a934bb2f2
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
     to: REQ-views-fief-page-whole-budget
@@ -1658,6 +1693,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40f1f3a5fcd6
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-needsowner-failing
+    to: REQ-orchestration-failing
+    created_at: 2026-12-24T21:18:25.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29d81b59c82c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-needsowner-failing
+    to: TEST-core-wakes-prices
+    created_at: 2026-12-24T21:18:25.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba018fb4726c
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-saymoredirect
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:17:17.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70f678764af7
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-saymoredirect
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:17:17.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24b388558534
   - type: executable_for
     from: SYM-rights-cmd-core-authzenforced-test-testwrapperspassonthatgrantsareenforced
     to: TEST-core-mcp

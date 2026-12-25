@@ -1205,6 +1205,76 @@ func (SyncErrorClass) EnumDescriptor() ([]byte, []int) {
 	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{18}
 }
 
+// MissingPricesKind says why a market-data connector got no new prices of
+// some instruments and indices.
+type MissingPricesKind int32
+
+const (
+	MissingPricesKind_MISSING_PRICES_KIND_UNSPECIFIED MissingPricesKind = 0
+	// Any other reason.
+	MissingPricesKind_MISSING_PRICES_KIND_OTHER MissingPricesKind = 1
+	// The source's request limit of the day was used up.
+	MissingPricesKind_MISSING_PRICES_KIND_QUOTA_USED_UP MissingPricesKind = 2
+	// The source asked for a pause after too many requests in a short time.
+	MissingPricesKind_MISSING_PRICES_KIND_TOO_MANY_REQUESTS MissingPricesKind = 3
+	// The source doesn't list them.
+	MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED MissingPricesKind = 4
+	// The source lists them on several exchanges, and nothing says which one
+	// to take.
+	MissingPricesKind_MISSING_PRICES_KIND_SEVERAL_LISTINGS MissingPricesKind = 5
+	// The source quotes them in a currency the connector can't use.
+	MissingPricesKind_MISSING_PRICES_KIND_CURRENCY MissingPricesKind = 6
+)
+
+// Enum value maps for MissingPricesKind.
+var (
+	MissingPricesKind_name = map[int32]string{
+		0: "MISSING_PRICES_KIND_UNSPECIFIED",
+		1: "MISSING_PRICES_KIND_OTHER",
+		2: "MISSING_PRICES_KIND_QUOTA_USED_UP",
+		3: "MISSING_PRICES_KIND_TOO_MANY_REQUESTS",
+		4: "MISSING_PRICES_KIND_NOT_LISTED",
+		5: "MISSING_PRICES_KIND_SEVERAL_LISTINGS",
+		6: "MISSING_PRICES_KIND_CURRENCY",
+	}
+	MissingPricesKind_value = map[string]int32{
+		"MISSING_PRICES_KIND_UNSPECIFIED":       0,
+		"MISSING_PRICES_KIND_OTHER":             1,
+		"MISSING_PRICES_KIND_QUOTA_USED_UP":     2,
+		"MISSING_PRICES_KIND_TOO_MANY_REQUESTS": 3,
+		"MISSING_PRICES_KIND_NOT_LISTED":        4,
+		"MISSING_PRICES_KIND_SEVERAL_LISTINGS":  5,
+		"MISSING_PRICES_KIND_CURRENCY":          6,
+	}
+)
+
+func (x MissingPricesKind) Enum() *MissingPricesKind {
+	p := new(MissingPricesKind)
+	*p = x
+	return p
+}
+
+func (x MissingPricesKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MissingPricesKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_openfief_views_v1_read_service_proto_enumTypes[19].Descriptor()
+}
+
+func (MissingPricesKind) Type() protoreflect.EnumType {
+	return &file_openfief_views_v1_read_service_proto_enumTypes[19]
+}
+
+func (x MissingPricesKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MissingPricesKind.Descriptor instead.
+func (MissingPricesKind) EnumDescriptor() ([]byte, []int) {
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{19}
+}
+
 // Money is an exact decimal amount in one currency.
 type Money struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -7827,7 +7897,18 @@ type SyncStatus struct {
 	// Whether the sync keeps failing: at least three attempts in a row
 	// failed, spanning at least fifteen minutes, which raises an attention
 	// item of kind "connector-sync-failing" (D-196).
-	KeepsFailing  bool `protobuf:"varint,8,opt,name=keeps_failing,json=keepsFailing,proto3" json:"keeps_failing,omitempty"`
+	KeepsFailing bool `protobuf:"varint,8,opt,name=keeps_failing,json=keepsFailing,proto3" json:"keeps_failing,omitempty"`
+	// When the latest successful sync that brought a price or an index level
+	// ended, RFC 3339, UTC; empty when none has, or none since the core keeps
+	// it.
+	LastPricesAt string `protobuf:"bytes,9,opt,name=last_prices_at,json=lastPricesAt,proto3" json:"last_prices_at,omitempty"`
+	// True when the latest successful sync brought no price at all and said
+	// that some are missing.
+	BroughtNoPrices bool `protobuf:"varint,10,opt,name=brought_no_prices,json=broughtNoPrices,proto3" json:"brought_no_prices,omitempty"`
+	// Why prices were missing in the 24 hours before the latest successful
+	// sync, each kind once; each raises an attention item of kind
+	// "prices-missing". Empty when none were.
+	MissingPrices []*MissingPrices `protobuf:"bytes,11,rep,name=missing_prices,json=missingPrices,proto3" json:"missing_prices,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7918,6 +7999,90 @@ func (x *SyncStatus) GetKeepsFailing() bool {
 	return false
 }
 
+func (x *SyncStatus) GetLastPricesAt() string {
+	if x != nil {
+		return x.LastPricesAt
+	}
+	return ""
+}
+
+func (x *SyncStatus) GetBroughtNoPrices() bool {
+	if x != nil {
+		return x.BroughtNoPrices
+	}
+	return false
+}
+
+func (x *SyncStatus) GetMissingPrices() []*MissingPrices {
+	if x != nil {
+		return x.MissingPrices
+	}
+	return nil
+}
+
+// MissingPrices is one reason for missing prices, and how many instruments
+// and indices the worst sync of the 24 hours missed for it.
+type MissingPrices struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Kind  MissingPricesKind      `protobuf:"varint,1,opt,name=kind,proto3,enum=openfief.views.v1.MissingPricesKind" json:"kind,omitempty"`
+	Count int32                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	// When the latest sync that missed any for this reason ended.
+	LastAt        string `protobuf:"bytes,3,opt,name=last_at,json=lastAt,proto3" json:"last_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MissingPrices) Reset() {
+	*x = MissingPrices{}
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[89]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MissingPrices) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MissingPrices) ProtoMessage() {}
+
+func (x *MissingPrices) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[89]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MissingPrices.ProtoReflect.Descriptor instead.
+func (*MissingPrices) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{89}
+}
+
+func (x *MissingPrices) GetKind() MissingPricesKind {
+	if x != nil {
+		return x.Kind
+	}
+	return MissingPricesKind_MISSING_PRICES_KIND_UNSPECIFIED
+}
+
+func (x *MissingPrices) GetCount() int32 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *MissingPrices) GetLastAt() string {
+	if x != nil {
+		return x.LastAt
+	}
+	return ""
+}
+
 type ListSyncStatusesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -7926,7 +8091,7 @@ type ListSyncStatusesRequest struct {
 
 func (x *ListSyncStatusesRequest) Reset() {
 	*x = ListSyncStatusesRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[89]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7938,7 +8103,7 @@ func (x *ListSyncStatusesRequest) String() string {
 func (*ListSyncStatusesRequest) ProtoMessage() {}
 
 func (x *ListSyncStatusesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[89]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7951,7 +8116,7 @@ func (x *ListSyncStatusesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSyncStatusesRequest.ProtoReflect.Descriptor instead.
 func (*ListSyncStatusesRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{89}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{90}
 }
 
 type ListSyncStatusesResponse struct {
@@ -7963,7 +8128,7 @@ type ListSyncStatusesResponse struct {
 
 func (x *ListSyncStatusesResponse) Reset() {
 	*x = ListSyncStatusesResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[90]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7975,7 +8140,7 @@ func (x *ListSyncStatusesResponse) String() string {
 func (*ListSyncStatusesResponse) ProtoMessage() {}
 
 func (x *ListSyncStatusesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[90]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7988,7 +8153,7 @@ func (x *ListSyncStatusesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSyncStatusesResponse.ProtoReflect.Descriptor instead.
 func (*ListSyncStatusesResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{90}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *ListSyncStatusesResponse) GetStatuses() []*SyncStatus {
@@ -8011,7 +8176,7 @@ type ListSyncAttemptsRequest struct {
 
 func (x *ListSyncAttemptsRequest) Reset() {
 	*x = ListSyncAttemptsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[91]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8023,7 +8188,7 @@ func (x *ListSyncAttemptsRequest) String() string {
 func (*ListSyncAttemptsRequest) ProtoMessage() {}
 
 func (x *ListSyncAttemptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[91]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8036,7 +8201,7 @@ func (x *ListSyncAttemptsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSyncAttemptsRequest.ProtoReflect.Descriptor instead.
 func (*ListSyncAttemptsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{91}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ListSyncAttemptsRequest) GetConnectorInstance() string {
@@ -8074,7 +8239,7 @@ type ListSyncAttemptsResponse struct {
 
 func (x *ListSyncAttemptsResponse) Reset() {
 	*x = ListSyncAttemptsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[92]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8086,7 +8251,7 @@ func (x *ListSyncAttemptsResponse) String() string {
 func (*ListSyncAttemptsResponse) ProtoMessage() {}
 
 func (x *ListSyncAttemptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[92]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8099,7 +8264,7 @@ func (x *ListSyncAttemptsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSyncAttemptsResponse.ProtoReflect.Descriptor instead.
 func (*ListSyncAttemptsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{92}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ListSyncAttemptsResponse) GetStatus() *SyncStatus {
@@ -8143,7 +8308,7 @@ type InstrumentPrice struct {
 
 func (x *InstrumentPrice) Reset() {
 	*x = InstrumentPrice{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[93]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8155,7 +8320,7 @@ func (x *InstrumentPrice) String() string {
 func (*InstrumentPrice) ProtoMessage() {}
 
 func (x *InstrumentPrice) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[93]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8168,7 +8333,7 @@ func (x *InstrumentPrice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstrumentPrice.ProtoReflect.Descriptor instead.
 func (*InstrumentPrice) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{93}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *InstrumentPrice) GetInstrument() *Instrument {
@@ -8220,7 +8385,7 @@ type InstrumentListing struct {
 
 func (x *InstrumentListing) Reset() {
 	*x = InstrumentListing{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[94]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8232,7 +8397,7 @@ func (x *InstrumentListing) String() string {
 func (*InstrumentListing) ProtoMessage() {}
 
 func (x *InstrumentListing) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[94]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8245,7 +8410,7 @@ func (x *InstrumentListing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstrumentListing.ProtoReflect.Descriptor instead.
 func (*InstrumentListing) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{94}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *InstrumentListing) GetInstrument() *Instrument {
@@ -8288,7 +8453,7 @@ type InstrumentExemptionClass struct {
 
 func (x *InstrumentExemptionClass) Reset() {
 	*x = InstrumentExemptionClass{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[95]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8300,7 +8465,7 @@ func (x *InstrumentExemptionClass) String() string {
 func (*InstrumentExemptionClass) ProtoMessage() {}
 
 func (x *InstrumentExemptionClass) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[95]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8313,7 +8478,7 @@ func (x *InstrumentExemptionClass) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstrumentExemptionClass.ProtoReflect.Descriptor instead.
 func (*InstrumentExemptionClass) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{95}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *InstrumentExemptionClass) GetWrapper() string {
@@ -8369,7 +8534,7 @@ type InstrumentDetail struct {
 
 func (x *InstrumentDetail) Reset() {
 	*x = InstrumentDetail{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[96]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8381,7 +8546,7 @@ func (x *InstrumentDetail) String() string {
 func (*InstrumentDetail) ProtoMessage() {}
 
 func (x *InstrumentDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[96]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8394,7 +8559,7 @@ func (x *InstrumentDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstrumentDetail.ProtoReflect.Descriptor instead.
 func (*InstrumentDetail) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{96}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *InstrumentDetail) GetIsin() string {
@@ -8479,7 +8644,7 @@ type BondSeriesTerms struct {
 
 func (x *BondSeriesTerms) Reset() {
 	*x = BondSeriesTerms{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[97]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8491,7 +8656,7 @@ func (x *BondSeriesTerms) String() string {
 func (*BondSeriesTerms) ProtoMessage() {}
 
 func (x *BondSeriesTerms) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[97]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8504,7 +8669,7 @@ func (x *BondSeriesTerms) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BondSeriesTerms.ProtoReflect.Descriptor instead.
 func (*BondSeriesTerms) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{97}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *BondSeriesTerms) GetSeries() string {
@@ -8581,7 +8746,7 @@ type BondTermsAttribution struct {
 
 func (x *BondTermsAttribution) Reset() {
 	*x = BondTermsAttribution{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[98]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8593,7 +8758,7 @@ func (x *BondTermsAttribution) String() string {
 func (*BondTermsAttribution) ProtoMessage() {}
 
 func (x *BondTermsAttribution) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[98]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8606,7 +8771,7 @@ func (x *BondTermsAttribution) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BondTermsAttribution.ProtoReflect.Descriptor instead.
 func (*BondTermsAttribution) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{98}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *BondTermsAttribution) GetPublisher() string {
@@ -8667,7 +8832,7 @@ type GetInstrumentRequest struct {
 
 func (x *GetInstrumentRequest) Reset() {
 	*x = GetInstrumentRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[99]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8679,7 +8844,7 @@ func (x *GetInstrumentRequest) String() string {
 func (*GetInstrumentRequest) ProtoMessage() {}
 
 func (x *GetInstrumentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[99]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8692,7 +8857,7 @@ func (x *GetInstrumentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInstrumentRequest.ProtoReflect.Descriptor instead.
 func (*GetInstrumentRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{99}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *GetInstrumentRequest) GetIsin() string {
@@ -8711,7 +8876,7 @@ type GetInstrumentResponse struct {
 
 func (x *GetInstrumentResponse) Reset() {
 	*x = GetInstrumentResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[100]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8723,7 +8888,7 @@ func (x *GetInstrumentResponse) String() string {
 func (*GetInstrumentResponse) ProtoMessage() {}
 
 func (x *GetInstrumentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[100]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8736,7 +8901,7 @@ func (x *GetInstrumentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInstrumentResponse.ProtoReflect.Descriptor instead.
 func (*GetInstrumentResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{100}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *GetInstrumentResponse) GetInstrument() *InstrumentDetail {
@@ -8758,7 +8923,7 @@ type ListInstrumentPricesRequest struct {
 
 func (x *ListInstrumentPricesRequest) Reset() {
 	*x = ListInstrumentPricesRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[101]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8770,7 +8935,7 @@ func (x *ListInstrumentPricesRequest) String() string {
 func (*ListInstrumentPricesRequest) ProtoMessage() {}
 
 func (x *ListInstrumentPricesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[101]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8783,7 +8948,7 @@ func (x *ListInstrumentPricesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstrumentPricesRequest.ProtoReflect.Descriptor instead.
 func (*ListInstrumentPricesRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{101}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *ListInstrumentPricesRequest) GetIsin() string {
@@ -8818,7 +8983,7 @@ type ListInstrumentPricesResponse struct {
 
 func (x *ListInstrumentPricesResponse) Reset() {
 	*x = ListInstrumentPricesResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[102]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8830,7 +8995,7 @@ func (x *ListInstrumentPricesResponse) String() string {
 func (*ListInstrumentPricesResponse) ProtoMessage() {}
 
 func (x *ListInstrumentPricesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[102]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8843,7 +9008,7 @@ func (x *ListInstrumentPricesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstrumentPricesResponse.ProtoReflect.Descriptor instead.
 func (*ListInstrumentPricesResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{102}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ListInstrumentPricesResponse) GetIsin() string {
@@ -8876,7 +9041,7 @@ type GetMarketQuoteRequest struct {
 
 func (x *GetMarketQuoteRequest) Reset() {
 	*x = GetMarketQuoteRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[103]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8888,7 +9053,7 @@ func (x *GetMarketQuoteRequest) String() string {
 func (*GetMarketQuoteRequest) ProtoMessage() {}
 
 func (x *GetMarketQuoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[103]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8901,7 +9066,7 @@ func (x *GetMarketQuoteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMarketQuoteRequest.ProtoReflect.Descriptor instead.
 func (*GetMarketQuoteRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{103}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *GetMarketQuoteRequest) GetQuery() string {
@@ -8941,7 +9106,7 @@ type MarketQuoteListing struct {
 
 func (x *MarketQuoteListing) Reset() {
 	*x = MarketQuoteListing{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[104]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8953,7 +9118,7 @@ func (x *MarketQuoteListing) String() string {
 func (*MarketQuoteListing) ProtoMessage() {}
 
 func (x *MarketQuoteListing) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[104]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8966,7 +9131,7 @@ func (x *MarketQuoteListing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketQuoteListing.ProtoReflect.Descriptor instead.
 func (*MarketQuoteListing) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{104}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *MarketQuoteListing) GetInstrument() *Instrument {
@@ -9011,7 +9176,7 @@ type MarketQuote struct {
 
 func (x *MarketQuote) Reset() {
 	*x = MarketQuote{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[105]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9023,7 +9188,7 @@ func (x *MarketQuote) String() string {
 func (*MarketQuote) ProtoMessage() {}
 
 func (x *MarketQuote) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[105]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9036,7 +9201,7 @@ func (x *MarketQuote) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketQuote.ProtoReflect.Descriptor instead.
 func (*MarketQuote) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{105}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *MarketQuote) GetListing() *MarketQuoteListing {
@@ -9092,7 +9257,7 @@ type MarketQuotePoint struct {
 
 func (x *MarketQuotePoint) Reset() {
 	*x = MarketQuotePoint{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[106]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9104,7 +9269,7 @@ func (x *MarketQuotePoint) String() string {
 func (*MarketQuotePoint) ProtoMessage() {}
 
 func (x *MarketQuotePoint) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[106]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9117,7 +9282,7 @@ func (x *MarketQuotePoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketQuotePoint.ProtoReflect.Descriptor instead.
 func (*MarketQuotePoint) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{106}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *MarketQuotePoint) GetDate() string {
@@ -9150,7 +9315,7 @@ type GetMarketQuoteResponse struct {
 
 func (x *GetMarketQuoteResponse) Reset() {
 	*x = GetMarketQuoteResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[107]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9162,7 +9327,7 @@ func (x *GetMarketQuoteResponse) String() string {
 func (*GetMarketQuoteResponse) ProtoMessage() {}
 
 func (x *GetMarketQuoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[107]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9175,7 +9340,7 @@ func (x *GetMarketQuoteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMarketQuoteResponse.ProtoReflect.Descriptor instead.
 func (*GetMarketQuoteResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{107}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *GetMarketQuoteResponse) GetQuote() *MarketQuote {
@@ -9221,7 +9386,7 @@ type InstrumentHolding struct {
 
 func (x *InstrumentHolding) Reset() {
 	*x = InstrumentHolding{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[108]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9233,7 +9398,7 @@ func (x *InstrumentHolding) String() string {
 func (*InstrumentHolding) ProtoMessage() {}
 
 func (x *InstrumentHolding) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[108]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9246,7 +9411,7 @@ func (x *InstrumentHolding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstrumentHolding.ProtoReflect.Descriptor instead.
 func (*InstrumentHolding) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{108}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *InstrumentHolding) GetAccountId() string {
@@ -9288,7 +9453,7 @@ type ListInstrumentHoldingsRequest struct {
 
 func (x *ListInstrumentHoldingsRequest) Reset() {
 	*x = ListInstrumentHoldingsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[109]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9300,7 +9465,7 @@ func (x *ListInstrumentHoldingsRequest) String() string {
 func (*ListInstrumentHoldingsRequest) ProtoMessage() {}
 
 func (x *ListInstrumentHoldingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[109]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9313,7 +9478,7 @@ func (x *ListInstrumentHoldingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstrumentHoldingsRequest.ProtoReflect.Descriptor instead.
 func (*ListInstrumentHoldingsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{109}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *ListInstrumentHoldingsRequest) GetIsin() string {
@@ -9342,7 +9507,7 @@ type ListInstrumentHoldingsResponse struct {
 
 func (x *ListInstrumentHoldingsResponse) Reset() {
 	*x = ListInstrumentHoldingsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[110]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9354,7 +9519,7 @@ func (x *ListInstrumentHoldingsResponse) String() string {
 func (*ListInstrumentHoldingsResponse) ProtoMessage() {}
 
 func (x *ListInstrumentHoldingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[110]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9367,7 +9532,7 @@ func (x *ListInstrumentHoldingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstrumentHoldingsResponse.ProtoReflect.Descriptor instead.
 func (*ListInstrumentHoldingsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{110}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ListInstrumentHoldingsResponse) GetIsin() string {
@@ -9404,7 +9569,7 @@ type ListInstrumentTransactionsRequest struct {
 
 func (x *ListInstrumentTransactionsRequest) Reset() {
 	*x = ListInstrumentTransactionsRequest{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[111]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9416,7 +9581,7 @@ func (x *ListInstrumentTransactionsRequest) String() string {
 func (*ListInstrumentTransactionsRequest) ProtoMessage() {}
 
 func (x *ListInstrumentTransactionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[111]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9429,7 +9594,7 @@ func (x *ListInstrumentTransactionsRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListInstrumentTransactionsRequest.ProtoReflect.Descriptor instead.
 func (*ListInstrumentTransactionsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{111}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *ListInstrumentTransactionsRequest) GetIsin() string {
@@ -9465,7 +9630,7 @@ type ListInstrumentTransactionsResponse struct {
 
 func (x *ListInstrumentTransactionsResponse) Reset() {
 	*x = ListInstrumentTransactionsResponse{}
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[112]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9477,7 +9642,7 @@ func (x *ListInstrumentTransactionsResponse) String() string {
 func (*ListInstrumentTransactionsResponse) ProtoMessage() {}
 
 func (x *ListInstrumentTransactionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_read_service_proto_msgTypes[112]
+	mi := &file_openfief_views_v1_read_service_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9490,7 +9655,7 @@ func (x *ListInstrumentTransactionsResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListInstrumentTransactionsResponse.ProtoReflect.Descriptor instead.
 func (*ListInstrumentTransactionsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{112}
+	return file_openfief_views_v1_read_service_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *ListInstrumentTransactionsResponse) GetTransactions() []*Transaction {
@@ -10047,7 +10212,7 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\fnext_sync_at\x18\t \x01(\tR\n" +
 	"nextSyncAt\x12;\n" +
 	"\baccounts\x18\n" +
-	" \x03(\v2\x1f.openfief.views.v1.BatchAccountR\baccounts\"\xe0\x02\n" +
+	" \x03(\v2\x1f.openfief.views.v1.BatchAccountR\baccounts\"\xfb\x03\n" +
 	"\n" +
 	"SyncStatus\x12-\n" +
 	"\x12connector_instance\x18\x01 \x01(\tR\x11connectorInstance\x12&\n" +
@@ -10058,7 +10223,15 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x10last_error_class\x18\x06 \x01(\x0e2!.openfief.views.v1.SyncErrorClassR\x0elastErrorClass\x12 \n" +
 	"\fnext_sync_at\x18\a \x01(\tR\n" +
 	"nextSyncAt\x12#\n" +
-	"\rkeeps_failing\x18\b \x01(\bR\fkeepsFailing\"\x19\n" +
+	"\rkeeps_failing\x18\b \x01(\bR\fkeepsFailing\x12$\n" +
+	"\x0elast_prices_at\x18\t \x01(\tR\flastPricesAt\x12*\n" +
+	"\x11brought_no_prices\x18\n" +
+	" \x01(\bR\x0fbroughtNoPrices\x12G\n" +
+	"\x0emissing_prices\x18\v \x03(\v2 .openfief.views.v1.MissingPricesR\rmissingPrices\"x\n" +
+	"\rMissingPrices\x128\n" +
+	"\x04kind\x18\x01 \x01(\x0e2$.openfief.views.v1.MissingPricesKindR\x04kind\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x05R\x05count\x12\x17\n" +
+	"\alast_at\x18\x03 \x01(\tR\x06lastAt\"\x19\n" +
 	"\x17ListSyncStatusesRequest\"U\n" +
 	"\x18ListSyncStatusesResponse\x129\n" +
 	"\bstatuses\x18\x01 \x03(\v2\x1d.openfief.views.v1.SyncStatusR\bstatuses\"\x84\x01\n" +
@@ -10300,7 +10473,15 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x18SYNC_ERROR_CLASS_BOOKING\x10\x06\x12 \n" +
 	"\x1cSYNC_ERROR_CLASS_INTERRUPTED\x10\a\x12\x1a\n" +
 	"\x16SYNC_ERROR_CLASS_OTHER\x10\b\x12%\n" +
-	"!SYNC_ERROR_CLASS_DELIVERY_TIMEOUT\x10\t2\x98$\n" +
+	"!SYNC_ERROR_CLASS_DELIVERY_TIMEOUT\x10\t*\x99\x02\n" +
+	"\x11MissingPricesKind\x12#\n" +
+	"\x1fMISSING_PRICES_KIND_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x19MISSING_PRICES_KIND_OTHER\x10\x01\x12%\n" +
+	"!MISSING_PRICES_KIND_QUOTA_USED_UP\x10\x02\x12)\n" +
+	"%MISSING_PRICES_KIND_TOO_MANY_REQUESTS\x10\x03\x12\"\n" +
+	"\x1eMISSING_PRICES_KIND_NOT_LISTED\x10\x04\x12(\n" +
+	"$MISSING_PRICES_KIND_SEVERAL_LISTINGS\x10\x05\x12 \n" +
+	"\x1cMISSING_PRICES_KIND_CURRENCY\x10\x062\x98$\n" +
 	"\vReadService\x12t\n" +
 	"\vListSleeves\x12%.openfief.views.v1.ListSleevesRequest\x1a&.openfief.views.v1.ListSleevesResponse\"\x16\x82\xd3\xe4\x93\x02\r\x12\v/v1/sleeves\x90\x02\x01\x12\x85\x01\n" +
 	"\x0fListSleeveKinds\x12).openfief.views.v1.ListSleeveKindsRequest\x1a*.openfief.views.v1.ListSleeveKindsResponse\"\x1b\x82\xd3\xe4\x93\x02\x12\x12\x10/v1/sleeve-kinds\x90\x02\x01\x12u\n" +
@@ -10349,8 +10530,8 @@ func file_openfief_views_v1_read_service_proto_rawDescGZIP() []byte {
 	return file_openfief_views_v1_read_service_proto_rawDescData
 }
 
-var file_openfief_views_v1_read_service_proto_enumTypes = make([]protoimpl.EnumInfo, 19)
-var file_openfief_views_v1_read_service_proto_msgTypes = make([]protoimpl.MessageInfo, 113)
+var file_openfief_views_v1_read_service_proto_enumTypes = make([]protoimpl.EnumInfo, 20)
+var file_openfief_views_v1_read_service_proto_msgTypes = make([]protoimpl.MessageInfo, 114)
 var file_openfief_views_v1_read_service_proto_goTypes = []any{
 	(SleeveRole)(0),                            // 0: openfief.views.v1.SleeveRole
 	(BondPayout)(0),                            // 1: openfief.views.v1.BondPayout
@@ -10371,340 +10552,344 @@ var file_openfief_views_v1_read_service_proto_goTypes = []any{
 	(AttentionView)(0),                         // 16: openfief.views.v1.AttentionView
 	(ActivityKind)(0),                          // 17: openfief.views.v1.ActivityKind
 	(SyncErrorClass)(0),                        // 18: openfief.views.v1.SyncErrorClass
-	(*Money)(nil),                              // 19: openfief.views.v1.Money
-	(*Instrument)(nil),                         // 20: openfief.views.v1.Instrument
-	(*Sleeve)(nil),                             // 21: openfief.views.v1.Sleeve
-	(*SleeveKind)(nil),                         // 22: openfief.views.v1.SleeveKind
-	(*ConnectorBinding)(nil),                   // 23: openfief.views.v1.ConnectorBinding
-	(*Account)(nil),                            // 24: openfief.views.v1.Account
-	(*FeeRule)(nil),                            // 25: openfief.views.v1.FeeRule
-	(*NumberFormat)(nil),                       // 26: openfief.views.v1.NumberFormat
-	(*YearlyTax)(nil),                          // 27: openfief.views.v1.YearlyTax
-	(*ClassAmount)(nil),                        // 28: openfief.views.v1.ClassAmount
-	(*Book)(nil),                               // 29: openfief.views.v1.Book
-	(*Posting)(nil),                            // 30: openfief.views.v1.Posting
-	(*Transaction)(nil),                        // 31: openfief.views.v1.Transaction
-	(*Holding)(nil),                            // 32: openfief.views.v1.Holding
-	(*Lot)(nil),                                // 33: openfief.views.v1.Lot
-	(*AssertionCheck)(nil),                     // 34: openfief.views.v1.AssertionCheck
-	(*Valuation)(nil),                          // 35: openfief.views.v1.Valuation
-	(*DateTotal)(nil),                          // 36: openfief.views.v1.DateTotal
-	(*ValuationStatus)(nil),                    // 37: openfief.views.v1.ValuationStatus
-	(*PriceCheck)(nil),                         // 38: openfief.views.v1.PriceCheck
-	(*AllocationGroup)(nil),                    // 39: openfief.views.v1.AllocationGroup
-	(*UnvaluedHolding)(nil),                    // 40: openfief.views.v1.UnvaluedHolding
-	(*ListSleevesRequest)(nil),                 // 41: openfief.views.v1.ListSleevesRequest
-	(*ListSleevesResponse)(nil),                // 42: openfief.views.v1.ListSleevesResponse
-	(*ListSleeveKindsRequest)(nil),             // 43: openfief.views.v1.ListSleeveKindsRequest
-	(*ListSleeveKindsResponse)(nil),            // 44: openfief.views.v1.ListSleeveKindsResponse
-	(*ListConnectorBindingsRequest)(nil),       // 45: openfief.views.v1.ListConnectorBindingsRequest
-	(*ListConnectorBindingsResponse)(nil),      // 46: openfief.views.v1.ListConnectorBindingsResponse
-	(*GetSettingsRequest)(nil),                 // 47: openfief.views.v1.GetSettingsRequest
-	(*GetSettingsResponse)(nil),                // 48: openfief.views.v1.GetSettingsResponse
-	(*WrapperTerms)(nil),                       // 49: openfief.views.v1.WrapperTerms
-	(*ListYearlyTaxesRequest)(nil),             // 50: openfief.views.v1.ListYearlyTaxesRequest
-	(*ListYearlyTaxesResponse)(nil),            // 51: openfief.views.v1.ListYearlyTaxesResponse
-	(*ListAccountsRequest)(nil),                // 52: openfief.views.v1.ListAccountsRequest
-	(*ListAccountsResponse)(nil),               // 53: openfief.views.v1.ListAccountsResponse
-	(*GetAccountRequest)(nil),                  // 54: openfief.views.v1.GetAccountRequest
-	(*GetAccountResponse)(nil),                 // 55: openfief.views.v1.GetAccountResponse
-	(*ListTransactionsRequest)(nil),            // 56: openfief.views.v1.ListTransactionsRequest
-	(*ListTransactionsResponse)(nil),           // 57: openfief.views.v1.ListTransactionsResponse
-	(*ListHoldingsRequest)(nil),                // 58: openfief.views.v1.ListHoldingsRequest
-	(*ListHoldingsResponse)(nil),               // 59: openfief.views.v1.ListHoldingsResponse
-	(*ListLotsRequest)(nil),                    // 60: openfief.views.v1.ListLotsRequest
-	(*ListLotsResponse)(nil),                   // 61: openfief.views.v1.ListLotsResponse
-	(*ListCashRequest)(nil),                    // 62: openfief.views.v1.ListCashRequest
-	(*ListCashResponse)(nil),                   // 63: openfief.views.v1.ListCashResponse
-	(*ListAssertionChecksRequest)(nil),         // 64: openfief.views.v1.ListAssertionChecksRequest
-	(*ListAssertionChecksResponse)(nil),        // 65: openfief.views.v1.ListAssertionChecksResponse
-	(*ListAccountValuationsRequest)(nil),       // 66: openfief.views.v1.ListAccountValuationsRequest
-	(*ListAccountValuationsResponse)(nil),      // 67: openfief.views.v1.ListAccountValuationsResponse
-	(*GetValuationStatusRequest)(nil),          // 68: openfief.views.v1.GetValuationStatusRequest
-	(*GetValuationStatusResponse)(nil),         // 69: openfief.views.v1.GetValuationStatusResponse
-	(*ListValuationTotalsRequest)(nil),         // 70: openfief.views.v1.ListValuationTotalsRequest
-	(*ListValuationTotalsResponse)(nil),        // 71: openfief.views.v1.ListValuationTotalsResponse
-	(*ListValuationStatusesRequest)(nil),       // 72: openfief.views.v1.ListValuationStatusesRequest
-	(*ListValuationStatusesResponse)(nil),      // 73: openfief.views.v1.ListValuationStatusesResponse
-	(*ListPriceChecksRequest)(nil),             // 74: openfief.views.v1.ListPriceChecksRequest
-	(*ListPriceChecksResponse)(nil),            // 75: openfief.views.v1.ListPriceChecksResponse
-	(*GetAllocationRequest)(nil),               // 76: openfief.views.v1.GetAllocationRequest
-	(*GetAllocationResponse)(nil),              // 77: openfief.views.v1.GetAllocationResponse
-	(*PerformanceDay)(nil),                     // 78: openfief.views.v1.PerformanceDay
-	(*Transfer)(nil),                           // 79: openfief.views.v1.Transfer
-	(*ListTransfersRequest)(nil),               // 80: openfief.views.v1.ListTransfersRequest
-	(*ListTransfersResponse)(nil),              // 81: openfief.views.v1.ListTransfersResponse
-	(*GetPerformanceRequest)(nil),              // 82: openfief.views.v1.GetPerformanceRequest
-	(*GetPerformanceResponse)(nil),             // 83: openfief.views.v1.GetPerformanceResponse
-	(*ValueChange)(nil),                        // 84: openfief.views.v1.ValueChange
-	(*GetPeriodChangeRequest)(nil),             // 85: openfief.views.v1.GetPeriodChangeRequest
-	(*GetPeriodChangeResponse)(nil),            // 86: openfief.views.v1.GetPeriodChangeResponse
-	(*ModelTarget)(nil),                        // 87: openfief.views.v1.ModelTarget
-	(*Drawdown)(nil),                           // 88: openfief.views.v1.Drawdown
-	(*ModelTargetHistory)(nil),                 // 89: openfief.views.v1.ModelTargetHistory
-	(*BacktestDay)(nil),                        // 90: openfief.views.v1.BacktestDay
-	(*GetModelPortfolioRequest)(nil),           // 91: openfief.views.v1.GetModelPortfolioRequest
-	(*GetModelPortfolioResponse)(nil),          // 92: openfief.views.v1.GetModelPortfolioResponse
-	(*ListPluginsRequest)(nil),                 // 93: openfief.views.v1.ListPluginsRequest
-	(*ListPluginsResponse)(nil),                // 94: openfief.views.v1.ListPluginsResponse
-	(*Plugin)(nil),                             // 95: openfief.views.v1.Plugin
-	(*AttentionItemChange)(nil),                // 96: openfief.views.v1.AttentionItemChange
-	(*AttentionItem)(nil),                      // 97: openfief.views.v1.AttentionItem
-	(*ListAttentionItemsRequest)(nil),          // 98: openfief.views.v1.ListAttentionItemsRequest
-	(*ListAttentionItemsResponse)(nil),         // 99: openfief.views.v1.ListAttentionItemsResponse
-	(*ActivityBatch)(nil),                      // 100: openfief.views.v1.ActivityBatch
-	(*BatchAccount)(nil),                       // 101: openfief.views.v1.BatchAccount
-	(*ActivityChange)(nil),                     // 102: openfief.views.v1.ActivityChange
-	(*Activity)(nil),                           // 103: openfief.views.v1.Activity
-	(*ListActivityRequest)(nil),                // 104: openfief.views.v1.ListActivityRequest
-	(*ListActivityResponse)(nil),               // 105: openfief.views.v1.ListActivityResponse
-	(*SyncAttempt)(nil),                        // 106: openfief.views.v1.SyncAttempt
-	(*SyncStatus)(nil),                         // 107: openfief.views.v1.SyncStatus
-	(*ListSyncStatusesRequest)(nil),            // 108: openfief.views.v1.ListSyncStatusesRequest
-	(*ListSyncStatusesResponse)(nil),           // 109: openfief.views.v1.ListSyncStatusesResponse
-	(*ListSyncAttemptsRequest)(nil),            // 110: openfief.views.v1.ListSyncAttemptsRequest
-	(*ListSyncAttemptsResponse)(nil),           // 111: openfief.views.v1.ListSyncAttemptsResponse
-	(*InstrumentPrice)(nil),                    // 112: openfief.views.v1.InstrumentPrice
-	(*InstrumentListing)(nil),                  // 113: openfief.views.v1.InstrumentListing
-	(*InstrumentExemptionClass)(nil),           // 114: openfief.views.v1.InstrumentExemptionClass
-	(*InstrumentDetail)(nil),                   // 115: openfief.views.v1.InstrumentDetail
-	(*BondSeriesTerms)(nil),                    // 116: openfief.views.v1.BondSeriesTerms
-	(*BondTermsAttribution)(nil),               // 117: openfief.views.v1.BondTermsAttribution
-	(*GetInstrumentRequest)(nil),               // 118: openfief.views.v1.GetInstrumentRequest
-	(*GetInstrumentResponse)(nil),              // 119: openfief.views.v1.GetInstrumentResponse
-	(*ListInstrumentPricesRequest)(nil),        // 120: openfief.views.v1.ListInstrumentPricesRequest
-	(*ListInstrumentPricesResponse)(nil),       // 121: openfief.views.v1.ListInstrumentPricesResponse
-	(*GetMarketQuoteRequest)(nil),              // 122: openfief.views.v1.GetMarketQuoteRequest
-	(*MarketQuoteListing)(nil),                 // 123: openfief.views.v1.MarketQuoteListing
-	(*MarketQuote)(nil),                        // 124: openfief.views.v1.MarketQuote
-	(*MarketQuotePoint)(nil),                   // 125: openfief.views.v1.MarketQuotePoint
-	(*GetMarketQuoteResponse)(nil),             // 126: openfief.views.v1.GetMarketQuoteResponse
-	(*InstrumentHolding)(nil),                  // 127: openfief.views.v1.InstrumentHolding
-	(*ListInstrumentHoldingsRequest)(nil),      // 128: openfief.views.v1.ListInstrumentHoldingsRequest
-	(*ListInstrumentHoldingsResponse)(nil),     // 129: openfief.views.v1.ListInstrumentHoldingsResponse
-	(*ListInstrumentTransactionsRequest)(nil),  // 130: openfief.views.v1.ListInstrumentTransactionsRequest
-	(*ListInstrumentTransactionsResponse)(nil), // 131: openfief.views.v1.ListInstrumentTransactionsResponse
+	(MissingPricesKind)(0),                     // 19: openfief.views.v1.MissingPricesKind
+	(*Money)(nil),                              // 20: openfief.views.v1.Money
+	(*Instrument)(nil),                         // 21: openfief.views.v1.Instrument
+	(*Sleeve)(nil),                             // 22: openfief.views.v1.Sleeve
+	(*SleeveKind)(nil),                         // 23: openfief.views.v1.SleeveKind
+	(*ConnectorBinding)(nil),                   // 24: openfief.views.v1.ConnectorBinding
+	(*Account)(nil),                            // 25: openfief.views.v1.Account
+	(*FeeRule)(nil),                            // 26: openfief.views.v1.FeeRule
+	(*NumberFormat)(nil),                       // 27: openfief.views.v1.NumberFormat
+	(*YearlyTax)(nil),                          // 28: openfief.views.v1.YearlyTax
+	(*ClassAmount)(nil),                        // 29: openfief.views.v1.ClassAmount
+	(*Book)(nil),                               // 30: openfief.views.v1.Book
+	(*Posting)(nil),                            // 31: openfief.views.v1.Posting
+	(*Transaction)(nil),                        // 32: openfief.views.v1.Transaction
+	(*Holding)(nil),                            // 33: openfief.views.v1.Holding
+	(*Lot)(nil),                                // 34: openfief.views.v1.Lot
+	(*AssertionCheck)(nil),                     // 35: openfief.views.v1.AssertionCheck
+	(*Valuation)(nil),                          // 36: openfief.views.v1.Valuation
+	(*DateTotal)(nil),                          // 37: openfief.views.v1.DateTotal
+	(*ValuationStatus)(nil),                    // 38: openfief.views.v1.ValuationStatus
+	(*PriceCheck)(nil),                         // 39: openfief.views.v1.PriceCheck
+	(*AllocationGroup)(nil),                    // 40: openfief.views.v1.AllocationGroup
+	(*UnvaluedHolding)(nil),                    // 41: openfief.views.v1.UnvaluedHolding
+	(*ListSleevesRequest)(nil),                 // 42: openfief.views.v1.ListSleevesRequest
+	(*ListSleevesResponse)(nil),                // 43: openfief.views.v1.ListSleevesResponse
+	(*ListSleeveKindsRequest)(nil),             // 44: openfief.views.v1.ListSleeveKindsRequest
+	(*ListSleeveKindsResponse)(nil),            // 45: openfief.views.v1.ListSleeveKindsResponse
+	(*ListConnectorBindingsRequest)(nil),       // 46: openfief.views.v1.ListConnectorBindingsRequest
+	(*ListConnectorBindingsResponse)(nil),      // 47: openfief.views.v1.ListConnectorBindingsResponse
+	(*GetSettingsRequest)(nil),                 // 48: openfief.views.v1.GetSettingsRequest
+	(*GetSettingsResponse)(nil),                // 49: openfief.views.v1.GetSettingsResponse
+	(*WrapperTerms)(nil),                       // 50: openfief.views.v1.WrapperTerms
+	(*ListYearlyTaxesRequest)(nil),             // 51: openfief.views.v1.ListYearlyTaxesRequest
+	(*ListYearlyTaxesResponse)(nil),            // 52: openfief.views.v1.ListYearlyTaxesResponse
+	(*ListAccountsRequest)(nil),                // 53: openfief.views.v1.ListAccountsRequest
+	(*ListAccountsResponse)(nil),               // 54: openfief.views.v1.ListAccountsResponse
+	(*GetAccountRequest)(nil),                  // 55: openfief.views.v1.GetAccountRequest
+	(*GetAccountResponse)(nil),                 // 56: openfief.views.v1.GetAccountResponse
+	(*ListTransactionsRequest)(nil),            // 57: openfief.views.v1.ListTransactionsRequest
+	(*ListTransactionsResponse)(nil),           // 58: openfief.views.v1.ListTransactionsResponse
+	(*ListHoldingsRequest)(nil),                // 59: openfief.views.v1.ListHoldingsRequest
+	(*ListHoldingsResponse)(nil),               // 60: openfief.views.v1.ListHoldingsResponse
+	(*ListLotsRequest)(nil),                    // 61: openfief.views.v1.ListLotsRequest
+	(*ListLotsResponse)(nil),                   // 62: openfief.views.v1.ListLotsResponse
+	(*ListCashRequest)(nil),                    // 63: openfief.views.v1.ListCashRequest
+	(*ListCashResponse)(nil),                   // 64: openfief.views.v1.ListCashResponse
+	(*ListAssertionChecksRequest)(nil),         // 65: openfief.views.v1.ListAssertionChecksRequest
+	(*ListAssertionChecksResponse)(nil),        // 66: openfief.views.v1.ListAssertionChecksResponse
+	(*ListAccountValuationsRequest)(nil),       // 67: openfief.views.v1.ListAccountValuationsRequest
+	(*ListAccountValuationsResponse)(nil),      // 68: openfief.views.v1.ListAccountValuationsResponse
+	(*GetValuationStatusRequest)(nil),          // 69: openfief.views.v1.GetValuationStatusRequest
+	(*GetValuationStatusResponse)(nil),         // 70: openfief.views.v1.GetValuationStatusResponse
+	(*ListValuationTotalsRequest)(nil),         // 71: openfief.views.v1.ListValuationTotalsRequest
+	(*ListValuationTotalsResponse)(nil),        // 72: openfief.views.v1.ListValuationTotalsResponse
+	(*ListValuationStatusesRequest)(nil),       // 73: openfief.views.v1.ListValuationStatusesRequest
+	(*ListValuationStatusesResponse)(nil),      // 74: openfief.views.v1.ListValuationStatusesResponse
+	(*ListPriceChecksRequest)(nil),             // 75: openfief.views.v1.ListPriceChecksRequest
+	(*ListPriceChecksResponse)(nil),            // 76: openfief.views.v1.ListPriceChecksResponse
+	(*GetAllocationRequest)(nil),               // 77: openfief.views.v1.GetAllocationRequest
+	(*GetAllocationResponse)(nil),              // 78: openfief.views.v1.GetAllocationResponse
+	(*PerformanceDay)(nil),                     // 79: openfief.views.v1.PerformanceDay
+	(*Transfer)(nil),                           // 80: openfief.views.v1.Transfer
+	(*ListTransfersRequest)(nil),               // 81: openfief.views.v1.ListTransfersRequest
+	(*ListTransfersResponse)(nil),              // 82: openfief.views.v1.ListTransfersResponse
+	(*GetPerformanceRequest)(nil),              // 83: openfief.views.v1.GetPerformanceRequest
+	(*GetPerformanceResponse)(nil),             // 84: openfief.views.v1.GetPerformanceResponse
+	(*ValueChange)(nil),                        // 85: openfief.views.v1.ValueChange
+	(*GetPeriodChangeRequest)(nil),             // 86: openfief.views.v1.GetPeriodChangeRequest
+	(*GetPeriodChangeResponse)(nil),            // 87: openfief.views.v1.GetPeriodChangeResponse
+	(*ModelTarget)(nil),                        // 88: openfief.views.v1.ModelTarget
+	(*Drawdown)(nil),                           // 89: openfief.views.v1.Drawdown
+	(*ModelTargetHistory)(nil),                 // 90: openfief.views.v1.ModelTargetHistory
+	(*BacktestDay)(nil),                        // 91: openfief.views.v1.BacktestDay
+	(*GetModelPortfolioRequest)(nil),           // 92: openfief.views.v1.GetModelPortfolioRequest
+	(*GetModelPortfolioResponse)(nil),          // 93: openfief.views.v1.GetModelPortfolioResponse
+	(*ListPluginsRequest)(nil),                 // 94: openfief.views.v1.ListPluginsRequest
+	(*ListPluginsResponse)(nil),                // 95: openfief.views.v1.ListPluginsResponse
+	(*Plugin)(nil),                             // 96: openfief.views.v1.Plugin
+	(*AttentionItemChange)(nil),                // 97: openfief.views.v1.AttentionItemChange
+	(*AttentionItem)(nil),                      // 98: openfief.views.v1.AttentionItem
+	(*ListAttentionItemsRequest)(nil),          // 99: openfief.views.v1.ListAttentionItemsRequest
+	(*ListAttentionItemsResponse)(nil),         // 100: openfief.views.v1.ListAttentionItemsResponse
+	(*ActivityBatch)(nil),                      // 101: openfief.views.v1.ActivityBatch
+	(*BatchAccount)(nil),                       // 102: openfief.views.v1.BatchAccount
+	(*ActivityChange)(nil),                     // 103: openfief.views.v1.ActivityChange
+	(*Activity)(nil),                           // 104: openfief.views.v1.Activity
+	(*ListActivityRequest)(nil),                // 105: openfief.views.v1.ListActivityRequest
+	(*ListActivityResponse)(nil),               // 106: openfief.views.v1.ListActivityResponse
+	(*SyncAttempt)(nil),                        // 107: openfief.views.v1.SyncAttempt
+	(*SyncStatus)(nil),                         // 108: openfief.views.v1.SyncStatus
+	(*MissingPrices)(nil),                      // 109: openfief.views.v1.MissingPrices
+	(*ListSyncStatusesRequest)(nil),            // 110: openfief.views.v1.ListSyncStatusesRequest
+	(*ListSyncStatusesResponse)(nil),           // 111: openfief.views.v1.ListSyncStatusesResponse
+	(*ListSyncAttemptsRequest)(nil),            // 112: openfief.views.v1.ListSyncAttemptsRequest
+	(*ListSyncAttemptsResponse)(nil),           // 113: openfief.views.v1.ListSyncAttemptsResponse
+	(*InstrumentPrice)(nil),                    // 114: openfief.views.v1.InstrumentPrice
+	(*InstrumentListing)(nil),                  // 115: openfief.views.v1.InstrumentListing
+	(*InstrumentExemptionClass)(nil),           // 116: openfief.views.v1.InstrumentExemptionClass
+	(*InstrumentDetail)(nil),                   // 117: openfief.views.v1.InstrumentDetail
+	(*BondSeriesTerms)(nil),                    // 118: openfief.views.v1.BondSeriesTerms
+	(*BondTermsAttribution)(nil),               // 119: openfief.views.v1.BondTermsAttribution
+	(*GetInstrumentRequest)(nil),               // 120: openfief.views.v1.GetInstrumentRequest
+	(*GetInstrumentResponse)(nil),              // 121: openfief.views.v1.GetInstrumentResponse
+	(*ListInstrumentPricesRequest)(nil),        // 122: openfief.views.v1.ListInstrumentPricesRequest
+	(*ListInstrumentPricesResponse)(nil),       // 123: openfief.views.v1.ListInstrumentPricesResponse
+	(*GetMarketQuoteRequest)(nil),              // 124: openfief.views.v1.GetMarketQuoteRequest
+	(*MarketQuoteListing)(nil),                 // 125: openfief.views.v1.MarketQuoteListing
+	(*MarketQuote)(nil),                        // 126: openfief.views.v1.MarketQuote
+	(*MarketQuotePoint)(nil),                   // 127: openfief.views.v1.MarketQuotePoint
+	(*GetMarketQuoteResponse)(nil),             // 128: openfief.views.v1.GetMarketQuoteResponse
+	(*InstrumentHolding)(nil),                  // 129: openfief.views.v1.InstrumentHolding
+	(*ListInstrumentHoldingsRequest)(nil),      // 130: openfief.views.v1.ListInstrumentHoldingsRequest
+	(*ListInstrumentHoldingsResponse)(nil),     // 131: openfief.views.v1.ListInstrumentHoldingsResponse
+	(*ListInstrumentTransactionsRequest)(nil),  // 132: openfief.views.v1.ListInstrumentTransactionsRequest
+	(*ListInstrumentTransactionsResponse)(nil), // 133: openfief.views.v1.ListInstrumentTransactionsResponse
 }
 var file_openfief_views_v1_read_service_proto_depIdxs = []int32{
 	0,   // 0: openfief.views.v1.Sleeve.role:type_name -> openfief.views.v1.SleeveRole
 	0,   // 1: openfief.views.v1.SleeveKind.default_role:type_name -> openfief.views.v1.SleeveRole
-	25,  // 2: openfief.views.v1.Account.fee_rule:type_name -> openfief.views.v1.FeeRule
+	26,  // 2: openfief.views.v1.Account.fee_rule:type_name -> openfief.views.v1.FeeRule
 	1,   // 3: openfief.views.v1.Account.bond_payout:type_name -> openfief.views.v1.BondPayout
-	19,  // 4: openfief.views.v1.Account.earlier_payments:type_name -> openfief.views.v1.Money
-	19,  // 5: openfief.views.v1.FeeRule.minimum:type_name -> openfief.views.v1.Money
-	19,  // 6: openfief.views.v1.YearlyTax.average:type_name -> openfief.views.v1.Money
-	19,  // 7: openfief.views.v1.YearlyTax.limit:type_name -> openfief.views.v1.Money
-	19,  // 8: openfief.views.v1.YearlyTax.excess:type_name -> openfief.views.v1.Money
-	19,  // 9: openfief.views.v1.YearlyTax.tax:type_name -> openfief.views.v1.Money
-	28,  // 10: openfief.views.v1.YearlyTax.averages:type_name -> openfief.views.v1.ClassAmount
-	28,  // 11: openfief.views.v1.YearlyTax.exempt:type_name -> openfief.views.v1.ClassAmount
-	19,  // 12: openfief.views.v1.YearlyTax.taxed:type_name -> openfief.views.v1.Money
-	19,  // 13: openfief.views.v1.ClassAmount.amount:type_name -> openfief.views.v1.Money
+	20,  // 4: openfief.views.v1.Account.earlier_payments:type_name -> openfief.views.v1.Money
+	20,  // 5: openfief.views.v1.FeeRule.minimum:type_name -> openfief.views.v1.Money
+	20,  // 6: openfief.views.v1.YearlyTax.average:type_name -> openfief.views.v1.Money
+	20,  // 7: openfief.views.v1.YearlyTax.limit:type_name -> openfief.views.v1.Money
+	20,  // 8: openfief.views.v1.YearlyTax.excess:type_name -> openfief.views.v1.Money
+	20,  // 9: openfief.views.v1.YearlyTax.tax:type_name -> openfief.views.v1.Money
+	29,  // 10: openfief.views.v1.YearlyTax.averages:type_name -> openfief.views.v1.ClassAmount
+	29,  // 11: openfief.views.v1.YearlyTax.exempt:type_name -> openfief.views.v1.ClassAmount
+	20,  // 12: openfief.views.v1.YearlyTax.taxed:type_name -> openfief.views.v1.Money
+	20,  // 13: openfief.views.v1.ClassAmount.amount:type_name -> openfief.views.v1.Money
 	3,   // 14: openfief.views.v1.Book.kind:type_name -> openfief.views.v1.BookKind
-	20,  // 15: openfief.views.v1.Book.instrument:type_name -> openfief.views.v1.Instrument
-	29,  // 16: openfief.views.v1.Posting.book:type_name -> openfief.views.v1.Book
-	19,  // 17: openfief.views.v1.Posting.amount:type_name -> openfief.views.v1.Money
+	21,  // 15: openfief.views.v1.Book.instrument:type_name -> openfief.views.v1.Instrument
+	30,  // 16: openfief.views.v1.Posting.book:type_name -> openfief.views.v1.Book
+	20,  // 17: openfief.views.v1.Posting.amount:type_name -> openfief.views.v1.Money
 	4,   // 18: openfief.views.v1.Transaction.kind:type_name -> openfief.views.v1.TransactionKind
-	30,  // 19: openfief.views.v1.Transaction.postings:type_name -> openfief.views.v1.Posting
-	20,  // 20: openfief.views.v1.Holding.instrument:type_name -> openfief.views.v1.Instrument
-	20,  // 21: openfief.views.v1.Lot.instrument:type_name -> openfief.views.v1.Instrument
-	19,  // 22: openfief.views.v1.Lot.cost:type_name -> openfief.views.v1.Money
-	29,  // 23: openfief.views.v1.AssertionCheck.book:type_name -> openfief.views.v1.Book
+	31,  // 19: openfief.views.v1.Transaction.postings:type_name -> openfief.views.v1.Posting
+	21,  // 20: openfief.views.v1.Holding.instrument:type_name -> openfief.views.v1.Instrument
+	21,  // 21: openfief.views.v1.Lot.instrument:type_name -> openfief.views.v1.Instrument
+	20,  // 22: openfief.views.v1.Lot.cost:type_name -> openfief.views.v1.Money
+	30,  // 23: openfief.views.v1.AssertionCheck.book:type_name -> openfief.views.v1.Book
 	5,   // 24: openfief.views.v1.AssertionCheck.status:type_name -> openfief.views.v1.AssertionStatus
-	20,  // 25: openfief.views.v1.Valuation.instrument:type_name -> openfief.views.v1.Instrument
+	21,  // 25: openfief.views.v1.Valuation.instrument:type_name -> openfief.views.v1.Instrument
 	6,   // 26: openfief.views.v1.Valuation.basis:type_name -> openfief.views.v1.ValuationBasis
-	19,  // 27: openfief.views.v1.Valuation.value:type_name -> openfief.views.v1.Money
-	19,  // 28: openfief.views.v1.Valuation.value_reporting:type_name -> openfief.views.v1.Money
-	19,  // 29: openfief.views.v1.Valuation.net_reporting:type_name -> openfief.views.v1.Money
-	19,  // 30: openfief.views.v1.Valuation.liquidation_reporting:type_name -> openfief.views.v1.Money
-	19,  // 31: openfief.views.v1.DateTotal.value_reporting:type_name -> openfief.views.v1.Money
-	19,  // 32: openfief.views.v1.DateTotal.by_currency:type_name -> openfief.views.v1.Money
-	19,  // 33: openfief.views.v1.DateTotal.net_reporting:type_name -> openfief.views.v1.Money
-	19,  // 34: openfief.views.v1.DateTotal.liquidation_reporting:type_name -> openfief.views.v1.Money
-	19,  // 35: openfief.views.v1.DateTotal.cash_reporting:type_name -> openfief.views.v1.Money
-	19,  // 36: openfief.views.v1.DateTotal.net_offset_reporting:type_name -> openfief.views.v1.Money
-	19,  // 37: openfief.views.v1.DateTotal.liquidation_offset_reporting:type_name -> openfief.views.v1.Money
-	20,  // 38: openfief.views.v1.PriceCheck.instrument:type_name -> openfief.views.v1.Instrument
-	19,  // 39: openfief.views.v1.PriceCheck.price:type_name -> openfief.views.v1.Money
-	19,  // 40: openfief.views.v1.PriceCheck.cross_check:type_name -> openfief.views.v1.Money
+	20,  // 27: openfief.views.v1.Valuation.value:type_name -> openfief.views.v1.Money
+	20,  // 28: openfief.views.v1.Valuation.value_reporting:type_name -> openfief.views.v1.Money
+	20,  // 29: openfief.views.v1.Valuation.net_reporting:type_name -> openfief.views.v1.Money
+	20,  // 30: openfief.views.v1.Valuation.liquidation_reporting:type_name -> openfief.views.v1.Money
+	20,  // 31: openfief.views.v1.DateTotal.value_reporting:type_name -> openfief.views.v1.Money
+	20,  // 32: openfief.views.v1.DateTotal.by_currency:type_name -> openfief.views.v1.Money
+	20,  // 33: openfief.views.v1.DateTotal.net_reporting:type_name -> openfief.views.v1.Money
+	20,  // 34: openfief.views.v1.DateTotal.liquidation_reporting:type_name -> openfief.views.v1.Money
+	20,  // 35: openfief.views.v1.DateTotal.cash_reporting:type_name -> openfief.views.v1.Money
+	20,  // 36: openfief.views.v1.DateTotal.net_offset_reporting:type_name -> openfief.views.v1.Money
+	20,  // 37: openfief.views.v1.DateTotal.liquidation_offset_reporting:type_name -> openfief.views.v1.Money
+	21,  // 38: openfief.views.v1.PriceCheck.instrument:type_name -> openfief.views.v1.Instrument
+	20,  // 39: openfief.views.v1.PriceCheck.price:type_name -> openfief.views.v1.Money
+	20,  // 40: openfief.views.v1.PriceCheck.cross_check:type_name -> openfief.views.v1.Money
 	7,   // 41: openfief.views.v1.PriceCheck.status:type_name -> openfief.views.v1.PriceCheckStatus
-	19,  // 42: openfief.views.v1.AllocationGroup.value_reporting:type_name -> openfief.views.v1.Money
-	20,  // 43: openfief.views.v1.UnvaluedHolding.instrument:type_name -> openfief.views.v1.Instrument
-	19,  // 44: openfief.views.v1.UnvaluedHolding.cash:type_name -> openfief.views.v1.Money
-	21,  // 45: openfief.views.v1.ListSleevesResponse.sleeves:type_name -> openfief.views.v1.Sleeve
-	22,  // 46: openfief.views.v1.ListSleeveKindsResponse.kinds:type_name -> openfief.views.v1.SleeveKind
-	23,  // 47: openfief.views.v1.ListConnectorBindingsResponse.bindings:type_name -> openfief.views.v1.ConnectorBinding
-	26,  // 48: openfief.views.v1.GetSettingsResponse.number_format:type_name -> openfief.views.v1.NumberFormat
-	49,  // 49: openfief.views.v1.GetSettingsResponse.wrapper_terms:type_name -> openfief.views.v1.WrapperTerms
-	27,  // 50: openfief.views.v1.ListYearlyTaxesResponse.taxes:type_name -> openfief.views.v1.YearlyTax
-	24,  // 51: openfief.views.v1.ListAccountsResponse.accounts:type_name -> openfief.views.v1.Account
-	24,  // 52: openfief.views.v1.GetAccountResponse.account:type_name -> openfief.views.v1.Account
-	31,  // 53: openfief.views.v1.ListTransactionsResponse.transactions:type_name -> openfief.views.v1.Transaction
-	32,  // 54: openfief.views.v1.ListHoldingsResponse.holdings:type_name -> openfief.views.v1.Holding
-	33,  // 55: openfief.views.v1.ListLotsResponse.lots:type_name -> openfief.views.v1.Lot
-	19,  // 56: openfief.views.v1.ListCashResponse.balances:type_name -> openfief.views.v1.Money
+	20,  // 42: openfief.views.v1.AllocationGroup.value_reporting:type_name -> openfief.views.v1.Money
+	21,  // 43: openfief.views.v1.UnvaluedHolding.instrument:type_name -> openfief.views.v1.Instrument
+	20,  // 44: openfief.views.v1.UnvaluedHolding.cash:type_name -> openfief.views.v1.Money
+	22,  // 45: openfief.views.v1.ListSleevesResponse.sleeves:type_name -> openfief.views.v1.Sleeve
+	23,  // 46: openfief.views.v1.ListSleeveKindsResponse.kinds:type_name -> openfief.views.v1.SleeveKind
+	24,  // 47: openfief.views.v1.ListConnectorBindingsResponse.bindings:type_name -> openfief.views.v1.ConnectorBinding
+	27,  // 48: openfief.views.v1.GetSettingsResponse.number_format:type_name -> openfief.views.v1.NumberFormat
+	50,  // 49: openfief.views.v1.GetSettingsResponse.wrapper_terms:type_name -> openfief.views.v1.WrapperTerms
+	28,  // 50: openfief.views.v1.ListYearlyTaxesResponse.taxes:type_name -> openfief.views.v1.YearlyTax
+	25,  // 51: openfief.views.v1.ListAccountsResponse.accounts:type_name -> openfief.views.v1.Account
+	25,  // 52: openfief.views.v1.GetAccountResponse.account:type_name -> openfief.views.v1.Account
+	32,  // 53: openfief.views.v1.ListTransactionsResponse.transactions:type_name -> openfief.views.v1.Transaction
+	33,  // 54: openfief.views.v1.ListHoldingsResponse.holdings:type_name -> openfief.views.v1.Holding
+	34,  // 55: openfief.views.v1.ListLotsResponse.lots:type_name -> openfief.views.v1.Lot
+	20,  // 56: openfief.views.v1.ListCashResponse.balances:type_name -> openfief.views.v1.Money
 	5,   // 57: openfief.views.v1.ListAssertionChecksRequest.status:type_name -> openfief.views.v1.AssertionStatus
-	34,  // 58: openfief.views.v1.ListAssertionChecksResponse.checks:type_name -> openfief.views.v1.AssertionCheck
-	35,  // 59: openfief.views.v1.ListAccountValuationsResponse.valuations:type_name -> openfief.views.v1.Valuation
-	36,  // 60: openfief.views.v1.ListAccountValuationsResponse.totals:type_name -> openfief.views.v1.DateTotal
-	37,  // 61: openfief.views.v1.GetValuationStatusResponse.status:type_name -> openfief.views.v1.ValuationStatus
-	36,  // 62: openfief.views.v1.ListValuationTotalsResponse.totals:type_name -> openfief.views.v1.DateTotal
-	37,  // 63: openfief.views.v1.ListValuationStatusesResponse.statuses:type_name -> openfief.views.v1.ValuationStatus
+	35,  // 58: openfief.views.v1.ListAssertionChecksResponse.checks:type_name -> openfief.views.v1.AssertionCheck
+	36,  // 59: openfief.views.v1.ListAccountValuationsResponse.valuations:type_name -> openfief.views.v1.Valuation
+	37,  // 60: openfief.views.v1.ListAccountValuationsResponse.totals:type_name -> openfief.views.v1.DateTotal
+	38,  // 61: openfief.views.v1.GetValuationStatusResponse.status:type_name -> openfief.views.v1.ValuationStatus
+	37,  // 62: openfief.views.v1.ListValuationTotalsResponse.totals:type_name -> openfief.views.v1.DateTotal
+	38,  // 63: openfief.views.v1.ListValuationStatusesResponse.statuses:type_name -> openfief.views.v1.ValuationStatus
 	7,   // 64: openfief.views.v1.ListPriceChecksRequest.status:type_name -> openfief.views.v1.PriceCheckStatus
-	38,  // 65: openfief.views.v1.ListPriceChecksResponse.checks:type_name -> openfief.views.v1.PriceCheck
+	39,  // 65: openfief.views.v1.ListPriceChecksResponse.checks:type_name -> openfief.views.v1.PriceCheck
 	8,   // 66: openfief.views.v1.GetAllocationRequest.by:type_name -> openfief.views.v1.AllocationDimension
 	2,   // 67: openfief.views.v1.GetAllocationRequest.value:type_name -> openfief.views.v1.ValueKind
 	8,   // 68: openfief.views.v1.GetAllocationResponse.by:type_name -> openfief.views.v1.AllocationDimension
 	2,   // 69: openfief.views.v1.GetAllocationResponse.value:type_name -> openfief.views.v1.ValueKind
-	19,  // 70: openfief.views.v1.GetAllocationResponse.total_reporting:type_name -> openfief.views.v1.Money
-	39,  // 71: openfief.views.v1.GetAllocationResponse.groups:type_name -> openfief.views.v1.AllocationGroup
-	40,  // 72: openfief.views.v1.GetAllocationResponse.unvalued:type_name -> openfief.views.v1.UnvaluedHolding
-	19,  // 73: openfief.views.v1.PerformanceDay.value_reporting:type_name -> openfief.views.v1.Money
-	19,  // 74: openfief.views.v1.PerformanceDay.holdings_reporting:type_name -> openfief.views.v1.Money
-	19,  // 75: openfief.views.v1.PerformanceDay.cash_reporting:type_name -> openfief.views.v1.Money
-	19,  // 76: openfief.views.v1.PerformanceDay.in_transit_reporting:type_name -> openfief.views.v1.Money
-	19,  // 77: openfief.views.v1.PerformanceDay.flow_reporting:type_name -> openfief.views.v1.Money
-	19,  // 78: openfief.views.v1.Transfer.amount:type_name -> openfief.views.v1.Money
-	79,  // 79: openfief.views.v1.ListTransfersResponse.suggested:type_name -> openfief.views.v1.Transfer
-	79,  // 80: openfief.views.v1.ListTransfersResponse.confirmed:type_name -> openfief.views.v1.Transfer
-	79,  // 81: openfief.views.v1.ListTransfersResponse.rejected:type_name -> openfief.views.v1.Transfer
-	79,  // 82: openfief.views.v1.ListTransfersResponse.broken:type_name -> openfief.views.v1.Transfer
-	78,  // 83: openfief.views.v1.GetPerformanceResponse.days:type_name -> openfief.views.v1.PerformanceDay
+	20,  // 70: openfief.views.v1.GetAllocationResponse.total_reporting:type_name -> openfief.views.v1.Money
+	40,  // 71: openfief.views.v1.GetAllocationResponse.groups:type_name -> openfief.views.v1.AllocationGroup
+	41,  // 72: openfief.views.v1.GetAllocationResponse.unvalued:type_name -> openfief.views.v1.UnvaluedHolding
+	20,  // 73: openfief.views.v1.PerformanceDay.value_reporting:type_name -> openfief.views.v1.Money
+	20,  // 74: openfief.views.v1.PerformanceDay.holdings_reporting:type_name -> openfief.views.v1.Money
+	20,  // 75: openfief.views.v1.PerformanceDay.cash_reporting:type_name -> openfief.views.v1.Money
+	20,  // 76: openfief.views.v1.PerformanceDay.in_transit_reporting:type_name -> openfief.views.v1.Money
+	20,  // 77: openfief.views.v1.PerformanceDay.flow_reporting:type_name -> openfief.views.v1.Money
+	20,  // 78: openfief.views.v1.Transfer.amount:type_name -> openfief.views.v1.Money
+	80,  // 79: openfief.views.v1.ListTransfersResponse.suggested:type_name -> openfief.views.v1.Transfer
+	80,  // 80: openfief.views.v1.ListTransfersResponse.confirmed:type_name -> openfief.views.v1.Transfer
+	80,  // 81: openfief.views.v1.ListTransfersResponse.rejected:type_name -> openfief.views.v1.Transfer
+	80,  // 82: openfief.views.v1.ListTransfersResponse.broken:type_name -> openfief.views.v1.Transfer
+	79,  // 83: openfief.views.v1.GetPerformanceResponse.days:type_name -> openfief.views.v1.PerformanceDay
 	9,   // 84: openfief.views.v1.GetPerformanceResponse.gap:type_name -> openfief.views.v1.PerformanceGap
-	79,  // 85: openfief.views.v1.GetPerformanceResponse.transfers:type_name -> openfief.views.v1.Transfer
-	19,  // 86: openfief.views.v1.ValueChange.start_reporting:type_name -> openfief.views.v1.Money
-	19,  // 87: openfief.views.v1.ValueChange.end_reporting:type_name -> openfief.views.v1.Money
-	19,  // 88: openfief.views.v1.ValueChange.change_reporting:type_name -> openfief.views.v1.Money
-	84,  // 89: openfief.views.v1.GetPeriodChangeResponse.gross:type_name -> openfief.views.v1.ValueChange
-	84,  // 90: openfief.views.v1.GetPeriodChangeResponse.net:type_name -> openfief.views.v1.ValueChange
-	84,  // 91: openfief.views.v1.GetPeriodChangeResponse.liquidation:type_name -> openfief.views.v1.ValueChange
-	19,  // 92: openfief.views.v1.GetPeriodChangeResponse.deposits_reporting:type_name -> openfief.views.v1.Money
-	19,  // 93: openfief.views.v1.GetPeriodChangeResponse.withdrawals_reporting:type_name -> openfief.views.v1.Money
-	19,  // 94: openfief.views.v1.GetPeriodChangeResponse.net_deposits_reporting:type_name -> openfief.views.v1.Money
+	80,  // 85: openfief.views.v1.GetPerformanceResponse.transfers:type_name -> openfief.views.v1.Transfer
+	20,  // 86: openfief.views.v1.ValueChange.start_reporting:type_name -> openfief.views.v1.Money
+	20,  // 87: openfief.views.v1.ValueChange.end_reporting:type_name -> openfief.views.v1.Money
+	20,  // 88: openfief.views.v1.ValueChange.change_reporting:type_name -> openfief.views.v1.Money
+	85,  // 89: openfief.views.v1.GetPeriodChangeResponse.gross:type_name -> openfief.views.v1.ValueChange
+	85,  // 90: openfief.views.v1.GetPeriodChangeResponse.net:type_name -> openfief.views.v1.ValueChange
+	85,  // 91: openfief.views.v1.GetPeriodChangeResponse.liquidation:type_name -> openfief.views.v1.ValueChange
+	20,  // 92: openfief.views.v1.GetPeriodChangeResponse.deposits_reporting:type_name -> openfief.views.v1.Money
+	20,  // 93: openfief.views.v1.GetPeriodChangeResponse.withdrawals_reporting:type_name -> openfief.views.v1.Money
+	20,  // 94: openfief.views.v1.GetPeriodChangeResponse.net_deposits_reporting:type_name -> openfief.views.v1.Money
 	10,  // 95: openfief.views.v1.ModelTarget.kind:type_name -> openfief.views.v1.ModelTargetKind
-	20,  // 96: openfief.views.v1.ModelTarget.instrument:type_name -> openfief.views.v1.Instrument
-	87,  // 97: openfief.views.v1.ModelTargetHistory.target:type_name -> openfief.views.v1.ModelTarget
+	21,  // 96: openfief.views.v1.ModelTarget.instrument:type_name -> openfief.views.v1.Instrument
+	88,  // 97: openfief.views.v1.ModelTargetHistory.target:type_name -> openfief.views.v1.ModelTarget
 	11,  // 98: openfief.views.v1.ModelTargetHistory.gap:type_name -> openfief.views.v1.ModelHistoryGap
-	88,  // 99: openfief.views.v1.ModelTargetHistory.drawdown:type_name -> openfief.views.v1.Drawdown
-	87,  // 100: openfief.views.v1.GetModelPortfolioResponse.targets:type_name -> openfief.views.v1.ModelTarget
-	90,  // 101: openfief.views.v1.GetModelPortfolioResponse.days:type_name -> openfief.views.v1.BacktestDay
-	88,  // 102: openfief.views.v1.GetModelPortfolioResponse.drawdown:type_name -> openfief.views.v1.Drawdown
-	89,  // 103: openfief.views.v1.GetModelPortfolioResponse.target_histories:type_name -> openfief.views.v1.ModelTargetHistory
-	95,  // 104: openfief.views.v1.ListPluginsResponse.plugins:type_name -> openfief.views.v1.Plugin
+	89,  // 99: openfief.views.v1.ModelTargetHistory.drawdown:type_name -> openfief.views.v1.Drawdown
+	88,  // 100: openfief.views.v1.GetModelPortfolioResponse.targets:type_name -> openfief.views.v1.ModelTarget
+	91,  // 101: openfief.views.v1.GetModelPortfolioResponse.days:type_name -> openfief.views.v1.BacktestDay
+	89,  // 102: openfief.views.v1.GetModelPortfolioResponse.drawdown:type_name -> openfief.views.v1.Drawdown
+	90,  // 103: openfief.views.v1.GetModelPortfolioResponse.target_histories:type_name -> openfief.views.v1.ModelTargetHistory
+	96,  // 104: openfief.views.v1.ListPluginsResponse.plugins:type_name -> openfief.views.v1.Plugin
 	12,  // 105: openfief.views.v1.Plugin.trust:type_name -> openfief.views.v1.SignatureTrust
 	13,  // 106: openfief.views.v1.AttentionItemChange.state:type_name -> openfief.views.v1.AttentionItemState
 	14,  // 107: openfief.views.v1.AttentionItemChange.reason:type_name -> openfief.views.v1.AttentionItemReason
 	13,  // 108: openfief.views.v1.AttentionItem.state:type_name -> openfief.views.v1.AttentionItemState
-	96,  // 109: openfief.views.v1.AttentionItem.history:type_name -> openfief.views.v1.AttentionItemChange
+	97,  // 109: openfief.views.v1.AttentionItem.history:type_name -> openfief.views.v1.AttentionItemChange
 	15,  // 110: openfief.views.v1.AttentionItem.group:type_name -> openfief.views.v1.AttentionItemGroup
 	16,  // 111: openfief.views.v1.ListAttentionItemsRequest.view:type_name -> openfief.views.v1.AttentionView
-	97,  // 112: openfief.views.v1.ListAttentionItemsResponse.items:type_name -> openfief.views.v1.AttentionItem
-	101, // 113: openfief.views.v1.ActivityBatch.accounts:type_name -> openfief.views.v1.BatchAccount
+	98,  // 112: openfief.views.v1.ListAttentionItemsResponse.items:type_name -> openfief.views.v1.AttentionItem
+	102, // 113: openfief.views.v1.ActivityBatch.accounts:type_name -> openfief.views.v1.BatchAccount
 	4,   // 114: openfief.views.v1.ActivityChange.kind:type_name -> openfief.views.v1.TransactionKind
-	20,  // 115: openfief.views.v1.ActivityChange.instrument:type_name -> openfief.views.v1.Instrument
-	19,  // 116: openfief.views.v1.ActivityChange.amount:type_name -> openfief.views.v1.Money
+	21,  // 115: openfief.views.v1.ActivityChange.instrument:type_name -> openfief.views.v1.Instrument
+	20,  // 116: openfief.views.v1.ActivityChange.amount:type_name -> openfief.views.v1.Money
 	17,  // 117: openfief.views.v1.Activity.kind:type_name -> openfief.views.v1.ActivityKind
-	100, // 118: openfief.views.v1.Activity.batch:type_name -> openfief.views.v1.ActivityBatch
-	106, // 119: openfief.views.v1.Activity.attempt:type_name -> openfief.views.v1.SyncAttempt
-	102, // 120: openfief.views.v1.Activity.change:type_name -> openfief.views.v1.ActivityChange
-	103, // 121: openfief.views.v1.ListActivityResponse.activities:type_name -> openfief.views.v1.Activity
+	101, // 118: openfief.views.v1.Activity.batch:type_name -> openfief.views.v1.ActivityBatch
+	107, // 119: openfief.views.v1.Activity.attempt:type_name -> openfief.views.v1.SyncAttempt
+	103, // 120: openfief.views.v1.Activity.change:type_name -> openfief.views.v1.ActivityChange
+	104, // 121: openfief.views.v1.ListActivityResponse.activities:type_name -> openfief.views.v1.Activity
 	18,  // 122: openfief.views.v1.SyncAttempt.error_class:type_name -> openfief.views.v1.SyncErrorClass
-	101, // 123: openfief.views.v1.SyncAttempt.accounts:type_name -> openfief.views.v1.BatchAccount
+	102, // 123: openfief.views.v1.SyncAttempt.accounts:type_name -> openfief.views.v1.BatchAccount
 	18,  // 124: openfief.views.v1.SyncStatus.last_error_class:type_name -> openfief.views.v1.SyncErrorClass
-	107, // 125: openfief.views.v1.ListSyncStatusesResponse.statuses:type_name -> openfief.views.v1.SyncStatus
-	107, // 126: openfief.views.v1.ListSyncAttemptsResponse.status:type_name -> openfief.views.v1.SyncStatus
-	106, // 127: openfief.views.v1.ListSyncAttemptsResponse.attempts:type_name -> openfief.views.v1.SyncAttempt
-	20,  // 128: openfief.views.v1.InstrumentPrice.instrument:type_name -> openfief.views.v1.Instrument
-	19,  // 129: openfief.views.v1.InstrumentPrice.close:type_name -> openfief.views.v1.Money
-	20,  // 130: openfief.views.v1.InstrumentListing.instrument:type_name -> openfief.views.v1.Instrument
-	112, // 131: openfief.views.v1.InstrumentListing.latest_price:type_name -> openfief.views.v1.InstrumentPrice
-	113, // 132: openfief.views.v1.InstrumentDetail.listings:type_name -> openfief.views.v1.InstrumentListing
-	114, // 133: openfief.views.v1.InstrumentDetail.exemption_classes:type_name -> openfief.views.v1.InstrumentExemptionClass
-	116, // 134: openfief.views.v1.InstrumentDetail.bond_terms:type_name -> openfief.views.v1.BondSeriesTerms
-	19,  // 135: openfief.views.v1.BondSeriesTerms.early_redemption_fee:type_name -> openfief.views.v1.Money
-	117, // 136: openfief.views.v1.BondSeriesTerms.attribution:type_name -> openfief.views.v1.BondTermsAttribution
-	115, // 137: openfief.views.v1.GetInstrumentResponse.instrument:type_name -> openfief.views.v1.InstrumentDetail
-	112, // 138: openfief.views.v1.ListInstrumentPricesResponse.prices:type_name -> openfief.views.v1.InstrumentPrice
-	20,  // 139: openfief.views.v1.MarketQuoteListing.instrument:type_name -> openfief.views.v1.Instrument
-	123, // 140: openfief.views.v1.MarketQuote.listing:type_name -> openfief.views.v1.MarketQuoteListing
-	19,  // 141: openfief.views.v1.MarketQuote.latest:type_name -> openfief.views.v1.Money
-	125, // 142: openfief.views.v1.MarketQuote.history:type_name -> openfief.views.v1.MarketQuotePoint
-	19,  // 143: openfief.views.v1.MarketQuotePoint.close:type_name -> openfief.views.v1.Money
-	124, // 144: openfief.views.v1.GetMarketQuoteResponse.quote:type_name -> openfief.views.v1.MarketQuote
-	123, // 145: openfief.views.v1.GetMarketQuoteResponse.candidates:type_name -> openfief.views.v1.MarketQuoteListing
-	20,  // 146: openfief.views.v1.InstrumentHolding.instrument:type_name -> openfief.views.v1.Instrument
-	33,  // 147: openfief.views.v1.InstrumentHolding.lots:type_name -> openfief.views.v1.Lot
-	127, // 148: openfief.views.v1.ListInstrumentHoldingsResponse.holdings:type_name -> openfief.views.v1.InstrumentHolding
-	31,  // 149: openfief.views.v1.ListInstrumentTransactionsResponse.transactions:type_name -> openfief.views.v1.Transaction
-	41,  // 150: openfief.views.v1.ReadService.ListSleeves:input_type -> openfief.views.v1.ListSleevesRequest
-	43,  // 151: openfief.views.v1.ReadService.ListSleeveKinds:input_type -> openfief.views.v1.ListSleeveKindsRequest
-	47,  // 152: openfief.views.v1.ReadService.GetSettings:input_type -> openfief.views.v1.GetSettingsRequest
-	50,  // 153: openfief.views.v1.ReadService.ListYearlyTaxes:input_type -> openfief.views.v1.ListYearlyTaxesRequest
-	52,  // 154: openfief.views.v1.ReadService.ListAccounts:input_type -> openfief.views.v1.ListAccountsRequest
-	45,  // 155: openfief.views.v1.ReadService.ListConnectorBindings:input_type -> openfief.views.v1.ListConnectorBindingsRequest
-	54,  // 156: openfief.views.v1.ReadService.GetAccount:input_type -> openfief.views.v1.GetAccountRequest
-	56,  // 157: openfief.views.v1.ReadService.ListTransactions:input_type -> openfief.views.v1.ListTransactionsRequest
-	58,  // 158: openfief.views.v1.ReadService.ListHoldings:input_type -> openfief.views.v1.ListHoldingsRequest
-	60,  // 159: openfief.views.v1.ReadService.ListLots:input_type -> openfief.views.v1.ListLotsRequest
-	62,  // 160: openfief.views.v1.ReadService.ListCash:input_type -> openfief.views.v1.ListCashRequest
-	64,  // 161: openfief.views.v1.ReadService.ListAssertionChecks:input_type -> openfief.views.v1.ListAssertionChecksRequest
-	66,  // 162: openfief.views.v1.ReadService.ListAccountValuations:input_type -> openfief.views.v1.ListAccountValuationsRequest
-	68,  // 163: openfief.views.v1.ReadService.GetValuationStatus:input_type -> openfief.views.v1.GetValuationStatusRequest
-	70,  // 164: openfief.views.v1.ReadService.ListValuationTotals:input_type -> openfief.views.v1.ListValuationTotalsRequest
-	72,  // 165: openfief.views.v1.ReadService.ListValuationStatuses:input_type -> openfief.views.v1.ListValuationStatusesRequest
-	74,  // 166: openfief.views.v1.ReadService.ListPriceChecks:input_type -> openfief.views.v1.ListPriceChecksRequest
-	76,  // 167: openfief.views.v1.ReadService.GetAllocation:input_type -> openfief.views.v1.GetAllocationRequest
-	82,  // 168: openfief.views.v1.ReadService.GetPerformance:input_type -> openfief.views.v1.GetPerformanceRequest
-	85,  // 169: openfief.views.v1.ReadService.GetPeriodChange:input_type -> openfief.views.v1.GetPeriodChangeRequest
-	80,  // 170: openfief.views.v1.ReadService.ListTransfers:input_type -> openfief.views.v1.ListTransfersRequest
-	91,  // 171: openfief.views.v1.ReadService.GetModelPortfolio:input_type -> openfief.views.v1.GetModelPortfolioRequest
-	93,  // 172: openfief.views.v1.ReadService.ListPlugins:input_type -> openfief.views.v1.ListPluginsRequest
-	98,  // 173: openfief.views.v1.ReadService.ListAttentionItems:input_type -> openfief.views.v1.ListAttentionItemsRequest
-	104, // 174: openfief.views.v1.ReadService.ListActivity:input_type -> openfief.views.v1.ListActivityRequest
-	108, // 175: openfief.views.v1.ReadService.ListSyncStatuses:input_type -> openfief.views.v1.ListSyncStatusesRequest
-	110, // 176: openfief.views.v1.ReadService.ListSyncAttempts:input_type -> openfief.views.v1.ListSyncAttemptsRequest
-	118, // 177: openfief.views.v1.ReadService.GetInstrument:input_type -> openfief.views.v1.GetInstrumentRequest
-	120, // 178: openfief.views.v1.ReadService.ListInstrumentPrices:input_type -> openfief.views.v1.ListInstrumentPricesRequest
-	122, // 179: openfief.views.v1.ReadService.GetMarketQuote:input_type -> openfief.views.v1.GetMarketQuoteRequest
-	128, // 180: openfief.views.v1.ReadService.ListInstrumentHoldings:input_type -> openfief.views.v1.ListInstrumentHoldingsRequest
-	130, // 181: openfief.views.v1.ReadService.ListInstrumentTransactions:input_type -> openfief.views.v1.ListInstrumentTransactionsRequest
-	42,  // 182: openfief.views.v1.ReadService.ListSleeves:output_type -> openfief.views.v1.ListSleevesResponse
-	44,  // 183: openfief.views.v1.ReadService.ListSleeveKinds:output_type -> openfief.views.v1.ListSleeveKindsResponse
-	48,  // 184: openfief.views.v1.ReadService.GetSettings:output_type -> openfief.views.v1.GetSettingsResponse
-	51,  // 185: openfief.views.v1.ReadService.ListYearlyTaxes:output_type -> openfief.views.v1.ListYearlyTaxesResponse
-	53,  // 186: openfief.views.v1.ReadService.ListAccounts:output_type -> openfief.views.v1.ListAccountsResponse
-	46,  // 187: openfief.views.v1.ReadService.ListConnectorBindings:output_type -> openfief.views.v1.ListConnectorBindingsResponse
-	55,  // 188: openfief.views.v1.ReadService.GetAccount:output_type -> openfief.views.v1.GetAccountResponse
-	57,  // 189: openfief.views.v1.ReadService.ListTransactions:output_type -> openfief.views.v1.ListTransactionsResponse
-	59,  // 190: openfief.views.v1.ReadService.ListHoldings:output_type -> openfief.views.v1.ListHoldingsResponse
-	61,  // 191: openfief.views.v1.ReadService.ListLots:output_type -> openfief.views.v1.ListLotsResponse
-	63,  // 192: openfief.views.v1.ReadService.ListCash:output_type -> openfief.views.v1.ListCashResponse
-	65,  // 193: openfief.views.v1.ReadService.ListAssertionChecks:output_type -> openfief.views.v1.ListAssertionChecksResponse
-	67,  // 194: openfief.views.v1.ReadService.ListAccountValuations:output_type -> openfief.views.v1.ListAccountValuationsResponse
-	69,  // 195: openfief.views.v1.ReadService.GetValuationStatus:output_type -> openfief.views.v1.GetValuationStatusResponse
-	71,  // 196: openfief.views.v1.ReadService.ListValuationTotals:output_type -> openfief.views.v1.ListValuationTotalsResponse
-	73,  // 197: openfief.views.v1.ReadService.ListValuationStatuses:output_type -> openfief.views.v1.ListValuationStatusesResponse
-	75,  // 198: openfief.views.v1.ReadService.ListPriceChecks:output_type -> openfief.views.v1.ListPriceChecksResponse
-	77,  // 199: openfief.views.v1.ReadService.GetAllocation:output_type -> openfief.views.v1.GetAllocationResponse
-	83,  // 200: openfief.views.v1.ReadService.GetPerformance:output_type -> openfief.views.v1.GetPerformanceResponse
-	86,  // 201: openfief.views.v1.ReadService.GetPeriodChange:output_type -> openfief.views.v1.GetPeriodChangeResponse
-	81,  // 202: openfief.views.v1.ReadService.ListTransfers:output_type -> openfief.views.v1.ListTransfersResponse
-	92,  // 203: openfief.views.v1.ReadService.GetModelPortfolio:output_type -> openfief.views.v1.GetModelPortfolioResponse
-	94,  // 204: openfief.views.v1.ReadService.ListPlugins:output_type -> openfief.views.v1.ListPluginsResponse
-	99,  // 205: openfief.views.v1.ReadService.ListAttentionItems:output_type -> openfief.views.v1.ListAttentionItemsResponse
-	105, // 206: openfief.views.v1.ReadService.ListActivity:output_type -> openfief.views.v1.ListActivityResponse
-	109, // 207: openfief.views.v1.ReadService.ListSyncStatuses:output_type -> openfief.views.v1.ListSyncStatusesResponse
-	111, // 208: openfief.views.v1.ReadService.ListSyncAttempts:output_type -> openfief.views.v1.ListSyncAttemptsResponse
-	119, // 209: openfief.views.v1.ReadService.GetInstrument:output_type -> openfief.views.v1.GetInstrumentResponse
-	121, // 210: openfief.views.v1.ReadService.ListInstrumentPrices:output_type -> openfief.views.v1.ListInstrumentPricesResponse
-	126, // 211: openfief.views.v1.ReadService.GetMarketQuote:output_type -> openfief.views.v1.GetMarketQuoteResponse
-	129, // 212: openfief.views.v1.ReadService.ListInstrumentHoldings:output_type -> openfief.views.v1.ListInstrumentHoldingsResponse
-	131, // 213: openfief.views.v1.ReadService.ListInstrumentTransactions:output_type -> openfief.views.v1.ListInstrumentTransactionsResponse
-	182, // [182:214] is the sub-list for method output_type
-	150, // [150:182] is the sub-list for method input_type
-	150, // [150:150] is the sub-list for extension type_name
-	150, // [150:150] is the sub-list for extension extendee
-	0,   // [0:150] is the sub-list for field type_name
+	109, // 125: openfief.views.v1.SyncStatus.missing_prices:type_name -> openfief.views.v1.MissingPrices
+	19,  // 126: openfief.views.v1.MissingPrices.kind:type_name -> openfief.views.v1.MissingPricesKind
+	108, // 127: openfief.views.v1.ListSyncStatusesResponse.statuses:type_name -> openfief.views.v1.SyncStatus
+	108, // 128: openfief.views.v1.ListSyncAttemptsResponse.status:type_name -> openfief.views.v1.SyncStatus
+	107, // 129: openfief.views.v1.ListSyncAttemptsResponse.attempts:type_name -> openfief.views.v1.SyncAttempt
+	21,  // 130: openfief.views.v1.InstrumentPrice.instrument:type_name -> openfief.views.v1.Instrument
+	20,  // 131: openfief.views.v1.InstrumentPrice.close:type_name -> openfief.views.v1.Money
+	21,  // 132: openfief.views.v1.InstrumentListing.instrument:type_name -> openfief.views.v1.Instrument
+	114, // 133: openfief.views.v1.InstrumentListing.latest_price:type_name -> openfief.views.v1.InstrumentPrice
+	115, // 134: openfief.views.v1.InstrumentDetail.listings:type_name -> openfief.views.v1.InstrumentListing
+	116, // 135: openfief.views.v1.InstrumentDetail.exemption_classes:type_name -> openfief.views.v1.InstrumentExemptionClass
+	118, // 136: openfief.views.v1.InstrumentDetail.bond_terms:type_name -> openfief.views.v1.BondSeriesTerms
+	20,  // 137: openfief.views.v1.BondSeriesTerms.early_redemption_fee:type_name -> openfief.views.v1.Money
+	119, // 138: openfief.views.v1.BondSeriesTerms.attribution:type_name -> openfief.views.v1.BondTermsAttribution
+	117, // 139: openfief.views.v1.GetInstrumentResponse.instrument:type_name -> openfief.views.v1.InstrumentDetail
+	114, // 140: openfief.views.v1.ListInstrumentPricesResponse.prices:type_name -> openfief.views.v1.InstrumentPrice
+	21,  // 141: openfief.views.v1.MarketQuoteListing.instrument:type_name -> openfief.views.v1.Instrument
+	125, // 142: openfief.views.v1.MarketQuote.listing:type_name -> openfief.views.v1.MarketQuoteListing
+	20,  // 143: openfief.views.v1.MarketQuote.latest:type_name -> openfief.views.v1.Money
+	127, // 144: openfief.views.v1.MarketQuote.history:type_name -> openfief.views.v1.MarketQuotePoint
+	20,  // 145: openfief.views.v1.MarketQuotePoint.close:type_name -> openfief.views.v1.Money
+	126, // 146: openfief.views.v1.GetMarketQuoteResponse.quote:type_name -> openfief.views.v1.MarketQuote
+	125, // 147: openfief.views.v1.GetMarketQuoteResponse.candidates:type_name -> openfief.views.v1.MarketQuoteListing
+	21,  // 148: openfief.views.v1.InstrumentHolding.instrument:type_name -> openfief.views.v1.Instrument
+	34,  // 149: openfief.views.v1.InstrumentHolding.lots:type_name -> openfief.views.v1.Lot
+	129, // 150: openfief.views.v1.ListInstrumentHoldingsResponse.holdings:type_name -> openfief.views.v1.InstrumentHolding
+	32,  // 151: openfief.views.v1.ListInstrumentTransactionsResponse.transactions:type_name -> openfief.views.v1.Transaction
+	42,  // 152: openfief.views.v1.ReadService.ListSleeves:input_type -> openfief.views.v1.ListSleevesRequest
+	44,  // 153: openfief.views.v1.ReadService.ListSleeveKinds:input_type -> openfief.views.v1.ListSleeveKindsRequest
+	48,  // 154: openfief.views.v1.ReadService.GetSettings:input_type -> openfief.views.v1.GetSettingsRequest
+	51,  // 155: openfief.views.v1.ReadService.ListYearlyTaxes:input_type -> openfief.views.v1.ListYearlyTaxesRequest
+	53,  // 156: openfief.views.v1.ReadService.ListAccounts:input_type -> openfief.views.v1.ListAccountsRequest
+	46,  // 157: openfief.views.v1.ReadService.ListConnectorBindings:input_type -> openfief.views.v1.ListConnectorBindingsRequest
+	55,  // 158: openfief.views.v1.ReadService.GetAccount:input_type -> openfief.views.v1.GetAccountRequest
+	57,  // 159: openfief.views.v1.ReadService.ListTransactions:input_type -> openfief.views.v1.ListTransactionsRequest
+	59,  // 160: openfief.views.v1.ReadService.ListHoldings:input_type -> openfief.views.v1.ListHoldingsRequest
+	61,  // 161: openfief.views.v1.ReadService.ListLots:input_type -> openfief.views.v1.ListLotsRequest
+	63,  // 162: openfief.views.v1.ReadService.ListCash:input_type -> openfief.views.v1.ListCashRequest
+	65,  // 163: openfief.views.v1.ReadService.ListAssertionChecks:input_type -> openfief.views.v1.ListAssertionChecksRequest
+	67,  // 164: openfief.views.v1.ReadService.ListAccountValuations:input_type -> openfief.views.v1.ListAccountValuationsRequest
+	69,  // 165: openfief.views.v1.ReadService.GetValuationStatus:input_type -> openfief.views.v1.GetValuationStatusRequest
+	71,  // 166: openfief.views.v1.ReadService.ListValuationTotals:input_type -> openfief.views.v1.ListValuationTotalsRequest
+	73,  // 167: openfief.views.v1.ReadService.ListValuationStatuses:input_type -> openfief.views.v1.ListValuationStatusesRequest
+	75,  // 168: openfief.views.v1.ReadService.ListPriceChecks:input_type -> openfief.views.v1.ListPriceChecksRequest
+	77,  // 169: openfief.views.v1.ReadService.GetAllocation:input_type -> openfief.views.v1.GetAllocationRequest
+	83,  // 170: openfief.views.v1.ReadService.GetPerformance:input_type -> openfief.views.v1.GetPerformanceRequest
+	86,  // 171: openfief.views.v1.ReadService.GetPeriodChange:input_type -> openfief.views.v1.GetPeriodChangeRequest
+	81,  // 172: openfief.views.v1.ReadService.ListTransfers:input_type -> openfief.views.v1.ListTransfersRequest
+	92,  // 173: openfief.views.v1.ReadService.GetModelPortfolio:input_type -> openfief.views.v1.GetModelPortfolioRequest
+	94,  // 174: openfief.views.v1.ReadService.ListPlugins:input_type -> openfief.views.v1.ListPluginsRequest
+	99,  // 175: openfief.views.v1.ReadService.ListAttentionItems:input_type -> openfief.views.v1.ListAttentionItemsRequest
+	105, // 176: openfief.views.v1.ReadService.ListActivity:input_type -> openfief.views.v1.ListActivityRequest
+	110, // 177: openfief.views.v1.ReadService.ListSyncStatuses:input_type -> openfief.views.v1.ListSyncStatusesRequest
+	112, // 178: openfief.views.v1.ReadService.ListSyncAttempts:input_type -> openfief.views.v1.ListSyncAttemptsRequest
+	120, // 179: openfief.views.v1.ReadService.GetInstrument:input_type -> openfief.views.v1.GetInstrumentRequest
+	122, // 180: openfief.views.v1.ReadService.ListInstrumentPrices:input_type -> openfief.views.v1.ListInstrumentPricesRequest
+	124, // 181: openfief.views.v1.ReadService.GetMarketQuote:input_type -> openfief.views.v1.GetMarketQuoteRequest
+	130, // 182: openfief.views.v1.ReadService.ListInstrumentHoldings:input_type -> openfief.views.v1.ListInstrumentHoldingsRequest
+	132, // 183: openfief.views.v1.ReadService.ListInstrumentTransactions:input_type -> openfief.views.v1.ListInstrumentTransactionsRequest
+	43,  // 184: openfief.views.v1.ReadService.ListSleeves:output_type -> openfief.views.v1.ListSleevesResponse
+	45,  // 185: openfief.views.v1.ReadService.ListSleeveKinds:output_type -> openfief.views.v1.ListSleeveKindsResponse
+	49,  // 186: openfief.views.v1.ReadService.GetSettings:output_type -> openfief.views.v1.GetSettingsResponse
+	52,  // 187: openfief.views.v1.ReadService.ListYearlyTaxes:output_type -> openfief.views.v1.ListYearlyTaxesResponse
+	54,  // 188: openfief.views.v1.ReadService.ListAccounts:output_type -> openfief.views.v1.ListAccountsResponse
+	47,  // 189: openfief.views.v1.ReadService.ListConnectorBindings:output_type -> openfief.views.v1.ListConnectorBindingsResponse
+	56,  // 190: openfief.views.v1.ReadService.GetAccount:output_type -> openfief.views.v1.GetAccountResponse
+	58,  // 191: openfief.views.v1.ReadService.ListTransactions:output_type -> openfief.views.v1.ListTransactionsResponse
+	60,  // 192: openfief.views.v1.ReadService.ListHoldings:output_type -> openfief.views.v1.ListHoldingsResponse
+	62,  // 193: openfief.views.v1.ReadService.ListLots:output_type -> openfief.views.v1.ListLotsResponse
+	64,  // 194: openfief.views.v1.ReadService.ListCash:output_type -> openfief.views.v1.ListCashResponse
+	66,  // 195: openfief.views.v1.ReadService.ListAssertionChecks:output_type -> openfief.views.v1.ListAssertionChecksResponse
+	68,  // 196: openfief.views.v1.ReadService.ListAccountValuations:output_type -> openfief.views.v1.ListAccountValuationsResponse
+	70,  // 197: openfief.views.v1.ReadService.GetValuationStatus:output_type -> openfief.views.v1.GetValuationStatusResponse
+	72,  // 198: openfief.views.v1.ReadService.ListValuationTotals:output_type -> openfief.views.v1.ListValuationTotalsResponse
+	74,  // 199: openfief.views.v1.ReadService.ListValuationStatuses:output_type -> openfief.views.v1.ListValuationStatusesResponse
+	76,  // 200: openfief.views.v1.ReadService.ListPriceChecks:output_type -> openfief.views.v1.ListPriceChecksResponse
+	78,  // 201: openfief.views.v1.ReadService.GetAllocation:output_type -> openfief.views.v1.GetAllocationResponse
+	84,  // 202: openfief.views.v1.ReadService.GetPerformance:output_type -> openfief.views.v1.GetPerformanceResponse
+	87,  // 203: openfief.views.v1.ReadService.GetPeriodChange:output_type -> openfief.views.v1.GetPeriodChangeResponse
+	82,  // 204: openfief.views.v1.ReadService.ListTransfers:output_type -> openfief.views.v1.ListTransfersResponse
+	93,  // 205: openfief.views.v1.ReadService.GetModelPortfolio:output_type -> openfief.views.v1.GetModelPortfolioResponse
+	95,  // 206: openfief.views.v1.ReadService.ListPlugins:output_type -> openfief.views.v1.ListPluginsResponse
+	100, // 207: openfief.views.v1.ReadService.ListAttentionItems:output_type -> openfief.views.v1.ListAttentionItemsResponse
+	106, // 208: openfief.views.v1.ReadService.ListActivity:output_type -> openfief.views.v1.ListActivityResponse
+	111, // 209: openfief.views.v1.ReadService.ListSyncStatuses:output_type -> openfief.views.v1.ListSyncStatusesResponse
+	113, // 210: openfief.views.v1.ReadService.ListSyncAttempts:output_type -> openfief.views.v1.ListSyncAttemptsResponse
+	121, // 211: openfief.views.v1.ReadService.GetInstrument:output_type -> openfief.views.v1.GetInstrumentResponse
+	123, // 212: openfief.views.v1.ReadService.ListInstrumentPrices:output_type -> openfief.views.v1.ListInstrumentPricesResponse
+	128, // 213: openfief.views.v1.ReadService.GetMarketQuote:output_type -> openfief.views.v1.GetMarketQuoteResponse
+	131, // 214: openfief.views.v1.ReadService.ListInstrumentHoldings:output_type -> openfief.views.v1.ListInstrumentHoldingsResponse
+	133, // 215: openfief.views.v1.ReadService.ListInstrumentTransactions:output_type -> openfief.views.v1.ListInstrumentTransactionsResponse
+	184, // [184:216] is the sub-list for method output_type
+	152, // [152:184] is the sub-list for method input_type
+	152, // [152:152] is the sub-list for extension type_name
+	152, // [152:152] is the sub-list for extension extendee
+	0,   // [0:152] is the sub-list for field type_name
 }
 
 func init() { file_openfief_views_v1_read_service_proto_init() }
@@ -10717,8 +10902,8 @@ func file_openfief_views_v1_read_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openfief_views_v1_read_service_proto_rawDesc), len(file_openfief_views_v1_read_service_proto_rawDesc)),
-			NumEnums:      19,
-			NumMessages:   113,
+			NumEnums:      20,
+			NumMessages:   114,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

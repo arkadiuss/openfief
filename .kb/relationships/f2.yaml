@@ -1168,6 +1168,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84955aea4866
+  - type: specified_by
+    from: REQ-execution-open-fill
+    to: SCEN-execution-open-fill
+    created_at: 2026-12-24T21:36:47.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30e99e2965ab
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-ruleset-store-addruleset
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:59:32.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25f68ca83115
+  - type: implements
+    from: SYM-m1-fiefs-postgres-ruleset-store-addruleset
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:59:32.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72edf5da14e0
   - type: implements
     from: SYM-m1-views-fief-fiefthesis
     to: REQ-views-fief-page-whole-budget
@@ -1273,6 +1294,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73621cd18a33
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unbookedreports
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:32:05.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d568024fc453
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unbookedreports
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:32:05.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f83324ceca29
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-kill-test-testkilledagentsintentisrefused
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:20:41.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35653207a13e
+  - type: implements
+    from: SYM-m1-orchestration-app-wakes-attempt
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:38:35.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a3cd2f6ad2b
+  - type: covered_by
+    from: SYM-m1-orchestration-app-wakes-attempt
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:38:35.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8512f8cfc2e2
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-rig-order
     to: TEST-execution-simulated-broker-contract

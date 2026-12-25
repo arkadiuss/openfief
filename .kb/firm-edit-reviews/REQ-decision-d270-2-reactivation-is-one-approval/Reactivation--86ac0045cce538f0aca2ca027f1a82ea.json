@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fief.go",
   "symbol": "Reactivation",
   "verdict": "keeps",
-  "note": "Still one approval that carries the mode and the settings. It now also names what the owner resolved by hand, and is refused when that list isn't complete (byhand.go). The author allowed checked reviews on 2026-12-24.",
+  "note": "It still holds one approval with the mode and the settings, and now optionally a rule set. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:6d79c66303142cdea0c01b49ec7753b94eb232ba570e521f40eab3653c39f62b",
-  "codeHash": "sha256:f8d7d479a279e6fb6ef3d37eb904dcd2cce3623f970c9e931f8525201c743645",
+  "codeHash": "sha256:0e71273ed05a38fac9a39c001727dc676e5f5d1be9eb316db32083f8944b3694",
   "startLine": 283,
-  "endLine": 314,
-  "recordedAt": "2026-12-24T15:28:37.845Z"
+  "endLine": 317,
+  "recordedAt": "2026-12-25T01:15:35.229Z"
 }

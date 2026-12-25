@@ -1,0 +1,58 @@
+package execution
+
+import (
+	"fmt"
+	"slices"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
+)
+
+// SimulatedTradingDay reports whether the simulated broker's venue trades on d: Monday to
+// Friday, on every holiday too. It is the only calendar there is, and the demo's
+// synthetic prices are of its days. No real exchange has one.
+func SimulatedTradingDay(d kernel.Date) bool {
+	switch time.Date(d.Year(), d.Month(), d.Day(), 0, 0, 0, 0, time.UTC).Weekday() {
+	case time.Saturday, time.Sunday:
+		return false
+	case time.Monday, time.Tuesday, time.Wednesday, time.Thursday, time.Friday:
+		return true
+	}
+	return false
+}
+
+// SimulatedSessions returns the simulated venue's sessions from the day from to the day
+// it is in loc at the time now, in date order. A session lasts its whole day in loc,
+// from midnight to midnight, as a day's one price holds from its start.
+func SimulatedSessions(from kernel.Date, now time.Time, loc *time.Location) ([]TradingSession, error) {
+	year, month, day := now.In(loc).Date()
+	today, err := kernel.NewDate(year, month, day)
+	if err != nil {
+		return nil, fmt.Errorf("the day it is: %w", err)
+	}
+	var out []TradingSession
+	for d := from; !d.After(today); d = d.AddDays(1) {
+		if SimulatedTradingDay(d) {
+			out = append(out, TradingSession{Date: d, Opens: midnight(d, loc), Closes: midnight(d.AddDays(1), loc)})
+		}
+	}
+	return out, nil
+}
+
+// midnight returns when d begins in loc.
+func midnight(d kernel.Date, loc *time.Location) time.Time {
+	return time.Date(d.Year(), d.Month(), d.Day(), 0, 0, 0, 0, loc)
+}
+
+// SimulatedTurnoverDays returns the last 20 trading days the simulated venue completed
+// before today, in date order: those the minimum-liquidity rule averages over (D-273).
+func SimulatedTurnoverDays(today kernel.Date) []kernel.Date {
+	out := make([]kernel.Date, 0, turnoverDays)
+	for d := today.AddDays(-1); len(out) < turnoverDays; d = d.AddDays(-1) {
+		if SimulatedTradingDay(d) {
+			out = append(out, d)
+		}
+	}
+	slices.Reverse(out)
+	return out
+}

@@ -1456,6 +1456,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-076310b35187
   - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-market-now
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:51:31.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7635474ff0e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:35:32.318Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e365b22ac579
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue
+    to: REQ-execution-simulated-calendar
+    created_at: 2026-12-24T18:35:32.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04fb7cdd1ccb
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-testrulechangecanonical
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T19:57:26.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de7cf0445747
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-fiefnames-sleeves
     to: TEST-core-fief-pages
     created_at: 2026-12-24T20:23:02.142Z
@@ -1497,6 +1525,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c391b4a9ef89
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesources
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:20:27.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15fb190da35d
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testpausedcorestartsnoagent
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:08:30.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-887542bdedc5
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testfloodisonewake
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:08:45.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b0e34515359
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-forget-store-forgetevents
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:12:06.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-432dc3eaba7c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-forget-store-forgetevents
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:12:06.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-431ad3bc10a6
   - type: implements
     from: SYM-m1-execution-app-simbroker-market-state-refuse
     to: REQ-execution-simulated-broker-connection
@@ -1574,3 +1637,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d3dc2287db3
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-guess
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:39:17.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f7564dc5e2f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsales-test-testafiefsellswhatitholdsinoneorder
+    to: TEST-core-fief-sales
+    created_at: 2026-12-25T09:48:23.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-141caaefa327

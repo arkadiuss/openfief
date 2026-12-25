@@ -23,6 +23,8 @@ const (
 	streamIBKR uint64 = 0x1b0001
 	streamXTB  uint64 = 0x470002
 	streamWalk uint64 = 0x9a0000
+	// streamVolume has a number of its own for each instrument and day.
+	streamVolume uint64 = 0xb30000
 )
 
 // Dataset is the demo dataset: a synthetic portfolio, its history from
@@ -138,7 +140,7 @@ func newMarket(seed uint64, first, last kernel.Date, ds *Dataset) (*market, erro
 		in := &ds.Instruments[i]
 		path := cut(walkOf(seed, i, in), first, last)
 		m.bySymbol[in.Instrument.Symbol], m.paths[in] = in, path
-		ds.Prices = append(ds.Prices, prices(in, path, first, last)...)
+		ds.Prices = append(ds.Prices, prices(seed, i, in, path, first, last)...)
 	}
 	return m, nil
 }

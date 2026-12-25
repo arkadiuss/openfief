@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fief.go",
   "symbol": "Reactivation",
   "verdict": "keeps",
-  "note": "Two new fields list the orders settled and the fills answered by hand since the last approval. The drawdown limit and the check that it is wider than the fall are unchanged. The author allowed checked reviews on 2026-12-24.",
+  "note": "Only the field Rules is added. The limit and the value now are as before. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:a0e3969343a4c21f598b413e07872ced0d52d018e33345dca3a29ba3063eb578",
-  "codeHash": "sha256:f8d7d479a279e6fb6ef3d37eb904dcd2cce3623f970c9e931f8525201c743645",
+  "codeHash": "sha256:0e71273ed05a38fac9a39c001727dc676e5f5d1be9eb316db32083f8944b3694",
   "startLine": 283,
-  "endLine": 314,
-  "recordedAt": "2026-12-24T15:28:37.845Z"
+  "endLine": 317,
+  "recordedAt": "2026-12-25T01:15:35.229Z"
 }

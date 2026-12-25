@@ -1539,6 +1539,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98ba0c908342
+  - type: verified_by
+    from: SCEN-execution-late-units
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:36:23.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ae6c204c0bf
+  - type: covered_by
+    from: SYM-gateway-execution-account-books-mayhavesold
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:38:15.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51c0a95cd5c4
+  - type: implements
+    from: SYM-gateway-execution-account-books-mayhavesold
+    to: REQ-execution-open-fill
+    created_at: 2026-12-24T21:38:15.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97f65c41ac18
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditverify-test-auditwriterover
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:30:51.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f9ed860aa6a
   - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-fiefnames
     to: TEST-core-fief-pages
@@ -1595,3 +1623,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc2ec8f8cfaf
+  - type: implements
+    from: SYM-mp-ingest-parsemissingpriceskind
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:08:13.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-373cf0768836
+  - type: covered_by
+    from: SYM-mp-ingest-parsemissingpriceskind
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:08:13.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79126f616031
+  - type: executable_for
+    from: SYM-mp-test-attention-app-testmissingpricesitem
+    to: TEST-attention-app-missing-prices
+    created_at: 2026-12-25T06:16:13.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c0f11df15c7
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:43:31.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f4ff757f687
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unaccountedorders
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:05.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f32ed8f5f8ca
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-outsidetrade-when
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:16:19.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42a0ca7677db
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-outsidetrade-when
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:16:19.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf230fd8d03

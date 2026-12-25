@@ -1001,6 +1001,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9b189920df1c
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefturnover-test-fixedclock
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:37:15.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bc902b9aff3
+  - type: executable_for
     from: SYM-m1-views-ui-fiefs-fakes-test-terms
     to: TEST-ui-fiefs
     created_at: 2026-12-24T20:41:11.966Z
@@ -1035,6 +1042,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e74f7367738
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-situation
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:51:02.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa9e2cbe9bc8
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-situation
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:51:02.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5085bffe6cdb
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker-timeout
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:02:44.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d08b051cbff7
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker-timeout
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:02:44.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-129ed5833f92
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker-timeout
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:02:44.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d03c28078542
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-cash-test-history-spare
     to: TEST-core-gateway-random-faults
@@ -1056,3 +1098,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7d4ed5af2e2
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-crosscheck
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:05:18.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04cbdc8d1c1b
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-rig-wantwholefill
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:09:04.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-734542071f90

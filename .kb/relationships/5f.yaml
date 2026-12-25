@@ -1133,6 +1133,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c4508973056
+  - type: specified_by
+    from: REQ-execution-late-units
+    to: SCEN-execution-late-units
+    created_at: 2026-12-24T21:36:29.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f948d44a4cd8
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-testsalehidesnodeposit
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:40:17.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c97aa75c5a00
+  - type: covered_by
+    from: SYM-m1-execution-latestprice-wellformed
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T15:55:06.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d65d3cd3e91a
+  - type: implements
+    from: SYM-m1-execution-latestprice-wellformed
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T15:55:06.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdce859ff57e
+  - type: verified_by
+    from: SCEN-ingest-price-volume
+    to: TEST-ingest-price-volume
+    created_at: 2026-12-24T18:27:16.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd40fc3a1f17
+  - type: verified_by
+    from: SCEN-ingest-price-volume
+    to: TEST-valuation-eodhd-volume
+    created_at: 2026-12-24T18:27:16.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a45e31013045
   - type: implements
     from: SYM-m1-views-app-fiefview-fiefview-views-history
     to: REQ-fiefs-transitions-kept

@@ -1574,6 +1574,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8449ac6ea41
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-testchangerules
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:01:48.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03e9a03b84d7
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-side
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:02:01.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6b5a328502f
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-side
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:02:02.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d1256f9b713
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-getquoteagetradingdays
     to: REQ-views-fief-page-whole-budget
@@ -1644,6 +1665,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c449964b4e1
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-capof
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:56:02.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff8a550f0c45
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-capof
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:56:02.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d14dff8e8a2b
   - type: covered_by
     from: SYM-gateway-execution-app-settlingorder-placed-filled
     to: TEST-core-gateway-settling
@@ -1686,6 +1721,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71488e358196
+  - type: verified_by
+    from: SCEN-execution-settings-conflict
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:23:37.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d8c63ee2004
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-valueunknownerror-error
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:46:34.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22536aa46cc5
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-valueunknownerror-error
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:46:34.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76ac5df125a5
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fake-test-splitref
     to: TEST-identity-reconcile-at-once
@@ -1700,3 +1756,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a6cc76598b1
+  - type: implements
+    from: SYM-views-pb-missing-prices-proto-reflect
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:40:51.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a0afe30c83b
+  - type: covered_by
+    from: SYM-views-pb-missing-prices-proto-reflect
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:40:51.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b223c84801b
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-trading-tradingschema
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-25T01:02:50.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6672b34a3f59
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-trading-tradingschema
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T01:02:50.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdca24b4756d
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-testaresetthatbreaksoff
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T06:21:21.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dc410b3f305

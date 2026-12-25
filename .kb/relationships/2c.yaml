@@ -1589,6 +1589,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e6c5493ecf35
   - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-market-latestprice
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:50:58.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33544c1c3886
+  - type: covered_by
+    from: SYM-m1-execution-beforemarket-policy-beforemarket
+    to: TEST-execution-before-market
+    created_at: 2026-12-24T19:54:34.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6755276a12fb
+  - type: implements
+    from: SYM-m1-execution-beforemarket-policy-beforemarket
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T19:54:34.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b28c9eb3da2
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-listable
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T19:57:02.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a94feb3bff8
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-listable
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T19:57:03.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e442ceefb7cd
+  - type: executable_for
     from: SYM-m1-views-app-fiefview-fiefview-test-owners
     to: TEST-views-fief-use-cases
     created_at: 2026-12-24T20:28:42.195Z
@@ -1630,6 +1665,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4a252b97893
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-queued-insert
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:04:07.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-706a4e30978a
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-queued-insert
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:04:07.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfb28401e045
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-queued-insert
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:04:07.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-971c43a64f49
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-teststoppedwakeneverstarts
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:12:24.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f007ba773497
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testkillsofonescopeareone
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T22:35:30.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18f0d5fb22e5
   - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-testgatewaytradesatthesimulatedbroker
     to: TEST-core-simulated-broker
@@ -1728,3 +1798,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b8997c45a69
+  - type: verified_by
+    from: SCEN-core-trading-audit-with-the-change
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:03.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f088e58472b8
+  - type: verified_by
+    from: SCEN-core-audit-cancel-names-the-order
+    to: TEST-core-trading-audit
+    created_at: 2026-12-25T14:52:07.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-baa98cf08fb9
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-stuckjobs
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T15:31:38.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-357e98eaee32
+  - type: implements
+    from: SYM-gateway-valuation-postgres-status-stuckjobs
+    to: REQ-attention-audit-entry-refused
+    created_at: 2026-12-25T15:31:38.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15d1d1fa56f3

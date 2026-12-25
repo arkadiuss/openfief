@@ -139,7 +139,7 @@ func (f *placedFixture) wantHeld(t *testing.T, step string, id fiefs.ID, more ..
 	want = append(want, "fief:"+string(id)+"#household@household:home")
 	for _, m := range more {
 		if version, relation, ok := strings.Cut(m, " "); ok {
-			want = append(want, "thesis_version:"+version+"/thesis-1#"+relation+"@fief:"+string(id))
+			want = append(want, "thesis_version:"+version+"/"+fiefThesis+"#"+relation+"@fief:"+string(id))
 			continue
 		}
 		want = append(want, "fief:"+string(id)+"#"+m)
@@ -161,7 +161,7 @@ func (f *placedFixture) proposeOnAccount(t *testing.T) {
 	t.Helper()
 	l, err := fiefs.NewLease(zloty(t, "1000"))
 	noErr(t, "the lease", err)
-	noErr(t, "proposing", f.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: "f1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: "thesis-1", Lease: l, Account: "account-1"}))
+	noErr(t, "proposing", f.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: "f1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: fiefThesis, Lease: l, Account: "account-1"}))
 }
 
 // TestFiefJoinsItsAccountsGrantWhenFirstApproved checks what the model holds of a fief
@@ -177,9 +177,10 @@ func TestFiefJoinsItsAccountsGrantWhenFirstApproved(t *testing.T) {
 	const followed, follows = "1 fief", "1 follower"
 	approve := func(version int) func(f *placedFixture, id fiefs.ID) func(context.Context) error {
 		return func(f *placedFixture, id fiefs.ID) func(context.Context) error {
+			rules := f.rules(t, func(*fiefs.RuleSpec) {})
 			on := terms(fiefs.ModeApproveEach)
 			on.Thesis.Number = version
-			return func(ctx context.Context) error { return f.fiefs.Approve(ctx, id, on) }
+			return func(ctx context.Context) error { return f.fiefs.ApproveWithRules(ctx, id, on, rules) }
 		}
 	}
 	type step struct {
@@ -194,6 +195,11 @@ func TestFiefJoinsItsAccountsGrantWhenFirstApproved(t *testing.T) {
 			return func(ctx context.Context) error { return end(f.fiefs, ctx, id) }
 		}, held}
 	}
+	byOwner := func(end func(*fiefsapp.Fiefs, context.Context, fiefs.ID, fiefsapp.OwnerSessionID) error) func(*fiefsapp.Fiefs, context.Context, fiefs.ID) error {
+		return func(s *fiefsapp.Fiefs, ctx context.Context, id fiefs.ID) error {
+			return end(s, ctx, id, ownerSessionID)
+		}
+	}
 	removed := func(s *fiefsapp.Fiefs, ctx context.Context, id fiefs.ID) error {
 		_, err := s.VoidApprovals(ctx, []fiefs.ID{id})
 		return err //nolint:wrapcheck // the test wants the error itself
@@ -201,17 +207,17 @@ func TestFiefJoinsItsAccountsGrantWhenFirstApproved(t *testing.T) {
 	void := over("its passkey removed", removed, account, followed)
 	kill := step{"killed", func(f *placedFixture, _ fiefs.ID) func(context.Context) error {
 		return func(ctx context.Context) error {
-			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"})
+			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 			return err //nolint:wrapcheck // the test wants the error itself
 		}
 	}, []string{account, followed}}
 	for name, steps := range map[string][]step{
-		"rejected":                {over("rejected", (*fiefsapp.Fiefs).Reject)},
-		"withdrawn":               {over("withdrawn", (*fiefsapp.Fiefs).Withdraw)},
+		"rejected":                {over("rejected", byOwner((*fiefsapp.Fiefs).Reject))},
+		"withdrawn":               {over("withdrawn", byOwner((*fiefsapp.Fiefs).Withdraw))},
 		"expired":                 {approved, over("expired", (*fiefsapp.Fiefs).Expire, account, followed, follows)},
 		"voided by a kill":        {approved, kill},
 		"voided by a removed key": {approved, void, newer, over("its passkey removed", removed, account, followed, "2 fief")},
-		"rejected once voided":    {approved, void, over("rejected", (*fiefsapp.Fiefs).Reject, account, followed)},
+		"rejected once voided":    {approved, void, over("rejected", byOwner((*fiefsapp.Fiefs).Reject), account, followed)},
 		"active and then revoked": {
 			approved, over("active", (*fiefsapp.Fiefs).Activate, account, agent, followed, follows),
 			{"revoked", func(f *placedFixture, id fiefs.ID) func(context.Context) error {
@@ -264,9 +270,9 @@ func (f *placedFixture) wantViewed(t *testing.T, step string, held []string) {
 	viewer := identity.Caller{Holder: identity.HolderViewer, ID: "00000000000000cc"}
 	for r, want := range map[identity.FiefRecord]bool{
 		{Kind: identity.FiefRecordFief, ID: "f1"}:                            slices.Contains(held, "account@account:account-1"),
-		{Kind: identity.FiefRecordThesis, ID: "thesis-1"}:                    false,
-		{Kind: identity.FiefRecordThesisVersion, ID: "thesis-1", Version: 1}: slices.Contains(held, "1 fief"),
-		{Kind: identity.FiefRecordThesisVersion, ID: "thesis-1", Version: 2}: slices.Contains(held, "2 fief"),
+		{Kind: identity.FiefRecordThesis, ID: fiefThesis}:                    false,
+		{Kind: identity.FiefRecordThesisVersion, ID: fiefThesis, Version: 1}: slices.Contains(held, "1 fief"),
+		{Kind: identity.FiefRecordThesisVersion, ID: fiefThesis, Version: 2}: slices.Contains(held, "2 fief"),
 	} {
 		for _, a := range []identity.FiefAction{identity.FiefActionView, identity.FiefActionViewThesis} {
 			if ok, err := p.MayOnFief(t.Context(), viewer, a, r); ok != want || err != nil {
@@ -309,8 +315,8 @@ func TestFiefsInTheModelAreRepaired(t *testing.T) {
 	noErr(t, "repairing", f.access.repair(t.Context(), f.az))
 	want := []string{
 		"account:a#household@household:home", "fief:f1#account@account:account-1", "fief:f1#agent@agent:agent-1",
-		"fief:f1#household@household:home", "thesis:thesis-1#household@household:home",
-		"thesis_version:1/thesis-1#fief@fief:f1", "thesis_version:1/thesis-1#follower@fief:f1",
+		"fief:f1#household@household:home", "thesis:" + fiefThesis + "#household@household:home",
+		"thesis_version:1/" + fiefThesis + "#fief@fief:f1", "thesis_version:1/" + fiefThesis + "#follower@fief:f1",
 	}
 	if diff := cmp.Diff(want, f.model.held); diff != "" {
 		t.Errorf("repaired (-want +got):\n%s", diff)

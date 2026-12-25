@@ -1483,6 +1483,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be1451b4e38a
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-rulespec
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:02:15.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8859646a89c
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-rulespec
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:02:15.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-317bebd5c156
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-fiefs
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:52:48.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ef2d7d460a1
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-fiefs
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:52:48.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8210eca4279
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-auditor
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:53:49.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30eae6b8616b
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-auditor
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:53:49.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a386eaee70b9
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-recover
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:54:54.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c983e21197d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-recover
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:54:54.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-841e2018cbb1
   - type: executable_for
     from: SYM-m1-cmd-core-demomarket-test-testthesimulatedbrokertradesthedemosprices
     to: TEST-core-demo-market
@@ -1518,6 +1574,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-650fbef37023
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gatewaysettings-test-testgatewayparamsfromenv
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:24:49.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14ebcb74c02e
+  - type: verified_by
+    from: SCEN-identity-audit-log-catches-up
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:27:48.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dbc14d450b1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testhanginglogstopsnowriter
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:02:18.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d07189d4ef72
+  - type: covered_by
+    from: SYM-m1-execution-simulatedvenue-midnight
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:39:01.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6c34049db5a
+  - type: implements
+    from: SYM-m1-execution-simulatedvenue-midnight
+    to: REQ-execution-simulated-calendar
+    created_at: 2026-12-24T18:39:01.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7b715788c54
+  - type: covered_by
+    from: SYM-m1-execution-app-agentview-foragent
+    to: TEST-execution-agent-view
+    created_at: 2026-12-24T19:52:11.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea4461342c5a
+  - type: implements
+    from: SYM-m1-execution-app-agentview-foragent
+    to: REQ-execution-agent-told-codes
+    created_at: 2026-12-24T19:52:11.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fa039d413a3
   - type: implements
     from: SYM-m1-cmd-core-fiefpages-orderview
     to: REQ-views-fief-page-whole-budget
@@ -1595,3 +1700,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4e5ea3e9b61
+  - type: implements
+    from: SYM-mp-ingest-pg-appendmissingprices
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:09:36.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62fda2456b25
+  - type: covered_by
+    from: SYM-mp-ingest-pg-appendmissingprices
+    to: TEST-ingest-pg-missing-prices
+    created_at: 2026-12-25T06:09:37.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55290141f0f9
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-brokerdifference
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:34:02.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-041c2af74c9c
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-brokerdifference
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:34:02.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82abfd6f811a
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-brokerdifference
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:34:02.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bad22c27bc83
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-test-clockedwakes-now
+    to: TEST-core-wakes
+    created_at: 2026-12-25T06:36:31.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4744a81dfa8

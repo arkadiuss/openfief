@@ -39,7 +39,7 @@ func (n fiefNames) Get(context.Context, string) (thesis.Thesis, error) {
 	if n.noThesis {
 		return thesis.Thesis{}, thesis.ErrNotFound
 	}
-	return thesis.Thesis{ID: "thesis-1", Versions: []thesis.Version{
+	return thesis.Thesis{ID: fiefThesis, Versions: []thesis.Version{
 		{Number: 1, Draft: thesis.Draft{Statement: "It grows."}},
 		{Number: 2, Draft: thesis.Draft{Statement: "It still grows.", Horizon: thesis.HorizonLongTerm}},
 	}}, nil
@@ -78,10 +78,10 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	f.buy(t, "fief-1", "buy-1", 10)
 	f.place(t, "fief-1", "buy-2", execution.SideBuy, 5)
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-2"})
+	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-2"}, ownerSessionID)
 	noErr(t, "killing another agent", err)
 
-	names, err := fiefNames{}.Get(t.Context(), "thesis-1")
+	names, err := fiefNames{}.Get(t.Context(), fiefThesis)
 	noErr(t, "reading the thesis", err)
 	f.exec(t, "UPDATE fiefs.fief SET thesis_sha256 = '"+names.Versions[0].Draft.SHA256()+"' WHERE fief_id = 'fief-1'")
 
@@ -99,7 +99,7 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 			Reserved: zloty(t, "502"), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1"), Shortfall: zloty(t, "1"), Total: zloty(t, "1504"), Left: zloty(t, "3496"),
 		},
 		Value:        got.Value,
-		Thesis:       views.FiefThesis{ID: "thesis-1", Text: views.FiefThesisVersion{Version: 1, Statement: "It grows."}, Approved: 1, Latest: 2},
+		Thesis:       views.FiefThesis{ID: fiefThesis, Text: views.FiefThesisVersion{Version: 1, Statement: "It grows."}, Approved: 1, Latest: 2},
 		Holdings:     []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
 		Reservations: []views.FiefReservation{{ID: "buy-2", Instrument: f.in, Quantity: quantity(5), Limit: zloty(t, "100"), Held: zloty(t, "502")}},
 	}
@@ -114,7 +114,7 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 		t.Errorf("with nothing that values fiefs: value %v, %v, want none", got.Value, err)
 	}
 	pages.theses = fiefNames{noThesis: true}
-	if got, err = pages.Fief(t.Context(), "fief-1"); err != nil || got.Mode != "autotrade" || !cmp.Equal(views.FiefThesis{ID: "thesis-1", Approved: 1}, got.Thesis) {
+	if got, err = pages.Fief(t.Context(), "fief-1"); err != nil || got.Mode != "autotrade" || !cmp.Equal(views.FiefThesis{ID: fiefThesis, Approved: 1}, got.Thesis) {
 		t.Errorf("with its thesis gone: %+v, %v, want the fief all the same", got.Thesis, err)
 	}
 	if _, err = pages.Fief(t.Context(), "fief-9"); !errors.Is(err, fiefview.ErrUnknownFief) {
@@ -131,8 +131,8 @@ func TestAFiefShowsOnlyTheThesisItsOwnerApproved(t *testing.T) {
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade) // the fixture's hash is of no text
 	f.propose(t, "fief-2", "5000")
 	for id, want := range map[string]views.FiefThesis{
-		"fief-1": {ID: "thesis-1", Approved: 1, Latest: 2},
-		"fief-2": {ID: "thesis-1", Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Latest: 2},
+		"fief-1": {ID: fiefThesis, Approved: 1, Latest: 2},
+		"fief-2": {ID: fiefThesis, Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Latest: 2},
 	} {
 		got, err := f.pages().Fief(t.Context(), id)
 		noErr(t, "reading the page", err)
@@ -155,8 +155,8 @@ func TestAKillHoldsNoFiefThatIsOver(t *testing.T) {
 	noErr(t, "revoking", second(f.ledger.Revoke(ctx, "handed-over", ownerSessionID)))
 	noErr(t, "handing over", second(f.ledger.HandOver(ctx, "handed-over")))
 	f.propose(t, "closed", "1000")
-	f.exec(t, "UPDATE fiefs.fief SET state = 'closed' WHERE fief_id = 'closed'")
-	noErr(t, "killing everything", second(f.ledger.Kill(ctx, fiefsapp.Scope{})))
+	noErr(t, "rejecting", f.fiefs.Reject(ctx, "closed", ownerSessionID))
+	noErr(t, "killing everything", second(f.ledger.Kill(ctx, fiefsapp.Scope{}, ownerSessionID)))
 	got, err := f.pages().List(ctx, "", 10)
 	noErr(t, "listing", err)
 	kills := map[string]int{}
@@ -220,7 +220,7 @@ func TestTheFiefsComeAPageAtATime(t *testing.T) {
 	for _, id := range []fiefs.ID{"fief-1", "fief-2", "fief-3", "fief-4", "fief-5"} {
 		f.propose(t, id, "100") // all at one moment: their IDs then tell them apart
 	}
-	noErr(t, "rejecting", f.fiefs.Reject(t.Context(), "fief-5"))
+	noErr(t, "rejecting", f.fiefs.Reject(t.Context(), "fief-5", ownerSessionID))
 	if found, err := v.Any(t.Context(), fiefview.Caller{}); !found || err != nil {
 		t.Errorf("Any with fiefs = %v, %v", found, err)
 	}
@@ -287,10 +287,10 @@ func TestAFiefsHistoryHasEveryChangeOfState(t *testing.T) {
 	}
 	f.propose(t, "fief-1", "5000")
 	f.later()
-	step("approving", f.fiefs.Approve(ctx, "fief-1", terms(fiefs.ModeAutotrade)))
-	step("killing", second(f.ledger.Kill(ctx, agent)))
+	step("approving", f.fiefs.ApproveWithRules(ctx, "fief-1", terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})))
+	step("killing", second(f.ledger.Kill(ctx, agent, ownerSessionID)))
 	step("clearing", f.clear(t, agent, newApproval()))
-	step("approving again", f.fiefs.Approve(ctx, "fief-1", terms(fiefs.ModeAutotrade)))
+	step("approving again", f.fiefs.ApproveWithRules(ctx, "fief-1", terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})))
 	step("activating", f.fiefs.Activate(ctx, "fief-1"))
 	i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 5)
 	over := f.fillOf(t, "exec-1", 5)
@@ -383,7 +383,7 @@ func TestAFiefsOrdersSayWhatBecameOfThem(t *testing.T) {
 	noErr(t, "filling", second(f.fill(t, "part", f.fillOf(t, "exec-1", 2))))
 	f.later()
 	f.submit(t, "fief-1", "given-up", execution.SideBuy, 1)
-	noErr(t, "denying", second(f.ledger.Deny(ctx, "given-up")))
+	noErr(t, "denying", second(f.ledger.Deny(ctx, "given-up", ownerSessionID)))
 	f.later()
 	f.submit(t, "fief-1", "waits", execution.SideBuy, 1)
 

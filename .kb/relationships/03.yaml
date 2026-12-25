@@ -1413,6 +1413,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ed60856c12a
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-ran
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:07:37.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32d5f00e8202
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-ran
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:07:37.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-342cfa39e7de
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-test-history-wantexact
     to: TEST-core-gateway-random-faults
@@ -1476,6 +1490,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4cd78635445b
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-texts
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:38:12.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b004b9be2bea
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-texts
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:38:12.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4b8cc06da33
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-block-stopsrunning
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T19:03:41.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2949d80cd3c0
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-block-stopsrunning
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T19:03:41.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d84e2dadd2bc
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-block-stopsrunning
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:03:41.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3349d5498700
+  - type: verified_by
+    from: SCEN-orchestration-wake-prices
+    to: TEST-core-wakes-prices
+    created_at: 2026-12-24T21:17:39.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a1e12e71ba9
+  - type: verified_by
+    from: SCEN-orchestration-wake-prices
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T21:17:40.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75dce5c250e2
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-block-stopsrunning
+    to: REQ-orchestration-stopping
+    created_at: 2026-12-24T21:19:18.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb82199e1ae7
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-requestnewfief
     to: TEST-core-fief-approvals

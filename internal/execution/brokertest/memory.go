@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strconv"
 	"sync"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/execution/app"
@@ -18,6 +19,7 @@ var _ simbroker.Store = (*Memory)(nil)
 // database. It is safe for concurrent use.
 type Memory struct {
 	mu       sync.Mutex
+	now      time.Time
 	accounts map[ledger.AccountID]*remembered
 }
 
@@ -30,6 +32,20 @@ type remembered struct {
 
 // NewMemory returns a store without accounts.
 func NewMemory() *Memory { return &Memory{accounts: map[ledger.AccountID]*remembered{}} }
+
+// Now returns the time SetNow set (simbroker.Store).
+func (m *Memory) Now(context.Context) (time.Time, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.now, nil
+}
+
+// SetNow sets the store's time, which stands still.
+func (m *Memory) SetNow(at time.Time) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.now = at
+}
 
 // Open adds the account, unless it is there (simbroker.Store).
 func (m *Memory) Open(_ context.Context, s *simbroker.State) (*simbroker.State, error) {

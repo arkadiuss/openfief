@@ -1329,6 +1329,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6710cf17ae61
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testnobodyiswokenwhileitisntknown
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:17:58.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa18a7da218e
   - type: implements
     from: SYM-m1-execution-app-simbroker-broker-broker-orders
     to: REQ-execution-simulated-broker-connection
@@ -1385,6 +1392,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dd1a3a6886a4
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-maybetraded-left
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:38:23.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d02d1c75f72
+  - type: implements
+    from: SYM-gateway-execution-unbooked-maybetraded-left
+    to: REQ-execution-stated-first
+    created_at: 2026-12-24T21:38:23.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d521db068ac3
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-ledgerfixture-openwith
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:51:32.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-467ef67720a6
+  - type: verified_by
+    from: SCEN-plugins-eodhd-quota
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:25:58.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbbce8d12552
+  - type: verified_by
+    from: SCEN-plugins-eodhd-quota
+    to: TEST-ingest-delivery-with-problem-is-done
+    created_at: 2026-12-25T04:25:58.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f62ff29ba89c
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-protoreflect
     to: REQ-views-fief-page-whole-budget
@@ -1434,3 +1476,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93721e2fd191
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-close-unsettled
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T15:54:23.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9d9d2823e9e
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-close-unsettled
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T15:54:23.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a37cc74af0ea
+  - type: implements
+    from: SYM-views-pb-missing-prices-get-kind
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:41:15.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f952a21b8ae7
+  - type: covered_by
+    from: SYM-views-pb-missing-prices-get-kind
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:41:16.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f0d39ec84dc
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-standingkills
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:32:45.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea645e3b77df
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-standingkills
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:32:45.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8aacb165714a

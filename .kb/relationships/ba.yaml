@@ -1329,6 +1329,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24621c2e6813
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefturnover-test-latestof
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:36:35.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d3e1553789d
   - type: verified_by
     from: SCEN-views-fiefs-owner-only
     to: TEST-core-fief-access
@@ -1392,6 +1399,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e2c3f4ea1ad
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-owner-wakes-plan
+    to: REQ-orchestration-owner-settings
+    created_at: 2026-12-24T15:56:34.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec22b87d51a9
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-owner-wakes-plan
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:56:34.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-729385ef5242
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-queuedjob
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:20:51.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6457e1248b05
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-forget-kind
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:13:18.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10849315aee4
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-forget-kind
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-25T01:13:18.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd9f2b1e7bc4
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-rig-events
     to: TEST-execution-simulated-broker-contract
@@ -1427,3 +1469,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-18d23b707e7a
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-tradingreports
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:33:10.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e4a0ea0c455
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-tradingreports
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:33:10.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25b709d723b9
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-tradingreports
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:33:10.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db6c3d131e36
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-testtradingitemsfit
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:45:04.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a6a5d480cd6
+  - type: specified_by
+    from: REQ-execution-simulated-broker-days
+    to: SCEN-execution-simulated-broker-days
+    created_at: 2026-12-25T00:58:34.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-237ca925d2df
+  - type: covered_by
+    from: SYM-gateway-cmd-core-unnamedintents-unnamedintents
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T19:17:41.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8376ec4a2c90
+  - type: implements
+    from: SYM-gateway-cmd-core-unnamedintents-unnamedintents
+    to: REQ-execution-unnamed-intent-logged
+    created_at: 2026-12-25T19:17:42.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2edc901d1b6b

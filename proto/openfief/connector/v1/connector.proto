@@ -224,6 +224,13 @@ message Price {
   string date = 2;
   // The closing price, in the currency the instrument is quoted in.
   Money close = 3;
+  // How many units were traded on that day, as a decimal string that isn't
+  // negative (D-273). It counts the units that close prices, so the two
+  // multiplied are the day's turnover: a volume the source adjusted for a
+  // later split goes with no unadjusted close. Leave it out when the source has
+  // none, or none that fits the close: no volume isn't a volume of "0", a day
+  // on which nothing was traded.
+  optional string volume = 4;
 }
 
 // FxRate is the value in its base currency of one unit of a currency on a
@@ -393,6 +400,42 @@ message Delivery {
   // symbol. Only a connector that may deliver bond terms (D-179) may
   // deliver them.
   repeated RegistryIsin registry_isins = 17;
+  // The instruments and indices the connector was asked for and has no new
+  // prices of, by reason. The core takes them from a market-data connector
+  // only and tells the owner in its own words. They are not problems: a
+  // problem is a row left out of the ledger. A core that doesn't know the
+  // field ignores it.
+  repeated MissingPrices missing_prices = 18;
+}
+
+// MissingPricesKind says why there are no new prices.
+enum MissingPricesKind {
+  MISSING_PRICES_KIND_UNSPECIFIED = 0;
+  // Any other reason. The core reads a kind it doesn't know as this one.
+  MISSING_PRICES_KIND_OTHER = 1;
+  // The source's request limit of the day is used up. The connector asks for
+  // these first in its next sync, which is what the core tells the owner.
+  MISSING_PRICES_KIND_QUOTA_USED_UP = 2;
+  // The source asked for a pause after too many requests in a short time.
+  // The connector asks for these first in its next sync, too.
+  MISSING_PRICES_KIND_TOO_MANY_REQUESTS = 3;
+  // The source doesn't list them, or not on an exchange the connector reads.
+  MISSING_PRICES_KIND_NOT_LISTED = 4;
+  // The source lists them on several exchanges, and nothing says which one
+  // to take. The connector's configuration can name it.
+  MISSING_PRICES_KIND_SEVERAL_LISTINGS = 5;
+  // The source quotes them in a currency the connector can't use.
+  MISSING_PRICES_KIND_CURRENCY = 6;
+}
+
+// MissingPrices is how many instruments and indices there are no new prices
+// of, for one reason. It carries no text and names none of them, since the
+// core can't trust a connector's words.
+message MissingPrices {
+  MissingPricesKind kind = 1;
+  // The core counts at most 100000 of a kind, and reads 32 entries of a
+  // delivery at most.
+  uint32 count = 2;
 }
 
 // RegistryIsin is the registry's ISIN of an instrument the core holds under

@@ -1637,6 +1637,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-670e75945680
+  - type: covered_by
+    from: SYM-m1-execution-scope-policyversion
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:56:43.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f4f596f0fb5
+  - type: implements
+    from: SYM-m1-execution-scope-policyversion
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T15:56:43.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75fe2ffc30a8
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefordersrequest-protoreflect
     to: REQ-views-fiefs-owner-only
@@ -1658,6 +1672,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4404bca9293c
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-runworker-timeout
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:14.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3bdd68872ef
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-runworker-timeout
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:14.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2f9f5cefc99
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-runworker-timeout
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:14.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33d449cf2e8f
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-stays-test-testwhatdiffersoutlivesitsfief
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:22:53.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f16002975570
   - type: covered_by
     from: SYM-approval-views-app-answer-approvals-content-modechange
     to: TEST-approval-formats
@@ -1672,6 +1714,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e901e87ccafa
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingactor
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:20:45.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45d2cdb957d0
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingactor
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:20:45.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22f0dfd7ab5e
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingactor
+    to: REQ-core-audit-kill-without-session
+    created_at: 2026-12-25T07:41:19.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f888a25fe077
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-testrefusedintentsarecounted
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:38:43.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd5904e6406b
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-move
     to: TEST-identity-reconcile-at-once

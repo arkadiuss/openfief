@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d270-2-reactivation-is-one-approval",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.reactivated",
+  "verdict": "keeps",
+  "note": "One approval still carries mode and settings. It may now carry a rule set too. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:6d79c66303142cdea0c01b49ec7753b94eb232ba570e521f40eab3653c39f62b",
+  "codeHash": "sha256:d27552c5a2f2294a5697d6538e8d312705d0f5a00554c50efcf44d5cf2121cde",
+  "startLine": 560,
+  "endLine": 587,
+  "recordedAt": "2026-12-25T01:15:35.229Z"
+}

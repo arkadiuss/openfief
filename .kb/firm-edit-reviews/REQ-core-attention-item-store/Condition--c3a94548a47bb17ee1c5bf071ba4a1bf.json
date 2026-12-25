@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-core-attention-item-store",
+  "sourceFile": "internal/attention/item.go",
+  "symbol": "Condition",
+  "verdict": "keeps",
+  "note": "A condition can now carry a count; kind, subject and detail still go into the one store unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:ed7e398af7d40da043c115b5a0f7747af6edcc9b348b8dd7ab7c020b6e6d4293",
+  "codeHash": "sha256:a283928fa357da531d056a265228699c7dd61cf04727e25e11231f7e5a079ae7",
+  "startLine": 152,
+  "endLine": 163,
+  "recordedAt": "2026-12-25T12:31:46.582Z"
+}

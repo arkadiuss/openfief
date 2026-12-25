@@ -1553,6 +1553,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a474c05dedbe
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testnochangeundoesatighteningunseen
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:50:24.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a84cd1687f9a
   - type: implements
     from: SYM-m1-views-fief-fieforder-filled
     to: REQ-views-fief-page-whole-budget
@@ -1602,6 +1609,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ccca20d1257c
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-needsowner-store-failingfiefs
+    to: REQ-orchestration-failing
+    created_at: 2026-12-24T21:18:42.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbbbf651a88c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-needsowner-store-failingfiefs
+    to: TEST-core-wakes-prices
+    created_at: 2026-12-24T21:18:42.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d6f9c97f4e0
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-notroubles-unstopped
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T22:34:26.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2aefd319693c
   - type: covered_by
     from: SYM-gateway-execution-unbooked-allowance-spent
     to: TEST-execution-compare-account
@@ -1630,6 +1658,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a61a51ead3fd
+  - type: covered_by
+    from: SYM-gateway-fiefs-app-ports-party
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:18:24.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-870e42f9472a
+  - type: implements
+    from: SYM-gateway-fiefs-app-ports-party
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:18:24.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dff0b353b654
   - type: executable_for
     from: SYM-rights-cmd-core-authzwait-test-testchangesinarowdonotputtherepairoff
     to: TEST-core-follows-tables

@@ -1259,6 +1259,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f186678c707
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-directtrades
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:38:20.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-baff2e8c017f
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-directtrades
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:38:20.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0a85dcc5a8d
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-cadence
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:47:45.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7c18b386475
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-cadence
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:45.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79ea773b524b
   - type: executable_for
     from: SYM-m1-cmd-core-demoprices-test-testcoreaddsthedemosdailyprices
     to: TEST-core-demo-prices
@@ -1350,3 +1378,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0878f0edee77
+  - type: implements
+    from: SYM-mp-eodhd-missing-entries
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:44.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0b3d2fe0985
+  - type: implements
+    from: SYM-mp-eodhd-missing-entries
+    to: REQ-plugins-eodhd-sync
+    created_at: 2026-12-25T06:12:44.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d42151491c71
+  - type: covered_by
+    from: SYM-mp-eodhd-missing-entries
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:44.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ace615b37357
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-startof
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:01:04.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15413a8db9b3
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-startof
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T01:01:05.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40e993e93401

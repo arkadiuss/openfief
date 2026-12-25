@@ -1455,6 +1455,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8847cf373ae5
+  - type: executable_for
+    from: SYM-m1-valuation-eodhd-volume-test-testclosesvolume
+    to: TEST-valuation-eodhd-volume
+    created_at: 2026-12-24T18:42:48.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd0d007051f6
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-valueunknownerror
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:46:27.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aab462da1d93
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-valueunknownerror
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:46:27.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dda2329250aa
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkillscope-number
     to: REQ-views-fief-page-whole-budget
@@ -1497,3 +1518,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a6655472f61
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-blamesevents
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T19:06:45.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6ce14208905
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-blamesevents
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T19:06:45.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4da10d9e0870
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-blamesevents
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:06:45.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dea2a6d482f

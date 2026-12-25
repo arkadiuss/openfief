@@ -1364,6 +1364,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b8773f80c8a2
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-migrate-migratetx
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:00:38.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7cc5504dfed
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-migrate-migratetx
+    to: TEST-orchestration-migrations
+    created_at: 2026-12-24T16:00:39.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-701cf83b5fd5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-migrate-migratetx
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:00:39.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e496a89c5283
+  - type: implements
+    from: SYM-m1-orchestration-repeat-attempt-pending
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:33:07.116Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29b3395bfa6d
+  - type: covered_by
+    from: SYM-m1-orchestration-repeat-attempt-pending
+    to: TEST-orchestration-repeat
+    created_at: 2026-12-25T06:33:07.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1466bd0ac0f4
+  - type: covered_by
+    from: SYM-m1-orchestration-repeat-attempt-pending
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:33:07.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7fce04ebc89
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-rig-wantleft
     to: TEST-execution-simulated-broker-contract
@@ -1399,6 +1441,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-409fc1877344
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-auditcheck-linesof
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:23:14.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0601def7de6
   - type: covered_by
     from: SYM-rights-internal-identity-spicedb-syncer-accounttuples
     to: TEST-identity-reconcile-at-once
@@ -1427,3 +1476,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0b5ca7b62640
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-testawaitingintentisnotcalledrefused
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:03:02.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec0bc731cfde
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-trading-test-testtradingkinds
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-24T19:45:29.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a650731be28e

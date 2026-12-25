@@ -1505,6 +1505,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-97fef29b9725
   - type: executable_for
+    from: SYM-m1-execution-simulatedvenue-test-testturnoverof
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:40:37.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1d143694be9
+  - type: executable_for
     from: SYM-m1-views-ui-fiefs-test-testafiefsordersandhistorypageapart
     to: TEST-ui-fiefs
     created_at: 2026-12-24T20:42:09.135Z
@@ -1525,6 +1532,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7bc5c1f2c89f
+  - type: covered_by
+    from: SYM-gateway-identity-connectapi-service-pbtradingactions
+    to: TEST-identity-audit-connectapi
+    created_at: 2026-12-24T20:18:38.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ec658c1a173
+  - type: implements
+    from: SYM-gateway-identity-connectapi-service-pbtradingactions
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:18:39.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d476b0e97db6
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-grants-contract-test-endedgrants
     to: TEST-identity-grants-contract
@@ -1539,3 +1560,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d55622830f65
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-waits
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:20:23.477Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-483b9628b402
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-waits
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:20:23.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbc209186d37
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-wakes-wakes-planned
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:20:33.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85cbf45e20f5
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-wakes-wakes-planned
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:20:33.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57599070a7db

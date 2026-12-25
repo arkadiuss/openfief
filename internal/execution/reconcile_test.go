@@ -224,6 +224,73 @@ func TestJudgeConfirmsWhatStays(t *testing.T) {
 	}
 }
 
+// TestMaskedDifferenceNeedsTheLongerTime follows a lack that something on its way may
+// explain at some of the comparisons, ten seconds apart: m where it may, x where it can't,
+// and - where there is none. It is confirmed where nothing may explain it, once it has been
+// there for Confirm, and otherwise after InFlight. Then it stays so.
+func TestMaskedDifferenceNeedsTheLongerTime(t *testing.T) {
+	t.Parallel()
+	patience := execution.Patience{Confirm: 10 * time.Second, InFlight: 40 * time.Second}
+	for looks, want := range map[string]string{
+		"xx":       ".C",
+		"xmmm":     "....",
+		"xmmmm":    "....C",
+		"mmmmm":    "....C",
+		"mmx":      "..C",
+		"xmmx":     "...C",
+		"xmm-mmmm": "........",
+		"m-x":      "...",
+		"xxmm":     ".CCC",
+	} {
+		t.Run(looks, func(t *testing.T) {
+			t.Parallel()
+			if got := countsAt(looks, patience); got != want {
+				t.Errorf("confirmed at %q, want %q", got, want)
+			}
+		})
+	}
+}
+
+// countsAt returns at which of the looks, ten seconds apart, the lack is confirmed: a C
+// for those and a dot for the others.
+func countsAt(looks string, patience execution.Patience) string {
+	var (
+		before []execution.Finding
+		out    strings.Builder
+	)
+	at := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	for _, look := range looks {
+		var found []execution.Difference
+		if look != '-' {
+			found = append(found, execution.Difference{Kind: execution.DiffMissingUnits, Fief: "fief-1", Masked: look == 'm'})
+		}
+		before = execution.Judge(found, before, 0, at, patience)
+		if len(before) == 1 && before[0].Confirmed {
+			out.WriteByte('C')
+		} else {
+			out.WriteByte('.')
+		}
+		at = at.Add(10 * time.Second)
+	}
+	return out.String()
+}
+
+// TestMaskedDifferenceIsExplainedForAWhile checks that a lack that something on its way may
+// explain keeps the fief's new intents out only once it has been there for InFlight, unlike
+// one that nothing may.
+func TestMaskedDifferenceIsExplainedForAWhile(t *testing.T) {
+	t.Parallel()
+	at := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
+	patience := execution.Patience{Confirm: 10 * time.Second, InFlight: 40 * time.Second}
+	lack := execution.Difference{Kind: execution.DiffMissingUnits, Fief: "fief-1"}
+	masked := lack
+	masked.Masked = true
+	found := execution.Judge([]execution.Difference{lack, masked}, nil, 0, at, patience)
+	if patience.Explains(&found[0], at) || !patience.Explains(&found[1], at.Add(39*time.Second)) || patience.Explains(&found[1], at.Add(40*time.Second)) {
+		t.Errorf("found %+v, and the masked one alone is to be explained, for 40 seconds", found)
+	}
+}
+
 // TestNothingSuspendsSoonerThanTheOwnerSet checks that a difference something on its way
 // explains counts after the longer of the two durations, whichever that is.
 func TestNothingSuspendsSoonerThanTheOwnerSet(t *testing.T) {

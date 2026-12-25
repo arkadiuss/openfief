@@ -23,6 +23,9 @@ func marketData(ds *demo.Dataset) map[seriesDay]string {
 	for i := range ds.Prices {
 		p := &ds.Prices[i]
 		out[seriesDay{p.Instrument, p.Date.String()}] = p.Close.String()
+		if p.Volume != nil {
+			out[seriesDay{"volume of " + p.Instrument, p.Date.String()}] = p.Volume.String()
+		}
 	}
 	for i := range ds.CrossCheckPrices {
 		p := &ds.CrossCheckPrices[i]
