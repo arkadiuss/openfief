@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-352af373c51e
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-dropreplaced
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:51:39.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b32ca2e6b146
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-dropreplaced
+    to: REQ-identity-grants-end-with-install
+    created_at: 2026-12-25T21:51:39.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19b36a1a7f77

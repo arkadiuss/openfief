@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/grants.go",
   "symbol": "Grants.holderGone",
   "verdict": "keeps",
-  "note": "The owner still grants accounts, sleeves or the household and nothing else. The sweep now also ends the grants of a viewer who is unknown or revoked; one invited and not signed in yet is active and keeps them. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: a grant is still for an account, a sleeve or the household; it also names the install of the view plugin that got it, and one of an earlier install ends. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
-  "codeHash": "sha256:00771cf475e84112788549a2fcc8b64fa7b529571845bb2b6c635dc9cd985099",
-  "startLine": 858,
-  "endLine": 882,
-  "recordedAt": "2026-12-25T03:29:52.005Z"
+  "codeHash": "sha256:0e0dbc7f36b08efc961e1b2412a8da6204e026eb9c6c2fbc04fac64a77bffeac",
+  "startLine": 1027,
+  "endLine": 1043,
+  "recordedAt": "2026-12-25T22:43:32.863Z"
 }

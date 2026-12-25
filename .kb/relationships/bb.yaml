@@ -1616,3 +1616,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1a7b8840c648
+  - type: executable_for
+    from: SYM-rights-internal-views-kube-plugins-test-testpluginsonremovedhearsofareplacedplugin
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:56:43.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c1bf6d6752c

@@ -69,6 +69,9 @@ type Condition struct {
 // (status.effective.marketData) (D-123).
 type PluginRecord struct {
 	Instance string
+	// UID is metadata.uid, which tells an instance from a later one of the same name.
+	// Empty when unknown.
+	UID      string
 	Image    string
 	Deleting bool
 	// Generation is metadata.generation: the spec's, which the operator's
@@ -76,7 +79,7 @@ type PluginRecord struct {
 	// generation of an install or an upgrade (D-211). Zero when unknown.
 	Generation int64
 	// CreatedAt is metadata.creationTimestamp, when the instance was installed, to the
-	// second; it tells an instance from a later one of the same name. Zero when unknown.
+	// second. Zero when unknown.
 	CreatedAt time.Time
 	Requested []string
 	Effective []string

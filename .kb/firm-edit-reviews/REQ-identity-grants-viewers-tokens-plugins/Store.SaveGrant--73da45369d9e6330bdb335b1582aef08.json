@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-viewers-tokens-plugins",
+  "sourceFile": "internal/identity/postgres/grants.go",
+  "symbol": "Store.SaveGrant",
+  "verdict": "keeps",
+  "note": "Keeps: viewers, script tokens and view plugins are granted the same way; only a view plugin's grant carries the UID of its install. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
+  "codeHash": "sha256:cde9226f07daa2e03adda70d388d9e9fef1fdc18827eae2e2273055e71adec1e",
+  "startLine": 22,
+  "endLine": 35,
+  "recordedAt": "2026-12-25T22:43:32.863Z"
+}

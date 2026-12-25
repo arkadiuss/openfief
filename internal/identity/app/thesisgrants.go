@@ -89,6 +89,11 @@ func (s thesisStore) Grants(ctx context.Context, m identity.GrantMatch, inForceO
 	return s.ThesisGrants(ctx, m, inForceOnly)
 }
 
+// RevokeReplaced implements GrantStore.
+func (s thesisStore) RevokeReplaced(ctx context.Context, holder identity.GrantHolder, install identity.PluginInstall, at time.Time) ([]identity.Grant, error) {
+	return s.RevokeReplacedTheses(ctx, holder, install, at)
+}
+
 // AppendAudit records a change of a grant as one of a thesis grant, so the log
 // never shows it as access to an account.
 func (s thesisStore) AppendAudit(ctx context.Context, e *identity.AuditEntry) error {

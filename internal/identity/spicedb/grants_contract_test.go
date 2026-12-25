@@ -170,7 +170,9 @@ type noTargets struct{ app.Directory }
 
 func (noTargets) TargetExists(context.Context, identity.GrantTarget) (bool, error) { return false, nil }
 
-func (noTargets) ViewPluginInstalled(context.Context, string) (bool, error) { return true, nil }
+func (noTargets) ViewPluginInstalled(context.Context, string) (identity.PluginInstall, bool, error) {
+	return identity.PluginInstall{UID: "uid"}, true, nil
+}
 
 // TestContractASweepBeforeTheSchemaLeavesTheReconcileFree checks what a repair does against
 // a SpiceDB that came back without its schema: its answer to the sweep is that it knows no

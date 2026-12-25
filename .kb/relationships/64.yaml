@@ -1728,3 +1728,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e460bdf49c0f
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore-revokereplacedtheses
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:54:48.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00465915c2b3

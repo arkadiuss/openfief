@@ -73,6 +73,10 @@ type Grant struct {
 	CreatedAt time.Time
 	// RevokedAt is when the grant ended; zero while it is in force.
 	RevokedAt time.Time
+	// HolderUID is the install of the view plugin the grant was given to
+	// (PluginInstall.UID), so that a later plugin of the same name doesn't inherit it.
+	// Empty for another holder, and for a grant made before the core kept it.
+	HolderUID string
 }
 
 // The longest a plugin instance's name and an account's or a sleeve's ID are.
@@ -104,6 +108,12 @@ func isRecordID(s string) bool {
 	return strings.IndexFunc(s, func(r rune) bool { return !isAlnum(r) && r != '.' && r != '_' && r != '-' }) < 0
 }
 
+// isInstallUID reports whether s is a UID as Kubernetes gives them: a UUID, or at least
+// letters, digits and '-'.
+func isInstallUID(s string) bool {
+	return len(s) <= maxRecordIDLen && strings.IndexFunc(s, func(r rune) bool { return !isAlnum(r) && r != '-' }) < 0
+}
+
 // isLowerAlnum reports whether r is an ASCII lowercase letter or a digit.
 func isLowerAlnum(r rune) bool { return (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') }
 
@@ -129,6 +139,9 @@ func (g *Grant) Validate() error {
 	}
 	if err := g.Target.Validate(); err != nil {
 		return err
+	}
+	if g.HolderUID != "" && (g.Holder.Kind != GrantHolderViewPlugin || !isInstallUID(g.HolderUID)) {
+		return fmt.Errorf("%w: only a view plugin has the UID of an install", ErrInvalidGrant)
 	}
 	if g.CreatedAt.IsZero() {
 		return fmt.Errorf("%w: no time", ErrInvalidGrant)
@@ -214,6 +227,32 @@ func (t GrantTarget) Ref() Ref {
 	case GrantTargetAccount:
 	}
 	return Ref{Kind: RefAccount, ID: t.ID}
+}
+
+// PluginInstall is one install of a plugin: the name of an uninstalled instance can be
+// given to another plugin, and only this tells the two apart.
+type PluginInstall struct {
+	// UID is the cluster's ID of the instance, which no other instance ever gets.
+	UID string
+	// At is when the instance was installed, by the cluster's clock.
+	At time.Time
+}
+
+// installSkew is how much later than a grant its plugin may seem installed and still be
+// the one that got it: the cluster's clock says when a plugin was installed, and the
+// core's when a grant was made.
+const installSkew = 5 * time.Minute
+
+// OldestGrant returns the time from which on a grant that names no install is taken for
+// this one's. Grants name theirs since the core keeps it, so this judges older ones, once.
+func (p PluginInstall) OldestGrant() time.Time { return p.At.Add(-installSkew) }
+
+// Got reports whether g, a grant of the plugin's name, was given to this install.
+func (p PluginInstall) Got(g *Grant) bool {
+	if g.HolderUID == "" {
+		return !g.CreatedAt.Before(p.OldestGrant())
+	}
+	return g.HolderUID == p.UID
 }
 
 // GrantMatch selects the grants of one holder, of one target, or of both.

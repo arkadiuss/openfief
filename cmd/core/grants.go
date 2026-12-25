@@ -89,12 +89,17 @@ func (d *grantDirectory) TargetExists(ctx context.Context, t identity.GrantTarge
 
 // ViewPluginInstalled implements identityapp.Directory. Outside a cluster it
 // can't tell, so a grant of a view plugin is neither made nor swept there.
-func (d *grantDirectory) ViewPluginInstalled(ctx context.Context, instance string) (bool, error) {
+func (d *grantDirectory) ViewPluginInstalled(ctx context.Context, instance string) (identity.PluginInstall, bool, error) {
 	records, err := d.records(ctx)
 	if err != nil {
-		return false, err
+		return identity.PluginInstall{}, false, err
 	}
-	return slices.ContainsFunc(records, func(r views.PluginRecord) bool { return r.Instance == instance && !r.Deleting && isViewRecord(&r) }), nil
+	for i := range records {
+		if r := &records[i]; r.Instance == instance && !r.Deleting && isViewRecord(r) {
+			return identity.PluginInstall{UID: r.UID, At: r.CreatedAt}, true, nil
+		}
+	}
+	return identity.PluginInstall{}, false, nil
 }
 
 // ViewPlugins implements identityapp.Directory: the plugins that hold the
@@ -390,8 +395,8 @@ func (householdOnly) TargetExists(_ context.Context, t identity.GrantTarget) (bo
 	return t.Kind == identity.GrantTargetHousehold, nil
 }
 
-func (householdOnly) ViewPluginInstalled(context.Context, string) (bool, error) {
-	return false, fmt.Errorf("%w: a command of the core reads no plugins", identityapp.ErrDirectoryUnknown)
+func (householdOnly) ViewPluginInstalled(context.Context, string) (identity.PluginInstall, bool, error) {
+	return identity.PluginInstall{}, false, fmt.Errorf("%w: a command of the core reads no plugins", identityapp.ErrDirectoryUnknown)
 }
 
 func (householdOnly) ViewPlugins(context.Context) ([]string, error) {

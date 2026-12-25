@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/plugins.go",
   "symbol": "PluginRecord",
   "verdict": "keeps",
-  "note": "Keeps: one new field, CreatedAt; the Signature condition the UI shows is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the record gains the resource's UID; the image's trust is read as before. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
-  "codeHash": "sha256:66b04ba45f0cb1c4ad8ff94cd497defec8ff503dc56b61b997a1e93836e85131",
+  "codeHash": "sha256:5a92c19c5a3a75d1f68905facdddb828988c24dfec614a8c287390c00def1420",
   "startLine": 70,
-  "endLine": 113,
-  "recordedAt": "2026-12-25T17:00:05.628Z"
+  "endLine": 116,
+  "recordedAt": "2026-12-25T22:43:32.863Z"
 }

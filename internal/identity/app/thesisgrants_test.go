@@ -27,6 +27,10 @@ func (m memThesisStore) ThesisGrants(ctx context.Context, match identity.GrantMa
 	return m.Grants(ctx, match, inForceOnly)
 }
 
+func (m memThesisStore) RevokeReplacedTheses(ctx context.Context, holder identity.GrantHolder, install identity.PluginInstall, at time.Time) ([]identity.Grant, error) {
+	return m.RevokeReplaced(ctx, holder, install, at)
+}
+
 // thesisFixture is the thesis grants' use cases beside the accounts' ones, over a
 // store and a model of their own.
 type thesisFixture struct {

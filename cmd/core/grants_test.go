@@ -64,7 +64,7 @@ func (f *fakePlugins) InstalledPlugins(context.Context) ([]views.PluginRecord, e
 // that hold or ask for view, a connector and one being removed.
 func directoryPlugins() *fakePlugins {
 	return &fakePlugins{records: []views.PluginRecord{
-		{Instance: "ui", Effective: []string{"view"}},
+		{Instance: "ui", UID: "uid-ui", Effective: []string{"view"}},
 		{Instance: "asks-for-view", Requested: []string{"view"}},
 		{Instance: "ibkr", Requested: []string{"connector"}, Effective: []string{"connector"}},
 		{Instance: "removing", Effective: []string{"view"}, Deleting: true},
@@ -96,7 +96,7 @@ func TestGrantDirectoryPlugins(t *testing.T) {
 	plugins := directoryPlugins()
 	d := &grantDirectory{accounts: fakeAccounts{}, sleeves: fakeSleeves{}, plugins: plugins}
 	for name, want := range map[string]bool{"ui": true, "asks-for-view": true, "ibkr": false, "removing": false, "absent": false} {
-		if got, err := d.ViewPluginInstalled(ctx, name); err != nil || got != want {
+		if _, got, err := d.ViewPluginInstalled(ctx, name); err != nil || got != want {
 			t.Errorf("ViewPluginInstalled(%s) = %v, %v, want %v", name, got, err, want)
 		}
 	}
@@ -105,7 +105,7 @@ func TestGrantDirectoryPlugins(t *testing.T) {
 		t.Errorf("ViewPlugins = %v, %v, want the two that hold or ask for view, sorted", got, err)
 	}
 	plugins.unsynced = true
-	if _, err := d.ViewPluginInstalled(ctx, "ui"); !errors.Is(err, identityapp.ErrDirectoryUnknown) {
+	if _, _, err := d.ViewPluginInstalled(ctx, "ui"); !errors.Is(err, identityapp.ErrDirectoryUnknown) {
 		t.Errorf("ViewPluginInstalled before the cache synced = %v, want ErrDirectoryUnknown", err)
 	}
 	if _, err := d.ViewPlugins(ctx); !errors.Is(err, identityapp.ErrDirectoryUnknown) {
@@ -121,7 +121,7 @@ func TestGrantDirectoryOutsideACluster(t *testing.T) {
 	if got, err := outside.ViewPlugins(t.Context()); err != nil || len(got) != 0 {
 		t.Errorf("ViewPlugins outside a cluster = %v, %v, want none", got, err)
 	}
-	if _, err := outside.ViewPluginInstalled(t.Context(), "ui"); !errors.Is(err, identityapp.ErrDirectoryUnknown) {
+	if _, _, err := outside.ViewPluginInstalled(t.Context(), "ui"); !errors.Is(err, identityapp.ErrDirectoryUnknown) {
 		t.Errorf("ViewPluginInstalled outside a cluster = %v, want ErrDirectoryUnknown", err)
 	}
 }
@@ -183,7 +183,7 @@ func TestGrantsStartupCutsOverOnce(t *testing.T) {
 	t.Parallel()
 	f := newGrantsFixture(t)
 	ctx := t.Context()
-	f.plugins.records = []views.PluginRecord{{Instance: "ui", Effective: []string{"view"}}, {Instance: "ibkr", Effective: []string{"connector"}}}
+	f.plugins.records = []views.PluginRecord{{Instance: "ui", UID: "uid-ui", Effective: []string{"view"}}, {Instance: "ibkr", Effective: []string{"connector"}}}
 	tok, _, err := f.tokens.Issue(ctx, "nightly", time.Hour, false)
 	if err != nil {
 		t.Fatalf("Issue: %v", err)
@@ -224,7 +224,7 @@ func TestGrantsStartupWaitsForThePlugins(t *testing.T) {
 	t.Parallel()
 	f := newGrantsFixture(t)
 	f.plugins.unsynced = true
-	f.plugins.records = []views.PluginRecord{{Instance: "ui", Effective: []string{"view"}}}
+	f.plugins.records = []views.PluginRecord{{Instance: "ui", UID: "uid-ui", Effective: []string{"view"}}}
 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Millisecond)
 	defer cancel()
 	grantsStartup(ctx, f.grants, nil, quiet())
@@ -262,7 +262,7 @@ func grantRows(token identity.GrantHolder) []struct {
 func newFollowing(t *testing.T) *grantsFixture {
 	t.Helper()
 	f := newGrantsFixture(t)
-	f.plugins.records = []views.PluginRecord{{Instance: "ui", Effective: []string{"view"}}, {Instance: "ghost", Effective: []string{"view"}}}
+	f.plugins.records = []views.PluginRecord{{Instance: "ui", UID: "uid-ui", Effective: []string{"view"}}, {Instance: "ghost", UID: "uid-ghost", Effective: []string{"view"}}}
 	tok, _, err := f.tokens.Issue(t.Context(), "nightly", time.Hour, false)
 	if err != nil {
 		t.Fatalf("Issue: %v", err)
@@ -283,6 +283,7 @@ func TestGrantsFollowTheirRecords(t *testing.T) {
 	t.Parallel()
 	f := newFollowing(t)
 	ctx := t.Context()
+	f.plugins.records = f.plugins.records[1:] // the ghost plugin stays
 	grantsOnUninstall(ctx, f.grants, quiet())("ui")
 	grantsOnUninstall(ctx, f.grants, quiet())("not a name")
 	cleanup := grantCleanup{f.grants}

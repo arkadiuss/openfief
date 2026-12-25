@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d1e584b7dcb
+  - type: covered_by
+    from: SYM-rights-internal-identity-grant-plugininstall-oldestgrant
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:25.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9687b3befbf0
+  - type: implements
+    from: SYM-rights-internal-identity-grant-plugininstall-oldestgrant
+    to: REQ-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:25.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-464b54f52068

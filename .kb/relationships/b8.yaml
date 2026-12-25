@@ -1735,3 +1735,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9205e784ed66
+  - type: executable_for
+    from: SYM-rights-internal-identity-connectapi-grants-test-grantstore-revokereplaced
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:54:58.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96649e39ac80

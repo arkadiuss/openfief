@@ -39,7 +39,7 @@ const thesesViewer = "00000000000000cc"
 func newThesesFixture(t *testing.T) *thesesFixture {
 	t.Helper()
 	f := &thesesFixture{grantsFixture: newGrantsFixture(t), model: &heldModel{}}
-	f.plugins.records = []views.PluginRecord{{Instance: "ui", Effective: []string{"view"}}, {Instance: "ghost", Effective: []string{"view"}}}
+	f.plugins.records = []views.PluginRecord{{Instance: "ui", UID: "uid-ui", Effective: []string{"view"}}, {Instance: "ghost", UID: "uid-ghost", Effective: []string{"view"}}}
 	f.store = identitypg.New(f.pool)
 	az := authorization{syncer: spicedb.NewSyncer(f.model), start: &startState{behind: make(chan struct{}, 1)}}
 	az.markStarted()
@@ -183,6 +183,7 @@ func TestTheStartSettlesTheThesisGrantsOnce(t *testing.T) {
 func TestAnUninstalledPluginsThesisGrantEnds(t *testing.T) {
 	t.Parallel()
 	f := newThesesFixture(t)
+	f.plugins.records = f.plugins.records[1:] // the ghost plugin stays
 	grantsOnUninstall(t.Context(), f.access.theses, quiet())("ui")
 	f.wantTheses(t, "uninstalled", "sleeve:core#thesis_viewer@script_token:"+f.token,
 		"household:home#thesis_reader@view_plugin:ghost", "household:home#thesis_reader@person:"+thesesViewer)
@@ -210,6 +211,40 @@ func TestThesisGrantsAreRepaired(t *testing.T) {
 	noErr(t, "settling with the policy", inTurn(policy.sweepTheses(quiet()), policy.reconcileTheses)(t.Context()))
 	if got, err := policy.theses.List(t.Context(), identity.GrantMatch{}, true); err != nil || len(got) != 2 {
 		t.Errorf("%d thesis grants in force with the policy, %v; want the token's and the viewer's", len(got), err)
+	}
+}
+
+// TestAPluginReplacedWhileTheCoreWasDownStartsWithNothing checks that a view plugin that was
+// uninstalled, and another installed under its name, behind the core's back gets neither the
+// grants of accounts nor those of theses at the next start, and that the one that stayed does.
+func TestAPluginReplacedWhileTheCoreWasDownStartsWithNothing(t *testing.T) {
+	t.Parallel()
+	f := newThesesFixture(t)
+	for i := range f.plugins.records {
+		f.plugins.records[i].UID, f.plugins.records[i].CreatedAt = "uid-"+f.plugins.records[i].Instance, f.now.Add(-time.Hour)
+		_, err := f.grants.Create(t.Context(), systemActor(), identity.GrantHolder{Kind: identity.GrantHolderViewPlugin, ID: f.plugins.records[i].Instance}, identity.Household())
+		noErr(t, "granting", err)
+	}
+	start := func() (int, int) {
+		t.Helper()
+		grantsStartup(t.Context(), f.grants, nil, quiet())
+		noErr(t, "sweeping the theses", f.settle(t.Context()))
+		holder := identity.GrantMatch{Holder: identity.GrantHolder{Kind: identity.GrantHolderViewPlugin, ID: "ghost"}}
+		ofAccounts, err := f.grants.List(t.Context(), holder, true)
+		noErr(t, "listing", err)
+		ofTheses, err := f.access.theses.List(t.Context(), holder, true)
+		noErr(t, "listing", err)
+		return len(ofAccounts), len(ofTheses)
+	}
+	if grants, theses := start(); grants != 1 || theses != 1 {
+		t.Fatalf("the plugin that stayed holds %d and %d, want one of each", grants, theses)
+	}
+	f.plugins.records[1].UID = "uid-another"
+	if grants, theses := start(); grants != 0 || theses != 0 {
+		t.Errorf("the plugin installed under its name holds %d and %d, want nothing", grants, theses)
+	}
+	if left, err := f.grants.List(t.Context(), identity.GrantMatch{Holder: identity.GrantHolder{Kind: identity.GrantHolderViewPlugin, ID: "ui"}}, true); err != nil || len(left) != 1 {
+		t.Errorf("the other plugin's grants = %v, %v; want its one", left, err)
 	}
 }
 
@@ -242,6 +277,7 @@ func TestAThesisGrantWaitsForTheKey(t *testing.T) {
 	if !errors.Is(err, identityapp.ErrGrantNotProjected) || !errors.Is(err, errSpiceDBKeyPending) {
 		t.Errorf("Create = %v, want ErrGrantNotProjected for errSpiceDBKeyPending", err)
 	}
+	f.plugins.records = nil
 	if _, err := theses.RevokeHolder(t.Context(), systemActor(), identity.GrantHolder{Kind: identity.GrantHolderViewPlugin, ID: "ui"}); !errors.Is(err, errSpiceDBKeyPending) {
 		t.Errorf("RevokeHolder = %v, want errSpiceDBKeyPending", err)
 	}

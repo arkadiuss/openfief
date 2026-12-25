@@ -261,6 +261,44 @@ func TestPluginsOnRemoved(t *testing.T) {
 	}
 }
 
+// TestPluginsOnRemovedHearsOfAReplacedPlugin checks that a Plugin that the watch finds with
+// another UID, since it missed that the first was deleted, counts as removed once the new one
+// is listed, and that a change of the same one doesn't.
+func TestPluginsOnRemovedHearsOfAReplacedPlugin(t *testing.T) {
+	t.Parallel()
+	first, changed, second := operatorPlugin(t, "ghostfolio"), operatorPlugin(t, "ghostfolio"), operatorPlugin(t, "ghostfolio")
+	first.SetUID("uid-one")
+	changed.SetUID("uid-one")
+	changed.SetGeneration(2)
+	second.SetUID("uid-two")
+	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(),
+		map[schema.GroupVersionResource]string{kube.PluginResource(): "PluginList"}, first)
+	p := kube.NewPlugins(dyn, "openfief", 0)
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	uids := make(chan string, 4)
+	if err := p.OnRemoved(func(string) { uids <- sorted(ctx, t, p)[0].UID }); err != nil {
+		t.Fatalf("OnRemoved: %v", err)
+	}
+	if err := p.Start(ctx); err != nil {
+		t.Fatalf("Start: %v", err)
+	}
+	plugins := dyn.Resource(kube.PluginResource()).Namespace("openfief")
+	for _, u := range []*unstructured.Unstructured{changed, second} {
+		if _, err := plugins.Update(ctx, u, metav1.UpdateOptions{}); err != nil {
+			t.Fatalf("update: %v", err)
+		}
+	}
+	select {
+	case uid := <-uids:
+		if uid != "uid-two" || len(uids) != 0 {
+			t.Errorf("heard with %s listed, and %d more; want once, with uid-two", uid, len(uids))
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("the replaced plugin was never heard of")
+	}
+}
+
 func TestStartGivesUp(t *testing.T) {
 	t.Parallel()
 	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(),

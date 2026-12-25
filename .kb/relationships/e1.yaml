@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc8f0e604224
+  - type: specified_by
+    from: REQ-identity-grants-end-with-install
+    to: SCEN-identity-grants-end-with-install
+    created_at: 2026-12-25T21:51:06.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-212b20bfb466

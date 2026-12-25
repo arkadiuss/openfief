@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/kube/plugins.go",
   "symbol": "RecordOf",
   "verdict": "keeps",
-  "note": "Keeps: RecordOf also copies the creation time. The Signature condition is read from the status as before. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the record gains the resource's UID; the image's trust is read as before. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
-  "codeHash": "sha256:6ce5d8ed1324ddb19e82fe3cefc5a506f75498597309eff595abdcadd471b17a",
-  "startLine": 122,
-  "endLine": 171,
-  "recordedAt": "2026-12-25T17:00:05.628Z"
+  "codeHash": "sha256:c9211863d755e7512d8f5e257165938f47f4a3b6500d8c5244a7a5bc1d638bdb",
+  "startLine": 130,
+  "endLine": 180,
+  "recordedAt": "2026-12-25T22:43:32.863Z"
 }

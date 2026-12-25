@@ -31,7 +31,7 @@ func pluginGrant(instance string, target identity.GrantTarget) identity.Grant {
 
 // readyView is a view plugin that runs: Ready, with the view capability.
 func readyView(instance string) views.PluginRecord {
-	return views.PluginRecord{Instance: instance, Requested: []string{"view"}, Effective: []string{"view"}, Ready: views.Condition{Status: "True"}}
+	return views.PluginRecord{Instance: instance, UID: "uid-" + instance, Requested: []string{"view"}, Effective: []string{"view"}, Ready: views.Condition{Status: "True"}}
 }
 
 // ungranted is the condition of an ungranted view plugin instance.

@@ -345423,3 +345423,430 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-rules-guards
+  - id: SYM-rights-cmd-core-thesisaccess-test-testapluginreplacedwhilethecorewasdownstartswithnothing
+    title: TestAPluginReplacedWhileTheCoreWasDownStartsWithNothing
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:51:09.280Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-grants-grants-endreplaced
+    title: Grants.endReplaced
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:51:21.257Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-grants-grants-dropreplaced
+    title: Grants.dropReplaced
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:51:32.124Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-grants-grants-bind
+    title: Grants.bind
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:51:43.066Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-grants-grants-endby
+    title: Grants.endBy
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:51:54.199Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-grants-grants-recordended
+    title: Grants.recordEnded
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:52:01.084Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-grants-test-memauthstore-revokereplaced
+    title: memAuthStore.RevokeReplaced
+    status: active
+    sourceFile: internal/identity/app/grants_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:52:09.872Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-grants-test-fakedirectory-reinstallghost
+    title: fakeDirectory.reinstallGhost
+    status: active
+    sourceFile: internal/identity/app/grants_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:52:21.849Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-holds
+    title: holds
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:52:33.407Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-giveghost
+    title: giveGhost
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:52:44.078Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-sweptnothing
+    title: sweptNothing
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:52:54.772Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-testareinstalledplugininheritsnogrant
+    title: TestAReinstalledPluginInheritsNoGrant
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:53:04.675Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-testtheownergrantsareinstalledplugin
+    title: TestTheOwnerGrantsAReinstalledPlugin
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:53:14.009Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-testapluginreinstalledwhileitisgranted
+    title: TestAPluginReinstalledWhileItIsGranted
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:53:23.606Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-testagrantwithoutaninstallisjudgedonce
+    title: TestAGrantWithoutAnInstallIsJudgedOnce
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:53:33.643Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-testthecutovernamestheinstall
+    title: TestTheCutoverNamesTheInstall
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:53:43.265Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-leaving
+    title: leaving
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:53:53.044Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-leaving-viewplugininstalled
+    title: leaving.ViewPluginInstalled
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:54:03.415Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-testnograntismadewithoutaninstall
+    title: TestNoGrantIsMadeWithoutAnInstall
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:54:15.439Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-reinstalled-test-testthecutoverpassesoverapluginthatwent
+    title: TestTheCutoverPassesOverAPluginThatWent
+    status: active
+    sourceFile: internal/identity/app/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:54:25.308Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisstore-revokereplaced
+    title: thesisStore.RevokeReplaced
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:54:34.389Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore-revokereplacedtheses
+    title: memThesisStore.RevokeReplacedTheses
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:54:42.954Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-connectapi-grants-test-grantstore-revokereplaced
+    title: grantStore.RevokeReplaced
+    status: active
+    sourceFile: internal/identity/connectapi/grants_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:54:52.217Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-grant-isinstalluid
+    title: isInstallUID
+    status: active
+    sourceFile: internal/identity/grant.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:55:01.476Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-grant-plugininstall
+    title: PluginInstall
+    status: active
+    sourceFile: internal/identity/grant.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:55:10.681Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-grant-plugininstall-oldestgrant
+    title: PluginInstall.OldestGrant
+    status: active
+    sourceFile: internal/identity/grant.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:55:19.615Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-grant-plugininstall-got
+    title: PluginInstall.Got
+    status: active
+    sourceFile: internal/identity/grant.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:55:28.169Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-install-test-testagrantnamesitsinstall
+    title: TestAGrantNamesItsInstall
+    status: active
+    sourceFile: internal/identity/install_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:55:35.508Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-postgres-grants-store-revokereplaced
+    title: Store.RevokeReplaced
+    status: active
+    sourceFile: internal/identity/postgres/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T22:24:15.666Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-postgres-reinstalled-test-granttable
+    title: grantTable
+    status: active
+    sourceFile: internal/identity/postgres/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:55:57.394Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-postgres-reinstalled-test-granttable-saveall
+    title: grantTable.saveAll
+    status: active
+    sourceFile: internal/identity/postgres/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:56:04.788Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-postgres-reinstalled-test-testbothtablestellinstallsapart
+    title: TestBothTablesTellInstallsApart
+    status: active
+    sourceFile: internal/identity/postgres/reinstalled_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:56:16.232Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-postgres-thesisgrants-store-revokereplacedtheses
+    title: Store.RevokeReplacedTheses
+    status: active
+    sourceFile: internal/identity/postgres/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:56:26.020Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install
+  - id: SYM-rights-internal-views-kube-plugins-test-testpluginsonremovedhearsofareplacedplugin
+    title: TestPluginsOnRemovedHearsOfAReplacedPlugin
+    status: active
+    sourceFile: internal/views/kube/plugins_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T21:56:37.273Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-end-with-install
+  - id: SYM-rights-internal-identity-postgres-grants-store-revokereplaced-unexported
+    title: Store.revokeReplaced
+    status: active
+    sourceFile: internal/identity/postgres/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T22:24:22.915Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-end-with-install
+      - type: implements
+        target: REQ-identity-grants-end-with-install

@@ -1763,3 +1763,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f7f3c5fda5c
+  - type: executable_for
+    from: SYM-rights-internal-identity-postgres-reinstalled-test-testbothtablestellinstallsapart
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:56:22.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e44d3e1afd0b

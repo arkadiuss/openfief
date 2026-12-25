@@ -70,12 +70,20 @@ func (p *Plugins) Start(ctx context.Context) error {
 
 // OnRemoved has fn called with the instance name of every Plugin resource
 // that the watch sees deleted, once the operator's finalizer let it go: the
-// plugin is uninstalled (D-58). A removal while the core was down is no
+// plugin is uninstalled (D-58). So is one that the watch finds replaced by another of the
+// same name, whose deletion it missed: the cache then has the new one. A removal while the core was down is no
 // event of a fresh process; the core's start sweeps what it left. Call it
 // before Start; fn runs on the informer's goroutine, so it must not block
 // for long.
 func (p *Plugins) OnRemoved(fn func(instance string)) error {
 	_, err := p.informer.Informer().AddEventHandler(cache.ResourceEventHandlerFuncs{
+		UpdateFunc: func(old, now any) {
+			before, ok := old.(*unstructured.Unstructured)
+			after, same := now.(*unstructured.Unstructured)
+			if ok && same && before.GetUID() != after.GetUID() {
+				fn(before.GetName())
+			}
+		},
 		DeleteFunc: func(obj any) {
 			if tomb, ok := obj.(cache.DeletedFinalStateUnknown); ok {
 				obj = tomb.Obj
@@ -111,7 +119,7 @@ func (p *Plugins) InstalledPlugins(context.Context) ([]views.PluginRecord, error
 	return out, nil
 }
 
-// RecordOf reads what the views show of a Plugin resource: its name,
+// RecordOf reads what the views show of a Plugin resource: its name and UID,
 // spec.image, spec.manifest.capabilities, status.effective.capabilities,
 // spec.manifest.marketData and status.effective.marketData (D-123),
 // spec.manifest.institutions (D-182), the same of bondTerms and
@@ -122,6 +130,7 @@ func (p *Plugins) InstalledPlugins(context.Context) ([]views.PluginRecord, error
 func RecordOf(u *unstructured.Unstructured) views.PluginRecord {
 	r := views.PluginRecord{
 		Instance:   u.GetName(),
+		UID:        string(u.GetUID()),
 		Deleting:   u.GetDeletionTimestamp() != nil,
 		Generation: u.GetGeneration(),
 		CreatedAt:  u.GetCreationTimestamp().UTC(),
