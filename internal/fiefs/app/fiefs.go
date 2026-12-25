@@ -481,7 +481,9 @@ func (s *Fiefs) inTx(ctx context.Context, event fiefs.Event, fn func(context.Con
 // kills returns the kills over the fief for a change that gives it authority, the
 // event, and Unasked for any other, which has no reason to wait for them.
 func (s *Fiefs) kills(ctx context.Context, id fiefs.ID, event string) (Standing, error) {
-	if event != "fief."+string(fiefs.EventApprove) && event != "fief."+string(fiefs.EventActivate) {
+	switch event {
+	case "fief." + string(fiefs.EventApprove), "fief." + string(fiefs.EventActivate), "fief." + string(fiefs.EventReapprove):
+	default:
 		return Unasked(), nil
 	}
 	kills, err := s.store.KillsOver(ctx, id)

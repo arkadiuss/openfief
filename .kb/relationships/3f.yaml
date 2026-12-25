@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0bc3396c4a5b
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-worth
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:35:50.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02aa74005465

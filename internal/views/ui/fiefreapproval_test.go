@@ -16,10 +16,13 @@ func signedReapproval() approvals.Reapproval {
 	pln := func(n string) *approvals.Amount { return &approvals.Amount{Amount: n, Currency: "PLN"} }
 	return approvals.Reapproval{
 		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: signedThesis(), Account: "account-1",
-		Suspension: approvals.Suspension{Cause: "reconciliation_mismatch", Change: 14, Breaches: 2, Differences: 1}, Lease: *pln("5000"),
+		Suspension: approvals.Suspension{Cause: "reconciliation_mismatch", Change: 14, Breaches: 2, Differences: 1, Kills: 7, Standing: []approvals.Difference{
+			{Kind: "missing_units", Intent: `"buy-3"`, Order: `"order-3"`, ISIN: "PL0000000004", Symbol: `"EEE"`, Currency: "PLN", Short: "1"},
+		}},
+		Lease: *pln("5000"),
 		Was:   approvals.Autonomy{Mode: "autotrade", Gains: "compound", Ceiling: pln("9000"), DrawdownLimit: "20"},
 		To:    approvals.Autonomy{Mode: "approve_each", Gains: "compound", Ceiling: pln("8000"), DrawdownLimit: "30"},
-		Worth: approvals.Worth{At: "2026-11-02T09:00:00Z", Peak: *pln("5600"), Value: *pln("4900"), Fall: "12.5"},
+		Worth: approvals.Worth{Oldest: "2026-10-30", Peak: *pln("5600"), Value: *pln("4900"), Fall: "12.5"},
 		TopUp: pln("250"), RestoreExitReserve: true,
 		SettledOrders: []approvals.SettledOrder{{
 			Intent: approvals.Quote("buy-1\nMode: manual"), Side: "buy", ISIN: "PL0000000001", Symbol: `"AAA"`, Units: "5", Filled: "3", Limit: *pln("100"),
@@ -37,11 +40,13 @@ func TestReapprovalSaysAllThatIsSigned(t *testing.T) {
 	checkEveryPartSaid(t, approvals.KindReapproval, signedReapproval(), map[string]any{
 		"Fief": "fief-2", "Agent": "agent-2", "Sleeve": "sleeve-2", "Account": "account-2",
 		"Thesis.ID": "00000000000000a2", "Thesis.Version": 4, "Thesis.SHA256": strings.Repeat("0b", 32),
-		"Suspension.Cause": "kill", "Suspension.Change": int64(15), "Suspension.Breaches": 3, "Suspension.Differences": 0,
+		"Suspension.Cause": "kill", "Suspension.Change": int64(15), "Suspension.Breaches": 3, "Suspension.Differences": 0, "Suspension.Kills": 8,
+		"Suspension.Standing.Kind": "overbooked", "Suspension.Standing.Intent": `"buy-4"`, "Suspension.Standing.Order": `"order-4"`, "Suspension.Standing.ISIN": "PL0000000005",
+		"Suspension.Standing.Symbol": `"FFF"`, "Suspension.Standing.Currency": "EUR", "Suspension.Standing.Short": "-1",
 		"Lease.Amount": "5001", "Lease.Currency": "EUR",
 		"Was.Mode": "manual", "Was.Gains": "sweep", "Was.Ceiling.Amount": "9001", "Was.Ceiling.Currency": "EUR", "Was.DrawdownLimit": "21",
 		"To.Mode": "autotrade", "To.Gains": "sweep", "To.Ceiling.Amount": "8001", "To.Ceiling.Currency": "EUR", "To.DrawdownLimit": "31",
-		"Worth.At": "2026-11-02T09:00:01Z", "Worth.Peak.Amount": "5601", "Worth.Peak.Currency": "EUR", "Worth.Value.Amount": "4901", "Worth.Value.Currency": "EUR", "Worth.Fall": "12.6",
+		"Worth.Oldest": "2026-10-29", "Worth.Peak.Amount": "5601", "Worth.Peak.Currency": "EUR", "Worth.Value.Amount": "4901", "Worth.Value.Currency": "EUR", "Worth.Fall": "12.6",
 		"TopUp.Amount": "251", "TopUp.Currency": "EUR", "RestoreExitReserve": false,
 		"SettledOrders.Intent": `"buy-2"`, "SettledOrders.Side": "sell", "SettledOrders.ISIN": "PL0000000003", "SettledOrders.Symbol": `"CCC"`,
 		"SettledOrders.Units": "6", "SettledOrders.Filled": "4", "SettledOrders.Limit.Amount": "102", "SettledOrders.Limit.Currency": "EUR",
@@ -111,7 +116,8 @@ func TestReapprovalOnItsPage(t *testing.T) {
 	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession))
 	wantStatus(t, rec, http.StatusOK)
 	wantBody(t, rec, "Make a suspended fief active again", "the broker&#39;s report didn&#39;t match", "Approve-each", "Before: Autotrade", "30% below its highest value",
-		"Worth as of 2026-11-02 09:00:00 UTC", "4900 PLN, which is 12.5% below its highest value, 5600 PLN", "Up to 250 PLN",
+		"Worth when you were asked", "4900 PLN, which is 12.5% below its highest value, 5600 PLN", "the close of 2026-10-30", "everything so far: 7",
+		"Still differs from the broker", "holds less of an instrument than its fiefs do", "The broker has 1 PLN less than the books", "Up to 250 PLN",
 		"Buy 5 units of PL0000000001", "at a limit of 100 PLN", "settled with 3 units filled", `&#34;buy-1\nMode: manual&#34;`, "Sell 2 units of PL0000000002", "Approve with your passkey")
 }
 
@@ -120,7 +126,8 @@ func TestReapprovalOnItsPage(t *testing.T) {
 func TestRefusedRequestSaysWhy(t *testing.T) {
 	t.Parallel()
 	for rule, says := range map[string]string{
-		"changed_since": "what you settled by hand", "kept_fill": "that the fief&#39;s books lack", "drawdown_limit": "with a wider limit", "test.rule": "",
+		"changed_since": "what you settled by hand", "kept_fill": "that the fief&#39;s books lack", "drawdown_limit": "with a wider limit",
+		"too_much_by_hand": "What is left is to revoke the fief", "test.rule": "",
 	} {
 		r := inState(reapprovalRequest(waitingID), identityv1.ApprovalState_APPROVAL_STATE_REFUSED)
 		r.Approval.RefusedByRule = rule
@@ -132,5 +139,42 @@ func TestRefusedRequestSaysWhy(t *testing.T) {
 		if body := rec.Body.String(); strings.Contains(body, "<dt>Why</dt>") != (says != "") || !strings.Contains(body, says) {
 			t.Errorf("%s: the page doesn't say %q", rule, says)
 		}
+	}
+}
+
+// TestStandingDifferencesInWords checks that every kind of difference a fief can have is in
+// words of its own, by how much it is off, and that none is said to be none.
+func TestStandingDifferencesInWords(t *testing.T) {
+	t.Parallel()
+	value := func(standing []approvals.Difference) string {
+		facts, err := standingFacts(standing)
+		if err != nil || len(facts) != 1 {
+			t.Fatalf("%+v in words: %+v, %v", standing, facts, err)
+		}
+		return facts[0].Value
+	}
+	seen := map[string]bool{}
+	for _, kind := range approvals.DifferenceKinds() {
+		says := value([]approvals.Difference{{Kind: kind, Intent: `""`, Order: `""`, Symbol: `""`, Short: "2.5"}})
+		if seen[says] || !strings.HasSuffix(says, ". The broker has 2.5 units less than the books") || strings.Contains(says, `""`) {
+			t.Errorf("%s: %q", kind, says)
+		}
+		seen[says] = true
+	}
+	if says := value([]approvals.Difference{{Kind: "missing_cash", Intent: `""`, Order: `""`, Symbol: `""`, Currency: "PLN", Short: "-3"}}); !strings.HasSuffix(says, "3 PLN more than the books") {
+		t.Errorf("more at the broker: %q", says)
+	}
+	if says := value(nil); says != "Nothing, as of the latest comparison" {
+		t.Errorf("none: %q", says)
+	}
+}
+
+// TestWorthOfNothingHeld checks that a value with no price behind it says so.
+func TestWorthOfNothingHeld(t *testing.T) {
+	t.Parallel()
+	r := signedReapproval()
+	r.Worth.Oldest = ""
+	if says := worthFact(&r.Worth).Value; !strings.Contains(says, "no price is behind it") || strings.Contains(says, "close of") {
+		t.Errorf("a fief that holds nothing: %q", says)
 	}
 }

@@ -22,8 +22,16 @@ func TestReapprovalRefusesWhatIsNotWhole(t *testing.T) {
 		"no fall":                      func(r *Reapproval) { r.Worth.Fall = "a ninth" },
 		"no value":                     func(r *Reapproval) { r.Worth.Value = Amount{} },
 		"no peak":                      func(r *Reapproval) { r.Worth.Peak = Amount{} },
-		"no time":                      func(r *Reapproval) { r.Worth.At = "today" },
-		"a time elsewhere":             func(r *Reapproval) { r.Worth.At = "2026-12-01T13:00:00+01:00" },
+		"no day":                       func(r *Reapproval) { r.Worth.Oldest = "today" },
+		"kills below zero":             func(r *Reapproval) { r.Suspension.Kills = -1 },
+		"differences left out":         func(r *Reapproval) { r.Suspension.Standing = nil },
+		"an unknown difference":        func(r *Reapproval) { r.Suspension.Standing[0].Kind = "other_units" },
+		"a difference of no units":     func(r *Reapproval) { r.Suspension.Standing[0].Short = "" },
+		"a difference in no currency":  func(r *Reapproval) { r.Suspension.Standing[0].Currency = "money" },
+		"a difference of an odd ISIN":  func(r *Reapproval) { r.Suspension.Standing[0].ISIN = "a b" },
+		"a difference's bare intent":   func(r *Reapproval) { r.Suspension.Standing[0].Intent = "buy-1" },
+		"a difference's bare order":    func(r *Reapproval) { r.Suspension.Standing[0].Order = "" },
+		"a difference's bare symbol":   func(r *Reapproval) { r.Suspension.Standing[0].Symbol = "AAA" },
 		"a top-up in no currency":      func(r *Reapproval) { r.TopUp = &Amount{Amount: "1"} },
 		"orders left out":              func(r *Reapproval) { r.SettledOrders = nil },
 		"fills left out":               func(r *Reapproval) { r.AnsweredFills = nil },
@@ -71,6 +79,9 @@ func TestReapprovalHasRoomForWhatWasSettled(t *testing.T) {
 	r.SettledOrders[0].Intent = Quote(strings.Repeat("a", MaxReapproval))
 	if _, err := Encode(r); !errors.Is(err, ErrContent) {
 		t.Errorf("a longer one: %v, want ErrContent", err)
+	}
+	if _, err := Encode(r); !errors.Is(err, ErrTooLong) {
+		t.Errorf("a longer one: %v, want ErrTooLong", err)
 	}
 }
 

@@ -25,6 +25,9 @@ const (
 // the content holds (GR-12).
 var ErrContent = errors.New("not a content of its format")
 
+// ErrTooLong reports a content that says more than an approval can hold. It is an ErrContent too.
+var ErrTooLong = errors.New("it is too long")
+
 // MaxContent is how many bytes a content has at most, but for a Reapproval's
 // (MaxReapproval): far more than its IDs and numbers take.
 const MaxContent = 4096
@@ -110,7 +113,7 @@ func Encode[T Content](v T) ([]byte, error) {
 		return nil, fmt.Errorf("%w: it can't be written", ErrContent)
 	}
 	if len(out) > maxOf(any(v)) {
-		return nil, fmt.Errorf("%w: it is too long", ErrContent)
+		return nil, fmt.Errorf("%w: %w", ErrContent, ErrTooLong)
 	}
 	return out, nil
 }

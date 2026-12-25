@@ -97,13 +97,22 @@ func (w *fiefApprovalWorld) proposeFor(t *testing.T) {
 // approve has the owner sign the request and returns what became of it.
 func (w *fiefApprovalWorld) approve(t *testing.T, id fiefsapp.RequestID) (identityapp.FinishedApproval, error) {
 	t.Helper()
+	return w.signs(t, id)()
+}
+
+// signs has the owner sign the request with their passkey, and returns what hands the
+// signature in.
+func (w *fiefApprovalWorld) signs(t *testing.T, id fiefsapp.RequestID) func() (identityapp.FinishedApproval, error) {
+	t.Helper()
 	stored := w.request(t, id)
 	shown := stored.Request.ShownDigest()
 	st, err := w.auth.BeginApproval(t.Context(), localUI, w.session, stored.Request.ID, shown[:])
 	noErr(t, "beginning to approve", err)
 	cred, err := w.dev.Get(st.Options, localUI)
 	noErr(t, "signing", err)
-	return w.auth.FinishApproval(t.Context(), localUI, w.session, st.CeremonyID, cred) //nolint:wrapcheck // the test reads the use case's own error
+	return func() (identityapp.FinishedApproval, error) {
+		return w.auth.FinishApproval(t.Context(), localUI, w.session, st.CeremonyID, cred)
+	}
 }
 
 // request returns the approval of the request.

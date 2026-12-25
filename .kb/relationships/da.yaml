@@ -1749,3 +1749,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c3378d8cc6b
+  - type: verified_by
+    from: SCEN-fiefs-asking-locks
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:33:57.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e37096351da6

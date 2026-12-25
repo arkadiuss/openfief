@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -14,6 +16,7 @@ import (
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
@@ -66,13 +69,24 @@ func (w *fiefApprovalWorld) again(t *testing.T) {
 // since since.
 func (w *fiefApprovalWorld) found(t *testing.T, since time.Time, confirmed bool) {
 	t.Helper()
+	w.compared(t, since, "", []execution.Finding{w.short(since, 1, confirmed)})
+}
+
+// short is a difference of units of fief-1's, of which the broker lacks some.
+func (w *fiefApprovalWorld) short(since time.Time, units int64, confirmed bool) execution.Finding {
+	return execution.Finding{
+		Difference: execution.Difference{Kind: execution.DiffMissingUnits, Fief: "fief-1", Instrument: w.in, Ledger: kernel.NewDecimal(5, 0), Broker: kernel.NewDecimal(5-units, 0)},
+		Since:      since, Confirmed: confirmed,
+	}
+}
+
+// compared stores a comparison of account-1 with the findings, or one that failed.
+func (w *fiefApprovalWorld) compared(t *testing.T, since time.Time, failed executionapp.FailedSide, findings []execution.Finding) {
+	t.Helper()
 	store := executionpg.New(joined(w.pool))
 	latest, err := store.Latest(t.Context(), "account-1")
 	noErr(t, "the latest comparison", err)
-	c := &executionapp.Comparison{Account: "account-1", Started: since, Findings: []execution.Finding{{
-		Difference: execution.Difference{Kind: execution.DiffMissingUnits, Fief: "fief-1", Instrument: w.in, Ledger: quantity(5).Decimal(), Broker: quantity(4).Decimal()},
-		Since:      since, Confirmed: confirmed,
-	}}}
+	c := &executionapp.Comparison{Account: "account-1", Started: since, Failed: failed, Findings: findings}
 	id, err := store.Compared(t.Context(), c, latest.Last.ID, since)
 	noErr(t, "storing the comparison", err)
 	if id == 0 {
@@ -135,6 +149,9 @@ func TestReapprovalCarriesModeAndSettings(t *testing.T) {
 	t.Parallel()
 	w := newFiefApprovalWorld(t)
 	suspended(t, w)
+	var err error
+	w.sources.oldest, err = kernel.ParseDate("2026-10-30")
+	noErr(t, "the day of the price", err)
 	id, err := askAgain(&fiefsapp.ReapprovalTerms{Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000"), TopUp: zloty(t, "250"), Restore: true})(t, w)
 	noErr(t, "asking", err)
 	pln := func(n string) approvals.Amount { return approvals.Amount{Amount: n, Currency: "PLN"} }
@@ -144,7 +161,7 @@ func TestReapprovalCarriesModeAndSettings(t *testing.T) {
 	want.Was = approvals.Autonomy{Mode: "autotrade", Gains: "sweep", DrawdownLimit: "20"}
 	want.To = approvals.Autonomy{Mode: "autotrade", Gains: "compound", Ceiling: &ceiling, DrawdownLimit: "20"}
 	want.Suspension.Cause, want.TopUp, want.RestoreExitReserve = "reconciliation_mismatch", &topUp, true
-	want.Worth = approvals.Worth{At: w.at.Format(time.RFC3339), Peak: pln("5625"), Value: pln("5000"), Fall: "11.11111112"}
+	want.Worth = approvals.Worth{Oldest: "2026-10-30", Peak: pln("5625"), Value: pln("5000"), Fall: "11.11111112"}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("the owner signs something else (-want +got):\n%s", diff)
 	}
@@ -214,6 +231,24 @@ func changesSince() map[string]changedSince {
 	}
 	differs := func(t *testing.T, w *fiefApprovalWorld) { t.Helper(); suspended(t, w); w.found(t, w.at, true) }
 	const changed = "changed_since"
+	latest := func(failed executionapp.FailedSide, units ...int64) func(*testing.T, *fiefApprovalWorld) {
+		return func(t *testing.T, w *fiefApprovalWorld) {
+			t.Helper()
+			findings := make([]execution.Finding, 0, len(units))
+			for _, n := range units {
+				findings = append(findings, w.short(w.at, n, true))
+			}
+			w.compared(t, w.at, failed, findings)
+		}
+	}
+	killed := func(scope fiefsapp.Scope) func(*testing.T, *fiefApprovalWorld) {
+		return func(t *testing.T, w *fiefApprovalWorld) {
+			t.Helper()
+			_, err := w.ledger.Kill(t.Context(), scope)
+			noErr(t, "killing", err)
+			noErr(t, "clearing", w.clear(t, scope, newApproval()))
+		}
+	}
 	return map[string]changedSince{
 		"suspended again for another cause":   {suspended, twice(fiefs.SuspensionLeaseBreach), changed, false},
 		"suspended again for the same":        {suspended, twice(fiefs.SuspensionReconciliation), changed, false},
@@ -221,6 +256,13 @@ func changesSince() map[string]changedSince {
 		"a first difference":                  {suspended, finds(0, true), changed, false},
 		"another difference":                  {differs, finds(time.Hour, true), changed, false},
 		"the same difference, found again":    {differs, finds(0, true), "", false},
+		"the same difference, grown":          {differs, latest("", 5), changed, false},
+		"a difference that is gone":           {differs, latest(""), changed, false},
+		"a comparison that failed":            {differs, latest(executionapp.FailedBroker), "", false},
+		"a kill of everything, cleared":       {suspended, killed(fiefsapp.Scope{}), changed, false},
+		"a kill of its sleeve, cleared":       {suspended, killed(fiefsapp.Scope{Sleeve: "sleeve-1"}), changed, false},
+		"a kill of its agent, cleared":        {suspended, killed(fiefsapp.Scope{Agent: "agent-1"}), changed, false},
+		"a kill of another agent, cleared":    {suspended, killed(fiefsapp.Scope{Agent: "agent-2"}), "", false},
 		"a difference that isn't confirmed":   {suspended, finds(0, false), "", false},
 		"a fill answered for":                 {byHand, func(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.strays(t, "exec-late", true) }, changed, false},
 		"a fill kept":                         {byHand, func(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.strays(t, "exec-late", false) }, "kept_fill", true},
@@ -365,5 +407,103 @@ func TestWorthMayMoveUntilTheSignature(t *testing.T) {
 	w.wantTaken(t, id)
 	if got := w.request(t, id).State; got != identity.ApprovalUsed {
 		t.Errorf("the request is %s, want it used", got)
+	}
+}
+
+// TestReapprovalNamesWhatStillDiffers checks that the owner signs each confirmed difference
+// that the latest comparison found, by how much, and that it keeps them from nothing.
+func TestReapprovalNamesWhatStillDiffers(t *testing.T) {
+	t.Parallel()
+	w := newFiefApprovalWorld(t)
+	suspended(t, w)
+	order := execution.Finding{
+		Difference: execution.Difference{Kind: execution.DiffOverbooked, Fief: "fief-1", Intent: "buy-1", Instrument: w.in, Ledger: kernel.NewDecimal(3, 0), Broker: kernel.NewDecimal(1, 0)},
+		Since:      w.at, Confirmed: true,
+	}
+	cash := execution.Finding{
+		Difference: execution.Difference{Kind: execution.DiffMissingCash, Fief: "fief-1", Currency: zloty(t, "1").Currency(), Ledger: kernel.NewDecimal(1, 0), Broker: kernel.NewDecimal(35, -1)},
+		Since:      w.at, Confirmed: true,
+	}
+	other := w.short(w.at, 3, true)
+	other.Fief = "fief-2"
+	w.compared(t, w.at, "", []execution.Finding{order, other, w.short(w.at, 1, true), w.short(w.at.Add(time.Second), 2, false), cash})
+	id, err := askAgain(&fiefsapp.ReapprovalTerms{})(t, w)
+	noErr(t, "asking", err)
+	isin, symbol := w.in.ISIN.String(), approvals.Quote(w.in.Symbol)
+	want := []approvals.Difference{
+		{Kind: "missing_cash", Intent: `""`, Order: `""`, Symbol: `""`, Currency: "PLN", Short: "-2.5"},
+		{Kind: "missing_units", Intent: `""`, Order: `""`, ISIN: isin, Symbol: symbol, Short: "1"},
+		{Kind: "overbooked", Intent: `"buy-1"`, Order: `""`, ISIN: isin, Symbol: symbol, Short: "2"},
+	}
+	if diff := cmp.Diff(want, w.signedAgain(t, id).Suspension.Standing); diff != "" {
+		t.Errorf("the owner signs other differences (-want +got):\n%s", diff)
+	}
+	w.wantTaken(t, id)
+}
+
+// TestReapprovalKnowsEveryDifference checks that the format has a word for each kind of
+// difference that may name a fief.
+func TestReapprovalKnowsEveryDifference(t *testing.T) {
+	t.Parallel()
+	var want []string
+	for _, k := range execution.DifferenceKinds() {
+		// These are of the account itself and leave every fief whole.
+		if k != execution.DiffOtherUnits && k != execution.DiffOtherCash && k != execution.DiffDirectOrder {
+			want = append(want, string(k))
+		}
+	}
+	if diff := cmp.Diff(want, approvals.DifferenceKinds()); diff != "" {
+		t.Errorf("the kinds of difference (-want +got):\n%s", diff)
+	}
+}
+
+// TestReapprovalTooLongToSign checks that asking fails by a rule of its own when what the
+// owner settled by hand doesn't fit in one approval, and that nothing is put before them.
+func TestReapprovalTooLongToSign(t *testing.T) {
+	t.Parallel()
+	w := newFiefApprovalWorld(t)
+	byHand(t, w)
+	w.strays(t, fiefs.FillID(strings.Repeat("a", approvals.MaxReapproval)), true)
+	_, err := askAgain(&fiefsapp.ReapprovalTerms{})(t, w)
+	if rule, denied := fiefsapp.RefusalOf(err); !errors.Is(err, fiefsapp.ErrTooMuchByHand) || !denied || rule.Rule != "too_much_by_hand" || rule.Reason != "" {
+		t.Errorf("asking: %v, by %+v", err, rule)
+	}
+	if n := one[int](t, w.ledgerFixture, "SELECT count(*) FROM identity.approvals"); n != 0 {
+		t.Errorf("%d requests are stored, want none", n)
+	}
+}
+
+// TestReapprovalAsksForTheKillsFirst has a change that already read the kills go on to lock
+// the fief while a kill waits for it and the owner asks for the same fief. Asking takes the
+// kills' locks before the fief's, as every change does, so the first change gets the fief.
+// The other way round the three would wait for each other.
+func TestReapprovalAsksForTheKillsFirst(t *testing.T) {
+	t.Parallel()
+	w := newFiefApprovalWorld(t)
+	suspended(t, w)
+	const waiting = "SELECT count(*) = %d FROM pg_locks WHERE locktype = 'advisory' AND NOT granted AND database = (SELECT oid FROM pg_database WHERE datname = current_database())"
+	tx, err := w.pool.Begin(t.Context())
+	noErr(t, "opening a transaction", err)
+	// It waits for less than PostgreSQL lets a deadlock last before it breaks it.
+	_, err = tx.Exec(t.Context(), "SET LOCAL lock_timeout = '500ms'")
+	noErr(t, "setting how long it waits", err)
+	db := joined(w.pool)
+	change, within := fiefspg.New(db), db.Join(t.Context(), tx)
+	_, err = change.KillsOver(within, "fief-1")
+	noErr(t, "reading the kills", err)
+	var killed, asked error
+	var both sync.WaitGroup
+	both.Go(func() { _, killed = w.ledger.Kill(t.Context(), fiefsapp.Scope{}) })
+	w.until(t, fmt.Sprintf(waiting, 1))
+	both.Go(func() { _, asked = askAgain(&fiefsapp.ReapprovalTerms{})(t, w) })
+	w.until(t, fmt.Sprintf(waiting, 2))
+	if _, err = change.Lock(within, "fief-1"); err != nil {
+		t.Errorf("locking the fief after the kills: %v", err)
+	}
+	noErr(t, "ending it", tx.Rollback(t.Context()))
+	both.Wait()
+	noErr(t, "killing", killed)
+	if !errors.Is(asked, fiefsapp.ErrKilled) {
+		t.Errorf("asking under the kill: %v, want ErrKilled", asked)
 	}
 }

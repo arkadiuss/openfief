@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
-	"time"
+	"strings"
 
 	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
 )
@@ -17,16 +17,16 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 	}
 	cause, causeErr := causeWords(r.Suspension.Cause)
 	to, toErr := autonomyFacts(&r.Was, &r.To)
-	worth, worthErr := worthWords(&r.Worth)
-	if err := errors.Join(causeErr, toErr, worthErr); err != nil {
+	standing, standingErr := standingFacts(r.Suspension.Standing)
+	if err := errors.Join(causeErr, toErr, standingErr); err != nil {
 		return ApprovalWords{}, err
 	}
 	facts := append(fiefFacts(r.Agent, r.Sleeve, &r.Thesis, r.Account),
 		ApprovalFact{"Suspended because", cause},
 		ApprovalFact{"Which suspension", suspensionWords(&r.Suspension)},
-		ApprovalFact{"Lease", amountWords(r.Lease)},
 	)
-	facts = append(append(facts, to...), worth, ApprovalFact{"Top-up", topUpWords(r.TopUp)}, ApprovalFact{"Exit-fee reserve", restoreWords(r)})
+	facts = append(append(facts, standing...), ApprovalFact{"Lease", amountWords(r.Lease)})
+	facts = append(append(facts, to...), worthFact(&r.Worth), ApprovalFact{"Top-up", topUpWords(r.TopUp)}, ApprovalFact{"Exit-fee reserve", restoreWords(r)})
 	byHand, err := byHandFacts(r)
 	if err != nil {
 		return ApprovalWords{}, err
@@ -35,7 +35,7 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 		Asks: "Make a suspended fief active again", About: r.Fief,
 		Facts: append(facts, byHand...),
 		Does: "The fief is active again at once, and its agent can act in the mode above. If anything about the fief changed since you were asked, " +
-			"or you settled more by hand, nothing happens and you can ask again. The drawdown limit is compared with what the fief is worth when you sign.",
+			"its differences with the broker included, or you settled more by hand, nothing happens and you can ask again. The drawdown limit is compared with what the fief is worth when you sign.",
 	}, nil
 }
 
@@ -57,7 +57,66 @@ func causeWords(cause string) (string, error) {
 // suspensionWords says which suspension it is.
 func suspensionWords(s *approvals.Suspension) string {
 	return "As the fief stood after change " + strconv.FormatInt(s.Change, 10) + " of it. In all its time it had " +
-		countWords(s.Breaches, "breach", "breaches") + " and " + countWords(s.Differences, "confirmed difference", "confirmed differences") + " with the broker"
+		countWords(s.Breaches, "breach", "breaches") + " and " + countWords(s.Differences, "confirmed difference", "confirmed differences") + " with the broker. " +
+		"Kills of its agent, its sleeve or everything so far: " + strconv.Itoa(s.Kills)
+}
+
+// standingLabel names a difference that is still there.
+const standingLabel = "Still differs from the broker"
+
+// standingFacts name each confirmed difference that the latest comparison still found.
+func standingFacts(standing []approvals.Difference) ([]ApprovalFact, error) {
+	if len(standing) == 0 {
+		return []ApprovalFact{{standingLabel, "Nothing, as of the latest comparison"}}, nil
+	}
+	out := make([]ApprovalFact, 0, len(standing))
+	for i := range standing {
+		d := &standing[i]
+		what := differenceWords(d.Kind)
+		if what == "" {
+			return nil, fmt.Errorf("%w: an unknown kind of difference", errUnreadableApproval)
+		}
+		// A quoted text of nothing is no name.
+		if d.ISIN != "" || d.Symbol != `""` {
+			what += ". Instrument: " + instrumentWords(d.ISIN, d.Symbol)
+		}
+		if d.Intent != `""` {
+			what += ". The agent's name for the order: " + d.Intent
+		}
+		if d.Order != `""` {
+			what += ". The broker's name for the order: " + d.Order
+		}
+		out = append(out, ApprovalFact{standingLabel, what + ". " + shortWords(d)})
+	}
+	return out, nil
+}
+
+// differenceWords says what a kind of difference is, empty for one it doesn't know.
+func differenceWords(kind string) string {
+	return map[string]string{
+		"unreported_fill": "The broker filled more of an order than is booked",
+		"missing_fill":    "The broker confirmed more of an order filled than it reported",
+		"unreported_end":  "The broker is done with an order that is open here",
+		"overbooked":      "More of an order is booked than the broker says it filled",
+		"unknown_order":   "The broker doesn't know an order that is open here",
+		"still_open":      "An order is open at the broker that isn't open here",
+		"other_terms":     "An order isn't at the broker what was sent",
+		"duplicate_order": "The broker has two orders where one was sent",
+		"missing_units":   "The account holds less of an instrument than its fiefs do",
+		"missing_cash":    "The account has less cash than its fiefs still have to spend",
+	}[kind]
+}
+
+// shortWords says by how much the broker's figure differs from the books'.
+func shortWords(d *approvals.Difference) string {
+	unit := " units"
+	if d.Currency != "" {
+		unit = " " + d.Currency
+	}
+	if more, isMore := strings.CutPrefix(d.Short, "-"); isMore {
+		return "The broker has " + more + unit + " more than the books"
+	}
+	return "The broker has " + d.Short + unit + " less than the books"
 }
 
 func countWords(n int, one, many string) string {
@@ -92,16 +151,17 @@ func changedWords(was, to string) string {
 	return to + ". Before: " + was
 }
 
-// worthWords says what the fief was worth when the owner was asked.
-func worthWords(w *approvals.Worth) (ApprovalFact, error) {
-	at, err := time.Parse(time.RFC3339, w.At)
-	if err != nil {
-		return ApprovalFact{}, fmt.Errorf("%w: a time", errUnreadableApproval)
+// worthFact says what the fief was worth when the owner was asked, and how old the prices
+// behind it were then.
+func worthFact(w *approvals.Worth) ApprovalFact {
+	by := "It held nothing, so no price is behind it"
+	if w.Oldest != "" {
+		by = "The oldest price behind it is the close of " + w.Oldest
 	}
 	return ApprovalFact{
-		"Worth as of " + at.UTC().Format("2006-01-02 15:04:05") + " UTC",
-		amountWords(w.Value) + ", which is " + w.Fall + "% below its highest value, " + amountWords(w.Peak) + ". It may be another when you sign",
-	}, nil
+		"Worth when you were asked",
+		amountWords(w.Value) + ", which is " + w.Fall + "% below its highest value, " + amountWords(w.Peak) + ". " + by + ". It may be another when you sign",
+	}
 }
 
 func topUpWords(a *approvals.Amount) string {

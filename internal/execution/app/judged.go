@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
@@ -20,6 +21,9 @@ type Judged struct {
 	// comparison ever confirmed, each once however long it stayed. A difference found
 	// while the fief is suspended changes nothing of the fief, so only this tells of it.
 	Differences int
+	// Standing are the confirmed ones that the account's latest complete comparison found,
+	// in a fixed order. A comparison that failed since says nothing of them.
+	Standing []execution.Difference
 }
 
 // JudgedReader reads what Judged says and the other ports don't.
@@ -29,6 +33,9 @@ type JudgedReader interface {
 	AnsweredReports(ctx context.Context, fief fiefs.ID) ([]UnbookedFill, error)
 	// Differences counts the fief's confirmed differences.
 	Differences(ctx context.Context, fief fiefs.ID) (int, error)
+	// StandingDifferences returns the fief's confirmed differences that the latest complete
+	// comparison of their account found.
+	StandingDifferences(ctx context.Context, fief fiefs.ID) ([]execution.Difference, error)
 }
 
 // Judged returns what the owner judges when they approve the fief again (Reapprove). The
@@ -51,6 +58,9 @@ func (l *BudgetLedger) Judged(ctx context.Context, fief fiefs.ID) (*Judged, erro
 	}
 	if out.Differences, err = l.store.Differences(ctx, fief); err != nil {
 		return nil, fmt.Errorf("counting the differences: %w", err)
+	}
+	if out.Standing, err = l.store.StandingDifferences(ctx, fief); err != nil {
+		return nil, fmt.Errorf("reading the differences that stand: %w", err)
 	}
 	return out, nil
 }

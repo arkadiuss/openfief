@@ -23,6 +23,10 @@ var (
 	// ErrNoApprovalNeeded reports a change that needs no approval: a lease that stays as
 	// it is, or a mode that isn't more autonomous.
 	ErrNoApprovalNeeded = errors.New("the change needs no approval")
+	// ErrTooMuchByHand reports a suspended fief of which the owner settled more by hand than
+	// one approval can name. Making it active again would leave some of it unsigned, so what
+	// is left to do is to revoke it.
+	ErrTooMuchByHand = errors.New("more was settled by hand than an approval can name")
 	// ErrIntentsWait reports a mode that can't change while an intent waits for the owner.
 	ErrIntentsWait = errors.New("an intent waits for the owner")
 )

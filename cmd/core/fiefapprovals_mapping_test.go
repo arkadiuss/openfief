@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
@@ -49,15 +50,19 @@ func wholeReapproval(t *testing.T) *fiefsapp.Reapproval {
 	t.Helper()
 	ins, err := brokertest.Instruments(2)
 	noErr(t, "the instruments", err)
+	priced, err := kernel.NewDate(2026, time.November, 30)
+	noErr(t, "the day of the oldest price", err)
 	return &fiefsapp.Reapproval{
 		Leased: theLeased(), Lease: zloty(t, "5000"),
-		Suspension: fiefsapp.SuspensionSeen{Cause: fiefs.SuspensionLeaseBreach, Change: 14, Breaches: 2, Differences: 3},
-		Was:        fiefsapp.Autonomy{Mode: fiefs.ModeAutotrade, Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000"), DrawdownLimit: kernel.NewDecimal(20, 0)},
-		To:         fiefsapp.Autonomy{Mode: fiefs.ModeApproveEach, Gains: fiefs.GainsCompound, Ceiling: zloty(t, "8000"), DrawdownLimit: kernel.NewDecimal(30, 0)},
-		TopUp:      zloty(t, "250"), Restore: true,
+		Suspension: fiefsapp.SuspensionSeen{Cause: fiefs.SuspensionLeaseBreach, Change: 14, Breaches: 2, Differences: 3, Kills: 4, Standing: []fiefsapp.StandingDifference{{
+			Kind: string(execution.DiffOverbooked), Intent: "buy 3\n", Order: "order \u202e", Instrument: ins[1], Currency: zloty(t, "1").Currency(), Short: kernel.NewDecimal(15, -1),
+		}}},
+		Was:   fiefsapp.Autonomy{Mode: fiefs.ModeAutotrade, Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000"), DrawdownLimit: kernel.NewDecimal(20, 0)},
+		To:    fiefsapp.Autonomy{Mode: fiefs.ModeApproveEach, Gains: fiefs.GainsCompound, Ceiling: zloty(t, "8000"), DrawdownLimit: kernel.NewDecimal(30, 0)},
+		TopUp: zloty(t, "250"), Restore: true,
 		Worth: fiefsapp.WorthSeen{
-			Valuation: fiefs.Valuation{Peak: zloty(t, "5600"), Value: zloty(t, "4900")}, Fall: kernel.NewDecimal(125, -1),
-			At: time.Date(2026, time.December, 1, 12, 0, 0, 0, time.UTC),
+			Valued: fiefsapp.Valued{Valuation: fiefs.Valuation{Peak: zloty(t, "5600"), Value: zloty(t, "4900")}, Oldest: priced},
+			Fall:   kernel.NewDecimal(125, -1),
 		},
 		Orders: []fiefsapp.SettledOrder{{Intent: "buy 1\n", Instrument: ins[0], Sale: true, Units: quantity(5), Filled: quantity(3), Limit: zloty(t, "100")}},
 		Fills: []fiefsapp.AnsweredFill{{
@@ -99,7 +104,7 @@ func TestApprovalFormatsLoseNothing(t *testing.T) {
 	checkMapping(t, wholeModeChange(t), modeChangeFormat(), (*fiefsapp.ModeChange).Same)
 	// What it was worth counts for no change, but nothing of it is lost.
 	checkMapping(t, wholeReapproval(t), reapprovalFormat(), func(a, b *fiefsapp.Reapproval) bool {
-		return a.Same(b) && a.Worth.At.Equal(b.Worth.At) && a.Worth.Fall.Equal(b.Worth.Fall) && a.Worth.Peak.Equal(b.Worth.Peak) && a.Worth.Value.Equal(b.Worth.Value)
+		return a.Same(b) && a.Worth.Oldest == b.Worth.Oldest && a.Worth.Fall.Equal(b.Worth.Fall) && a.Worth.Peak.Equal(b.Worth.Peak) && a.Worth.Value.Equal(b.Worth.Value)
 	})
 
 	sweeps := wholeNewFief(t)
@@ -158,7 +163,7 @@ func variants[T any](t *testing.T, whole T) []variant[T] {
 // leaves returns the paths of the parts of v, by field.
 func leaves(v reflect.Value, path []int) [][]int {
 	switch v.Interface().(type) {
-	case kernel.Money, kernel.Decimal, kernel.Quantity, ledger.ISIN, time.Time:
+	case kernel.Money, kernel.Decimal, kernel.Quantity, ledger.ISIN, kernel.Date, kernel.Currency:
 		return [][]int{path}
 	}
 	if v.Kind() == reflect.Pointer {
@@ -206,7 +211,7 @@ func others(t *testing.T, v reflect.Value) []reflect.Value {
 	return []reflect.Value{other}
 }
 
-// otherTraded returns another ISIN, quantity or time than v, and says whether it is one.
+// otherTraded returns another ISIN, quantity, day or currency than v, and says whether it is one.
 func otherTraded(t *testing.T, v reflect.Value) (reflect.Value, bool) {
 	t.Helper()
 	switch was := v.Interface().(type) {
@@ -217,8 +222,12 @@ func otherTraded(t *testing.T, v reflect.Value) (reflect.Value, bool) {
 		return reflect.ValueOf(ins[2].ISIN), true
 	case kernel.Quantity:
 		return reflect.ValueOf(was.Add(quantity(1))), true
-	case time.Time:
-		return reflect.ValueOf(was.Add(time.Second)), true
+	case kernel.Date:
+		return reflect.ValueOf(was.AddDays(1)), true
+	case kernel.Currency:
+		usd, err := kernel.ParseCurrency("USD")
+		noErr(t, "the currency", err)
+		return reflect.ValueOf(usd), true
 	}
 	return reflect.Value{}, false
 }

@@ -1301,3 +1301,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f233bb91b772
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-difference
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-25T02:35:26.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12f4001a7d19
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-difference
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:35:26.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e12c132913a9
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-difference
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:35:26.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-100c17b4e5bb
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalknowseverydifference
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:37:20.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-220193ce604a

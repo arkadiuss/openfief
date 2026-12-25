@@ -57,3 +57,29 @@ func (s *Store) Differences(ctx context.Context, fief fiefs.ID) (int, error) {
 	}
 	return n, nil
 }
+
+// StandingDifferences reads the fief's confirmed differences of the latest complete
+// comparison of each account, in the order of their bytes.
+func (s *Store) StandingDifferences(ctx context.Context, fief fiefs.ID) ([]execution.Difference, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT kind, COALESCE(fief_id, ''), COALESCE(intent_id, ''), client_ref, COALESCE(isin, ''), COALESCE(symbol, ''), COALESCE(currency, ''),
+			ledger_has::text, broker_has::text, since, confirmed, broker_order_id
+		FROM execution.difference d JOIN execution.reconciliation r USING (reconciliation_id)
+		WHERE d.fief_id = $1 AND d.confirmed AND NOT EXISTS (
+			SELECT FROM execution.reconciliation later
+			WHERE later.account_id = r.account_id AND later.failed = '' AND later.reconciliation_id > r.reconciliation_id)
+		ORDER BY kind COLLATE "C", intent_id COLLATE "C" NULLS FIRST, client_ref COLLATE "C", broker_order_id COLLATE "C",
+			isin COLLATE "C" NULLS FIRST, symbol COLLATE "C" NULLS FIRST, currency COLLATE "C" NULLS FIRST, seq`, string(fief))
+	if err != nil {
+		return nil, fmt.Errorf("listing the differences that stand: %w", err)
+	}
+	found, err := pgx.CollectRows(rows, scanFinding)
+	if err != nil {
+		return nil, fmt.Errorf("reading the differences that stand: %w", err)
+	}
+	out := make([]execution.Difference, 0, len(found))
+	for i := range found {
+		out = append(out, found[i].Difference)
+	}
+	return out, nil
+}

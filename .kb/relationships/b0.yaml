@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8847cf373ae5
+  - type: covered_by
+    from: SYM-approval-fiefs-postgres-kills-store-countkills
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:35:14.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7711fa02baf
+  - type: implements
+    from: SYM-approval-fiefs-postgres-kills-store-countkills
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:35:14.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5903c9e1764e

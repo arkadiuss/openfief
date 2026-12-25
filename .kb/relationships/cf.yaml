@@ -1693,3 +1693,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05844de6c8de
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-killsseen
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:34:24.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74d28cd25f3a
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-asking-killsseen
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:34:24.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db95a19b0cef

@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7395866a114b
+  - type: specified_by
+    from: REQ-fiefs-worth-shown
+    to: SCEN-fiefs-worth-shown
+    created_at: 2026-12-25T02:33:59.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9ecc9874f11

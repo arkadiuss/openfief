@@ -51,6 +51,7 @@ func refusals() []refused {
 		{ErrKilled, Refusal{Rule: "kill"}},
 		{ErrAskedOtherwise, Refusal{Rule: ruleChangedSince}},
 		{ErrNoApprovalNeeded, Refusal{Rule: ruleChangedSince}},
+		{ErrTooMuchByHand, Refusal{Rule: "too_much_by_hand"}},
 		{ErrNoThesisVersion, Refusal{Rule: "thesis_version"}},
 		{ErrSleeveCash, Refusal{Rule: ruleSleeveCash}},
 		{fiefs.ErrAccountCash, Refusal{Rule: ruleAccountCash}},

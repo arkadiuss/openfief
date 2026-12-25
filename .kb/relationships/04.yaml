@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9222c0079ea0
+  - type: implements
+    from: SYM-approval-views-ui-approvals-refusedwords
+    to: REQ-fiefs-too-much-by-hand
+    created_at: 2026-12-25T02:36:55.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6370ab12d67d

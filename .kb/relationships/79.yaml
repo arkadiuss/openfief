@@ -1693,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75df4c0b2251
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-waits
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T02:37:58.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-340e52c4ec5a

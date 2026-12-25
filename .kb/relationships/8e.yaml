@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71795a7a6f9c
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-parts-suspension
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:36:02.416Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-483a3b89c5fc
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-parts-suspension
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:36:02.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2abe8ca6656

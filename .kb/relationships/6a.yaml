@@ -1154,3 +1154,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7549a93cfd28
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-suspension-check
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-25T02:35:37.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d88bbd49c4f5
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-suspension-check
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:35:37.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0daab8725814
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-suspension-check
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:35:37.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39fcf954c6b3
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalasksforthekillsfirst
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:37:33.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c00824f2149

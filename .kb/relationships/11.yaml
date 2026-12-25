@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-437f304838d0
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-partifany
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:36:16.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3777e1bbf2a0
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-partifany
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:36:16.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ed3d0448e85

@@ -99,6 +99,8 @@ type ledgerSources struct {
 	down string
 	// worth is what a fief is worth now, when it isn't its lease.
 	worth map[fiefs.ID]kernel.Money
+	// oldest is the day of the oldest price behind it.
+	oldest kernel.Date
 	// notReconciled is a fief whose account the gateway takes for not reconciled.
 	notReconciled fiefs.ID
 	// auditHangs has the audit log answer nothing.
@@ -181,18 +183,19 @@ func (s *ledgerSources) BesidesFills(context.Context, ledger.AccountID) (executi
 }
 
 // Valuation says the fief is worth its lease, and was worth an eighth more at
-// its peak, so it has fallen by a ninth.
-func (s *ledgerSources) Valuation(_ context.Context, r *fiefsapp.Record) (fiefs.Valuation, error) {
+// its peak, so it has fallen by a ninth. The prices behind it are of the day oldest.
+func (s *ledgerSources) Valuation(_ context.Context, r *fiefsapp.Record) (fiefsapp.Valued, error) {
 	lease := r.Fief.Budget.Lease().Amount()
 	out := fiefs.Valuation{Peak: lease.Mul(kernel.NewDecimal(1125, -3)), Value: lease}
 	if worth, ok := s.worth[r.Fief.ID]; ok {
 		out.Value = worth
 	}
-	return out, s.check("value")
+	return fiefsapp.Valued{Valuation: out, Oldest: s.oldest}, s.check("value")
 }
 
 func (s *ledgerSources) BeforeFlow(ctx context.Context, r *fiefsapp.Record, _ *fiefsapp.StoredFlow) (fiefs.Valuation, error) {
-	return s.Valuation(ctx, r)
+	now, err := s.Valuation(ctx, r)
+	return now.Valuation, err
 }
 
 func (s *ledgerSources) check(name string) error {

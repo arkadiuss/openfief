@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
-	"time"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
@@ -41,12 +40,41 @@ type Reapproval struct {
 }
 
 // Suspension says which suspension of the fief it is: why, the number of the fief's last
-// change, and how many breaches and confirmed differences with the broker it had.
+// change, how many breaches and confirmed differences with the broker it had, which of
+// those still stand, and how many kills ever reached it.
 type Suspension struct {
 	Cause       string `json:"cause"`
 	Change      int64  `json:"fiefChange"`
 	Breaches    int    `json:"breaches"`
 	Differences int    `json:"differences"`
+	// Standing are the confirmed differences that the latest comparison still found.
+	Standing []Difference `json:"standingDifferences"`
+	Kills    int          `json:"kills"`
+}
+
+// Difference is one thing in which the books and the broker differ.
+type Difference struct {
+	// Kind is one of DifferenceKinds.
+	Kind string `json:"kind"`
+	// Intent, Order and Symbol are quoted (Quote). Intent and Order name an order, and
+	// quote nothing for what the account holds.
+	Intent string `json:"intentQuoted"`
+	Order  string `json:"orderQuoted"`
+	ISIN   string `json:"isin"`
+	Symbol string `json:"symbolQuoted"`
+	// Currency is empty for a difference in units.
+	Currency string `json:"currency"`
+	// Short is how much less the broker has than the books, below zero for more.
+	Short string `json:"brokerHasLess"`
+}
+
+// DifferenceKinds returns the kinds of difference that a fief can have, as the execution
+// context names them.
+func DifferenceKinds() []string {
+	return []string{
+		"unreported_fill", "missing_fill", "unreported_end", "overbooked", "unknown_order", "still_open", "other_terms", "duplicate_order",
+		"missing_units", "missing_cash",
+	}
 }
 
 // Autonomy is a fief's mode with its three settings.
@@ -59,11 +87,13 @@ type Autonomy struct {
 	DrawdownLimit string `json:"drawdownLimitPercent"`
 }
 
-// Worth is what a fief was worth at a time, in RFC 3339 and UTC.
+// Worth is what a fief was worth by the prices there were when the owner was asked.
 type Worth struct {
-	At    string `json:"asOf"`
-	Peak  Amount `json:"peak"`
-	Value Amount `json:"value"`
+	// Oldest is the day of the oldest of those prices, as YYYY-MM-DD, and empty for a fief
+	// that held nothing.
+	Oldest string `json:"oldestPrice"`
+	Peak   Amount `json:"peak"`
+	Value  Amount `json:"value"`
 	// Fall is how far the value was below the peak, a percentage.
 	Fall string `json:"fallPercent"`
 }
@@ -115,11 +145,13 @@ func (r *Reapproval) check() error {
 	if slices.ContainsFunc(texts, func(s string) bool { return !kernel.IsRecordID(s) }) {
 		return fmt.Errorf("%w: a part of it is no plain ID or word", ErrContent)
 	}
-	if s := &r.Suspension; s.Change < 1 || s.Breaches < 0 || s.Differences < 0 {
-		return fmt.Errorf("%w: it names no suspension", ErrContent)
+	if err := r.Suspension.check(); err != nil {
+		return err
 	}
-	if at, err := time.Parse(time.RFC3339, r.Worth.At); err != nil || at.UTC().Format(time.RFC3339) != r.Worth.At {
-		return fmt.Errorf("%w: a time is not written as one", ErrContent)
+	if day := r.Worth.Oldest; day != "" {
+		if d, err := kernel.ParseDate(day); err != nil || d.String() != day {
+			return fmt.Errorf("%w: a day is not written as one", ErrContent)
+		}
 	}
 	settledAmounts, settledNumbers, err := r.settled()
 	if err != nil {
@@ -127,6 +159,35 @@ func (r *Reapproval) check() error {
 	}
 	amounts := given(&r.Lease, r.Was.Ceiling, r.To.Ceiling, &r.Worth.Peak, &r.Worth.Value, r.TopUp)
 	return checkNumbers(append(amounts, settledAmounts...), append(settledNumbers, r.Was.DrawdownLimit, r.To.DrawdownLimit, r.Worth.Fall), &r.Thesis)
+}
+
+// check fails with ErrContent unless s names a suspension and each difference is one.
+func (s *Suspension) check() error {
+	// One form for no difference.
+	if s.Change < 1 || s.Breaches < 0 || s.Differences < 0 || s.Kills < 0 || s.Standing == nil {
+		return fmt.Errorf("%w: it names no suspension", ErrContent)
+	}
+	for i := range s.Standing {
+		if err := s.Standing[i].check(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (d *Difference) check() error {
+	if !slices.Contains(DifferenceKinds(), d.Kind) {
+		return fmt.Errorf("%w: an unknown kind of difference", ErrContent)
+	}
+	if d.Currency != "" {
+		if _, err := kernel.ParseCurrency(d.Currency); err != nil {
+			return fmt.Errorf("%w: a difference in no currency", ErrContent)
+		}
+	}
+	if err := checkTraded("", d.ISIN, d.Intent, d.Order, d.Symbol); err != nil {
+		return err
+	}
+	return checkNumber(d.Short)
 }
 
 // settled checks the texts of what was settled by hand and returns its amounts and numbers.

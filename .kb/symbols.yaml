@@ -296421,8 +296421,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-fief-reapproval
       - type: implements
         target: REQ-execution-ledger-fails-closed
+      - type: implements
+        target: REQ-fiefs-asking-locks
   - id: SYM-m1-fiefs-app-fiefs-fiefs-repeated
     title: Fiefs.repeated
     status: active
@@ -310774,6 +310778,8 @@ symbols:
         target: TEST-core-fief-reapproval
       - type: implements
         target: REQ-fiefs-reapproval-one-approval
+      - type: implements
+        target: REQ-fiefs-too-much-by-hand
   - id: SYM-approval-cmd-core-fiefreapproval-reapprovalformat
     title: reapprovalFormat
     status: active
@@ -311303,6 +311309,8 @@ symbols:
         target: TEST-core-fief-reapproval
       - type: implements
         target: REQ-fiefs-reapproval-one-approval
+      - type: implements
+        target: REQ-fiefs-worth-shown
   - id: SYM-approval-fiefs-app-reapproving-autonomy-same
     title: Autonomy.same
     status: active
@@ -311668,6 +311676,8 @@ symbols:
         target: TEST-approval-reapproval-format
       - type: implements
         target: REQ-approval-formats-one-text
+      - type: implements
+        target: REQ-fiefs-worth-shown
   - id: SYM-approval-views-app-answer-approvals-reapproval-settledorder
     title: SettledOrder
     status: active
@@ -311828,6 +311838,8 @@ symbols:
       - type: covered_by
         target: TEST-ui-fief-reapproval
       - type: implements
+        target: REQ-fiefs-too-much-by-hand
+      - type: implements
         target: REQ-ui-refused-request-says-why
   - id: SYM-approval-views-ui-approvals-fakes-test-reapprovalrequest
     title: reapprovalRequest
@@ -311929,20 +311941,6 @@ symbols:
       kind: agent
       ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
       recorded_at: 2026-12-24T23:19:47.801Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-ui-fief-reapproval
-      - type: implements
-        target: REQ-ui-fief-approval-words
-  - id: SYM-approval-views-ui-fiefreapproval-worthwords
-    title: worthWords
-    status: active
-    sourceFile: internal/views/ui/fiefreapproval.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
-      recorded_at: 2026-12-24T23:19:53.683Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -312301,3 +312299,426 @@ symbols:
         target: TEST-core-fief-voiding
       - type: implements
         target: REQ-fiefs-removed-passkey-voids
+  - id: SYM-approval-fiefs-app-reapproving-asking-killsseen
+    title: Asking.killsSeen
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:34:20.881Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-fiefs-app-valued-valued
+    title: Valued
+    status: active
+    sourceFile: internal/fiefs/app/valued.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:34:28.222Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-worth-shown
+  - id: SYM-approval-fiefs-app-valued-fiefs-valued
+    title: Fiefs.Valued
+    status: active
+    sourceFile: internal/fiefs/app/valued.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:34:35.603Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-worth-shown
+  - id: SYM-approval-fiefs-app-reapproving-standingdifference
+    title: StandingDifference
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:34:43.033Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-fiefs-app-reapproving-suspensionseen-same
+    title: SuspensionSeen.same
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:34:51.458Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-fiefs-app-reapproving-standingdifference-same
+    title: StandingDifference.same
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:34:59.911Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-fiefs-postgres-kills-store-countkills
+    title: Store.CountKills
+    status: active
+    sourceFile: internal/fiefs/postgres/kills.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:35:11.645Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-execution-postgres-judged-store-standingdifferences
+    title: Store.StandingDifferences
+    status: active
+    sourceFile: internal/execution/postgres/judged.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:35:17.449Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-views-app-answer-approvals-reapproval-difference
+    title: Difference
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:35:22.972Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-views-app-answer-approvals-reapproval-differencekinds
+    title: DifferenceKinds
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:35:28.796Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-views-app-answer-approvals-reapproval-suspension-check
+    title: Suspension.check
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:35:34.591Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-views-app-answer-approvals-reapproval-difference-check
+    title: Difference.check
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:35:40.991Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-cmd-core-fiefreapproval-signedsuspension
+    title: signedSuspension
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:35:52.833Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-cmd-core-fiefreapproval-parts-suspension
+    title: parts.suspension
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:35:59.018Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-cmd-core-fiefreapproval-signedday
+    title: signedDay
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:36:05.445Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-worth-shown
+  - id: SYM-approval-cmd-core-fiefreapproval-partifany
+    title: partIfAny
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:36:12.613Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-worth-shown
+  - id: SYM-approval-views-ui-fiefreapproval-standingfacts
+    title: standingFacts
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:36:26.809Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-views-ui-fiefreapproval-differencewords
+    title: differenceWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:36:33.335Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-views-ui-fiefreapproval-shortwords
+    title: shortWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:36:40.291Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-views-ui-fiefreapproval-worthfact
+    title: worthFact
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:36:46.663Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-worth-shown
+  - id: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-short
+    title: fiefApprovalWorld.short
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:36:58.464Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-compared
+    title: fiefApprovalWorld.compared
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:37:04.719Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalnameswhatstilldiffers
+    title: TestReapprovalNamesWhatStillDiffers
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:37:11.093Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalknowseverydifference
+    title: TestReapprovalKnowsEveryDifference
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:37:17.052Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testreapprovaltoolongtosign
+    title: TestReapprovalTooLongToSign
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:37:23.613Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalasksforthekillsfirst
+    title: TestReapprovalAsksForTheKillsFirst
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:37:29.910Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-views-ui-fiefreapproval-test-teststandingdifferencesinwords
+    title: TestStandingDifferencesInWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:37:36.202Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-views-ui-fiefreapproval-test-testworthofnothingheld
+    title: TestWorthOfNothingHeld
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:37:42.374Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-holdscommit
+    title: fiefApprovalWorld.holdsCommit
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:37:48.626Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-waits
+    title: fiefApprovalWorld.waits
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:37:54.823Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-approval-cmd-core-fiefvoiding-test-testremovalcrossestheuse
+    title: TestRemovalCrossesTheUse
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the reapproval, 2026-12-25
+      recorded_at: 2026-12-25T02:38:01.155Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-signs
+    title: fiefApprovalWorld.signs
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
+      recorded_at: 2026-12-25T02:38:42.307Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals

@@ -1588,3 +1588,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-416d8d38c287
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefreapproval-worthfact
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T02:36:49.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86d0de2bccb9
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-worthfact
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:36:50.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5f1eae7420f

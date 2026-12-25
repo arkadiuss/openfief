@@ -1434,3 +1434,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2218939ef736
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-differencekinds
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-25T02:35:31.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-873e667c30d9
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-differencekinds
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:35:31.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e40a8af95d41
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-differencekinds
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:35:32.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fd35b784eb2

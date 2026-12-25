@@ -1217,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-638afaca4fa8
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-worthseen
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:35:09.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdba2b1fd34a

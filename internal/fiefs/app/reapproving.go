@@ -5,7 +5,6 @@ import (
 	"context"
 	"fmt"
 	"slices"
-	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -47,6 +46,28 @@ type SuspensionSeen struct {
 	// Differences is how many differences between the fief's books and its broker were ever
 	// confirmed. A suspended fief keeps none itself, so they are counted apart.
 	Differences int
+	// Standing are those that the latest comparison still found, in a fixed order. None of
+	// them keeps the owner from approving.
+	Standing []StandingDifference
+	// Kills is how many kills ever reached the fief's agent, its sleeve or everything. One
+	// that came and was cleared while the fief was suspended changes nothing else.
+	Kills int
+}
+
+// StandingDifference is a confirmed difference between the books and the broker that is
+// still there.
+type StandingDifference struct {
+	// Kind is one of the execution context's.
+	Kind string
+	// Intent is the ID of the intent whose order it is about, and Order the broker's ID of an
+	// order that isn't ours: any text, and empty for what the account holds.
+	Intent, Order string
+	Instrument    ledger.Instrument
+	// Currency is set when it is about cash, and otherwise it is about units.
+	Currency kernel.Currency
+	// Short is how much less the broker has than the books, below zero when it has more. What
+	// each of them has isn't said: it moves with every trade of the account's other fiefs.
+	Short kernel.Decimal
 }
 
 // Autonomy is a fief's mode with its settings.
@@ -61,11 +82,10 @@ type Autonomy struct {
 // WorthSeen is what the fief was worth when the owner was asked. It is for them to read:
 // the limit is compared with what the fief is worth when the approval is taken (D-267).
 type WorthSeen struct {
-	fiefs.Valuation
+	Valued
 
 	// Fall is how far the value was below the peak, in percent (Valuation.FallPercent).
 	Fall kernel.Decimal
-	At   time.Time
 }
 
 // SettledOrder is an order that the owner settled at what was booked of it.
@@ -97,10 +117,20 @@ type AnsweredFill struct {
 // Same reports whether r and s say the same but for what the fief was worth when the owner
 // was asked, which moves with every price.
 func (r *Reapproval) Same(s *Reapproval) bool {
-	return r.Leased == s.Leased && r.Suspension == s.Suspension && sameMoney(r.Lease, s.Lease) &&
+	return r.Leased == s.Leased && r.Suspension.same(&s.Suspension) && sameMoney(r.Lease, s.Lease) &&
 		r.Was.same(&s.Was) && r.To.same(&s.To) && sameMoney(r.TopUp, s.TopUp) && r.Restore == s.Restore &&
 		slices.EqualFunc(r.Orders, s.Orders, func(a, b SettledOrder) bool { return a.same(&b) }) &&
 		slices.EqualFunc(r.Fills, s.Fills, func(a, b AnsweredFill) bool { return a.same(&b) })
+}
+
+func (n *SuspensionSeen) same(m *SuspensionSeen) bool {
+	return n.Cause == m.Cause && n.Change == m.Change && n.Breaches == m.Breaches && n.Differences == m.Differences && n.Kills == m.Kills &&
+		slices.EqualFunc(n.Standing, m.Standing, func(a, b StandingDifference) bool { return a.same(&b) })
+}
+
+func (d *StandingDifference) same(e *StandingDifference) bool {
+	return d.Kind == e.Kind && d.Intent == e.Intent && d.Order == e.Order && d.Instrument == e.Instrument &&
+		d.Currency.Equal(e.Currency) && d.Short.Equal(e.Short)
 }
 
 func (a *Autonomy) same(b *Autonomy) bool {
@@ -123,6 +153,7 @@ type Judged struct {
 	Orders      []SettledOrder
 	Fills       []AnsweredFill
 	Differences int
+	Standing    []StandingDifference
 }
 
 // Reactivator makes a suspended fief active again, which the execution context does, in the
@@ -173,7 +204,8 @@ func (a *Asking) AskReapproval(ctx context.Context, owner OwnerSessionID, id fie
 
 // TakeReapproval is TakeNewFief for making a fief active again. It fails with
 // ErrAskedOtherwise when anything of the fief changed since the owner was asked, when a
-// difference with its broker was confirmed since, and when they settled more by hand. What
+// difference with its broker was confirmed, grew, shrank or went away since, when a kill
+// reached it since, though it was cleared, and when they settled more by hand. What
 // the fief is worth may have moved: the domain compares the limit with what it is now, and
 // approve is given what the owner saw.
 func (a *Asking) TakeReapproval(ctx context.Context, by fiefs.Approval, signed *Reapproval, approve func(context.Context, *Reapproval) error) error {
@@ -203,11 +235,17 @@ func (a *Asking) reapproval(id fiefs.ID, terms *ReapprovalTerms, seen *WorthSeen
 			if err != nil {
 				return nil, fmt.Errorf("reading what was settled by hand: %w", err)
 			}
+			kills, err := a.killsSeen(ctx, id)
+			if err != nil {
+				return nil, err
+			}
 			out := &Reapproval{
 				Leased: leased(r), Lease: r.Fief.Budget.Lease().Amount(),
-				Suspension: SuspensionSeen{Cause: r.Fief.Suspension, Change: r.Version, Breaches: len(r.Fief.Breaches), Differences: judged.Differences},
-				Was:        Autonomy{Mode: r.Fief.Mode, DrawdownLimit: r.Fief.DrawdownLimit},
-				TopUp:      terms.TopUp, Restore: terms.Restore, Orders: judged.Orders, Fills: judged.Fills,
+				Suspension: SuspensionSeen{
+					Cause: r.Fief.Suspension, Change: r.Version, Breaches: len(r.Fief.Breaches), Differences: judged.Differences, Standing: judged.Standing, Kills: kills,
+				},
+				Was:   Autonomy{Mode: r.Fief.Mode, DrawdownLimit: r.Fief.DrawdownLimit},
+				TopUp: terms.TopUp, Restore: terms.Restore, Orders: judged.Orders, Fills: judged.Fills,
 			}
 			out.Was.Gains, out.Was.Ceiling = gainsOf(r)
 			out.To = terms.on(&out.Was)
@@ -225,9 +263,26 @@ func (a *Asking) reapproval(id fiefs.ID, terms *ReapprovalTerms, seen *WorthSeen
 	}
 }
 
+// killsSeen returns how many kills ever reached the fief id, or fails with ErrKilled while
+// one stands: the owner is told of that one, and not that something changed.
+func (a *Asking) killsSeen(ctx context.Context, id fiefs.ID) (int, error) {
+	standing, err := a.fiefs.store.KillsOver(ctx, id)
+	if err != nil {
+		return 0, fmt.Errorf("reading the kills: %w", err)
+	}
+	if stands := standing.Check(); stands != nil {
+		return 0, stands
+	}
+	n, err := a.fiefs.store.CountKills(ctx, id)
+	if err != nil {
+		return 0, fmt.Errorf("counting the kills: %w", err)
+	}
+	return n, nil
+}
+
 // worth returns what the fief of r is worth now.
 func (a *Asking) worth(ctx context.Context, r *Record) (WorthSeen, error) {
-	now, err := a.fiefs.Valuation(ctx, r)
+	now, err := a.fiefs.Valued(ctx, r)
 	if err != nil {
 		return WorthSeen{}, err
 	}
@@ -235,11 +290,7 @@ func (a *Asking) worth(ctx context.Context, r *Record) (WorthSeen, error) {
 	if err != nil {
 		return WorthSeen{}, fmt.Errorf("measuring the fall: %w", err)
 	}
-	at, err := a.fiefs.now(ctx)
-	if err != nil {
-		return WorthSeen{}, err
-	}
-	return WorthSeen{Valuation: now, Fall: fall, At: at.UTC().Truncate(time.Second)}, nil
+	return WorthSeen{Valued: now, Fall: fall}, nil
 }
 
 // reactivation returns r as the domain takes it, on the owner's approval by.

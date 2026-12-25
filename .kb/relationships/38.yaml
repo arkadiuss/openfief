@@ -1574,3 +1574,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f5c4b4de971
+  - type: covered_by
+    from: SYM-approval-fiefs-app-valued-fiefs-valued
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:34:39.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fa360fd3d2f
+  - type: implements
+    from: SYM-approval-fiefs-app-valued-fiefs-valued
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:34:39.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58199b206feb

@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2a94bc9f707
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-fiefapprovals-requestreapproval
+    to: REQ-fiefs-too-much-by-hand
+    created_at: 2026-12-25T02:36:23.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd2852344ea1
