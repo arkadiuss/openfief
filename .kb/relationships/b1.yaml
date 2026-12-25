@@ -1217,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79e475a4a22f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-versioned
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T23:54:36.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f3ba7dfc3b5

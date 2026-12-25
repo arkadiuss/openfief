@@ -96,7 +96,7 @@ func TestKillVoidsEveryApprovalInItsScope(t *testing.T) {
 			for _, l := range all {
 				f.lease(t, l)
 			}
-			out, err := f.ledger.Kill(t.Context(), scope)
+			out, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
 			noErr(t, "killing", err)
 			want := map[fiefs.ID]executionapp.Outcome{}
 			for _, l := range all {
@@ -158,7 +158,7 @@ func TestVoidedFiefNeedsANewApproval(t *testing.T) {
 			f := newLedgerFixture(t)
 			f.approved(t, "fief-1", "agent-1", "sleeve-1")
 			for range 2 {
-				_, err := f.ledger.Kill(t.Context(), scope)
+				_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
 				noErr(t, "killing", err)
 				f.wantVoided(t, "fief-1", fiefs.VoidingKill)
 			}
@@ -217,14 +217,14 @@ func TestKillIsRecordedFirstAndEachFiefAlone(t *testing.T) {
 	}
 	told := []fiefs.ID{}
 	var orders executionapp.OpenOrders
-	err = f.ledger.KillEach(ctx, fiefsapp.Scope{}, func(id fiefs.ID, out executionapp.Outcome) {
+	err = f.ledger.KillEach(ctx, fiefsapp.Scope{}, ownerSessionID, func(id fiefs.ID, out executionapp.Outcome) {
 		told = append(told, id)
 		if id == "a-active" {
 			orders = out.OpenOrders
 		}
 	})
 	noErr(t, "killing", err)
-	want := map[string]string{"kill.stands": "1 1 1 1 0", "intent.released": "1 1 1 1 1", "fief.suspend": "1 1 1 1 1", "fief.void_approval": "1 1 0 0 2"}
+	want := map[string]string{"kill.recorded": "0 1 1 1 0", "kill.stands": "1 1 1 1 0", "intent.released": "1 1 1 1 1", "fief.suspend": "1 1 1 1 1", "fief.void_approval": "1 1 0 0 2"}
 	if diff := cmp.Diff(want, seen); diff != "" {
 		t.Errorf("what the kill showed before each event (-want +got):\n%s", diff)
 	}
@@ -254,7 +254,9 @@ func TestCorruptApprovedFiefHoldsUpNoKill(t *testing.T) {
 		for _, scope := range killScopes() {
 			t.Run(name+"/"+kindOf(scope), func(t *testing.T) {
 				t.Parallel()
-				newLedgerFixture(t).wantKilledAround(t, scope, d)
+				f := newLedgerFixture(t)
+				f.unread = "b-corrupt"
+				f.wantKilledAround(t, scope, d)
 			})
 		}
 	}
@@ -269,7 +271,7 @@ func (f *ledgerFixture) wantKilledAround(t *testing.T, scope fiefsapp.Scope, d d
 	f.approved(t, "b-corrupt", "agent-1", "sleeve-1")
 	f.approved(t, "c-approved", "agent-1", "sleeve-1")
 	f.exec(t, d.do...)
-	out, err := f.ledger.Kill(t.Context(), scope)
+	out, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
 	noErr(t, "killing", err)
 	want := map[fiefs.ID]executionapp.Outcome{
 		"a-active": {Fief: fiefs.StateSuspended, Released: []execution.IntentID{"waiting"}}, "b-corrupt": {Fief: fiefs.StateProposed}, "c-approved": {Fief: fiefs.StateProposed},
@@ -300,7 +302,7 @@ func TestOverlappingKillsAtOnce(t *testing.T) {
 			f.open(t, id+"-active", "5000", fiefs.ModeApproveEach)
 		}
 		errs := make([]error, len(scopes))
-		atOnce(len(scopes), func(i int) { _, errs[i] = f.ledger.Kill(t.Context(), scopes[i]) })
+		atOnce(len(scopes), func(i int) { _, errs[i] = f.ledger.Kill(t.Context(), scopes[i], ownerSessionID) })
 		noErr(t, "killing", errors.Join(errs...))
 		for _, id := range ids {
 			f.wantVoided(t, id, fiefs.VoidingKill)
@@ -397,6 +399,7 @@ func TestVoidingJoinsTheRemoval(t *testing.T) {
 func TestOlderCoreStillWrites(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
+	f.byHand = true
 	for lacks, account := range map[string]string{"account": "", "version of its thesis": "account-1"} {
 		if _, err := f.pool.Exec(t.Context(), `INSERT INTO fiefs.fief (fief_id, agent_id, sleeve_id, thesis_id, version, state, mode, suspension, drawdown_limit, currency, lease,
 				gains, reserved, cost, exit_reserve, shortfall, created_at, changed_at, account_id)

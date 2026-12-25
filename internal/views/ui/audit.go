@@ -117,6 +117,7 @@ func actionWords(a identityv1.AuditAction) string {
 		identityv1.AuditAction_AUDIT_ACTION_THESIS_EDITED:                 "Draft thesis edited",
 	}
 	maps.Copy(words, approvalActionWords())
+	maps.Copy(words, tradingActionWords())
 	return cmp.Or(words[a], "Unknown action")
 }
 
@@ -133,6 +134,24 @@ func approvalActionWords() map[identityv1.AuditAction]string {
 		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_WITHDRAWN:  "Approval request withdrawn",
 		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_REFUSED:    "Request refused by a rule",
 		identityv1.AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN:  "Approval not taken",
+	}
+}
+
+// tradingActionWords says what each action of the agents' trading did (D-250), for
+// actionWords.
+func tradingActionWords() map[identityv1.AuditAction]string {
+	return map[identityv1.AuditAction]string{
+		identityv1.AuditAction_AUDIT_ACTION_INTENT_SUBMITTED:    "Intent decided",
+		identityv1.AuditAction_AUDIT_ACTION_INTENT_CHANGED:      "Intent changed",
+		identityv1.AuditAction_AUDIT_ACTION_ORDER_CHANGED:       "Order changed",
+		identityv1.AuditAction_AUDIT_ACTION_FILL_BOOKED:         "Fill booked",
+		identityv1.AuditAction_AUDIT_ACTION_FILL_KEPT:           "Fill kept aside",
+		identityv1.AuditAction_AUDIT_ACTION_DIRECT_TRADE_BOOKED: "Direct trade booked",
+		identityv1.AuditAction_AUDIT_ACTION_FIEF_CHANGED:        "Fief changed",
+		identityv1.AuditAction_AUDIT_ACTION_KILL_RECORDED:       "Kill recorded",
+		identityv1.AuditAction_AUDIT_ACTION_KILL_CLEARED:        "Kill cleared",
+		identityv1.AuditAction_AUDIT_ACTION_BROKER_DIFFERENCE:   "Difference with the broker",
+		identityv1.AuditAction_AUDIT_ACTION_BROKER_REPORT_KEPT:  "Broker report kept aside",
 	}
 }
 
@@ -155,7 +174,19 @@ func actorKindWords(k identityv1.AuditActorKind) string {
 		return "Nobody signed in"
 	case identityv1.AuditActorKind_AUDIT_ACTOR_KIND_SCRIPT_TOKEN:
 		return "A script token"
-	case identityv1.AuditActorKind_AUDIT_ACTOR_KIND_UNSPECIFIED:
+	case identityv1.AuditActorKind_AUDIT_ACTOR_KIND_AGENT, identityv1.AuditActorKind_AUDIT_ACTOR_KIND_BROKER,
+		identityv1.AuditActorKind_AUDIT_ACTOR_KIND_UNSPECIFIED:
+	}
+	return tradingActorWords(k)
+}
+
+// tradingActorWords names an actor of the agents' trading, for actorKindWords.
+func tradingActorWords(k identityv1.AuditActorKind) string {
+	switch k { //nolint:exhaustive // actorKindWords names the others
+	case identityv1.AuditActorKind_AUDIT_ACTOR_KIND_AGENT:
+		return "An agent"
+	case identityv1.AuditActorKind_AUDIT_ACTOR_KIND_BROKER:
+		return "The broker"
 	}
 	return unknownWord
 }
@@ -273,6 +304,17 @@ func (n *auditNames) ref(r *identityv1.AuditRef) string {
 		identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS, identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL:
 		return changeRef(r)
+	case identityv1.AuditRefKind_AUDIT_REF_KIND_FIEF,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_AGENT,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_INTENT,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_FILL,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_KILL,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_POLICY_VERSION,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_RULE,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_RECONCILIATION,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_CHANGE,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_CAUSE:
+		return tradingRef(r)
 	case identityv1.AuditRefKind_AUDIT_REF_KIND_UNSPECIFIED:
 	}
 	return "Record " + short(id)
@@ -300,6 +342,27 @@ func changeRef(r *identityv1.AuditRef) string {
 	}
 	if k := r.GetKind(); k == identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS || k == identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL {
 		return prefixes[r.GetKind()] + short(r.GetId())
+	}
+	return prefixes[r.GetKind()] + r.GetId()
+}
+
+// tradingRef names what an entry of the agents' trading names, by the IDs and words the
+// entries hold.
+func tradingRef(r *identityv1.AuditRef) string {
+	prefixes := map[identityv1.AuditRefKind]string{
+		identityv1.AuditRefKind_AUDIT_REF_KIND_FIEF:           "Fief ",
+		identityv1.AuditRefKind_AUDIT_REF_KIND_AGENT:          "Agent ",
+		identityv1.AuditRefKind_AUDIT_REF_KIND_INTENT:         "Intent ",
+		identityv1.AuditRefKind_AUDIT_REF_KIND_FILL:           "Fill ",
+		identityv1.AuditRefKind_AUDIT_REF_KIND_KILL:           "Kill ",
+		identityv1.AuditRefKind_AUDIT_REF_KIND_POLICY_VERSION: "Rules version ",
+		identityv1.AuditRefKind_AUDIT_REF_KIND_RULE:           "Rule ",
+		identityv1.AuditRefKind_AUDIT_REF_KIND_RECONCILIATION: "Finding ",
+		identityv1.AuditRefKind_AUDIT_REF_KIND_CAUSE:          "because of ",
+	}
+	switch r.GetKind() { //nolint:exhaustive // the two that are words; the others are IDs
+	case identityv1.AuditRefKind_AUDIT_REF_KIND_CHANGE, identityv1.AuditRefKind_AUDIT_REF_KIND_CAUSE:
+		return prefixes[r.GetKind()] + strings.ReplaceAll(r.GetId(), "_", " ")
 	}
 	return prefixes[r.GetKind()] + r.GetId()
 }
@@ -353,7 +416,17 @@ func (n *auditNames) holderOrTarget(r *identityv1.AuditRef) string {
 		identityv1.AuditRefKind_AUDIT_REF_KIND_SETTING, identityv1.AuditRefKind_AUDIT_REF_KIND_IMPORT_BATCH,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_SYNC_COUNT, identityv1.AuditRefKind_AUDIT_REF_KIND_MCP_TOOL,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS, identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION,
-		identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL:
+		identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_FIEF,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_AGENT,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_INTENT,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_FILL,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_KILL,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_POLICY_VERSION,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_RULE,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_RECONCILIATION,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_CHANGE,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_CAUSE:
 	}
 	return "Record " + short(id)
 }
@@ -366,6 +439,7 @@ func (n *auditNames) actor(a *identityv1.AuditActor) string {
 		identityv1.AuditActorKind_AUDIT_ACTOR_KIND_ADMIN:     "The administrator (core command line)",
 		identityv1.AuditActorKind_AUDIT_ACTOR_KIND_OPERATOR:  "The operator",
 		identityv1.AuditActorKind_AUDIT_ACTOR_KIND_ANONYMOUS: "Nobody signed in",
+		identityv1.AuditActorKind_AUDIT_ACTOR_KIND_BROKER:    "The broker",
 	}
 	if who, ok := fixed[a.GetKind()]; ok {
 		return who
@@ -383,9 +457,12 @@ func (n *auditNames) actor(a *identityv1.AuditActor) string {
 		return "Enrollment link " + short(a.GetId())
 	case identityv1.AuditActorKind_AUDIT_ACTOR_KIND_SCRIPT_TOKEN:
 		return named(n.tokens, "Script token", a.GetId(), "not listed")
+	case identityv1.AuditActorKind_AUDIT_ACTOR_KIND_AGENT:
+		return "Agent " + a.GetId()
 	case identityv1.AuditActorKind_AUDIT_ACTOR_KIND_UNSPECIFIED, identityv1.AuditActorKind_AUDIT_ACTOR_KIND_OWNER,
 		identityv1.AuditActorKind_AUDIT_ACTOR_KIND_SYSTEM, identityv1.AuditActorKind_AUDIT_ACTOR_KIND_OPERATOR,
-		identityv1.AuditActorKind_AUDIT_ACTOR_KIND_ADMIN, identityv1.AuditActorKind_AUDIT_ACTOR_KIND_ANONYMOUS:
+		identityv1.AuditActorKind_AUDIT_ACTOR_KIND_ADMIN, identityv1.AuditActorKind_AUDIT_ACTOR_KIND_ANONYMOUS,
+		identityv1.AuditActorKind_AUDIT_ACTOR_KIND_BROKER:
 	}
 	return unknownWord
 }

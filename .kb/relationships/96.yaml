@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a2d16fa3a9e
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-enqueue
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:19:43.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12563380c38b
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-enqueue
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:19:43.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac3350cca06b

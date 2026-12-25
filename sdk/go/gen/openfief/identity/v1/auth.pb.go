@@ -308,20 +308,26 @@ const (
 	// A script token calling the MCP server (D-213); the actor's id is the
 	// token's id, never its secret.
 	AuditActorKind_AUDIT_ACTOR_KIND_SCRIPT_TOKEN AuditActorKind = 8
+	// An agent that was leased a fief; the actor's id is its instance's id.
+	AuditActorKind_AUDIT_ACTOR_KIND_AGENT AuditActorKind = 9
+	// The broker, by what it reported; the id is "broker".
+	AuditActorKind_AUDIT_ACTOR_KIND_BROKER AuditActorKind = 10
 )
 
 // Enum value maps for AuditActorKind.
 var (
 	AuditActorKind_name = map[int32]string{
-		0: "AUDIT_ACTOR_KIND_UNSPECIFIED",
-		1: "AUDIT_ACTOR_KIND_OWNER",
-		2: "AUDIT_ACTOR_KIND_ENROLLMENT_CODE",
-		3: "AUDIT_ACTOR_KIND_SYSTEM",
-		4: "AUDIT_ACTOR_KIND_ANONYMOUS",
-		5: "AUDIT_ACTOR_KIND_VIEWER",
-		6: "AUDIT_ACTOR_KIND_OPERATOR",
-		7: "AUDIT_ACTOR_KIND_ADMIN",
-		8: "AUDIT_ACTOR_KIND_SCRIPT_TOKEN",
+		0:  "AUDIT_ACTOR_KIND_UNSPECIFIED",
+		1:  "AUDIT_ACTOR_KIND_OWNER",
+		2:  "AUDIT_ACTOR_KIND_ENROLLMENT_CODE",
+		3:  "AUDIT_ACTOR_KIND_SYSTEM",
+		4:  "AUDIT_ACTOR_KIND_ANONYMOUS",
+		5:  "AUDIT_ACTOR_KIND_VIEWER",
+		6:  "AUDIT_ACTOR_KIND_OPERATOR",
+		7:  "AUDIT_ACTOR_KIND_ADMIN",
+		8:  "AUDIT_ACTOR_KIND_SCRIPT_TOKEN",
+		9:  "AUDIT_ACTOR_KIND_AGENT",
+		10: "AUDIT_ACTOR_KIND_BROKER",
 	}
 	AuditActorKind_value = map[string]int32{
 		"AUDIT_ACTOR_KIND_UNSPECIFIED":     0,
@@ -333,6 +339,8 @@ var (
 		"AUDIT_ACTOR_KIND_OPERATOR":        6,
 		"AUDIT_ACTOR_KIND_ADMIN":           7,
 		"AUDIT_ACTOR_KIND_SCRIPT_TOKEN":    8,
+		"AUDIT_ACTOR_KIND_AGENT":           9,
+		"AUDIT_ACTOR_KIND_BROKER":          10,
 	}
 )
 
@@ -523,6 +531,30 @@ const (
 	// The owner approved a request with the passkey named, and it was not taken,
 	// because a rule could not be checked. The request stays open.
 	AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN AuditAction = 76
+	// An agent sent an intent and the rules decided on it (D-242, D-250): ok when
+	// they allowed it, refused with the rule that denied it. This and the other
+	// trading actions name their records by ID, never an amount.
+	AuditAction_AUDIT_ACTION_INTENT_SUBMITTED AuditAction = 77
+	// An intent came to another state, which the entry names.
+	AuditAction_AUDIT_ACTION_INTENT_CHANGED AuditAction = 78
+	// An intent's order was sent or came to another state, which the entry names.
+	AuditAction_AUDIT_ACTION_ORDER_CHANGED AuditAction = 79
+	// A fill booked to the fief of its order.
+	AuditAction_AUDIT_ACTION_FILL_BOOKED AuditAction = 80
+	// A fill its fief can't take, kept aside for the cause the entry names.
+	AuditAction_AUDIT_ACTION_FILL_KEPT AuditAction = 81
+	// A fill of an order the core didn't send, booked outside any fief.
+	AuditAction_AUDIT_ACTION_DIRECT_TRADE_BOOKED AuditAction = 82
+	// A fief's lifecycle, lease, mode or settings changed, as the entry names.
+	AuditAction_AUDIT_ACTION_FIEF_CHANGED AuditAction = 83
+	// A kill began to stand; the entry names its number and its scope.
+	AuditAction_AUDIT_ACTION_KILL_RECORDED AuditAction = 84
+	// The owner cleared a kill, with the approval the entry names.
+	AuditAction_AUDIT_ACTION_KILL_CLEARED AuditAction = 85
+	// A confirmed difference between the ledger and the broker.
+	AuditAction_AUDIT_ACTION_BROKER_DIFFERENCE AuditAction = 86
+	// A report of the broker's that couldn't be booked.
+	AuditAction_AUDIT_ACTION_BROKER_REPORT_KEPT AuditAction = 87
 )
 
 // Enum value maps for AuditAction.
@@ -592,6 +624,17 @@ var (
 		74: "AUDIT_ACTION_APPROVAL_WITHDRAWN",
 		75: "AUDIT_ACTION_APPROVAL_REFUSED",
 		76: "AUDIT_ACTION_APPROVAL_NOT_TAKEN",
+		77: "AUDIT_ACTION_INTENT_SUBMITTED",
+		78: "AUDIT_ACTION_INTENT_CHANGED",
+		79: "AUDIT_ACTION_ORDER_CHANGED",
+		80: "AUDIT_ACTION_FILL_BOOKED",
+		81: "AUDIT_ACTION_FILL_KEPT",
+		82: "AUDIT_ACTION_DIRECT_TRADE_BOOKED",
+		83: "AUDIT_ACTION_FIEF_CHANGED",
+		84: "AUDIT_ACTION_KILL_RECORDED",
+		85: "AUDIT_ACTION_KILL_CLEARED",
+		86: "AUDIT_ACTION_BROKER_DIFFERENCE",
+		87: "AUDIT_ACTION_BROKER_REPORT_KEPT",
 	}
 	AuditAction_value = map[string]int32{
 		"AUDIT_ACTION_UNSPECIFIED":                   0,
@@ -658,6 +701,17 @@ var (
 		"AUDIT_ACTION_APPROVAL_WITHDRAWN":            74,
 		"AUDIT_ACTION_APPROVAL_REFUSED":              75,
 		"AUDIT_ACTION_APPROVAL_NOT_TAKEN":            76,
+		"AUDIT_ACTION_INTENT_SUBMITTED":              77,
+		"AUDIT_ACTION_INTENT_CHANGED":                78,
+		"AUDIT_ACTION_ORDER_CHANGED":                 79,
+		"AUDIT_ACTION_FILL_BOOKED":                   80,
+		"AUDIT_ACTION_FILL_KEPT":                     81,
+		"AUDIT_ACTION_DIRECT_TRADE_BOOKED":           82,
+		"AUDIT_ACTION_FIEF_CHANGED":                  83,
+		"AUDIT_ACTION_KILL_RECORDED":                 84,
+		"AUDIT_ACTION_KILL_CLEARED":                  85,
+		"AUDIT_ACTION_BROKER_DIFFERENCE":             86,
+		"AUDIT_ACTION_BROKER_REPORT_KEPT":            87,
 	}
 )
 
@@ -812,6 +866,26 @@ const (
 	AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION AuditRefKind = 43
 	// An approval request, and the approval it becomes (D-244).
 	AuditRefKind_AUDIT_REF_KIND_APPROVAL AuditRefKind = 44
+	// A fief, by its id.
+	AuditRefKind_AUDIT_REF_KIND_FIEF AuditRefKind = 45
+	// An agent's instance, by its id.
+	AuditRefKind_AUDIT_REF_KIND_AGENT AuditRefKind = 46
+	// An intent, and the order it became, by its id.
+	AuditRefKind_AUDIT_REF_KIND_INTENT AuditRefKind = 47
+	// A fill, by its execution id at the broker.
+	AuditRefKind_AUDIT_REF_KIND_FILL AuditRefKind = 48
+	// A kill, by its number.
+	AuditRefKind_AUDIT_REF_KIND_KILL AuditRefKind = 49
+	// The version of the rules a decision was made with.
+	AuditRefKind_AUDIT_REF_KIND_POLICY_VERSION AuditRefKind = 50
+	// A rule that denied an intent, by its name.
+	AuditRefKind_AUDIT_REF_KIND_RULE AuditRefKind = 51
+	// A finding of a comparison with the broker, as "<comparison>/<finding>".
+	AuditRefKind_AUDIT_REF_KIND_RECONCILIATION AuditRefKind = 52
+	// What became of the record: a word of a closed set, such as "routed".
+	AuditRefKind_AUDIT_REF_KIND_CHANGE AuditRefKind = 53
+	// Why: a word of a closed set, such as "kill".
+	AuditRefKind_AUDIT_REF_KIND_CAUSE AuditRefKind = 54
 )
 
 // Enum value maps for AuditRefKind.
@@ -846,6 +920,16 @@ var (
 		42: "AUDIT_REF_KIND_THESIS",
 		43: "AUDIT_REF_KIND_THESIS_VERSION",
 		44: "AUDIT_REF_KIND_APPROVAL",
+		45: "AUDIT_REF_KIND_FIEF",
+		46: "AUDIT_REF_KIND_AGENT",
+		47: "AUDIT_REF_KIND_INTENT",
+		48: "AUDIT_REF_KIND_FILL",
+		49: "AUDIT_REF_KIND_KILL",
+		50: "AUDIT_REF_KIND_POLICY_VERSION",
+		51: "AUDIT_REF_KIND_RULE",
+		52: "AUDIT_REF_KIND_RECONCILIATION",
+		53: "AUDIT_REF_KIND_CHANGE",
+		54: "AUDIT_REF_KIND_CAUSE",
 	}
 	AuditRefKind_value = map[string]int32{
 		"AUDIT_REF_KIND_UNSPECIFIED":       0,
@@ -877,6 +961,16 @@ var (
 		"AUDIT_REF_KIND_THESIS":            42,
 		"AUDIT_REF_KIND_THESIS_VERSION":    43,
 		"AUDIT_REF_KIND_APPROVAL":          44,
+		"AUDIT_REF_KIND_FIEF":              45,
+		"AUDIT_REF_KIND_AGENT":             46,
+		"AUDIT_REF_KIND_INTENT":            47,
+		"AUDIT_REF_KIND_FILL":              48,
+		"AUDIT_REF_KIND_KILL":              49,
+		"AUDIT_REF_KIND_POLICY_VERSION":    50,
+		"AUDIT_REF_KIND_RULE":              51,
+		"AUDIT_REF_KIND_RECONCILIATION":    52,
+		"AUDIT_REF_KIND_CHANGE":            53,
+		"AUDIT_REF_KIND_CAUSE":             54,
 	}
 )
 
@@ -6891,7 +6985,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1fSCRIPT_TOKEN_STATUS_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aSCRIPT_TOKEN_STATUS_ACTIVE\x10\x01\x12\x1f\n" +
 	"\x1bSCRIPT_TOKEN_STATUS_EXPIRED\x10\x02\x12\x1f\n" +
-	"\x1bSCRIPT_TOKEN_STATUS_REVOKED\x10\x03*\xac\x02\n" +
+	"\x1bSCRIPT_TOKEN_STATUS_REVOKED\x10\x03*\xe5\x02\n" +
 	"\x0eAuditActorKind\x12 \n" +
 	"\x1cAUDIT_ACTOR_KIND_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16AUDIT_ACTOR_KIND_OWNER\x10\x01\x12$\n" +
@@ -6901,7 +6995,10 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x17AUDIT_ACTOR_KIND_VIEWER\x10\x05\x12\x1d\n" +
 	"\x19AUDIT_ACTOR_KIND_OPERATOR\x10\x06\x12\x1a\n" +
 	"\x16AUDIT_ACTOR_KIND_ADMIN\x10\a\x12!\n" +
-	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b*\xfc\x11\n" +
+	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b\x12\x1a\n" +
+	"\x16AUDIT_ACTOR_KIND_AGENT\x10\t\x12\x1b\n" +
+	"\x17AUDIT_ACTOR_KIND_BROKER\x10\n" +
+	"*\xe7\x14\n" +
 	"\vAuditAction\x12\x1c\n" +
 	"\x18AUDIT_ACTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14AUDIT_ACTION_SIGN_IN\x10\x01\x12\x19\n" +
@@ -6967,13 +7064,24 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	" AUDIT_ACTION_APPROVAL_SUPERSEDED\x10I\x12#\n" +
 	"\x1fAUDIT_ACTION_APPROVAL_WITHDRAWN\x10J\x12!\n" +
 	"\x1dAUDIT_ACTION_APPROVAL_REFUSED\x10K\x12#\n" +
-	"\x1fAUDIT_ACTION_APPROVAL_NOT_TAKEN\x10L*\x90\x01\n" +
+	"\x1fAUDIT_ACTION_APPROVAL_NOT_TAKEN\x10L\x12!\n" +
+	"\x1dAUDIT_ACTION_INTENT_SUBMITTED\x10M\x12\x1f\n" +
+	"\x1bAUDIT_ACTION_INTENT_CHANGED\x10N\x12\x1e\n" +
+	"\x1aAUDIT_ACTION_ORDER_CHANGED\x10O\x12\x1c\n" +
+	"\x18AUDIT_ACTION_FILL_BOOKED\x10P\x12\x1a\n" +
+	"\x16AUDIT_ACTION_FILL_KEPT\x10Q\x12$\n" +
+	" AUDIT_ACTION_DIRECT_TRADE_BOOKED\x10R\x12\x1d\n" +
+	"\x19AUDIT_ACTION_FIEF_CHANGED\x10S\x12\x1e\n" +
+	"\x1aAUDIT_ACTION_KILL_RECORDED\x10T\x12\x1d\n" +
+	"\x19AUDIT_ACTION_KILL_CLEARED\x10U\x12\"\n" +
+	"\x1eAUDIT_ACTION_BROKER_DIFFERENCE\x10V\x12#\n" +
+	"\x1fAUDIT_ACTION_BROKER_REPORT_KEPT\x10W*\x90\x01\n" +
 	"\fAuditOutcome\x12\x1d\n" +
 	"\x19AUDIT_OUTCOME_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +
 	"\x15AUDIT_OUTCOME_REFUSED\x10\x02\x12\x18\n" +
 	"\x14AUDIT_OUTCOME_FAILED\x10\x03\x12\x16\n" +
-	"\x12AUDIT_OUTCOME_SENT\x10\x04*\x8c\a\n" +
+	"\x12AUDIT_OUTCOME_SENT\x10\x04*\xa0\t\n" +
 	"\fAuditRefKind\x12\x1e\n" +
 	"\x1aAUDIT_REF_KIND_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16AUDIT_REF_KIND_SESSION\x10\x01\x12\x1a\n" +
@@ -7004,7 +7112,17 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x17AUDIT_REF_KIND_MCP_TOOL\x10)\x12\x19\n" +
 	"\x15AUDIT_REF_KIND_THESIS\x10*\x12!\n" +
 	"\x1dAUDIT_REF_KIND_THESIS_VERSION\x10+\x12\x1b\n" +
-	"\x17AUDIT_REF_KIND_APPROVAL\x10,*\x99\x01\n" +
+	"\x17AUDIT_REF_KIND_APPROVAL\x10,\x12\x17\n" +
+	"\x13AUDIT_REF_KIND_FIEF\x10-\x12\x18\n" +
+	"\x14AUDIT_REF_KIND_AGENT\x10.\x12\x19\n" +
+	"\x15AUDIT_REF_KIND_INTENT\x10/\x12\x17\n" +
+	"\x13AUDIT_REF_KIND_FILL\x100\x12\x17\n" +
+	"\x13AUDIT_REF_KIND_KILL\x101\x12!\n" +
+	"\x1dAUDIT_REF_KIND_POLICY_VERSION\x102\x12\x17\n" +
+	"\x13AUDIT_REF_KIND_RULE\x103\x12!\n" +
+	"\x1dAUDIT_REF_KIND_RECONCILIATION\x104\x12\x19\n" +
+	"\x15AUDIT_REF_KIND_CHANGE\x105\x12\x18\n" +
+	"\x14AUDIT_REF_KIND_CAUSE\x106*\x99\x01\n" +
 	"\x0fGrantHolderKind\x12!\n" +
 	"\x1dGRANT_HOLDER_KIND_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18GRANT_HOLDER_KIND_PERSON\x10\x01\x12\"\n" +

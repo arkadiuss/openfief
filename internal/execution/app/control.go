@@ -129,9 +129,10 @@ func (l *BudgetLedger) stopUnread(ctx context.Context, fief fiefs.ID, why fiefs.
 		if state, changed, err = l.fiefs.Stop(ctx, fief, why, at); err != nil || !changed {
 			return err //nolint:wrapcheck // the caller says what failed
 		}
-		e := fiefsapp.Event{Kind: "fief." + string(fiefs.EventSuspend), Fief: fief, At: at}
+		e := fiefsapp.Event{Kind: "fief." + string(fiefs.EventSuspend), Fief: fief, Cause: string(why), At: at}
 		if state == fiefs.StateProposed {
 			e.Kind, e.Voiding = "fief."+string(fiefs.EventVoidApproval), fiefs.VoidingKill
+			e.Cause = ""
 		}
 		return l.publish(ctx, []fiefsapp.Event{e})
 	})

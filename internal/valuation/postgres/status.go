@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"sort"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 
@@ -112,4 +113,21 @@ func (s *Store) JobsFailedAtLeast(ctx context.Context, kind string, failures int
 		return 0, fmt.Errorf("counting the jobs of kind %s that failed %d times: %w", kind, failures, err)
 	}
 	return n, nil
+}
+
+// OldestJob returns when the oldest job of kind that isn't finished was enqueued, and
+// whether there is one. It reads the job queue for whether the audit outbox is written at
+// all (D-248).
+func (s *Store) OldestJob(ctx context.Context, kind string) (time.Time, bool, error) {
+	var at *time.Time
+	err := s.pool.QueryRow(ctx, `
+SELECT min(created_at) FROM river.river_job
+WHERE kind = $1 AND state IN ('available', 'pending', 'scheduled', 'retryable', 'running')`, kind).Scan(&at)
+	if err != nil {
+		return time.Time{}, false, fmt.Errorf("finding the oldest job of kind %s: %w", kind, err)
+	}
+	if at == nil {
+		return time.Time{}, false, nil
+	}
+	return at.UTC(), true, nil
 }

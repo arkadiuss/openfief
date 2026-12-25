@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-no-amount-secret-text",
+  "sourceFile": "internal/identity/audit.go",
+  "symbol": "Actor.Validate",
+  "verdict": "keeps",
+  "note": "Adds the agent, named by its instance's ID, and the broker; owner, viewer, code and token keep the same check in one case. No actor may be left out and none is a text. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:39c118a32c41e7232a23f8070b847ccf1c5cdfa4dbaa78796663a1efa79c133e",
+  "codeHash": "sha256:d15dbefc213ad27177c2bcf5a0cea9a9309239de64ed1c2e2724af9768330a1a",
+  "startLine": 85,
+  "endLine": 101,
+  "recordedAt": "2026-12-25T01:03:03.244Z"
+}

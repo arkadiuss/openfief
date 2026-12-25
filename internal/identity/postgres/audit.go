@@ -62,6 +62,21 @@ func (s *Store) AppendAuditOnce(ctx context.Context, key int64, e *identity.Audi
 	return true, nil
 }
 
+// AuditReady returns nil when an entry could be appended now: the log is there, this role
+// may append to it, and nobody has locked it against that. It appends nothing.
+func (s *Store) AuditReady(ctx context.Context) error {
+	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
+		if _, err := tx.Exec(ctx, "LOCK TABLE identity.audit_log IN ROW EXCLUSIVE MODE NOWAIT"); err != nil {
+			return fmt.Errorf("asking whether the audit log takes entries: %w", err)
+		}
+		return nil
+	})
+	if err != nil {
+		return fmt.Errorf("in a transaction: %w", err)
+	}
+	return nil
+}
+
 // AuditEntries returns the page of entries f selects, newest first, and the
 // cursor of the next page (zero on the last). The filter must be valid.
 func (s *Store) AuditEntries(ctx context.Context, f *identity.AuditFilter) (app.AuditPage, error) {

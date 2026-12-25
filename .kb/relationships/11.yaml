@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-773c30090790
+  - type: specified_by
+    from: REQ-core-audit-log-stopped
+    to: SCEN-core-audit-log-stopped
+    created_at: 2026-12-24T20:17:23.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-677b70f39bf3

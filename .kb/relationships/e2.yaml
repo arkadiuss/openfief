@@ -1728,3 +1728,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f715084f888
+  - type: executable_for
+    from: SYM-gateway-identity-audittrading-test-refsof
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:27:53.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-304988a7dcbe
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-validatetradingoutcome
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:39:59.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-484308b88147
+  - type: implements
+    from: SYM-gateway-identity-audittrading-validatetradingoutcome
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:39:59.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7f6b2bafe48

@@ -123,6 +123,13 @@ const (
 	WhyTaken Why = "execution_id_taken"
 )
 
+// Whys returns every one.
+func Whys() []Why {
+	return []Why{
+		WhyOutsideFief, WhyUnexplained, WhyUnreadable, WhyOtherAccount, WhyUnknownIntent, WhyInvalidOrder, WhyFee, WhyNoTime, WhyTaken,
+	}
+}
+
 // UnbookedFill is a fill no fief took, kept with all that booking it to the
 // account's ledger, or later to its fief, takes: the broker's order it names,
 // with its account, and the intent with its fief, side and instrument. Of an

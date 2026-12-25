@@ -1343,3 +1343,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0aadd5594c34
+  - type: covered_by
+    from: SYM-gateway-execution-app-asking-asked-cause
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:25:49.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-515e12e0fcfe
+  - type: covered_by
+    from: SYM-gateway-execution-app-asking-asked-cause
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:25:49.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d9759642896
+  - type: implements
+    from: SYM-gateway-execution-app-asking-asked-cause
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:25:49.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-489c1879a477

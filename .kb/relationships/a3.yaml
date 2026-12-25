@@ -1777,3 +1777,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a130b01225a1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuiltintent
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:21:56.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b38c996b230
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-recordid
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:26:57.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c80c72917c0d
+  - type: implements
+    from: SYM-gateway-identity-audittrading-recordid
+    to: REQ-core-trading-audit-foreign-ids
+    created_at: 2026-12-24T20:26:58.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94a94d1e205d

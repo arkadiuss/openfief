@@ -298,7 +298,8 @@ func (l *BudgetLedger) insert(ctx context.Context, j *judge, r *ruling) error {
 		return fmt.Errorf("storing the intent: %w", err)
 	}
 	e := (&Placed{Intent: r.intent}).event("")
-	e.Fief, e.At = r.intent.Fief, r.at
+	e.Fief, e.At, e.By = r.intent.Fief, r.at, fiefsapp.PartyAgent
+	judged(&e, &r.intent.Decision)
 	return l.publish(ctx, []fiefsapp.Event{e})
 }
 

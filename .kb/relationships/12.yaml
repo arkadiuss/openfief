@@ -1301,3 +1301,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c893f468feeb
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-logready
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:21:19.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db1debd0364b
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-logready
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:21:19.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05f153982ae5

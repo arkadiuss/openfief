@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -53,8 +54,7 @@ func emptyDatabase(t *testing.T) string {
 	}
 	ctx := t.Context()
 	sum := sha256.Sum256([]byte(t.Name()))
-	name := "core_" + hex.EncodeToString(sum[:8]) + "_" + strconv.Itoa(os.Getpid())
-	adminExec(ctx, t, dsn, "DROP DATABASE IF EXISTS "+name+" WITH (FORCE)")
+	name := "core_" + hex.EncodeToString(sum[:8]) + "_" + strconv.Itoa(os.Getpid()) + "_" + strings.ToLower(rand.Text()[:8])
 	adminExec(ctx, t, dsn, "CREATE DATABASE "+name)
 	t.Cleanup(func() { adminExec(context.WithoutCancel(ctx), t, dsn, "DROP DATABASE IF EXISTS "+name+" WITH (FORCE)") })
 	return withDatabase(t, dsn, name)

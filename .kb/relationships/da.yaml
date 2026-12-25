@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c3378d8cc6b
+  - type: verified_by
+    from: SCEN-core-audit-log-stopped
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:07.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ef80cb51d16
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-fullqueue-enqueue
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:24:13.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6151b9bce0df

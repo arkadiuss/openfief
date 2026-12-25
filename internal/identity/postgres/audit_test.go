@@ -161,7 +161,7 @@ func TestAuditLogRefusesFreeText(t *testing.T) {
 		{name: "refs not an array", kind: "owner", id: auditSession, action: "sign_in", outcome: "ok", refs: `{"note": "my question"}`, wantErr: true},
 		{
 			name: "too many refs", kind: "owner", id: auditSession, action: "sign_in", outcome: "ok", wantErr: true,
-			refs: "[" + strings.Repeat(`{"kind":"session","id":"0123456789abcdef"},`, 8) + `{}]`,
+			refs: "[" + strings.Repeat(`{"kind":"session","id":"0123456789abcdef"},`, 32) + `{}]`,
 		},
 		{name: "huge refs", kind: "owner", id: auditSession, action: "sign_in", outcome: "ok", refs: `["` + strings.Repeat("x", 13000) + `"]`, wantErr: true},
 	}

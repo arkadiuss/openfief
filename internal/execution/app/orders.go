@@ -126,6 +126,7 @@ func (l *BudgetLedger) stateToRoute(ctx context.Context, book *rulebook, s *step
 
 // approved does what came of the second check of p's intent.
 func (s *step) approved(p *Placed, r *execution.ApprovalResult) error {
+	s.judged = true
 	decided := func(*execution.Intent) (execution.Intent, error) { return r.Intent, nil }
 	switch r.Outcome {
 	case execution.ApprovalRouted:
@@ -169,6 +170,7 @@ func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcom
 		if err != nil {
 			return err
 		}
+		s.judged = true
 		d, missing, err := book.policy.EvaluateAtRouting(&p.Intent, state)
 		switch {
 		case err != nil:
@@ -199,9 +201,17 @@ func (l *BudgetLedger) Waiting(ctx context.Context) ([]Waiting, error) {
 	return out, nil
 }
 
-// Deny ends an intent the owner denied and releases its reservation.
-func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Deny) })
+// Deny ends an intent the owner denied and releases its reservation. ownerSession is the
+// ID of their session, which the caller authenticated, and it fails with
+// fiefs.ErrOwnerNeeded without.
+func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID, ownerSession fiefsapp.OwnerSessionID) (Outcome, error) {
+	if _, err := ownerSession.Actor(); err != nil {
+		return Outcome{}, fmt.Errorf("denying an intent: %w", err)
+	}
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+		s.session = ownerSession
+		return s.release(p, (*execution.Intent).Deny)
+	})
 }
 
 // Expire ends an intent that expired before it was routed and releases its
@@ -213,13 +223,23 @@ func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outco
 // Withdraw ends an intent its agent withdrew before it was routed and releases its
 // reservation. A routed one's withdrawal cancels its order (Gateway.Cancel).
 func (l *BudgetLedger) Withdraw(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Withdraw) })
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+		s.by = fiefsapp.PartyAgent
+		return s.release(p, (*execution.Intent).Withdraw)
+	})
 }
 
 // BrokerReject ends a routed intent whose order the broker refused and releases
 // its reservation. It is refused once the broker has accepted the order.
 func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) (Outcome, error) {
+	return l.endRejected(ctx, id, fiefsapp.PartyBroker)
+}
+
+// endRejected is BrokerReject for an order that by refused: the broker, or the core when
+// it can't place it.
+func (l *BudgetLedger) endRejected(ctx context.Context, id execution.IntentID, by fiefsapp.Party) (Outcome, error) {
 	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+		s.by = by
 		if p.Order != nil {
 			return &execution.OrderTransitionError{From: p.Order.State, Event: execution.EventBrokerReject}
 		}
@@ -232,6 +252,7 @@ func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) 
 // changes nothing: the intent keeps the order it has.
 func (l *BudgetLedger) Accept(ctx context.Context, id execution.IntentID, o *execution.Order) (Outcome, error) {
 	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+		s.by = fiefsapp.PartyBroker
 		if o.Account == "" {
 			return fmt.Errorf("%w: it names no account", execution.ErrInvalidOrder)
 		}
@@ -332,6 +353,7 @@ func (l *BudgetLedger) bookFill(ctx context.Context, fief fiefs.ID, id execution
 	)
 	fees := l.feesOrNone(ctx, fief)
 	booked.Outcome, err = l.change(ctx, fief, func(ctx context.Context, s *step) error {
+		s.by = fiefsapp.PartyBroker
 		if failed := l.bookIntent(ctx, s, id, o, f, fees, &booked); failed != nil {
 			return failed
 		}

@@ -1406,3 +1406,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9a00697c8fed
+  - type: covered_by
+    from: SYM-gateway-execution-app-asking-asked
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:25:14.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86eb74b5bbc4
+  - type: implements
+    from: SYM-gateway-execution-app-asking-asked
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:25:14.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29434432fb50
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-causewords
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:26:49.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbc0bf690901
+  - type: implements
+    from: SYM-gateway-identity-audittrading-causewords
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:26:49.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ad5666b6f15

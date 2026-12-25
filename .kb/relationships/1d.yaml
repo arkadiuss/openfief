@@ -1875,3 +1875,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4df2687e1b06
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:21:38.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c132ba1c47ab
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:21:38.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28b2693a917e

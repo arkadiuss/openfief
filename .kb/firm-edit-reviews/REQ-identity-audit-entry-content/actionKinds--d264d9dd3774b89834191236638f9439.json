@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/audit.go",
   "symbol": "actionKinds",
   "verdict": "keeps",
-  "note": "An entry of an issued link may now also name the passkey that signed it, by ID. What every entry must have is unchanged. Agent's review, not shown to the author.",
+  "note": "Adds the eleven actions of the agents' trading, each with the closed list of records it may name; who, when and the outcome stay required, and no kind takes free text. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:2f2541d7cfaaa3b7b632cd3ba8b382db0b48d1851923c5cceda3f8d23db30b35",
-  "codeHash": "sha256:60aef7ec45bdf4e35f5dc389449911a15513098515270c5f06c48833a4f5ab81",
-  "startLine": 206,
-  "endLine": 235,
-  "recordedAt": "2026-12-24T02:43:05.363Z"
+  "codeHash": "sha256:7ff734552033f41aaa652351652d70bdd0ba0943602ff75ce6ee9c6d0f0b9f5a",
+  "startLine": 202,
+  "endLine": 232,
+  "recordedAt": "2026-12-25T01:03:03.244Z"
 }

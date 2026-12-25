@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb2d4ef60e1a
+  - type: covered_by
+    from: SYM-gateway-fiefs-app-ports-eventkinds
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:18:09.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dd8b2062852
+  - type: implements
+    from: SYM-gateway-fiefs-app-ports-eventkinds
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:18:10.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4c130c44fcf

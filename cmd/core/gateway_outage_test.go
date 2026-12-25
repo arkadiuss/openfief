@@ -166,7 +166,7 @@ func TestKillCancelsEverythingWhileTheDatabaseHangs(t *testing.T) {
 	killed := make(chan struct{})
 	go func() {
 		defer close(killed)
-		if _, err := f.gateway.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}); err == nil {
+		if _, err := f.gateway.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID); err == nil {
 			t.Error("the kill says nothing of what hangs")
 		}
 	}()
@@ -213,7 +213,7 @@ func TestSlowAccountHoldsUpNoOthersCancels(t *testing.T) {
 	killed := make(chan struct{})
 	go func() {
 		defer close(killed)
-		if _, err := f.gateway.Kill(ctx, fiefsapp.Scope{}); err == nil {
+		if _, err := f.gateway.Kill(ctx, fiefsapp.Scope{}, ownerSessionID); err == nil {
 			t.Error("the kill says nothing of what hangs")
 		}
 	}()

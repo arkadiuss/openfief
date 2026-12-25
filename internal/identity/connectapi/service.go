@@ -321,6 +321,8 @@ func pbActorKinds() map[identity.ActorKind]identityv1.AuditActorKind {
 		identity.ActorAdmin:          identityv1.AuditActorKind_AUDIT_ACTOR_KIND_ADMIN,
 		identity.ActorAnonymous:      identityv1.AuditActorKind_AUDIT_ACTOR_KIND_ANONYMOUS,
 		identity.ActorScriptToken:    identityv1.AuditActorKind_AUDIT_ACTOR_KIND_SCRIPT_TOKEN,
+		identity.ActorAgent:          identityv1.AuditActorKind_AUDIT_ACTOR_KIND_AGENT,
+		identity.ActorBroker:         identityv1.AuditActorKind_AUDIT_ACTOR_KIND_BROKER,
 	}
 }
 
@@ -381,10 +383,9 @@ func pbActions() map[identity.AuditAction]identityv1.AuditAction {
 		identity.ActionPluginRemoved:          identityv1.AuditAction_AUDIT_ACTION_PLUGIN_REMOVED,
 		identity.ActionConnectorSynced:        identityv1.AuditAction_AUDIT_ACTION_CONNECTOR_SYNCED,
 		identity.ActionMCPCall:                identityv1.AuditAction_AUDIT_ACTION_MCP_CALL,
-		identity.ActionThesisSaved:            identityv1.AuditAction_AUDIT_ACTION_THESIS_SAVED,
-		identity.ActionThesisEdited:           identityv1.AuditAction_AUDIT_ACTION_THESIS_EDITED,
 	}
 	maps.Copy(out, pbApprovalActions())
+	maps.Copy(out, pbTradingActions())
 	return out
 }
 
@@ -401,6 +402,26 @@ func pbApprovalActions() map[identity.AuditAction]identityv1.AuditAction {
 		identity.ActionApprovalWithdrawn:  identityv1.AuditAction_AUDIT_ACTION_APPROVAL_WITHDRAWN,
 		identity.ActionApprovalRefused:    identityv1.AuditAction_AUDIT_ACTION_APPROVAL_REFUSED,
 		identity.ActionApprovalNotTaken:   identityv1.AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN,
+	}
+}
+
+// pbTradingActions is the contract value of each audit action of the agents' trading,
+// for pbActions.
+func pbTradingActions() map[identity.AuditAction]identityv1.AuditAction {
+	return map[identity.AuditAction]identityv1.AuditAction{
+		identity.ActionThesisSaved:       identityv1.AuditAction_AUDIT_ACTION_THESIS_SAVED,
+		identity.ActionThesisEdited:      identityv1.AuditAction_AUDIT_ACTION_THESIS_EDITED,
+		identity.ActionIntentSubmitted:   identityv1.AuditAction_AUDIT_ACTION_INTENT_SUBMITTED,
+		identity.ActionIntentChanged:     identityv1.AuditAction_AUDIT_ACTION_INTENT_CHANGED,
+		identity.ActionOrderChanged:      identityv1.AuditAction_AUDIT_ACTION_ORDER_CHANGED,
+		identity.ActionFillBooked:        identityv1.AuditAction_AUDIT_ACTION_FILL_BOOKED,
+		identity.ActionFillKept:          identityv1.AuditAction_AUDIT_ACTION_FILL_KEPT,
+		identity.ActionDirectTradeBooked: identityv1.AuditAction_AUDIT_ACTION_DIRECT_TRADE_BOOKED,
+		identity.ActionFiefChanged:       identityv1.AuditAction_AUDIT_ACTION_FIEF_CHANGED,
+		identity.ActionKillRecorded:      identityv1.AuditAction_AUDIT_ACTION_KILL_RECORDED,
+		identity.ActionKillCleared:       identityv1.AuditAction_AUDIT_ACTION_KILL_CLEARED,
+		identity.ActionBrokerDifference:  identityv1.AuditAction_AUDIT_ACTION_BROKER_DIFFERENCE,
+		identity.ActionBrokerReportKept:  identityv1.AuditAction_AUDIT_ACTION_BROKER_REPORT_KEPT,
 	}
 }
 
@@ -445,6 +466,16 @@ func pbRefKinds() map[identity.RefKind]identityv1.AuditRefKind {
 		identity.RefThesis:           identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS,
 		identity.RefThesisVersion:    identityv1.AuditRefKind_AUDIT_REF_KIND_THESIS_VERSION,
 		identity.RefApproval:         identityv1.AuditRefKind_AUDIT_REF_KIND_APPROVAL,
+		identity.RefFief:             identityv1.AuditRefKind_AUDIT_REF_KIND_FIEF,
+		identity.RefAgent:            identityv1.AuditRefKind_AUDIT_REF_KIND_AGENT,
+		identity.RefIntent:           identityv1.AuditRefKind_AUDIT_REF_KIND_INTENT,
+		identity.RefFill:             identityv1.AuditRefKind_AUDIT_REF_KIND_FILL,
+		identity.RefKill:             identityv1.AuditRefKind_AUDIT_REF_KIND_KILL,
+		identity.RefPolicyVersion:    identityv1.AuditRefKind_AUDIT_REF_KIND_POLICY_VERSION,
+		identity.RefRule:             identityv1.AuditRefKind_AUDIT_REF_KIND_RULE,
+		identity.RefReconciliation:   identityv1.AuditRefKind_AUDIT_REF_KIND_RECONCILIATION,
+		identity.RefChange:           identityv1.AuditRefKind_AUDIT_REF_KIND_CHANGE,
+		identity.RefCause:            identityv1.AuditRefKind_AUDIT_REF_KIND_CAUSE,
 	}
 }
 

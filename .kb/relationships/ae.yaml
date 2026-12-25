@@ -1490,3 +1490,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75cf18c647ea
+  - type: covered_by
+    from: SYM-gateway-views-ui-audit-tradingactorwords
+    to: TEST-ui-audit-names-changes
+    created_at: 2026-12-24T20:39:28.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02d52259791d
+  - type: implements
+    from: SYM-gateway-views-ui-audit-tradingactorwords
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:39:28.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdfa8030b762

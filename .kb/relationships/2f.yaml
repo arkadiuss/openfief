@@ -1203,3 +1203,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9deff4bc688a
+  - type: specified_by
+    from: REQ-core-trading-audit-rebuilds
+    to: SCEN-core-trading-audit-rebuilt
+    created_at: 2026-12-24T20:17:13.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2f69500f7fb
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:19:29.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb6cf846b26c
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:19:29.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50fc5981769b

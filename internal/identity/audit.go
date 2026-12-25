@@ -84,19 +84,15 @@ type Actor struct {
 // has, or none for an anonymous caller.
 func (a Actor) Validate() error {
 	switch a.Kind {
-	case ActorOwner, ActorViewer:
+	case ActorOwner, ActorViewer, ActorEnrollmentCode, ActorScriptToken:
 		if !isHexID(a.ID) {
-			return fmt.Errorf("%w: an owner or viewer actor is named by its session ID", ErrInvalidAuditEntry)
+			return fmt.Errorf("%w: an actor of the kind %s is named by the ID of its session, code or token", ErrInvalidAuditEntry, a.Kind)
 		}
-	case ActorEnrollmentCode:
-		if !isHexID(a.ID) {
-			return fmt.Errorf("%w: an enrollment code actor is named by the code's ID", ErrInvalidAuditEntry)
+	case ActorAgent:
+		if !isPlainRecordID(a.ID) {
+			return fmt.Errorf("%w: an agent actor is named by its instance's ID", ErrInvalidAuditEntry)
 		}
-	case ActorScriptToken:
-		if !isHexID(a.ID) {
-			return fmt.Errorf("%w: a script token actor is named by the token's ID", ErrInvalidAuditEntry)
-		}
-	case ActorSystem, ActorOperator, ActorAdmin, ActorAnonymous:
+	case ActorSystem, ActorOperator, ActorAdmin, ActorBroker, ActorAnonymous:
 		return a.validateFixed()
 	default:
 		return fmt.Errorf("%w: unknown actor kind", ErrInvalidAuditEntry)
@@ -105,9 +101,9 @@ func (a Actor) Validate() error {
 }
 
 // validateFixed checks the ID of an actor that has only one: the core's, the
-// operator's, the administrator's, and none for a caller that proved nothing.
+// operator's, the administrator's, the broker's, and none for a caller that proved nothing.
 func (a Actor) validateFixed() error {
-	want := map[ActorKind]string{ActorSystem: SystemActorID, ActorOperator: OperatorActorID, ActorAdmin: AdminActorID, ActorAnonymous: ""}[a.Kind]
+	want := map[ActorKind]string{ActorSystem: SystemActorID, ActorOperator: OperatorActorID, ActorAdmin: AdminActorID, ActorBroker: BrokerActorID, ActorAnonymous: ""}[a.Kind]
 	if a.ID != want {
 		return fmt.Errorf("%w: the ID of a %s actor is %q", ErrInvalidAuditEntry, a.Kind, want)
 	}
@@ -231,6 +227,7 @@ func actionKinds() map[AuditAction][]RefKind {
 	}
 	maps.Copy(out, changeActionKinds())
 	maps.Copy(out, approvalActionKinds())
+	maps.Copy(out, tradingActionKinds())
 	return out
 }
 
@@ -355,15 +352,13 @@ func (r Ref) Validate() error {
 		return r.validateGrantRef()
 	case RefPasskey:
 		return r.validatePasskeyRef()
-	case RefModelRole, RefModel, RefModelCall, RefModelError, RefMCPTool:
+	case RefModelRole, RefModel, RefModelCall, RefModelError, RefMCPTool, RefModelSetting:
 		return r.validateModel()
-	case RefModelSetting:
-		if !validModelSetting(r.ID) {
-			return fmt.Errorf("%w: a model setting reference is of the shape of a setting", ErrInvalidAuditEntry)
-		}
 	case RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
 		RefThesis, RefThesisVersion:
 		return r.validateChangeRef()
+	case RefFief, RefAgent, RefIntent, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
+		return r.validateTradingRef()
 	default:
 		return fmt.Errorf("%w: unknown reference kind", ErrInvalidAuditEntry)
 	}
@@ -399,7 +394,8 @@ func (r Ref) validateGrantRef() error {
 		ok = r.ID == HouseholdID
 	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefModelRole, RefModel, RefModelCall, RefModelError, RefMaintainerRun, RefModelSetting, RefMCPTool,
 		RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
-		RefThesis, RefThesisVersion, RefApproval:
+		RefThesis, RefThesisVersion, RefApproval,
+		RefFief, RefAgent, RefIntent, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
 	}
 	if !ok {
 		return fmt.Errorf("%w: a %s reference is the ID of its shape", ErrInvalidAuditEntry, r.Kind)
@@ -408,8 +404,8 @@ func (r Ref) validateGrantRef() error {
 }
 
 // validateModel returns nil when r, of kind RefModelRole, RefModel,
-// RefModelCall or RefModelError, names a role, a model entry, a call or an
-// error class: names the owner configured, an ID or a class of a closed
+// RefModelCall, RefModelError, RefMCPTool or RefModelSetting, names a role, a model entry, a
+// call, an error class, a tool or a setting: names the owner configured, an ID or a class of a closed
 // set, never text.
 func (r Ref) validateModel() error {
 	var ok bool
@@ -424,12 +420,15 @@ func (r Ref) validateModel() error {
 		ok = slices.Contains(ModelErrorClasses(), r.ID)
 	case RefMCPTool:
 		ok = validMCPTool(r.ID)
-	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefAccount, RefSleeve, RefHousehold, RefMaintainerRun, RefModelSetting,
+	case RefModelSetting:
+		ok = validModelSetting(r.ID)
+	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefAccount, RefSleeve, RefHousehold, RefMaintainerRun,
 		RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
-		RefThesis, RefThesisVersion, RefApproval:
+		RefThesis, RefThesisVersion, RefApproval,
+		RefFief, RefAgent, RefIntent, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
 	}
 	if !ok {
-		return fmt.Errorf("%w: a %s reference is a role, a provider/model, a call ID or an error class of its shape", ErrInvalidAuditEntry, r.Kind)
+		return fmt.Errorf("%w: a %s reference is a role, a provider/model, a call ID, an error class, a tool or a setting of its shape", ErrInvalidAuditEntry, r.Kind)
 	}
 	return nil
 }
@@ -656,6 +655,8 @@ func (e *AuditEntry) validateShape() error {
 		return validateChange(e)
 	case isApprovalAction(e.Action):
 		return validateApprovalEntry(e)
+	case isTradingAction(e.Action):
+		return validateTradingEntry(e)
 	case e.Action == ActionMaintainerRun, e.Action == ActionMaintainerProposalDropped,
 		e.Action == ActionMaintainerProposalApplied, e.Action == ActionMaintainerProposalDismissed:
 		return validateMaintainerEntry(e)
@@ -826,7 +827,7 @@ func (f *AuditFilter) inRange(at time.Time) bool {
 // knownActorKind reports whether k is one of the actor kinds.
 func knownActorKind(k ActorKind) bool {
 	switch k {
-	case ActorOwner, ActorViewer, ActorEnrollmentCode, ActorSystem, ActorOperator, ActorAdmin, ActorAnonymous, ActorScriptToken:
+	case ActorOwner, ActorViewer, ActorEnrollmentCode, ActorSystem, ActorOperator, ActorAdmin, ActorAnonymous, ActorScriptToken, ActorAgent, ActorBroker:
 		return true
 	}
 	return false

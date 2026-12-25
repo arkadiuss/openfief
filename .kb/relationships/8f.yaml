@@ -1329,3 +1329,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ffc41881f009
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-fullqueue
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:24:04.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-267761b892cf
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-received-cancelledby
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:39:13.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5933d4580bcd
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-received-cancelledby
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:39:13.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-099ba1dd68d3

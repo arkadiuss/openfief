@@ -1490,3 +1490,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0be324f393c
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-attempt-ends
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:38:56.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e64b0d1610f
+  - type: implements
+    from: SYM-gateway-execution-app-placing-attempt-ends
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:38:56.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6607241529da

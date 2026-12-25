@@ -1483,3 +1483,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f53b8f621c85
+  - type: covered_by
+    from: SYM-gateway-execution-app-orders-budgetledger-endrejected
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:44.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d2880dc3e6b
+  - type: covered_by
+    from: SYM-gateway-execution-app-orders-budgetledger-endrejected
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T20:17:44.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f20a0f35be7
+  - type: implements
+    from: SYM-gateway-execution-app-orders-budgetledger-endrejected
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:17:44.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-405838078cce

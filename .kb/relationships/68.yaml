@@ -1448,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-336e4fba142c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-ledgerfixture-checklater
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:22:41.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-946b637edbf0
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-eventof
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:23:38.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7276b5d359d

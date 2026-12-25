@@ -266085,21 +266085,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-fiefs-reservation-atomic
-  - id: SYM-m1-fiefs-app-ports-scope
-    title: Scope
-    status: active
-    sourceFile: internal/fiefs/app/ports.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:27:22.710Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-execution-stop-releases-intents
   - id: SYM-m1-fiefs-app-ports-sleevecash
     title: SleeveCash
     status: active
@@ -281720,19 +281705,6 @@ symbols:
       kind: agent
       ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
       recorded_at: 2026-12-23T18:07:19.397Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-budget-ledger
-  - id: SYM-m1-cmd-core-budgetledger-kills-test-row
-    title: row
-    status: active
-    sourceFile: cmd/core/budgetledger_kills_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T18:07:24.556Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
     relationships:
       - type: executable_for
         target: TEST-core-budget-ledger
@@ -308561,21 +308533,6 @@ symbols:
         target: TEST-core-fief-approvals
       - type: implements
         target: REQ-fiefs-asked-change-exact
-  - id: SYM-approval-fiefs-app-asking-asked
-    title: asked
-    status: active
-    sourceFile: internal/fiefs/app/asking.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
-      recorded_at: 2026-12-24T14:41:11.850Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-approvals
-      - type: implements
-        target: REQ-fiefs-asked-change-exact
   - id: SYM-approval-fiefs-app-asking-take
     title: take
     status: active
@@ -310798,3 +310755,1237 @@ symbols:
         target: TEST-execution-unbooked-orders
       - type: implements
         target: REQ-execution-stated-first
+  - id: SYM-gateway-execution-app-ledger-step-cause
+    title: step.cause
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:17:26.572Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-execution-app-ledger-judged
+    title: judged
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:17:33.994Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-execution-app-orders-budgetledger-endrejected
+    title: BudgetLedger.endRejected
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:17:40.874Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-actors
+  - id: SYM-gateway-execution-app-ports-whys
+    title: Whys
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:17:46.965Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-fiefs-app-fiefs-proposer
+    title: proposer
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:17:57.240Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-actors
+  - id: SYM-gateway-fiefs-app-ports-eventkinds
+    title: EventKinds
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:18:05.579Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-fiefs-app-ports-names
+    title: Names
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:18:13.891Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-fiefs-app-ports-party
+    title: Party
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:18:20.924Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-actors
+  - id: SYM-gateway-fiefs-postgres-store-store-names
+    title: Store.Names
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:18:28.044Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-connectapi-service-pbtradingactions
+    title: pbTradingActions
+    status: active
+    sourceFile: internal/identity/connectapi/service.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:18:35.080Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-audit-connectapi
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-postgres-audit-store-auditready
+    title: Store.AuditReady
+    status: active
+    sourceFile: internal/identity/postgres/audit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:18:42.393Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-audit-log-stopped
+  - id: SYM-gateway-identity-postgres-auditchange-test-testauditlogtakeseveryentrythedomaindoes
+    title: TestAuditLogTakesEveryEntryTheDomainDoes
+    status: active
+    sourceFile: internal/identity/postgres/auditchange_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:18:49.497Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-audit-change-postgres
+  - id: SYM-gateway-valuation-postgres-status-store-oldestjob
+    title: Store.OldestJob
+    status: active
+    sourceFile: internal/valuation/postgres/status.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:18:56.835Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-audit-log-stopped
+  - id: SYM-gateway-views-ui-audit-tradingactionwords
+    title: tradingActionWords
+    status: active
+    sourceFile: internal/views/ui/audit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:19:04.018Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-audit-names-changes
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-views-ui-audit-tradingref
+    title: tradingRef
+    status: active
+    sourceFile: internal/views/ui/audit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:19:11.183Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-audit-names-changes
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-views-ui-audit-test-testauditlogreadstheagentstrading
+    title: TestAuditLogReadsTheAgentsTrading
+    status: active
+    sourceFile: internal/views/ui/audit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:19:19.041Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-audit-names-changes
+  - id: SYM-gateway-cmd-core-tradingaudit-tradingaudit
+    title: tradingAudit
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:19:25.718Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-cmd-core-tradingaudit-fiefnames
+    title: fiefNames
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:19:32.329Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-cmd-core-tradingaudit-tradingaudit-enqueue
+    title: tradingAudit.Enqueue
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:19:39.104Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
+    title: tradingAudit.entryOf
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:19:48.869Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-cmd-core-tradingaudit-audited
+    title: audited
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:19:58.916Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-cmd-core-tradingaudit-tradingentry
+    title: tradingEntry
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:20:09.338Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-cmd-core-tradingaudit-auditedof
+    title: auditedOf
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:20:19.920Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-cmd-core-tradingaudit-causeof
+    title: causeOf
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:20:30.104Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-cmd-core-tradingaudit-tradingactor
+    title: tradingActor
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:20:39.352Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-actors
+  - id: SYM-gateway-cmd-core-tradingaudit-tradingrefs
+    title: tradingRefs
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:20:48.998Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-cmd-core-tradingaudit-tradingnamesaccount
+    title: tradingNamesAccount
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:20:56.278Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-cmd-core-tradingaudit-entrieswait
+    title: entriesWait
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:21:05.629Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-audit-log-stopped
+  - id: SYM-gateway-cmd-core-tradingaudit-logready
+    title: logReady
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:21:14.952Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-audit-log-stopped
+  - id: SYM-gateway-cmd-core-tradingaudit-auditstopped
+    title: auditStopped
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:21:23.655Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-audit-log-stopped
+  - id: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
+    title: auditStopped.AuditLog
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:21:33.748Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-audit-log-stopped
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt
+    title: rebuilt
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:21:43.711Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuiltintent
+    title: rebuiltIntent
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:21:52.015Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuiltfief
+    title: rebuiltFief
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:21:58.691Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-intent
+    title: rebuilt.intent
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:22:04.515Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-add
+    title: rebuilt.add
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:22:10.130Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-decisionline
+    title: decisionLine
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:22:16.872Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-addfief
+    title: rebuilt.addFief
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:22:23.443Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-auditcheck
+    title: auditCheck
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:22:31.240Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-ledgerfixture-checklater
+    title: ledgerFixture.checkLater
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:22:38.165Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-auditcheck-auditlogof
+    title: auditCheck.auditLogOf
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:22:54.139Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-auditcheck-writeentries
+    title: auditCheck.writeEntries
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:23:02.555Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-auditcheck-linesof
+    title: auditCheck.linesOf
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:23:09.661Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-auditcheck-run
+    title: auditCheck.run
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:23:18.352Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-test-namesoffief
+    title: namesOfFief
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:23:26.255Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-eventof
+    title: eventOf
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:23:33.937Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-testeverytradingeventhasitsentry
+    title: TestEveryTradingEventHasItsEntry
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:23:41.741Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-testtradingentrynameswhoandwhat
+    title: TestTradingEntryNamesWhoAndWhat
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:23:50.667Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-fullqueue
+    title: fullQueue
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:23:59.723Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-fullqueue-enqueue
+    title: fullQueue.Enqueue
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:24:08.567Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-testnochangewithoutitsentry
+    title: TestNoChangeWithoutItsEntry
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:24:17.643Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-auditedchanges
+    title: auditedChanges
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:24:25.550Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-second
+    title: second
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:24:32.595Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-testkillwithoutitsentrystillstops
+    title: TestKillWithoutItsEntryStillStops
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:24:39.336Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-testnoordergoesoutwithoutitsentry
+    title: TestNoOrderGoesOutWithoutItsEntry
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:24:46.262Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-gatewayfixture-reallog
+    title: gatewayFixture.realLog
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:24:53.428Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-tradingaudit-test-teststoppedauditlogstopsnewordersalone
+    title: TestStoppedAuditLogStopsNewOrdersAlone
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:25:01.696Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-execution-app-asking-asked
+    title: asked
+    status: active
+    sourceFile: internal/execution/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:25:09.972Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-actors
+  - id: SYM-gateway-execution-app-asking-stopped
+    title: stopped
+    status: active
+    sourceFile: internal/execution/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:25:18.879Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-actors
+  - id: SYM-gateway-execution-app-asking-ending-why
+    title: ending.why
+    status: active
+    sourceFile: internal/execution/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:25:26.824Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-actors
+  - id: SYM-gateway-execution-app-asking-asked-by
+    title: asked.by
+    status: active
+    sourceFile: internal/execution/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:25:35.092Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-actors
+  - id: SYM-gateway-execution-app-asking-asked-cause
+    title: asked.cause
+    status: active
+    sourceFile: internal/execution/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:25:44.502Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-execution-app-asking-gateway-ask
+    title: Gateway.ask
+    status: active
+    sourceFile: internal/execution/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:25:52.814Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-execution-app-asking-gateway-sending
+    title: Gateway.sending
+    status: active
+    sourceFile: internal/execution/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:26:01.223Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-execution-app-events-eventkinds
+    title: EventKinds
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:26:11.230Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-identity-audittrading-tradingactionkinds
+    title: tradingActionKinds
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:26:19.355Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-audittrading-tradingneeds
+    title: tradingNeeds
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:26:27.487Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-audittrading-changewords
+    title: ChangeWords
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:26:36.682Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-audittrading-causewords
+    title: CauseWords
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:26:45.438Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-audittrading-recordid
+    title: RecordID
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:26:53.225Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-foreign-ids
+  - id: SYM-gateway-identity-audittrading-istradingaction
+    title: isTradingAction
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:27:02.009Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-audittrading-validatetradingentry
+    title: validateTradingEntry
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:27:11.188Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-audittrading-ref-validatetradingref
+    title: Ref.validateTradingRef
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:27:20.232Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-audittrading-validtradingref
+    title: validTradingRef
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:27:30.489Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-audittrading-isrulename
+    title: isRuleName
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:27:37.755Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-identity-audittrading-test-refsof
+    title: refsOf
+    status: active
+    sourceFile: internal/identity/audittrading_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:27:47.076Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-trading-audit-domain
+  - id: SYM-gateway-identity-audittrading-test-testtradingentriesnametheirrecords
+    title: TestTradingEntriesNameTheirRecords
+    status: active
+    sourceFile: internal/identity/audittrading_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:27:59.470Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-trading-audit-domain
+  - id: SYM-gateway-identity-audittrading-test-testtradingactorshavetheirids
+    title: TestTradingActorsHaveTheirIDs
+    status: active
+    sourceFile: internal/identity/audittrading_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:28:10.599Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-trading-audit-domain
+  - id: SYM-gateway-identity-audittrading-test-testrecordidtakesanyid
+    title: TestRecordIDTakesAnyID
+    status: active
+    sourceFile: internal/identity/audittrading_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:28:21.279Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-trading-audit-domain
+  - id: SYM-gateway-execution-app-ledger-killsfunc
+    title: killsFunc
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:38:30.016Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first
+  - id: SYM-gateway-execution-app-placing-attempt-ends
+    title: attempt.ends
+    status: active
+    sourceFile: internal/execution/app/placing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:38:47.995Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-execution-app-receiving-received-cancelledby
+    title: Received.cancelledBy
+    status: active
+    sourceFile: internal/execution/app/receiving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:39:04.470Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    title: Fiefs.LockCash
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:39:17.199Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-lifecycle
+  - id: SYM-gateway-views-ui-audit-tradingactorwords
+    title: tradingActorWords
+    status: active
+    sourceFile: internal/views/ui/audit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:39:25.235Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-audit-names-changes
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-cmd-core-tradingaudit-auditedbysubject
+    title: auditedBySubject
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:39:32.243Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-addkept
+    title: rebuilt.addKept
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:39:39.488Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-addintent
+    title: rebuilt.addIntent
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:39:46.998Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-identity-audittrading-validatetradingoutcome
+    title: validateTradingOutcome
+    status: active
+    sourceFile: internal/identity/audittrading.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:39:54.775Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-trading-audit-domain
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-addkill
+    title: rebuilt.addKill
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T20:50:03.920Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuiltfief-approved
+    title: rebuiltFief.approved
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T23:14:18.215Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-cmd-core-tradingaudit-test-testthesisthatisnonekeepsnoentry
+    title: TestThesisThatIsNoneKeepsNoEntry
+    status: active
+    sourceFile: cmd/core/tradingaudit_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T23:14:26.406Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
+  - id: SYM-gateway-fiefs-app-fiefs-approvedversion
+    title: approvedVersion
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T23:14:35.083Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: covered_by
+        target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-trading-audit-rebuilds
+  - id: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-versioned
+    title: rebuilt.versioned
+    status: active
+    sourceFile: cmd/core/tradingaudit_rebuild_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to enter the agents' trading in the audit log (D-250, criterion 8 of D-233), 2026-12-24
+      recorded_at: 2026-12-24T23:54:33.149Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit-rebuild

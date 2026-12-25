@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/audit.go",
   "symbol": "Ref.validateGrantRef",
   "verdict": "keeps",
-  "note": "Only the exhaustive list of kinds this function refuses gained the approval; what it accepts is unchanged. Agent's review, not shown to the author.",
+  "note": "The new kinds are listed among those it refuses; nothing it accepts changed. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:2f2541d7cfaaa3b7b632cd3ba8b382db0b48d1851923c5cceda3f8d23db30b35",
-  "codeHash": "sha256:81d7174d7c3903bba4f9d0b253248e30d83623e48243ae7925ef8145e97106ec",
-  "startLine": 389,
-  "endLine": 408,
-  "recordedAt": "2026-12-23T17:59:55.201Z"
+  "codeHash": "sha256:fe2ff17e746bd08836d8b1911dc168cce16503d364bac680f0bc708654cde6ae",
+  "startLine": 384,
+  "endLine": 404,
+  "recordedAt": "2026-12-25T01:03:03.244Z"
 }

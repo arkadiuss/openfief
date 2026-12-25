@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76705dc7dbf5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-auditedchanges
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:24:29.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-756083ce61ac
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuiltfief-approved
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T23:14:22.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eecfddbd671d

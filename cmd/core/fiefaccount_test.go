@@ -20,7 +20,7 @@ func (f *ledgerFixture) proposeOn(t *testing.T, id fiefs.ID, account ledger.Acco
 	t.Helper()
 	l, err := fiefs.NewLease(zloty(t, "5000"))
 	noErr(t, "the lease", err)
-	return f.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: id, Agent: "agent-1", Sleeve: "sleeve-1", Thesis: "thesis-1", Lease: l, Account: account}) //nolint:wrapcheck // the test reads its own error
+	return f.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: id, Agent: "agent-1", Sleeve: "sleeve-1", Thesis: fiefThesis, Lease: l, Account: account}) //nolint:wrapcheck // the test reads its own error
 }
 
 // wantAccount checks the account stored with the fief.
@@ -137,7 +137,7 @@ func TestNothingMovesAFiefToAnotherAccount(t *testing.T) {
 	f := newLedgerFixture(t)
 	noErr(t, "proposing", f.proposeOn(t, "fief-1", ""))
 	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeAutotrade)))
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{}, newApproval()))
 	other := terms(fiefs.ModeAutotrade)
@@ -432,6 +432,7 @@ func TestStoredAccounts(t *testing.T) {
 func TestAccountMigration(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
+	f.byHand = true
 	ctx := t.Context()
 	// The schema as it was before the migration.
 	f.exec(t, "DROP TRIGGER fief_account_stays ON fiefs.fief", "ALTER TABLE fiefs.fief DROP COLUMN account_id CASCADE",

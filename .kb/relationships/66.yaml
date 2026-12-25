@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00fd1af69e59
+  - type: specified_by
+    from: REQ-core-trading-audit-with-the-change
+    to: SCEN-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:17:10.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1b1cd87b13d

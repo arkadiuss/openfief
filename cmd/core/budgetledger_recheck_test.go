@@ -287,7 +287,7 @@ func TestDamagedIntentKeepsNoFiefFromBeingStopped(t *testing.T) {
 		},
 		"kill": func(t *testing.T, f *ledgerFixture, _ *execution.Order) (executionapp.Outcome, error) {
 			t.Helper()
-			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 			return out["fief-1"], err //nolint:wrapcheck // the test reads the ledger's own error
 		},
 		"a breaching fill": func(t *testing.T, f *ledgerFixture, o *execution.Order) (executionapp.Outcome, error) {

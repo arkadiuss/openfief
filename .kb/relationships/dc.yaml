@@ -1273,3 +1273,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c68d83e9c5b
+  - type: covered_by
+    from: SYM-gateway-fiefs-app-fiefs-proposer
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:18:01.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb619bc39b37
+  - type: implements
+    from: SYM-gateway-fiefs-app-fiefs-proposer
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:18:01.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7292f9c19d81

@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/audit.go",
   "symbol": "Ref.Validate",
   "verdict": "keeps",
-  "note": "An approval reference is 16 hex digits, so it can hold no amount, secret or text; the content of the approval has no field to go in. Agent's review, not shown to the author.",
+  "note": "Sends the ten new kinds to validateTradingRef: plain IDs, numbers, rule names and words of closed lists. The model setting's check moved to validateModel unchanged. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:39c118a32c41e7232a23f8070b847ccf1c5cdfa4dbaa78796663a1efa79c133e",
-  "codeHash": "sha256:df95e3d3a4bc0795e1f7b777b54a1a1be87989464805346463d7c31dda312a05",
-  "startLine": 348,
-  "endLine": 371,
-  "recordedAt": "2026-12-23T17:59:55.201Z"
+  "codeHash": "sha256:823f74b0a6578106d43bc4f07dc0c669eb73b0ad53aee33c51df2bd0fdf9edee",
+  "startLine": 345,
+  "endLine": 366,
+  "recordedAt": "2026-12-25T01:03:03.244Z"
 }

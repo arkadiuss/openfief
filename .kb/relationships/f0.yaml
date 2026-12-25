@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61fb308f887a
+  - type: covered_by
+    from: SYM-gateway-execution-app-asking-gateway-sending
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:26:06.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c9cb08b92ee
+  - type: implements
+    from: SYM-gateway-execution-app-asking-gateway-sending
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:26:06.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de0d934d2c4d

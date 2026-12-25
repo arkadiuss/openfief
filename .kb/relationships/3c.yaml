@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-229a86c16cf6
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-second
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:24:36.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed9bff7d5ec8
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-testnoordergoesoutwithoutitsentry
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:24:50.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaaccf59e88a

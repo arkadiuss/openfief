@@ -1084,3 +1084,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c90c34acb9d7
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingentry
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:20:14.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0eebb9522d8
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingentry
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:20:14.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-947fbe894d52
