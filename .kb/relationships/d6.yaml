@@ -1903,3 +1903,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35ff64ffcf9f
+  - type: covered_by
+    from: SYM-m1-execution-beforemarket-ofsales
+    to: TEST-core-fief-sales
+    created_at: 2026-12-25T09:47:47.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fd580623034
+  - type: implements
+    from: SYM-m1-execution-beforemarket-ofsales
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-25T09:47:47.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0178c2d18432

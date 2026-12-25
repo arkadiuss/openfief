@@ -1595,3 +1595,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-203b5261145b
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsales-test-testafiefsellswhatitholdsinoneorder
+    to: TEST-core-fief-sales
+    created_at: 2026-12-25T09:48:23.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-141caaefa327

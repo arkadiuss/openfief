@@ -16,7 +16,7 @@ import (
 const (
 	// RuleScopeSide allows only the sides of ParamSides.
 	RuleScopeSide RuleID = "scope.side"
-	// RuleScopeNotional allows an intent worth at most ParamMaxNotional at its limit.
+	// RuleScopeNotional allows a buy worth at most ParamMaxNotional at its limit.
 	RuleScopeNotional RuleID = "scope.max-notional"
 	// RuleScopeExpiry allows an intent only before ParamExpires.
 	RuleScopeExpiry RuleID = "scope.expiry"
@@ -27,18 +27,21 @@ const (
 const (
 	// ParamSides are the sides allowed, SideBuy and SideSell, separated by commas.
 	ParamSides = "sides"
-	// ParamMaxNotional is the most one intent is worth, a decimal amount above 0: a
-	// bound on each order, never on their total, which the lease bounds.
+	// ParamMaxNotional is the most one buy is worth, a decimal amount above 0: a bound on
+	// each order, never on their total, which the lease bounds.
 	ParamMaxNotional = "max_notional"
 	// ParamExpires is the first moment nothing is allowed any more, in RFC 3339.
 	ParamExpires = "expires"
 )
 
+// notionalVersion is the version of the rule on the notional: 2 since it is for buys alone.
+const notionalVersion = "2"
+
 // scopeRules returns the rules of a fief's scope.
 func scopeRules() []builtInRule {
 	return []builtInRule{
 		{RuleScopeSide, builtInVersion, scopeSide},
-		{RuleScopeNotional, builtInVersion, scopeNotional},
+		{RuleScopeNotional, notionalVersion, buysOnly(scopeNotional)},
 		{RuleScopeExpiry, builtInVersion, scopeExpiry},
 	}
 }
@@ -97,7 +100,7 @@ func ParamsOf(r *fiefs.RuleSet) map[RuleID]RuleParams {
 
 // PolicyVersion names a fief's policy: the version of its rule set and those of the
 // rules that read it, in the order they are checked, such as
-// "rule-set-3/rules-1.1.1.2.1.2.2.1.2". So it changes with the owner's parameters and with
+// "rule-set-3/rules-1.2.1.3.1.2.2.1.2". So it changes with the owner's parameters and with
 // what a release of OpenFief makes of them, and a decision that names it says both.
 func PolicyVersion(ruleSet int) string {
 	rules := append(scopeRules(), builtIn()...)
@@ -124,8 +127,8 @@ func scopeSide(params RuleParams) (verdict, error) {
 	return always(func(i *Intent, _ *RuleState) bool { return allowed[i.Side] }), nil
 }
 
-// scopeNotional allows an intent, a buy or a sale, whose quantity at its limit price is
-// worth at most the maximum. One in another currency is denied.
+// scopeNotional allows an intent whose quantity at its limit price is worth at most the
+// maximum. One in another currency is denied.
 func scopeNotional(params RuleParams) (verdict, error) {
 	if err := params.only(ParamMaxNotional, ParamCurrency); err != nil {
 		return nil, err

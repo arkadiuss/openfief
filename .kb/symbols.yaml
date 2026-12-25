@@ -329210,3 +329210,94 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-rules-guards
+  - id: SYM-m1-execution-rules-buysonly
+    title: buysOnly
+    status: active
+    sourceFile: internal/execution/rules.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T09:47:25.872Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-scope
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-beforemarket-ofsales
+    title: ofSales
+    status: active
+    sourceFile: internal/execution/beforemarket.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T09:47:37.766Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sales
+      - type: implements
+        target: REQ-execution-market-asked-last
+  - id: SYM-m1-execution-beforemarket-ofsales-evaluate
+    title: ofSales.Evaluate
+    status: active
+    sourceFile: internal/execution/beforemarket.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T09:47:55.264Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sales
+      - type: implements
+        target: REQ-execution-market-asked-last
+  - id: SYM-m1-cmd-core-fiefsales-test-testafiefsellswhatitholdsinoneorder
+    title: TestAFiefSellsWhatItHoldsInOneOrder
+    status: active
+    sourceFile: cmd/core/fiefsales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T09:48:13.510Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sales
+  - id: SYM-m1-cmd-core-fiefsales-test-testanapprovedsaleignoresashorterlist
+    title: TestAnApprovedSaleIgnoresAShorterList
+    status: active
+    sourceFile: cmd/core/fiefsales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T09:48:31.578Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sales
+  - id: SYM-m1-execution-scope-test-testthescopelimitswhatisbought
+    title: TestTheScopeLimitsWhatIsBought
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T09:48:50.171Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope
+  - id: SYM-m1-execution-scope-test-hasmarket
+    title: hasMarket
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T09:49:14.214Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope

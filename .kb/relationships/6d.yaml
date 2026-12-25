@@ -1847,3 +1847,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49b2a57247c3
+  - type: covered_by
+    from: SYM-m1-execution-rules-buysonly
+    to: TEST-execution-scope
+    created_at: 2026-12-25T09:46:51.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ef4bec42c83
+  - type: implements
+    from: SYM-m1-execution-rules-buysonly
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-25T09:46:51.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82a9dd66639b

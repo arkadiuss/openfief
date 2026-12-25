@@ -221,13 +221,13 @@ func (l *BudgetLedger) askMarket(ctx context.Context, b *rulebook) error {
 // rulebookToRoute reads what the intent i, about to be routed, is checked with once more.
 // The market data is asked for only when the rules that need none let i through: the owner
 // may have tightened them since. Without it nothing is routed, since those rules deny i
-// again.
+// again. What a sale may sell isn't among them: i holds its units already.
 func (l *BudgetLedger) rulebookToRoute(ctx context.Context, i *execution.Intent) (*rulebook, error) {
 	b, err := l.rulebook(ctx, i.Fief, i.Instrument)
 	if err != nil {
 		return nil, err
 	}
-	first := b.policy.BeforeMarket(execution.RuleRateLimit)
+	first := b.policy.BeforeMarket(execution.RuleRateLimit, execution.RuleNoLeverage)
 	d, err := first.Evaluate(i, &execution.RuleState{Now: b.at})
 	if err != nil {
 		return nil, fmt.Errorf("evaluating the rules: %w", err)

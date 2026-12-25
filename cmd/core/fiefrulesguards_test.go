@@ -102,18 +102,18 @@ func TestMarketIsAskedLast(t *testing.T) {
 	noErr(t, "the ISIN", err)
 	for id, tt := range map[string]struct {
 		change func(*execution.Request)
-		rule   execution.RuleID
+		rules  []execution.RuleID
 	}{
-		"another-instrument": {func(r *execution.Request) { r.Instrument = ledger.Instrument{ISIN: isin, Symbol: "TESTB"} }, execution.RuleAllowList},
-		"a-sale":             {func(r *execution.Request) { r.Side = execution.SideSell }, execution.RuleScopeSide},
-		"too-large":          {func(r *execution.Request) { r.Quantity = quantity(21) }, execution.RuleScopeNotional},
+		"another-instrument": {func(r *execution.Request) { r.Instrument = ledger.Instrument{ISIN: isin, Symbol: "TESTB"} }, []execution.RuleID{execution.RuleAllowList}},
+		"a-sale":             {func(r *execution.Request) { r.Side = execution.SideSell }, []execution.RuleID{execution.RuleScopeSide, execution.RuleNoLeverage}},
+		"too-large":          {func(r *execution.Request) { r.Quantity = quantity(21) }, []execution.RuleID{execution.RuleScopeNotional}},
 	} {
 		s := f.submission(t, "fief-1", id, execution.SideBuy, 1)
 		tt.change(&s.Request)
 		i, err := f.ledger.Submit(t.Context(), s)
 		noErr(t, "submitting", err)
-		if i.State != execution.StateRejected || !slices.Equal(i.Decision.Rules, []execution.RuleID{tt.rule}) {
-			t.Errorf("intent %s is %s by %v, want %s to reject it", id, i.State, i.Decision.Rules, tt.rule)
+		if i.State != execution.StateRejected || !slices.Equal(i.Decision.Rules, tt.rules) {
+			t.Errorf("intent %s is %s by %v, want %v to reject it", id, i.State, i.Decision.Rules, tt.rules)
 		}
 	}
 	if n := asked.Load(); n != 0 {
