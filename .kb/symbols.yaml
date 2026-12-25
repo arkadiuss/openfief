@@ -118179,7 +118179,8 @@ symbols:
     symbol_role: type-shape
     origin:
       kind: agent
-      recorded_at: 2026-10-31T18:41:13.465Z
+      recorded_at: 2026-12-25T17:00:14.996Z
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-attention-app-items
