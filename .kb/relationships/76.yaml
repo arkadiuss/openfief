@@ -1532,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6dbc14d450b1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testhanginglogstopsnowriter
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:02:18.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d07189d4ef72

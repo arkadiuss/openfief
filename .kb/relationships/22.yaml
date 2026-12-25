@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8617ff9b5315
+  - type: verified_by
+    from: SCEN-execution-lag-of-zero
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T17:00:45.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f322e98b226

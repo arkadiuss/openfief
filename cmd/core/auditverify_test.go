@@ -42,7 +42,7 @@ func auditWriterOver(t *testing.T, pool *pgxpool.Pool, log auditLog) *auditWrite
 	if err != nil {
 		t.Fatalf("the job queue: %v", err)
 	}
-	return newAuditWriter(log, jobs)
+	return newAuditWriter(log, jobs, quiet())
 }
 
 // startAuditWorkers starts a River client over pool that works the audit queue
@@ -68,7 +68,7 @@ func startAuditWorkers(t *testing.T, pool *pgxpool.Pool, log auditLog) func() {
 	}
 	ctx, cancel := context.WithCancel(t.Context())
 	var running sync.WaitGroup
-	running.Go(func() { writer.run(ctx, quiet()) })
+	running.Go(func() { writer.run(ctx) })
 	stop := sync.OnceFunc(func() {
 		cancel()
 		running.Wait()

@@ -30,6 +30,9 @@ const (
 	auditSweepEvery = 5 * time.Second
 	// auditRefusedAgain is how soon an entry the log refuses is tried again.
 	auditRefusedAgain = time.Minute
+	// auditWriteWithin is how long one batch may take. A connection that hangs or a table that
+	// stays locked would hold the writer for good otherwise, since only one writes at a time.
+	auditWriteWithin = 30 * time.Second
 )
 
 // auditLog is what the entries are written to: *identitypg.Store.
@@ -62,10 +65,18 @@ type auditWriter struct {
 	// when they are tried again. Both are read and changed in turn alone.
 	refused map[int64]error
 	forget  time.Time
+	// told are the refused entries whose reason was logged. A writer that starts tells them anew.
+	told map[int64]bool
+	// within is auditWriteWithin, and shorter in tests.
+	within time.Duration
+	logger *slog.Logger
 }
 
-func newAuditWriter(log auditLog, jobs waitingEntries) *auditWriter {
-	return &auditWriter{log: log, jobs: jobs, turn: make(chan struct{}, 1), refused: map[int64]error{}}
+func newAuditWriter(log auditLog, jobs waitingEntries, logger *slog.Logger) *auditWriter {
+	return &auditWriter{
+		log: log, jobs: jobs, turn: make(chan struct{}, 1), refused: map[int64]error{},
+		told: map[int64]bool{}, within: auditWriteWithin, logger: logger,
+	}
 }
 
 // drain writes every entry that waits, and fails with the reason when job's own isn't
@@ -82,6 +93,8 @@ func newAuditWriter(log auditLog, jobs waitingEntries) *auditWriter {
 // An entry the log refuses for what it says would be refused again: the others go past it.
 // It stays in the outbox, marked as refused so that the owner is told that it is no outage
 // (auditBacklog), counts as waiting for all who ask, and is tried again now and then.
+//
+// Each batch has auditWriteWithin. A longer one fails, and the next drain begins it again.
 func (w *auditWriter) drain(ctx context.Context, job int64) error {
 	select {
 	case w.turn <- struct{}{}:
@@ -93,17 +106,44 @@ func (w *auditWriter) drain(ctx context.Context, job int64) error {
 		w.refused, w.forget = map[int64]error{}, now.Add(auditRefusedAgain)
 	}
 	for {
-		waiting, err := w.jobs.WaitingJobs(ctx, auditEntryArgs{}.Kind(), slices.Collect(maps.Keys(w.refused)), auditBatch)
-		if err != nil {
-			return fmt.Errorf("reading the audit entries that wait: %w", err)
-		}
-		if len(waiting) == 0 {
+		if more, err := w.batch(ctx); err != nil {
+			return err
+		} else if !more {
 			return w.refused[job]
 		}
-		if err := w.write(ctx, waiting); err != nil {
-			return err
-		}
 	}
+}
+
+// batch writes the oldest entries that wait, and says whether there were any.
+func (w *auditWriter) batch(ctx context.Context) (bool, error) {
+	ctx, cancel := context.WithTimeout(ctx, w.within)
+	defer cancel()
+	waiting, err := w.jobs.WaitingJobs(ctx, auditEntryArgs{}.Kind(), slices.Collect(maps.Keys(w.refused)), auditBatch)
+	if err != nil {
+		return false, fmt.Errorf("reading the audit entries that wait: %w", err)
+	}
+	if len(waiting) == 0 {
+		return false, nil
+	}
+	return true, w.write(ctx, waiting)
+}
+
+// refuse keeps that the log refuses the entry of job for good, and logs why the first time,
+// as the attention item tells the owner: by the database's code and the name of the
+// constraint, or the rule of OpenFief's own, and nothing of the entry (GR-12).
+func (w *auditWriter) refuse(ctx context.Context, job int64, why error) {
+	w.refused[job] = why
+	if w.told[job] {
+		return
+	}
+	w.told[job] = true
+	attrs := []any{"job", job}
+	if pgErr, ok := errors.AsType[*pgconn.PgError](why); ok {
+		attrs = append(attrs, "sqlstate", pgErr.Code, "constraint", pgErr.ConstraintName)
+	} else {
+		attrs = append(attrs, "error", kernel.LogSafe(why, identity.ErrInvalidAuditEntry))
+	}
+	w.logger.ErrorContext(ctx, "the audit log refuses an entry for what it says", attrs...)
 }
 
 // write writes the entries of jobs and finishes the jobs: all in one transaction, or, when
@@ -114,7 +154,8 @@ func (w *auditWriter) write(ctx context.Context, jobs []valuationpg.WaitingJob) 
 	for i := range jobs {
 		e, err := waitingEntry(&jobs[i])
 		if err != nil {
-			w.refused[jobs[i].ID], refused = err, append(refused, jobs[i].ID)
+			w.refuse(ctx, jobs[i].ID, err)
+			refused = append(refused, jobs[i].ID)
 			continue
 		}
 		entries, ids = append(entries, identitypg.OutboxEntry{Job: jobs[i].ID, Entry: e}), append(ids, jobs[i].ID)
@@ -131,10 +172,12 @@ func (w *auditWriter) write(ctx context.Context, jobs []valuationpg.WaitingJob) 
 			if !refusedForGood(err) {
 				return errors.Join(err, w.finish(ctx, written, refused))
 			}
-			w.refused[e.Job], refused = err, append(refused, e.Job)
+			w.refuse(ctx, e.Job, err)
+			refused = append(refused, e.Job)
 			continue
 		}
 		written = append(written, e.Job)
+		delete(w.told, e.Job)
 	}
 	return w.finish(ctx, written, refused)
 }
@@ -178,14 +221,14 @@ func refusedForGood(err error) bool {
 
 // run drains the outbox at once and then every auditSweepEvery until ctx ends. It logs a
 // failure once, and again only after a drain that worked: River logs each job's.
-func (w *auditWriter) run(ctx context.Context, log *slog.Logger) {
+func (w *auditWriter) run(ctx context.Context) {
 	tick := time.NewTicker(auditSweepEvery)
 	defer tick.Stop()
 	failing := false
 	for {
 		err := w.drain(ctx, 0)
 		if err != nil && !failing && ctx.Err() == nil {
-			log.ErrorContext(ctx, "audit entries wait to be written", "error",
+			w.logger.ErrorContext(ctx, "audit entries wait to be written", "error",
 				kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, identity.ErrInvalidAuditEntry))
 		}
 		failing = err != nil

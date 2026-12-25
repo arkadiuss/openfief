@@ -294,7 +294,7 @@ func newRevaluation(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *serveCon
 	}
 	// The audit entries the changes enqueued are written to the log by a
 	// worker on this client too (D-211), and by the writer's own run.
-	audit := newAuditWriter(identitypg.New(pool), vstore)
+	audit := newAuditWriter(identitypg.New(pool), vstore, log)
 	all := append([]valuationpg.Job{job, auditJob(audit), expiries}, demoPricesJobs(pool, vstore, cfg, now, log)...)
 	client, err := revaluationClient(pool, vstore, cfg, attn, now, log, all...)
 	if err != nil {

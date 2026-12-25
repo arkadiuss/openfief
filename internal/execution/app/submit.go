@@ -39,7 +39,8 @@ type Submission struct {
 // with the rule that said so in its Decision.
 //
 // An intent that can't be judged is an error and leaves no trace: one that is
-// malformed or whose ID is taken, one of a fief that isn't active or is in
+// malformed or whose ID is taken, one for an instrument by a symbol that isn't its own
+// (execution.Request.CheckInstrument), one of a fief that isn't active or is in
 // draft_only mode, or one whose rules, market data or fees can't be read, or whose
 // account wasn't reconciled lately, or while the audit log can take no entry, with
 // ErrUnavailable (D-248), as is one whose rules changed or whose market data grew old
@@ -197,6 +198,8 @@ type judge struct {
 
 	submission *Submission
 	fees       fiefs.FeeSchedule
+	// symbols are those OpenFief knows for the instrument's ISIN.
+	symbols []string
 }
 
 // judge reads what the intent of s is checked against.
@@ -209,7 +212,11 @@ func (l *BudgetLedger) judge(ctx context.Context, s *Submission) (*judge, error)
 	if err != nil {
 		return nil, fmt.Errorf("%w: reading the fees: %w", ErrUnavailable, err)
 	}
-	return &judge{rulebook: book, submission: s, fees: fees}, nil
+	symbols, err := l.sources.Symbols(ctx, s.Request.Instrument.ISIN)
+	if err != nil {
+		return nil, fmt.Errorf("%w: reading the instrument's symbols: %w", ErrUnavailable, err)
+	}
+	return &judge{rulebook: book, submission: s, fees: fees, symbols: symbols}, nil
 }
 
 // lasting returns fiefs.ErrDraftOnly in place of why the fief's intent can't be judged now
@@ -335,6 +342,9 @@ func (l *BudgetLedger) rule(ctx context.Context, j *judge, rec *fiefsapp.Record)
 func (j *judge) rule(state *execution.RuleState) (ruling, error) {
 	i, err := execution.Submit(&j.submission.Request, state.Fief)
 	if err != nil {
+		return ruling{}, fmt.Errorf("the intent: %w", err)
+	}
+	if err = j.submission.Request.CheckInstrument(j.symbols, state.Fief); err != nil {
 		return ruling{}, fmt.Errorf("the intent: %w", err)
 	}
 	d, err := j.policy.Evaluate(&i, state)

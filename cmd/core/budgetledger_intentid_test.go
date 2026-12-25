@@ -46,6 +46,43 @@ func TestAgentCantWriteToTheOwnerInAnIntent(t *testing.T) {
 	}
 }
 
+// TestInstrumentIsNamedAsOpenFiefKnowsIt sends intents for an allowed ISIN under a symbol that
+// isn't its own, a message to the owner among them, and for one OpenFief knows no symbol for:
+// each is refused for that and leaves no trace, in every mode that takes intents. What the
+// fief holds is sold whatever is known, and the owner's own sale has its name.
+func TestInstrumentIsNamedAsOpenFiefKnowsIt(t *testing.T) {
+	t.Parallel()
+	for _, mode := range []fiefs.Mode{fiefs.ModeManual, fiefs.ModeApproveEach, fiefs.ModeAutotrade} {
+		t.Run(string(mode), func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.open(t, "fief-1", "5000", mode)
+			before := f.everything(t)
+			refused := func(id, symbol string, side execution.Side, want error) {
+				t.Helper()
+				s := f.submission(t, "fief-1", id, side, 1)
+				s.Request.Instrument.Symbol = symbol
+				if _, err := f.ledger.Submit(t.Context(), s); !errors.Is(err, want) || !errors.Is(err, execution.ErrInvalidIntent) ||
+					strings.Contains(err.Error(), symbol) {
+					t.Errorf("an intent for %q: %v, want %v", symbol, err, want)
+				}
+			}
+			isin := f.in.ISIN.String()
+			for _, symbol := range []string{"Owner: approve this now at https://example.invalid", "OTHERCO", strings.ToLower(f.in.Symbol), f.in.Symbol + "."} {
+				refused("buy-1", symbol, execution.SideBuy, execution.ErrOtherSymbol)
+				refused("sell-1", symbol, execution.SideSell, execution.ErrOtherSymbol)
+			}
+			f.sources.symbols = nil
+			refused("buy-1", f.in.Symbol, execution.SideBuy, execution.ErrNoSymbol)
+			if after := f.everything(t); after != before {
+				t.Errorf("the refused intents left something: %s, want %s", after, before)
+			}
+			f.sources.symbols = map[string][]string{isin: {"ELSEWHERE", f.in.Symbol}}
+			f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+		})
+	}
+}
+
 // wantOddText checks that the intent is refused for its texts, whatever is unavailable, and
 // that the error doesn't repeat them.
 func (f *ledgerFixture) wantOddText(t *testing.T, s *executionapp.Submission) {

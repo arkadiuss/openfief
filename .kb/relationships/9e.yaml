@@ -1511,3 +1511,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5155007e3d57
+  - type: verified_by
+    from: SCEN-execution-instrument-named-as-known
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T17:00:21.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29fac43dc50d
+  - type: verified_by
+    from: SCEN-execution-instrument-named-as-known
+    to: TEST-execution-intent
+    created_at: 2026-12-25T17:00:21.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40480ff6c6e6
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaysettings-gatewayparams-fit
+    to: REQ-execution-lag-of-zero
+    created_at: 2026-12-25T17:04:15.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f59019fba20

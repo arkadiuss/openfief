@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e88823797e87
+  - type: specified_by
+    from: REQ-identity-audit-refused-entry-logged
+    to: SCEN-identity-audit-refused-entry-logged
+    created_at: 2026-12-25T17:00:37.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-050c56925d29

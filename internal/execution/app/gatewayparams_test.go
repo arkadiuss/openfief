@@ -65,7 +65,11 @@ func TestGatewayParamsFitTogether(t *testing.T) {
 				"the allowance for a fill in flight (OPENFIEF_GATEWAY_IN_FLIGHT) is 5m0s, which is less than the call timeout (OPENFIEF_GATEWAY_CALL_TIMEOUT) of 10s and the wait before an unanswered order is looked up (OPENFIEF_GATEWAY_SETTLE) of 10m0s and the lag of the broker's lists of 1m0s: 11m10s is used",
 			},
 		},
-		"no lag": {
+		"never behind": {
+			change: func(p *app.GatewayParams) { p.Lag = 0 },
+			used:   func(p *app.GatewayParams) { p.Lag = time.Second },
+		},
+		"behind by less than nothing": {
 			change: func(p *app.GatewayParams) { p.Lag = -time.Second },
 			used:   func(p *app.GatewayParams) { p.Lag = time.Second },
 			says:   []string{"the lag of the broker's lists is -1s, and may be from 1s to 1h0m0s: 1s is used"},

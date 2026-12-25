@@ -90,10 +90,14 @@ type bound struct {
 // gateway from running, since the orders open at the broker still have to be cancelled and
 // booked: it takes and sends nothing new instead (Freshness). Where one of the owner's
 // durations conflicts with the install's, the owner's gives way. The settings refuse what
-// Fit has to change (D-286).
+// Fit has to change (D-286). A lag of 0 is read as the least one, and conflicts with nothing.
 func (p GatewayParams) Fit() (GatewayParams, []Conflict) {
 	late := []Setting{SettingCallTimeout, SettingSettle, SettingLag}
 	used := map[Setting]time.Duration{}
+	if p.Lag == 0 {
+		// A connection whose broker's lists are never behind says so, which is no mistake.
+		p.Lag = minLag
+	}
 	var out []Conflict
 	// Each comes after those it depends on. The most those can be is below its own most.
 	for _, b := range []bound{

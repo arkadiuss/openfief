@@ -1525,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-de0d934d2c4d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-hanginglog-appendauditbatch
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:02:03.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58322fb94b7a
