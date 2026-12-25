@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7082b2f9ca0a
+  - type: covered_by
+    from: SYM-approval-tools-archtest-approvals-aboutfiefs
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-25T12:11:53.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d2ddfac7581
+  - type: implements
+    from: SYM-approval-tools-archtest-approvals-aboutfiefs
+    to: REQ-tooling-archtest-fief-approvals-taken
+    created_at: 2026-12-25T12:11:53.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab30f0dc77a1

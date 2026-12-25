@@ -331576,3 +331576,415 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-fief-reapproval
+  - id: SYM-approval-fiefs-app-askingkills-clearedkill
+    title: ClearedKill
+    status: active
+    sourceFile: internal/fiefs/app/askingkills.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:05:50.933Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-fiefs-app-askingkills-clearedkill-same
+    title: ClearedKill.Same
+    status: active
+    sourceFile: internal/fiefs/app/askingkills.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:06:13.178Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-fiefs-app-askingkills-killclearer
+    title: KillClearer
+    status: active
+    sourceFile: internal/fiefs/app/askingkills.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:06:35.094Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-fiefs-app-askingkills-asking-askkillclear
+    title: Asking.AskKillClear
+    status: active
+    sourceFile: internal/fiefs/app/askingkills.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:06:58.440Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-fiefs-app-askingkills-asking-takekillclear
+    title: Asking.TakeKillClear
+    status: active
+    sourceFile: internal/fiefs/app/askingkills.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:07:21.612Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-fiefs-app-askingkills-asking-killclear
+    title: Asking.killClear
+    status: active
+    sourceFile: internal/fiefs/app/askingkills.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:07:42.351Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-fiefapprovals-requestkillclear
+    title: fiefApprovals.RequestKillClear
+    status: active
+    sourceFile: cmd/core/killapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:08:03.361Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-killclearformat
+    title: killClearFormat
+    status: active
+    sourceFile: cmd/core/killapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:08:24.603Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-signedkillclear
+    title: signedKillClear
+    status: active
+    sourceFile: cmd/core/killapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:08:44.425Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-killclearof
+    title: killClearOf
+    status: active
+    sourceFile: cmd/core/killapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:09:04.941Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-fiefledger-clearkill
+    title: fiefLedger.ClearKill
+    status: active
+    sourceFile: cmd/core/killapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:09:25.634Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-kill-clear-approval
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-views-app-answer-approvals-kill-killclear
+    title: KillClear
+    status: active
+    sourceFile: internal/views/app/answer/approvals/kill.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:09:47.082Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-kill-clear-format
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-views-app-answer-approvals-kill-killclear-check
+    title: KillClear.check
+    status: active
+    sourceFile: internal/views/app/answer/approvals/kill.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:10:09.994Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-kill-clear-format
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-views-app-answer-approvals-kill-writemoment
+    title: WriteMoment
+    status: active
+    sourceFile: internal/views/app/answer/approvals/kill.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:10:28.776Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-kill-clear-format
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-views-app-answer-approvals-kill-readmoment
+    title: ReadMoment
+    status: active
+    sourceFile: internal/views/app/answer/approvals/kill.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:10:44.209Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-kill-clear-format
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-views-ui-killapproval-killclearwords
+    title: killClearWords
+    status: active
+    sourceFile: internal/views/ui/killapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:11:06.903Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-kill-clear
+      - type: implements
+        target: REQ-fiefs-kill-clear-approval
+  - id: SYM-approval-tools-archtest-approvals-fiefapprovalstaken
+    title: FiefApprovalsTaken
+    status: active
+    sourceFile: tools/archtest/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:11:21.439Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-fief-approvals-taken
+  - id: SYM-approval-tools-archtest-approvals-aboutfiefs
+    title: aboutFiefs
+    status: active
+    sourceFile: tools/archtest/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:11:42.557Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-fief-approvals-taken
+  - id: SYM-approval-tools-archtest-approvals-namesuse
+    title: namesUse
+    status: active
+    sourceFile: tools/archtest/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:12:01.593Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-fief-approvals-taken
+  - id: SYM-approval-cmd-core-killapproval-test-fiefapprovalworld-kills
+    title: fiefApprovalWorld.kills
+    status: active
+    sourceFile: cmd/core/killapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:12:15.838Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-test-fiefapprovalworld-asksclear
+    title: fiefApprovalWorld.asksClear
+    status: active
+    sourceFile: cmd/core/killapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:12:33.157Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-test-testownerclearsakill
+    title: TestOwnerClearsAKill
+    status: active
+    sourceFile: cmd/core/killapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:12:56.678Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-test-fiefapprovalworld-wantcleared
+    title: fiefApprovalWorld.wantCleared
+    status: active
+    sourceFile: cmd/core/killapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:13:12.643Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-test-testlaterkilloutlivestheclear
+    title: TestLaterKillOutlivesTheClear
+    status: active
+    sourceFile: cmd/core/killapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:13:28.262Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-test-testonlyastandingkillisaskedtoclear
+    title: TestOnlyAStandingKillIsAskedToClear
+    status: active
+    sourceFile: cmd/core/killapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:13:41.169Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kill-clear-approval
+  - id: SYM-approval-cmd-core-killapproval-test-testkillclearlosesnothing
+    title: TestKillClearLosesNothing
+    status: active
+    sourceFile: cmd/core/killapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:13:55.687Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-kill-clear-approval
+  - id: SYM-approval-views-app-answer-approvals-kill-test-killclear
+    title: killClear
+    status: active
+    sourceFile: internal/views/app/answer/approvals/kill_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:14:11.536Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-kill-clear-format
+  - id: SYM-approval-views-app-answer-approvals-kill-test-testkillclearstays
+    title: TestKillClearStays
+    status: active
+    sourceFile: internal/views/app/answer/approvals/kill_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:14:26.280Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-kill-clear-format
+  - id: SYM-approval-views-app-answer-approvals-kill-test-testkillclearnamesonekill
+    title: TestKillClearNamesOneKill
+    status: active
+    sourceFile: internal/views/app/answer/approvals/kill_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:14:41.843Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-kill-clear-format
+  - id: SYM-approval-views-ui-killapproval-test-killwords
+    title: killWords
+    status: active
+    sourceFile: internal/views/ui/killapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:14:58.070Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-kill-clear
+  - id: SYM-approval-views-ui-killapproval-test-testkillclearsaysallthatissigned
+    title: TestKillClearSaysAllThatIsSigned
+    status: active
+    sourceFile: internal/views/ui/killapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:15:20.267Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-kill-clear
+  - id: SYM-approval-views-ui-killapproval-test-testkillclearisreadforitsrequestalone
+    title: TestKillClearIsReadForItsRequestAlone
+    status: active
+    sourceFile: internal/views/ui/killapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to join the approvals to the fiefs, 2026-12-25
+      recorded_at: 2026-12-25T12:15:39.168Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-kill-clear

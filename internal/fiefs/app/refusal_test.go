@@ -20,6 +20,8 @@ func TestRefusalOf(t *testing.T) {
 		ok   bool
 	}{
 		{app.ErrKilled, app.Refusal{Rule: "kill"}, true},
+		{app.ErrKillUnfinished, app.Refusal{Rule: "kill", Reason: "unfinished"}, true},
+		{app.ErrKillChanged, app.Refusal{Rule: "changed_since"}, true},
 		{fmt.Errorf("taking it: %w", app.ErrSleeveCash), app.Refusal{Rule: "sleeve_cash"}, true},
 		{app.ErrSleeveBusy, app.Refusal{Rule: "sleeve_cash", Reason: "busy"}, true},
 		{fiefs.ErrAboveCeiling, app.Refusal{Rule: "lease_ceiling"}, true},

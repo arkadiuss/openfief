@@ -65,7 +65,7 @@ func (f *fiefApprovals) HoldSigner(ctx context.Context, by fiefs.Approval) error
 	return err //nolint:wrapcheck // the approvals say what failed
 }
 
-// kinds returns the kinds of approval of a fief. identity.approvals calls their takers
+// kinds returns the kinds of approval of a fief, and the one that clears a kill. identity.approvals calls their takers
 // in the approval's transaction, which the caller joins to the core's pool
 // (identitypg.JoinedKinds).
 //
@@ -99,6 +99,9 @@ func (f *fiefApprovals) kinds() identityapp.ApprovalKinds {
 		approvals.KindReapproval: rules(approvals.MaxListing, func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 			return takeFief(ctx, r, approve, reapprovalFormat(), f.asking.TakeReapproval)
 		}),
+		approvals.KindKillClear: rules(approvals.MaxContent, func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+			return takeFief(ctx, r, approve, killClearFormat(), f.asking.TakeKillClear)
+		}),
 	}
 }
 
@@ -131,33 +134,34 @@ func (t takerFunc) TakeApproval(ctx context.Context, r *identity.ApprovalRequest
 	return identity.ApprovalVerdict{Outcome: identity.ApprovalNotTaken, Rule: rule.Rule, Reason: rule.Reason}, nil
 }
 
-// fiefFormat is a kind of approval of a fief whose content the fiefs hold as an F and the
-// owner signs as a C.
+// fiefFormat is a kind of approval of a fief, or of the clearing of a kill, whose content the
+// fiefs hold as an F and the owner signs as a C.
 type fiefFormat[F any, C approvals.Content] struct {
 	kind, format string
-	fief         func(*F) fiefs.ID
-	to           func(*F) C
-	from         func(*C) (*F, error)
+	// subject is the ID of what the approval is about.
+	subject func(*F) string
+	to      func(*F) C
+	from    func(*C) (*F, error)
 }
 
 func newFiefFormat() fiefFormat[fiefsapp.NewFief, approvals.NewFief] {
 	return fiefFormat[fiefsapp.NewFief, approvals.NewFief]{
 		kind: approvals.KindNewFief, format: approvals.FormatNewFief,
-		fief: func(f *fiefsapp.NewFief) fiefs.ID { return f.Fief }, to: signedNewFief, from: newFiefOf,
+		subject: func(f *fiefsapp.NewFief) string { return string(f.Fief) }, to: signedNewFief, from: newFiefOf,
 	}
 }
 
 func leaseChangeFormat() fiefFormat[fiefsapp.LeaseChange, approvals.LeaseChange] {
 	return fiefFormat[fiefsapp.LeaseChange, approvals.LeaseChange]{
 		kind: approvals.KindLeaseChange, format: approvals.FormatLeaseChange,
-		fief: func(c *fiefsapp.LeaseChange) fiefs.ID { return c.Fief }, to: signedLeaseChange, from: leaseChangeOf,
+		subject: func(c *fiefsapp.LeaseChange) string { return string(c.Fief) }, to: signedLeaseChange, from: leaseChangeOf,
 	}
 }
 
 func modeChangeFormat() fiefFormat[fiefsapp.ModeChange, approvals.ModeChange] {
 	return fiefFormat[fiefsapp.ModeChange, approvals.ModeChange]{
 		kind: approvals.KindModeChange, format: approvals.FormatModeChange,
-		fief: func(c *fiefsapp.ModeChange) fiefs.ID { return c.Fief }, to: signedModeChange, from: modeChangeOf,
+		subject: func(c *fiefsapp.ModeChange) string { return string(c.Fief) }, to: signedModeChange, from: modeChangeOf,
 	}
 }
 
@@ -168,7 +172,7 @@ func (f *fiefFormat[F, C]) item(c *F) (*identity.ApprovalItem, error) {
 		return nil, fmt.Errorf("writing the content of an approval: %w", err)
 	}
 	return &identity.ApprovalItem{
-		Kind: identity.ApprovalKind(f.kind), Subject: string(f.fief(c)),
+		Kind: identity.ApprovalKind(f.kind), Subject: f.subject(c),
 		Content: identity.ApprovalContent{Format: f.format, Bytes: content},
 	}, nil
 }

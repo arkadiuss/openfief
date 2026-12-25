@@ -231,6 +231,30 @@ func (s Store) ID(id string) { s.log.Info("booked", "transaction", id) }
 			"internal/ledger/postgres Store.Raw logs an error",
 			"internal/ledger/postgres Store.Text logs money",
 		}},
+		{"approvals of a fief: none is used before the fief is held", archtest.FiefApprovalsTaken, `
+-- internal/identity/app/a.go --
+package app
+type Approvals struct{}
+func (*Approvals) Use(change func()) { change() }
+func (*Approvals) Void() {}
+-- internal/fiefs/f.go --
+package fiefs
+type ID string
+-- cmd/core/fief.go --
+package main
+import (
+	"example.com/fix/internal/fiefs"
+	"example.com/fix/internal/identity/app"
+)
+func calls(a *app.Approvals, _ fiefs.ID) { a.Use(func() {}) }
+func passes(a *app.Approvals) func(func()) { return a.Use }
+func voids(a *app.Approvals) { a.Void() }
+-- cmd/core/other.go --
+package main
+import "example.com/fix/internal/identity/app"
+func uses(a *app.Approvals) { a.Use(func() {}) }
+func main() {}
+`, []string{"cmd/core calls", "cmd/core passes"}},
 		{"stable tests: no sleeps, no skips", archtest.StableTests, `
 -- internal/ledger/l_test.go --
 package ledger

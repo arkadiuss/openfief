@@ -25,7 +25,7 @@ func (f *fiefApprovals) RequestRuleChange(ctx context.Context, owner fiefsapp.Ow
 func ruleChangeFormat() fiefFormat[fiefsapp.RuleChange, approvals.RuleChange] {
 	return fiefFormat[fiefsapp.RuleChange, approvals.RuleChange]{
 		kind: approvals.KindRuleChange, format: approvals.FormatRuleChange,
-		fief: func(c *fiefsapp.RuleChange) fiefs.ID { return c.Fief }, to: signedLooserRules, from: looserRulesOf,
+		subject: func(c *fiefsapp.RuleChange) string { return string(c.Fief) }, to: signedLooserRules, from: looserRulesOf,
 	}
 }
 

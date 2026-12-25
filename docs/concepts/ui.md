@@ -263,7 +263,7 @@ The UI is also an app the owner can install, a progressive web app:
 
 ### Approvals
 
-The owner approves some changes with their passkey, each over its exact content (D-244, [Identity](identity.md#approvals)). The pages are built, and so are the words for a new fief, a lease change, a more autonomous mode, looser rules and a suspended fief that becomes active again (`FiefApprovalViews`, [Fiefs](fiefs.md)). The core serves no kind of approval yet and the UI plugin registers no views, so nobody sees them.
+The owner approves some changes with their passkey, each over its exact content (D-244, [Identity](identity.md#approvals)). The pages are built, and so are the words for a new fief, a lease change, a more autonomous mode, looser rules, a suspended fief that becomes active again and a kill that is cleared (`FiefApprovalViews`, [Fiefs](fiefs.md)). The core serves no kind of approval yet and the UI plugin registers no views, so nobody sees them.
 
 **They are part of the Inbox**, since what needs the owner gathers there and the UI has four places (D-192). A request that waits counts in the Inbox's pill with the open items, and the Inbox and the overview say so and link to it. The overview's sentence of status counts it too, and says *or more* beyond the 200 requests the UI counts. While the core can't count the requests, that sentence says *No check needs you* and not *Nothing needs you*.
 

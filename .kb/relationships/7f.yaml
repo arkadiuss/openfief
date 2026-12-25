@@ -1231,3 +1231,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b070e036d67e
+  - type: covered_by
+    from: SYM-approval-cmd-core-killapproval-killclearof
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:09:15.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa73e0c32c57
+  - type: implements
+    from: SYM-approval-cmd-core-killapproval-killclearof
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:09:15.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67f7c7838dc1

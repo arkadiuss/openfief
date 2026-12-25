@@ -124,6 +124,8 @@ type Requests interface {
 	RequestModeChange(ctx context.Context, owner OwnerSessionID, c *ModeChange) (RequestID, error)
 	RequestReapproval(ctx context.Context, owner OwnerSessionID, r *Reapproval) (RequestID, error)
 	RequestRuleChange(ctx context.Context, owner OwnerSessionID, c *RuleChange) (RequestID, error)
+	// RequestKillClear is for no fief, but for one kill, so it replaces none of another.
+	RequestKillClear(ctx context.Context, owner OwnerSessionID, c *ClearedKill) (RequestID, error)
 }
 
 // ThesisVersions reads the versions of theses, which the thesis context keeps.
@@ -134,11 +136,12 @@ type ThesisVersions interface {
 	ThesisVersion(ctx context.Context, id string, number int) (fiefs.ThesisVersion, error)
 }
 
-// Ledger makes the changes that touch a fief's intents as well, which the execution
-// context does.
+// Ledger makes the changes that touch a fief's intents as well, or that end a kill, which
+// the execution context does.
 type Ledger interface {
 	ModeChanger
 	Reactivator
+	KillClearer
 }
 
 // ModeChanger changes a fief's mode with what that does to its intents, which the

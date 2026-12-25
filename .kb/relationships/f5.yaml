@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d17183da71a
+  - type: covered_by
+    from: SYM-approval-fiefs-app-askingkills-asking-askkillclear
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:07:10.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-813c86528c0b
+  - type: implements
+    from: SYM-approval-fiefs-app-askingkills-asking-askkillclear
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:07:11.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0f7f1969815

@@ -519,6 +519,10 @@ func notTakenWords(why *identityv1.ApprovalNotTaken) string {
 		return "Not approved: the fief has orders that wait for your decision. Decide on each of those first, and then approve this request again. " +
 			"Nothing was done and your signature was dropped."
 	}
+	if why.GetRule() == "kill" && why.GetReason() == "unfinished" {
+		return "Not approved: the kill hasn't stopped every fief it reaches yet. It goes on by itself, so approve this request again a little later. " +
+			"Nothing was done and your signature was dropped."
+	}
 	return "Not approved: the rule “" + why.GetRule() + "” can't be checked now (“" + why.GetReason() +
 		"”). Nothing was done and your signature was dropped. The request still waits, so you can try again later."
 }

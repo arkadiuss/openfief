@@ -43,8 +43,8 @@ const rehearsal fiefs.Approval = "rehearsal"
 
 // Asking is how the owner asks for the changes of a fief that need their approval, a
 // new fief, a lease change, a move to a more autonomous mode, a looser rule set (D-244) and
-// making a suspended fief active again (D-270), and how the approval, once they give it, changes
-// the fief.
+// making a suspended fief active again (D-270), and to clear a kill (D-275), and how the
+// approval, once they give it, makes the change.
 //
 // Only the owner asks: each needs the ID of the session they act in, and nothing an agent
 // reaches may call these. Nothing here can tell whose session an ID is, so the caller has

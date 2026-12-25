@@ -1406,3 +1406,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3e7219718b1
+  - type: covered_by
+    from: SYM-approval-fiefs-app-askingkills-asking-killclear
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:07:52.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59068793eb47
+  - type: implements
+    from: SYM-approval-fiefs-app-askingkills-asking-killclear
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:07:52.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f521166ac1
+  - type: covered_by
+    from: SYM-approval-tools-archtest-approvals-namesuse
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-25T12:12:08.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-252dbc69daa6
+  - type: implements
+    from: SYM-approval-tools-archtest-approvals-namesuse
+    to: REQ-tooling-archtest-fief-approvals-taken
+    created_at: 2026-12-25T12:12:08.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32f44e13cca1

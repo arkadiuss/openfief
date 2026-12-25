@@ -40,7 +40,7 @@ func tooLong(err, why error) error {
 func reapprovalFormat() fiefFormat[fiefsapp.Reapproval, approvals.Reapproval] {
 	return fiefFormat[fiefsapp.Reapproval, approvals.Reapproval]{
 		kind: approvals.KindReapproval, format: approvals.FormatReapproval,
-		fief: func(r *fiefsapp.Reapproval) fiefs.ID { return r.Fief }, to: signedReapproval, from: reapprovalOf,
+		subject: func(r *fiefsapp.Reapproval) string { return string(r.Fief) }, to: signedReapproval, from: reapprovalOf,
 	}
 }
 

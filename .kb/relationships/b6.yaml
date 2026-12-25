@@ -1406,3 +1406,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9358bf4854d
+  - type: specified_by
+    from: REQ-tooling-archtest-fief-approvals-taken
+    to: SCEN-tooling-fief-approvals-taken
+    created_at: 2026-12-25T12:05:28.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92474963c164

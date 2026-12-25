@@ -18,6 +18,7 @@ type Refusal struct {
 // The rules that more than one failure names, and the reason of several.
 const (
 	ruleFiefState         = "fief_state"
+	ruleKill              = "kill"
 	ruleFiefValue         = "fief_value"
 	ruleChangedSince      = "changed_since"
 	ruleSleeveCash        = "sleeve_cash"
@@ -47,8 +48,11 @@ func refusals() []refused {
 		{fiefs.ErrUnknownConnection, Refusal{Rule: ruleAccountConnection, Reason: "unknown"}},
 		// The owner can clear it: they decide on each intent that waits.
 		{ErrIntentsWait, Refusal{Rule: "waiting_intents", Reason: "undecided"}},
+		// The gateway goes on with the kill by itself.
+		{ErrKillUnfinished, Refusal{Rule: ruleKill, Reason: "unfinished"}},
 		// Denied: the owner has to ask anew.
-		{ErrKilled, Refusal{Rule: "kill"}},
+		{ErrKilled, Refusal{Rule: ruleKill}},
+		{ErrKillChanged, Refusal{Rule: ruleChangedSince}},
 		{ErrAskedOtherwise, Refusal{Rule: ruleChangedSince}},
 		{ErrNoApprovalNeeded, Refusal{Rule: ruleChangedSince}},
 		{ErrRulesChanged, Refusal{Rule: ruleChangedSince}},

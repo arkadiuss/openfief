@@ -1574,3 +1574,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58da0b4345e3
+  - type: executable_for
+    from: SYM-approval-cmd-core-killapproval-test-testlaterkilloutlivestheclear
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:13:34.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d59663e0075

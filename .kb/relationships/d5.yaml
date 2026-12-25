@@ -1259,3 +1259,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-acefa98830c3
+  - type: verified_by
+    from: SCEN-fiefs-kill-clear-approval
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:05:07.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad40721cfcc4
+  - type: verified_by
+    from: SCEN-fiefs-kill-clear-approval
+    to: TEST-approval-kill-clear-format
+    created_at: 2026-12-25T12:05:07.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c377a59b73ad
+  - type: verified_by
+    from: SCEN-fiefs-kill-clear-approval
+    to: TEST-ui-kill-clear
+    created_at: 2026-12-25T12:05:07.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cb3f503c1a5

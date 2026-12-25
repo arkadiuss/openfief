@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23f7f1d9f983
+  - type: executable_for
+    from: SYM-approval-views-ui-killapproval-test-testkillclearsaysallthatissigned
+    to: TEST-ui-kill-clear
+    created_at: 2026-12-25T12:15:29.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe861abe6ee0
