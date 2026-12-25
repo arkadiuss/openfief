@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/app/scheduler.go",
   "symbol": "Scheduler.told",
   "verdict": "keeps",
-  "note": "Keeps: who gets the list is unchanged; the plan also notes whom the watermark belongs to. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the list still goes only to a connector whose declared and approved marketData is true; the plan's watermark origin is now empty while no version runs. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:7bda23181349bce041748fc5ecdf57c6183b0d47a8cf2f1eee14e6a060105557",
-  "codeHash": "sha256:eb11ba9bd4eeac51ff51c4c13b0f0b227a9ba61c8e004a98a3534d73b9370136",
-  "startLine": 410,
-  "endLine": 426,
-  "recordedAt": "2026-12-25T22:17:53.327Z"
+  "codeHash": "sha256:c00117dfbf7aba9ceabab117774cc2405bb31a708b4b0402ad03b564b4c299f1",
+  "startLine": 415,
+  "endLine": 433,
+  "recordedAt": "2026-12-25T23:13:09.923Z"
 }

@@ -345971,3 +345971,79 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-rules-guards
+  - id: SYM-fq-eodhd-stopof
+    title: stopOf
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's second review of the fiefs' prices, findings Q-1 to Q-5, 2026-12-25
+      recorded_at: 2026-12-25T23:08:24.006Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-later-answers
+  - id: SYM-fq-eodhd-syncrun-over
+    title: syncRun.over
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's second review of the fiefs' prices, findings Q-1 to Q-5, 2026-12-25
+      recorded_at: 2026-12-25T23:08:33.057Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+      - type: implements
+        target: REQ-plugins-eodhd-later-answers
+  - id: SYM-fq-eodhd-syncrun-ends
+    title: syncRun.ends
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's second review of the fiefs' prices, findings Q-1 to Q-5, 2026-12-25
+      recorded_at: 2026-12-25T23:08:42.121Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+      - type: implements
+        target: REQ-plugins-eodhd-later-answers
+  - id: SYM-fq-test-eodhd-testslowanswersleavetimefortheimport
+    title: TestSlowAnswersLeaveTimeForTheImport
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's second review of the fiefs' prices, findings Q-1 to Q-5, 2026-12-25
+      recorded_at: 2026-12-25T23:08:51.287Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testasyncovermidnightleavesthenewday
+    title: TestASyncOverMidnightLeavesTheNewDay
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's second review of the fiefs' prices, findings Q-1 to Q-5, 2026-12-25
+      recorded_at: 2026-12-25T23:09:00.822Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testholdingscomefirstformonths
+    title: TestHoldingsComeFirstForMonths
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's second review of the fiefs' prices, findings Q-1 to Q-5, 2026-12-25
+      recorded_at: 2026-12-25T23:09:10.448Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later

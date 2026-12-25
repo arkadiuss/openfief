@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/kube/discovery.go",
   "symbol": "DeployedDeclarations",
   "verdict": "keeps",
-  "note": "Keeps: two fields are new, the running image's repository and signer, read only of a market-data connector; every flag is read from the same place as before. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: one field is new, whether a version is deployed; every other flag is read from the same place as before. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:c7d1591aba993530cc8329b364b4c6b227554032ebbc4f884c06461831b1516f",
-  "codeHash": "sha256:687fd1ba20aad9d5f8d149007f40c80ec31964b3bd193e051bf63c0f101add31",
+  "codeHash": "sha256:a0675b62bd39acce6359ee000ba0df51c2205e16167f92de0b9851325ba784ca",
   "startLine": 200,
-  "endLine": 224,
-  "recordedAt": "2026-12-25T22:17:53.327Z"
+  "endLine": 225,
+  "recordedAt": "2026-12-25T23:13:09.923Z"
 }

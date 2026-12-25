@@ -222,8 +222,8 @@ func TestDeployedDeclarationsOrigin(t *testing.T) {
 					t.Fatalf("setting %v: %v", f.fields, err)
 				}
 			}
-			if d := kube.DeployedDeclarations(u); d.Repository != tt.repository || d.Signer != tt.signer {
-				t.Errorf("from %q by %q, want %q by %q", d.Repository, d.Signer, tt.repository, tt.signer)
+			if d := kube.DeployedDeclarations(u); !d.Runs || d.Repository != tt.repository || d.Signer != tt.signer {
+				t.Errorf("runs %t from %q by %q, want it to run from %q by %q", d.Runs, d.Repository, d.Signer, tt.repository, tt.signer)
 			}
 		})
 	}

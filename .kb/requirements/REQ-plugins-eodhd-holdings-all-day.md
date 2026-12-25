@@ -4,22 +4,31 @@ status: open
 firmness: exploratory
 tags:
   - plugins
-semantic_text: The eodhd plugin must keep back from the instruments and indices the owner neither holds nor targets as many of the day's requests as the holdings and targets need in the syncs the quota day still has and in one more; when EODHD's usage can't be read it must ask for the others only in a sync after which it expects none that day.
+semantic_text: The eodhd plugin must keep back from the instruments and indices the owner neither holds nor targets as many of the day's requests as the holdings and targets need in the syncs the quota day may still have and in one more, or at most two in the day's last sync; it must ask for none of those others once midnight GMT has passed since the sync began; when EODHD's usage can't be read it must ask for the others only in a sync after which it expects none that day.
 origin:
   kind: agent
   ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
   recorded_at: '2026-12-25T21:10:24.520Z'
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 8a58b30d24daa6fc2e1f684a4dbb2f0974b3629729260a391d355335e36e3fd8
+semantic_source_hash: 9a7d51ba85e729784d8099921d98f9bc88677932685faf854b299b8346cfafeb
 semantic_inventory:
-  - claim_key: CLAIM-3D0A642DE6594A6D
-    claim_text: The eodhd plugin must keep back from the instruments and indices the owner neither holds nor targets as many of the day's requests as the holdings and targets need in the syncs the quota day still has and in one more
+  - claim_key: CLAIM-855F1D29BF194968
+    claim_text: The eodhd plugin must keep back from the instruments and indices the owner neither holds nor targets as many of the day's requests as the holdings and targets need in the syncs the quota day may still have and in one more, or at most two in the day's last sync
     role: normative
     status: missing
     span:
       start: 0
-      end: 216
+      end: 260
+    subjects:
+      - plugins.eodhd_quota_day
+  - claim_key: CLAIM-0C2428D615F1F25F
+    claim_text: it must ask for none of those others once midnight GMT has passed since the sync began
+    role: normative
+    status: missing
+    span:
+      start: 262
+      end: 348
     subjects:
       - plugins.eodhd_quota_day
   - claim_key: CLAIM-17A63BD8CFC00876
@@ -27,17 +36,18 @@ semantic_inventory:
     role: condition
     status: missing
     span:
-      start: 218
-      end: 329
+      start: 350
+      end: 461
     subjects:
       - plugins.eodhd_quota_day
 logic_claims:
-  - CLAIM-3D0A642DE6594A6D
+  - CLAIM-855F1D29BF194968
+  - CLAIM-0C2428D615F1F25F
   - CLAIM-17A63BD8CFC00876
 id: REQ-plugins-eodhd-holdings-all-day
 type: req
 ---
-The eodhd plugin must keep back from the instruments and indices the owner neither holds nor targets as many of the day's requests as the holdings and targets need in the syncs the quota day still has and in one more; when EODHD's usage can't be read it must ask for the others only in a sync after which it expects none that day.
+The eodhd plugin must keep back from the instruments and indices the owner neither holds nor targets as many of the day's requests as the holdings and targets need in the syncs the quota day may still have and in one more, or at most two in the day's last sync; it must ask for none of those others once midnight GMT has passed since the sync began; when EODHD's usage can't be read it must ask for the others only in a sync after which it expects none that day.
 
 ## Context
 

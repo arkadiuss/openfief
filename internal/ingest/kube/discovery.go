@@ -203,6 +203,7 @@ func DeployedDeclarations(u *unstructured.Unstructured) ingest.Declarations {
 		return found && err == nil && v
 	}
 	d := ingest.Declarations{
+		Runs:             textOf(u, "status", "deployed", "image") != "",
 		CrossCheckPrices: flag("deployed", "manifest", "crossCheckPrices"),
 		StatementFiles:   flag("deployed", "manifest", "statementFiles"),
 		MarketData:       flag("effective", "marketData"),

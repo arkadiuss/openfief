@@ -4,10 +4,10 @@
   "sourceFile": "plugins/eodhd/connector.go",
   "symbol": "connector.Sync",
   "verdict": "keeps",
-  "note": "Keeps: prices still come from EODHD alone, with the owner's key from the instance's Secret; the same client now also reads how much of that key's day is used, follows no redirect and keeps only the day and two numbers. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: prices still come from EODHD with the owner's own key, which the sync reads and passes on as before; the run only also gets a clock and the time at which its later requests stop. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:661599e32bd14e294951c72ed7258dc3b915134936b7acf840918e3e53797914",
-  "codeHash": "sha256:65753daba3834f8880130a4ed9d65ea0ee1453f91cb1da1df2045144b53aa5cf",
+  "codeHash": "sha256:bd1e0c61e329c7b6397ccfa901cadcb97be01fe935d34777e1454d09ad58b10d",
   "startLine": 98,
-  "endLine": 128,
-  "recordedAt": "2026-12-25T21:54:49.442Z"
+  "endLine": 131,
+  "recordedAt": "2026-12-25T23:13:09.923Z"
 }

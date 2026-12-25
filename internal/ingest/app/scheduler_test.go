@@ -834,7 +834,7 @@ func TestUnreadableFiefsKeepTheWatermark(t *testing.T) {
 	t.Parallel()
 	caller := &scriptedCaller{}
 	s, _ := scheduler(t, caller, newMemStore(), "prices")
-	s.Connectors.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"prices": {MarketData: true, FiefInstruments: true}}}
+	s.Connectors.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"prices": {Runs: true, MarketData: true, FiefInstruments: true}}}
 	scopes := []app.ScopeSource{&fixedScope{}, &brokenFiefsScope{}, &fixedScope{}}
 	got := make([]string, 0, len(scopes))
 	for _, scope := range scopes {
@@ -857,7 +857,7 @@ func TestUnreadableFiefsKeepTheWatermark(t *testing.T) {
 func TestAWatermarkStaysWithItsPlugin(t *testing.T) {
 	t.Parallel()
 	const repo, signer = "registry.invalid/prices", "OpenFiefCI/ci"
-	told := ingest.Declarations{MarketData: true, FiefInstruments: true, Repository: repo, Signer: signer}
+	told := ingest.Declarations{Runs: true, MarketData: true, FiefInstruments: true, Repository: repo, Signer: signer}
 	caller, store := &scriptedCaller{}, newMemStore()
 	s, _ := scheduler(t, caller, store, "prices")
 	store.get("prices").claim.Watermark = "from-before"
@@ -869,13 +869,15 @@ func TestAWatermarkStaysWithItsPlugin(t *testing.T) {
 	}{
 		{name: "the first sync after the upgrade", decl: told, want: "from-before"},
 		{name: "the next one", decl: told, want: "after-b-1"},
-		{name: "fiefs no longer approved", decl: ingest.Declarations{MarketData: true, Repository: repo, Signer: signer}},
-		{name: "and then", decl: ingest.Declarations{MarketData: true, Repository: repo, Signer: signer}, want: "after-b-3"},
-		{name: "another signer, whose sync fails", decl: ingest.Declarations{MarketData: true, Repository: repo, Signer: "Owner/other"}, fail: true},
-		{name: "its retry", decl: ingest.Declarations{MarketData: true, Repository: repo, Signer: "Owner/other"}},
-		{name: "another repository", decl: ingest.Declarations{MarketData: true, Repository: "registry.invalid/other", Signer: "Owner/other"}},
-		{name: "no market data at all", decl: ingest.Declarations{}},
-		{name: "a broker's keeps its own", decl: ingest.Declarations{}, want: "after-b-7"},
+		{name: "nothing runs, so the call fails", fail: true, want: "after-b-2"},
+		{name: "it runs again", decl: told, want: "after-b-2"},
+		{name: "fiefs no longer approved", decl: ingest.Declarations{Runs: true, MarketData: true, Repository: repo, Signer: signer}},
+		{name: "and then", decl: ingest.Declarations{Runs: true, MarketData: true, Repository: repo, Signer: signer}, want: "after-b-4"},
+		{name: "another signer, whose sync fails", decl: ingest.Declarations{Runs: true, MarketData: true, Repository: repo, Signer: "Owner/other"}, fail: true},
+		{name: "its retry", decl: ingest.Declarations{Runs: true, MarketData: true, Repository: repo, Signer: "Owner/other"}},
+		{name: "another repository", decl: ingest.Declarations{Runs: true, MarketData: true, Repository: "registry.invalid/other", Signer: "Owner/other"}},
+		{name: "no market data at all", decl: ingest.Declarations{Runs: true}},
+		{name: "a broker's keeps its own", decl: ingest.Declarations{Runs: true}, want: "after-b-8"},
 	} {
 		s.Connectors.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"prices": step.decl}}
 		caller.mu.Lock()
@@ -894,7 +896,7 @@ func TestAWatermarkStaysWithItsPlugin(t *testing.T) {
 		if got := calls[i].Watermark; got != step.want {
 			t.Errorf("%s: watermark %q, want %q", step.name, got, step.want)
 		}
-		if step.fail && store.get("prices").claim.Watermark != "" {
+		if step.fail && step.want == "" && store.get("prices").claim.Watermark != "" {
 			t.Errorf("%s: the store still has another plugin's watermark", step.name)
 		}
 	}

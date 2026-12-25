@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"math/rand/v2"
 	"slices"
 	"strings"
 	"testing"
@@ -51,13 +52,15 @@ type plan struct {
 	others int
 	// slow makes every request for broken wait for the context's end.
 	slow bool
+	// answer, if any, runs before each answer for a listing or closes.
+	answer func(ctx context.Context)
 
 	day  kernel.Date
 	used int
 }
 
 func (p *plan) Listings(ctx context.Context, isin ledger.ISIN) ([]eodhd.Listing, error) {
-	if err := p.take(); err != nil {
+	if err := p.take(ctx); err != nil {
 		return nil, err
 	}
 	switch {
@@ -72,8 +75,8 @@ func (p *plan) Listings(ctx context.Context, isin ledger.ISIN) ([]eodhd.Listing,
 	return []eodhd.Listing{{ISIN: isin, Code: isin.String(), Exchange: "WAR", Currency: "PLN"}}, nil
 }
 
-func (p *plan) Closes(_ context.Context, _ string, _, to kernel.Date) ([]eodhd.Close, error) {
-	if err := p.take(); err != nil {
+func (p *plan) Closes(ctx context.Context, _ string, _, to kernel.Date) ([]eodhd.Close, error) {
+	if err := p.take(ctx); err != nil {
 		return nil, err
 	}
 	return []eodhd.Close{{Date: to, Close: kernel.NewDecimal(42, 0)}}, nil
@@ -88,7 +91,13 @@ func (p *plan) Usage(context.Context, kernel.Date) (eodhd.Usage, error) {
 	return u, nil
 }
 
-func (p *plan) take() error {
+func (p *plan) take(ctx context.Context) error {
+	if p.answer != nil {
+		p.answer(ctx)
+		if err := ctx.Err(); err != nil {
+			return fmt.Errorf("no answer: %w", err)
+		}
+	}
 	if p.used >= p.limit {
 		return eodhd.ErrQuotaUsedUp
 	}
@@ -106,6 +115,8 @@ type syncer struct {
 	held, fiefs []string
 	watermark   string
 	log         *slog.Logger
+	// late is how long the sync has run already whenever it asks for the time again.
+	late time.Duration
 }
 
 // outcome is what a sync priced of the held ones and the fiefs', and what it counted.
@@ -124,8 +135,9 @@ func (s *syncer) at(ctx context.Context, t *testing.T, at string) (outcome, erro
 	if on := dateOf(now); on != s.src.day {
 		s.src.day, s.src.used = on, 0
 	}
+	clock := now
 	c := &connector{
-		secrets: secretsDir(t, fakeKey), now: func() time.Time { return now },
+		secrets: secretsDir(t, fakeKey), now: func() time.Time { was := clock; clock = now.Add(s.late); return was },
 		source: func(string) marketData { return s.src }, log: s.log,
 	}
 	req := &connectorv1.SyncRequest{BatchId: "b-1", Watermark: s.watermark, FiefIsins: s.fiefs}
@@ -154,15 +166,16 @@ func (s *syncer) at(ctx context.Context, t *testing.T, at string) (outcome, erro
 // day has room for the searches of the holdings' listings.
 func TestHoldingsComeFirstAllDay(t *testing.T) {
 	t.Parallel()
-	every := func(step time.Duration, extra ...string) []string {
+	from := func(hour int, step time.Duration, extra ...string) []string {
 		out := slices.Clone(extra)
-		first := time.Date(2025, 1, 2, 0, 10, 0, 0, time.UTC)
+		first := time.Date(2025, 1, 2, hour, 10, 0, 0, time.UTC)
 		for at := first; at.Before(first.AddDate(0, 0, 4)); at = at.Add(step) {
 			out = append(out, at.Format("2006-01-02 15:04"))
 		}
 		slices.Sort(out)
 		return out
 	}
+	every := func(step time.Duration, extra ...string) []string { return from(0, step, extra...) }
 	for _, tt := range []struct {
 		name  string
 		limit int
@@ -171,7 +184,7 @@ func TestHoldingsComeFirstAllDay(t *testing.T) {
 		// fiefs says whether they get prices beside the holdings.
 		fiefs bool
 	}{
-		{name: "just enough for the holdings", limit: 25, times: every(6 * time.Hour)},
+		{name: "hardly more than the holdings need", limit: 25, times: every(6 * time.Hour), fiefs: true},
 		{name: "with room for some", limit: 40, times: every(6 * time.Hour), fiefs: true},
 		{name: "every four hours", limit: 36, times: every(4 * time.Hour)},
 		{name: "every two hours", limit: 85, times: every(2 * time.Hour), fiefs: true},
@@ -179,8 +192,8 @@ func TestHoldingsComeFirstAllDay(t *testing.T) {
 		{name: "once a day", limit: 30, times: every(24 * time.Hour), fiefs: true},
 		{name: "with syncs by hand", limit: 50, times: every(6*time.Hour, "2025-01-02 06:20", "2025-01-03 00:15", "2025-01-04 12:12"), fiefs: true},
 		{name: "usage can't be read", limit: 40, times: every(6 * time.Hour), usage: unreadable, fiefs: true},
-		{name: "usage can't be read, every four hours", limit: 45, times: every(4 * time.Hour), usage: unreadable, fiefs: true},
-		{name: "usage can't be read, once a day", limit: 30, times: every(24 * time.Hour), usage: unreadable, fiefs: true},
+		{name: "usage can't be read, every four hours", limit: 45, times: from(1, 4*time.Hour), usage: unreadable, fiefs: true},
+		{name: "usage can't be read, once a day", limit: 30, times: from(1, 24*time.Hour), usage: unreadable, fiefs: true},
 		{
 			name: "usage behind the truth", limit: 40, times: every(6 * time.Hour), fiefs: true,
 			usage: func(u eodhd.Usage) (eodhd.Usage, error) { u.Requests = max(u.Requests-2, 0); return u, nil },
@@ -289,9 +302,10 @@ func TestRoomIn(t *testing.T) {
 		want              int
 	}{
 		{name: "kept back for each sync left and one more", usage: eodhd.Usage{Requests: 7, DailyLimit: 40}, asked: 7, cost: 7, left: 3, want: 5},
-		{name: "the last sync of the day", usage: eodhd.Usage{Requests: 20, DailyLimit: 40}, asked: 5, cost: 5, want: 15},
+		{name: "the last sync of the day", usage: eodhd.Usage{Requests: 20, DailyLimit: 40}, asked: 5, cost: 5, want: 18},
+		{name: "the last sync, with one holding", usage: eodhd.Usage{Requests: 20, DailyLimit: 40}, asked: 1, cost: 1, want: 19},
 		{name: "less left than the holdings need", usage: eodhd.Usage{Requests: 35, DailyLimit: 40}, asked: 5, cost: 5, left: 1},
-		{name: "a use below what the sync asked itself", usage: eodhd.Usage{Requests: 1, DailyLimit: 40}, asked: 10, cost: 10, want: 20},
+		{name: "a use below what the sync asked itself", usage: eodhd.Usage{Requests: 1, DailyLimit: 40}, asked: 10, cost: 10, want: 28},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
@@ -323,6 +337,8 @@ func TestSyncsLeft(t *testing.T) {
 		{name: "two long waits", marks: &laterMarks{At: at("2025-01-01 09:00"), Before: at("2024-12-31 09:00")}, now: "2025-01-02 09:00", want: 0},
 		{name: "a long wait after a usual one", marks: &laterMarks{At: at("2025-01-01 09:00"), Before: at("2025-01-01 03:00")}, now: "2025-01-02 09:00", want: 2},
 		{name: "every four hours", marks: &laterMarks{At: at("2025-01-02 04:00"), Before: at("2025-01-02 00:00")}, now: "2025-01-02 08:00", want: 4},
+		{name: "waits of six hours and what chance adds", marks: &laterMarks{At: at("2025-01-02 11:40"), Before: at("2025-01-02 05:15")}, now: "2025-01-02 18:05", want: 0},
+		{name: "as long, and one more may just fit", marks: &laterMarks{At: at("2025-01-02 11:30"), Before: at("2025-01-02 05:05")}, now: "2025-01-02 17:55", want: 1},
 		{name: "by hand a minute ago", marks: &laterMarks{At: at("2025-01-02 11:59"), Before: at("2025-01-02 06:00")}, now: "2025-01-02 12:00", want: 12},
 		{name: "the clock went back", marks: &laterMarks{At: at("2025-01-03 12:00")}, now: "2025-01-02 12:00", want: 2},
 	} {
@@ -398,6 +414,104 @@ func TestASlowAnswerKeepsTheHoldings(t *testing.T) {
 	stop()
 	if _, err := s.at(gone, t, "2025-01-02 12:10"); err == nil {
 		t.Error("a sync whose caller is gone succeeded")
+	}
+}
+
+// TestSlowAnswersLeaveTimeForTheImport has every answer for many fiefs' instruments come
+// slowly: the connector is done while a quarter of the sync's time is left, in which the
+// core imports the holdings' prices.
+func TestSlowAnswersLeaveTimeForTheImport(t *testing.T) {
+	t.Parallel()
+	isins := syntheticISINs(t, 59)
+	const whole = 2 * time.Second
+	src := &plan{limit: 1000}
+	s := &syncer{src: src, held: isins[:1], fiefs: isins[1:]}
+	src.answer = func(ctx context.Context) {
+		if src.used < 2 { // the holding's listing and closes
+			return
+		}
+		select {
+		case <-ctx.Done():
+		case <-time.After(whole / 20):
+		}
+	}
+	ctx, cancel := context.WithTimeout(t.Context(), whole)
+	defer cancel()
+	got, err := s.at(ctx, t, "2025-01-02 06:10")
+	if err != nil || got.held != 1 || got.fiefs == 0 || got.fiefs > 20 {
+		t.Errorf("%+v, %v, want the holding priced and some of the others", got, err)
+	}
+	if end, _ := ctx.Deadline(); time.Until(end) < whole/5 {
+		t.Errorf("%s of %s left for the import", time.Until(end), whole)
+	}
+}
+
+// TestASyncOverMidnightLeavesTheNewDay checks that a sync which began on the day before
+// takes nothing of the new day's quota for what fiefs may trade, also when it was the last
+// of its day and has room, and that without a holding there is nothing to keep it for.
+func TestASyncOverMidnightLeavesTheNewDay(t *testing.T) {
+	t.Parallel()
+	isins := syntheticISINs(t, 4)
+	for _, tt := range []struct {
+		name  string
+		held  int
+		usage func(eodhd.Usage) (eodhd.Usage, error)
+		late  time.Duration
+		want  outcome
+	}{
+		{name: "before midnight", held: 1, late: 5 * time.Minute, want: outcome{held: 1, fiefs: 3}},
+		{name: "after midnight", held: 1, late: 15 * time.Minute, want: outcome{held: 1, missing: "other 3"}},
+		{name: "after midnight, usage unreadable", held: 1, usage: unreadable, late: 15 * time.Minute, want: outcome{held: 1, missing: "other 3"}},
+		{name: "after midnight, nothing held", late: 15 * time.Minute, want: outcome{fiefs: 4}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			s := &syncer{src: &plan{limit: 1000, usage: tt.usage}, held: isins[:tt.held], fiefs: isins[tt.held:], late: tt.late}
+			if got, err := s.at(t.Context(), t, "2025-01-02 23:50"); err != nil || got != tt.want {
+				t.Errorf("%+v, %v, want %+v", got, err, tt.want)
+			}
+		})
+	}
+}
+
+// TestHoldingsComeFirstForMonths syncs as the core does by default, six hours and up to
+// half an hour of chance apart, for 120 days. Where the quota is enough for the holdings
+// alone, no sync is ever short of them, and the fiefs get what is left over.
+func TestHoldingsComeFirstForMonths(t *testing.T) {
+	t.Parallel()
+	const days = 120
+	for _, tt := range []struct {
+		name        string
+		held, limit int
+		usage       func(eodhd.Usage) (eodhd.Usage, error)
+		// perDay is the least number of prices fiefs get in a day, on average.
+		perDay float64
+	}{
+		{name: "a few left over", held: 5, limit: 25, perDay: 2},
+		{name: "more left over", held: 5, limit: 40, perDay: 10},
+		{name: "a free plan with one holding", held: 1, limit: 20, perDay: 14},
+		{name: "a free plan with three holdings", held: 3, limit: 20, perDay: 5},
+		{name: "a free plan with four holdings", held: 4, limit: 20, perDay: 1},
+		{name: "usage can't be read", held: 5, limit: 25, usage: unreadable, perDay: 2},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			isins := syntheticISINs(t, 15)
+			s := &syncer{src: &plan{limit: tt.limit, usage: tt.usage}, held: isins[:tt.held], fiefs: isins[5:]}
+			chance := rand.New(rand.NewPCG(1, 2)) //nolint:gosec // a fixed seed, so every run is the same
+			fiefs, short := 0, 0
+			at := time.Date(2025, 1, 2, 7, 0, 0, 0, time.UTC)
+			for end := at.AddDate(0, 0, days); at.Before(end); at = at.Add(6*time.Hour + time.Duration(chance.Int64N(int64(30*time.Minute)))) {
+				got, err := s.at(t.Context(), t, at.Format("2006-01-02 15:04"))
+				if err != nil || got.held != tt.held {
+					short++
+				}
+				fiefs += got.fiefs
+			}
+			if short > 0 || float64(fiefs)/days < tt.perDay {
+				t.Errorf("%d syncs were short of a holding and the fiefs got %.1f prices a day, want none and %.0f", short, float64(fiefs)/days, tt.perDay)
+			}
+		})
 	}
 }
 

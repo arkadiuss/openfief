@@ -309,7 +309,7 @@ func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mo
 	}
 	plan, err := s.plan(ctx, instance, mode)
 	if err == nil {
-		err = s.ownWatermark(ctx, instance, &claim, plan.origin)
+		err = s.ownWatermark(ctx, instance, &claim, plan.watermarkOrigin)
 	}
 	if err != nil {
 		err = fmt.Errorf("planning a sync of %s: %w", instance, err)
@@ -323,9 +323,13 @@ func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mo
 
 // ownWatermark empties claim's watermark, in the store too, when it doesn't belong to the
 // plugin that runs as instance now (ingest.WatermarkOrigin), before anything is sent to it.
-// The sync then starts from the beginning, like a first one.
-func (s *Scheduler) ownWatermark(ctx context.Context, instance string, claim *SyncClaim, now ingest.WatermarkOrigin) error {
-	origin, keep := claim.Origin.Next(now)
+// The sync then starts from the beginning, like a first one. While no plugin runs, now is
+// nil and the watermark stays: the sync fails without sending it to anyone.
+func (s *Scheduler) ownWatermark(ctx context.Context, instance string, claim *SyncClaim, now *ingest.WatermarkOrigin) error {
+	if now == nil {
+		return nil
+	}
+	origin, keep := claim.Origin.Next(*now)
 	if keep && origin == claim.Origin {
 		return nil
 	}
@@ -374,7 +378,8 @@ type syncPlan struct {
 	held        []ingest.HeldAccount
 	terms       []ingest.BondTerms
 	provisional []ledger.Instrument
-	origin      ingest.WatermarkOrigin
+	// watermarkOrigin is the running plugin's, nil when none runs.
+	watermarkOrigin *ingest.WatermarkOrigin
 }
 
 // plan returns the plan of a sync of instance: mode when the caller asks
@@ -413,7 +418,9 @@ func (s *Scheduler) told(ctx context.Context, instance string, bound []ledger.Ac
 	if err != nil {
 		return syncPlan{}, err
 	}
-	p.origin = decl.WatermarkOrigin()
+	if origin, runs := decl.WatermarkOrigin(); runs {
+		p.watermarkOrigin = &origin
+	}
 	if decl.MarketData && s.Scope != nil {
 		if p.scope, err = s.marketDataScope(ctx, instance, decl.FiefInstruments); err != nil {
 			return syncPlan{}, fmt.Errorf("market-data scope: %w", err)

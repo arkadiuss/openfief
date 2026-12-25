@@ -38,18 +38,22 @@ type Declarations struct {
 	IndexReadings bool
 	// Institutions are the institutions the connector books for (D-182).
 	Institutions []InstitutionID
+	// Runs says that a version of the connector is deployed. Without one the rest is empty
+	// because nothing is known, not because the owner approved nothing.
+	Runs bool
 	// Repository and Signer are where the running image comes from, for the
 	// watermark of a market-data connector (WatermarkOrigin).
 	Repository, Signer string
 }
 
 // WatermarkOrigin returns the origin of the watermarks of the connector that declares d,
-// the zero value unless it is a market-data connector.
-func (d *Declarations) WatermarkOrigin() WatermarkOrigin {
+// the zero value unless it is a market-data connector, and whether there is such a
+// connector to ask: while none runs, nothing says whom a kept watermark belongs to.
+func (d *Declarations) WatermarkOrigin() (WatermarkOrigin, bool) {
 	if !d.MarketData {
-		return WatermarkOrigin{}
+		return WatermarkOrigin{}, d.Runs
 	}
-	return WatermarkOrigin{Repository: d.Repository, Signer: d.Signer, MarketData: true, FiefInstruments: d.FiefInstruments}
+	return WatermarkOrigin{Repository: d.Repository, Signer: d.Signer, MarketData: true, FiefInstruments: d.FiefInstruments}, d.Runs
 }
 
 // ErrUndeclaredInstitution reports a delivery that names an institution its

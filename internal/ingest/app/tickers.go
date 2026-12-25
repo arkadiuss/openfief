@@ -192,7 +192,7 @@ func marketDataInstances(ctx context.Context, lister InstanceLister, decl Connec
 // marketDataOf returns what instance declares as a market-data connector: its
 // running version's manifest declares it and its grant approves that (D-123).
 // For any other instance, and without decl, that is nothing, whatever else
-// it declares.
+// it declares, but whether it runs.
 func marketDataOf(ctx context.Context, decl ConnectorDeclarations, instance string) (ingest.Declarations, error) {
 	if decl == nil {
 		return ingest.Declarations{}, nil
@@ -202,7 +202,7 @@ func marketDataOf(ctx context.Context, decl ConnectorDeclarations, instance stri
 		return ingest.Declarations{}, fmt.Errorf("manifest declarations: %w", err)
 	}
 	if !d.MarketData {
-		return ingest.Declarations{}, nil
+		return ingest.Declarations{Runs: d.Runs}, nil
 	}
 	return d, nil
 }

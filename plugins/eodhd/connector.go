@@ -109,7 +109,10 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 		return nil, status(connect.CodeFailedPrecondition, err)
 	}
 	now := c.now()
-	s := syncRun{src: &countedData{marketData: c.source(token)}, marks: marks, start: c.cfg.start, now: now, today: dateOf(now), missing: missing{}}
+	s := syncRun{
+		src: &countedData{marketData: c.source(token)}, marks: marks, start: c.cfg.start, now: now, today: dateOf(now), missing: missing{},
+		clock: c.now, stop: stopOf(ctx),
+	}
 	for range t.withoutTicker {
 		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, held)
 	}
@@ -151,10 +154,14 @@ func status(code connect.Code, err error) *connect.Error { return connect.NewErr
 
 // syncRun collects one sync's delivery and moves its watermark.
 type syncRun struct {
-	src     *countedData
-	marks   watermark
-	start   kernel.Date
+	src   *countedData
+	marks watermark
+	start kernel.Date
+	// now is when the sync began, clock tells the time since, and stop is when its later
+	// classes end (stopOf).
 	now     time.Time
+	clock   func() time.Time
+	stop    time.Time
 	today   kernel.Date
 	prices  []*connectorv1.Price
 	levels  []*connectorv1.IndexLevel

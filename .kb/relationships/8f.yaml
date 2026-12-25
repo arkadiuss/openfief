@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c684640dcccc
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testslowanswersleavetimefortheimport
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T23:08:56.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d784dfb44ef3

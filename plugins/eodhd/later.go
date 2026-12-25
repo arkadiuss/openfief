@@ -16,11 +16,19 @@ const (
 	// time, and minStep the shortest wait that counts as one, so that a retry minutes after
 	// a sync doesn't make the rest of the day look full of them.
 	usualStep, minStep = 6 * time.Hour, time.Hour
+	// usualJitter is how much longer than that the core waits at most, by chance.
+	usualJitter = 30 * time.Minute
 	// dayLong is how long EODHD's quota lasts.
 	dayLong = 24 * time.Hour
 	// maxFailures is how many turns of the later classes may fail one after the other
 	// before a sync leaves the rest of them to the next one.
 	maxFailures = 3
+	// spareAtLast is how many requests the day's last sync keeps back, for a retry of a
+	// holding.
+	spareAtLast = 2
+	// importShare is the part of a sync's time that the later classes leave: the core
+	// imports the delivery in the same time.
+	importShare = 4
 )
 
 // laterMarks are what the watermark keeps of the classes after held, while there is
@@ -34,10 +42,11 @@ type laterMarks struct {
 	Answered []string `json:"answered,omitempty"`
 }
 
-// step is how far apart the syncs seem to be at one that runs at now. The core doesn't
+// step is the shortest wait to expect between two syncs at one that runs at now. The core doesn't
 // tell, so it is the shorter of the last two waits: a sync by hand only makes more syncs
 // expected than there will be. One wait alone never says more than usualStep, since the
-// core may just have been down.
+// core may just have been down. The core adds up to usualJitter to its wait by chance, so
+// the next may be that much shorter, though not than usualStep when the last ones weren't.
 func (l *laterMarks) step(now time.Time) time.Duration {
 	if l == nil || !l.At.Before(now) {
 		return usualStep
@@ -48,7 +57,10 @@ func (l *laterMarks) step(now time.Time) time.Duration {
 	} else {
 		step = min(step, l.At.Sub(l.Before))
 	}
-	return max(step, minStep)
+	if step >= usualStep {
+		return max(step-usualJitter, usualStep)
+	}
+	return max(step-usualJitter, minStep)
 }
 
 // next are the marks a sync at now leaves.
@@ -66,7 +78,8 @@ func (l *laterMarks) next(now time.Time) *laterMarks {
 // quotaDay is when the day of EODHD's quota that t is in began: midnight GMT.
 func quotaDay(t time.Time) time.Time { return t.UTC().Truncate(dayLong) }
 
-// syncsLeft is how many more syncs the quota day of now is to have when they are step apart.
+// syncsLeft is how many more syncs the quota day of now can have when they are at least
+// step apart.
 func syncsLeft(now time.Time, step time.Duration) int {
 	return int(quotaDay(now).Add(dayLong).Sub(now) / step)
 }
@@ -82,9 +95,13 @@ type room struct {
 // requests itself, leaves beside what the owner holds and targets, which cost requests in
 // this sync and which each of the day's left syncs asks for again (D-93). It keeps back
 // one sync more than those, for a retry, a holding bought today or a listing that
-// has to be looked for again.
+// has to be looked for again; the day's last sync has only spareAtLast to keep.
 func roomIn(u eodhd.Usage, asked, cost, left int) room {
-	free := u.DailyLimit - max(u.Requests, asked) - cost*(left+1)
+	spare := cost
+	if left == 0 {
+		spare = min(cost, spareAtLast)
+	}
+	free := u.DailyLimit - max(u.Requests, asked) - cost*left - spare
 	return room{requests: max(free, 0), short: connectorv1.MissingPricesKind_MISSING_PRICES_KIND_QUOTA_USED_UP}
 }
 
@@ -110,19 +127,39 @@ func (s *syncRun) roomBesideHeld(ctx context.Context) room {
 	return out
 }
 
-// bounded returns ctx for a request that the held classes don't need: it ends after half
-// the time the sync has left, at most requestTimeout, so that slow answers never cost the
-// sync what it fetched already.
+// stopOf is when the later classes of a sync that begins now stop asking, so that slow
+// answers never cost it what it fetched already: an importShare of the time ctx has before
+// its end, which the core needs for the import. It is zero for a ctx without an end.
+func stopOf(ctx context.Context) time.Time {
+	end, ok := ctx.Deadline()
+	if !ok {
+		return time.Time{}
+	}
+	return end.Add(-time.Until(end) / importShare)
+}
+
+// bounded returns ctx for a request that the held classes don't need: it ends after
+// requestTimeout, or at stop when that is sooner.
 func (s *syncRun) bounded(ctx context.Context) (context.Context, context.CancelFunc) {
 	limit := requestTimeout
-	if d, ok := ctx.Deadline(); ok {
-		limit = min(limit, time.Until(d)/2) //nolint:mnd // half
+	if !s.stop.IsZero() {
+		limit = min(limit, time.Until(s.stop))
 	}
 	return context.WithTimeout(ctx, limit)
 }
 
+// over reports whether the later classes have to leave the rest to the next sync: their
+// time is up (stopOf), or, beside held turns, midnight GMT has passed since the
+// sync began, so that what they took would come from a day whose syncs nobody counted.
+func (s *syncRun) over(held int) bool {
+	if !s.stop.IsZero() && !time.Now().Before(s.stop) {
+		return true
+	}
+	return held > 0 && !quotaDay(s.clock()).Equal(quotaDay(s.now))
+}
+
 // later takes the turns of the classes after held, of which there were held turns, as
-// long as there is room for them, those EODHD hasn't answered yet that day first. One
+// long as there is room and time for them (over), those EODHD hasn't answered yet that day first. One
 // that fails costs only its own price: it is counted, and the rest is delivered. After
 // maxFailures in a row the others wait for the next sync. When EODHD answered nothing at
 // all in the sync, the failure is the sync's.
@@ -134,9 +171,9 @@ func (s *syncRun) later(ctx context.Context, turns []turn, held int) error {
 	start, answered, inARow := s.src.asked, held > 0, 0
 	var failure error
 	for i := range turns {
-		if turns[i].cost > free.requests-(s.src.asked-start) {
-			s.leave(turns[i:], free.short)
-			return nil
+		if kind, ends := s.ends(&turns[i], free, s.src.asked-start, held); ends {
+			s.leave(turns[i:], kind)
+			break
 		}
 		err := s.takeLater(ctx, &turns[i])
 		if err == nil {
@@ -164,6 +201,15 @@ func (s *syncRun) later(ctx context.Context, turns []turn, held int) error {
 		return nil
 	}
 	return failure
+}
+
+// ends reports whether the later classes end before t, and what it and the turns after it
+// count as then: their time is over, or t costs more than used requests left of free.
+func (s *syncRun) ends(t *turn, free room, used, held int) (connectorv1.MissingPricesKind, bool) {
+	if s.over(held) {
+		return connectorv1.MissingPricesKind_MISSING_PRICES_KIND_OTHER, true
+	}
+	return free.short, t.cost > free.requests-used
 }
 
 // share returns the room for turns of the later classes and the order they take it in:
