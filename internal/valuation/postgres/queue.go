@@ -132,9 +132,15 @@ func (s *Store) ImportHook() ledgerapp.ImportHook {
 	}
 }
 
-// SavePrices upserts prices and enqueues revals in one transaction.
+// SavePrices upserts prices and enqueues revals in one transaction, none when
+// no price is new or has another close.
 func (s *Store) SavePrices(ctx context.Context, prices []valuation.Price, revals []valuation.Revaluation) error {
-	_, err := s.SavePricesChanged(ctx, prices, revals)
+	_, err := s.SavePricesChanged(ctx, prices, func(revalued []valuation.Price) []valuation.Revaluation {
+		if len(revalued) == 0 {
+			return nil
+		}
+		return revals
+	})
 	return err
 }
 
@@ -157,30 +163,65 @@ func execBatch(ctx context.Context, tx pgx.Tx, batch *pgx.Batch, n int) (int, er
 	return changed, nil
 }
 
-// SavePricesChanged is SavePrices that also returns how many prices were new
-// or differed from the stored one, in their volume too: prices sent again
-// unchanged are none. A price sent again without a volume has none from then
-// on, so that no volume stays beside a close it didn't come with.
-func (s *Store) SavePricesChanged(ctx context.Context, prices []valuation.Price, revals []valuation.Revaluation) (int, error) {
+// SavePricesChanged upserts prices and returns how many were new or differed
+// from the stored one, in their volume too: prices sent again unchanged are
+// none. A price sent again without a volume has none from then on, so that no
+// volume stays beside a close it didn't come with. In the same transaction it
+// enqueues what revals, nil for none, returns for the prices that were new or
+// differed in their close or its currency: no value depends on a volume.
+func (s *Store) SavePricesChanged(ctx context.Context, prices []valuation.Price, revals func(revalued []valuation.Price) []valuation.Revaluation) (int, error) {
 	changed := 0
-	err := s.inTx(ctx, revals, func(tx pgx.Tx) error {
-		batch := &pgx.Batch{}
-		for _, p := range prices {
-			batch.Queue(`
-				INSERT INTO valuation.prices AS t (instrument, date, close, currency, source, volume) VALUES ($1, $2, $3, $4, $5, $6)
-				ON CONFLICT (instrument, date, source) DO UPDATE SET close = EXCLUDED.close, currency = EXCLUDED.currency,
-				    volume = EXCLUDED.volume
-				WHERE (t.close, t.currency, t.volume) IS DISTINCT FROM (EXCLUDED.close, EXCLUDED.currency, EXCLUDED.volume)`,
-				p.Instrument, p.Date.String(), p.Close.Amount().String(), p.Close.Currency().String(), p.Source, volumeColumn(p.Volume))
+	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
+		n, revalued, err := upsertPrices(ctx, tx, prices)
+		if err != nil {
+			return err
 		}
-		var err error
-		changed, err = execBatch(ctx, tx, batch, len(prices))
-		return err
+		changed = n
+		if revals == nil {
+			return nil
+		}
+		return s.enqueueTx(ctx, tx, revals(revalued))
 	})
 	if err != nil {
 		return 0, fmt.Errorf("saving prices: %w", err)
 	}
 	return changed, nil
+}
+
+// upsertPrices upserts prices in tx. It returns how many of them were new or
+// differed from the stored one, and those of them whose close or currency did,
+// in order. One instance's syncs run one at a time and only it writes its
+// source's prices, so the row read before the upsert is the one it replaces.
+func upsertPrices(ctx context.Context, tx pgx.Tx, prices []valuation.Price) (int, []valuation.Price, error) {
+	batch := &pgx.Batch{}
+	changed := 0
+	var revalued []valuation.Price
+	for i := range prices {
+		p := &prices[i]
+		batch.Queue(`
+			WITH before AS (SELECT close, currency FROM valuation.prices WHERE instrument = $1 AND date = $2 AND source = $5)
+			INSERT INTO valuation.prices AS t (instrument, date, close, currency, source, volume) VALUES ($1, $2, $3, $4, $5, $6)
+			ON CONFLICT (instrument, date, source) DO UPDATE SET close = EXCLUDED.close, currency = EXCLUDED.currency,
+			    volume = EXCLUDED.volume
+			WHERE (t.close, t.currency, t.volume) IS DISTINCT FROM (EXCLUDED.close, EXCLUDED.currency, EXCLUDED.volume)
+			RETURNING NOT EXISTS (SELECT 1 FROM before b WHERE b.close = t.close AND b.currency = t.currency)`,
+			p.Instrument, p.Date.String(), p.Close.Amount().String(), p.Close.Currency().String(), p.Source, volumeColumn(p.Volume)).
+			Query(func(rows pgx.Rows) error {
+				var revalues bool
+				_, err := pgx.ForEachRow(rows, []any{&revalues}, func() error {
+					changed++
+					if revalues {
+						revalued = append(revalued, *p)
+					}
+					return nil
+				})
+				return err //nolint:wrapcheck // Close returns it, wrapped below
+			})
+	}
+	if err := tx.SendBatch(ctx, batch).Close(); err != nil {
+		return 0, nil, fmt.Errorf("upserting: %w", err)
+	}
+	return changed, revalued, nil
 }
 
 // SaveFXRates upserts rates and enqueues revals in one transaction.

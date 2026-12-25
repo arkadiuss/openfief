@@ -14077,13 +14077,14 @@ symbols:
       - type: implements
         target: REQ-valuation-revaluation-triggers
   - id: SYM-valuation-app-planner-for-instrument
-    title: Planner.ForInstrument
+    title: Planner.Holders
     sourceFile: internal/valuation/app/plan.go
     status: active
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-28T07:35:03.912Z
+      ref: 'Coordinator session''s review of 3a9c71b4: revaluations queued for prices that didn''t change, 2026-12-25'
+      recorded_at: 2026-12-25T06:04:03.960Z
     relationships:
       - type: covered_by
         target: TEST-valuation-app-plan
@@ -328183,3 +328184,53 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-rules-guards
+  - id: SYM-valuation-for-prices
+    title: ForPrices
+    status: active
+    sourceFile: internal/valuation/revaluation.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s review of 3a9c71b4: revaluations queued for prices that didn''t change, 2026-12-25'
+      recorded_at: 2026-12-25T06:04:15.700Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-revaluation
+      - type: implements
+        target: REQ-valuation-revaluation-triggers
+  - id: SYM-valuation-postgres-upsert-prices
+    title: upsertPrices
+    status: active
+    sourceFile: internal/valuation/postgres/queue.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s review of 3a9c71b4: revaluations queued for prices that didn''t change, 2026-12-25'
+      recorded_at: 2026-12-25T06:04:27.949Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-same-price-again
+      - type: implements
+        target: REQ-valuation-inputs-report-changes
+      - type: implements
+        target: REQ-valuation-revaluation-triggers
+  - id: SYM-valuation-test-for-prices
+    title: TestForPrices
+    status: active
+    sourceFile: internal/valuation/revaluation_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s review of 3a9c71b4: revaluations queued for prices that didn''t change, 2026-12-25'
+      recorded_at: 2026-12-25T06:04:40.056Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-revaluation
+  - id: SYM-valuation-postgres-test-same-price-again
+    title: TestOnlyANewOrChangedPriceIsRevalued
+    status: active
+    sourceFile: internal/valuation/postgres/samepriceagain_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s review of 3a9c71b4: revaluations queued for prices that didn''t change, 2026-12-25'
+      recorded_at: 2026-12-25T06:04:50.556Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-postgres-same-price-again
