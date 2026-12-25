@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a495d0417394
+  - type: requires_property
+    from: REQ-tooling-kibi-coverage-cache
+    to: FACT-PROP-5D698AB02F11A723
+    created_at: 2026-12-25T14:16:49.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10c2e6b961d2
+  - type: requires_property
+    from: REQ-tooling-kibi-coverage-cache
+    to: FACT-PROP-C6D27A041D304AC1
+    created_at: 2026-12-25T14:16:49.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c9dbeb222b3
