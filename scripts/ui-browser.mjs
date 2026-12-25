@@ -1205,6 +1205,7 @@ async function approvals(browser) {
   check(thesis && thesis.y < (await page.locator('[data-webauthn="approve"]').boundingBox()).y, 'approvals: the page of a new fief does not show its thesis above the button');
   await page.goto(base + '/inbox/approvals/00112233445566ff', { waitUntil: 'networkidle' });
   check((await page.textContent('main')).includes('settled with 3 units filled') && await page.locator('[data-webauthn="approve"]').count() === 1, 'approvals: the page of a suspended fief does not name the order settled by hand, or offers no approval');
+  check((await page.textContent('[data-approval-worth]')).includes('25% below its highest value'), 'approvals: the page of a suspended fief does not say what it is worth now');
   check(await sideways(page) <= 0, 'approvals: the page of a suspended fief scrolls sideways at 360 px');
   await page.goto(base + '/inbox/approvals/00112233445566cc', { waitUntil: 'networkidle' });
   check(await page.locator('[data-webauthn="approve"]').count() === 0, 'approvals: a request this UI cannot read can be approved');

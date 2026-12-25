@@ -1161,3 +1161,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02f1fe52ec1d
+  - type: specified_by
+    from: REQ-ui-approval-worth
+    to: SCEN-ui-approval-worth
+    created_at: 2026-12-25T04:26:21.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e406d2c87c26

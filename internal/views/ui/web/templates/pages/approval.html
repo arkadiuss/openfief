@@ -14,6 +14,7 @@
   <dl class="facts">
     <div><dt>About</dt><dd>{{template "shown-text" .About}}</dd></div>
     {{range .Facts}}<div><dt>{{.Label}}</dt><dd>{{template "shown-text" .Value}}</dd></div>{{end}}
+    {{with .Worth}}<div data-approval-worth><dt>Worth now</dt><dd>{{if .Unread}}Not known: OpenFief gave no answer. Reload the page in a minute to see it.{{else}}{{with .Value}}<span class="mono">{{money .GetValue}}</span>, which is {{.GetFallPercentOfPeak}}% below its highest value, <span class="mono">{{money .GetPeak}}</span>, by the last prices OpenFief has.{{else}}Not known: OpenFief can't value the fief now.{{end}}{{end}} This isn't part of what you sign.</dd></div>{{end}}
     {{with .Rule}}<div><dt>Rule</dt><dd>{{template "shown-id" .}}</dd></div>{{end}}
     {{with .RuleSays}}<div><dt>Why</dt><dd>{{.}}</dd></div>{{end}}
     <div><dt>Asked</dt><dd class="mono">{{.Requested}}</dd></div>

@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02aa74005465
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-readbeside
+    to: TEST-ui-approval-worth
+    created_at: 2026-12-25T04:27:08.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1819edb78cb7
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-readbeside
+    to: REQ-ui-approval-worth
+    created_at: 2026-12-25T04:27:08.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2179190365e6

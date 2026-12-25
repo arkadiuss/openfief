@@ -156,6 +156,8 @@ func TestServeForBrowser(t *testing.T) {
 	browserInboxItems(h)
 	browserTheses(h)
 	h.fiefs.useFiefs()
+	// The fief of the reapproval that waits.
+	h.fiefs.unlisted = []*viewsv1.Fief{{Id: signedReapproval().Fief, Value: &viewsv1.FiefValue{Value: eur("4200.00"), Peak: eur("5600.00"), FallPercentOfPeak: "25"}}}
 	mux := http.NewServeMux()
 	mux.Handle("/", h.handler)
 	// The browser signs in here instead of with a passkey: the cookie comes

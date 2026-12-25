@@ -323866,3 +323866,68 @@ symbols:
         target: TEST-ui-fiefs
       - type: implements
         target: REQ-ui-fief-pages-read-only
+  - id: SYM-approval-views-ui-approvalworth-approvalworth
+    title: approvalWorth
+    status: active
+    sourceFile: internal/views/ui/approvalworth.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show a suspended fief's fall as it is now, 2026-12-25
+      recorded_at: 2026-12-25T04:26:32.486Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-worth
+      - type: implements
+        target: REQ-ui-approval-worth
+  - id: SYM-approval-views-ui-approvalworth-server-worthnow
+    title: server.worthNow
+    status: active
+    sourceFile: internal/views/ui/approvalworth.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show a suspended fief's fall as it is now, 2026-12-25
+      recorded_at: 2026-12-25T04:26:45.352Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-worth
+      - type: implements
+        target: REQ-ui-approval-worth
+  - id: SYM-approval-views-ui-approvals-server-readbeside
+    title: server.readBeside
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show a suspended fief's fall as it is now, 2026-12-25
+      recorded_at: 2026-12-25T04:27:01.136Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-worth
+      - type: implements
+        target: REQ-ui-approval-worth
+  - id: SYM-approval-views-ui-approvalworth-test-testreapprovalshowstheworthnow
+    title: TestReapprovalShowsTheWorthNow
+    status: active
+    sourceFile: internal/views/ui/approvalworth_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show a suspended fief's fall as it is now, 2026-12-25
+      recorded_at: 2026-12-25T04:27:15.416Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approval-worth
+  - id: SYM-approval-views-ui-approvalworth-test-testreapprovalofacorewithoutfiefs
+    title: TestReapprovalOfACoreWithoutFiefs
+    status: active
+    sourceFile: internal/views/ui/approvalworth_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show a suspended fief's fall as it is now, 2026-12-25
+      recorded_at: 2026-12-25T04:27:25.578Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approval-worth

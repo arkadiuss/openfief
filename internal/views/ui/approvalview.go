@@ -128,6 +128,9 @@ type ApprovalWords struct {
 	// Thesis is the version of a thesis whose text the owner decides on, if any: the page
 	// shows that text, and offers no approval when it can't.
 	Thesis *approvals.Thesis
+	// WorthOf is the fief whose worth as it is now the page shows while the request is
+	// open, empty for none (D-246).
+	WorthOf string
 }
 
 // ApprovalFact is one part of a content: what it is, and its value.

@@ -140,6 +140,10 @@ type approvalData struct {
 	// named that version.
 	Thesis *approvalThesis
 	named  *approvals.Thesis
+	// Worth is what the fief worthOf is worth now, nil for a request that shows no worth or
+	// is over.
+	Worth   *approvalWorth
+	worthOf string
 }
 
 // approvalRoutes maps the approvals' pages and what the owner decides there, every
@@ -296,12 +300,7 @@ func (s *server) approvalPage(w http.ResponseWriter, r *http.Request, sess sessi
 		return
 	}
 	data := s.describeApproval(got)
-	if data.named != nil {
-		data.Thesis = s.thesisSigned(r.Context(), sess, data.named)
-		if data.Thesis.Missing != "" {
-			data.Shown = ""
-		}
-	}
+	s.readBeside(r.Context(), sess, data)
 	if r.URL.Query().Has(notWithdrawnParam) && data.Status.Unused {
 		data.Status = notWithdrawn(data.Status)
 	}
@@ -319,6 +318,21 @@ func (s *server) getApproval(ctx context.Context, sess session, id string) (*ide
 		return nil, fmt.Errorf("GetApproval: %w", err)
 	}
 	return got.Msg, nil
+}
+
+// readBeside reads what stands on the page of a request beside its content: the text of the
+// thesis it names, without which it can't be approved there, and while it is open what the
+// fief is worth now.
+func (s *server) readBeside(ctx context.Context, sess session, data *approvalData) {
+	if data.named != nil {
+		data.Thesis = s.thesisSigned(ctx, sess, data.named)
+		if data.Thesis.Missing != "" {
+			data.Shown = ""
+		}
+	}
+	if data.Status.Open && data.worthOf != "" {
+		data.Worth = s.worthNow(ctx, sess, data.worthOf)
+	}
 }
 
 // describeApproval returns a request as its page shows it. It has a digest to
@@ -344,7 +358,7 @@ func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approval
 	if err != nil {
 		return d
 	}
-	d.Known, d.Asks, d.About, d.Does, d.named = true, words.Asks, shownText(words.About), words.Does, words.Thesis
+	d.Known, d.Asks, d.About, d.Does, d.named, d.worthOf = true, words.Asks, shownText(words.About), words.Does, words.Thesis, words.WorthOf
 	for _, f := range words.Facts {
 		d.Facts = append(d.Facts, approvalFact{Label: f.Label, Value: shownText(f.Value)})
 	}

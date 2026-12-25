@@ -32,7 +32,7 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 		return ApprovalWords{}, err
 	}
 	return ApprovalWords{
-		Asks: "Make a suspended fief active again", About: r.Fief,
+		Asks: "Make a suspended fief active again", About: r.Fief, WorthOf: r.Fief,
 		Facts: append(facts, byHand...),
 		Does: "The fief is active again at once, and its agent can act in the mode above. If anything about the fief changed since you were asked, " +
 			"its differences with the broker included, or you settled more by hand, nothing happens and you can ask again. The drawdown limit is compared with what the fief is worth when you sign.",
