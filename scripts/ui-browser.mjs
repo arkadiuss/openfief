@@ -1241,6 +1241,9 @@ async function approvals(browser) {
   await page.goto(base + '/inbox/approvals/00112233445566ee', { waitUntil: 'networkidle' });
   const thesis = await page.locator('[data-approval-thesis]').boundingBox();
   check(thesis && thesis.y < (await page.locator('[data-webauthn="approve"]').boundingBox()).y, 'approvals: the page of a new fief does not show its thesis above the button');
+  const priced = page.locator('[data-approval-prices]');
+  check(await priced.locator('dt').count() === 2 && await priced.locator('[data-approval-lacking]').isVisible() && await page.locator('[data-webauthn="approve"]').count() === 1, 'approvals: the page of a new fief does not say which of its instruments lack a price, or offers no approval for it');
+  check(await sideways(page) <= 0, 'approvals: the page of a new fief scrolls sideways at 360 px');
   await page.goto(base + '/inbox/approvals/00112233445566ff', { waitUntil: 'networkidle' });
   check((await page.textContent('main')).includes('settled with 3 units filled') && await page.locator('[data-webauthn="approve"]').count() === 1, 'approvals: the page of a suspended fief does not name the order settled by hand, or offers no approval');
   check((await page.textContent('[data-approval-worth]')).includes('25% below its highest value'), 'approvals: the page of a suspended fief does not say what it is worth now');

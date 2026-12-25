@@ -18,7 +18,7 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 	cause, causeErr := causeWords(r.Suspension.Cause)
 	to, toErr := autonomyFacts(&r.Was, &r.To)
 	standing, standingErr := standingFacts(r.Suspension.Standing)
-	rules, rulesErr := ruleFacts(&r.Rules)
+	rules, listed, rulesErr := ruleFacts(&r.Rules)
 	if err := errors.Join(causeErr, toErr, standingErr, rulesErr); err != nil {
 		return ApprovalWords{}, err
 	}
@@ -34,7 +34,7 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 	}
 	return ApprovalWords{
 		Asks: "Make a suspended fief active again", About: r.Fief, WorthOf: r.Fief,
-		Facts: append(facts, byHand...),
+		Facts: append(facts, byHand...), Instruments: listed,
 		Does: "The fief is active again at once, and its agent can act in the mode and by the rules above. If anything about the fief changed since you were asked, " +
 			"its differences with the broker included, or you settled more by hand, nothing happens and you can ask again. The drawdown limit is compared with what the fief is worth when you sign.",
 	}, nil

@@ -1658,3 +1658,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f433f928874
+  - type: executable_for
+    from: SYM-approval-views-ui-approvalprices-test-askednewfief
+    to: TEST-ui-approval-prices
+    created_at: 2026-12-25T07:49:52.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07bc4d36f6ac

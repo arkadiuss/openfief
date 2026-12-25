@@ -139542,6 +139542,8 @@ symbols:
         target: TEST-views-connectapi-uiv2
       - type: implements
         target: REQ-views-instrument-page
+      - type: implements
+        target: REQ-views-price-volume
   - id: SYM-views-connectapi-read-service-list-instrument-prices
     title: readService.ListInstrumentPrices
     sourceFile: internal/views/connectapi/instrument.go
@@ -328079,7 +328081,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-ui-approval-prices
+      - type: covered_by
         target: TEST-ui-approval-worth
+      - type: implements
+        target: REQ-ui-approval-prices
       - type: implements
         target: REQ-ui-approval-worth
   - id: SYM-approval-views-ui-approvalworth-test-testreapprovalshowstheworthnow
@@ -331033,3 +331039,185 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-approval-formats
+  - id: SYM-approval-views-ui-approvalprices-approvalprices
+    title: approvalPrices
+    status: active
+    sourceFile: internal/views/ui/approvalprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:46:33.718Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-prices
+      - type: implements
+        target: REQ-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-pricestate
+    title: priceState
+    status: active
+    sourceFile: internal/views/ui/approvalprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:46:51.063Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-prices
+      - type: implements
+        target: REQ-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-latestprice
+    title: latestPrice
+    status: active
+    sourceFile: internal/views/ui/approvalprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:47:09.318Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-prices
+      - type: implements
+        target: REQ-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-listedprice
+    title: listedPrice
+    status: active
+    sourceFile: internal/views/ui/approvalprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:47:26.568Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-prices
+      - type: implements
+        target: REQ-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-server-pricesof
+    title: server.pricesOf
+    status: active
+    sourceFile: internal/views/ui/approvalprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:47:46.585Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-prices
+      - type: implements
+        target: REQ-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-latestof
+    title: latestOf
+    status: active
+    sourceFile: internal/views/ui/approvalprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:48:05.865Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-prices
+      - type: implements
+        target: REQ-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-lateston
+    title: latestOn
+    status: active
+    sourceFile: internal/views/ui/approvalprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:48:25.260Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-prices
+      - type: implements
+        target: REQ-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-test-priceon
+    title: priceOn
+    status: active
+    sourceFile: internal/views/ui/approvalprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:49:05.319Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-test-wholeprices
+    title: wholePrices
+    status: active
+    sourceFile: internal/views/ui/approvalprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:49:19.288Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-test-pagewithprices
+    title: pageWithPrices
+    status: active
+    sourceFile: internal/views/ui/approvalprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:49:32.241Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-test-askednewfief
+    title: askedNewFief
+    status: active
+    sourceFile: internal/views/ui/approvalprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:49:45.997Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-test-testapprovalsayswhichpricesthereare
+    title: TestApprovalSaysWhichPricesThereAre
+    status: active
+    sourceFile: internal/views/ui/approvalprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:49:58.269Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approval-prices
+  - id: SYM-approval-views-ui-approvalprices-test-testapprovalwithoutitsprices
+    title: TestApprovalWithoutItsPrices
+    status: active
+    sourceFile: internal/views/ui/approvalprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:50:10.427Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approval-prices
+  - id: SYM-approval-sdk-go-gen-openfief-views-v1-read-service.pb-instrumentprice-getvolume
+    title: InstrumentPrice.GetVolume
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to show whether an approval's instruments have prices, 2026-12-25
+      recorded_at: 2026-12-25T07:51:18.193Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-views-price-volume

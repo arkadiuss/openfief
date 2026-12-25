@@ -23,8 +23,6 @@ func (s *server) worthNow(ctx context.Context, sess session, id string) *approva
 	if s.fiefs == nil {
 		return &approvalWorth{Unread: true}
 	}
-	ctx, cancel := context.WithTimeout(ctx, s.approvalsTime)
-	defer cancel()
 	got, err := s.fiefs.GetFief(ctx, connect.NewRequest(&viewsv1.GetFiefRequest{Origin: sess.Origin, SessionToken: sess.Token, FiefId: id}))
 	if err != nil {
 		s.log.WarnContext(ctx, "reading a fief's worth for an approval", "code", connect.CodeOf(err).String())

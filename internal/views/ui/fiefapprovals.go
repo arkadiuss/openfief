@@ -55,7 +55,7 @@ func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
 	if err != nil {
 		return ApprovalWords{}, err
 	}
-	rules, err := ruleFacts(&approvals.Rules{Now: f.RuleSet})
+	rules, listed, err := ruleFacts(&approvals.Rules{Now: f.RuleSet})
 	if err != nil {
 		return ApprovalWords{}, err
 	}
@@ -67,8 +67,8 @@ func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
 			ApprovalFact{gainsLabel, gains},
 			ApprovalFact{limitLabel, f.DrawdownLimit + "% below its highest value: the fief is suspended there, and nothing is sold by itself"},
 		), rules...),
-		Thesis: &f.Thesis,
-		Does:   "The fief is approved on these terms and can then be activated. Until then the agent can send no orders.",
+		Thesis: &f.Thesis, Instruments: listed,
+		Does: "The fief is approved on these terms and can then be activated. Until then the agent can send no orders.",
 	}, nil
 }
 

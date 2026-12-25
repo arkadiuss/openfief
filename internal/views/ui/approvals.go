@@ -144,6 +144,10 @@ type approvalData struct {
 	// is over.
 	Worth   *approvalWorth
 	worthOf string
+	// Prices say of each instrument it names whether there is a close and a volume now, nil
+	// for a request that names none or is over, and listed are those instruments.
+	Prices *approvalPrices
+	listed []approvals.Listed
 }
 
 // approvalRoutes maps the approvals' pages and what the owner decides there, every
@@ -322,7 +326,8 @@ func (s *server) getApproval(ctx context.Context, sess session, id string) (*ide
 
 // readBeside reads what stands on the page of a request beside its content: the text of the
 // thesis it names, without which it can't be approved there, and while it is open what the
-// fief is worth now.
+// fief is worth now and what prices there are of its instruments. Neither of these two holds
+// the owner up for longer than a page's reads may take together.
 func (s *server) readBeside(ctx context.Context, sess session, data *approvalData) {
 	if data.named != nil {
 		data.Thesis = s.thesisSigned(ctx, sess, data.named)
@@ -330,8 +335,16 @@ func (s *server) readBeside(ctx context.Context, sess session, data *approvalDat
 			data.Shown = ""
 		}
 	}
-	if data.Status.Open && data.worthOf != "" {
+	if !data.Status.Open {
+		return
+	}
+	ctx, cancel := context.WithTimeout(ctx, s.approvalsTime)
+	defer cancel()
+	if data.worthOf != "" {
 		data.Worth = s.worthNow(ctx, sess, data.worthOf)
+	}
+	if len(data.listed) > 0 {
+		data.Prices = s.pricesOf(ctx, sess, data.listed)
 	}
 }
 
@@ -358,7 +371,8 @@ func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approval
 	if err != nil {
 		return d
 	}
-	d.Known, d.Asks, d.About, d.Does, d.named, d.worthOf = true, words.Asks, shownText(words.About), words.Does, words.Thesis, words.WorthOf
+	d.Known, d.Asks, d.About, d.Does = true, words.Asks, shownText(words.About), words.Does
+	d.named, d.worthOf, d.listed = words.Thesis, words.WorthOf, words.Instruments
 	for _, f := range words.Facts {
 		d.Facts = append(d.Facts, approvalFact{Label: f.Label, Value: shownText(f.Value)})
 	}

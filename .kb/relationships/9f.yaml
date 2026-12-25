@@ -1189,3 +1189,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5aa05980139c
+  - type: specified_by
+    from: REQ-views-price-volume
+    to: SCEN-views-price-volume
+    created_at: 2026-12-25T07:46:18.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eae791b14380

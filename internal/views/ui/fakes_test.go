@@ -555,6 +555,9 @@ type fakeRead struct {
 	// pluginsUnavailable makes ListPlugins answer UNAVAILABLE, as a core
 	// that can't read its cluster does.
 	pluginsUnavailable bool
+	// pricesOf answers ListInstrumentPrices for an ISIN; nil answers with the synthetic
+	// instrument's.
+	pricesOf func(isin string) ([]*viewsv1.InstrumentPrice, error)
 	// noAccounts makes ListAccounts list none, as on a fresh install.
 	noAccounts bool
 	// syncsUnavailable makes ListSyncStatuses fail, as a core that can't

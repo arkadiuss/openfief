@@ -17,13 +17,14 @@ func ruleChangeWords(subject string, c *approvals.RuleChange) (ApprovalWords, er
 		return ApprovalWords{}, errOtherFief
 	}
 	mode, modeErr := modeWords(c.Mode)
-	rules, rulesErr := ruleFacts(&c.Rules)
+	rules, listed, rulesErr := ruleFacts(&c.Rules)
 	if err := errors.Join(modeErr, rulesErr); err != nil {
 		return ApprovalWords{}, err
 	}
 	return ApprovalWords{
 		Asks: "Loosen the rules of a fief", About: c.Fief,
-		Facts: append(append(fiefFacts(c.Agent, c.Sleeve, &c.Thesis, c.Account), ApprovalFact{modeLabel, mode}), rules...),
+		Facts:       append(append(fiefFacts(c.Agent, c.Sleeve, &c.Thesis, c.Account), ApprovalFact{modeLabel, mode}), rules...),
+		Instruments: listed,
 		Does: "The new rules hold at once for every order that is checked from then on, one that already waits included. " +
 			"If the fief's rules or its mode are others by then, nothing changes.",
 	}, nil
@@ -36,18 +37,19 @@ const (
 )
 
 // ruleFacts say every instrument a fief may trade and every parameter of its pre-trade
-// rules, and what they were where they change.
-func ruleFacts(r *approvals.Rules) ([]ApprovalFact, error) {
+// rules, and what they were where they change. They return the instruments the fief may
+// trade as well.
+func ruleFacts(r *approvals.Rules) ([]ApprovalFact, []approvals.Listed, error) {
 	if r.Change == "" {
 		now, err := approvals.ReadRuleSet(r.Now)
 		if err != nil {
-			return nil, fmt.Errorf("%w: its rules: %w", errUnreadableApproval, err)
+			return nil, nil, fmt.Errorf("%w: its rules: %w", errUnreadableApproval, err)
 		}
-		return append(listedFacts(nil, now.Instruments), parameterFacts(&now, func(_, to string) string { return to }, &now)...), nil
+		return append(listedFacts(nil, now.Instruments), parameterFacts(&now, func(_, to string) string { return to }, &now)...), now.Instruments, nil
 	}
 	seen, to, err := approvals.ReadRuleChange(r.Change)
 	if err != nil {
-		return nil, fmt.Errorf("%w: its new rules: %w", errUnreadableApproval, err)
+		return nil, nil, fmt.Errorf("%w: its new rules: %w", errUnreadableApproval, err)
 	}
 	decided := ApprovalFact{"Its rules so far", "Version " + strconv.Itoa(seen) + " of them, which you saw"}
 	if r.Now == "" {
@@ -55,13 +57,13 @@ func ruleFacts(r *approvals.Rules) ([]ApprovalFact, error) {
 		if seen > 0 {
 			decided.Value += ". Version " + strconv.Itoa(seen) + " of them holds no longer or can't be read"
 		}
-		return append(append([]ApprovalFact{decided}, listedFacts(nil, to.Instruments)...), parameterFacts(&to, func(_, to string) string { return to }, &to)...), nil
+		return append(append([]ApprovalFact{decided}, listedFacts(nil, to.Instruments)...), parameterFacts(&to, func(_, to string) string { return to }, &to)...), to.Instruments, nil
 	}
 	was, err := approvals.ReadRuleSet(r.Now)
 	if err != nil {
-		return nil, fmt.Errorf("%w: its rules: %w", errUnreadableApproval, err)
+		return nil, nil, fmt.Errorf("%w: its rules: %w", errUnreadableApproval, err)
 	}
-	return append(append([]ApprovalFact{decided}, listedFacts(was.Instruments, to.Instruments)...), parameterFacts(&was, changedWords, &to)...), nil
+	return append(append([]ApprovalFact{decided}, listedFacts(was.Instruments, to.Instruments)...), parameterFacts(&was, changedWords, &to)...), to.Instruments, nil
 }
 
 // listedFacts name each instrument of to, whole, saying which were not among was, and

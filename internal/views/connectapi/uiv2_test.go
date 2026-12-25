@@ -131,9 +131,13 @@ func uiv2API(t *testing.T) api {
 		t.Fatalf("NewInterest: %v", err)
 	}
 	etf := instrument(t, isinIE, "ETF1").String()
+	volume, err := kernel.ParseQuantity("1200")
+	if err != nil {
+		t.Fatalf("ParseQuantity: %v", err)
+	}
 	prices := fakePrices{prices: []valuation.Price{
 		{Instrument: etf, Date: date(t, "2026-03-02"), Close: money(t, "10.50", "USD"), Source: "ibkr"},
-		{Instrument: etf, Date: date(t, "2026-03-02"), Close: money(t, "10.49", "USD"), Source: "test-prices"},
+		{Instrument: etf, Date: date(t, "2026-03-02"), Close: money(t, "10.49", "USD"), Source: "test-prices", Volume: &volume},
 	}}
 	opened := attention.Change{Seq: 1, State: attention.StateOpen, Reason: attention.ReasonRaised, Detail: "failing since 2026-11-04T06:19Z", At: minute(40)}
 	items := fakeItems{
@@ -362,11 +366,15 @@ func TestRESTInstrumentPrices(t *testing.T) {
 		Prices []struct {
 			Source  string `json:"source"`
 			Primary bool   `json:"primary"`
+			Volume  string `json:"volume"`
 		} `json:"prices"`
 	}
 	serveJSON(t, a, "/v1/instruments/"+isinIE+"/prices?from=2026-03-01&to=2026-03-02", http.StatusOK, &prices)
 	if len(prices.Prices) != 2 || prices.Prices[0].Primary || !prices.Prices[1].Primary {
 		t.Errorf("prices = %+v", prices)
+	}
+	if len(prices.Prices) == 2 && (prices.Prices[0].Volume != "" || prices.Prices[1].Volume != "1200") {
+		t.Errorf("volumes = %+v, want one of the second alone", prices)
 	}
 	serveJSON(t, a, "/v1/instruments/"+isinIE+"/prices?from=2026-03-02&to=2026-03-01", http.StatusBadRequest, nil)
 	var checks struct {

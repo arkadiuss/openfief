@@ -33,6 +33,16 @@
     <div><dt>Sources</dt><dd>{{range .Sources}}{{template "shown-text" .}}{{end}}</dd></div>
   </dl>{{end}}
 </section>
+{{end}}{{with .Prices}}<section class="card" aria-labelledby="prices-title" data-approval-prices>
+  <h2 id="prices-title">Prices of its instruments now</h2>
+  <p class="muted">The last day in the past {{.Days}} days that OpenFief has a close and a traded volume of. This is for you to know: it isn't part of what you sign.</p>
+  {{if .Lacking}}<p class="alert alert-warn" role="status" data-approval-lacking>At least one instrument has no close or no volume. Its price and its turnover may then not be known when the agent sends an order, and such an order is refused. You can approve all the same.</p>{{end}}
+  {{if .Unread}}<p class="alert alert-warn" role="status">OpenFief doesn't give the prices of every instrument now. Reload the page in a minute to see them. You can approve all the same.</p>{{end}}
+  <dl class="facts">
+    {{range .Listed}}<div><dt class="mono ident">{{.ISIN}} ({{.Symbol}})</dt><dd>Close: {{template "latest-price" .Close}}<br>Volume: {{template "latest-price" .Volume}}</dd></div>
+    {{end}}
+  </dl>
+</section>
 {{end}}<section class="card" aria-labelledby="signed-title">
   <h2 id="signed-title">{{if .Shown}}Exactly what you sign{{else}}Exactly what was asked{{end}}</h2>
   <p class="muted">{{if .Known}}The words above are made from this text. {{end}}A signature is good for this text and this request alone. What stands in a frame comes from the request, not from OpenFief's own words. A sign such as <span class="shown-sign">·</span> stands for a blank that would not show.</p>
@@ -70,3 +80,4 @@
 {{end}}
 {{end}}
 {{end}}
+{{define "latest-price"}}{{if eq .State "exists"}}<span class="mono">{{.Day}}</span>{{else if eq .State "missing"}}none{{else}}not known now{{end}}{{end}}
