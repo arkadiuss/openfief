@@ -127,8 +127,8 @@ func (s *storedCloses) history(ctx context.Context, in ledger.Instrument, moment
 	if err != nil {
 		return nil, err
 	}
-	// A day more, for a market whose day is ahead of UTC's.
-	prices, err := s.prices.PricesBetween(ctx, in.String(), from.AddDays(-closesWithin), to.AddDays(1))
+	// Past the last moment too: whether a close is still provisional shows by a later one.
+	prices, err := s.prices.PricesBetween(ctx, in.String(), from.AddDays(-closesWithin), to.AddDays(closesWithin))
 	if err != nil {
 		return nil, fmt.Errorf("the stored closes of %s: %w", in, err)
 	}
@@ -172,7 +172,10 @@ func (h *closeHistory) closeAt(at time.Time) (fiefs.Close, error) {
 	}
 	// A session that a later close is stored after traded nothing, or its close was lost.
 	latest := h.prices[len(h.prices)-1].Date
-	out := fiefs.Close{Price: q.Price, Day: p.Date, AgeTradingDays: q.AgeTradingDays, Awaited: latest.Before(newest)}
+	out := fiefs.Close{
+		Price: q.Price, Day: p.Date, AgeTradingDays: q.AgeTradingDays,
+		Awaited: latest.Before(newest), Provisional: !p.Date.Before(latest),
+	}
 	if h.disputed[p.Date] {
 		out.Unknown = fiefs.UnknownPriceDisputed
 	}

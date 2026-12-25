@@ -129,13 +129,16 @@ type Look struct {
 	Found []fiefs.Valuation
 	// Unknown is why the value now isn't known, nil when it is.
 	Unknown *fiefs.ValueUnknownError
-	// Missed are the days still without a value.
+	// Missed are the days still without a value. The last session's is always one of them
+	// until the close after it is stored.
 	Missed []MissedDay
 }
 
 // Look values the fief r at the end of every day since it opened that has no value yet,
 // and now, and stores the days' values. Only those raise the peak, and never the value
-// now: after a fill it is made of the fill's own price and of an earlier close. A day that
+// now: after a fill it is made of the fill's own price and of an earlier close, and its
+// closes may still be corrected. A day whose close may be, too, has no value yet
+// (fiefs.Book.DayValue), and is judged as the value now until then. A day that
 // can't be valued is left out and tried again by the next look, so that a price
 // acknowledged later still counts for its own day. It has to be called with the fief
 // locked, in the transaction that acts on what it finds, or a fall could be stored and

@@ -38,8 +38,22 @@ type Drawdown struct {
 	// checked against it then, and the caller has to tell the owner, since the fief keeps
 	// trading.
 	Unknown *fiefs.ValueUnknownError
-	// Missed are the days that couldn't be valued yet, which a later check tries again.
+	// Missed are the days that couldn't be valued yet, which a later check tries again. The
+	// last session's is always one (Unjudged leaves it out).
 	Missed []fiefsapp.MissedDay
+}
+
+// Unjudged returns the missed days that the owner has to be told of: a fall on one was
+// never judged, and what keeps it from having a value doesn't pass by itself with the next
+// close (fiefs.UnknownWhy.Passes).
+func (d *Drawdown) Unjudged() []fiefsapp.MissedDay {
+	var out []fiefsapp.MissedDay
+	for _, m := range d.Missed {
+		if !m.Why.Why.Passes() {
+			out = append(out, m)
+		}
+	}
+	return out
 }
 
 // Check looks at the fief's value and suspends an active one that is its drawdown limit or

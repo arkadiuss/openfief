@@ -16,7 +16,8 @@ var ErrValueUnknown = errors.New("the fief's value isn't known")
 // UnknownWhy says why a fief's value isn't known.
 type UnknownWhy string
 
-// The reasons, a closed set. All but the last two are of one instrument.
+// The reasons, a closed set. All but the last two are of one instrument, and Passes tells
+// those that are no fault.
 const (
 	// UnknownNoPrice: nothing has a close of the instrument, under its ISIN and symbol.
 	UnknownNoPrice UnknownWhy = "no_price"
@@ -33,12 +34,22 @@ const (
 	// UnknownCloseAwaited: the close of a day's own session isn't in yet, so the day can't
 	// be valued. It keeps no value of the present from being known.
 	UnknownCloseAwaited UnknownWhy = "close_awaited"
+	// UnknownCloseProvisional: the close that a day ends with is the newest one stored, so its
+	// source may still correct it, and the day has no value yet. The value of the present is
+	// known by it.
+	UnknownCloseProvisional UnknownWhy = "close_provisional"
 	// UnknownNoHistory: what the fief held then was never stored, as for a fief opened
 	// before it was.
 	UnknownNoHistory UnknownWhy = "no_history"
 	// UnknownFlowWaits: a cash flow of the fief has no value yet, so its peak isn't known.
 	UnknownFlowWaits UnknownWhy = "flow_unvalued"
 )
+
+// Passes says whether the reason is part of every day: it passes once the next closes are
+// in, and nobody has to be told.
+func (w UnknownWhy) Passes() bool {
+	return w == UnknownCloseAwaited || w == UnknownCloseProvisional
+}
 
 // ValueUnknownError is why a fief's value isn't known, and of which instrument, if it is
 // one's. It names no amount (GR-12).
@@ -66,6 +77,9 @@ type Close struct {
 	AgeTradingDays int
 	// Awaited says that a later session has closed by then and that its close isn't in yet.
 	Awaited bool
+	// Provisional says that no later close is stored. Its source is asked for it again
+	// together with the next one, and may correct it then.
+	Provisional bool
 	// Unknown is why there is no close to value by, empty when there is one.
 	Unknown UnknownWhy
 }
@@ -128,15 +142,26 @@ func (b *Book) OldestClose(closes map[ledger.Instrument]Close) kernel.Date {
 	return oldest
 }
 
-// DayValue is Value at the end of a day, whose own closes it takes: while one of them is
-// awaited it fails, since the day can be valued once and an earlier close would hide it.
+// DayValue is Value at the end of a day, for good: a day is valued once and may raise the
+// fief's peak. It fails while one of the day's own closes is awaited, which an earlier one
+// would hide, and while one is provisional, since a close corrected later would leave a wrong
+// peak behind.
 func (b *Book) DayValue(closes map[ledger.Instrument]Close) (kernel.Money, error) {
 	for _, in := range sortedInstruments(b.Units) {
 		if closes[in].Awaited {
 			return kernel.Money{}, &ValueUnknownError{Why: UnknownCloseAwaited, Instrument: in}
 		}
 	}
-	return b.Value(closes)
+	value, err := b.Value(closes)
+	if err != nil {
+		return kernel.Money{}, err
+	}
+	for _, in := range sortedInstruments(b.Units) {
+		if closes[in].Provisional {
+			return kernel.Money{}, &ValueUnknownError{Why: UnknownCloseProvisional, Instrument: in}
+		}
+	}
+	return value, nil
 }
 
 // unusable says why c values nothing in currency, and is empty when it does.

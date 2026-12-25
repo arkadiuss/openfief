@@ -56,6 +56,8 @@ func TestBookValue(t *testing.T) {
 		"a close in another currency":         {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: euros}}, why: fiefs.UnknownOtherCurrency},
 		"a disputed close":                    {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), Unknown: fiefs.UnknownPriceDisputed}}, why: fiefs.UnknownPriceDisputed},
 		"a market without a calendar":         {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Unknown: fiefs.UnknownNoCalendar}}, why: fiefs.UnknownNoCalendar},
+		"a close that may be corrected":       {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), Provisional: true}}, want: "1900", day: fiefs.UnknownCloseProvisional},
+		"a disputed one that may be, too":     {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), Unknown: fiefs.UnknownPriceDisputed, Provisional: true}}, why: fiefs.UnknownPriceDisputed},
 		"the last session's close is awaited": {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), AgeTradingDays: 1, Awaited: true}}, want: "1900", day: fiefs.UnknownCloseAwaited},
 	}
 	for name, tt := range tests {

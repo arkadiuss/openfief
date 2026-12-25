@@ -329365,3 +329365,43 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-rate-flood
+  - id: SYM-fiefvalue-fiefs-worth-unknownwhy-passes
+    title: UnknownWhy.Passes
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T13:16:03.115Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-execution-app-drawdown-drawdown-unjudged
+    title: Drawdown.Unjudged
+    status: active
+    sourceFile: internal/execution/app/drawdown.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T13:16:24.014Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-newest
+    title: valuedFixture.newest
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T13:16:43.119Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
