@@ -1393,6 +1393,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8617ff9b5315
   - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-protoreflect
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:22:04.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d61399fd2c8e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:22:04.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d54e70af07a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:22:04.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ec3d9170568
+  - type: implements
     from: SYM-m1-execution-app-simbroker-broker-broker-settled
     to: REQ-execution-simulated-broker-stored
     created_at: 2026-12-24T17:06:37.641Z

@@ -1763,6 +1763,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5d9373bbf09
+  - type: executable_for
+    from: SYM-m1-views-app-fiefview-fiefview-test-testafiefisfoundorunknown
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:29:57.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6728f93a4e1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getid
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:09:55.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84ee053dc0ff
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getid
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:09:55.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c92b070b654a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getid
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:09:55.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a0211dcd499
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-string
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:21:52.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-640f329af989
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:21:52.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d358faf7da53
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:21:52.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46075ca763bf
   - type: covered_by
     from: SYM-gateway-execution-account-feein
     to: TEST-execution-compare-account

@@ -1610,6 +1610,69 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-28185455f9ab
   - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-number
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:48:10.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1579ba190b06
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-number
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:48:10.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c079ac26891
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-number
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:48:10.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-822556c0c25f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-protoreflect
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:08:33.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bc252dcf68b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:08:33.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b42721dd4201
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:08:33.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6ad7c76e5f7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-protoreflect
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:09:43.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9188518f8f65
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:09:43.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7acc581787b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:09:43.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d0456df1c7e
+  - type: implements
     from: SYM-m1-execution-app-simbroker-book-book-freecash
     to: REQ-execution-simulated-broker
     created_at: 2026-12-24T17:03:18.024Z

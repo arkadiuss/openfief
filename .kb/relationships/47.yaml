@@ -1427,6 +1427,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33539f691d5a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-second
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:23:56.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2476b7cffcbd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enumdescriptor
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:50:01.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-617e8a35e35a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enumdescriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:50:01.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-278f8364f288
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enumdescriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:50:01.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02016d03137b
   - type: covered_by
     from: SYM-rights-internal-views-ui-afterlogin-loginaddress
     to: TEST-ui-after-login

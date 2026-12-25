@@ -1462,6 +1462,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6e594e02779
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefs-test-fiefports-fief
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:32:16.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44b62e04001e
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-test-testthefiefspagesaretheownersalone
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:41:38.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1b756097a1d
   - type: covered_by
     from: SYM-rights-internal-identity-app-fiefs-grantpolicy-sight
     to: TEST-identity-fief-sight
@@ -1567,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b6b036bb0464
+  - type: implements
+    from: SYM-m1-views-ui-showntext-shownid
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-25T02:32:09.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-651696499040
+  - type: covered_by
+    from: SYM-m1-views-ui-showntext-shownid
+    to: TEST-ui-fiefs
+    created_at: 2026-12-25T02:32:09.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9383d81e843

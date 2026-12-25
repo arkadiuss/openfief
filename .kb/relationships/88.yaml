@@ -1336,6 +1336,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d5041daa808
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefsdata
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:42:53.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aab08d2d4341
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefsdata
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:42:53.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ded691385f4
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefsdata
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:42:53.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07a36cc67249
   - type: covered_by
     from: SYM-rights-internal-identity-fief-fieflinks-holds
     to: TEST-identity-fief-rights

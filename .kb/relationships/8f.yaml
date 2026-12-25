@@ -1280,6 +1280,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20560a291fd7
+  - type: verified_by
+    from: SCEN-views-fief-page-whole-budget
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T19:42:27.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49efc8cef15c
+  - type: verified_by
+    from: SCEN-views-fief-page-whole-budget
+    to: TEST-views-fief
+    created_at: 2026-12-24T19:42:27.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f8a10f8800b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-breach
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:17:34.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54fb4d304eca
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-breach
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:17:34.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-940b61724868
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-breach
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:17:34.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-464028146f69
   - type: implements
     from: SYM-m1-execution-app-simbroker-broker-broker-holdings
     to: REQ-execution-simulated-broker-connection

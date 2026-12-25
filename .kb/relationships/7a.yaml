@@ -1385,6 +1385,104 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e71dff4d4b88
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-any
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:25:25.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ccfb2b55f26
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-any
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:25:25.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d04953288ed
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-decisionview
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:26:58.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c019a4061a7d
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-decisionview
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:26:58.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae3a566fb0b3
+  - type: executable_for
+    from: SYM-m1-views-app-fiefview-fiefview-test-records-orders
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:29:22.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d49e38009dad
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-newfiefs
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T20:33:09.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-582a2254c64f
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-newfiefs
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:33:09.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc052f4114d7
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-newfiefs
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:33:09.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f767745d35b5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-gethorizon
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:00:06.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76df959adc87
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-gethorizon
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:00:06.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d32cf77b3eb6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-gethorizon
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:00:06.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-694b9b2d0936
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-getquotebasis
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:07:58.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-570ea024799a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-getquotebasis
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:07:58.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97645910d8e1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-getquotebasis
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:07:58.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9a2659b6827
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-contractdirect
     to: TEST-execution-simulated-broker-contract
@@ -1448,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-72f256f995ca
+  - type: implements
+    from: SYM-m1-fiefs-postgres-listing-store-any
+    to: REQ-ui-fiefs-under-accounts
+    created_at: 2026-12-25T02:19:44.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fdd216531f4
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-listing-store-any
+    to: TEST-core-fief-pages
+    created_at: 2026-12-25T02:19:44.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f4dab289bc0

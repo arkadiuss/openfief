@@ -40,7 +40,7 @@ const (
 // show something. A page that isn't here opens the overview.
 func returnPages() []string {
 	return []string{
-		overviewPath, "/accounts", "/accounts/*", "/holdings", "/instruments/*", inboxPath, approvalsPath, approvalsPath + "/*",
+		overviewPath, "/accounts", "/accounts/*", fiefsPath, fiefsPath + "/*", "/holdings", "/instruments/*", inboxPath, approvalsPath, approvalsPath + "/*",
 		"/plugins", settingsPath, accessPath, auditPath, modelPath, modelsPath, thesesPath, thesesPath + "/*", "/setup", "/sleeves",
 	}
 }
@@ -52,6 +52,7 @@ func returnPages() []string {
 func returnParams() []string {
 	return []string{
 		tabParam, dateParam, startParam, valueParam, chartParam, overParam, accountParam, beforeParam, historyBeforeParam,
+		waitingParam, ordersParam, historyParam,
 		"actor", "action", "after", "by", "from", "key", "outcome", "step", "to", "view",
 	}
 }

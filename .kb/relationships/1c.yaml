@@ -1497,6 +1497,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71f39f14d5f1
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-orders
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:26:18.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d679daa4509
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-orders
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:26:18.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74a632466f49
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-string
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:07:13.241Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb4ab1577834
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:07:13.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d99d0b296fa1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:07:13.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9e00ece0559
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-requestmodechange
     to: TEST-core-fief-approvals

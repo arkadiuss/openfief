@@ -1714,6 +1714,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa03f4d27301
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-pbgains
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:34:42.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-836b9e46fa3f
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbgains
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:34:42.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f61f56eaf7b3
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbgains
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:34:42.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-680887b273af
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-pbtraded
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:35:01.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7edbfee4df5a
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbtraded
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:35:01.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bc99305fae5
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbtraded
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:35:01.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aabe99d35e96
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-thesisof
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:45:19.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d9bf02480ed
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-thesisof
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:45:19.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c6bf7acba1d
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-thesisof
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:45:19.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e42c678446c3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-getgains
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:14:37.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ca65c0bd024
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-getgains
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:14:37.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3b5b9703137
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-getgains
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:14:37.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef6a47c9a639
   - type: verified_by
     from: SCEN-execution-simulated-broker-stored
     to: TEST-execution-simulated-broker-contract
