@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e76836f96d8a
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-worth-look
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:49:33.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c03f8461ee65
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-worth-look
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:49:33.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a699321aa271

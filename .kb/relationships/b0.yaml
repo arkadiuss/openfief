@@ -1462,3 +1462,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd0d007051f6
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-valueunknownerror
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:46:27.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aab462da1d93
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-valueunknownerror
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:46:27.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dda2329250aa

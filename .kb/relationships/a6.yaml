@@ -1273,3 +1273,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb772b0fb5da
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-book-equal
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:47:13.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74b3a9b659cf
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-equal
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:47:13.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-983ee078e473
+  - type: executable_for
+    from: SYM-fiefvalue-fiefs-worth-test-testbudgetbook
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T02:02:15.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13ce5a61f407

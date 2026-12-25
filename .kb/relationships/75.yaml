@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-168b6cada1f3
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-check
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:04:00.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-121dcc7556e0

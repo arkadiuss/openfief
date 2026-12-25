@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d33f8b31cf92
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testadaywaitsforitsownclose
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:06:14.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3e7ec3c85fa

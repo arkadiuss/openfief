@@ -1350,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-671f5c43312b
+  - type: executable_for
+    from: SYM-fiefvalue-fiefs-worth-test-checkvalue
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T02:02:33.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d143c75bbd5e

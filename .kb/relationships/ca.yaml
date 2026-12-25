@@ -1581,3 +1581,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d81c4a996101
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testalookafterafillraisesnopeak
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:06:36.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62f41d347f47

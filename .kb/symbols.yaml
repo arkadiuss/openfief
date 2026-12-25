@@ -313174,3 +313174,1299 @@ symbols:
         target: TEST-core-fief-rules-guards
       - type: implements
         target: REQ-fiefs-rule-set-approved
+  - id: SYM-fiefvalue-fiefs-worth-unknownwhy
+    title: UnknownWhy
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:46:16.640Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-valueunknownerror
+    title: ValueUnknownError
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:46:23.600Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-valueunknownerror-error
+    title: ValueUnknownError.Error
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:46:30.772Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-valueunknownerror-unwrap
+    title: ValueUnknownError.Unwrap
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:46:37.574Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-close
+    title: Close
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:46:44.531Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-book
+    title: Book
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:46:51.338Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-budget-book
+    title: Budget.Book
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:46:59.953Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-book-equal
+    title: Book.Equal
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:47:08.912Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-book-value
+    title: Book.Value
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:47:16.720Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-book-oldestclose
+    title: Book.OldestClose
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:47:24.455Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-book-dayvalue
+    title: Book.DayValue
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:47:32.706Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-close-unusable
+    title: Close.unusable
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:47:40.636Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-app-worth-storedbook
+    title: StoredBook
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:47:47.859Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-change-booked
+    title: Change.Booked
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:47:56.904Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-dayvalue
+    title: DayValue
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:48:07.582Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-valuedflow
+    title: ValuedFlow
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:48:17.152Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-history
+    title: History
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:48:27.696Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-valuestore
+    title: ValueStore
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:48:36.836Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-closes
+    title: Closes
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:48:47.200Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-fiefs-app-worth-worth
+    title: Worth
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:48:57.564Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-newworth
+    title: NewWorth
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:49:06.810Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-missedday
+    title: MissedDay
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:49:13.570Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-fiefs-app-worth-look
+    title: Look
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:49:20.660Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-fiefs-app-worth-worth-look
+    title: Worth.Look
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:49:28.843Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-fiefs-app-worth-survey-look
+    title: survey.look
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:49:38.084Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-fiefs-app-worth-survey-judged
+    title: survey.judged
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:49:45.833Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-fiefs-app-worth-worth-valuation
+    title: Worth.Valuation
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:49:53.273Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-worth-beforeflow
+    title: Worth.BeforeFlow
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:50:01.140Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-worth-valuation-unexported
+    title: Worth.valuation
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:52:45.146Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-survey
+    title: survey
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:52:58.752Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-fiefs-app-worth-worth-survey
+    title: Worth.survey
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:53:09.200Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-fiefs-app-worth-survey-adddays
+    title: survey.addDays
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:53:22.646Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-fiefs-app-worth-history-whole
+    title: History.whole
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:53:41.688Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-heldin
+    title: heldIn
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:53:55.773Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-fiefs-app-worth-history-unvalueddays
+    title: History.unvaluedDays
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:54:06.813Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-fiefs-app-worth-history-bookat
+    title: History.bookAt
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:54:18.080Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-history-follow
+    title: History.follow
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:54:33.572Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-flowvalue-scale
+    title: FlowValue.scale
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:54:56.650Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-dayof
+    title: dayOf
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:55:13.099Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-app-worth-endof
+    title: endOf
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:55:23.544Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-postgres-worth-queuebook
+    title: queueBook
+    status: active
+    sourceFile: internal/fiefs/postgres/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:55:37.460Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-postgres-worth-bookrow
+    title: bookRow
+    status: active
+    sourceFile: internal/fiefs/postgres/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:55:53.040Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-postgres-worth-flowrow
+    title: flowRow
+    status: active
+    sourceFile: internal/fiefs/postgres/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:56:14.887Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-postgres-worth-dayrow
+    title: dayRow
+    status: active
+    sourceFile: internal/fiefs/postgres/worth.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:56:33.396Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-postgres-worth-store-history
+    title: Store.History
+    status: active
+    sourceFile: internal/fiefs/postgres/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:56:50.186Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-postgres-worth-bookrow-book
+    title: bookRow.book
+    status: active
+    sourceFile: internal/fiefs/postgres/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:57:02.825Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-postgres-worth-flowrow-flow
+    title: flowRow.flow
+    status: active
+    sourceFile: internal/fiefs/postgres/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:57:18.303Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-fiefs-postgres-worth-store-savedayvalues
+    title: Store.SaveDayValues
+    status: active
+    sourceFile: internal/fiefs/postgres/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:57:38.444Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-fiefs-peak-history
+  - id: SYM-fiefvalue-execution-app-drawdown-looks
+    title: Looks
+    status: active
+    sourceFile: internal/execution/app/drawdown.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:57:57.328Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-execution-app-drawdown-drawdowns
+    title: Drawdowns
+    status: active
+    sourceFile: internal/execution/app/drawdown.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:58:12.151Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-execution-app-drawdown-newdrawdowns
+    title: NewDrawdowns
+    status: active
+    sourceFile: internal/execution/app/drawdown.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:58:26.765Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-execution-app-drawdown-drawdown
+    title: Drawdown
+    status: active
+    sourceFile: internal/execution/app/drawdown.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:58:42.004Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-execution-app-drawdown-drawdowns-check
+    title: Drawdowns.Check
+    status: active
+    sourceFile: internal/execution/app/drawdown.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:59:00.382Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-execution-app-drawdown-reaches
+    title: reaches
+    status: active
+    sourceFile: internal/execution/app/drawdown.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:59:14.511Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-execution-app-drawdown-asunknown
+    title: asUnknown
+    status: active
+    sourceFile: internal/execution/app/drawdown.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:59:25.640Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-pricechecks
+    title: priceChecks
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:59:33.772Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses
+    title: storedCloses
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T01:59:45.334Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-newstoredcloses
+    title: newStoredCloses
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:00:03.234Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-closesat
+    title: storedCloses.ClosesAt
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:00:25.398Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-disputed
+    title: storedCloses.disputed
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:00:44.007Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-closehistory
+    title: closeHistory
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:00:57.870Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-history
+    title: storedCloses.history
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:01:17.900Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-closehistory-closeat
+    title: closeHistory.closeAt
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:01:33.957Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-closehistory-closedby
+    title: closeHistory.closedBy
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:01:46.730Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-utcday
+    title: utcDay
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:02:00.889Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-stored-closes
+  - id: SYM-fiefvalue-fiefs-worth-test-testbudgetbook
+    title: TestBudgetBook
+    status: active
+    sourceFile: internal/fiefs/worth_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:02:10.904Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-test-testbookvalue
+    title: TestBookValue
+    status: active
+    sourceFile: internal/fiefs/worth_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:02:19.741Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-test-checkvalue
+    title: checkValue
+    status: active
+    sourceFile: internal/fiefs/worth_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:02:29.181Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-test-testbookoldestclose
+    title: TestBookOldestClose
+    status: active
+    sourceFile: internal/fiefs/worth_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:02:37.391Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-value
+  - id: SYM-fiefvalue-fiefs-worth-test-march
+    title: march
+    status: active
+    sourceFile: internal/fiefs/worth_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:02:47.830Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture
+    title: valuedFixture
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:02:57.499Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-newvaluedfixture
+    title: newValuedFixture
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:03:07.464Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-restart
+    title: valuedFixture.restart
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:03:21.164Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-closeof
+    title: valuedFixture.closeOf
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:03:34.111Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-on
+    title: valuedFixture.on
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:03:46.593Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-check
+    title: valuedFixture.check
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:03:56.731Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-peak
+    title: valuedFixture.peak
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:04:03.419Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-wantpeak
+    title: valuedFixture.wantPeak
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:04:10.193Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-holding
+    title: valuedFixture.holding
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:04:19.210Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testafiefissuspendedatitsdrawdownlimit
+    title: TestAFiefIsSuspendedAtItsDrawdownLimit
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:04:29.552Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testthepeakiskeptoverarestart
+    title: TestThePeakIsKeptOverARestart
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:04:36.682Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testmanycorescheckafiefatonce
+    title: TestManyCoresCheckAFiefAtOnce
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:04:45.645Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testanunknownvaluesuspendsnothing
+    title: TestAnUnknownValueSuspendsNothing
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:04:59.372Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-crosscheck
+    title: valuedFixture.crossCheck
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:05:12.477Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-acknowledge
+    title: valuedFixture.acknowledge
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:05:22.301Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-forgetbooks
+    title: valuedFixture.forgetBooks
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:05:31.092Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testanacknowledgedclosecountsforitsownday
+    title: TestAnAcknowledgedCloseCountsForItsOwnDay
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:05:38.858Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testanacknowledgedfallfrombeforeareactivationispast
+    title: TestAnAcknowledgedFallFromBeforeAReactivationIsPast
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:05:49.244Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testadaywaitsforitsownclose
+    title: TestADayWaitsForItsOwnClose
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:06:02.558Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testalookafterafillraisesnopeak
+    title: TestALookAfterAFillRaisesNoPeak
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:06:24.543Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testasweepisvaluedbyitsownday
+    title: TestASweepIsValuedByItsOwnDay
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:06:46.576Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testasweepabovethelastcloseisnolooserlimit
+    title: TestASweepAboveTheLastCloseIsNoLooserLimit
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:06:59.889Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testafiefwithnoholdingneedsnoclose
+    title: TestAFiefWithNoHoldingNeedsNoClose
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:07:12.950Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-teststoredclosessaytheirday
+    title: TestStoredClosesSayTheirDay
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:07:29.049Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-fiefs-sellall-sortedinstruments
+    title: sortedInstruments
+    status: active
+    sourceFile: internal/fiefs/sellall.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-21, D-94, D-110, D-112, D-246, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief's value, 2026-12-25
+      recorded_at: 2026-12-25T02:07:45.481Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value

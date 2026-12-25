@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f8d56f7f699
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-budget-book
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:47:04.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26fab03795bc
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-budget-book
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:47:04.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c40686163c8

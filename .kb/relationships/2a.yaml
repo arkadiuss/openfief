@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3dcdc87ea9de
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-asunknown
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:59:30.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec4921579b82
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-asunknown
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:59:30.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3c6e6baf57a

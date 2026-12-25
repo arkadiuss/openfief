@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0782d4aa5b1
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-book-dayvalue
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:47:36.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cd0f933d2e8
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-dayvalue
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:47:36.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e74202e06519

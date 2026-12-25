@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6c795011523
+  - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-disputed
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:00:52.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-556b68629fbd
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-disputed
+    to: REQ-execution-stored-closes
+    created_at: 2026-12-25T02:00:52.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-046b90a85c1d

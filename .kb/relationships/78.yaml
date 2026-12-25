@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-125b99a00455
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-postgres-worth-flowrow-flow
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:57:29.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9842e82438e3
+  - type: implements
+    from: SYM-fiefvalue-fiefs-postgres-worth-flowrow-flow
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:57:29.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cafe83516058

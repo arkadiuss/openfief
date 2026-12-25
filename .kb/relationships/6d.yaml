@@ -1756,3 +1756,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-583240db78b4
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-postgres-worth-bookrow
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:56:03.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bee470a84de
+  - type: implements
+    from: SYM-fiefvalue-fiefs-postgres-worth-bookrow
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:56:03.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49b2a57247c3

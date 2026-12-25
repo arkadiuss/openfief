@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1e513418598
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-dayvalue
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:48:12.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f2faaebe6c7
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-dayvalue
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:48:12.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b2e22c29a29

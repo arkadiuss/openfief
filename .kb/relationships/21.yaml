@@ -1406,3 +1406,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-37b561b76a72
+  - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-history
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:01:24.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41d7109d99e5
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-history
+    to: REQ-execution-stored-closes
+    created_at: 2026-12-25T02:01:25.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f790751aedd1
