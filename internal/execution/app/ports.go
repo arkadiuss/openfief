@@ -303,6 +303,12 @@ type Sources interface {
 	Policy(ctx context.Context, fief fiefs.ID) (Policy, error)
 	// Market returns the market data of the instrument.
 	Market(ctx context.Context, in ledger.Instrument) (Market, error)
+	// Symbols returns the symbols that OpenFief knows for the ISIN, none when it knows of no
+	// listing. An intent under any other is refused, since the owner reads it as the
+	// instrument's name. They come from market data: never from an agent, a thesis or an
+	// earlier intent, and not from the owner's ledger, or an agent could find out by trying
+	// what the owner holds.
+	Symbols(ctx context.Context, isin ledger.ISIN) ([]string, error)
 	// Fees returns the fee schedule of the fief's broker.
 	Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error)
 	// Reconciled fails unless the fief's account was compared with the broker's

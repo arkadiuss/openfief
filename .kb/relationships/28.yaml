@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1efdfdaa6b2c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-test-ledgersources-symbols
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T17:02:49.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09f1615dffc9

@@ -265003,7 +265003,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-agent-intent-text
+      - type: covered_by
         target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-instrument-named-as-known
       - type: implements
         target: REQ-execution-ledger-fails-closed
   - id: SYM-m1-execution-app-submit-ruling
@@ -265114,9 +265118,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-agent-intent-text
+      - type: covered_by
         target: TEST-core-budget-ledger
       - type: covered_by
         target: TEST-core-budget-ledger-races
+      - type: implements
+        target: REQ-execution-instrument-named-as-known
       - type: implements
         target: REQ-execution-policy-decision
   - id: SYM-m1-execution-app-submit-judge-fund
@@ -312191,6 +312199,8 @@ symbols:
         target: TEST-execution-gateway-durations
       - type: implements
         target: REQ-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-lag-of-zero
   - id: SYM-gateway-execution-app-gatewaysettings-bound-fit
     title: bound.fit
     status: active
@@ -314308,3 +314318,127 @@ symbols:
         target: TEST-core-hand-orders
       - type: implements
         target: REQ-execution-hand-held
+  - id: SYM-gateway-cmd-core-auditwriter-auditwriter-batch
+    title: auditWriter.batch
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
+      recorded_at: 2026-12-25T17:01:00.446Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-batch-time-limit
+  - id: SYM-gateway-cmd-core-auditwriter-auditwriter-refuse
+    title: auditWriter.refuse
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
+      recorded_at: 2026-12-25T17:01:13.745Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-refused-entry-logged
+  - id: SYM-gateway-cmd-core-auditwriter-test-testrefusedentryislogged
+    title: TestRefusedEntryIsLogged
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
+      recorded_at: 2026-12-25T17:01:28.946Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-hanginglog
+    title: hangingLog
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
+      recorded_at: 2026-12-25T17:01:40.862Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-hanginglog-appendauditbatch
+    title: hangingLog.AppendAuditBatch
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
+      recorded_at: 2026-12-25T17:01:56.151Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-testhanginglogstopsnowriter
+    title: TestHangingLogStopsNoWriter
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
+      recorded_at: 2026-12-25T17:02:09.324Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-budgetledger-intentid-test-testinstrumentisnamedasopenfiefknowsit
+    title: TestInstrumentIsNamedAsOpenFiefKnowsIt
+    status: active
+    sourceFile: cmd/core/budgetledger_intentid_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
+      recorded_at: 2026-12-25T17:02:25.166Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-intent-text
+  - id: SYM-gateway-cmd-core-budgetledger-test-ledgersources-symbols
+    title: ledgerSources.Symbols
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
+      recorded_at: 2026-12-25T17:02:40.425Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-intent-text
+  - id: SYM-gateway-execution-intent-request-checkinstrument
+    title: Request.CheckInstrument
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
+      recorded_at: 2026-12-25T17:02:56.041Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-intent-text
+      - type: covered_by
+        target: TEST-execution-intent
+      - type: implements
+        target: REQ-execution-held-instrument-sold-by-its-name
+      - type: implements
+        target: REQ-execution-instrument-named-as-known
+  - id: SYM-gateway-execution-intent-test-testcheckinstrument
+    title: TestCheckInstrument
+    status: active
+    sourceFile: internal/execution/intent_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
+      recorded_at: 2026-12-25T17:03:10.493Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-intent

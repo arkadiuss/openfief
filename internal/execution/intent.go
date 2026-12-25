@@ -22,6 +22,12 @@ var (
 	// text (Request.CheckSent).
 	ErrIntentText = errors.New("an intent's ID is 1 to 128 letters, digits, '.', '_' and '-', and starts with a letter or a digit, " +
 		"and its symbol is 1 to 64 plain characters")
+	// ErrOtherSymbol reports an intent that names an instrument by another symbol than those
+	// OpenFief knows for its ISIN (Request.CheckInstrument).
+	ErrOtherSymbol = errors.New("the symbol isn't one OpenFief knows for the instrument's ISIN")
+	// ErrNoSymbol reports an intent for an instrument OpenFief knows no symbol for
+	// (Request.CheckInstrument).
+	ErrNoSymbol = errors.New("OpenFief knows no symbol for the instrument's ISIN, so it can't check the intent's")
 	// ErrDecisionMismatch reports a decision that does not fit the event: a
 	// reservation without an allow naming it, or a rejection without a deny.
 	ErrDecisionMismatch = errors.New("the policy decision does not allow this")
@@ -83,8 +89,9 @@ const maxSymbol = 64
 // CheckSent fails with ErrIntentText, and ErrInvalidIntent, unless the texts an agent chose
 // are short and plain: the ID is one of a record (kernel.IsRecordID), and the symbol has at
 // most maxSymbol printable ASCII characters, with no space at either end. The owner reads
-// them on pages, in the audit log and in what they sign, so an agent can write them no
-// message there, and make nothing too long. An intent stored with others before stays as it is.
+// them on pages, in the audit log and in what they sign, so none can be too long or show as
+// something it isn't. A plain symbol can still be a message, or another company's:
+// CheckInstrument refuses those. An intent stored with others before stays as it is.
 func (r *Request) CheckSent() error {
 	s := r.Instrument.Symbol
 	odd := s == "" || len(s) > maxSymbol || strings.TrimSpace(s) != s || strings.ContainsFunc(s, func(c rune) bool { return c < ' ' || c > '~' })
@@ -92,6 +99,22 @@ func (r *Request) CheckSent() error {
 		return fmt.Errorf("%w: %w", ErrInvalidIntent, ErrIntentText)
 	}
 	return nil
+}
+
+// CheckInstrument fails with ErrInvalidIntent, and why, unless OpenFief itself calls the
+// intent's instrument by the symbol the agent sent: known are the symbols it knows for the
+// ISIN, which no agent may have a say in. The owner approves an order, or places it by hand,
+// under that name. What the fief holds needs none, so that it can always be sold: it was
+// bought under a symbol that was checked.
+func (r *Request) CheckInstrument(known []string, f *fiefs.Fief) error {
+	switch {
+	case slices.Contains(known, r.Instrument.Symbol) || f.Budget.Units(r.Instrument).Sign() > 0:
+		return nil
+	case len(known) == 0:
+		return fmt.Errorf("%w: %w", ErrInvalidIntent, ErrNoSymbol)
+	default:
+		return fmt.Errorf("%w: %w", ErrInvalidIntent, ErrOtherSymbol)
+	}
 }
 
 // Origin says who an intent comes from.

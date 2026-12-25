@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-018134f44b59
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testrefusedentryislogged
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:01:35.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b64549657b72

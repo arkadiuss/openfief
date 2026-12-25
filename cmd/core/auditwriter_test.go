@@ -1,11 +1,15 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"fmt"
+	"log/slog"
 	"slices"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -241,6 +245,60 @@ func TestRefusedEntryIsToldFromAnOutage(t *testing.T) {
 	if want := (attentionapp.StuckEntries{Waiting: 2, Refused: 1}); err != nil || got != want {
 		t.Errorf("stuck are %+v, %v; want %+v", got, err, want)
 	}
+}
+
+// TestRefusedEntryIsLogged has the log refuse an entry: the core's log says so once at ERROR,
+// by the job, the database's code and the constraint, and nothing of the entry, and again
+// from the next core.
+func TestRefusedEntryIsLogged(t *testing.T) {
+	t.Parallel()
+	f := newOutboxFixture(t)
+	job := f.enqueue(t, "acc-2")
+	_, err := f.pool.Exec(t.Context(), `ALTER TABLE identity.audit_log ADD CONSTRAINT not_two CHECK (refs->0->>'id' <> 'acc-2')`)
+	noErr(t, "having the log refuse it", err)
+	for _, core := range []string{"the first core", "the next core"} {
+		var out bytes.Buffer
+		w := auditWriterOver(t, f.pool, identitypg.New(f.pool))
+		w.logger = slog.New(slog.NewTextHandler(&out, nil))
+		for range 2 {
+			noErr(t, "writing what can be", w.drain(t.Context(), 0))
+			w.forget = time.Time{} // A minute later.
+		}
+		want := fmt.Sprintf(`level=ERROR msg="the audit log refuses an entry for what it says" job=%d sqlstate=23514 constraint=not_two`, job)
+		if got := out.String(); strings.Count(got, "\n") != 1 || !strings.Contains(got, want) || strings.Contains(got, "acc-2") {
+			t.Errorf("%s logged %q, want one line with %q", core, got, want)
+		}
+	}
+}
+
+// hangingLog answers nothing the first time, as over a connection that hangs, until whoever
+// asks gives up.
+type hangingLog struct {
+	*identitypg.Store
+
+	hung atomic.Bool
+}
+
+func (l *hangingLog) AppendAuditBatch(ctx context.Context, entries []identitypg.OutboxEntry) error {
+	if !l.hung.Swap(true) {
+		<-ctx.Done()
+		return fmt.Errorf("hanging: %w", ctx.Err())
+	}
+	return l.Store.AppendAuditBatch(ctx, entries) //nolint:wrapcheck // the store's own error
+}
+
+// TestHangingLogStopsNoWriter has the log hang under the writer's own run: it gives up, and
+// the entry is written at the next look at the outbox.
+func TestHangingLogStopsNoWriter(t *testing.T) {
+	t.Parallel()
+	f := newOutboxFixture(t)
+	f.enqueue(t, "acc-1")
+	w := auditWriterOver(t, f.pool, &hangingLog{Store: identitypg.New(f.pool)})
+	w.within = 500 * time.Millisecond
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	go w.run(ctx)
+	soon(t, "writing the entry", afterOutage, func() bool { return waitingJobs(t, f.pool) == 0 })
 }
 
 // TestChangesThatCommitTheOtherWayRound has two changes that share no record commit the

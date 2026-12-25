@@ -927,6 +927,33 @@ func TestSubmitRefusesInvalidRequests(t *testing.T) {
 	}
 }
 
+// TestCheckInstrument checks that an intent names its instrument by a symbol OpenFief knows,
+// or as the fief holds it.
+func TestCheckInstrument(t *testing.T) {
+	t.Parallel()
+	holds := holding(t, fiefs.ModeAutotrade)
+	for name, tt := range map[string]struct {
+		known []string
+		fief  *fiefs.Fief
+		want  error
+	}{
+		"its symbol":              {known: []string{"TESTA"}, fief: fiefWith(t, fiefs.ModeAutotrade)},
+		"one of its symbols":      {known: []string{"TESTB", "TESTA"}, fief: fiefWith(t, fiefs.ModeAutotrade)},
+		"another symbol":          {known: []string{"TESTB", "testa", "TESTA.PL"}, fief: fiefWith(t, fiefs.ModeAutotrade), want: execution.ErrOtherSymbol},
+		"nothing known":           {fief: fiefWith(t, fiefs.ModeAutotrade), want: execution.ErrNoSymbol},
+		"held, and renamed since": {known: []string{"TESTB"}, fief: holds},
+		"held, nothing known":     {fief: holds},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			err := request(t).CheckInstrument(tt.known, tt.fief)
+			if !errors.Is(err, tt.want) || (tt.want != nil && !errors.Is(err, execution.ErrInvalidIntent)) {
+				t.Errorf("err = %v; want %v", err, tt.want)
+			}
+		})
+	}
+}
+
 // TestToReserve checks what a buy asks the lease for (D-241): its units at its
 // limit and the agent's fee estimate, which the lease raises to its fee
 // schedule's fee and to which it adds the exit-fee reserve.

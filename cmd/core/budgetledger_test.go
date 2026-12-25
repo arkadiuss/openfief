@@ -97,8 +97,10 @@ type ledgerSources struct {
 	log    *auditStopped
 	params map[execution.RuleID]execution.RuleParams
 	market executionapp.Market
-	fee    kernel.Money
-	cash   kernel.Money
+	// symbols are those known for each ISIN.
+	symbols map[string][]string
+	fee     kernel.Money
+	cash    kernel.Money
 	// accounts are those of every sleeve, and accountCash the cash of each.
 	accounts    []fiefs.SleeveAccount
 	accountCash map[ledger.AccountID]kernel.Money
@@ -140,6 +142,10 @@ func (s *ledgerSources) Market(context.Context, ledger.Instrument) (executionapp
 		s.onMarket()
 	}
 	return s.market, s.check("market")
+}
+
+func (s *ledgerSources) Symbols(_ context.Context, isin ledger.ISIN) ([]string, error) {
+	return s.symbols[isin.String()], s.check("symbols")
 }
 
 func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
@@ -326,6 +332,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	f := &ledgerFixture{pool: pool, kills: kills, outbox: &fiefOutbox{insert: client}, in: ins[0], at: time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC), on: map[fiefs.ID]ledger.AccountID{}}
 	f.sources = &ledgerSources{
 		version: "test-1",
+		symbols: map[string][]string{f.in.ISIN.String(): {f.in.Symbol}},
 		fee:     zloty(t, "1"), cash: zloty(t, "1000000"),
 		accounts: []fiefs.SleeveAccount{
 			{ID: "account-1", Connection: fiefs.ConnectionTrading},
@@ -744,6 +751,7 @@ func TestFailureAnywhereChangesNothing(t *testing.T) {
 		want          error
 	}{
 		"the rules can't be read":       {source: "policy", do: submit, want: executionapp.ErrUnavailable},
+		"the symbols can't be read":     {source: "symbols", do: submit, want: executionapp.ErrUnavailable},
 		"the market data can't be read": {source: "market", do: submit, want: executionapp.ErrUnavailable},
 		"the fees can't be read":        {source: "fees", do: submit, want: executionapp.ErrUnavailable},
 		"no good reconciliation":        {source: "reconciliation", do: submit, want: executionapp.ErrUnavailable},
@@ -778,7 +786,7 @@ func TestFailureAnywhereChangesNothing(t *testing.T) {
 // confirmed cancel, a fill and a kill, asks nothing that may be down (D-248).
 func TestExitsWorkWhileTheSourcesAreDown(t *testing.T) {
 	t.Parallel()
-	for _, down := range []string{"policy", "market", "fees", "reconciliation", "cash", "value"} {
+	for _, down := range []string{"policy", "market", "symbols", "fees", "reconciliation", "cash", "value"} {
 		t.Run(down, func(t *testing.T) {
 			t.Parallel()
 			f := newLedgerFixture(t)

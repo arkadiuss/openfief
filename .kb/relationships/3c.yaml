@@ -1315,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-346e4639b81d
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-batch
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:01:07.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1225a66afb6e
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-batch
+    to: REQ-identity-audit-batch-time-limit
+    created_at: 2026-12-25T17:01:07.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9abb4d54c48
