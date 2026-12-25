@@ -1287,3 +1287,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69f0609c8add
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-tradeid
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:02:25.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c868baec7571
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-tradeid
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:02:25.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b18861f729ca
+  - type: implements
+    from: SYM-gateway-execution-handmatch-tradeid
+    to: REQ-execution-hand-once
+    created_at: 2026-12-25T16:02:25.514Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a74aa7eb4b84

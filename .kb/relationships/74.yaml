@@ -1854,3 +1854,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f432ec4831f
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-settle
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:00:43.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2db134a12e7d
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-settle
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T16:00:43.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f878d51f1ece

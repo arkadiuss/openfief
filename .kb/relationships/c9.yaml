@@ -1658,3 +1658,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a485c206716
+  - type: specified_by
+    from: REQ-execution-hand-cancel
+    to: SCEN-execution-hand-cancel
+    created_at: 2026-12-25T15:50:54.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10da86e3b7b3

@@ -1280,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5457b320dc94
+  - type: specified_by
+    from: REQ-execution-hand-match
+    to: SCEN-execution-hand-match
+    created_at: 2026-12-25T15:50:12.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47270ad3d237
+  - type: executable_for
+    from: SYM-gateway-execution-handmatch-test-testimportedtradeof
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:05:21.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9c09e95d5b8

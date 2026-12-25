@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -80,9 +81,9 @@ type audited struct {
 
 // tradingEntry returns the audit entry of the event e of a fief that names belong to: IDs,
 // the version of the thesis and of the rules, the rules that denied, and words of closed
-// sets. It is nil for "kill.stands", which announces the kill that "kill.recorded" stored.
+// sets. It is nil for what changes nothing (executionapp.OnlyTells).
 func tradingEntry(e *fiefsapp.Event, names *fiefsapp.Names) (*identity.AuditEntry, error) {
-	if e.Kind == "kill.stands" {
+	if executionapp.OnlyTells(e.Kind) {
 		return nil, nil //nolint:nilnil // the function says nil for none
 	}
 	did, err := auditedOf(e)
@@ -100,14 +101,18 @@ func tradingEntry(e *fiefsapp.Event, names *fiefsapp.Names) (*identity.AuditEntr
 	return &out, nil
 }
 
+// causeNotTheFiefs says in an entry that the owner answered that a fill is none of the fief's.
+const causeNotTheFiefs = "not_the_fiefs"
+
 // auditedOf says what the event is in the audit log.
 func auditedOf(e *fiefsapp.Event) (audited, error) {
 	did, ok := map[string]audited{
 		"fill.booked":              {action: identity.ActionFillBooked},
 		"flow.valued":              {action: identity.ActionFiefChanged, change: "flow_valued"},
-		"kept_fill.not_the_fiefs":  {action: identity.ActionFillKept, cause: "not_the_fiefs"},
-		"kept_fill.booked_outside": {action: identity.ActionDirectTradeBooked, cause: "not_the_fiefs"},
+		"kept_fill.not_the_fiefs":  {action: identity.ActionFillKept, cause: causeNotTheFiefs},
+		"kept_fill.booked_outside": {action: identity.ActionDirectTradeBooked, cause: causeNotTheFiefs},
 		"direct_trade.booked":      {action: identity.ActionDirectTradeBooked},
+		"by_hand.not_the_order":    {action: identity.ActionFillKept, cause: causeNotTheFiefs},
 		"kill.recorded":            {action: identity.ActionKillRecorded},
 		"kill.cleared":             {action: identity.ActionKillCleared},
 	}[e.Kind]

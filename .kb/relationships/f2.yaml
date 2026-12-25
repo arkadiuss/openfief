@@ -1175,3 +1175,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30e99e2965ab
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-imported
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:52:17.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f709c1ff341c

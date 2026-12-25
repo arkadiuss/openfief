@@ -1469,3 +1469,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8e12e582e55
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-testheldtransactionistheownerstrade
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:55:21.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41f8de72c3e0
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-filled
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:57:08.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7fc562450fa
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-filled
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:57:08.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e8b98a8b630

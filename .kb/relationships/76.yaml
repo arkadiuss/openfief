@@ -1532,3 +1532,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6dbc14d450b1
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-answer
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:59:48.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14dbfc59360d
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-answer
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T15:59:48.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45be1c8b7a25
+  - type: covered_by
+    from: SYM-gateway-ledger-app-latest-ledger-latestrecord
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:06:54.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94ff9a5aeffe
+  - type: implements
+    from: SYM-gateway-ledger-app-latest-ledger-latestrecord
+    to: REQ-execution-hand-missing
+    created_at: 2026-12-25T16:06:54.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-462fd420f689

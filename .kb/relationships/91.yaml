@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b607e63ccb6
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-changed
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:00:59.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2192d2e55a62
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-changed
+    to: REQ-execution-hand-import-changed
+    created_at: 2026-12-25T16:00:59.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de7380fe982d

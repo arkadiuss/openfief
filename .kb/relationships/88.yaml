@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f157a4996943
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:53.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7880f18ab93e
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:58:53.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98e57787af41

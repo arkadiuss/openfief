@@ -1574,3 +1574,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d81c4a996101
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-fill
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:03:01.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d3be50ca64a
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-fill
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:03:01.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66a10b52c319
+  - type: implements
+    from: SYM-gateway-execution-handmatch-importedtrade-fill
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T16:03:01.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb6f6ba0fc4f

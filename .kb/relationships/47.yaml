@@ -1469,3 +1469,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-55a9716c80f6
+  - type: verified_by
+    from: SCEN-execution-hand-import-changed
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:50:33.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a350e5e8205
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-markplaced
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:59:24.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56b65ff1b887
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-markplaced
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:59:24.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99c263e966c3

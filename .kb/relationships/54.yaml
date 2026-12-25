@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee58094e6741
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-newhandfixture
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:51:36.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-155a7e6705a8

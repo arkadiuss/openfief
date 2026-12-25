@@ -1308,3 +1308,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3d20baf69662
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-placedbyhand
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:18.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e92bfa5cd05
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-placedbyhand
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:58:19.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a37e75fa594
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-handfills
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:06:17.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e717ff5997d
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-handfills
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T16:06:17.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4720dffb0e22

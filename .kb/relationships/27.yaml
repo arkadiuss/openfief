@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a053eb8b568
+  - type: verified_by
+    from: SCEN-execution-hand-cancel
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:50:49.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1aa52b805d4a

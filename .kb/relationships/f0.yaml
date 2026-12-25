@@ -1525,3 +1525,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-de0d934d2c4d
+  - type: specified_by
+    from: REQ-execution-hand-once
+    to: SCEN-execution-hand-once
+    created_at: 2026-12-25T15:50:46.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abe5284aaf72
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-handorder-canbeplacedon
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:03:56.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-beed6aa5e78d
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-handorder-canbeplacedon
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:03:56.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e97c23535826
+  - type: implements
+    from: SYM-gateway-execution-handmatch-handorder-canbeplacedon
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T16:03:57.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b99ec72313aa

@@ -313025,3 +313025,1286 @@ symbols:
         target: TEST-core-audit-writer
       - type: implements
         target: REQ-attention-audit-entry-refused
+  - id: SYM-gateway-execution-app-events-onlytells
+    title: OnlyTells
+    status: active
+    sourceFile: internal/execution/app/events.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:51:06.248Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-execution-hand-held
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture
+    title: handFixture
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:51:20.408Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-newhandfixture
+    title: newHandFixture
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:51:30.855Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture-newhand
+    title: handFixture.newHand
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:51:41.796Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-marchday
+    title: marchDay
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:51:55.777Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-imported
+    title: imported
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:52:10.222Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-trade
+    title: trade
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:52:23.959Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-first
+    title: first
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:52:37.597Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture-bought
+    title: handFixture.bought
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:52:52.541Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture-imported
+    title: handFixture.imported
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:53:02.118Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture-match
+    title: handFixture.match
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:53:12.516Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture-mark
+    title: handFixture.mark
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:53:23.249Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture-where
+    title: handFixture.where
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:53:35.698Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture-want
+    title: handFixture.want
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:53:48.240Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture-told
+    title: handFixture.told
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:54:02.290Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-wantmatched
+    title: wantMatched
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:54:14.128Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testmanualmodefromintenttofill
+    title: TestManualModeFromIntentToFill
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:54:24.237Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testtransactionimportedbeforethemarking
+    title: TestTransactionImportedBeforeTheMarking
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:54:35.089Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture-held
+    title: handFixture.held
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:54:44.608Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-handfixture-answered
+    title: handFixture.answered
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:54:54.211Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testheldtransactionistheorder
+    title: TestHeldTransactionIsTheOrder
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:55:04.946Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testheldtransactionistheownerstrade
+    title: TestHeldTransactionIsTheOwnersTrade
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:55:15.563Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testmarkedorderwaitsforitstransaction
+    title: TestMarkedOrderWaitsForItsTransaction
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:55:24.947Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testcancelofamarkedorder
+    title: TestCancelOfAMarkedOrder
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:55:34.182Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testimportthatchangesafterthematch
+    title: TestImportThatChangesAfterTheMatch
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:55:44.406Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testfillthatthefiefsbookscanttake
+    title: TestFillThatTheFiefsBooksCantTake
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:55:55.691Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testmarkingthatisrefused
+    title: TestMarkingThatIsRefused
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:56:07.268Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testonetransactionfillsoneorder
+    title: TestOneTransactionFillsOneOrder
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:56:16.651Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-cmd-core-handorders-test-testcrashbetweenthematchanditsfill
+    title: TestCrashBetweenTheMatchAndItsFill
+    status: active
+    sourceFile: cmd/core/handorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:56:25.115Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-orders
+  - id: SYM-gateway-execution-app-handbook-handbook
+    title: handBook
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:56:34.680Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handbook-handbook-match
+    title: handBook.match
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:56:43.972Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handbook-handbook-free
+    title: handBook.free
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:56:53.787Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handbook-handbook-filled
+    title: handBook.filled
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:57:03.371Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handbook-handorders-read
+    title: HandOrders.read
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:57:12.571Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handbook-handorders-readmarked
+    title: HandOrders.readMarked
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:57:22.214Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handbook-handorders-readwaiting
+    title: HandOrders.readWaiting
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:57:31.762Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-held
+  - id: SYM-gateway-execution-app-handbook-handorderof
+    title: handOrderOf
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:57:41.002Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handbook-budgetledger-placebyhand
+    title: BudgetLedger.placeByHand
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:57:50.687Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    title: BudgetLedger.cancelByHand
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:57:59.504Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-cancel
+  - id: SYM-gateway-execution-app-handorders-imports
+    title: Imports
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:58:06.799Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-placedbyhand
+    title: PlacedByHand
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:58:14.158Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handfill
+    title: HandFill
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:58:22.565Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handanswer
+    title: HandAnswer
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:58:30.984Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-held
+  - id: SYM-gateway-execution-app-handorders-handstore
+    title: HandStore
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:58:39.481Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handorders
+    title: HandOrders
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:58:48.072Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-newhandorders
+    title: NewHandOrders
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:58:57.822Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-matched
+    title: Matched
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:59:07.897Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handorders-markplaced
+    title: HandOrders.MarkPlaced
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:59:17.441Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handorders-fitting
+    title: HandOrders.Fitting
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:59:30.534Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handorders-answer
+    title: HandOrders.Answer
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:18:04.699Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-held
+  - id: SYM-gateway-execution-app-handorders-handorders-cancel
+    title: HandOrders.Cancel
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T15:59:54.142Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-cancel
+  - id: SYM-gateway-execution-app-handorders-handorders-match
+    title: HandOrders.Match
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:00:07.311Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handorders-unfilled
+    title: HandOrders.unfilled
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:00:20.473Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-cancel
+  - id: SYM-gateway-execution-app-handorders-handorders-settle
+    title: HandOrders.settle
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:00:38.921Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handorders-missing
+    title: HandOrders.missing
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:00:46.666Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-missing
+  - id: SYM-gateway-execution-app-handorders-handorders-changed
+    title: HandOrders.changed
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:00:54.671Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-import-changed
+  - id: SYM-gateway-execution-app-handorders-handorders-tell
+    title: HandOrders.tell
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:01:02.787Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-missing
+  - id: SYM-gateway-execution-app-handorders-handorders-publish
+    title: HandOrders.publish
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:01:11.038Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handorders-claim
+    title: HandOrders.claim
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:01:19.392Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-once
+  - id: SYM-gateway-execution-app-handorders-handorders-fill
+    title: HandOrders.fill
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:01:28.144Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-once
+  - id: SYM-gateway-execution-app-handorders-handorders-booked
+    title: HandOrders.booked
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:01:37.069Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-once
+  - id: SYM-gateway-execution-app-handorders-handorders-mark
+    title: HandOrders.mark
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:01:45.571Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handorders-accountof
+    title: HandOrders.accountOf
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:01:54.313Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-handorders-locked
+    title: HandOrders.locked
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:02:02.761Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-once
+  - id: SYM-gateway-execution-handmatch-importedtrade
+    title: ImportedTrade
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:02:11.622Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-tradeid
+    title: TradeID
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:02:20.855Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-once
+  - id: SYM-gateway-execution-handmatch-importedtradeof
+    title: ImportedTradeOf
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:02:29.253Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-tradedof
+    title: tradedOf
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:02:37.969Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-feeof
+    title: feeOf
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:02:47.173Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-importedtrade-fill
+    title: ImportedTrade.Fill
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:02:56.474Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-importedtrade-says
+    title: ImportedTrade.Says
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:03:05.643Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-import-changed
+  - id: SYM-gateway-execution-handmatch-handorder
+    title: HandOrder
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:03:14.834Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-handmatch
+    title: HandMatch
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:03:23.774Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-handmatches
+    title: HandMatches
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:03:32.941Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-matchbyhand
+    title: MatchByHand
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:03:42.251Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-handorder-canbeplacedon
+    title: HandOrder.CanBePlacedOn
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:03:51.403Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-handorder-missing
+    title: HandOrder.Missing
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:04:01.166Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-missing
+  - id: SYM-gateway-execution-handmatch-handorder-fits
+    title: HandOrder.fits
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:04:10.581Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-test-march
+    title: march
+    status: active
+    sourceFile: internal/execution/handmatch_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:04:20.007Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-test-handorder
+    title: handOrder
+    status: active
+    sourceFile: internal/execution/handmatch_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:04:29.771Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-test-handtrade
+    title: handTrade
+    status: active
+    sourceFile: internal/execution/handmatch_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:04:39.196Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-test-testmatchbyhand
+    title: TestMatchByHand
+    status: active
+    sourceFile: internal/execution/handmatch_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:04:48.441Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-test-testhandorderdays
+    title: TestHandOrderDays
+    status: active
+    sourceFile: internal/execution/handmatch_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:04:58.035Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-test-money
+    title: money
+    status: active
+    sourceFile: internal/execution/handmatch_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:05:07.804Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-test-testimportedtradeof
+    title: TestImportedTradeOf
+    status: active
+    sourceFile: internal/execution/handmatch_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:05:16.621Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-match
+  - id: SYM-gateway-execution-handmatch-test-testtradeidnamesonetransaction
+    title: TestTradeIDNamesOneTransaction
+    status: active
+    sourceFile: internal/execution/handmatch_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:05:25.748Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-match
+  - id: SYM-gateway-execution-postgres-handorders-store-lockbyhand
+    title: Store.LockByHand
+    status: active
+    sourceFile: internal/execution/postgres/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:05:35.092Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-once
+  - id: SYM-gateway-execution-postgres-handorders-store-keepplaced
+    title: Store.KeepPlaced
+    status: active
+    sourceFile: internal/execution/postgres/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:05:44.496Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-postgres-handorders-store-placedon
+    title: Store.PlacedOn
+    status: active
+    sourceFile: internal/execution/postgres/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:05:53.604Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-postgres-handorders-store-keephandfill
+    title: Store.KeepHandFill
+    status: active
+    sourceFile: internal/execution/postgres/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:06:03.027Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-once
+  - id: SYM-gateway-execution-postgres-handorders-store-handfills
+    title: Store.HandFills
+    status: active
+    sourceFile: internal/execution/postgres/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:06:12.105Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-postgres-handorders-store-keephandanswer
+    title: Store.KeepHandAnswer
+    status: active
+    sourceFile: internal/execution/postgres/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:06:20.976Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-held
+  - id: SYM-gateway-execution-postgres-handorders-store-denied
+    title: Store.Denied
+    status: active
+    sourceFile: internal/execution/postgres/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:06:30.344Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-held
+  - id: SYM-gateway-execution-postgres-handorders-store-tellonce
+    title: Store.TellOnce
+    status: active
+    sourceFile: internal/execution/postgres/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:06:39.477Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-missing
+  - id: SYM-gateway-ledger-app-latest-ledger-latestrecord
+    title: Ledger.LatestRecord
+    status: active
+    sourceFile: internal/ledger/app/latest.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:06:49.076Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-missing
+  - id: SYM-gateway-execution-app-handorders-handorders-answered
+    title: HandOrders.answered
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
+      recorded_at: 2026-12-25T16:27:54.363Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-orders
+      - type: implements
+        target: REQ-execution-hand-held

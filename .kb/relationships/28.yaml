@@ -1609,3 +1609,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8f49dad7b0d
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-handmatches
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:03:38.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e1c58e5db64
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-handmatches
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:03:38.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f073f9c68ae7
+  - type: implements
+    from: SYM-gateway-execution-handmatch-handmatches
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T16:03:38.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1efdfdaa6b2c

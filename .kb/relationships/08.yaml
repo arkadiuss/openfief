@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d8c63ee2004
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-placebyhand
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:57:55.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64b54fc8466e
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-budgetledger-placebyhand
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:57:56.100Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0eb8d02645a7

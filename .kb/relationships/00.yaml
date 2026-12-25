@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d405af4f5c1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-told
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:54:08.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fc4e38433f5

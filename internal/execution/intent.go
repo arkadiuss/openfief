@@ -403,8 +403,7 @@ func (i *Intent) Accept(o *Order) (Order, error) {
 // whatever its fief's mode became since: the order under the ID its import
 // gives it, for the intent's quantity and limit price, whose fills, handed
 // in, are booked against the intent's reservation as a routed order's are.
-// Which imported transaction is the order is decided outside this package
-// (D-291), which isn't built yet: nothing here matches.
+// Which imported transaction is the order is MatchByHand's to say (D-291).
 func (i *Intent) HandIn(o *Order) (Order, error) {
 	if o.BrokerID == "" || !o.Quantity.Equal(i.Quantity) || !o.Limit.Equal(i.Limit) {
 		return Order{}, fmt.Errorf("%w: the imported order is not the intent's", ErrInvalidOrder)

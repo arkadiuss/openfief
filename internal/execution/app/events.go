@@ -38,7 +38,15 @@ func EventKinds() []string {
 	add("broker_event", "unreadable", "refused")
 	add("kept_fill", "not_the_fiefs", "booked_outside")
 	add("direct_trade", "booked")
+	out = append(out, eventHeld, eventMissing, eventImportChanged, eventNotTheOrder)
 	add("kill", "recorded", "stands", "cleared")
 	add("fief", "hand_over")
 	return out
+}
+
+// OnlyTells says whether an event of the kind changes nothing and only tells somebody: that a
+// kill stands, which "kill.recorded" stored, or what the owner has to look at of an order they
+// place by hand.
+func OnlyTells(kind string) bool {
+	return kind == "kill.stands" || kind == eventHeld || kind == eventMissing || kind == eventImportChanged
 }

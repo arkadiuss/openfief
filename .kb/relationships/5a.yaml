@@ -1518,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a26e06beb94
+  - type: specified_by
+    from: REQ-execution-hand-import-changed
+    to: SCEN-execution-hand-import-changed
+    created_at: 2026-12-25T15:50:38.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb789ab98f5e

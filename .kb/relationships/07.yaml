@@ -1259,3 +1259,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a8c5ba25020
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-testfillthatthefiefsbookscanttake
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:56:01.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3394937a775b
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-handorder
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:03:20.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9439fb4233d0
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-handorder
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:03:20.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edc9c90dc0a1
+  - type: implements
+    from: SYM-gateway-execution-handmatch-handorder
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T16:03:20.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e5edbd8874e

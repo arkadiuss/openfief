@@ -1560,3 +1560,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c33c87c8aa67
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-cancel
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:00:01.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fe57c63e198
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-cancel
+    to: REQ-execution-hand-cancel
+    created_at: 2026-12-25T16:00:01.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ae709fa2b9d
