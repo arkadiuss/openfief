@@ -43,11 +43,11 @@ CREATE TABLE IF NOT EXISTS demo.marker (
 ALTER TABLE demo.marker ADD COLUMN IF NOT EXISTS loader text NOT NULL DEFAULT '';`
 
 // resetSQL drops everything the demo loaded, the ledger, valuation and portfolio
-// schemas, which migrate creates again, and the revaluations still queued
-// for it. River's own schema stays, so a core running on the database
+// schemas, and what agents traded on it (tradingSchemas), all of which migrate creates
+// again, and the revaluations still queued for it. River's own schema stays, so a core running on the database
 // keeps its workers while the demo is reseeded under it (D-161); the loads
 // that follow enqueue the revaluations again.
-const resetSQL = `DROP SCHEMA IF EXISTS ledger, valuation, portfolio CASCADE;
+const resetSQL = `DROP SCHEMA IF EXISTS ledger, valuation, portfolio, fiefs, execution, simbroker CASCADE;
 DO $$ BEGIN
     IF to_regclass('river.river_job') IS NOT NULL THEN
         DELETE FROM river.river_job WHERE state::text IN ('available', 'scheduled', 'retryable');
@@ -57,9 +57,13 @@ END $$;`
 // prepare decides, under the guard lock and before anything is written,
 // what to do with the database (demo.DecideLoad), and does its part: it
 // marks an empty database as a demo database, or empties a marked one for
-// a reset. A refused database is left untouched.
-func prepare(ctx context.Context, pool *pgxpool.Pool, cfg *config) (demo.LoadAction, error) {
-	var action demo.LoadAction
+// a reset. A refused database is left untouched. It also returns the schemas of the
+// agents' trading that the database had.
+func prepare(ctx context.Context, pool *pgxpool.Pool, cfg *config) (demo.LoadAction, []tradingSchema, error) {
+	var (
+		action demo.LoadAction
+		had    []tradingSchema
+	)
 	err := pgx.BeginFunc(ctx, pool, func(tx pgx.Tx) error {
 		if _, err := tx.Exec(ctx, "SELECT pg_advisory_xact_lock($1)", guardLock); err != nil {
 			return fmt.Errorf("taking the demo lock: %w", err)
@@ -71,12 +75,15 @@ func prepare(ctx context.Context, pool *pgxpool.Pool, cfg *config) (demo.LoadAct
 		if action, err = demo.DecideLoad(st, cfg.Reset, cfg.Loader); err != nil {
 			return fmt.Errorf("demo guard: %w", err)
 		}
+		if had, err = tradingSchemasThere(ctx, tx); err != nil {
+			return err
+		}
 		return mark(ctx, tx, action, cfg)
 	})
 	if err != nil {
-		return 0, fmt.Errorf("checking the database: %w", err)
+		return 0, nil, fmt.Errorf("checking the database: %w", err)
 	}
-	return action, nil
+	return action, had, nil
 }
 
 // inspect reads what prepare decides on: the demo marker and the rows of

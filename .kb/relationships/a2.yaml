@@ -1385,3 +1385,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a9464a73f32
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-cash
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T00:58:05.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52ab4c018853
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-cash
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T00:58:05.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3cc50b3f67f
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-cash
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-25T00:58:05.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b8021fde843
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-cash
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T00:58:05.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b92055adbdf4
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-cash
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T00:58:05.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-440a166c61a7
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-new
+    to: REQ-execution-simulated-broker-demo-only
+    created_at: 2026-12-25T01:14:20.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-645b285cf923
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-new
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:14:20.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-211aaa3314e4

@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51118afbd768
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractoneday
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:10:07.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d8d2da1390c
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-book-test-smallorder
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T01:15:36.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ac48d024399

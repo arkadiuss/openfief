@@ -1833,3 +1833,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a07a147c371
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-book-book-takes
+    to: REQ-execution-simulated-broker-cash
+    created_at: 2026-12-25T00:59:19.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf2ee481025d
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-book-book-takes
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T00:59:19.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-713986a9a358
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-book-book-takes
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T00:59:20.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11290539a451

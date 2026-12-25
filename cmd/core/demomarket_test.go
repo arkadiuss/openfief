@@ -27,7 +27,7 @@ func TestTheSimulatedBrokerTradesTheDemosPrices(t *testing.T) {
 	account := ledger.AccountID("demo-practice")
 	clock := coreNow()
 	amount := func(n int64) kernel.Money { return kernel.NewMoney(kernel.NewDecimal(n, -2), energy.Currency) }
-	m := simbroker.New(brokertest.NewMemory(), demoCloses{seed: demoSeed}, func() time.Time { return clock })
+	m := simbroker.NewPlayed(brokertest.NewMemory(), demoCloses{seed: demoSeed}, func() time.Time { return clock })
 	if err = m.Open(t.Context(), account, amount(1_000_000), amount(100)); err != nil {
 		t.Fatalf("Open: %v", err)
 	}

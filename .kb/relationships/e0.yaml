@@ -1672,3 +1672,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06ec49a2b1c9
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractsmallsales
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:10:42.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a13780aaa24

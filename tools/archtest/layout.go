@@ -24,6 +24,7 @@ const (
 	RuleBench        = "bench"
 	RuleCoreNoUI     = "core-no-ui"
 	RulePluginOTLP   = "plugin-otlp"
+	RuleTestBroker   = "test-broker"
 )
 
 // Violation is one break of a rule. Key identifies it stably across edits
@@ -58,6 +59,7 @@ func ruleTitle(rule string) string {
 		RuleBench:        "Ask box bench",
 		RuleCoreNoUI:     "Core without the UI",
 		RulePluginOTLP:   "No OTLP exporter in a plugin",
+		RuleTestBroker:   "Test broker",
 	}
 	if title, ok := titles[rule]; ok {
 		return title

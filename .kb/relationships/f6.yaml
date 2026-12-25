@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64a666f192c5
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-book-test-owesnothing
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T01:04:44.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19fef240fce7

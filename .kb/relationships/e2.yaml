@@ -1826,3 +1826,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f715084f888
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-stored
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T00:58:18.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42c78ce7e316
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-cancel
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:12:58.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9672f7103a4b

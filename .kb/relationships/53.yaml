@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17aa6ebf5255
+  - type: implements
+    from: SYM-m1-execution-brokertest-memory-memory-now
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:02:03.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98a715b911c4
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-memory-memory-now
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T01:02:03.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b52677bf7d1

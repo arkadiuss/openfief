@@ -104831,9 +104831,13 @@ symbols:
       - type: covered_by
         target: TEST-execution-brokertest
       - type: covered_by
+        target: TEST-execution-simulated-account
+      - type: covered_by
         target: TEST-execution-simulated-broker-contract
       - type: implements
         target: REQ-execution-simulated-broker
+      - type: implements
+        target: REQ-execution-simulated-broker-cash
   - id: SYM-m1-execution-app-simbroker-book-book-trade
     title: Book.Trade
     status: active
@@ -104863,9 +104867,13 @@ symbols:
       - type: covered_by
         target: TEST-execution-brokertest
       - type: covered_by
+        target: TEST-execution-simulated-account
+      - type: covered_by
         target: TEST-execution-simulated-broker-contract
       - type: implements
         target: REQ-execution-simulated-broker
+      - type: implements
+        target: REQ-execution-simulated-broker-cash
   - id: SYM-m1-execution-app-simbroker-book-book-freeunits
     title: Book.freeUnits
     status: active
@@ -104944,9 +104952,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-simulated-broker-database
+      - type: covered_by
         target: TEST-execution-simulated-broker-contract
       - type: covered_by
         target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-broker-days
       - type: implements
         target: REQ-execution-simulated-market
   - id: SYM-m1-execution-app-simbroker-broker-broker-open
@@ -104963,6 +104975,8 @@ symbols:
         target: TEST-core-simulated-broker
       - type: covered_by
         target: TEST-execution-simulated-broker-contract
+      - type: implements
+        target: REQ-execution-simulated-broker-cash
       - type: implements
         target: REQ-execution-simulated-broker-stored
   - id: SYM-m1-execution-app-simbroker-broker-broker-place
@@ -105013,6 +105027,8 @@ symbols:
         target: TEST-execution-simulated-broker-contract
       - type: implements
         target: REQ-execution-simulated-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker-days
   - id: SYM-m1-execution-app-simbroker-broker-broker-orders
     title: Broker.Orders
     status: active
@@ -105408,6 +105424,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-simulated-market
       - type: implements
+        target: REQ-execution-simulated-broker-days
+      - type: implements
         target: REQ-execution-simulated-market
   - id: SYM-m1-execution-app-simbroker-market-due
     title: due
@@ -105440,8 +105458,12 @@ symbols:
         target: TEST-core-simulated-broker
       - type: covered_by
         target: TEST-execution-simulated-broker-contract
+      - type: covered_by
+        target: TEST-execution-simulated-market
       - type: implements
         target: REQ-execution-simulated-broker-connection
+      - type: implements
+        target: REQ-execution-simulated-broker-days
   - id: SYM-m1-execution-app-simbroker-market-state-cancel
     title: State.Cancel
     status: active
@@ -105489,21 +105511,7 @@ symbols:
       - type: covered_by
         target: TEST-execution-simulated-broker-contract
       - type: implements
-        target: REQ-execution-simulated-broker-connection
-  - id: SYM-m1-execution-app-simbroker-market-readable
-    title: readable
-    status: active
-    sourceFile: internal/execution/app/simbroker/market.go
-    origin:
-      kind: agent
-      ref: Author decisions D-55, D-68, D-233, D-234 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the product's simulated broker, 2026-12-24
-      recorded_at: 2026-12-24T17:10:26.205Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-simulated-broker
-      - type: covered_by
-        target: TEST-execution-simulated-broker-contract
+        target: REQ-execution-simulated-broker-cash
       - type: implements
         target: REQ-execution-simulated-broker-connection
   - id: SYM-m1-execution-app-simbroker-market-state-fill
@@ -105568,6 +105576,8 @@ symbols:
         target: TEST-execution-simulated-broker-contract
       - type: covered_by
         target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-broker-cash
       - type: implements
         target: REQ-execution-simulated-market
   - id: SYM-m1-execution-brokertest-brokertest-broker-rules
@@ -105814,6 +105824,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-simulated-broker
+      - type: covered_by
+        target: TEST-core-simulated-broker-database
       - type: implements
         target: REQ-execution-simulated-broker-demo-only
   - id: SYM-m1-execution-simbroker-postgres-migrate-appliedversions
@@ -105901,6 +105913,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-simulated-broker
+      - type: covered_by
+        target: TEST-core-simulated-broker-database
+      - type: implements
+        target: REQ-execution-simulated-broker-demo-only
       - type: implements
         target: REQ-execution-simulated-broker-stored
   - id: SYM-m1-execution-simbroker-postgres-store-store-open
@@ -105971,6 +105987,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-simulated-broker
+      - type: covered_by
+        target: TEST-core-simulated-broker-database
       - type: implements
         target: REQ-execution-simulated-broker-demo-only
   - id: SYM-m1-execution-simbroker-postgres-store-ondemo
@@ -105985,6 +106003,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-simulated-broker
+      - type: covered_by
+        target: TEST-core-simulated-broker-database
       - type: implements
         target: REQ-execution-simulated-broker-demo-only
   - id: SYM-m1-execution-simbroker-postgres-store-load
@@ -311927,3 +311947,570 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-mcp
+  - id: SYM-m1-execution-app-simbroker-book-book-takes
+    title: Book.takes
+    status: active
+    sourceFile: internal/execution/app/simbroker/book.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T00:59:08.384Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-account
+      - type: covered_by
+        target: TEST-execution-simulated-broker-contract
+      - type: implements
+        target: REQ-execution-simulated-broker-cash
+  - id: SYM-m1-execution-app-simbroker-broker-newplayed
+    title: NewPlayed
+    status: active
+    sourceFile: internal/execution/app/simbroker/broker.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T00:59:31.347Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-broker
+      - type: covered_by
+        target: TEST-execution-simulated-broker-contract
+      - type: implements
+        target: REQ-execution-simulated-broker-days
+  - id: SYM-m1-execution-app-simbroker-broker-broker-lock
+    title: Broker.lock
+    status: active
+    sourceFile: internal/execution/app/simbroker/broker.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T00:59:52.369Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-broker
+      - type: covered_by
+        target: TEST-execution-simulated-broker-contract
+      - type: implements
+        target: REQ-execution-simulated-broker-days
+  - id: SYM-m1-execution-app-simbroker-broker-broker-clock
+    title: Broker.clock
+    status: active
+    sourceFile: internal/execution/app/simbroker/broker.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:00:10.662Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-broker-database
+      - type: covered_by
+        target: TEST-execution-simulated-broker-contract
+      - type: implements
+        target: REQ-execution-simulated-broker-days
+  - id: SYM-m1-execution-app-simbroker-market-sinceplaced
+    title: sincePlaced
+    status: active
+    sourceFile: internal/execution/app/simbroker/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:00:29.406Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-broker-days
+  - id: SYM-m1-execution-app-simbroker-market-startof
+    title: startOf
+    status: active
+    sourceFile: internal/execution/app/simbroker/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:00:52.825Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-broker-days
+  - id: SYM-m1-execution-app-simbroker-market-fit
+    title: fit
+    status: active
+    sourceFile: internal/execution/app/simbroker/market.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:01:14.884Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-broker-contract
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-broker-cash
+  - id: SYM-m1-execution-simbroker-postgres-store-store-now
+    title: Store.Now
+    status: active
+    sourceFile: internal/execution/simbroker/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:01:36.582Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-simulated-broker-database
+      - type: implements
+        target: REQ-execution-simulated-broker-days
+  - id: SYM-m1-execution-brokertest-memory-memory-now
+    title: Memory.Now
+    status: active
+    sourceFile: internal/execution/brokertest/memory.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:01:54.535Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-broker-days
+  - id: SYM-m1-execution-brokertest-memory-memory-setnow
+    title: Memory.SetNow
+    status: active
+    sourceFile: internal/execution/brokertest/memory.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:02:09.642Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-market
+      - type: implements
+        target: REQ-execution-simulated-broker-days
+  - id: SYM-m1-tools-archtest-testbroker-testbroker
+    title: TestBroker
+    status: active
+    sourceFile: tools/archtest/testbroker.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:02:26.982Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-test-broker
+  - id: SYM-m1-cmd-demo-seed-trading-tradingschema
+    title: tradingSchema
+    status: active
+    sourceFile: cmd/demo-seed/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:02:43.109Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-trading
+      - type: implements
+        target: REQ-demo-reset-empties-agent-trading
+  - id: SYM-m1-cmd-demo-seed-trading-tradingschemas
+    title: tradingSchemas
+    status: active
+    sourceFile: cmd/demo-seed/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:02:56.288Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-trading
+      - type: implements
+        target: REQ-demo-reset-empties-agent-trading
+  - id: SYM-m1-cmd-demo-seed-trading-tradingschemasthere
+    title: tradingSchemasThere
+    status: active
+    sourceFile: cmd/demo-seed/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:03:09.275Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-trading
+      - type: implements
+        target: REQ-demo-reset-empties-agent-trading
+  - id: SYM-m1-cmd-demo-seed-trading-migratetrading
+    title: migrateTrading
+    status: active
+    sourceFile: cmd/demo-seed/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:03:22.348Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-trading
+      - type: implements
+        target: REQ-demo-reset-empties-agent-trading
+  - id: SYM-m1-cmd-demo-seed-trading-test-testresetemptiestheagentstrading
+    title: TestResetEmptiesTheAgentsTrading
+    status: active
+    sourceFile: cmd/demo-seed/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:03:37.847Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading
+  - id: SYM-m1-cmd-demo-seed-trading-test-testthedocumentedwaytoemptyademo
+    title: TestTheDocumentedWayToEmptyADemo
+    status: active
+    sourceFile: cmd/demo-seed/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:03:50.631Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading
+  - id: SYM-m1-execution-app-simbroker-book-test-units
+    title: units
+    status: active
+    sourceFile: internal/execution/app/simbroker/book_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:04:07.540Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-account
+  - id: SYM-m1-execution-app-simbroker-book-test-testbookcheck
+    title: TestBookCheck
+    status: active
+    sourceFile: internal/execution/app/simbroker/book_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:04:17.604Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-account
+  - id: SYM-m1-execution-app-simbroker-book-test-testanaccountneverowesanything
+    title: TestAnAccountNeverOwesAnything
+    status: active
+    sourceFile: internal/execution/app/simbroker/book_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:04:27.255Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-account
+  - id: SYM-m1-execution-app-simbroker-book-test-owesnothing
+    title: owesNothing
+    status: active
+    sourceFile: internal/execution/app/simbroker/book_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:04:38.126Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-account
+  - id: SYM-m1-cmd-core-simbrokerdatabase-test-failswith
+    title: failsWith
+    status: active
+    sourceFile: cmd/core/simbrokerdatabase_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:04:57.261Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker-database
+  - id: SYM-m1-cmd-core-simbrokerdatabase-test-testsimulatedbrokertakesthedatabasestime
+    title: TestSimulatedBrokerTakesTheDatabasesTime
+    status: active
+    sourceFile: cmd/core/simbrokerdatabase_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:05:10.599Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker-database
+  - id: SYM-m1-cmd-core-simbrokerdatabase-test-everyday
+    title: everyDay
+    status: active
+    sourceFile: cmd/core/simbrokerdatabase_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:05:23.122Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker-database
+  - id: SYM-m1-cmd-core-simbrokerdatabase-test-everyday-closes
+    title: everyDay.Closes
+    status: active
+    sourceFile: cmd/core/simbrokerdatabase_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:05:39.474Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker-database
+  - id: SYM-m1-cmd-core-simbrokerdatabase-test-testsimulatedbrokerneedsitspricesseed
+    title: TestSimulatedBrokerNeedsItsPricesSeed
+    status: active
+    sourceFile: cmd/core/simbrokerdatabase_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:05:57.379Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker-database
+  - id: SYM-m1-cmd-core-simbrokerdatabase-test-testthemarkerstayswhilethesimulatedbrokerwrites
+    title: TestTheMarkerStaysWhileTheSimulatedBrokerWrites
+    status: active
+    sourceFile: cmd/core/simbrokerdatabase_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:06:16.853Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker-database
+  - id: SYM-m1-cmd-core-simbrokerdatabase-test-testsimulatedbrokerneverkeepsadebt
+    title: TestSimulatedBrokerNeverKeepsADebt
+    status: active
+    sourceFile: cmd/core/simbrokerdatabase_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:06:33.046Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker-database
+  - id: SYM-m1-cmd-core-simbrokerdatabase-test-testreplicasmigratethesimulatedbrokeronce
+    title: TestReplicasMigrateTheSimulatedBrokerOnce
+    status: active
+    sourceFile: cmd/core/simbrokerdatabase_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:06:52.957Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker-database
+  - id: SYM-m1-execution-app-simbroker-market-test-waiting
+    title: waiting
+    status: active
+    sourceFile: internal/execution/app/simbroker/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:07:19.448Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-app-simbroker-market-test-testadayistrieduntilitisover
+    title: TestADayIsTriedUntilItIsOver
+    status: active
+    sourceFile: internal/execution/app/simbroker/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:07:36.659Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-execution-app-simbroker-market-test-testnoorderfillsbeforeitwasplaced
+    title: TestNoOrderFillsBeforeItWasPlaced
+    status: active
+    sourceFile: internal/execution/app/simbroker/market_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:07:53.641Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-market
+  - id: SYM-m1-cmd-core-simbroker-test-testkillcancelswithoutprices
+    title: TestKillCancelsWithoutPrices
+    status: active
+    sourceFile: cmd/core/simbroker_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:08:17.985Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker
+  - id: SYM-m1-cmd-core-simbroker-test-simulated-settled
+    title: simulated.settled
+    status: active
+    sourceFile: cmd/core/simbroker_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:08:35.216Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-simulated-broker
+  - id: SYM-m1-cmd-core-simbrokercontract-test-rig-wantwholefill
+    title: rig.wantWholeFill
+    status: active
+    sourceFile: cmd/core/simbrokercontract_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:08:54.437Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-broker-contract
+  - id: SYM-m1-cmd-core-simbrokercontract-test-wantwholecancel
+    title: wantWholeCancel
+    status: active
+    sourceFile: cmd/core/simbrokercontract_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:09:12.787Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-broker-contract
+  - id: SYM-m1-cmd-core-simbrokercontract-test-contractcancelwithoutprices
+    title: contractCancelWithoutPrices
+    status: active
+    sourceFile: cmd/core/simbrokercontract_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:09:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-broker-contract
+  - id: SYM-m1-cmd-core-simbrokercontract-test-contractlateprice
+    title: contractLatePrice
+    status: active
+    sourceFile: cmd/core/simbrokercontract_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:09:44.473Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-broker-contract
+  - id: SYM-m1-cmd-core-simbrokercontract-test-contractoneday
+    title: contractOneDay
+    status: active
+    sourceFile: cmd/core/simbrokercontract_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:09:59.107Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-broker-contract
+  - id: SYM-m1-cmd-core-simbrokercontract-test-contractlastweek
+    title: contractLastWeek
+    status: active
+    sourceFile: cmd/core/simbrokercontract_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:10:14.130Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-broker-contract
+  - id: SYM-m1-cmd-core-simbrokercontract-test-contractsmallsales
+    title: contractSmallSales
+    status: active
+    sourceFile: cmd/core/simbrokercontract_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:10:31.871Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-broker-contract
+  - id: SYM-m1-cmd-core-simbrokercontract-test-contractlongnumbers
+    title: contractLongNumbers
+    status: active
+    sourceFile: cmd/core/simbrokercontract_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:10:55.668Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-broker-contract
+  - id: SYM-m1-execution-app-simbroker-broker-terms
+    title: terms
+    status: active
+    sourceFile: internal/execution/app/simbroker/broker.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:14:40.551Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simulated-broker-contract
+      - type: implements
+        target: REQ-execution-simulated-broker-cash
+  - id: SYM-m1-execution-app-simbroker-book-test-smallprice
+    title: smallPrice
+    status: active
+    sourceFile: internal/execution/app/simbroker/book_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:15:15.596Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-account
+  - id: SYM-m1-execution-app-simbroker-book-test-smallorder
+    title: smallOrder
+    status: active
+    sourceFile: internal/execution/app/simbroker/book_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:15:30.859Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-account
+  - id: SYM-m1-execution-app-simbroker-book-test-tookorrefused
+    title: tookOrRefused
+    status: active
+    sourceFile: internal/execution/app/simbroker/book_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T01:15:42.674Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-account

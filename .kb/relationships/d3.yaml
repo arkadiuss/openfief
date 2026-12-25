@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ed612ba97b0
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-demo-only
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T00:58:15.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3926a42c98d2
+  - type: specified_by
+    from: REQ-execution-simulated-broker-cash
+    to: SCEN-execution-simulated-broker-cash
+    created_at: 2026-12-25T00:58:24.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e371ea79c316

@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f5ea9517260
+  - type: verified_by
+    from: SCEN-demo-reset-empties-agent-trading
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T00:58:11.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e783279de4d

@@ -1126,3 +1126,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e494afaa2a6
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokerdatabase-test-testsimulatedbrokertakesthedatabasestime
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:05:17.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9332daa0de2a

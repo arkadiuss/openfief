@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-340e495d5ca9
+  - type: specified_by
+    from: REQ-tooling-archtest-test-broker
+    to: SCEN-tooling-archtest-test-broker
+    created_at: 2026-12-25T00:58:53.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a7b8840c648
