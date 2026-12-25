@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79b551c32a59
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-testawaitingintentisnotcalledrefused
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:03:02.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec0bc731cfde

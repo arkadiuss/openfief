@@ -1574,3 +1574,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8f4dab289bc0
+  - type: covered_by
+    from: SYM-m1-execution-postgres-attempts-door
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:01:53.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-100a3b662574
+  - type: implements
+    from: SYM-m1-execution-postgres-attempts-door
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T06:01:53.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a90b712b572f

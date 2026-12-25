@@ -153,22 +153,41 @@ type Attempt struct {
 	Window time.Duration
 }
 
+// Attempted is an attempt that was recorded.
+type Attempted struct {
+	Number int64
+	// Over says that the window had as many as the agent may send already.
+	Over bool
+	// Before are the times the agent sent an intent in the window before it, the latest ones
+	// and at most one more than it may send.
+	Before []time.Time
+}
+
 // OverTries is how many attempts over the limit one window holds at the most. One is
 // enough for the owner to be told. The others are those sent before it was rejected.
 const OverTries = 10
 
 // Attempts keeps the times agents sent an intent, which the rate limit counts.
 type Attempts interface {
-	// Attempt records a, which stays whatever comes of it for as long as a rate limit
-	// counts it, and returns the times the agent sent an intent in the window before a, the
-	// latest ones and at most Most+1. An ID sent more than once is in it as often. A fief's
-	// attempts are recorded one after another, so each sees every one before it.
+	// Attempt records a, which stays whatever comes of it for fiefs.MaxRateWindow, and
+	// returns it with those before it. A fief's attempts are recorded one after another, so
+	// each sees every one before it.
 	//
-	// It fails with ErrRateLimited, and records nothing, once the window has Most of them
-	// and either an intent rejected for that or OverTries attempts over the limit. So the
-	// window's first intent over the limit is one like any other, with its decision and its
-	// event, and a flood behind it costs no row and not the fief's lock.
-	Attempt(ctx context.Context, a *Attempt) ([]execution.Submission, error)
+	// Once the window has Most of them it is the door that a flood ends at: it records
+	// nothing and costs neither the fief's lock nor a row. It fails with
+	//
+	//   - ErrIntentExists when an intent has the ID,
+	//   - ErrRateLimited when an intent was rejected for the limit in the window, or OverTries
+	//     attempts over the limit are there,
+	//   - ErrUnavailable in place of that when the ID was sent before and no intent has it:
+	//     that attempt may still become one.
+	//
+	// So the window's first intent over the limit is one like any other, with its decision
+	// and its event.
+	Attempt(ctx context.Context, a *Attempt) (Attempted, error)
+	// GiveBack takes back an attempt over the limit that no intent came of, so that it doesn't
+	// keep out the one the owner is to be told of. It does nothing for any other.
+	GiveBack(ctx context.Context, number int64) error
 }
 
 // Store keeps the intents, their policy decisions, orders and fills. Its

@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"slices"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -128,7 +129,8 @@ func TestMarketIsAskedLast(t *testing.T) {
 // TestUncheckedIntentsCountForTheRate has the market data down: each intent that ends in
 // ErrUnavailable counts, whether it is sent under a new ID or the same one, one after
 // another or all at once. The first ones over the limit are rejected for it, and those
-// after them aren't taken.
+// after them aren't taken. The one that was sent before is still told that it couldn't be
+// checked, since it has no answer yet.
 func TestUncheckedIntentsCountForTheRate(t *testing.T) {
 	t.Parallel()
 	const most = 3
@@ -136,15 +138,8 @@ func TestUncheckedIntentsCountForTheRate(t *testing.T) {
 		"one after another": func(t *testing.T, f *ledgerFixture, subs []*executionapp.Submission) {
 			t.Helper()
 			for n, s := range subs {
-				want := executionapp.ErrRateLimited
-				switch {
-				case n < most:
-					want = executionapp.ErrUnavailable
-				case n == most:
-					want = nil
-				}
-				if _, err := f.ledger.Submit(t.Context(), s); !errors.Is(err, want) {
-					t.Errorf("intent %d: %v, want %v", n, err, want)
+				if _, err := f.ledger.Submit(t.Context(), s); !errors.Is(err, wantUnchecked(n, most, s.Request.ID)) {
+					t.Errorf("intent %d: %v, want %v", n, err, wantUnchecked(n, most, s.Request.ID))
 				}
 			}
 		},
@@ -175,13 +170,26 @@ func TestUncheckedIntentsCountForTheRate(t *testing.T) {
 	}
 }
 
+// wantUnchecked is what comes of the intent id, sent after n others at a limit of most
+// while the market data is down.
+func wantUnchecked(n, most int, id execution.IntentID) error {
+	switch {
+	case n < most, n > most && id == "same":
+		return executionapp.ErrUnavailable
+	case n == most:
+		return nil
+	}
+	return executionapp.ErrRateLimited
+}
+
 // TestIntentsFromBeforeAttemptsCount migrates a database whose intents are from a release
-// that recorded no attempts: they count.
+// that recorded no attempts: they count, also one whose ID is longer than an attempt's.
 func TestIntentsFromBeforeAttemptsCount(t *testing.T) {
 	t.Parallel()
 	f := newRuledFixture(t)
 	f.openWith(t, func(s *fiefs.RuleSpec) { s.MaxIntents = 1 })
-	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	f.exec(t, "ALTER TABLE execution.attempt DROP CONSTRAINT attempt_id_short")
+	f.submit(t, "fief-1", strings.Repeat("a", 129), execution.SideBuy, 1)
 	f.exec(t, "DROP TABLE execution.attempt", "DROP FUNCTION execution.refuse_deleting_counted_attempt", "DROP INDEX execution.broker_order_open",
 		"DELETE FROM execution.schema_migrations WHERE version = 7")
 	noErr(t, "migrating", executionpg.Migrate(t.Context(), f.pool))

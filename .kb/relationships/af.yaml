@@ -1806,13 +1806,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-bdd24b08d888
   - type: executable_for
-    from: SYM-m1-cmd-core-fiefrateflood-test-testanattemptstayswhileitcounts
-    to: TEST-core-fief-rate-flood
-    created_at: 2026-12-25T03:38:03.481Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5dd8ae76cc02
-  - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fake-test-stream-recv
     to: TEST-identity-reconcile-at-once
     created_at: 2026-12-25T01:46:15.418Z

@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d84f097ab13
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-wantunchecked
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-25T06:17:29.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50b6a3dea552

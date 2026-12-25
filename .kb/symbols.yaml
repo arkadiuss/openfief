@@ -266397,20 +266397,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-ledger-fails-closed
-  - id: SYM-m1-execution-app-submit-budgetledger-judge
-    title: BudgetLedger.judge
-    status: active
-    sourceFile: internal/execution/app/submit.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-238, D-241, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the budget ledger in PostgreSQL, 2026-12-23
-      recorded_at: 2026-12-23T11:19:16.808Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-budget-ledger
-      - type: implements
-        target: REQ-execution-ledger-fails-closed
   - id: SYM-m1-execution-app-submit-ruling
     title: ruling
     status: active
@@ -324485,20 +324471,6 @@ symbols:
         target: TEST-core-fief-rate-flood
       - type: implements
         target: REQ-execution-rate-limit-stops-a-flood
-  - id: SYM-m1-execution-app-submit-budgetledger-attempt
-    title: BudgetLedger.attempt
-    status: active
-    sourceFile: internal/execution/app/submit.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
-      recorded_at: 2026-12-25T03:35:41.770Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-rate-flood
-      - type: implements
-        target: REQ-execution-rate-limit-stops-a-flood
   - id: SYM-m1-execution-app-submit-budgetledger-available
     title: BudgetLedger.available
     status: active
@@ -324541,20 +324513,6 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-approval-rechecks-rules
-  - id: SYM-m1-execution-app-submit-activityof
-    title: activityOf
-    status: active
-    sourceFile: internal/execution/app/submit.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
-      recorded_at: 2026-12-25T03:36:11.614Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-rules-guards
-      - type: implements
-        target: REQ-execution-market-asked-last
   - id: SYM-m1-execution-postgres-attempts-sentsince
     title: sentSince
     status: active
@@ -324564,20 +324522,6 @@ symbols:
       kind: agent
       ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
       recorded_at: 2026-12-25T03:36:26.085Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-rate-flood
-      - type: implements
-        target: REQ-execution-rate-limit-stops-a-flood
-  - id: SYM-m1-execution-postgres-attempts-roomover
-    title: roomOver
-    status: active
-    sourceFile: internal/execution/postgres/attempts.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
-      recorded_at: 2026-12-25T03:36:32.629Z
     relationships:
       - type: covered_by
         target: TEST-core-fief-rate-flood
@@ -324736,18 +324680,6 @@ symbols:
       kind: agent
       ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
       recorded_at: 2026-12-25T03:37:51.560Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-fief-rate-flood
-  - id: SYM-m1-cmd-core-fiefrateflood-test-testanattemptstayswhileitcounts
-    title: TestAnAttemptStaysWhileItCounts
-    status: active
-    sourceFile: cmd/core/fiefrateflood_test.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
-      recorded_at: 2026-12-25T03:37:59.017Z
     relationships:
       - type: executable_for
         target: TEST-core-fief-rate-flood
@@ -327811,3 +327743,174 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-fiefs
+  - id: SYM-m1-execution-app-ports-attempted
+    title: Attempted
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:00:40.413Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rate-flood
+      - type: implements
+        target: REQ-execution-rate-limit-stops-a-flood
+  - id: SYM-m1-execution-app-submit-budgetledger-submit-unexported
+    title: BudgetLedger.submit
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:00:52.608Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-fiefs-reservation-atomic
+  - id: SYM-m1-execution-app-submit-budgetledger-giveback
+    title: BudgetLedger.giveBack
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:01:06.135Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rate-flood
+      - type: implements
+        target: REQ-execution-rate-limit-stops-a-flood
+  - id: SYM-m1-execution-app-submit-budgetledger-prepare
+    title: BudgetLedger.prepare
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:01:19.380Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-ledger-fails-closed
+  - id: SYM-m1-execution-app-submit-budgetledger-record
+    title: BudgetLedger.record
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:01:34.050Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rate-flood
+      - type: implements
+        target: REQ-execution-rate-limit-stops-a-flood
+  - id: SYM-m1-execution-postgres-attempts-door
+    title: door
+    status: active
+    sourceFile: internal/execution/postgres/attempts.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:01:45.748Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rate-flood
+      - type: implements
+        target: REQ-execution-rate-limit-stops-a-flood
+  - id: SYM-m1-execution-postgres-attempts-store-giveback
+    title: Store.GiveBack
+    status: active
+    sourceFile: internal/execution/postgres/attempts.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:02:00.234Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rate-flood
+      - type: implements
+        target: REQ-execution-rate-limit-stops-a-flood
+  - id: SYM-m1-cmd-core-fiefrateflood-test-testanattemptstayswhileawindowmaycountit
+    title: TestAnAttemptStaysWhileAWindowMayCountIt
+    status: active
+    sourceFile: cmd/core/fiefrateflood_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:02:16.286Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rate-flood
+  - id: SYM-m1-cmd-core-fiefrateflood-test-testalongerwindowcountswhatwassentbefore
+    title: TestALongerWindowCountsWhatWasSentBefore
+    status: active
+    sourceFile: cmd/core/fiefrateflood_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:02:30.337Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rate-flood
+  - id: SYM-m1-cmd-core-fiefrateflood-test-testanattempthasashortid
+    title: TestAnAttemptHasAShortID
+    status: active
+    sourceFile: cmd/core/fiefrateflood_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:02:44.764Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rate-flood
+  - id: SYM-m1-cmd-core-fiefrateflood-test-testawaitingintentisnotcalledrefused
+    title: TestAWaitingIntentIsNotCalledRefused
+    status: active
+    sourceFile: cmd/core/fiefrateflood_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:02:56.774Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rate-flood
+  - id: SYM-m1-cmd-core-fiefrateflood-test-testanoutagekeepsnorejectionfromtheowner
+    title: TestAnOutageKeepsNoRejectionFromTheOwner
+    status: active
+    sourceFile: cmd/core/fiefrateflood_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:03:08.936Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rate-flood
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-wantunchecked
+    title: wantUnchecked
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T06:17:25.441Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
