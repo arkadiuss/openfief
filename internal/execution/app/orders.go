@@ -56,8 +56,20 @@ func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fi
 	if err != nil {
 		return Approved{}, fmt.Errorf("approving the intent: %w", err)
 	}
-	var out Approved
+	return l.approveWith(ctx, id, by, book, func(*fiefsapp.Record, *Placed) error { return nil })
+}
+
+// approveWith is Approve once the rules and the market data are read, as book. hold is told
+// the fief and the intent as they are held, and stops it when it fails.
+func (l *BudgetLedger) approveWith(ctx context.Context, id execution.IntentID, by fiefs.Approval, book *rulebook, hold func(*fiefsapp.Record, *Placed) error) (Approved, error) {
+	var (
+		out Approved
+		err error
+	)
 	out.Outcome, err = l.onIntent(ctx, id, l.authorize, func(ctx context.Context, s *step, p *Placed) error {
+		if bad := hold(s.was, p); bad != nil {
+			return bad
+		}
 		if out.Result, out.Repeated = p.approvedBy(by); out.Repeated {
 			s.same = true
 			return nil

@@ -1196,3 +1196,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eae791b14380
+  - type: executable_for
+    from: SYM-approval-views-ui-orderapproval-test-ordersaid
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T14:11:35.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66696a992b67

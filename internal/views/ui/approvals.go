@@ -510,7 +510,34 @@ func refusedWords(rule string) string {
 	case "drawdown_limit":
 		return "The fief is too far below its highest value for this drawdown limit. Nothing was done. Ask again with a wider limit, or once it has recovered."
 	}
+	return refusedOrderWords(rule)
+}
+
+// refusedOrderWords is refusedWords for an order.
+func refusedOrderWords(rule string) string {
+	switch rule {
+	case "order_expired":
+		return "It was too late for this order when you approved. Nothing was done, and it isn't sent."
+	case "order_state":
+		return "The order didn't wait for your approval any more, as when its agent withdrew it or a kill ended it, or the fief's mode has changed since. Nothing was done."
+	}
+	if words, ok := orderRules()[rule]; ok {
+		return "The fief's rules deny this order now: " + words + ". It isn't sent, and the money it held is free again. The agent is told which rule it was."
+	}
 	return ""
+}
+
+// orderRules say what an order that a pre-trade rule denies has against it, by the rule's ID.
+func orderRules() map[string]string {
+	return map[string]string{
+		"instrument.allow-list": "they no longer name its instrument",
+		"price-band":            "its limit price is too far from the latest price",
+		"no-leverage":           "the fief hasn't the money, or the units, for it",
+		"minimum-liquidity":     "its instrument trades too little for its size",
+		"scope.side":            "they no longer allow its side",
+		"scope.max-notional":    "it is larger than one order may be",
+		"scope.expiry":          "they have ended",
+	}
 }
 
 // notTakenWords says why a request the owner signed still waits, and what to do about it.
@@ -522,6 +549,15 @@ func notTakenWords(why *identityv1.ApprovalNotTaken) string {
 	if why.GetRule() == "kill" && why.GetReason() == "unfinished" {
 		return "Not approved: the kill hasn't stopped every fief it reaches yet. It goes on by itself, so approve this request again a little later. " +
 			"Nothing was done and your signature was dropped."
+	}
+	const again = "Nothing was done and your signature was dropped. The order still waits, so you can approve it again until this request ends."
+	switch {
+	case why.GetRule() == "pre_trade_rules":
+		return "Not approved: the fief's rules or the prices they need can't be read now. " + again
+	case why.GetRule() == "fief_state" && why.GetReason() == "not_active":
+		return "Not approved: the fief isn't active, so none of its orders goes out. " + again
+	case orderRules()[why.GetRule()] != "":
+		return "Not approved: OpenFief lacks the prices or the volumes that a rule of the fief needs for this order (“" + why.GetReason() + "”). " + again
 	}
 	return "Not approved: the rule “" + why.GetRule() + "” can't be checked now (“" + why.GetReason() +
 		"”). Nothing was done and your signature was dropped. The request still waits, so you can try again later."

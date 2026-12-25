@@ -1406,3 +1406,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0b9e6a9be80f
+  - type: covered_by
+    from: SYM-approval-views-ui-orderapproval-orderwords
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T14:06:42.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fdbe8066132
+  - type: implements
+    from: SYM-approval-views-ui-orderapproval-orderwords
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:06:42.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f52e9d9a5348
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-testremovalwaitsfortheattempt
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:10:40.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcd985c8eba4

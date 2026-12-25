@@ -1693,3 +1693,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dd5904e6406b
+  - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderasking-askorder-private
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:26:09.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbd1737bad00
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderasking-askorder-private
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:26:09.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-691817d48dd8

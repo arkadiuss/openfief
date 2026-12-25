@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a093a13923f
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-refusedas
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:02:28.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b642c32b2007
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-refusedas
+    to: REQ-fiefs-asked-change-refused
+    created_at: 2026-12-25T14:02:29.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07c93a44db59

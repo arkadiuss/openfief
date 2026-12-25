@@ -120,11 +120,16 @@ type takerFunc func(ctx context.Context, r *identity.ApprovalRequest, approve id
 // What they wrote is rolled back by then (fiefsapp.Asking), so an approval that a rule
 // denies ends and changes nothing.
 func (t takerFunc) TakeApproval(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) (identity.ApprovalVerdict, error) {
-	err := t(ctx, r, approve)
-	if err == nil {
-		return identity.ApprovalVerdict{Outcome: identity.ApprovalTaken}, nil
+	if err := t(ctx, r, approve); err != nil {
+		return refusedAs(err, fiefsapp.RefusalOf)
 	}
-	rule, ok := fiefsapp.RefusalOf(err)
+	return identity.ApprovalVerdict{Outcome: identity.ApprovalTaken}, nil
+}
+
+// refusedAs returns the verdict that err, a failure to take an approval, comes to by the rule
+// that of says is behind it, or err when none is.
+func refusedAs(err error, of func(error) (fiefsapp.Refusal, bool)) (identity.ApprovalVerdict, error) {
+	rule, ok := of(err)
 	switch {
 	case !ok:
 		return identity.ApprovalVerdict{}, err
@@ -134,8 +139,8 @@ func (t takerFunc) TakeApproval(ctx context.Context, r *identity.ApprovalRequest
 	return identity.ApprovalVerdict{Outcome: identity.ApprovalNotTaken, Rule: rule.Rule, Reason: rule.Reason}, nil
 }
 
-// fiefFormat is a kind of approval of a fief, or of the clearing of a kill, whose content the
-// fiefs hold as an F and the owner signs as a C.
+// fiefFormat is a kind of approval of a fief, of one of its orders or of the clearing of a
+// kill, whose content the core holds as an F and the owner signs as a C.
 type fiefFormat[F any, C approvals.Content] struct {
 	kind, format string
 	// subject is the ID of what the approval is about.

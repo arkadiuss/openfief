@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0f3c6aec503
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-order-test-testordersayswhatittrades
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T14:11:14.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5864cbd7f224

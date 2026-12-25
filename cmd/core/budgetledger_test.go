@@ -107,6 +107,8 @@ type ledgerSources struct {
 	auditHangs bool
 	// auditTakes is how long the audit log takes to answer.
 	auditTakes time.Duration
+	// marketHangs has the market data answer nothing.
+	marketHangs bool
 	// onAudit, if there is one, runs whenever the audit log is asked.
 	onAudit func()
 	// version is the version of the rules.
@@ -134,7 +136,11 @@ func (s *ledgerSources) PolicyVersion(context.Context, fiefs.ID) (string, error)
 	return s.version, s.check("policy")
 }
 
-func (s *ledgerSources) Market(context.Context, ledger.Instrument) (executionapp.Market, error) {
+func (s *ledgerSources) Market(ctx context.Context, _ ledger.Instrument) (executionapp.Market, error) {
+	if s.marketHangs {
+		<-ctx.Done()
+		return executionapp.Market{}, errSourceDown
+	}
 	if s.onMarket != nil {
 		s.onMarket()
 	}

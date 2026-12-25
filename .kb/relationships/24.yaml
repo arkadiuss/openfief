@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa440519d2cf
+  - type: covered_by
+    from: SYM-approval-execution-app-placing-gateway-voidapproval
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:01:20.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46ec1f7f67df
+  - type: implements
+    from: SYM-approval-execution-app-placing-gateway-voidapproval
+    to: REQ-execution-order-approval-void
+    created_at: 2026-12-25T14:01:21.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62e3c429f099

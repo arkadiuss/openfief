@@ -1315,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7d1601d3815
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-orderrules
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T14:07:06.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3c11ce3c41c
+  - type: implements
+    from: SYM-approval-views-ui-approvals-orderrules
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:07:07.077Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8df8328b83f

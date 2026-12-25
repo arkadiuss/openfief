@@ -1539,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-523c38976d85
+  - type: verified_by
+    from: SCEN-execution-order-approval-taken
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T13:55:08.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58a84da1a918

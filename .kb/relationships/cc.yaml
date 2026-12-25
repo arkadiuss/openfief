@@ -1238,3 +1238,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11b4990d5535
+  - type: covered_by
+    from: SYM-approval-cmd-core-orderapproval-orderformat
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:04:34.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cd7ccdc168b
+  - type: implements
+    from: SYM-approval-cmd-core-orderapproval-orderformat
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:04:34.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f56b7d11cc3c

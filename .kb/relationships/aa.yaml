@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c50092d835d
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-neworderworld
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:07:52.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7175b3928ee9

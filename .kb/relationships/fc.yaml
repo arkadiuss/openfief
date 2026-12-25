@@ -1322,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-851bffb0ad0f
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-refusedorderwords
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T14:07:22.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62101b3bc168
+  - type: implements
+    from: SYM-approval-views-ui-approvals-refusedorderwords
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:07:22.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f4b2e42c02d

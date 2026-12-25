@@ -49,11 +49,18 @@ func draftSaying(t *testing.T, statement string) *thesis.Draft {
 
 func newFiefApprovalWorld(t *testing.T) *fiefApprovalWorld {
 	t.Helper()
+	return newFiefApprovalWorldWith(t, nil)
+}
+
+// newFiefApprovalWorldWith is newFiefApprovalWorld with other kinds of approval served too.
+func newFiefApprovalWorldWith(t *testing.T, others identityapp.ApprovalKinds) *fiefApprovalWorld {
+	t.Helper()
 	w := &fiefApprovalWorld{ledgerFixture: newLedgerFixture(t), served: &fiefApprovals{}}
 	now := func() time.Time { return w.at }
 	origins, err := identity.NewOrigins([]string{localUI})
 	noErr(t, "the origins", err)
 	cfg := &authConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy(), ApprovalKinds: w.served.kinds()}
+	maps.Copy(cfg.ApprovalKinds, others)
 	w.auth, _, err = newAuthWithOutbox(w.pool, cfg, now, nil, quiet())
 	noErr(t, "the owner's side", err)
 	w.served.approvals, err = newApprovals(w.pool, cfg.ApprovalKinds, cfg.ApprovalCallbacks, now)

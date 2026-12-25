@@ -16,7 +16,8 @@ var errOtherKill = errors.New("the content is about another kill")
 
 // FiefApprovalViews returns the views of the approvals of a fief: a new fief, a lease
 // change, a move to a more autonomous mode, a looser rule set (D-244) and making a
-// suspended fief active again (D-270), and of the clearing of a kill (D-275). They read what the core writes with the same code.
+// suspended fief active again (D-270), of the clearing of a kill (D-275), and of one order in
+// approve-each mode. They read what the core writes with the same code.
 //
 // The view of a new fief says every term of it that is signed, its instruments and the
 // parameters of its pre-trade rules among them (D-242), and has the page show the text of
@@ -29,6 +30,7 @@ func FiefApprovalViews() []ApprovalView {
 		fiefView(approvals.KindRuleChange, approvals.FormatRuleChange, "Looser rules", ruleChangeWords),
 		fiefView(approvals.KindReapproval, approvals.FormatReapproval, "Fief active again", reapprovalWords),
 		fiefView(approvals.KindKillClear, approvals.FormatKillClear, "Kill cleared", killClearWords),
+		fiefView(approvals.KindOrder, approvals.FormatOrder, "Order", orderWords),
 	}
 }
 

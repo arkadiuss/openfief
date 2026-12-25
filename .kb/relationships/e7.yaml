@@ -1735,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2cdf19bb513b
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefcalendar-simulatedvenue-nextclose
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:02:15.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb72b3bde0ad
+  - type: implements
+    from: SYM-approval-cmd-core-fiefcalendar-simulatedvenue-nextclose
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:02:16.052Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a7a768e22e4

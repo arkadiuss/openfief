@@ -28,7 +28,10 @@ type simulatedVenue struct {
 	loc *time.Location
 }
 
-var _ executionapp.Calendars = (*simulatedVenue)(nil)
+var (
+	_ executionapp.Calendars = (*simulatedVenue)(nil)
+	_ executionapp.Closes    = (*simulatedVenue)(nil)
+)
 
 // Sessions returns the venue's sessions from the price's own to the one of the day it is
 // at the time at. The calendar has no end, since every Monday to Friday is a trading day,
@@ -45,6 +48,15 @@ func (v *simulatedVenue) Sessions(_ context.Context, in ledger.Instrument, p *ex
 		return execution.Calendar{}, fmt.Errorf("the simulated venue's sessions: %w", err)
 	}
 	return execution.Calendar{Sessions: sessions, Until: at}, nil
+}
+
+// NextClose returns the end of the session that an order for the instrument sent at the time
+// at would trade in, and errNoCalendar for one the venue doesn't trade.
+func (v *simulatedVenue) NextClose(_ context.Context, in ledger.Instrument, at time.Time) (time.Time, error) {
+	if !slices.Contains(v.trades, in) {
+		return time.Time{}, fmt.Errorf("%w: %s", errNoCalendar, in)
+	}
+	return execution.SimulatedClose(at, v.loc) //nolint:wrapcheck // it says what failed
 }
 
 // TurnoverDays returns the completed trading days a turnover asked for today is of, and

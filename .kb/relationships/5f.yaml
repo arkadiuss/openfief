@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1998611b1d5a
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-order-test-testordersubjectnamesanyintent
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T14:11:25.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0335811a317c

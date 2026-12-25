@@ -1476,3 +1476,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-85f1aaffbde7
+  - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderrequests
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T13:56:19.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e976d4019f37
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderrequests
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T13:56:19.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-895683594404

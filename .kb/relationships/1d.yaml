@@ -1966,3 +1966,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4df2687e1b06
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-orderworld-asked
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:08:19.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f75c54550087

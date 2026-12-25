@@ -1707,3 +1707,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e735a9a1f049
+  - type: covered_by
+    from: SYM-approval-cmd-core-orderapproval-ordertaker-takeapproval
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:03:34.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-119650670405
+  - type: implements
+    from: SYM-approval-cmd-core-orderapproval-ordertaker-takeapproval
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:03:34.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1ae7ac8a95d

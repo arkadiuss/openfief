@@ -1308,3 +1308,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2a20e25c92f
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-order-test-testorderstays
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T14:11:03.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-573ecf351c63

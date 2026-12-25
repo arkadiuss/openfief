@@ -252,6 +252,8 @@ type Fiefs interface {
 	Stopping
 
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
+	// InTxWaiting is InTx with no wait for any one lock longer than wait.
+	InTxWaiting(ctx context.Context, wait time.Duration, fn func(ctx context.Context) error) error
 	Read(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
 	Lock(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
 	Save(ctx context.Context, c *fiefsapp.Change) error

@@ -1,0 +1,265 @@
+package app
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/ledger"
+)
+
+// ErrNotAsked reports an intent that no approval is asked for: it doesn't wait for the
+// owner any more, or the owner places its order by hand.
+var ErrNotAsked = errors.New("the intent waits for no approval")
+
+// AskedOrder is the order of an agent's intent as the owner approves it (D-244): whose it
+// is, what it trades, and when it is too late for it.
+type AskedOrder struct {
+	Request execution.Request
+	Agent   fiefsapp.AgentID
+	Sleeve  fiefsapp.SleeveID
+	Thesis  string
+	Account ledger.AccountID
+	// ExpiresAt is the intent's own expiry, zero for none.
+	ExpiresAt time.Time
+}
+
+// OrderRequests puts the orders that wait for the owner before them.
+type OrderRequests interface {
+	// RequestOrder asks for the approval of o, which can be given before until. Asking
+	// again for what is open already changes nothing. It is part of the transaction ctx
+	// carries, and what the core still owes for an earlier request of the same intent is
+	// done in it first (OrderAsking.EndOrder).
+	RequestOrder(ctx context.Context, o *AskedOrder, until time.Time) error
+}
+
+// Closes tells when the markets of instruments close.
+type Closes interface {
+	// NextClose returns the end of the session that an order for the instrument sent at the
+	// time at would trade in: the one that is on, or else the next one. It fails when it
+	// doesn't know.
+	NextClose(ctx context.Context, in ledger.Instrument, at time.Time) (time.Time, error)
+}
+
+// OrderAsking is how the orders of a fief in approve-each mode get the owner's approval
+// (D-244), and how that routes them (D-277). The core asks by itself, once an intent waits:
+// no agent and nobody else has a way to.
+type OrderAsking struct {
+	ledger   *BudgetLedger
+	closes   Closes
+	requests OrderRequests
+}
+
+// NewOrderAsking returns the use cases over l, with the ends of the trading sessions told
+// by closes and each request put before the owner by requests.
+func NewOrderAsking(l *BudgetLedger, closes Closes, requests OrderRequests) *OrderAsking {
+	return &OrderAsking{ledger: l, closes: closes, requests: requests}
+}
+
+// AskWaiting asks for the approval of every intent that waits for the owner's. One that
+// can't be asked for now doesn't keep the others from it, and is asked for the next time.
+// Asking again changes nothing for what was asked before, and one past its expiry is left to
+// whoever ends those (BudgetLedger.Waiting).
+func (a *OrderAsking) AskWaiting(ctx context.Context) error {
+	all, err := a.ledger.Waiting(ctx)
+	if err != nil {
+		return err
+	}
+	var failed []error
+	for i := range all {
+		if all[i].State != execution.StateAwaitingApproval {
+			continue
+		}
+		if err := a.AskOrder(ctx, all[i].Intent); err != nil && !errors.Is(err, ErrNotAsked) && !errors.Is(err, ErrExpired) {
+			failed = append(failed, err)
+		}
+	}
+	return errors.Join(failed...)
+}
+
+// AskOrder asks for the approval of the order of the intent id. The request lives until the
+// session the order would trade in closes, or until the intent's own expiry if that comes
+// first (D-276). Without knowing when that is, nothing is asked. It fails with ErrNotAsked
+// for an intent that no approval is asked for, and with ErrExpired for one past its expiry.
+func (a *OrderAsking) AskOrder(ctx context.Context, id execution.IntentID) error {
+	if err := a.askOrder(ctx, id); err != nil {
+		return fmt.Errorf("asking for the approval of an order: %w", err)
+	}
+	return nil
+}
+
+// askedOrder is the order of p's intent, of the fief of rec.
+func askedOrder(rec *fiefsapp.Record, p *Placed) *AskedOrder {
+	return &AskedOrder{
+		Request: p.Intent.Request, Agent: rec.Agent, Sleeve: rec.Sleeve, Thesis: rec.Thesis, Account: rec.Fief.Account, ExpiresAt: p.ExpiresAt,
+	}
+}
+
+// takeMarketWait is how long taking an approval waits for the rules and the market data
+// before it holds anything, and takeLockWait how long for a lock after that. Both together
+// stay below what the approvals give a taker, so that a market that doesn't answer is known
+// to be missing, and the request waits.
+const (
+	takeMarketWait = 4 * time.Second
+	takeLockWait   = 3 * time.Second
+)
+
+// TakeOrder has the owner's approval by route the intent id, as BudgetLedger.Approve does:
+// the rules check it once more (D-277). The rules and the market data are read first, while
+// nothing is held. approve uses the approval up for the order it is given, made anew from
+// what is stored, and is called last, in the transaction that routes the intent, the
+// caller's when ctx carries one: when it fails, nothing changes. For an outcome other than
+// execution.ApprovalRouted it isn't called: an intent that a rule denies is released all
+// the same, and one that can't be checked keeps waiting. OrderRefusalOf says of a failure
+// whether a rule is behind it.
+func (a *OrderAsking) TakeOrder(ctx context.Context, by fiefs.Approval, id execution.IntentID, approve func(context.Context, *AskedOrder) error) (execution.ApprovalResult, error) {
+	l := a.ledger
+	was, err := l.store.Intent(ctx, id)
+	if err != nil {
+		return execution.ApprovalResult{}, fmt.Errorf("reading the intent: %w", err)
+	}
+	book, err := a.readMarket(ctx, &was.Intent)
+	if err != nil {
+		return execution.ApprovalResult{}, fmt.Errorf("taking the approval of an order: %w", err)
+	}
+	var out Approved
+	err = l.fiefs.InTxWaiting(ctx, takeLockWait, func(ctx context.Context) error {
+		var (
+			made *AskedOrder
+			bad  error
+		)
+		out, bad = l.approveWith(ctx, id, by, book, func(rec *fiefsapp.Record, p *Placed) error {
+			if made = askedOrder(rec, p); p.Intent.State != execution.StateAwaitingApproval {
+				return ErrNotAsked
+			}
+			return nil
+		})
+		switch {
+		case bad != nil:
+			return bad
+		case out.Repeated:
+			return fiefsapp.ErrApprovalUsed
+		case out.Result.Outcome != execution.ApprovalRouted:
+			return nil
+		}
+		return approve(ctx, made)
+	})
+	if err != nil {
+		return execution.ApprovalResult{}, fmt.Errorf("taking the approval of an order: %w", err)
+	}
+	return out.Result, nil
+}
+
+// EndOrder releases the intent id, whose request ended without an approval: on EventDeny as
+// the owner denied it, and on EventExpire as it expired (D-249). One that waits no more
+// stays as it is.
+func (a *OrderAsking) EndOrder(ctx context.Context, id execution.IntentID, on execution.Event) error {
+	to := (*execution.Intent).Expire
+	if on == execution.EventDeny {
+		to = (*execution.Intent).Deny
+	}
+	_, err := a.ledger.onIntent(ctx, id, a.ledger.change, func(_ context.Context, s *step, p *Placed) error {
+		if p.Intent.State != execution.StateAwaitingApproval {
+			s.same = true
+			return nil
+		}
+		return s.release(p, to)
+	})
+	if err != nil {
+		return fmt.Errorf("ending an order that wasn't approved: %w", err)
+	}
+	return nil
+}
+
+func (a *OrderAsking) askOrder(ctx context.Context, id execution.IntentID) error {
+	l := a.ledger
+	was, err := l.store.Intent(ctx, id)
+	if err != nil {
+		return fmt.Errorf("reading the intent: %w", err)
+	}
+	at, err := l.now(ctx)
+	if err != nil {
+		return err
+	}
+	until, err := a.closes.NextClose(ctx, was.Intent.Instrument, at)
+	if err != nil {
+		return fmt.Errorf("finding the end of the session: %w", err)
+	}
+	return l.fiefs.InTx(ctx, func(ctx context.Context) error { //nolint:wrapcheck // the caller says what failed
+		rec, err := l.fiefs.Lock(ctx, was.Intent.Fief)
+		if err != nil {
+			return fmt.Errorf("locking the fief: %w", err)
+		}
+		p, err := a.waiting(ctx, &rec, id)
+		if err != nil {
+			return err
+		}
+		if !p.ExpiresAt.IsZero() && p.ExpiresAt.Before(until) {
+			until = p.ExpiresAt
+		}
+		if !at.Before(until) {
+			return ErrExpired
+		}
+		if err = a.requests.RequestOrder(ctx, askedOrder(&rec, &p), until); err != nil {
+			return fmt.Errorf("putting it before the owner: %w", err)
+		}
+		// An earlier request that ended may have released the intent only now.
+		_, err = a.waiting(ctx, &rec, id)
+		return err
+	})
+}
+
+// waiting returns the intent id of the fief of rec, or fails with ErrNotAsked unless it
+// waits for an approval now.
+func (a *OrderAsking) waiting(ctx context.Context, rec *fiefsapp.Record, id execution.IntentID) (Placed, error) {
+	p, err := a.ledger.store.Intent(ctx, id)
+	if err != nil {
+		return Placed{}, fmt.Errorf("reading the intent: %w", err)
+	}
+	if p.Intent.State != execution.StateAwaitingApproval || p.Intent.Origin != execution.OriginAgent ||
+		rec.Fief.State != fiefs.StateActive || rec.Fief.Mode == fiefs.ModeManual {
+		return Placed{}, ErrNotAsked
+	}
+	return p, nil
+}
+
+// readMarket reads what the intent is checked with, and gives up in time.
+func (a *OrderAsking) readMarket(ctx context.Context, i *execution.Intent) (*rulebook, error) {
+	short, cancel := context.WithTimeout(ctx, takeMarketWait)
+	defer cancel()
+	book, err := a.ledger.rulebookToRoute(short, i)
+	if err != nil && short.Err() != nil && ctx.Err() == nil {
+		return nil, fmt.Errorf("%w: it took too long: %w", ErrUnavailable, err)
+	}
+	return book, err
+}
+
+// ruleOrderState names the rule that an order has to wait for the approval.
+const ruleOrderState = "order_state"
+
+// OrderRefusalOf returns the rule that err, a failure of TakeOrder, comes from, as
+// fiefsapp.RefusalOf does. While the fief isn't active the request waits: the owner may make
+// it active again before the intent expires.
+func OrderRefusalOf(err error) (fiefsapp.Refusal, bool) {
+	if _, wrong := errors.AsType[*execution.TransitionError](err); wrong {
+		return fiefsapp.Refusal{Rule: ruleOrderState}, true
+	}
+	for _, r := range []struct {
+		err error
+		by  fiefsapp.Refusal
+	}{
+		{ErrNotAsked, fiefsapp.Refusal{Rule: ruleOrderState}},
+		{ErrUnavailable, fiefsapp.Refusal{Rule: "pre_trade_rules", Reason: "unavailable"}},
+		{fiefs.ErrNotActive, fiefsapp.Refusal{Rule: "fief_state", Reason: "not_active"}},
+		{ErrExpired, fiefsapp.Refusal{Rule: "order_expired"}},
+	} {
+		if errors.Is(err, r.err) {
+			return r.by, true
+		}
+	}
+	return fiefsapp.RefusalOf(err)
+}

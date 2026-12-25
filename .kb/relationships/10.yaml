@@ -1658,3 +1658,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f28c98b217b9
+  - type: covered_by
+    from: SYM-approval-execution-app-placing-gateway-voidlocked
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:01:34.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-480cfdcb5094
+  - type: implements
+    from: SYM-approval-execution-app-placing-gateway-voidlocked
+    to: REQ-execution-order-approval-void
+    created_at: 2026-12-25T14:01:34.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dfa89245dfc
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-testremovedpasskeystopsanunsentorder
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:10:29.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3203ba05db0e
