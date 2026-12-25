@@ -168930,19 +168930,6 @@ symbols:
         target: TEST-tooling-kibi-coverage
       - type: implements
         target: REQ-tooling-kibi-coverage-cache
-  - id: SYM-tooling-kibi-coverage-cache-key
-    title: cache_key
-    sourceFile: scripts/kibi-coverage.sh
-    status: active
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-11-07T21:14:38.726Z
-    relationships:
-      - type: covered_by
-        target: TEST-tooling-kibi-coverage
-      - type: implements
-        target: REQ-tooling-kibi-coverage-cache
   - id: SYM-tooling-kibi-coverage-test-run
     title: run
     sourceFile: scripts/tests/kibi-coverage.test.sh
@@ -327918,3 +327905,45 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-rules-guards
+  - id: SYM-tooling-kibi-coverage-tool-key
+    title: tool_key
+    status: active
+    sourceFile: scripts/kibi-coverage.sh
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'The author''s answer to the coordinator session, 2026-12-25: yes, make both changes'
+      recorded_at: 2026-12-25T13:42:09.315Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-kibi-coverage
+      - type: implements
+        target: REQ-tooling-kibi-coverage-cache
+  - id: SYM-tooling-kibi-coverage-kb-key
+    title: kb_key
+    status: active
+    sourceFile: scripts/kibi-coverage.sh
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'The author''s answer to the coordinator session, 2026-12-25: yes, make both changes'
+      recorded_at: 2026-12-25T13:42:20.956Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-kibi-coverage
+      - type: implements
+        target: REQ-tooling-kibi-coverage-cache
+  - id: SYM-tooling-kibi-coverage-keep-report
+    title: keep_report
+    status: active
+    sourceFile: scripts/kibi-coverage.sh
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: 'The author''s answer to the coordinator session, 2026-12-25: yes, make both changes'
+      recorded_at: 2026-12-25T14:03:17.277Z
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-kibi-coverage
+      - type: implements
+        target: REQ-tooling-kibi-coverage-cache

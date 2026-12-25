@@ -13,7 +13,7 @@
 - **One recorded exception to "a firm requirement changes only through `supersedes`".** On 2026-11-21 the owner approved rewording the firm REQ-identity-authz-owner-acts-every-account in place, and its Context records it. The owner chose to keep it as it is, so it stays; it is no precedent, and any other firm requirement still changes only through `supersedes`.
 - **Blocked commit:** the pre-commit gate blocks unowned or uncovered behavioral symbols. Fix the cause with kibi's own `kibi-commit-review` skill; never bypass the hook.
 - **Learn the workflow on demand** from kibi's bundled skills (`kibi-usage`, `kibi-commit-review`). Don't preload them.
-- **Before handing work back,** run the full check, and show kibi's signoff summary when requirements changed.
+- **Before handing work back,** run the affected checks (`task check:commit`; CI runs the full check before anything reaches `main`), and show kibi's signoff summary when requirements changed.
 
 ## Evidence, as kibi counts it
 
