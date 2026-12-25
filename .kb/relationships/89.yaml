@@ -1441,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-45ad656e5512
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-ledgerfixture-wantexpired
+    to: TEST-core-fief-rules
+    created_at: 2026-12-25T15:55:06.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcc6184edaae

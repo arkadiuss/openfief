@@ -1616,3 +1616,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-add8f6a070af
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-testascopeextendedmeanwhileendsnointent
+    to: TEST-core-fief-rules
+    created_at: 2026-12-25T15:55:17.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7653c095e1a9

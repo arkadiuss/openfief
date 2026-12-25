@@ -269,7 +269,8 @@ func (g *Gateway) CancelSale(ctx context.Context, s *OpenSale) error {
 // over already is left as it is, and one the owner placed by hand is refused with
 // ErrNoConnection.
 //
-// An intent not routed yet is released, and so is a routed one whose order was never
+// An intent not routed yet is released, at EventExpire only once it is over
+// (BudgetLedger.Expire), and so is a routed one whose order was never
 // tried. An order the broker has is cancelled, and what it confirms unfilled is
 // released. While a call to the broker has no answer nothing is: the order is cancelled
 // once it turns up, or the intent released once the broker has shown that it never took

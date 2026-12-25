@@ -329678,3 +329678,79 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-scope
+  - id: SYM-fiefvalue-fiefs-worth-close-unsettled
+    title: Close.unsettled
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the third review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:54:17.608Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-m1-execution-app-orders-budgetledger-over
+    title: BudgetLedger.over
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the third review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:54:28.493Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testanoutagemakesnoclosefinal
+    title: TestAnOutageMakesNoCloseFinal
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the third review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:54:39.753Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-m1-cmd-core-fiefrules-test-ledgerfixture-awaiting
+    title: ledgerFixture.awaiting
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the third review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:54:49.449Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-ledgerfixture-wantexpired
+    title: ledgerFixture.wantExpired
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the third review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:55:00.569Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-cmd-core-fiefrules-test-testascopeextendedmeanwhileendsnointent
+    title: TestAScopeExtendedMeanwhileEndsNoIntent
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the third review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:55:11.036Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules

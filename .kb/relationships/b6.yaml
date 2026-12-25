@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c76a1f30ca85
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testanoutagemakesnoclosefinal
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:54:45.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-099b59aa66b7

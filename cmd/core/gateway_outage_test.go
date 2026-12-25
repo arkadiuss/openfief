@@ -654,12 +654,16 @@ func TestCancelOfASecondOrderIsNotTheFirsts(t *testing.T) {
 	}
 }
 
-// TestExpiryOfAnIntentThatWaitsReleasesIt expires an intent the owner hasn't
-// approved, and one they approve meanwhile.
+// TestExpiryOfAnIntentThatWaitsReleasesIt expires an intent the owner hasn't approved, before
+// its fief's scope ends, which leaves it as it is, and then twice after.
 func TestExpiryOfAnIntentThatWaitsReleasesIt(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
+	f.sources.params[execution.RuleScopeExpiry][execution.ParamExpires] = f.clock.now().Add(time.Minute).UTC().Format(time.RFC3339)
 	f.waitingToo(t)
+	noErr(t, "expiring too early", f.gateway.Cancel(t.Context(), "fief-2", "waits", execution.EventExpire))
+	f.want(t, "waits", "awaiting_approval")
+	f.clock.pass(2 * time.Minute)
 	noErr(t, "expiring", f.gateway.Cancel(t.Context(), "fief-2", "waits", execution.EventExpire))
 	f.want(t, "waits", "released")
 	if got := f.usage(t, "fief-2"); got != "0 0 0 0" {

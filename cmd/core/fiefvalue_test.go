@@ -572,6 +572,32 @@ func TestADayWhoseCloseNeverComesIsTold(t *testing.T) {
 	}
 }
 
+// TestAnOutageMakesNoCloseFinal has the source of a held instrument down for six sessions
+// after a close that was too low. It is corrected once the source is back, so it must not have
+// been taken as final: the peak would be too low and the limit too wide. Until then the owner
+// is told of the day.
+func TestAnOutageMakesNoCloseFinal(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.holding(t)
+	f.closeOf(t, "2026-03-03", "100")
+	f.on(t, "2026-03-11")
+	got := f.check(t)
+	told := got.Unjudged()
+	want := fiefsapp.MissedDay{Day: demoDate(t, "2026-03-03"), Why: &fiefs.ValueUnknownError{Why: fiefs.UnknownCloseUnconfirmed, Instrument: f.in}}
+	if got.Reached || len(told) == 0 || !reflect.DeepEqual(told[0], want) {
+		t.Errorf("during the outage the check found %+v, want an active fief and Tuesday as a day to tell of", got)
+	}
+	f.closeOf(t, "2026-03-03", "150")
+	for _, day := range []string{"2026-03-04", "2026-03-05", "2026-03-06", "2026-03-09", "2026-03-10"} {
+		f.closeOf(t, day, "110")
+	}
+	if got = f.check(t); !got.Reached || len(got.Unjudged()) != 0 {
+		t.Errorf("with the source back the check found %+v, want the fief suspended", got)
+	}
+	f.wantPeak(t, "6999", "5399")
+}
+
 // interruptedMoney runs then once, right after the fief's sweeps got their values.
 type interruptedMoney struct {
 	executionapp.Money

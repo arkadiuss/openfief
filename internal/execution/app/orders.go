@@ -232,10 +232,40 @@ func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID) (Outcome
 	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Deny) })
 }
 
-// Expire ends an intent that expired before it was routed and releases its
-// reservation. A routed one's expiry cancels its order (Cancel).
+// Expire ends an intent that expired before it was routed, by its own expiry or, for an
+// agent's, its fief's scope's, and releases its reservation. Both are read again here, with
+// the fief held and by the database's time, so one whose end the owner put off meanwhile
+// keeps waiting: nothing changes then, and Outcome.Released is empty. A routed one's expiry
+// cancels its order (Cancel).
 func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Expire) })
+	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
+		if _, err := p.Intent.Expire(); err != nil {
+			return fmt.Errorf("ending the intent: %w", err)
+		}
+		over, err := l.over(ctx, p)
+		if err != nil {
+			return err
+		}
+		if !over {
+			s.same = true
+			return nil
+		}
+		return s.release(p, (*execution.Intent).Expire)
+	})
+}
+
+// over says whether the intent's own expiry or its fief's scope's has passed. An end that is
+// zero never does.
+func (l *BudgetLedger) over(ctx context.Context, p *Placed) (bool, error) {
+	at, err := l.now(ctx)
+	if err != nil {
+		return false, err
+	}
+	passed := func(end time.Time) bool { return !end.IsZero() && !at.Before(end) }
+	if passed(p.ExpiresAt) {
+		return true, nil
+	}
+	return p.Intent.Origin == execution.OriginAgent && passed(l.scopeEnds(ctx, p.Intent.Fief)), nil
 }
 
 // Withdraw ends an intent its agent withdrew before it was routed and releases its

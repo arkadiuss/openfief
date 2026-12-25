@@ -38,6 +38,10 @@ const (
 	// source may still correct it, and the day has no value yet. The value of the present is
 	// known by it.
 	UnknownCloseProvisional UnknownWhy = "close_provisional"
+	// UnknownCloseUnconfirmed: the close that a day ends with is still the newest one stored of
+	// something the fief holds, after longer than a price may be old. Its source is likely
+	// down, and may correct it once it is back.
+	UnknownCloseUnconfirmed UnknownWhy = "close_unconfirmed"
 	// UnknownCloseMissing: the close of a day's own session never came, and no later one
 	// either for as long as a price may be old. Whether the instrument fell that day isn't
 	// known, and waiting is unlikely to tell.
@@ -85,8 +89,8 @@ type Close struct {
 	// together with the next one, and may correct it then.
 	Provisional bool
 	// Overdue says that the newest close stored has had no later one for longer than a price
-	// may be old (Quote.TooOld), as when nobody holds the instrument any more and its source
-	// isn't asked. Nothing is expected to correct it or to follow it then.
+	// may be old (Quote.TooOld): nobody holds the instrument any more, so its source isn't
+	// asked, or its source is down.
 	Overdue bool
 	// Unknown is why there is no close to value by, empty when there is one.
 	Unknown UnknownWhy
@@ -153,9 +157,11 @@ func (b *Book) OldestClose(closes map[ledger.Instrument]Close) kernel.Date {
 // DayValue is Value at the end of a day, for good: a day is valued once and may raise the
 // fief's peak. It fails while one of the day's own closes is awaited, which an earlier one
 // would hide, and while one is provisional, since a close corrected later would leave a wrong
-// peak behind. Neither waits for ever: a provisional close that is overdue is taken as final,
-// or a high just before a holding is sold would never count, and an awaited one is missing.
-func (b *Book) DayValue(closes map[ledger.Instrument]Close) (kernel.Money, error) {
+// peak behind. Once they are overdue it depends on now, what the fief has at present. A
+// provisional close of what it holds no more is taken as final, or a high just before a
+// holding is sold would never count. One of what it still holds is unconfirmed, since a later
+// close is still to come. An awaited one is missing either way.
+func (b *Book) DayValue(closes map[ledger.Instrument]Close, now *Book) (kernel.Money, error) {
 	for _, in := range sortedInstruments(b.Units) {
 		if c := closes[in]; c.Awaited && c.Overdue {
 			return kernel.Money{}, &ValueUnknownError{Why: UnknownCloseMissing, Instrument: in}
@@ -168,11 +174,26 @@ func (b *Book) DayValue(closes map[ledger.Instrument]Close) (kernel.Money, error
 		return kernel.Money{}, err
 	}
 	for _, in := range sortedInstruments(b.Units) {
-		if c := closes[in]; c.Provisional && !c.Overdue {
-			return kernel.Money{}, &ValueUnknownError{Why: UnknownCloseProvisional, Instrument: in}
+		c := closes[in]
+		if why := c.unsettled(now.Units[in].Sign() > 0); why != "" {
+			return kernel.Money{}, &ValueUnknownError{Why: why, Instrument: in}
 		}
 	}
 	return value, nil
+}
+
+// unsettled says why no day can end with c for good, and is empty when one can. held says
+// whether the fief still holds what c is of.
+func (c *Close) unsettled(held bool) UnknownWhy {
+	switch {
+	case !c.Provisional:
+		return ""
+	case !c.Overdue:
+		return UnknownCloseProvisional
+	case held:
+		return UnknownCloseUnconfirmed
+	}
+	return ""
 }
 
 // unusable says why c values nothing in currency, and is empty when it does.
