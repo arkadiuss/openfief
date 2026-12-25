@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-baa98cf08fb9
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-stuckjobs
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T15:31:38.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-357e98eaee32
+  - type: implements
+    from: SYM-gateway-valuation-postgres-status-stuckjobs
+    to: REQ-attention-audit-entry-refused
+    created_at: 2026-12-25T15:31:38.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15d1d1fa56f3

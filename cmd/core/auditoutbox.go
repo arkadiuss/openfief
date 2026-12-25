@@ -19,6 +19,7 @@ import (
 	"github.com/riverqueue/river/riverdriver/riverpgxv5"
 	"google.golang.org/grpc"
 
+	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/identity"
 	ingestapp "github.com/arkadiuss/openfief/internal/ingest/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -529,7 +530,7 @@ const auditStuckAfter = 5
 // jobCounter counts jobs of a kind that are still waiting after some failed
 // attempts or for some time; *valuationpg.Store, which owns River's tables, implements it.
 type jobCounter interface {
-	JobsStuck(ctx context.Context, kind string, failures int, waited time.Duration) (int, error)
+	JobsStuck(ctx context.Context, kind string, failures int, waited time.Duration) (valuationpg.StuckJobs, error)
 }
 
 // auditBacklog is attentionapp.AuditBacklog over the outbox's job queue: the
@@ -537,11 +538,12 @@ type jobCounter interface {
 // longer than auditLate.
 type auditBacklog struct{ jobs jobCounter }
 
-// StuckEntries returns how many audit entries are stuck.
-func (b auditBacklog) StuckEntries(ctx context.Context) (int, error) {
+// StuckEntries returns how many audit entries are stuck, and how many of them the log
+// refuses for what they say.
+func (b auditBacklog) StuckEntries(ctx context.Context) (attentionapp.StuckEntries, error) {
 	n, err := b.jobs.JobsStuck(ctx, auditEntryArgs{}.Kind(), auditStuckAfter, auditLate)
 	if err != nil {
-		return 0, fmt.Errorf("the audit entries that wait: %w", err)
+		return attentionapp.StuckEntries{}, fmt.Errorf("the audit entries that wait: %w", err)
 	}
-	return n, nil
+	return attentionapp.StuckEntries{Waiting: n.Waiting, Refused: n.Refused}, nil
 }

@@ -1882,3 +1882,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-86d0735162cc
+  - type: verified_by
+    from: SCEN-attention-audit-entry-refused
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T15:30:55.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab2a70a150b5
+  - type: verified_by
+    from: SCEN-attention-audit-entry-refused
+    to: TEST-attention-app-audit-log-behind
+    created_at: 2026-12-25T15:30:56.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcb12fc920a8

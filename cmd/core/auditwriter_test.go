@@ -11,9 +11,11 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
+	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
 
 // loggedJobs returns the jobs whose entries the log holds, in the order of the log.
@@ -210,6 +212,34 @@ func TestRefusedEntryHoldsUpNoOther(t *testing.T) {
 	noErr(t, "writing the refused one", w.drain(t.Context(), jobs[1]))
 	if got := loggedJobs(t, f.pool); !slices.Equal(got, []int64{jobs[0], jobs[2], jobs[1]}) {
 		t.Errorf("the log has the entries of the jobs %v, want the refused one of %v last", got, jobs)
+	}
+}
+
+// TestRefusedEntryIsToldFromAnOutage has the log refuse one entry for what it says and
+// others wait for a log that is away: what waits is counted, and the refused one apart, also
+// by the next core.
+func TestRefusedEntryIsToldFromAnOutage(t *testing.T) {
+	t.Parallel()
+	f := newOutboxFixture(t)
+	f.enqueue(t, "acc-2")
+	run := func(statement string) {
+		t.Helper()
+		_, err := f.pool.Exec(t.Context(), statement)
+		noErr(t, statement, err)
+	}
+	run(`ALTER TABLE identity.audit_log ADD CONSTRAINT not_two CHECK (refs->0->>'id' <> 'acc-2')`)
+	noErr(t, "writing what can be", auditWriterOver(t, f.pool, identitypg.New(f.pool)).drain(t.Context(), 0))
+	f.enqueue(t, "acc-3")
+	run("ALTER TABLE identity.audit_log RENAME TO away")
+	if err := auditWriterOver(t, f.pool, identitypg.New(f.pool)).drain(t.Context(), 0); err == nil {
+		t.Error("the entries were written with the log away")
+	}
+	run("UPDATE river.river_job SET created_at = now() - interval '2 minutes'")
+	vstore, err := valuationpg.NewStore(f.pool)
+	noErr(t, "the job queue", err)
+	got, err := auditBacklog{jobs: vstore}.StuckEntries(t.Context())
+	if want := (attentionapp.StuckEntries{Waiting: 2, Refused: 1}); err != nil || got != want {
+		t.Errorf("stuck are %+v, %v; want %+v", got, err, want)
 	}
 }
 

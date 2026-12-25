@@ -6,6 +6,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	"github.com/arkadiuss/openfief/internal/valuation"
+	"github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
 
 // TestSavePricesReportsOnlyWhatWasNewOrDifferent checks the count the price
@@ -164,8 +165,8 @@ func TestJobsStuckCountsTheJobsThatDontGetThrough(t *testing.T) {
 	insert("valuation.revalue_account", "retryable", 8)
 	for failures, want := range map[int]int{1: 4, 5: 3, 6: 1, 9: 1, 10: 0} {
 		got, err := store.JobsStuck(ctx, kind, failures, time.Hour)
-		if err != nil || got != want {
-			t.Errorf("JobsStuck(%d) = %d, %v; want %d", failures, got, err, want)
+		if err != nil || got != (postgres.StuckJobs{Waiting: want}) {
+			t.Errorf("JobsStuck(%d) = %+v, %v; want %d, none refused", failures, got, err, want)
 		}
 	}
 }
@@ -187,8 +188,8 @@ func TestJobThatWaitsLongIsStuck(t *testing.T) {
 			('completed', $1, '{}', 'audit', 1, now() - interval '9 hours', now())`, kind); err != nil {
 		t.Fatalf("inserting the jobs: %v", err)
 	}
-	if got, err := store.JobsStuck(ctx, kind, 1, time.Hour); err != nil || got != 1 {
-		t.Errorf("JobsStuck = %d, %v; want the one that has waited for two hours", got, err)
+	if got, err := store.JobsStuck(ctx, kind, 1, time.Hour); err != nil || got != (postgres.StuckJobs{Waiting: 1}) {
+		t.Errorf("JobsStuck = %+v, %v; want the one that has waited for two hours", got, err)
 	}
 	if got, err := store.OldestJob(ctx, kind); err != nil || got < 2*time.Hour || got > 3*time.Hour {
 		t.Errorf("the oldest job has waited for %s, %v; want two hours", got, err)

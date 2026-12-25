@@ -45,6 +45,7 @@ var _ auditLog = (*identitypg.Store)(nil)
 type waitingEntries interface {
 	WaitingJobs(ctx context.Context, kind string, without []int64, limit int) ([]valuationpg.WaitingJob, error)
 	FinishJobs(ctx context.Context, ids []int64) error
+	MarkRefused(ctx context.Context, ids []int64) error
 }
 
 // auditWriter writes the entries that wait in the outbox to the log (D-211), whichever job
@@ -79,7 +80,8 @@ func newAuditWriter(log auditLog, jobs waitingEntries) *auditWriter {
 // the entry keeps, orders any two.
 //
 // An entry the log refuses for what it says would be refused again: the others go past it.
-// It stays in the outbox, counts as waiting for all who ask, and is tried again now and then.
+// It stays in the outbox, marked as refused so that the owner is told that it is no outage
+// (auditBacklog), counts as waiting for all who ask, and is tried again now and then.
 func (w *auditWriter) drain(ctx context.Context, job int64) error {
 	select {
 	case w.turn <- struct{}{}:
@@ -108,16 +110,17 @@ func (w *auditWriter) drain(ctx context.Context, job int64) error {
 // that fails, one by one up to the first that can't be written now.
 func (w *auditWriter) write(ctx context.Context, jobs []valuationpg.WaitingJob) error {
 	entries, ids := make([]identitypg.OutboxEntry, 0, len(jobs)), make([]int64, 0, len(jobs))
+	var refused []int64
 	for i := range jobs {
 		e, err := waitingEntry(&jobs[i])
 		if err != nil {
-			w.refused[jobs[i].ID] = err
+			w.refused[jobs[i].ID], refused = err, append(refused, jobs[i].ID)
 			continue
 		}
 		entries, ids = append(entries, identitypg.OutboxEntry{Job: jobs[i].ID, Entry: e}), append(ids, jobs[i].ID)
 	}
 	if err := w.log.AppendAuditBatch(ctx, entries); err == nil {
-		return w.finish(ctx, ids)
+		return w.finish(ctx, ids, refused)
 	}
 	written := ids[:0]
 	for i := range entries {
@@ -126,21 +129,24 @@ func (w *auditWriter) write(ctx context.Context, jobs []valuationpg.WaitingJob) 
 		if err != nil {
 			err = fmt.Errorf("writing the audit entry of job %d: %w", e.Job, err)
 			if !refusedForGood(err) {
-				return errors.Join(err, w.finish(ctx, written))
+				return errors.Join(err, w.finish(ctx, written, refused))
 			}
-			w.refused[e.Job] = err
+			w.refused[e.Job], refused = err, append(refused, e.Job)
 			continue
 		}
 		written = append(written, e.Job)
 	}
-	return w.finish(ctx, written)
+	return w.finish(ctx, written, refused)
 }
 
-// finish has River do the jobs no more. An entry whose job isn't finished is written once
-// all the same (AppendAuditOnce).
-func (w *auditWriter) finish(ctx context.Context, ids []int64) error {
-	if err := w.jobs.FinishJobs(ctx, ids); err != nil {
+// finish has River do the jobs of the entries written no more, and marks those of the refused
+// ones. An entry whose job isn't finished is written once all the same (AppendAuditOnce).
+func (w *auditWriter) finish(ctx context.Context, written, refused []int64) error {
+	if err := w.jobs.FinishJobs(ctx, written); err != nil {
 		return fmt.Errorf("finishing the jobs of the audit entries written: %w", err)
+	}
+	if err := w.jobs.MarkRefused(ctx, refused); err != nil {
+		return fmt.Errorf("marking the jobs of the audit entries refused: %w", err)
 	}
 	return nil
 }

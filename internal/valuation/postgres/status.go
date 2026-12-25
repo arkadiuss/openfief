@@ -97,19 +97,23 @@ func scanStatus(row pgx.CollectableRow) (app.ValuationStatus, error) {
 // unfinishedSQL is of a job that isn't finished: neither completed, cancelled nor discarded.
 const unfinishedSQL = "state IN ('available', 'pending', 'scheduled', 'retryable', 'running')"
 
+// StuckJobs are the jobs of a kind that still wait after too much: how many, and how many of
+// them MarkRefused marked.
+type StuckJobs struct{ Waiting, Refused int }
+
 // JobsStuck returns how many jobs of kind still wait to be done after failing at
 // least failures attempts, or for longer than waited: jobs that River keeps
 // retrying and that have not got through. River keeps the error of each failed
 // attempt in river_job.errors. It reads the job queue valuation owns (D-36) for
 // the audit outbox's check (D-211).
-func (s *Store) JobsStuck(ctx context.Context, kind string, failures int, waited time.Duration) (int, error) {
-	var n int
+func (s *Store) JobsStuck(ctx context.Context, kind string, failures int, waited time.Duration) (StuckJobs, error) {
+	var n StuckJobs
 	if err := s.pool.QueryRow(ctx, `
-SELECT count(*) FROM river.river_job
+SELECT count(*), count(*) FILTER (WHERE metadata ? '`+refusedKey+`') FROM river.river_job
 WHERE kind = $1 AND `+unfinishedSQL+`
   AND (coalesce(array_length(errors, 1), 0) >= $2 OR created_at < now() - $3 * interval '1 millisecond')`,
-		kind, failures, waited.Milliseconds()).Scan(&n); err != nil {
-		return 0, fmt.Errorf("counting the jobs of kind %s that are stuck: %w", kind, err)
+		kind, failures, waited.Milliseconds()).Scan(&n.Waiting, &n.Refused); err != nil {
+		return StuckJobs{}, fmt.Errorf("counting the jobs of kind %s that are stuck: %w", kind, err)
 	}
 	return n, nil
 }
@@ -148,6 +152,23 @@ WHERE kind = $1 AND `+unfinishedSQL+` AND id <> ALL(coalesce($2::bigint[], '{}')
 		return nil, fmt.Errorf("reading the jobs of kind %s that wait: %w", kind, err)
 	}
 	return out, nil
+}
+
+// refusedKey marks a job, in its metadata, whose work is refused for what the job says.
+const refusedKey = "openfief:refused"
+
+// MarkRefused marks the jobs as refused for what they say, so that trying them again won't
+// do. They stay unfinished, and JobsStuck tells them from those that wait for an outage.
+func (s *Store) MarkRefused(ctx context.Context, ids []int64) error {
+	if len(ids) == 0 {
+		return nil
+	}
+	if _, err := s.pool.Exec(ctx, `
+UPDATE river.river_job SET metadata = metadata || '{"`+refusedKey+`": true}'
+WHERE id = ANY($1) AND NOT metadata ? '`+refusedKey+`' AND `+unfinishedSQL, ids); err != nil {
+		return fmt.Errorf("marking jobs as refused: %w", err)
+	}
+	return nil
 }
 
 // FinishJobs marks the jobs completed, whatever River makes of them: what they are for is

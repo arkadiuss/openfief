@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5031ea16d8f7
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-store-markrefused
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T15:31:47.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c35429765fc
+  - type: implements
+    from: SYM-gateway-valuation-postgres-status-store-markrefused
+    to: REQ-attention-audit-entry-refused
+    created_at: 2026-12-25T15:31:48.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1338d08376f1

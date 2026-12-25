@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8735a9037b0
+  - type: covered_by
+    from: SYM-gateway-attention-app-checks-stuckentries
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T15:31:29.548Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-465cbb6feefe
+  - type: implements
+    from: SYM-gateway-attention-app-checks-stuckentries
+    to: REQ-attention-audit-entry-refused
+    created_at: 2026-12-25T15:31:29.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-601d88c05803

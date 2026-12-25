@@ -312970,3 +312970,58 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-trading-audit
+  - id: SYM-gateway-cmd-core-auditwriter-test-testrefusedentryistoldfromanoutage
+    title: TestRefusedEntryIsToldFromAnOutage
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's decision on an audit entry the log refuses, 2026-12-25
+      recorded_at: 2026-12-25T15:31:13.260Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-attention-app-checks-stuckentries
+    title: StuckEntries
+    status: active
+    sourceFile: internal/attention/app/checks.go
+    origin:
+      kind: agent
+      ref: Coordinator session's decision on an audit entry the log refuses, 2026-12-25
+      recorded_at: 2026-12-25T15:31:24.147Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-attention-audit-entry-refused
+  - id: SYM-gateway-valuation-postgres-status-stuckjobs
+    title: StuckJobs
+    status: active
+    sourceFile: internal/valuation/postgres/status.go
+    origin:
+      kind: agent
+      ref: Coordinator session's decision on an audit entry the log refuses, 2026-12-25
+      recorded_at: 2026-12-25T15:31:33.498Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-attention-audit-entry-refused
+  - id: SYM-gateway-valuation-postgres-status-store-markrefused
+    title: Store.MarkRefused
+    status: active
+    sourceFile: internal/valuation/postgres/status.go
+    origin:
+      kind: agent
+      ref: Coordinator session's decision on an audit entry the log refuses, 2026-12-25
+      recorded_at: 2026-12-25T15:31:42.785Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-attention-audit-entry-refused
