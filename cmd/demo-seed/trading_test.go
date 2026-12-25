@@ -7,10 +7,25 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/jackc/pgx/v5/pgxpool"
+
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	simbrokerpg "github.com/arkadiuss/openfief/internal/execution/simbroker/postgres"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 )
+
+// beginLoad checks the database and migrates it as a load does, unless that breaks off in
+// between.
+func beginLoad(t *testing.T, pool *pgxpool.Pool, cfg *config, breaksOff bool) {
+	t.Helper()
+	action, bare, err := prepare(t.Context(), pool, cfg)
+	if err == nil && !breaksOff {
+		err = migrate(t.Context(), pool, action, bare)
+	}
+	if err != nil {
+		t.Fatalf("reset %v: %v", cfg.Reset, err)
+	}
+}
 
 // TestResetEmptiesTheAgentsTrading resets a demo that agents traded on: the schemas of
 // their trading are there again, as the core that still runs needs them, and empty. A
@@ -24,13 +39,7 @@ func TestResetEmptiesTheAgentsTrading(t *testing.T) {
 	begin := func(reset bool) {
 		t.Helper()
 		cfg.Reset = reset
-		action, had, err := prepare(ctx, pool, cfg)
-		if err == nil {
-			err = migrate(ctx, pool, action, had)
-		}
-		if err != nil {
-			t.Fatalf("reset %v: %v", reset, err)
-		}
+		beginLoad(t, pool, cfg, false)
 	}
 	begin(false)
 	begin(true)
@@ -82,5 +91,31 @@ func TestTheDocumentedWayToEmptyADemo(t *testing.T) {
 		if !slices.Contains(documented, s) {
 			t.Errorf("docs/dev/demo.md leaves the schema %s", s)
 		}
+	}
+}
+
+// TestAResetThatBreaksOff ends a reset once it has dropped the schemas, before it migrates
+// them, as when the loader's process dies. The next load creates their tables again,
+// whether it is a reset too or not, so the core that still runs has them.
+func TestAResetThatBreaksOff(t *testing.T) {
+	t.Parallel()
+	for name, reset := range map[string]bool{"then a reset": true, "then a load": false} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			pool, ctx := emptyPool(t), t.Context()
+			cfg := testConfig(t, "2026-10-28", false)
+			beginLoad(t, pool, cfg, false)
+			if err := errors.Join(fiefspg.Migrate(ctx, pool), executionpg.Migrate(ctx, pool)); err != nil {
+				t.Fatalf("Migrate: %v", err)
+			}
+			cfg.Reset = true
+			beginLoad(t, pool, cfg, true)
+			cfg.Reset = reset
+			beginLoad(t, pool, cfg, false)
+			const tables = "SELECT count(*) FROM pg_tables WHERE tablename = 'schema_migrations' AND schemaname IN ('fiefs', 'execution', 'simbroker')"
+			if n := count(t, pool, tables); n != 2 {
+				t.Errorf("%d schemas are migrated, want the 2 the core had", n)
+			}
+		})
 	}
 }

@@ -312141,13 +312141,13 @@ symbols:
       - type: implements
         target: REQ-demo-reset-empties-agent-trading
   - id: SYM-m1-cmd-demo-seed-trading-tradingschemasthere
-    title: tradingSchemasThere
+    title: tradingSchemasToMigrate
     status: active
     sourceFile: cmd/demo-seed/trading.go
     origin:
       kind: agent
-      ref: Author decisions D-18, D-68, D-161, D-233 and D-263 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the review of the product's simulated broker, 2026-12-25
-      recorded_at: 2026-12-25T01:03:09.275Z
+      ref: Author decisions D-18 and D-161 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T06:20:43.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -312514,3 +312514,39 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-simulated-account
+  - id: SYM-m1-cmd-demo-seed-trading-dropall
+    title: dropAll
+    status: active
+    sourceFile: cmd/demo-seed/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18 and D-161 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T06:20:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-demo-seed-trading
+      - type: implements
+        target: REQ-demo-reset-empties-agent-trading
+  - id: SYM-m1-cmd-demo-seed-trading-test-beginload
+    title: beginLoad
+    status: active
+    sourceFile: cmd/demo-seed/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18 and D-161 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T06:20:43.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading
+  - id: SYM-m1-cmd-demo-seed-trading-test-testaresetthatbreaksoff
+    title: TestAResetThatBreaksOff
+    status: active
+    sourceFile: cmd/demo-seed/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-18 and D-161 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the product's simulated broker, 2026-12-25
+      recorded_at: 2026-12-25T06:20:43.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-demo-seed-trading

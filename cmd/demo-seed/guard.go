@@ -58,11 +58,11 @@ END $$;`
 // what to do with the database (demo.DecideLoad), and does its part: it
 // marks an empty database as a demo database, or empties a marked one for
 // a reset. A refused database is left untouched. It also returns the schemas of the
-// agents' trading that the database had.
+// agents' trading that are bare then, whose tables migrate has to create.
 func prepare(ctx context.Context, pool *pgxpool.Pool, cfg *config) (demo.LoadAction, []tradingSchema, error) {
 	var (
 		action demo.LoadAction
-		had    []tradingSchema
+		bare   []tradingSchema
 	)
 	err := pgx.BeginFunc(ctx, pool, func(tx pgx.Tx) error {
 		if _, err := tx.Exec(ctx, "SELECT pg_advisory_xact_lock($1)", guardLock); err != nil {
@@ -75,15 +75,15 @@ func prepare(ctx context.Context, pool *pgxpool.Pool, cfg *config) (demo.LoadAct
 		if action, err = demo.DecideLoad(st, cfg.Reset, cfg.Loader); err != nil {
 			return fmt.Errorf("demo guard: %w", err)
 		}
-		if had, err = tradingSchemasThere(ctx, tx); err != nil {
+		if bare, err = tradingSchemasToMigrate(ctx, tx, action); err != nil {
 			return err
 		}
-		return mark(ctx, tx, action, cfg)
+		return mark(ctx, tx, action, bare, cfg)
 	})
 	if err != nil {
 		return 0, nil, fmt.Errorf("checking the database: %w", err)
 	}
-	return action, had, nil
+	return action, bare, nil
 }
 
 // inspect reads what prepare decides on: the demo marker and the rows of
@@ -130,14 +130,14 @@ func tableExists(ctx context.Context, tx pgx.Tx, table string) (bool, error) {
 }
 
 // mark does action's part in tx: it writes the demo marker for a fresh
-// load, and for a reset also drops the demo's data.
-func mark(ctx context.Context, tx pgx.Tx, action demo.LoadAction, cfg *config) error {
+// load, and for a reset also drops the demo's data, leaving the schemas had bare.
+func mark(ctx context.Context, tx pgx.Tx, action demo.LoadAction, had []tradingSchema, cfg *config) error {
 	switch action {
 	case demo.LoadAgain:
 		return nil
 	case demo.ResetAndLoad:
-		if _, err := tx.Exec(ctx, resetSQL); err != nil {
-			return fmt.Errorf("resetting the demo database: %w", err)
+		if err := dropAll(ctx, tx, had); err != nil {
+			return err
 		}
 	case demo.LoadFresh:
 	}

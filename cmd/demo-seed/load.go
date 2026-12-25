@@ -73,12 +73,12 @@ func load(ctx context.Context, pool *pgxpool.Pool, cfg *config, log *slog.Logger
 	if err != nil {
 		return fmt.Errorf("generating the demo dataset: %w", err)
 	}
-	action, had, err := prepare(ctx, pool, cfg)
+	action, bare, err := prepare(ctx, pool, cfg)
 	if err != nil {
 		return err
 	}
 	log.Info("demo database checked", "action", action.String(), "today", ds.Today.String(), "go_live", ds.GoLive.String())
-	if migrateErr := migrate(ctx, pool, action, had); migrateErr != nil {
+	if migrateErr := migrate(ctx, pool, action, bare); migrateErr != nil {
 		return migrateErr
 	}
 	if done, topUpErr := topUpAnotherDataset(ctx, pool, cfg, action, log); done {
@@ -106,19 +106,17 @@ func load(ctx context.Context, pool *pgxpool.Pool, cfg *config, log *slog.Logger
 
 // migrate migrates the ledger, valuation and portfolio schemas, after a reset with
 // fresh connections: statements the pool's connections prepared on the
-// dropped tables would fail on the new ones. A reset also creates the schemas of the
-// agents' trading again that the database had; otherwise they are the core's alone.
-func migrate(ctx context.Context, pool *pgxpool.Pool, action demo.LoadAction, had []tradingSchema) error {
+// dropped tables would fail on the new ones. It also creates the tables of the agents'
+// trading again in the schemas that this reset or an earlier one that broke off left bare;
+// otherwise they are the core's alone.
+func migrate(ctx context.Context, pool *pgxpool.Pool, action demo.LoadAction, bare []tradingSchema) error {
 	if action == demo.ResetAndLoad {
 		pool.Reset()
 	}
 	if err := errors.Join(ledgerpg.Migrate(ctx, pool), valuationpg.Migrate(ctx, pool), portfoliopg.Migrate(ctx, pool)); err != nil {
 		return fmt.Errorf("migrating: %w", err)
 	}
-	if action != demo.ResetAndLoad {
-		return nil
-	}
-	if err := migrateTrading(ctx, pool, had); err != nil {
+	if err := migrateTrading(ctx, pool, bare); err != nil {
 		return fmt.Errorf("migrating the schemas of the agents' trading: %w", err)
 	}
 	return nil
