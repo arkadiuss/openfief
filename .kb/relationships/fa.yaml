@@ -1371,3 +1371,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-467ef67720a6
+  - type: verified_by
+    from: SCEN-plugins-eodhd-quota
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:25:58.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbbce8d12552
+  - type: verified_by
+    from: SCEN-plugins-eodhd-quota
+    to: TEST-ingest-delivery-with-problem-is-done
+    created_at: 2026-12-25T04:25:58.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f62ff29ba89c

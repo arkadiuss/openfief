@@ -313242,3 +313242,272 @@ symbols:
         target: TEST-core-fief-rules-guards
       - type: implements
         target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-plugins-eodhd-turns-turn
+    title: turn
+    status: active
+    sourceFile: plugins/eodhd/turns.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:26:03.774Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-turns-syncrun-turns
+    title: syncRun.turns
+    status: active
+    sourceFile: plugins/eodhd/turns.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:26:16.468Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-turns-inorder
+    title: inOrder
+    status: active
+    sourceFile: plugins/eodhd/turns.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:26:28.379Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-turns-syncrun-fetch
+    title: syncRun.fetch
+    status: active
+    sourceFile: plugins/eodhd/turns.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:26:38.651Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-turns-refusalof
+    title: refusalOf
+    status: active
+    sourceFile: plugins/eodhd/turns.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:26:50.021Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-connector-logger
+    title: connector.logRefusal
+    status: active
+    sourceFile: plugins/eodhd/connector.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:41:38.271Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-valuation-eodhd-client-refusal
+    title: refusal
+    status: active
+    sourceFile: internal/valuation/eodhd/client.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:27:14.717Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-eodhd-client
+      - type: implements
+        target: REQ-valuation-eodhd-request
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredeodhd
+    title: meteredEODHD
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T06:09:07.306Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-listings
+    title: meteredEODHD.Listings
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:27:33.973Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-closes
+    title: meteredEODHD.Closes
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:27:45.219Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-take
+    title: meteredEODHD.take
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:27:56.251Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-syntheticisins
+    title: syntheticISINs
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:28:04.532Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredsyncs
+    title: meteredSyncs
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T06:09:23.116Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredsyncs-syncon
+    title: meteredSyncs.syncOn
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:28:29.033Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-testausedupquotakeepswhatwasfetched
+    title: TestAUsedUpQuotaKeepsWhatWasFetched
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:28:42.108Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-refusalcase
+    title: refusalCase
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:28:52.299Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-testarefusalinthemiddle
+    title: TestARefusalInTheMiddle
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:29:02.478Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-checkrefusal
+    title: checkRefusal
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:29:12.742Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-testasyncthatfetchednothingfails
+    title: TestASyncThatFetchedNothingFails
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:29:21.162Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-testnobodywaitsforever
+    title: TestNobodyWaitsForEver
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:29:29.723Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-testinorder
+    title: TestInOrder
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:29:38.856Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-ingest-app-scheduler-test-testschedulertakesadeliverywithaproblemasdone
+    title: TestSchedulerTakesADeliveryWithAProblemAsDone
+    status: active
+    sourceFile: internal/ingest/app/scheduler_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:29:48.321Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-delivery-with-problem-is-done
+  - id: SYM-m1-plugins-eodhd-quota-test-testthelogsaysthatthequotaranout
+    title: TestTheLogSaysThatTheQuotaRanOut
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:41:55.838Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota

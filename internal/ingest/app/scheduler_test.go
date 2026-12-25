@@ -320,6 +320,38 @@ func TestSchedulerRetriesWithTheSameBatch(t *testing.T) {
 	}
 }
 
+// TestSchedulerTakesADeliveryWithAProblemAsDone syncs a market-data connector whose
+// provider's quota ran out on the way: the prices it delivered are stored with its
+// watermark, and the next sync comes after the usual interval, not after the short wait of
+// a failed one, which would ask the provider again and again.
+func TestSchedulerTakesADeliveryWithAProblemAsDone(t *testing.T) {
+	t.Parallel()
+	caller, store, stores := &scriptedCaller{}, newMemStore(), &fakeStores{}
+	s, c := scheduler(t, caller, store, "xtb-main")
+	s.Connectors = connectors(t, caller, &fakeLedger{}, stores)
+	full := delivery(t)
+	caller.base = app.Delivery{Institution: "xtb", Prices: full.Prices, Mapping: ingest.Mapping{
+		Problems: []ingest.Problem{ingest.Unsupported("EODHD", "the request limit is used up: 2 of 5 instruments got no new prices")},
+	}}
+
+	tick(t, s)
+	if len(stores.prices) != 1 || stores.prices[0].Instrument != full.Prices[0].Instrument {
+		t.Errorf("stored prices %v, want the delivered one", stores.prices)
+	}
+	claim, next := store.xtbState()
+	if claim.Watermark != "after-b-1" || claim.Open != nil || claim.Failures != 0 {
+		t.Errorf("state = %+v, want the delivery's watermark and no failure", claim)
+	}
+	if want := t0().Add(6*time.Hour + 10*time.Minute); !next.Equal(want) {
+		t.Errorf("next sync = %s, want %s", next, want)
+	}
+	c.advance(6 * time.Hour)
+	tick(t, s)
+	if n := len(caller.seen()); n != 1 {
+		t.Errorf("%d syncs within the interval, want 1", n)
+	}
+}
+
 func TestSchedulerSyncsOnlyListedInstances(t *testing.T) {
 	t.Parallel()
 	caller, store := &scriptedCaller{}, newMemStore()

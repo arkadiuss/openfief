@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-0C514DFCDB36FBEB",
+  "sourceFile": "plugins/eodhd/connector.go",
+  "symbol": "connector.Sync",
+  "verdict": "keeps",
+  "note": "It still reads the owner's key first, makes every request with it and delivers only what EODHD answered. New are the order, and that a refusal keeps what was fetched. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:661599e32bd14e294951c72ed7258dc3b915134936b7acf840918e3e53797914",
+  "codeHash": "sha256:a308493d47e8cacbdd1d80dd3e50f7dcc58466336f731a037a1b87d4821d48dc",
+  "startLine": 76,
+  "endLine": 101,
+  "recordedAt": "2026-12-25T05:41:43.450Z"
+}

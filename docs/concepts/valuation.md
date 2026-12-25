@@ -364,6 +364,8 @@ sequenceDiagram
     C-->>P: Close per day, parsed from the number's text, sorted by date
   else 404
     C-->>P: ErrNotFound
+  else 402, 429
+    C-->>P: ErrQuotaUsedUp, ErrTooManyRequests
   else any other status
     C-->>P: ErrUnexpectedStatus
   end

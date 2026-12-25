@@ -1616,3 +1616,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1e513418598
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-syntheticisins
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:28:11.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c271481283da

@@ -1084,3 +1084,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c90c34acb9d7
+  - type: executable_for
+    from: SYM-m1-ingest-app-scheduler-test-testschedulertakesadeliverywithaproblemasdone
+    to: TEST-ingest-delivery-with-problem-is-done
+    created_at: 2026-12-25T04:29:53.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c9a27389b79

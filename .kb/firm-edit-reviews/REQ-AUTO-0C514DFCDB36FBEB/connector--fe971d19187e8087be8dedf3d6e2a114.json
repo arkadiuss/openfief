@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-0C514DFCDB36FBEB",
+  "sourceFile": "plugins/eodhd/connector.go",
+  "symbol": "connector",
+  "verdict": "keeps",
+  "note": "One field was added, for the log. The key still comes from the instance's Secret, and prices from the same connector. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:661599e32bd14e294951c72ed7258dc3b915134936b7acf840918e3e53797914",
+  "codeHash": "sha256:099c97e8e92af575bb98d7a4057efef063e852d98b1c080cc2aa15bed1de79ef",
+  "startLine": 54,
+  "endLine": 64,
+  "recordedAt": "2026-12-25T05:41:43.450Z"
+}

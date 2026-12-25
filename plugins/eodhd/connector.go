@@ -1,9 +1,11 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"strings"
@@ -56,6 +58,9 @@ type connector struct {
 	secrets string
 	source  func(token string) marketData
 	today   func() kernel.Date
+	// log is told when EODHD refuses a sync's requests, since the core keeps only
+	// the count of a delivery's problems; nil logs nothing.
+	log *slog.Logger
 }
 
 // Sync returns the closes of each instrument and the levels of each index
@@ -63,7 +68,9 @@ type connector struct {
 // An instrument EODHD doesn't list on a supported exchange, or lists
 // ambiguously, and an index ticker it doesn't know are ingest problems in
 // the delivery, reported again on every sync, and the rest is still
-// delivered. A request naming an invalid instrument or watermark is
+// delivered. When EODHD refuses further requests, what was fetched until then is
+// delivered with one problem more, and the rest comes first in the next sync
+// (syncRun.fetch). A request naming an invalid instrument or watermark is
 // InvalidArgument; a missing API key is FailedPrecondition; EODHD failing
 // otherwise is Unavailable, so the core retries the batch.
 func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.SyncRequest]) (*connect.Response[connectorv1.SyncResponse], error) {
@@ -80,15 +87,10 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 		return nil, status(connect.CodeFailedPrecondition, err)
 	}
 	s := syncRun{src: c.source(token), marks: marks, start: c.cfg.start, today: c.today(), problems: t.problems}
-	for _, in := range t.instruments {
-		if fetchErr := s.instrument(ctx, in); fetchErr != nil {
-			return nil, status(connect.CodeUnavailable, fmt.Errorf("eodhd: %w", fetchErr))
-		}
-	}
-	for _, ix := range t.indices {
-		if fetchErr := s.index(ctx, ix); fetchErr != nil {
-			return nil, status(connect.CodeUnavailable, fmt.Errorf("eodhd: %w", fetchErr))
-		}
+	err = s.fetch(ctx, s.turns(&t))
+	c.logRefusal(cmp.Or(s.refused, refusalOf(err)), len(s.marks.Waiting))
+	if err != nil {
+		return nil, status(connect.CodeUnavailable, fmt.Errorf("eodhd: %w", err))
 	}
 	out, err := delivery.FromMapping(req.Msg.GetBatchId(), institution, &ingest.Mapping{Problems: s.problems})
 	if err != nil {
@@ -96,6 +98,15 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 	}
 	out.Prices, out.IndexLevels = s.prices, s.levels
 	return connect.NewResponse(&connectorv1.SyncResponse{Delivery: out, Watermark: s.marks.String()}), nil
+}
+
+// logRefusal logs that EODHD refused a sync's request, why, and how many instruments and
+// indices wait for the next sync: none when the sync failed.
+func (c *connector) logRefusal(reason error, waiting int) {
+	if c.log == nil || reason == nil {
+		return
+	}
+	c.log.Warn("EODHD refused a sync's request", "quota_used_up", errors.Is(reason, eodhd.ErrQuotaUsedUp), "waiting", waiting)
 }
 
 // status is the Connect error with code for err.
@@ -110,16 +121,14 @@ type syncRun struct {
 	prices   []*connectorv1.Price
 	levels   []*connectorv1.IndexLevel
 	problems []ingest.Problem
+	// refused is why EODHD answered no further request (refusalOf), nil when it did.
+	refused error
 }
 
-// instrument adds in's closes since its mark: it finds the listing by ISIN,
+// instrument adds in's closes from the day from: it finds the listing by ISIN,
 // fetches its closes and quotes them (instrument.prices).
-func (s *syncRun) instrument(ctx context.Context, in instrument) error {
+func (s *syncRun) instrument(ctx context.Context, in *instrument, from kernel.Date) error {
 	key := in.isin.String()
-	from, due := nextFrom(s.marks.Prices, key, s.start, s.today)
-	if !due {
-		return nil
-	}
 	listings, err := s.src.Listings(ctx, in.isin)
 	if err != nil {
 		return fmt.Errorf("listings: %w", err)
@@ -170,12 +179,8 @@ func (in *instrument) prices(listing *eodhd.Listing, closes []eodhd.Close) ([]*c
 	return out, nil
 }
 
-// index adds ix's levels since its mark.
-func (s *syncRun) index(ctx context.Context, ix index) error {
-	from, due := nextFrom(s.marks.Indices, ix.name, s.start, s.today)
-	if !due {
-		return nil
-	}
+// index adds ix's levels from the day from.
+func (s *syncRun) index(ctx context.Context, ix index, from kernel.Date) error {
 	closes, err := s.closes(ctx, ix.name, ix.ticker, from)
 	if err != nil || len(closes) == 0 {
 		return err

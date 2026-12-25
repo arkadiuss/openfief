@@ -1371,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2abe6a6f0e71
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-refusalcase
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:28:58.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4333ef6ea1b7

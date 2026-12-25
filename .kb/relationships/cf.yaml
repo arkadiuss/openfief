@@ -1707,3 +1707,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05844de6c8de
+  - type: implements
+    from: SYM-m1-plugins-eodhd-turns-syncrun-turns
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T04:26:23.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4f901e41fa6
+  - type: covered_by
+    from: SYM-m1-plugins-eodhd-turns-syncrun-turns
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:26:23.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1978ac9b9fbd
