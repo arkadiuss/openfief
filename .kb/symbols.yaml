@@ -316031,3 +316031,14 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-follows-tables
+  - id: SYM-rights-internal-identity-postgres-approvalforce-test-approvalworld-awaitheldatmost
+    title: approvalWorld.awaitHeldAtMost
+    status: active
+    sourceFile: internal/identity/postgres/approvalforce_test.go
+    origin:
+      kind: agent
+      ref: A flaky count of connections found while testing a1a451b3, 2026-12-25
+      recorded_at: 2026-12-25T07:14:15.338Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-force-postgres
