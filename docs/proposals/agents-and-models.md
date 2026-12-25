@@ -6,7 +6,7 @@ This area covers running agents (GR-5, GR-7, GR-9, GR-10), the model-portfolio m
 
 ## Agents
 
-Decided in DESIGN.md's section 4.4: the agent as a sandboxed plugin over Connect RPC (D-253), its two model modes (D-254), the eval it must pass (D-256), the two agents of M2 (D-257), the reader and its watchlist (D-258, D-259), wakes (D-260), the review an agent writes and the owner's feedback on it (D-298, D-299), and the demo's agent (D-263, D-300).
+Decided in DESIGN.md's section 4.4: the agent as a sandboxed plugin over Connect RPC (D-253), its two model modes (D-254), the eval it must pass (D-256), the two agents of M2 (D-257), the reader and its watchlist (D-258, D-259), wakes (D-260), the owner's wake settings (D-304), the review an agent writes and the owner's conversation with it (D-298, D-299), and the demo's agent (D-263, D-300).
 
 
 ## Models and data
@@ -27,12 +27,11 @@ Interface outlines, not code. Every plugin also follows the decided plugin rules
   | Manifest | Publisher, version, model mode (external or core-routed, D-254) with its model hosts or the roles it needs, open web access if it asks for it (D-264), data tiers requested (T1, T2, TF), events it subscribes to, tools it needs, sandbox resources. |
   | Transport | Connect RPC both ways; the SDK serves the tools over MCP inside the agent's pod (D-253). |
   | Runtime | Whatever runtime the agent is built on runs inside its pod. The SDK turns a wake into a call that runtime understands and serves OpenFief's tools to it over MCP, so an agent built for another host needs an adapter, not a rewrite. |
-  | Inbound | Wake with an event (D-260) and a context: thesis, own-fief snapshot, the reader's notes (D-258), its last review and the owner's feedback (D-298, D-299), recent decisions. Never T0. |
+  | Inbound | Wake with an event (D-260) and a context: thesis, own-fief snapshot, the reader's notes (D-258), its last review and, in a conversation, the turns so far (D-298, D-299), recent decisions. Never T0. |
   | Tools | Read fief state. Read market data. Read the reader's notes and ask for an instrument or topic to be watched (D-259). Register or clear price triggers. Submit or cancel an intent, or in draft-only mode write up a draft (D-235). Propose a thesis update. Request a lease change (always needs approval). Write to and read its own memory (P-72). Register a one-off wake (P-73). Call models through the core, for a core-routed agent. |
   | Outbound | Intents (instrument, side, size, limit price, time in force, thesis reference, invalidation conditions, source references), research notes, and a review at the end of each wake (D-298). |
 
 - **[P-72] An agent's memory lives in the core.** An agent's pod keeps nothing that has to survive a restart. Beside its reviews (D-298), the core stores, per fief, what else the agent writes down: its research with sources, its forecasts and how they scored, and a checkpoint of unfinished work. It is T1 data of that thesis, the owner reads it on the fief's page, and the next instance or version of the agent starts from it.
-- **[P-109] A fief wakes its agent when it becomes active.** D-260 wakes an agent on its schedule and on events, and names no wake for the moment a fief becomes active. So today a newly approved fief first wakes at the next close, and a fief re-approved after a suspension does too. Proposed: becoming active wakes the agent once, at once and outside the day's cap on event wakes, as the owner's feedback does (D-299). The owner has just signed, and the agent's first review (D-298) says what it intends before it sends any order.
 - **[P-73] A one-off wake.** An agent may register one wake at a date and time, such as an earnings date. It counts as a scheduled wake, not against the day's cap on event wakes (D-260).
 - **[P-74] No plans in M2.** An agent that wants one trade after another sends the second intent when the fill of the first wakes it. Each intent is reserved, checked and approved alone (OQ-35).
 
@@ -79,3 +78,4 @@ Interface outlines, not code. Every plugin also follows the decided plugin rules
 - **[OQ-35]** Should the owner be able to approve several intents together, as a plan with an order between them? It is one approval instead of several in approve-each mode, at the cost of reserving a later intent only when the earlier one fills (P-74).
 - **[OQ-6]** Which local model runs the GR-4 maintainer role on the author's hardware? (Depends on OQ-18.)
 - **[OQ-18]** What hardware is available for local models?
+- **[OQ-46]** Which source gives a fief's instruments prices during the session, so that a price move (D-304) wakes its agent while the market is open and not after the close? Prices are end of day (D-21), and the first market-data connector's are too (D-51). The author wants the agent to react while they are at work. It belongs to M2's market-data work, and the terms of an intraday source need the same research a news source does (D-226).
