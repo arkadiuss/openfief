@@ -125,22 +125,33 @@ type syncRun struct {
 	refused error
 }
 
-// instrument adds in's closes from the day from: it finds the listing by ISIN,
-// fetches its closes and quotes them (instrument.prices).
+// instrument adds in's closes from the day from: it finds in's listing (syncRun.listing),
+// fetches its closes and quotes them (instrument.prices). A kept listing that EODHD
+// doesn't know any more is looked for once more.
 func (s *syncRun) instrument(ctx context.Context, in *instrument, from kernel.Date) error {
 	key := in.isin.String()
-	listings, err := s.src.Listings(ctx, in.isin)
-	if err != nil {
-		return fmt.Errorf("listings: %w", err)
-	}
-	listing, err := eodhd.Pick(listings, in.isin, in.exchange)
-	if err != nil {
+	listing, kept, err := s.listing(ctx, in)
+	if errors.Is(err, eodhd.ErrNotListed) || errors.Is(err, eodhd.ErrAmbiguous) {
 		s.missing.add(missingKindOf(err), 1)
 		return nil
 	}
-	closes, err := s.closes(ctx, listing.Ticker(), from)
-	if err != nil || len(closes) == 0 {
+	if err != nil {
 		return err
+	}
+	closes, err := s.src.Closes(ctx, listing.Ticker(), from, s.today)
+	if errors.Is(err, eodhd.ErrNotFound) {
+		delete(s.marks.Listings, key)
+		if kept {
+			return s.instrument(ctx, in, from)
+		}
+		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, 1)
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("closes: %w", err)
+	}
+	if len(closes) == 0 {
+		return nil
 	}
 	prices, err := in.prices(&listing, closes)
 	if err != nil {
@@ -150,6 +161,26 @@ func (s *syncRun) instrument(ctx context.Context, in *instrument, from kernel.Da
 	s.prices = append(s.prices, prices...)
 	s.marks.Prices[key] = closes[len(closes)-1].Date.String()
 	return nil
+}
+
+// listing returns in's listing: the one the watermark keeps, or else the one EODHD's
+// search finds, which it keeps from now on, so that an instrument costs one request of
+// the quota a sync and not two; and whether it was kept.
+func (s *syncRun) listing(ctx context.Context, in *instrument) (eodhd.Listing, bool, error) {
+	if l, ok := s.marks.listing(in, s.today); ok {
+		return l, true, nil
+	}
+	delete(s.marks.Listings, in.isin.String())
+	listings, err := s.src.Listings(ctx, in.isin)
+	if err != nil {
+		return eodhd.Listing{}, false, fmt.Errorf("listings: %w", err)
+	}
+	l, err := eodhd.Pick(listings, in.isin, in.exchange)
+	if err != nil {
+		return eodhd.Listing{}, false, err //nolint:wrapcheck // it names the instrument
+	}
+	s.marks.keep(&l, s.today)
+	return l, false, nil
 }
 
 // prices returns closes in the listing's currency, one price per close and symbol, with

@@ -127,15 +127,19 @@ func missingText(in []*connectorv1.MissingPrices) string {
 
 // TestAUsedUpQuotaKeepsWhatWasFetched has EODHD refuse after the third of five
 // instruments, two syncs in a row: each stores what it fetched, and by the second every
-// instrument has its price.
+// instrument has its price. An instrument whose listing is known costs one request.
 func TestAUsedUpQuotaKeepsWhatWasFetched(t *testing.T) {
 	t.Parallel()
 	m, isins := &meteredSyncs{src: &meteredEODHD{refusal: eodhd.ErrQuotaUsedUp}}, syntheticISINs(t, 5)
-	for _, tt := range []struct{ date, want string }{
-		{"2025-01-02", strings.Join(isins[:3], " ")},
-		{"2025-01-03", strings.Join([]string{isins[3], isins[4], isins[0]}, " ")},
+	for _, tt := range []struct {
+		date string
+		left int
+		want string
+	}{
+		{"2025-01-02", 6, strings.Join(isins[:3], " ")},
+		{"2025-01-03", 5, strings.Join([]string{isins[3], isins[4], isins[0]}, " ")},
 	} {
-		priced, missing, err := m.syncOn(t, tt.date, 6, isins)
+		priced, missing, err := m.syncOn(t, tt.date, tt.left, isins)
 		if err != nil {
 			t.Errorf("the sync of %s stored nothing: %v", tt.date, err)
 			continue
@@ -146,7 +150,7 @@ func TestAUsedUpQuotaKeepsWhatWasFetched(t *testing.T) {
 		if missingText(missing) != "quota-used-up 2" {
 			t.Errorf("%s: missing prices %q, want quota-used-up 2", tt.date, missingText(missing))
 		}
-		if m.src.asked != 7 {
+		if m.src.asked != tt.left+1 {
 			t.Errorf("%s: %d requests, want none after the first refusal", tt.date, m.src.asked)
 		}
 	}
@@ -160,7 +164,9 @@ type refusalCase struct {
 	left     int
 	// want are the ones with a value, and waiting those that come first next time.
 	want, waiting []string
-	missing       string
+	// found are the instruments whose listing is kept, when they aren't those of want.
+	found   []string
+	missing string
 }
 
 // TestARefusalKeepsTheRestWaiting has EODHD refuse at other places than between two
@@ -171,7 +177,7 @@ func TestARefusalKeepsTheRestWaiting(t *testing.T) {
 	tests := []refusalCase{
 		{
 			name: "the search is answered and the closes are not", refusal: eodhd.ErrQuotaUsedUp, left: 5,
-			want: isins[:2], waiting: []string{isins[2], isins[3], "WIG20"}, missing: "quota-used-up 3",
+			want: isins[:2], waiting: []string{isins[2], isins[3], "WIG20"}, found: isins[:3], missing: "quota-used-up 3",
 		},
 		{
 			name: "at an index", refusal: eodhd.ErrQuotaUsedUp, left: 8,
@@ -192,7 +198,7 @@ func TestARefusalKeepsTheRestWaiting(t *testing.T) {
 		},
 		{
 			name: "it runs out at the first closes", refusal: eodhd.ErrQuotaUsedUp, left: 1,
-			waiting: []string{isins[0], isins[1], isins[2], isins[3], "WIG20"}, missing: "quota-used-up 5",
+			waiting: []string{isins[0], isins[1], isins[2], isins[3], "WIG20"}, found: isins[:1], missing: "quota-used-up 5",
 		},
 	}
 	for _, tt := range tests {
@@ -207,7 +213,7 @@ func TestARefusalKeepsTheRestWaiting(t *testing.T) {
 func checkRefusal(t *testing.T, tt *refusalCase, isins []string) {
 	t.Helper()
 	// Each has a mark, which only a value may move.
-	before := watermark{Prices: map[string]string{}, Indices: map[string]string{"WIG20": "2025-01-01"}}
+	before := watermark{Prices: map[string]string{}, Indices: map[string]string{"WIG20": "2025-01-01"}, Listings: map[string]foundListing{}}
 	for _, isin := range isins {
 		before.Prices[isin] = "2025-01-01"
 	}
@@ -226,6 +232,13 @@ func checkRefusal(t *testing.T, tt *refusalCase, isins []string) {
 		before.Prices[isin] = "2025-01-02"
 	}
 	before.Waiting = tt.waiting
+	found := tt.found
+	if found == nil {
+		found = tt.want
+	}
+	for _, isin := range found {
+		before.keep(&eodhd.Listing{ISIN: mustISIN(isin), Code: isin, Exchange: "WAR", Currency: "PLN"}, day(t, "2025-01-02"))
+	}
 	if m.watermark != before.String() {
 		t.Errorf("watermark %s, want %s", m.watermark, before)
 	}

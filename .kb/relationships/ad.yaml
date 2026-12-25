@@ -1938,3 +1938,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e379e77950b8
+  - type: executable_for
+    from: SYM-fp-test-eodhd-keptlisting
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:50.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f1de9ffbcce

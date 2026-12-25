@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d7aec290fb8
+  - type: implements
+    from: SYM-fp-eodhd-foundlisting
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:10:08.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0e59fb86ebf
+  - type: covered_by
+    from: SYM-fp-eodhd-foundlisting
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:08.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8728d993ca2d

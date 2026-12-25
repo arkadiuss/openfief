@@ -1497,3 +1497,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a98c0afc6f27
+  - type: constrains
+    from: REQ-plugins-eodhd-kept-listing
+    to: FACT-SUBJECT-PLUGINS-EODHD-LISTING
+    created_at: 2026-12-25T17:09:57.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b02bc78498f
+  - type: specified_by
+    from: REQ-plugins-eodhd-kept-listing
+    to: SCEN-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:09:57.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-073d1efad6a2

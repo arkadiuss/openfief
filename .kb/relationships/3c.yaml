@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5caf906e0878
+  - type: implements
+    from: SYM-fp-eodhd-syncrun-listing
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:10:39.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca88a2d98956
+  - type: covered_by
+    from: SYM-fp-eodhd-syncrun-listing
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:40.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-346df2f0b069

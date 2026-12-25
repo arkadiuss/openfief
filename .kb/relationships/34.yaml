@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13d109af63be
+  - type: implements
+    from: SYM-fp-eodhd-watermark-listing
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:10:18.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85be8f63f3d7
+  - type: covered_by
+    from: SYM-fp-eodhd-watermark-listing
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:18.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec9fc72856ac

@@ -340423,3 +340423,89 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-plugins
+  - id: SYM-fp-eodhd-foundlisting
+    title: foundListing
+    status: active
+    sourceFile: plugins/eodhd/watermark.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T17:10:03.045Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-listings
+      - type: implements
+        target: REQ-plugins-eodhd-kept-listing
+  - id: SYM-fp-eodhd-watermark-listing
+    title: watermark.listing
+    status: active
+    sourceFile: plugins/eodhd/watermark.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T17:10:13.023Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-listings
+      - type: implements
+        target: REQ-plugins-eodhd-kept-listing
+  - id: SYM-fp-eodhd-watermark-keep
+    title: watermark.keep
+    status: active
+    sourceFile: plugins/eodhd/watermark.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T17:10:22.456Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-listings
+      - type: implements
+        target: REQ-plugins-eodhd-kept-listing
+  - id: SYM-fp-eodhd-syncrun-listing
+    title: syncRun.listing
+    status: active
+    sourceFile: plugins/eodhd/connector.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T17:10:34.173Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-listings
+      - type: implements
+        target: REQ-plugins-eodhd-kept-listing
+  - id: SYM-fp-test-eodhd-keptlisting
+    title: keptListing
+    status: active
+    sourceFile: plugins/eodhd/listings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T17:10:44.462Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-listings
+  - id: SYM-fp-test-eodhd-testakeptlistingsavesarequest
+    title: TestAKeptListingSavesARequest
+    status: active
+    sourceFile: plugins/eodhd/listings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T17:10:55.785Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-listings
+  - id: SYM-fp-test-eodhd-testatickereodhdneverknowsislookedforonce
+    title: TestATickerEODHDNeverKnowsIsLookedForOnce
+    status: active
+    sourceFile: plugins/eodhd/listings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T17:11:06.667Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-listings

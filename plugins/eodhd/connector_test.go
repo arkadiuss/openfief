@@ -268,7 +268,8 @@ func syncCases() []syncCase {
 	both := []rawInstrument{{ISIN: fakewISIN}, {ISIN: syntISIN, Exchange: "LSE", Symbol: "SYNTL"}}
 	fake20 := []rawIndex{{Name: "FAKE20", Ticker: "FAKE20.INDX"}}
 	const (
-		synced  = `{"prices":{"XX00000SYNT3":"2025-01-03","XX0000FAKEW1":"2025-01-03"},"indices":{"FAKE20":"2025-01-03"}}`
+		synced = `{"prices":{"XX00000SYNT3":"2025-01-03","XX0000FAKEW1":"2025-01-03"},"indices":{"FAKE20":"2025-01-03"},"listings":{` +
+			`"XX00000SYNT3":{"code":"SYNT","exchange":"LSE","currency":"GBX","found":"2025-01-03"},"XX0000FAKEW1":{"code":"FAKEW","exchange":"WAR","currency":"PLN","found":"2025-01-03"}}}`
 		lagging = `{"prices":{"XX00000SYNT3":"2025-01-03","XX0000FAKEW1":"2025-01-02"},"indices":{"FAKE20":"2025-01-03"}}`
 	)
 	return []syncCase{
@@ -303,13 +304,13 @@ func syncCases() []syncCase {
 			name: "nothing new keeps the watermark", instruments: both[:1], watermark: `{"prices":{"XX0000FAKEW1":"2025-01-03"}}`,
 			today: "2025-01-06", wantAsked: []string{"search " + fakewISIN, "eod FAKEW.WAR 2025-01-03..2025-01-06"},
 			wantPrices:    []*connectorv1.Price{price(fakewISIN, "FAKEW", "2025-01-03", "42.5", "PLN")},
-			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-03"}}`,
+			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-03"},"listings":{"XX0000FAKEW1":{"code":"FAKEW","exchange":"WAR","currency":"PLN","found":"2025-01-06"}}}`,
 		},
 		{
 			name: "without a start, the whole history", instruments: []rawInstrument{{ISIN: syntISIN, Exchange: "XETRA"}}, today: "2025-01-02",
 			wantAsked:     []string{"search " + syntISIN, "eod SYNT.XETRA start..2025-01-02"},
 			wantPrices:    []*connectorv1.Price{price(syntISIN, "SYNT", "2025-01-02", "100.52", "EUR")},
-			wantWatermark: `{"prices":{"XX00000SYNT3":"2025-01-02"}}`,
+			wantWatermark: `{"prices":{"XX00000SYNT3":"2025-01-02"},"listings":{"XX00000SYNT3":{"code":"SYNT","exchange":"XETRA","currency":"EUR","found":"2025-01-02"}}}`,
 		},
 		{
 			name: "ambiguous and unlisted ISINs are missing prices, the rest is delivered", today: "2025-01-02", start: "2025-01-02",
@@ -319,7 +320,7 @@ func syncCases() []syncCase {
 			},
 			wantPrices:    []*connectorv1.Price{price(fakewISIN, "FAKEW", "2025-01-02", "42.1", "PLN")},
 			wantMissing:   missed(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, connectorv1.MissingPricesKind_MISSING_PRICES_KIND_SEVERAL_LISTINGS),
-			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-02"}}`,
+			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-02"},"listings":{"XX0000FAKEW1":{"code":"FAKEW","exchange":"WAR","currency":"PLN","found":"2025-01-02"}}}`,
 		},
 		{
 			name: "an index ticker EODHD doesn't know is a missing price", today: "2025-01-02", start: "2025-01-02",
@@ -338,7 +339,7 @@ func syncCases() []syncCase {
 			wantAsked:     []string{"search " + fakewISIN, "eod FAKEW.WAR 2025-01-02..2025-01-02", "eod FAKE20.INDX 2025-01-02..2025-01-02"},
 			wantPrices:    []*connectorv1.Price{price(fakewISIN, "FAKEWH", "2025-01-02", "42.1", "PLN")},
 			wantLevels:    []*connectorv1.IndexLevel{level("2025-01-02", "2401.17")},
-			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-02"},"indices":{"FAKE20":"2025-01-02"}}`,
+			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-02"},"indices":{"FAKE20":"2025-01-02"},"listings":{"XX0000FAKEW1":{"code":"FAKEW","exchange":"WAR","currency":"PLN","found":"2025-01-02"}}}`,
 		},
 		{
 			name: "a watched ISIN the core asks for is delivered under both symbols, its volume under the listing's", start: "2025-01-03", today: "2025-01-03",
@@ -350,7 +351,7 @@ func syncCases() []syncCase {
 				without(price(syntISIN, "SYNT", "2025-01-03", "84.2", "GBP")),
 			},
 			wantLevels:    []*connectorv1.IndexLevel{level("2025-01-03", "2399.5")},
-			wantWatermark: `{"prices":{"XX00000SYNT3":"2025-01-03"},"indices":{"FAKE20":"2025-01-03"}}`,
+			wantWatermark: `{"prices":{"XX00000SYNT3":"2025-01-03"},"indices":{"FAKE20":"2025-01-03"},"listings":{"XX00000SYNT3":{"code":"SYNT","exchange":"LSE","currency":"GBX","found":"2025-01-03"}}}`,
 		},
 		{
 			name: "an ambiguous ISIN and an index name that is no ticker are missing prices on every sync", start: "2025-01-02", today: "2025-01-02",
@@ -500,7 +501,7 @@ func TestServedConnector(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Sync: %v", err)
 	}
-	if got := resp.Msg.GetDelivery().GetPrices(); len(got) != 2 || resp.Msg.GetWatermark() != `{"prices":{"XX0000FAKEW1":"2025-01-03"}}` {
+	if got := resp.Msg.GetDelivery().GetPrices(); len(got) != 2 || !strings.HasPrefix(resp.Msg.GetWatermark(), `{"prices":{"XX0000FAKEW1":"2025-01-03"},`) {
 		t.Errorf("Sync = %v, want two prices and FAKEW marked on 2025-01-03", resp.Msg)
 	}
 	unauthorized := connect.NewRequest(&connectorv1.SyncRequest{BatchId: "b-2"})

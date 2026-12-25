@@ -2015,3 +2015,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d283306a30c9
+  - type: executable_for
+    from: SYM-fp-test-eodhd-testakeptlistingsavesarequest
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:11:01.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a7e494bb513
