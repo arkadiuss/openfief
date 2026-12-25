@@ -308571,20 +308571,6 @@ symbols:
         target: REQ-orchestration-asleep
       - type: implements
         target: REQ-orchestration-one-wake
-  - id: SYM-orch-internal-orchestration-app-wakes-howstopped
-    title: howStopped
-    status: active
-    sourceFile: internal/orchestration/app/wakes.go
-    origin:
-      kind: agent
-      ref: Author decisions D-212, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's findings F1 to F8 from the review of the first slice of orchestration, 2026-12-24
-      recorded_at: 2026-12-24T19:03:24.920Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wakes-stop
-      - type: implements
-        target: REQ-orchestration-asleep
   - id: SYM-orch-internal-orchestration-decide-block-stopsrunning
     title: Block.StopsRunning
     status: active
@@ -309683,3 +309669,200 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wakes-forget
+  - id: SYM-orch-internal-orchestration-decide-block-skipsatonce
+    title: Block.SkipsAtOnce
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:28:39.489Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-orch-internal-orchestration-app-calls-wakes-killedsince
+    title: Wakes.killedSince
+    status: active
+    sourceFile: internal/orchestration/app/calls.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:28:58.878Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-blame
+      - type: implements
+        target: REQ-orchestration-stopping
+  - id: SYM-orch-internal-orchestration-app-calls-waitingkill
+    title: waitingKill
+    status: active
+    sourceFile: internal/orchestration/app/calls.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:29:19.300Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-blame
+      - type: implements
+        target: REQ-orchestration-stopping
+  - id: SYM-orch-internal-orchestration-app-wakes-blockedby
+    title: blockedBy
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:29:33.235Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-blame
+      - type: implements
+        target: REQ-orchestration-stopping
+  - id: SYM-orch-internal-orchestration-app-wakes-howfailed
+    title: howFailed
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:29:51.944Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-blame
+      - type: implements
+        target: REQ-orchestration-failing
+  - id: SYM-orch-internal-orchestration-runnertest-runnertest-runner-failstart
+    title: Runner.FailStart
+    status: active
+    sourceFile: internal/orchestration/runnertest/runnertest.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:30:09.884Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-blame
+      - type: implements
+        target: REQ-orchestration-one-wake
+  - id: SYM-orch-internal-orchestration-decide-test-blockof
+    title: blockOf
+    status: active
+    sourceFile: internal/orchestration/decide_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:30:26.628Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-decide
+  - id: SYM-orch-cmd-core-wakes-blame-test-testnothingisblamedforawakenoagentheard
+    title: TestNothingIsBlamedForAWakeNoAgentHeard
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:30:43.491Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-orch-cmd-core-wakes-blame-test-testfeedbackisneversetaside
+    title: TestFeedbackIsNeverSetAside
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:31:04.157Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-orch-cmd-core-wakes-blame-test-wakesfixture-clearedkill
+    title: wakesFixture.clearedKill
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:31:23.086Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-orch-cmd-core-wakes-blame-test-testkillclearedsincestillrefusescalls
+    title: TestKillClearedSinceStillRefusesCalls
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:31:38.352Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-orch-cmd-core-wakes-blame-test-testkillfrombeforethewakestopsnothing
+    title: TestKillFromBeforeTheWakeStopsNothing
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:31:56.393Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-orch-cmd-core-wakes-blame-test-testagentofafiefthatisoverisstopped
+    title: TestAgentOfAFiefThatIsOverIsStopped
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:32:14.944Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-orch-cmd-core-wakes-blame-test-testagentthatendswhileitisstopped
+    title: TestAgentThatEndsWhileItIsStopped
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:32:24.452Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-orch-cmd-core-wakes-blame-test-teststopthatfailskeepsitsreason
+    title: TestStopThatFailsKeepsItsReason
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:32:37.747Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-orch-internal-orchestration-decide-stateblock
+    title: stateBlock
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T02:08:15.342Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-asleep

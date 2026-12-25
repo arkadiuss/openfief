@@ -31,14 +31,21 @@ const (
 	// started, since the agent couldn't be woken any more once its turn came, or it was
 	// stopped.
 	FailureBlocked Failure = "blocked"
-	// FailureAgent is an agent that couldn't be started or ended in an error.
+	// FailureAgent is an agent that was told what the wake says and ended in an error.
 	FailureAgent Failure = "agent"
+	// FailureNotStarted is an agent that the runner never said was awake: it couldn't be
+	// started, and was told nothing.
+	FailureNotStarted Failure = "not_started"
+	// FailureCoreLost is a wake whose core was gone before it could end it, so how far the
+	// agent came isn't known.
+	FailureCoreLost Failure = "core_lost"
 	// FailureCoreStopped is a wake cut short because the core was shutting down.
 	FailureCoreStopped Failure = "core_stopped"
 )
 
 // BlamesEvents says whether a wake that ended so may have failed for what the agent was
-// told: it failed or hung by itself, and nobody stopped it.
+// told: it was awake, and failed or hung by itself. Nobody stopped it, and what ran it
+// didn't fail.
 func BlamesEvents(state WakeState, failure Failure) bool {
 	return state == WakeTimedOut || (state == WakeFailed && failure == FailureAgent)
 }

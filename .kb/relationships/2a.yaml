@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ec8c5c8a947a
+  - type: specified_by
+    from: REQ-orchestration-asleep
+    to: SCEN-orchestration-blame
+    created_at: 2026-12-25T01:27:23.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4a1348f6e5a

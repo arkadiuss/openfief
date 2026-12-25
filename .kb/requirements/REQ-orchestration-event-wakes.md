@@ -5,7 +5,7 @@ firmness: exploratory
 tags:
   - control-plane
   - decision:D-260
-semantic_text: Fills, decided approvals, denied intents, price triggers and the reader's notes wake a fief's agent at most as often a day as its cap says, three by default; scheduled wakes and wakes for the owner's feedback don't count; one wake takes the events no other took, 50 at most with the owner's feedback first, and the rest goes with the next wake; an event over the cap wakes nobody and goes with the next wake; an event delivered again changes nothing; a lease breach and a kill wake nobody; an event that three wakes failed or timed out with is set aside and no wake takes it any more.
+semantic_text: Fills, decided approvals, denied intents, price triggers and the reader's notes wake a fief's agent at most as often a day as its cap says, three by default; scheduled wakes and wakes for the owner's feedback don't count; one wake takes the events no other took, 50 at most with the owner's feedback first, and the rest goes with the next wake; an event over the cap wakes nobody and goes with the next wake; an event delivered again changes nothing; a lease breach and a kill wake nobody; an event that three wakes failed or timed out with is set aside and no wake takes it any more, but for the owner's feedback, which goes with every wake until one is done; a wake whose agent never started, or whose core was lost, counts against no event.
 rationale: An agent that wakes on each of many fills would spend without bound, and an event it is never told of would leave it working from a wrong picture.
 origin:
   kind: agent
@@ -66,18 +66,27 @@ semantic_inventory:
       end: 488
     subjects:
       - orchestration.event_wakes
-  - claim_key: CLAIM-1703A116796D7922
-    claim_text: an event that three wakes failed or timed out with is set aside and no wake takes it any more
+  - claim_key: CLAIM-731669237B256F60
+    claim_text: an event that three wakes failed or timed out with is set aside and no wake takes it any more, but for the owner's feedback, which goes with every wake until one is done
     role: descriptive
     status: missing
     span:
       start: 490
-      end: 583
+      end: 659
+    subjects:
+      - orchestration.event_wakes
+  - claim_key: CLAIM-A6FA1FB1A25A0807
+    claim_text: a wake whose agent never started, or whose core was lost, counts against no event
+    role: descriptive
+    status: missing
+    span:
+      start: 661
+      end: 742
     subjects:
       - orchestration.event_wakes
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: e92765cda9932bd80a1551ca6333e2068e4cbe930afc50a3c26b7fb11e3baa21
+semantic_source_hash: 409ef74f9cee408de30ddcf64040ced6d0929eb57db0c65401607afaef4088d6
 logic_claims:
   - CLAIM-7A3927F4D2524AE8
   - CLAIM-53FCE743E320AF11
@@ -85,11 +94,12 @@ logic_claims:
   - CLAIM-66C26AA061F9CC4D
   - CLAIM-62FF5F153F87C3C1
   - CLAIM-BD3E43D3D58E38F2
-  - CLAIM-1703A116796D7922
+  - CLAIM-731669237B256F60
+  - CLAIM-A6FA1FB1A25A0807
 id: REQ-orchestration-event-wakes
 type: req
 ---
-Fills, decided approvals, denied intents, price triggers and the reader's notes wake a fief's agent at most as often a day as its cap says, three by default; scheduled wakes and wakes for the owner's feedback don't count; one wake takes the events no other took, 50 at most with the owner's feedback first, and the rest goes with the next wake; an event over the cap wakes nobody and goes with the next wake; an event delivered again changes nothing; a lease breach and a kill wake nobody; an event that three wakes failed or timed out with is set aside and no wake takes it any more.
+Fills, decided approvals, denied intents, price triggers and the reader's notes wake a fief's agent at most as often a day as its cap says, three by default; scheduled wakes and wakes for the owner's feedback don't count; one wake takes the events no other took, 50 at most with the owner's feedback first, and the rest goes with the next wake; an event over the cap wakes nobody and goes with the next wake; an event delivered again changes nothing; a lease breach and a kill wake nobody; an event that three wakes failed or timed out with is set aside and no wake takes it any more, but for the owner's feedback, which goes with every wake until one is done; a wake whose agent never started, or whose core was lost, counts against no event.
 
 ## Context
 

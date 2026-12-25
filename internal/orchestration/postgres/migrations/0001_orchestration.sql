@@ -48,18 +48,21 @@ CREATE TABLE orchestration.wake (
     no_prices boolean NOT NULL DEFAULT false,
     state    text NOT NULL CHECK (state IN ('recorded', 'running', 'done', 'failed', 'timed_out')),
     -- Why it failed, and what was in the way of one that never started, or was stopped, for it.
-    failure  text NOT NULL DEFAULT '' CHECK (failure IN ('', 'blocked', 'agent', 'core_stopped')),
-    block    text NOT NULL DEFAULT '' CHECK (block IN ('', 'unknown', 'agents_off', 'no_permissions', 'kill', 'fief_not_active')),
+    failure  text NOT NULL DEFAULT '' CHECK (failure IN ('', 'blocked', 'agent', 'not_started', 'core_lost', 'core_stopped')),
+    block    text NOT NULL DEFAULT '' CHECK (block IN ('', 'unknown', 'agents_off', 'no_permissions', 'kill', 'fief_not_active', 'fief_over')),
     recorded_at timestamptz NOT NULL,
     started_at  timestamptz,
     ended_at    timestamptz,
     -- When an open wake should have gone on: after that any replica starts it again or takes it for lost.
     overdue_at  timestamptz NOT NULL,
-    -- Since when a running one is to be stopped, when that was last asked for, and what for if not its time.
+    -- Since when a running one is to be stopped, when that was last asked for, and how it ends then.
     stop_since    timestamptz,
     stop_asked_at timestamptz,
-    stop_block    text NOT NULL DEFAULT '' CHECK (stop_block IN ('', 'agents_off', 'no_permissions', 'kill', 'fief_not_active')),
-    CONSTRAINT wake_stop_whole CHECK ((stop_since IS NULL) = (stop_asked_at IS NULL) AND (stop_since IS NOT NULL OR stop_block = '')
+    stop_state    text NOT NULL DEFAULT '' CHECK (stop_state IN ('', 'failed', 'timed_out')),
+    stop_failure  text NOT NULL DEFAULT '' CHECK (stop_failure IN ('', 'blocked', 'agent', 'not_started', 'core_lost', 'core_stopped')),
+    stop_block    text NOT NULL DEFAULT '' CHECK (stop_block IN ('', 'agents_off', 'no_permissions', 'kill', 'fief_not_active', 'fief_over')),
+    CONSTRAINT wake_stop_whole CHECK ((stop_since IS NULL) = (stop_asked_at IS NULL) AND (stop_since IS NULL) = (stop_state = '')
+        AND (stop_state = 'failed') = (stop_failure <> '') AND (stop_failure = 'blocked') = (stop_block <> '')
         AND (stop_since IS NULL OR started_at IS NOT NULL)),
     CONSTRAINT wake_only_scheduled_waits CHECK (cause = 'schedule' OR NOT no_prices),
     CONSTRAINT wake_scheduled_was_due CHECK ((cause = 'schedule') = (due_at IS NOT NULL)),

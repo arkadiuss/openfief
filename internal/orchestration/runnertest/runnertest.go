@@ -35,6 +35,7 @@ type Runner struct {
 	onRun    func(ctx context.Context, w *app.Wake) error
 	onStop   func()
 	stopErr  error
+	startErr error
 	broken   Promise
 	ran      []app.Wake
 	stopped  []app.WakeID
@@ -69,6 +70,13 @@ func (r *Runner) FailStop(err error) {
 	r.stopErr = err
 }
 
+// FailStart has no agent start, and Run fail with err, or start them again with nil.
+func (r *Runner) FailStart(err error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.startErr = err
+}
+
 // Break has the runner break the promise from now on.
 func (r *Runner) Break(p Promise) {
 	r.mu.Lock()
@@ -76,14 +84,15 @@ func (r *Runner) Break(p Promise) {
 	r.broken = p
 }
 
-// Run runs the script for the wake.
-func (r *Runner) Run(ctx context.Context, w *app.Wake) error {
+// Run runs the script for the wake, once it has said that the agent is awake.
+func (r *Runner) Run(ctx context.Context, w *app.Wake, isAwake func()) error {
 	running, end := context.WithCancelCause(ctx)
 	defer end(nil)
 	if err := r.begin(w, end); err != nil {
 		return err
 	}
 	defer r.ended(w.ID)
+	isAwake()
 	r.mu.Lock()
 	onRun, waits := r.onRun, r.broken == ReturnsWithItsContext
 	r.mu.Unlock()
@@ -156,12 +165,15 @@ func (r *Runner) Together() int {
 	return r.together
 }
 
-// begin notes that the wake runs, unless it was stopped.
+// begin notes that the wake runs, unless it was stopped or none starts.
 func (r *Runner) begin(w *app.Wake, end context.CancelCauseFunc) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if r.broken != StoppedNeverStarts && slices.Contains(r.stopped, w.ID) {
 		return app.ErrWakeStopped
+	}
+	if r.startErr != nil {
+		return r.startErr
 	}
 	if r.awake == nil {
 		r.awake = map[app.WakeID]awake{}

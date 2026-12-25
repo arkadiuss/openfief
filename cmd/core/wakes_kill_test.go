@@ -43,9 +43,9 @@ type lateRunner struct {
 	before func()
 }
 
-func (r lateRunner) Run(ctx context.Context, w *orchestrationapp.Wake) error {
+func (r lateRunner) Run(ctx context.Context, w *orchestrationapp.Wake, awake func()) error {
 	r.before()
-	return r.Runner.Run(ctx, w) //nolint:wrapcheck // the runner's own error
+	return r.Runner.Run(ctx, w, awake) //nolint:wrapcheck // the runner's own error
 }
 
 // TestKillAgainstTheStartOfAWake has the owner kill just as the agent is started, after the

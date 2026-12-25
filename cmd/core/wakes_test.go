@@ -381,8 +381,10 @@ func TestCapOnEventWakes(t *testing.T) {
 	f.want(t, "event done a", "event done b", "event done c", "owner_feedback done d words", "schedule done e", "event done f g")
 }
 
-// TestNobodyIsWokenWhileItMayNotBe checks each thing in the way, with events and a due
-// schedule: they are given up as causes, and go with the next wake.
+// TestNobodyIsWokenWhileItMayNotBe checks each switch that is in the way for a while, with
+// events and a due schedule: nobody is woken meanwhile. The events are given up as causes and
+// go with the next wake. The schedule's still starts within the time one waits for prices,
+// and is given up after it.
 func TestNobodyIsWokenWhileItMayNotBe(t *testing.T) {
 	t.Parallel()
 	for name, set := range map[string]func(s *wakeSources, on bool){
@@ -399,10 +401,17 @@ func TestNobodyIsWokenWhileItMayNotBe(t *testing.T) {
 			f.happen(t, orchestration.EventOwnerFeedback, "words")
 			f.tick(t, "2026-03-02 17:00")
 			set(f.sources, false)
-			f.tick(t, "2026-03-02 17:01")
 			f.want(t)
-			f.tick(t, "2026-03-03 17:00")
+			f.tick(t, "2026-03-02 17:01")
 			f.want(t, "schedule done exec-1 words")
+			set(f.sources, true)
+			f.tick(t, "2026-03-03 17:00")
+			f.tick(t, "2026-03-03 19:00")
+			set(f.sources, false)
+			f.tick(t, "2026-03-03 19:01")
+			f.want(t, "schedule done exec-1 words")
+			f.tick(t, "2026-03-04 17:00")
+			f.want(t, "schedule done exec-1 words", "schedule done")
 		})
 	}
 }
@@ -575,12 +584,12 @@ func TestCrashMidWakeLeavesNoFiefStuck(t *testing.T) {
 	f.want(t, "event running exec-1") // no second wake beside one that may still run
 	f.runner.FailStop(nil)
 	f.tick(t, "2026-03-02 11:33") // asked again
-	f.want(t, "event timed_out exec-1")
+	f.want(t, "event failed core_lost exec-1")
 	if n := len(f.runner.Stopped()); n != 1 {
 		t.Errorf("%d wakes were stopped, want the one that crashed", n)
 	}
 	f.tick(t, "2026-03-02 17:00")
-	f.want(t, "event timed_out exec-1", "schedule done exec-1")
+	f.want(t, "event failed core_lost exec-1", "schedule done exec-1")
 }
 
 // TestLostJobIsAskedForAgain drops the job of a recorded wake.

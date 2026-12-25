@@ -5,7 +5,7 @@ firmness: exploratory
 tags:
   - control-plane
   - decision:D-260
-semantic_text: A fief has one wake at a time over any number of replicas, recorded with its cause before anything starts and ended as done, failed or timed out; one caller only starts it, and nobody once it is overdue; one that is overdue is stopped before it is ended, and stays open while it can't be stopped; one that never started is asked for again; the events of one that isn't done go with the next wake; each of its states is written to the audit log in the transaction that stores it; an agent that can't be stopped keeps no other fief from being looked at.
+semantic_text: A fief has one wake at a time over any number of replicas, recorded with its cause before anything starts and ended as done, failed or timed out; one caller only starts it, and nobody once it is overdue; one that is overdue is stopped before it is ended, and stays open while it can't be stopped; one that was to be stopped ends for that also when its agent ends it first; one that never started is asked for again; the events of one that isn't done go with the next wake; each of its states is written to the audit log in the transaction that stores it; an agent that can't be stopped keeps no other fief from being looked at.
 rationale: Two wakes of one agent at once would act twice on the same picture, and a crash must not leave a fief asleep for good.
 origin:
   kind: agent
@@ -48,13 +48,22 @@ semantic_inventory:
       end: 295
     subjects:
       - orchestration.one_wake
+  - claim_key: CLAIM-C6310C49281632A0
+    claim_text: one that was to be stopped ends for that also when its agent ends it first
+    role: normative
+    status: ontology_gap
+    span:
+      start: 297
+      end: 371
+    subjects:
+      - orchestration.one_wake
   - claim_key: CLAIM-28931E6DFDB05737
     claim_text: one that never started is asked for again
     role: descriptive
     status: missing
     span:
-      start: 297
-      end: 338
+      start: 373
+      end: 414
     subjects:
       - orchestration.one_wake
   - claim_key: CLAIM-B30751CB791D5264
@@ -62,8 +71,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 340
-      end: 395
+      start: 416
+      end: 471
     subjects:
       - orchestration.one_wake
   - claim_key: CLAIM-E81CE8A1B4118DE4
@@ -71,8 +80,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 397
-      end: 477
+      start: 473
+      end: 553
     subjects:
       - orchestration.one_wake
   - claim_key: CLAIM-1BD012D1F158FF33
@@ -80,18 +89,19 @@ semantic_inventory:
     role: normative
     status: missing
     span:
-      start: 479
-      end: 550
+      start: 555
+      end: 626
     subjects:
       - orchestration.one_wake
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 0a86d1c69abb9e345aa305aa9bc4e486c0107978467d7fafc5a9db6e1e13e32d
+semantic_source_hash: d796b0b939ee677a2b7a073197facb525b9359bff76dcb422544f738acb65e1e
 logic_claims:
   - CLAIM-ABD377F3B6E4F497
   - CLAIM-E99310CEA68E6DA7
   - CLAIM-4219AB68AB4FDE9A
   - CLAIM-C7283DDF60169410
+  - CLAIM-C6310C49281632A0
   - CLAIM-28931E6DFDB05737
   - CLAIM-B30751CB791D5264
   - CLAIM-E81CE8A1B4118DE4
@@ -99,7 +109,7 @@ logic_claims:
 id: REQ-orchestration-one-wake
 type: req
 ---
-A fief has one wake at a time over any number of replicas, recorded with its cause before anything starts and ended as done, failed or timed out; one caller only starts it, and nobody once it is overdue; one that is overdue is stopped before it is ended, and stays open while it can't be stopped; one that never started is asked for again; the events of one that isn't done go with the next wake; each of its states is written to the audit log in the transaction that stores it; an agent that can't be stopped keeps no other fief from being looked at.
+A fief has one wake at a time over any number of replicas, recorded with its cause before anything starts and ended as done, failed or timed out; one caller only starts it, and nobody once it is overdue; one that is overdue is stopped before it is ended, and stays open while it can't be stopped; one that was to be stopped ends for that also when its agent ends it first; one that never started is asked for again; the events of one that isn't done go with the next wake; each of its states is written to the audit log in the transaction that stores it; an agent that can't be stopped keeps no other fief from being looked at.
 
 ## Context
 
