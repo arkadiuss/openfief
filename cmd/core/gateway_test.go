@@ -1003,32 +1003,9 @@ func TestReplicasBookEventsOnce(t *testing.T) {
 	}
 }
 
-// sellAll has the owner sell what the fief holds, as nothing in the ledger does
-// yet: the domain's sale, stored in one transaction.
+// sellAll has the owner sell what fief-1 holds.
 func (f *gatewayFixture) sellAll(t *testing.T) error {
 	t.Helper()
-	store := fiefspg.New(joined(f.pool))
-	return store.InTx(t.Context(), func(ctx context.Context) error { //nolint:wrapcheck // the test reads the error as it is
-		r, err := store.Lock(ctx, "fief-1")
-		if err != nil {
-			return err //nolint:wrapcheck // as above
-		}
-		req := &fiefs.SellAllRequest{
-			ID: "sale", Approval: newApproval(), BelowPercent: kernel.NewDecimal(3, 0),
-			Quotes: map[ledger.Instrument]fiefs.Quote{f.in: *f.sources.market.Quote},
-		}
-		next, sales, _, err := execution.SellAll(&r.Fief, req, fiefs.ConnectionTrading, brokertest.FlatFee{Amount: f.sources.fee})
-		if err != nil {
-			return err //nolint:wrapcheck // as above
-		}
-		if err := store.Save(ctx, &fiefsapp.Change{Was: &r, Next: next, Lots: r.Lots, At: f.clock.now()}); err != nil {
-			return err //nolint:wrapcheck // as above
-		}
-		for i := range sales {
-			if err := f.gatewayStore.Insert(ctx, &executionapp.NewIntent{Intent: sales[i]}, f.clock.now()); err != nil {
-				return err //nolint:wrapcheck // as above
-			}
-		}
-		return nil
-	})
+	_, err := f.replica.ledger.SellAll(t.Context(), &executionapp.Sale{Fief: "fief-1", Approval: newApproval(), BelowPercent: kernel.NewDecimal(3, 0)})
+	return err //nolint:wrapcheck // the test reads the error as it is
 }

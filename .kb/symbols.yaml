@@ -328648,3 +328648,328 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-router
+  - id: SYM-m1-execution-app-selling-sale
+    title: Sale
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-app-selling-sold
+    title: Sold
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-app-selling-saleapprovals
+    title: SaleApprovals
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-app-selling-budgetledger-sellall
+    title: BudgetLedger.SellAll
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:09:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-app-selling-saleprices
+    title: salePrices
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-app-selling-budgetledger-pricesale
+    title: BudgetLedger.priceSale
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-app-selling-sale-id
+    title: Sale.id
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-app-selling-budgetledger-soldbefore
+    title: BudgetLedger.soldBefore
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-app-selling-budgetledger-sell
+    title: BudgetLedger.sell
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-app-selling-budgetledger-insertsales
+    title: BudgetLedger.insertSales
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-app-ledger-step-moved
+    title: step.moved
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-postgres-selling-store-keepsale
+    title: Store.KeepSale
+    status: active
+    sourceFile: internal/execution/postgres/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-execution-postgres-selling-store-salesof
+    title: Store.SalesOf
+    status: active
+    sourceFile: internal/execution/postgres/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-quotesof
+    title: quotesOf
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions in section 4 of docs/DESIGN.md, with the coordinator session's findings and brief, 2026-12-25
+      recorded_at: 2026-12-25T07:39:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-quotesof-market
+    title: quotesOf.Market
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-salefixture
+    title: saleFixture
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions in section 4 of docs/DESIGN.md, with the coordinator session's findings and brief, 2026-12-25
+      recorded_at: 2026-12-25T07:39:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-newsalefixture
+    title: newSaleFixture
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-saleof
+    title: saleOf
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-testsaleleaveswhathasnopricetotheowner
+    title: TestSaleLeavesWhatHasNoPriceToTheOwner
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-salefixture-wantsale
+    title: saleFixture.wantSale
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-testrefusedsalestoresnothing
+    title: TestRefusedSaleStoresNothing
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-testsaleofwhatcamemeanwhile
+    title: TestSaleOfWhatCameMeanwhile
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-testsalewithoutaconnectionawaitstheowner
+    title: TestSaleWithoutAConnectionAwaitsTheOwner
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-cmd-core-fiefsale-test-testoneapprovalsellsonce
+    title: TestOneApprovalSellsOnce
+    status: active
+    sourceFile: cmd/core/fiefsale_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:04:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sale
+  - id: SYM-m1-execution-app-selling-budgetledger-sellall-once
+    title: BudgetLedger.sellAll
+    status: active
+    sourceFile: internal/execution/app/selling.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-246, D-266, D-271, D-276 and D-282 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:09:08.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-sale
+      - type: implements
+        target: REQ-execution-owner-sale

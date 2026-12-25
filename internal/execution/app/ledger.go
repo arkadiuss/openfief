@@ -52,6 +52,8 @@ type step struct {
 	unbooked *UnbookedFill
 	// changed are the intents it moved, their orders with them.
 	changed []Placed
+	// sales are the owner's new sale intents, on approval (SellAll).
+	sales []execution.Intent
 	// event is what it does to the fief itself, if anything, and approval the
 	// owner's approval of it.
 	event    string
@@ -277,6 +279,9 @@ func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error 
 	if err := l.fiefs.Save(ctx, c); err != nil {
 		return fmt.Errorf("storing the fief: %w", err)
 	}
+	if err := l.insertSales(ctx, s, at); err != nil {
+		return err
+	}
 	for i := range s.changed {
 		p := &s.changed[i]
 		if err := l.store.Save(ctx, p, at); err != nil {
@@ -313,11 +318,9 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 	if s.unbooked != nil {
 		add(s.unbooked.event())
 	}
-	for i := range s.changed {
-		done := s.changes(&s.changed[i])
-		for j := range done {
-			add(done[j])
-		}
+	moved := s.moved()
+	for i := range moved {
+		add(moved[i])
 	}
 	for _, b := range s.next.Breaches[len(s.was.Fief.Breaches):] {
 		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: fill})
@@ -329,6 +332,18 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 	suspend := string(fiefs.EventSuspend)
 	if s.next.State == fiefs.StateSuspended && s.was.Fief.State != fiefs.StateSuspended && s.event != suspend {
 		add(fiefsapp.Event{Kind: "fief." + suspend, Fill: fill})
+	}
+	return out
+}
+
+// moved returns the step's new sales, and where the intents it changed are now.
+func (s *step) moved() []fiefsapp.Event {
+	out := make([]fiefsapp.Event, 0, len(s.sales)+len(s.changed))
+	for i := range s.sales {
+		out = append(out, (&Placed{Intent: s.sales[i]}).event(s.approval))
+	}
+	for i := range s.changed {
+		out = append(out, s.changes(&s.changed[i])...)
 	}
 	return out
 }

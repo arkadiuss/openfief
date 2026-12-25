@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b35275c02548
+  - type: implements
+    from: SYM-m1-execution-app-selling-sold
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-25T07:05:08.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c8885131ae4
+  - type: covered_by
+    from: SYM-m1-execution-app-selling-sold
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:05:09.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a63fb163c58

@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"errors"
 	"slices"
 	"strings"
@@ -10,10 +9,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
-	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
-	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
-	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
@@ -350,35 +346,16 @@ func TestSuspendedFiefOverItsLeaseSellsEverything(t *testing.T) {
 	}
 }
 
-// sellAll stores the owner's sell-all of fief-1, of so many holdings, as its use
-// case will, which isn't built yet, and returns its routed intents.
+// sellAll has the owner sell what fief-1 holds, so many holdings, and returns the routed
+// intents.
 func (f *ledgerFixture) sellAll(t *testing.T, holdings int) []execution.Intent {
 	t.Helper()
-	store, intents := fiefspg.New(joined(f.pool)), executionpg.New(joined(f.pool))
-	var out []execution.Intent
-	err := store.InTx(t.Context(), func(ctx context.Context) error {
-		r, err := store.Lock(ctx, "fief-1")
-		noErr(t, "locking", err)
-		quotes := map[ledger.Instrument]fiefs.Quote{}
-		for i := range r.Lots {
-			quotes[r.Lots[i].Instrument] = *f.sources.market.Quote
-		}
-		next, sales, unpriced, err := execution.SellAll(&r.Fief, &fiefs.SellAllRequest{
-			ID: "sell-all-1", Approval: newApproval(), BelowPercent: kernel.NewDecimal(3, 0), Quotes: quotes,
-		}, fiefs.ConnectionTrading, brokertest.FlatFee{Amount: f.sources.fee})
-		noErr(t, "selling all", err)
-		if len(sales) != holdings || len(unpriced) != 0 {
-			t.Errorf("the sell-all makes %d sales and leaves %d holdings, want %d sold", len(sales), len(unpriced), holdings)
-		}
-		noErr(t, "storing the fief", store.Save(ctx, &fiefsapp.Change{Was: &r, Next: next, Lots: r.Lots, At: f.at}))
-		for i := range sales {
-			noErr(t, "storing a sale", intents.Insert(ctx, &executionapp.NewIntent{Intent: sales[i]}, f.at))
-		}
-		out = sales
-		return nil
-	})
+	out, err := f.ledger.SellAll(t.Context(), &executionapp.Sale{Fief: "fief-1", Approval: newApproval(), BelowPercent: kernel.NewDecimal(3, 0)})
 	noErr(t, "selling all", err)
-	return out
+	if len(out.Intents) != holdings || len(out.Unpriced) != 0 {
+		t.Errorf("the sell-all makes %d sales and leaves %d holdings, want %d sold", len(out.Intents), len(out.Unpriced), holdings)
+	}
+	return out.Intents
 }
 
 // TestAcceptanceKeepsTheOrderAFillStarted checks that the broker's acceptance

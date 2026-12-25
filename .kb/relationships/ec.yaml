@@ -1868,3 +1868,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-385f45c4e8d5
+  - type: implements
+    from: SYM-m1-execution-app-selling-budgetledger-soldbefore
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-25T07:06:08.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2091f740dbf3
+  - type: covered_by
+    from: SYM-m1-execution-app-selling-budgetledger-soldbefore
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:06:08.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5cb23f5d93c

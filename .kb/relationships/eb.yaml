@@ -1420,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cec4d9d7ac81
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsale-test-testsalewithoutaconnectionawaitstheowner
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:08:34.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cb3dda8c0f9

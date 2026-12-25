@@ -1329,3 +1329,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c24540d0b49
+  - type: implements
+    from: SYM-m1-execution-app-selling-budgetledger-insertsales
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-25T07:06:28.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c84fe9317bfd
+  - type: covered_by
+    from: SYM-m1-execution-app-selling-budgetledger-insertsales
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:06:28.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c7ff99bff76
