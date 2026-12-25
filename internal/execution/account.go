@@ -115,8 +115,9 @@ func Compare(b *Books, f *Figures) []Difference {
 
 // masked returns what the account lacks unless units booked lately, which the figures may
 // not have, are what an order nobody can account for brought. Nothing says so but that it is
-// possible, and in an account that trades all the time it always is. So it is no difference by
-// itself, and doesn't end one that is there (Judge). found is what lacks in any case.
+// possible, and in an account that trades all the time it always is. So it needs the time that
+// what is on its way may take, and doesn't end one that is there (Judge). found is what lacks
+// in any case.
 func (b *Books) masked(f *Figures, reported map[ClientRef][]*ReportedOrder, found []Difference) []Difference {
 	certain := b.allowance(f, reported, true)
 	return slices.DeleteFunc(append(b.compareUnits(f, certain), b.compareCash(f, certain)...), func(d Difference) bool {

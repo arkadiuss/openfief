@@ -90,8 +90,8 @@ func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope, by fiefsa
 // is stored, and ResumeKills goes on with it, in any replica. It ends when no fief
 // in the scope is active or approved and none can become so.
 //
-// by is the owner's session it was asked for in, for the audit entry. A kill without one is
-// entered as the core's: it is never refused for that.
+// by is the owner's session it was asked for in, for the audit entry. A kill without one, or
+// with what is no session's ID, is entered as the core's: it is never refused for that.
 //
 // The end of ctx stops none of it. Call it outside any transaction: in one, the
 // kill would stand only once that commits. A scope of an agent and a sleeve at once

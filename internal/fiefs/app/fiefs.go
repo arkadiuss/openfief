@@ -50,7 +50,8 @@ type Proposal struct {
 	// none here the owner names it at the approval.
 	Account ledger.AccountID
 	// Session is the owner's session when they propose it, for the audit entry. Without
-	// one it is the agent's proposal.
+	// one it is the agent's proposal, and the entry names the agent: a caller that acts for
+	// the owner always gives it.
 	Session OwnerSessionID
 }
 
@@ -193,7 +194,8 @@ func (s *Fiefs) Reject(ctx context.Context, id fiefs.ID, ownerSession OwnerSessi
 }
 
 // Withdraw closes a proposed fief its proposer withdrew: the owner in the session
-// ownerSession, or with none its agent.
+// ownerSession, or with none its agent. The audit entry names whichever it is, so a caller
+// that acts for the owner always gives their session.
 func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID, ownerSession OwnerSessionID) error {
 	return s.move(ctx, id, &Event{Kind: "fief." + string(fiefs.EventWithdraw), Session: ownerSession, By: proposer(ownerSession)}, fiefs.EventWithdraw, (*fiefs.Fief).Withdraw)
 }

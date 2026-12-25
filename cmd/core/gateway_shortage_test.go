@@ -1,6 +1,7 @@
 package main
 
 import (
+	"strconv"
 	"testing"
 	"time"
 
@@ -35,9 +36,9 @@ func (f *gatewayFixture) knows(all *execution.Amounts) {
 
 // unaccounted has an order of fief-1 for n units get lost and the broker forget what became
 // of it, which suspends the fief.
-func (f *gatewayFixture) unaccounted(t *testing.T, id string, side execution.Side, n int64) {
+func (f *gatewayFixture) unaccounted(t *testing.T, side execution.Side, n int64) {
 	t.Helper()
-	f.placingFails(t, f.routed(t, "fief-1", id, side, n), brokertest.LoseRequest)
+	f.placingFails(t, f.routed(t, "fief-1", "lost", side, n), brokertest.LoseRequest)
 	f.clock.pass(time.Hour)
 	f.conn.Cut(f.clock.now())
 	f.tryFor(t, time.Minute)
@@ -62,10 +63,10 @@ func TestUnaccountedOrderHidesNoShortage(t *testing.T) {
 			f.runFor(t, time.Minute)
 			f.wantFindings(t, "")
 			if side == execution.SideBuy {
-				f.unaccounted(t, "lost", side, 39)
+				f.unaccounted(t, side, 39)
 				f.cashMoves(t, "-91000") // 6,998 PLN stay of the 7,998 that the two may spend.
 			} else {
-				f.unaccounted(t, "lost", side, 10)
+				f.unaccounted(t, side, 10)
 				_, err := f.broker.ManualTrade(f.in, execution.SideSell, quantity(5), zloty(t, "0.01"))
 				noErr(t, "taking units", err)
 			}
@@ -73,6 +74,34 @@ func TestUnaccountedOrderHidesNoShortage(t *testing.T) {
 			f.wantFief(t, "fief-2", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 		})
 	}
+}
+
+// TestSteadyTradingHidesNoShortageForGood has nobody know what became of a buy of fief-1's,
+// and 50 PLN too little on the account, while fief-2 buys a unit every ten seconds: each time
+// that unit may be one the lost buy brought, for the cash that lacks. fief-2 trades on until
+// that has lasted for InFlight, and is suspended then.
+func TestSteadyTradingHidesNoShortageForGood(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-2")
+	f.holds(t)
+	f.unaccounted(t, execution.SideBuy, 39)
+	buy := func(n int) {
+		t.Helper()
+		id := "steady-" + strconv.Itoa(n)
+		noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, "fief-2", id, execution.SideBuy, 1)))
+		f.brokerFills(t, f.onlyOrder(t, ref("fief-2", id)), 1)
+		f.run(t)
+		f.clock.pass(10 * time.Second)
+	}
+	buy(0)
+	f.cashMoves(t, "-90050")
+	for n := range 12 { // Two minutes, the fixture's InFlight, from the first of them on.
+		buy(n + 1)
+		f.wantFief(t, "fief-2", fiefs.StateActive, "")
+	}
+	f.run(t)
+	f.wantFief(t, "fief-2", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
 }
 
 // TestDepositNobodyImportedShortensNoFief has the owner deposit cash that the ledger lacks

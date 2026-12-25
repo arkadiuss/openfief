@@ -138,11 +138,19 @@ func TestTradingEntryNamesWhoAndWhat(t *testing.T) {
 			fiefsapp.Event{Kind: "order.cancel_requested", Intent: "buy-1", Account: "account-1", Cause: "cancel", Session: ownerSessionID},
 			"owner/0123456789abcdef order_changed ok" + whose + " intent=buy-1 change=cancel_requested cause=cancel",
 		},
+		"a kill in what is no session": {
+			fiefsapp.Event{Kind: "kill.recorded", Kill: 3, Session: "a browser of the owner's"},
+			"system/core kill_recorded ok kill=3",
+		},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
-			tt.event.Fief, tt.event.At = "fief-1", time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)
-			e, err := tradingEntry(&tt.event, namesOfFief())
+			names := namesOfFief()
+			if tt.event.Fief = "fief-1"; tt.event.Kill != 0 {
+				tt.event.Fief, names = "", &fiefsapp.Names{}
+			}
+			tt.event.At = time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)
+			e, err := tradingEntry(&tt.event, names)
 			noErr(t, "building the entry", err)
 			refs := make([]string, 0, len(e.Refs))
 			for _, r := range e.Refs {

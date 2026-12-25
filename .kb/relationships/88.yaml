@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-41a47c1b2a95
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-finding-explained
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-25T07:40:11.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a06da88c4166
+  - type: implements
+    from: SYM-gateway-execution-reconcile-finding-explained
+    to: REQ-execution-masked-shortage-lasts
+    created_at: 2026-12-25T07:40:11.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f157a4996943

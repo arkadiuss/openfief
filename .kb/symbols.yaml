@@ -274785,6 +274785,8 @@ symbols:
       - type: covered_by
         target: TEST-execution-compare-with-broker
       - type: implements
+        target: REQ-execution-masked-shortage-lasts
+      - type: implements
         target: REQ-execution-reconciled-with-broker
   - id: SYM-gateway-execution-reconcile-finding-confirmedin
     title: Finding.ConfirmedIn
@@ -301732,6 +301734,8 @@ symbols:
         target: TEST-execution-gateway-durations
       - type: implements
         target: REQ-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-masked-shortage-lasts
   - id: SYM-gateway-execution-app-gatewayparams-test-testgatewayparamsfittogether
     title: TestGatewayParamsFitTogether
     status: active
@@ -302150,6 +302154,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-reconciliation
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-masked-shortage-lasts
       - type: implements
         target: REQ-execution-needs-fresh-reconciliation
   - id: SYM-gateway-cmd-core-gateway-held-test-testhangingauditlogholdsupnoexpiry
@@ -311123,6 +311131,8 @@ symbols:
       - type: covered_by
         target: TEST-core-trading-audit
       - type: implements
+        target: REQ-core-audit-kill-without-session
+      - type: implements
         target: REQ-core-trading-audit-actors
   - id: SYM-gateway-cmd-core-tradingaudit-tradingrefs
     title: tradingRefs
@@ -312223,3 +312233,72 @@ symbols:
         target: TEST-execution-gateway-durations
       - type: implements
         target: REQ-execution-gateway-durations
+  - id: SYM-gateway-execution-reconcile-finding-explained
+    title: Finding.explained
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief of small corrections after a review of the order gateway, 2026-12-25
+      recorded_at: 2026-12-25T07:40:07.288Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-compare-with-broker
+      - type: implements
+        target: REQ-execution-masked-shortage-lasts
+  - id: SYM-gateway-execution-reconcile-test-testmaskeddifferenceneedsthelongertime
+    title: TestMaskedDifferenceNeedsTheLongerTime
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief of small corrections after a review of the order gateway, 2026-12-25
+      recorded_at: 2026-12-25T07:40:15.905Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-countsat
+    title: countsAt
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief of small corrections after a review of the order gateway, 2026-12-25
+      recorded_at: 2026-12-25T07:40:24.864Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-reconcile-test-testmaskeddifferenceisexplainedforawhile
+    title: TestMaskedDifferenceIsExplainedForAWhile
+    status: active
+    sourceFile: internal/execution/reconcile_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief of small corrections after a review of the order gateway, 2026-12-25
+      recorded_at: 2026-12-25T07:40:34.183Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-execution-unbooked-test-missingcash
+    title: missingCash
+    status: active
+    sourceFile: internal/execution/unbooked_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief of small corrections after a review of the order gateway, 2026-12-25
+      recorded_at: 2026-12-25T07:40:42.469Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-compare-with-broker
+  - id: SYM-gateway-cmd-core-gateway-shortage-test-teststeadytradinghidesnoshortageforgood
+    title: TestSteadyTradingHidesNoShortageForGood
+    status: active
+    sourceFile: cmd/core/gateway_shortage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief of small corrections after a review of the order gateway, 2026-12-25
+      recorded_at: 2026-12-25T07:49:09.804Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-shortages

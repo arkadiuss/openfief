@@ -151,10 +151,15 @@ func causeOf(e *fiefsapp.Event) string {
 // tradingActor returns who made the change: the owner in a session, the fief's agent, the
 // broker by what it reported, or the core, also where it acts on an approval, which the
 // entry then names.
+//
+// A kill whose session is no session's ID is the core's as well: nobody is named wrongly,
+// and it is never refused for that. Any other change of the owner's then has no entry, and
+// isn't made.
 func tradingActor(e *fiefsapp.Event, names *fiefsapp.Names) identity.Actor {
+	owner := identity.Actor{Kind: identity.ActorOwner, ID: string(e.Session)}
 	switch {
-	case e.Session != "":
-		return identity.Actor{Kind: identity.ActorOwner, ID: string(e.Session)}
+	case e.Session != "" && (e.Kind != "kill.recorded" || owner.Validate() == nil):
+		return owner
 	case e.By == fiefsapp.PartyAgent:
 		return identity.Actor{Kind: identity.ActorAgent, ID: identity.RecordID(string(names.Agent))}
 	case e.By == fiefsapp.PartyBroker:

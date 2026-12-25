@@ -120,8 +120,8 @@ func lacking(t *testing.T, orders []guess, held, cash int64) bool {
 
 // TestShortageOutlivesSteadyTrading checks that a shortage keeps its time while units booked
 // lately, which the figures may not have, could be what an order nobody knows of brought:
-// another fief that trades all the time would else hold it off for good. That possibility
-// starts no shortage by itself.
+// another fief that trades all the time would else hold it off for good. Such a shortage is
+// confirmed after InFlight, also one that was masked from the start.
 func TestShortageOutlivesSteadyTrading(t *testing.T) {
 	t.Parallel()
 	start := time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)
@@ -144,27 +144,30 @@ func TestShortageOutlivesSteadyTrading(t *testing.T) {
 		}
 		return execution.Compare(b, account(t, 12+4*n, strconv.FormatInt(10_000-400*n-gone, 10), listed))
 	}
-	missing := func(found []execution.Finding) execution.Finding {
-		for i := range found {
-			if found[i].Kind == execution.DiffMissingCash {
-				return found[i]
-			}
+	var found []execution.Finding
+	for i := range int64(8) { // Twice four looks: at first nothing may explain it, and then a fill may.
+		first, step := i/4, i%4
+		if step == 0 {
+			found = nil
 		}
-		return execution.Finding{}
-	}
-	found := execution.Judge(after(0, 300), nil, 0, start, patience)
-	for n := int64(1); n <= 2; n++ {
-		found = execution.Judge(after(n, 300), found, 0, start.Add(time.Duration(n)*20*time.Second), patience)
-		if s := missing(found); !s.Since.Equal(start) || s.Confirmed != (n == 2) {
-			t.Errorf("after buy %d the shortage is there since %s, and confirmed: %t", n, s.Since, s.Confirmed)
+		found = execution.Judge(after(first+step, 300), found, 0, start.Add(time.Duration(step)*10*time.Minute), patience)
+		if s := missingCash(found); !s.Since.Equal(start) || s.Confirmed != (step == 3) {
+			t.Errorf("after buy %d the shortage is there since %s, and confirmed: %t", first+step, s.Since, s.Confirmed)
 		}
 	}
-	if s := missing(execution.Judge(after(1, 300), nil, 0, start, patience)); !s.Since.IsZero() {
-		t.Error("a shortage that a fill on its way may explain was found at once")
-	}
-	if s := missing(execution.Judge(after(2, 0), found, 0, start.Add(time.Minute), patience)); !s.Since.IsZero() {
+	if s := missingCash(execution.Judge(after(2, 0), found, 0, start.Add(time.Hour), patience)); !s.Since.IsZero() {
 		t.Error("the shortage is there after the cash came back")
 	}
+}
+
+// missingCash returns the finding that cash is missing, zero for none.
+func missingCash(found []execution.Finding) execution.Finding {
+	for i := range found {
+		if found[i].Kind == execution.DiffMissingCash {
+			return found[i]
+		}
+	}
+	return execution.Finding{}
 }
 
 // TestShortageWaitsForAFillOnItsWay checks that what the ledger itself lacks isn't known at
