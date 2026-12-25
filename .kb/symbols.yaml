@@ -312806,3 +312806,846 @@ symbols:
         target: REQ-identity-approval-asker
       - type: implements
         target: REQ-identity-approval-changed-content
+  - id: SYM-rights-internal-identity-app-grants-grants-pass
+    title: Grants.pass
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:41:20.134Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grants-grants-settle
+    title: Grants.settle
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:41:27.229Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grants-grants-areinforce
+    title: Grants.areInForce
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:41:33.137Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grants-grants-write
+    title: Grants.write
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:41:38.915Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-heldgrants-projectgrants
+    title: heldGrants.ProjectGrants
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:41:44.480Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-heldgrants-unprojectgrants
+    title: heldGrants.UnprojectGrants
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:41:49.839Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-heldgrants-set
+    title: heldGrants.set
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:41:55.020Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-heldgrants-relationships
+    title: heldGrants.relationships
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:00.307Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-interrupted-savegrant
+    title: interrupted.SaveGrant
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:05.489Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-interrupted-revokegrants
+    title: interrupted.RevokeGrants
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:10.562Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-grantfixture-racing
+    title: grantFixture.racing
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:15.886Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testagrantendedwhileitismadeleavesnothing
+    title: TestAGrantEndedWhileItIsMadeLeavesNothing
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:21.490Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testagrantwrittenwhileitisrevokedleavesnothing
+    title: TestAGrantWrittenWhileItIsRevokedLeavesNothing
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:27.127Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testagrantgivenagainwhileitendsiskept
+    title: TestAGrantGivenAgainWhileItEndsIsKept
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:32.411Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testnograntofwhatisgone
+    title: TestNoGrantOfWhatIsGone
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:38.061Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testanewtokensgrantendedwhileitismade
+    title: TestANewTokensGrantEndedWhileItIsMade
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:43.580Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testarevokedviewersgrantwrittenlategoes
+    title: TestARevokedViewersGrantWrittenLateGoes
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:49.027Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testnonewholdergetsasleevethatisgone
+    title: TestNoNewHolderGetsASleeveThatIsGone
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:54.226Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testagrantthatkeepschangingisreported
+    title: TestAGrantThatKeepsChangingIsReported
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:42:59.578Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-heldgrants
+    title: heldGrants
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:43:05.162Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-interrupted
+    title: interrupted
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:43:10.703Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-tuple-string
+    title: Tuple.String
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:43:16.953Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-tuple-resourceid
+    title: Tuple.resourceID
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:43:24.160Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-accounttuples
+    title: accountTuples
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:43:30.750Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-householdtuples
+    title: householdTuples
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:43:36.990Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-syncer-converge
+    title: Syncer.converge
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:43:43.572Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-syncer-read
+    title: Syncer.read
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:43:49.323Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-ref
+    title: ref
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:43:55.096Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-syncer-write
+    title: Syncer.write
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:44:00.836Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-syncer-writeupdates
+    title: Syncer.writeUpdates
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:44:06.156Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-update
+    title: update
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:44:11.364Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-objectof
+    title: objectOf
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:44:16.458Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-tuple
+    title: Tuple
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:44:22.058Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-changes
+    title: Changes
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:44:27.558Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-testreconcilekeepswhatanotherprocessended
+    title: TestReconcileKeepsWhatAnotherProcessEnded
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:44:33.140Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-app-grants-test-fakedirectory-remove
+    title: fakeDirectory.remove
+    status: active
+    sourceFile: internal/identity/app/grants_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-24T23:44:38.912Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grants-gonemeanwhile
+    title: goneMeanwhile
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T00:19:59.174Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-race
+    title: race
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T00:20:08.088Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-changes-none
+    title: Changes.none
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:01:13.328Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-crossing-writerelationships
+    title: crossing.WriteRelationships
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:01:49.438Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-testtworeconcilesthatcross
+    title: TestTwoReconcilesThatCross
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:02:03.292Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-testafailedwriteisnowrite
+    title: TestAFailedWriteIsNoWrite
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:02:13.860Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-crossing
+    title: crossing
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:02:25.726Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-changing
+    title: changing
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:12:01.790Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-cross
+    title: cross
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:12:19.379Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-loader
+    title: loader
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:12:44.646Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-syncer-readall
+    title: Syncer.readAll
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:24:18.797Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-testareconcileneverremovesagrantgivenmeanwhile
+    title: TestAReconcileNeverRemovesAGrantGivenMeanwhile
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:24:29.639Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-betweenreads
+    title: betweenReads
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:24:37.747Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-deleted
+    title: deleted
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:24:44.034Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-app-grants-onceperside
+    title: oncePerSide
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:45:52.184Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testagrantthatendedtwice
+    title: TestAGrantThatEndedTwice
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:45:59.622Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grants-test-refusetwice
+    title: refuseTwice
+    status: active
+    sourceFile: internal/identity/app/grants_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:46:06.504Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-stream-recv
+    title: stream.Recv
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:46:11.737Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-fake-checkpermission
+    title: fake.CheckPermission
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:46:17.217Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-fake-lookupresources
+    title: fake.LookupResources
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:46:23.065Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-fake-readrelationships
+    title: fake.ReadRelationships
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:46:28.925Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-fake-writerelationships
+    title: fake.WriteRelationships
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:46:34.178Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-twice
+    title: twice
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:46:39.574Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-fake-wait
+    title: fake.wait
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:46:45.132Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-splitref
+    title: splitRef
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:46:50.873Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-fake-has
+    title: fake.has
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:46:56.769Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-fake-held
+    title: fake.held
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:47:02.789Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-stream
+    title: stream
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:47:08.867Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-fake-test-fake
+    title: fake
+    status: active
+    sourceFile: internal/identity/spicedb/fake_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:47:15.336Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-endedgrants-grants
+    title: endedGrants.Grants
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:47:21.140Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-contract
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractonecallnamesarelationshiponce
+    title: TestContractOneCallNamesARelationshipOnce
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:47:27.487Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-contract
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractagrantthatendedtwiceisrevokedagain
+    title: TestContractAGrantThatEndedTwiceIsRevokedAgain
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:47:33.623Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-contract
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-endedgrants
+    title: endedGrants
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on grants changed at once, 2026-12-24
+      recorded_at: 2026-12-25T01:47:39.431Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-contract
+  - id: SYM-rights-internal-identity-spicedb-converge-test-wantkept
+    title: wantKept
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T02:20:38.378Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once

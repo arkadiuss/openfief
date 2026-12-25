@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-viewers-tokens-plugins",
+  "sourceFile": "internal/identity/app/grants.go",
+  "symbol": "Grants.RevokeToken",
+  "verdict": "keeps",
+  "note": "A token's grants still end with the token. SpiceDB is then made to agree with the table instead of written once. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
+  "codeHash": "sha256:dc452022aea74771b8c0a5c148c65ad93b5767f257da78e3f2dce85b64c26a03",
+  "startLine": 262,
+  "endLine": 276,
+  "recordedAt": "2026-12-25T00:40:28.490Z"
+}

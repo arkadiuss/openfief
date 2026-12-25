@@ -1315,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d759fbfb5426
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-interrupted
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:43:14.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7d8ca0e1acb
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-testtworeconcilesthatcross
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:02:10.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37aa9dd5c211

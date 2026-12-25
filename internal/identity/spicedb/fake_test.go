@@ -2,6 +2,7 @@ package spicedb_test
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"slices"
@@ -113,6 +114,9 @@ func (f *fake) WriteRelationships(ctx context.Context, in *v1.WriteRelationships
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.writes = append(f.writes, in)
+	if twice(in.GetUpdates()) {
+		return nil, errTwice
+	}
 	for _, u := range in.GetUpdates() {
 		r := u.GetRelationship()
 		t := spicedb.Tuple{
@@ -135,6 +139,23 @@ func (f *fake) WriteRelationships(ctx context.Context, in *v1.WriteRelationships
 		}
 	}
 	return &v1.WriteRelationshipsResponse{}, nil
+}
+
+// errTwice is SpiceDB's refusal of a call that names one relationship twice
+// (TestContractOneCallNamesARelationshipOnce).
+var errTwice = errors.New("fake SpiceDB: more than one update of a relationship in one call")
+
+// twice reports whether two of updates are of the same relationship.
+func twice(updates []*v1.RelationshipUpdate) bool {
+	seen := map[string]bool{}
+	for _, u := range updates {
+		k := u.GetRelationship().String()
+		if seen[k] {
+			return true
+		}
+		seen[k] = true
+	}
+	return false
 }
 
 // wait returns the error every call fails with, waiting for ctx first when

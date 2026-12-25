@@ -1623,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71488e358196
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fake-test-splitref
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:46:54.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dad8ea1fd88

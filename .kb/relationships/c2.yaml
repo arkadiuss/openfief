@@ -1434,3 +1434,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7de2497f5e2d
+  - type: specified_by
+    from: REQ-identity-grants-at-once
+    to: SCEN-identity-grants-at-once
+    created_at: 2026-12-24T23:41:18.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b7162f37e6f
+  - type: specified_by
+    from: REQ-identity-grants-at-once
+    to: SCEN-identity-grants-ended-twice
+    created_at: 2026-12-25T01:45:49.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-173233dfd861

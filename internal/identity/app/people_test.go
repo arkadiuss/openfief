@@ -313,8 +313,8 @@ func TestRevokeViewer(t *testing.T) {
 		t.Errorf("revoked Alice = %+v, want her record kept, with nothing working", a)
 	}
 	f.checkRevocationEntries(t)
-	if got := f.model.lines(); len(got) != 4 {
-		t.Errorf("model = %v, want the two grants projected and unprojected", got)
+	if got := f.model.lines(); len(got) != 6 {
+		t.Errorf("model = %v, want the two grants projected, and unprojected before and after they end", got)
 	}
 }
 

@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a00c580c773
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-heldgrants-unprojectgrants
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:41:53.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b42390aaed32
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractonecallnamesarelationshiponce
+    to: TEST-identity-grants-contract
+    created_at: 2026-12-25T01:47:31.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bde77346266e

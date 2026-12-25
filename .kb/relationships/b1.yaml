@@ -1245,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4b8fef04462
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-grantfixture-racing
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:42:19.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93bcca183de3
