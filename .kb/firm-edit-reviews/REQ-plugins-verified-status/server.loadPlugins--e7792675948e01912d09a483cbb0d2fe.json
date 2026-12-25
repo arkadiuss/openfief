@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/plugins.go",
   "symbol": "server.loadPlugins",
   "verdict": "keeps",
-  "note": "Keeps: every row still comes from ListPlugins with its trust status and pluginRows is unchanged. Only a failed ListSyncStatuses no longer fails the page, so the trust status shows in one more case; read in internal/views/ui/plugins.go. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the plugins and their trust are listed as before; it also sets whether the page says that it can't tell about missing prices. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
-  "codeHash": "sha256:e73b470bb985634d7272f1fe0bae29bc3455ab269bcd2e8618c09d7275c7deb3",
-  "startLine": 36,
-  "endLine": 50,
-  "recordedAt": "2026-12-25T17:02:56.660Z"
+  "codeHash": "sha256:568664dbf50790dbeb100f04cd1252aa85a8075b9174c952cc16a2ae10e94fe8",
+  "startLine": 40,
+  "endLine": 55,
+  "recordedAt": "2026-12-25T20:25:54.294Z"
 }

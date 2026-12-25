@@ -5,6 +5,7 @@
   {{if .Unavailable}}
   <p class="alert alert-warn">The installed plugins can't be read now: the core can't reach the cluster.</p>
   {{else if .Plugins}}
+  {{if .PricesUnknown}}<p class="alert alert-warn" data-prices-unknown>OpenFief can't tell right now whether prices are missing.</p>{{end}}
   <div class="table"><table>
     <thead><tr><th scope="col">Instance</th><th scope="col">Capabilities</th><th scope="col">Trust</th><th scope="col">Status</th><th scope="col">Image digest</th></tr></thead>
     <tbody>

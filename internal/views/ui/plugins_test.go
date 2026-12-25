@@ -2,6 +2,7 @@ package ui
 
 import (
 	"net/http"
+	"net/http/httptest"
 	"slices"
 	"strings"
 	"testing"
@@ -103,18 +104,31 @@ func missingPrices(h *harness) {
 }
 
 // TestPluginsPageWithoutSyncStatuses checks that a core that can't say how the
-// syncs stand still has the page list the plugins with who signed them, only
-// without the notes on their syncs.
+// syncs stand still has the page list the plugins with who signed them, without
+// the notes on their syncs, and say that it can't tell whether prices are missing:
+// only then, and only with a market-data connector.
 func TestPluginsPageWithoutSyncStatuses(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
 	missingPrices(h)
+	const cantTell = "OpenFief can't tell right now whether prices are missing."
+	page := func() *httptest.ResponseRecorder {
+		rec := h.serve(t, withSession(request(http.MethodGet, "/plugins", ""), ownerSession))
+		wantStatus(t, rec, http.StatusOK)
+		return rec
+	}
+	if strings.Contains(page().Body.String(), cantTell) {
+		t.Error("the page says that it can't tell, though the core said how the syncs stand")
+	}
 	h.read.locked(func() { h.read.syncsUnavailable = true })
-	rec := h.serve(t, withSession(request(http.MethodGet, "/plugins", ""), ownerSession))
-	wantStatus(t, rec, http.StatusOK)
-	wantBody(t, rec, "prices-main", "sha256:c3c3", "Signed by OpenFief&#39;s CI")
+	rec := page()
+	wantBody(t, rec, "prices-main", "sha256:c3c3", "Signed by OpenFief&#39;s CI", cantTell)
 	if strings.Contains(rec.Body.String(), "Prices missing") {
 		t.Error("the page has a note on a sync the core said nothing about")
+	}
+	h.read.locked(func() { h.read.noMarketData = true })
+	if strings.Contains(page().Body.String(), cantTell) {
+		t.Error("the page speaks of prices though no plugin brings any")
 	}
 }
 
