@@ -1672,3 +1672,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94c6813f7785
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrouter-test-testroundendswhatistoolate
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:04:23.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-671d4b023052

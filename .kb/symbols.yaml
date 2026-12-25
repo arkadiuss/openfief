@@ -328415,3 +328415,236 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-simbroker-fee
+  - id: SYM-m1-execution-app-router-router
+    title: Router
+    status: active
+    sourceFile: internal/execution/app/router.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-router
+      - type: implements
+        target: REQ-execution-routed-once-reserved
+  - id: SYM-m1-execution-app-router-pause
+    title: pause
+    status: active
+    sourceFile: internal/execution/app/router.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-router
+      - type: implements
+        target: REQ-execution-routed-once-reserved
+  - id: SYM-m1-execution-app-router-newrouter
+    title: NewRouter
+    status: active
+    sourceFile: internal/execution/app/router.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-router
+      - type: implements
+        target: REQ-execution-routed-once-reserved
+  - id: SYM-m1-execution-app-router-router-submit
+    title: Router.Submit
+    status: active
+    sourceFile: internal/execution/app/router.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-router
+      - type: implements
+        target: REQ-execution-routed-once-reserved
+  - id: SYM-m1-execution-app-router-router-routewaiting
+    title: Router.RouteWaiting
+    status: active
+    sourceFile: internal/execution/app/router.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-router
+      - type: implements
+        target: REQ-execution-routed-once-reserved
+  - id: SYM-m1-execution-app-router-intentstep
+    title: intentStep
+    status: active
+    sourceFile: internal/execution/app/router.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-router
+      - type: implements
+        target: REQ-execution-routed-once-reserved
+  - id: SYM-m1-execution-app-router-router-step
+    title: Router.step
+    status: active
+    sourceFile: internal/execution/app/router.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-router
+      - type: implements
+        target: REQ-execution-routed-once-reserved
+  - id: SYM-m1-execution-app-router-router-settle
+    title: Router.settle
+    status: active
+    sourceFile: internal/execution/app/router.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-router
+      - type: implements
+        target: REQ-execution-routed-once-reserved
+  - id: SYM-m1-execution-app-router-router-due
+    title: Router.due
+    status: active
+    sourceFile: internal/execution/app/router.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-router
+      - type: implements
+        target: REQ-execution-routed-once-reserved
+  - id: SYM-m1-execution-app-router-router-tried
+    title: Router.tried
+    status: active
+    sourceFile: internal/execution/app/router.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-router
+      - type: implements
+        target: REQ-execution-routed-once-reserved
+  - id: SYM-m1-cmd-core-fiefrouter-test-marketfor
+    title: marketFor
+    status: active
+    sourceFile: cmd/core/fiefrouter_test.go
+    origin:
+      kind: agent
+      ref: Author decisions in section 4 of docs/DESIGN.md, with the coordinator session's findings and brief, 2026-12-25
+      recorded_at: 2026-12-25T07:39:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-router
+  - id: SYM-m1-cmd-core-fiefrouter-test-marketfor-market
+    title: marketFor.Market
+    status: active
+    sourceFile: cmd/core/fiefrouter_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-router
+  - id: SYM-m1-cmd-core-fiefrouter-test-ledgerfixture-routerof
+    title: ledgerFixture.routerOf
+    status: active
+    sourceFile: cmd/core/fiefrouter_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-router
+  - id: SYM-m1-cmd-core-fiefrouter-test-ledgerfixture-state
+    title: ledgerFixture.state
+    status: active
+    sourceFile: cmd/core/fiefrouter_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-router
+  - id: SYM-m1-cmd-core-fiefrouter-test-testintentisroutedonceitissubmitted
+    title: TestIntentIsRoutedOnceItIsSubmitted
+    status: active
+    sourceFile: cmd/core/fiefrouter_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-router
+  - id: SYM-m1-cmd-core-fiefrouter-test-testintentleftreservedisroutedlater
+    title: TestIntentLeftReservedIsRoutedLater
+    status: active
+    sourceFile: cmd/core/fiefrouter_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-router
+  - id: SYM-m1-cmd-core-fiefrouter-test-testroundendswhatistoolate
+    title: TestRoundEndsWhatIsTooLate
+    status: active
+    sourceFile: cmd/core/fiefrouter_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-router
+  - id: SYM-m1-cmd-core-fiefrouter-test-testtworeplicasrouteanintentonce
+    title: TestTwoReplicasRouteAnIntentOnce
+    status: active
+    sourceFile: cmd/core/fiefrouter_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-235, D-248, D-249 and D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T07:01:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-router

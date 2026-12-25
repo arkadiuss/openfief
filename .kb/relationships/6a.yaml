@@ -1252,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8474ef6fb175
+  - type: implements
+    from: SYM-m1-execution-app-router-pause
+    to: REQ-execution-routed-once-reserved
+    created_at: 2026-12-25T07:02:21.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69fb780c14c5
+  - type: covered_by
+    from: SYM-m1-execution-app-router-pause
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:02:21.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f6b8e0dc069

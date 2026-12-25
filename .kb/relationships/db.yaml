@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54d44f49f407
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrouter-test-ledgerfixture-state
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:04:00.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f96fcd44543

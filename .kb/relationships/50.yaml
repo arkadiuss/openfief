@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-049412f5ade8
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrouter-test-marketfor
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:03:38.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ec3c099a5f7
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrouter-test-testintentleftreservedisroutedlater
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:04:15.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78f635fb35d1

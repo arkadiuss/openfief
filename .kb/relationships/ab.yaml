@@ -1595,3 +1595,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7041ce229109
+  - type: implements
+    from: SYM-m1-execution-app-router-router-step
+    to: REQ-execution-routed-once-reserved
+    created_at: 2026-12-25T07:03:02.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d019a8ea9dce
+  - type: covered_by
+    from: SYM-m1-execution-app-router-router-step
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:03:02.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f4efab88e7c
