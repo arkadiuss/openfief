@@ -106,7 +106,7 @@ func everything() identity.FiefSight {
 }
 
 // TestWhoSeesWhatOfAFief checks the two grants of a fief's account: its numbers
-// follow the account's, its thesis, reviews and feedback the theses' own, neither
+// follow the account's, its thesis, reviews and conversations the theses' own, neither
 // gives the other, and a fief in no account is the owner's alone whatever is held.
 func TestWhoSeesWhatOfAFief(t *testing.T) {
 	t.Parallel()

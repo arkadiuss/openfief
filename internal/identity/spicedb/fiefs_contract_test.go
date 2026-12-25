@@ -276,7 +276,7 @@ func setOf(ids []string) map[string]struct{} {
 
 // TestContractWhoSeesWhatOfAFief checks the two grants of a fief against the real
 // SpiceDB, for every kind of reader and every target: its numbers follow the
-// account's grant, and its thesis, reviews and feedback the theses' own, which
+// account's grant, and its thesis, reviews and conversations the theses' own, which
 // nobody but the owner and a demo's sessions has until it is given. Neither gives
 // the other, and the theses' gives nothing of the account.
 func TestContractWhoSeesWhatOfAFief(t *testing.T) {

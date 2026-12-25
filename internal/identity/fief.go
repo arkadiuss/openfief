@@ -115,8 +115,8 @@ const (
 	// FiefActionViewThesis.
 	FiefActionView
 	// FiefActionViewThesis is reading the thesis, and of a fief its thesis, its
-	// reviews and the owner's feedback. That follows a grant of its own, which
-	// nobody holds until the owner gives it.
+	// reviews and the owner's conversations with its agent. That follows a grant of
+	// its own, which nobody holds until the owner gives it.
 	FiefActionViewThesis
 )
 
