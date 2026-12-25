@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-810f8afb448f
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-unvaluedsweep
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T13:17:17.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95366aa02463
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-unvaluedsweep
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T13:17:18.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7597db52a3f0

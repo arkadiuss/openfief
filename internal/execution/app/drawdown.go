@@ -31,16 +31,29 @@ func NewDrawdowns(ledger *BudgetLedger, looks Looks) *Drawdowns {
 type Drawdown struct {
 	Outcome
 
-	// Reached says that the check suspended the fief at its limit. The caller raises an
-	// attention item then that offers the owner a sell-all: nothing sells by itself.
+	// Reached says that the fief is suspended at its limit (fiefs.Fief.SuspendedAtLimit), by
+	// this check or before it. The caller makes sure then that there is an attention item that
+	// offers the owner a sell-all: nothing sells by itself. Every check says it until the
+	// owner acts, so an item lost in a crash is raised by the next one.
 	Reached bool
 	// Unknown is why the fief's value now isn't known, nil when it is. The limit isn't
 	// checked against it then, and the caller has to tell the owner, since the fief keeps
 	// trading.
 	Unknown *fiefs.ValueUnknownError
+	// Unvalued is the sweep that has no value, when that is why the fief's isn't known, with
+	// the day since when. The caller raises an attention item of its own from it: waiting
+	// alone may never end it.
+	Unvalued *fiefsapp.UnvaluedSweep
 	// Missed are the days that couldn't be valued yet, which a later check tries again. The
 	// last session's is always one (Unjudged leaves it out).
 	Missed []fiefsapp.MissedDay
+}
+
+// Unwatched says whether the fief trades with its drawdown limit checked against nothing
+// now, for the reason in Unknown, which the owner has to be told. Unjudged are the days in
+// the past for which it wasn't checked either.
+func (d *Drawdown) Unwatched() bool {
+	return d.Fief == fiefs.StateActive && d.Unknown != nil
 }
 
 // Unjudged returns the missed days that the owner has to be told of: a fall on one was
@@ -77,8 +90,10 @@ func (d *Drawdowns) Check(ctx context.Context, fief fiefs.ID) (Drawdown, error) 
 		if bad != nil {
 			return fmt.Errorf("valuing the fief: %w", bad)
 		}
-		found = Drawdown{Unknown: look.Unknown, Missed: look.Missed}
-		if found.Reached, bad = reaches(&s.was.Fief, look.Found); bad != nil || !found.Reached {
+		found = Drawdown{Unknown: look.Unknown, Unvalued: look.Unvalued, Missed: look.Missed}
+		now, bad := reaches(&s.was.Fief, look.Found)
+		found.Reached = now || s.was.Fief.SuspendedAtLimit()
+		if bad != nil || !now {
 			return bad
 		}
 		s.same = false
@@ -87,9 +102,9 @@ func (d *Drawdowns) Check(ctx context.Context, fief fiefs.ID) (Drawdown, error) 
 	if err != nil {
 		return Drawdown{}, err
 	}
-	if found.Unknown != nil && found.Unknown.Why == fiefs.UnknownFlowWaits && waits != nil {
+	if found.Unvalued != nil && waits != nil {
 		// Why the flow has none says more.
-		found.Unknown = waits
+		found.Unknown, found.Unvalued.Why = waits, waits
 	}
 	found.Outcome = out
 	return found, nil

@@ -121,7 +121,7 @@ func TestTighteningASuspendedFief(t *testing.T) {
 	now := &fiefs.Valuation{Peak: pln(t, "1000"), Value: pln(t, "850")}
 	for name, to := range map[string]fiefs.Settings{"sweep": sweeping(20), "a lower ceiling": compounding(t, "5500", 20), "a narrower limit past the fall": compounding(t, "6000", 10)} {
 		got, check, err := f.ChangeSettings(&to, "", now)
-		if err != nil || got.State != fiefs.StateSuspended || got.Suspension != fiefs.SuspensionKill || check.RaiseSellAll {
+		if err != nil || got.State != fiefs.StateSuspended || got.Suspension != fiefs.SuspensionKill || check.RaiseSellAll || got.SuspendedAtLimit() {
 			t.Errorf("%s: %s, %s, %+v, %v; want still suspended by the kill", name, got.State, got.Suspension, check, err)
 		}
 		equalSettings(t, got.Settings(), to)

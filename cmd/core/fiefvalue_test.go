@@ -134,8 +134,10 @@ func TestAFiefIsSuspendedAtItsDrawdownLimit(t *testing.T) {
 	if r.Fief.Suspension != fiefs.SuspensionDrawdownLimit || !r.Fief.Budget.Units(f.in).Equal(quantity(40)) {
 		t.Errorf("the fief is suspended for %q with %v units, want the drawdown limit and all 40", r.Fief.Suspension, r.Fief.Budget.Units(f.in))
 	}
-	if again := f.check(t); again.Reached {
-		t.Error("a second check suspends the fief again")
+	// Whoever checked it may have died before it raised the item.
+	f.restart(t)
+	if again := f.check(t); !again.Reached || len(again.Released) != 0 {
+		t.Errorf("a second check found %+v, want the fief at its limit still", again)
 	}
 	told := slices.DeleteFunc(f.events(t, "fief-1"), func(kind string) bool { return kind != "fief.suspend" })
 	if len(told) != 1 {
@@ -176,7 +178,7 @@ func TestThePeakIsKeptOverARestart(t *testing.T) {
 }
 
 // TestManyCoresCheckAFiefAtOnce has many checks of the same fief run at once:
-// every day is valued once and the fief suspended by one of them.
+// every day is valued once, the fief is suspended once, and each of them says so.
 func TestManyCoresCheckAFiefAtOnce(t *testing.T) {
 	t.Parallel()
 	f := newValuedFixture(t)
@@ -204,8 +206,12 @@ func TestManyCoresCheckAFiefAtOnce(t *testing.T) {
 			n++
 		}
 	}
-	if days := one[int](t, f.ledgerFixture, "SELECT count(*) FROM fiefs.day_value"); n != 1 || days != 3 {
-		t.Errorf("%d checks suspended the fief and %d days have a value, want 1 and 3", n, days)
+	told := slices.DeleteFunc(f.events(t, "fief-1"), func(kind string) bool { return kind != "fief.suspend" })
+	if len(told) != 1 {
+		t.Errorf("%d events say that the fief was suspended, want 1", len(told))
+	}
+	if days := one[int](t, f.ledgerFixture, "SELECT count(*) FROM fiefs.day_value"); n != cores || days != 3 {
+		t.Errorf("%d checks found the fief at its limit and %d days have a value, want %d and 3", n, days, cores)
 	}
 	f.wantPeak(t, "6999", "5399")
 }
@@ -255,7 +261,7 @@ func TestAnUnknownValueSuspendsNothing(t *testing.T) {
 			f.on(t, "2026-03-05")
 			tt.prepare(t, f)
 			got := f.check(t)
-			if got.Reached || got.Fief != fiefs.StateActive || got.Unknown == nil || got.Unknown.Why != tt.want {
+			if got.Reached || got.Fief != fiefs.StateActive || got.Unknown == nil || got.Unknown.Why != tt.want || !got.Unwatched() || got.Unvalued != nil {
 				t.Errorf("the check found %+v (%v), want an active fief whose value isn't known for %s", got, got.Unknown, tt.want)
 			}
 			r := f.get(t, "fief-1")
@@ -399,48 +405,65 @@ func TestALookAfterAFillRaisesNoPeak(t *testing.T) {
 	}
 }
 
-// TestASweepIsValuedByItsOwnDay sells at a gain while no close is known, and values the
-// sweep days later, after the price fell: as if it had been valued at once, so the fall
-// since counts in full (D-272).
-func TestASweepIsValuedByItsOwnDay(t *testing.T) {
-	t.Parallel()
-	f := newValuedFixture(t)
+// sellHalf has fief-1 buy 40 units at 100 PLN on Monday and sell 20 of them at 150 on
+// Wednesday, which sweeps 998 PLN, and returns whether the sweep has no value.
+func (f *valuedFixture) sellHalf(t *testing.T) bool {
+	t.Helper()
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	f.buy(t, "fief-1", "buy-1", 40)
-	f.closeOf(t, "2026-03-02", "150")
-	f.closeOf(t, "2026-03-03", "150")
 	f.on(t, "2026-03-04")
 	id := f.place(t, "fief-1", "sell-1", execution.SideSell, 20)
 	sold := f.fillOf(t, "exec-sell", 20)
 	sold.Price = zloty(t, "150")
 	booked, err := f.fill(t, id, sold)
 	noErr(t, "selling", err)
-	if booked.Unvalued || booked.Booking.Swept.Amount().String() != "998" {
-		t.Fatalf("the sale swept %v and is unvalued: %t; want 998 PLN with a value", booked.Booking.Swept, booked.Unvalued)
+	if booked.Booking.Swept.Amount().String() != "998" {
+		t.Fatalf("the sale swept %v, want 998 PLN", booked.Booking.Swept)
+	}
+	return booked.Unvalued
+}
+
+// wantSweepWaits fails the test unless a check says that Wednesday's sweep has no value,
+// since there is no price, and that the fief's limit is unwatched.
+func (f *valuedFixture) wantSweepWaits(t *testing.T, when string) {
+	t.Helper()
+	noPrice := &fiefs.ValueUnknownError{Why: fiefs.UnknownNoPrice, Instrument: f.in}
+	got := f.check(t)
+	if got.Reached || !got.Unwatched() || !reflect.DeepEqual(got.Unknown, noPrice) || got.Unvalued == nil {
+		t.Fatalf("%s the check found %+v, want an unwatched fief with no price as the reason", when, got)
+	}
+	if u := got.Unvalued; !u.Since.Equal(demoDate(t, "2026-03-04")) || u.Flow == 0 || !reflect.DeepEqual(u.Why, noPrice) {
+		t.Errorf("%s the sweep without a value is %+v, want Wednesday's, for no price", when, u)
+	}
+}
+
+// TestASweepIsValuedByItsOwnDay sells at a gain while no close is known, and values the
+// sweep days later, after the price fell: as if it had been valued at once, so the fall
+// since counts in full (D-272). Until then each check says that it has no value, also once
+// there are closes, but only from after it.
+func TestASweepIsValuedByItsOwnDay(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.closeOf(t, "2026-03-02", "150")
+	f.closeOf(t, "2026-03-03", "150")
+	if f.sellHalf(t) {
+		t.Fatal("a sweep with closes from before it has no value")
 	}
 	// 6,998 PLN before the sweep and 6,000 after it, so the peak of 6,999 is scaled by that.
 	f.wantPeak(t, "6000.857387825093", "6000")
 
 	late := newValuedFixture(t)
-	late.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
-	late.buy(t, "fief-1", "buy-1", 40)
-	late.on(t, "2026-03-04")
-	id = late.place(t, "fief-1", "sell-1", execution.SideSell, 20)
-	sold = late.fillOf(t, "exec-sell", 20)
-	sold.Price = zloty(t, "150")
-	booked, err = late.fill(t, id, sold)
-	noErr(t, "selling", err)
-	if !booked.Unvalued {
+	if !late.sellHalf(t) {
 		t.Fatal("a sweep with no close is valued")
 	}
-	if got := late.check(t); got.Reached || got.Unknown == nil || got.Unknown.Why != fiefs.UnknownNoPrice {
-		t.Errorf("before the sweep has a value the check found %+v, want no price as the reason", got)
-	}
+	late.wantSweepWaits(t, "before any close")
 	late.on(t, "2026-03-06")
+	late.closeOf(t, "2026-03-04", "85")
+	late.wantSweepWaits(t, "with only a close from after the sale")
 	late.closeOf(t, "2026-03-02", "150")
 	late.closeOf(t, "2026-03-03", "150")
 	late.closeOf(t, "2026-03-05", "85")
-	if got := late.check(t); !got.Reached {
+	if got := late.check(t); !got.Reached || got.Unvalued != nil {
 		t.Errorf("worth 4,700 PLN the check found %+v, want the fief suspended", got)
 	}
 	late.wantPeak(t, "6000.857387825093", "4700")
