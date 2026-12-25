@@ -1721,6 +1721,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06da00d6e4d3
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-start
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:55:00.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83c15e21bed9
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-start
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:55:00.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc951c83543f
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:08:06.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b1cbf01cf2b
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:08:06.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-556755c6776d
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-test-history-tradeunreported
     to: TEST-core-gateway-random-faults

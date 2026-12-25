@@ -1749,6 +1749,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eae0e2e8e0d5
+  - type: verified_by
+    from: SCEN-orchestration-keeping
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:10:41.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d059ba5ec020
+  - type: verified_by
+    from: SCEN-orchestration-keeping
+    to: TEST-orchestration-decide
+    created_at: 2026-12-25T01:10:42.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c617be01afe0
+  - type: verified_by
+    from: SCEN-orchestration-keeping
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-25T01:10:42.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09a14c24fd43
+  - type: implements
+    from: SYM-m1-orchestration-postgres-needsowner-inrow
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:39:00.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-948c7f3e055e
+  - type: implements
+    from: SYM-m1-orchestration-postgres-needsowner-inrow
+    to: REQ-orchestration-failing
+    created_at: 2026-12-25T06:39:00.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56917d5ef0a0
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-needsowner-inrow
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:39:00.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4137d9cfde80
   - type: covered_by
     from: SYM-gateway-execution-order-order-value
     to: TEST-execution-compare-account
@@ -1791,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a7e2b7381aaf
+  - type: implements
+    from: SYM-tradeatt-internal-execution-app-needsowner-lostreport
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:37:30.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51a4295f3d77
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-app-needsowner-lostreport
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:37:30.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e3ef284dcea

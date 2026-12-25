@@ -1469,6 +1469,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ea0a64d9486
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesources-agentson
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:14:04.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2579e2e81b83
   - type: implements
     from: SYM-m1-execution-simbroker-postgres-migrate-migrations
     to: REQ-execution-simulated-broker-stored

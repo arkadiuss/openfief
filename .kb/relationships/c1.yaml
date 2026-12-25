@@ -1574,6 +1574,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-083f60be8a2c
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-testregisterneedseverything
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:12:38.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-247a356474b7
   - type: covered_by
     from: SYM-gateway-execution-app-gatewaystore-outsidefill-whole
     to: TEST-core-kept-fill-answers

@@ -1364,6 +1364,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a738494da8c5
+  - type: verified_by
+    from: SCEN-attention-agent-wakes
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:30:35.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17a99636e7f3
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-testmodeofacompoundingfiefisforitsceiling
     to: TEST-core-fief-approvals

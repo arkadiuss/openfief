@@ -1119,3 +1119,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-421aaea1714f
+  - type: implements
+    from: SYM-attention-group-of
+    to: REQ-attention-agent-trading-groups
+    created_at: 2026-12-25T11:21:58.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee046dc25bad
+  - type: covered_by
+    from: SYM-attention-group-of
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-25T11:21:59.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e185aa532b9

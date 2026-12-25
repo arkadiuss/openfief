@@ -1413,6 +1413,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-247573fc42ba
+  - type: verified_by
+    from: SCEN-orchestration-event-wakes
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:44:53.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc3e6b593e79
+  - type: verified_by
+    from: SCEN-orchestration-event-wakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:44:53.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-293161cbb8d4
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-setup
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:56:21.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d77872541105
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-setup
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:56:21.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b87b4e0c1911
+  - type: verified_by
+    from: SCEN-orchestration-event-wakes
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:01:40.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c45db56a9cb
   - type: executable_for
     from: SYM-m1-execution-app-simbroker-market-test-closesfunc
     to: TEST-execution-simulated-market
@@ -1462,3 +1497,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-624e7a556a3f
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-sinceplaced
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:00:41.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8292c6fb104e
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-sinceplaced
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T01:00:42.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7c896b207e3

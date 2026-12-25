@@ -1,0 +1,98 @@
+package attention
+
+import (
+	"slices"
+	"strings"
+)
+
+// The kinds of what agent trading needs the owner for. Their checks are
+// app.TradingChecks. They are strings rather than Kinds, since GroupOf names only those
+// that aren't decisions.
+// Each is the owner's alone (OwnerOnly).
+const (
+	// KindDirectTrade is a trade or an open order on an account kept for agents
+	// that OpenFief didn't send: the owner's or an intruder's (D-281). It stands
+	// for good. Subject: the account and the broker's order, or the day for those over
+	// what one day has items for.
+	KindDirectTrade = "direct-trade"
+	// KindOutsideFiefFill is an order that filled after its fief was closed or
+	// handed over, so the fill is the account's, outside any fief (D-247). It
+	// stands for good. Subject: the account and the intent.
+	KindOutsideFiefFill = "fill-outside-fief"
+	// KindFiefSuspended is a fief that is suspended (D-239), unless a kill that
+	// stands is why (KindKillStands). It clears once the fief is active again or
+	// revoked. Subject: the account and the fief.
+	KindFiefSuspended = "fief-suspended"
+	// KindOrderUnaccounted is an order nobody can say the end of, whose money stays
+	// reserved (D-279, D-292). It clears once the broker says it or the owner
+	// settles the order. Subject: the account and the intent.
+	KindOrderUnaccounted = "order-unaccounted"
+	// KindFillKept is a fill the ledger can't book as it stands and keeps (D-294).
+	// It clears once the fill is booked or the owner answers for it. Subject: the
+	// account and the fill's execution ID.
+	KindFillKept = "fill-kept"
+	// KindBrokerReportUnbooked is what the broker reported that can't be booked and
+	// that no fief can answer for: an event that can't be read, or a fill of an
+	// order nobody knows. Subject: the account and what the report named.
+	KindBrokerReportUnbooked = "broker-report-unbooked"
+	// KindComparisonLate is an account that wasn't compared with the broker for
+	// longer than a comparison is good for, so its fiefs take no new order (D-248,
+	// D-286). It clears with the next comparison that is completed. Subject: the
+	// account.
+	KindComparisonLate = "broker-comparison-late"
+	// KindBrokerDifference is a difference between the broker's figures and the
+	// ledger that lasted long enough to count (D-247, D-281), in an account that is
+	// compared. It clears once a comparison doesn't find it. Subject: the account and what differs.
+	KindBrokerDifference = "broker-difference"
+	// KindBrokerDifferenceLeft is such a difference in an account that nobody compares any
+	// more, as its last fief is over and its connection gone, so no comparison can clear it.
+	// The owner resolves it. Subject: the account and what differs.
+	KindBrokerDifferenceLeft = "broker-difference-left"
+	// KindKillStands is a kill the owner hasn't cleared (D-275). Subject: its scope.
+	KindKillStands = "kill-stands"
+	// KindAgentNotStopped is an agent that still runs some minutes after it was told
+	// to stop. It clears once its wake has ended. Subject: the fief.
+	KindAgentNotStopped = "agent-not-stopped"
+	// KindAgentEventsSetAside is what an agent isn't told of any more, since its
+	// wakes kept failing with it (D-260). It stands for good. Subject: the fief.
+	KindAgentEventsSetAside = "agent-events-set-aside"
+	// KindAgentFailing is an agent that failed in its last wakes, three in a row unless
+	// the install says otherwise. It clears once a wake is done. Subject: the fief.
+	KindAgentFailing = "agent-wakes-failing"
+	// KindAgentNotWoken is an active fief whose planned wake is long overdue: no agent of
+	// it was reached, whatever kept it, its own records included when they can't be read. It clears once one is, or agents are switched
+	// off. Subject: the fief.
+	KindAgentNotWoken = "agent-not-woken"
+	// KindFiefUnvalued is a fief whose value around a flow of cash isn't known, so its
+	// peak isn't and its drawdown limit can't be measured (D-272). It clears once the
+	// flow has its value. Subject: the account and the fief.
+	KindFiefUnvalued = "fief-value-unknown"
+)
+
+// TradingKinds returns every kind of what agent trading needs the owner for.
+func TradingKinds() []Kind {
+	return []Kind{
+		KindDirectTrade, KindOutsideFiefFill, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
+		KindBrokerReportUnbooked, KindComparisonLate, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
+		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
+		KindAgentNotWoken, KindFiefUnvalued,
+	}
+}
+
+// tradingEvent says whether k is a kind of something that happened and stays so: no
+// check clears its item, so the owner resolves it.
+func tradingEvent(k Kind) bool {
+	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft
+}
+
+// tradingAccount returns the account an item of a trading kind is tied to, empty for
+// a kill, for what an agent's wakes need, whose subject is the fief, and for any other
+// kind.
+func tradingAccount(k Kind, subject string) string {
+	noAccount := []Kind{KindKillStands, KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing, KindAgentNotWoken}
+	if slices.Contains(noAccount, k) || !slices.Contains(TradingKinds(), k) {
+		return ""
+	}
+	account, _, _ := strings.Cut(subject, "/")
+	return account
+}

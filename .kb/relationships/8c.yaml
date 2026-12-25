@@ -1609,3 +1609,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a9253ff6f51c
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-changed
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:58:24.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab6ece6a0e10
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-changed
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:58:24.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a77b03151848
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-dated
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:16:34.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f28319c6519
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-dated
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:16:35.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82a037e7f3b1

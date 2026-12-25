@@ -1287,6 +1287,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a998ecab26d9
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-weekday
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:47:33.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b63cf2263f29
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-weekday
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:33.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c4e805e7dfa
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-cash-test-history-forgetone
     to: TEST-core-gateway-random-faults
@@ -1308,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3a2e453d349
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-testtradingitemssaywhattodo
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:45:14.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d503c3a9182
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-book-test-units
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T01:04:12.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3fe4445d0aaf

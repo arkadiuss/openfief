@@ -1532,6 +1532,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e933800e4c9
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker-work
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:05:09.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b7299b6e76e
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker-work
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T19:05:09.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18e07cfcaa02
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker-work
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:05:10.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40fff48dc54f
   - type: covered_by
     from: SYM-gateway-execution-app-gatewaystore-sided
     to: TEST-core-kept-fill-answers
@@ -1560,6 +1581,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3939309996f
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-unaccountedorder
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:33:31.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-772344c317f5
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unaccountedorder
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:33:32.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afc8af2f5129
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unaccountedorder
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:33:32.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b181b955af4a
   - type: specified_by
     from: REQ-fiefs-asked-change-exact
     to: SCEN-fiefs-asked-change-exact

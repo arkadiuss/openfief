@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -113,16 +114,19 @@ const (
 
 // OwnerResolves reports whether the owner may resolve an item of kind k by
 // hand: a flagged balance assertion the owner has explained, an import
-// batch's left-out rows, or a new passkey they know of. Every other kind resolves when its check clears,
-// such as when the owner maps the broker account or sets the setting.
+// batch's left-out rows, a new passkey they know of, or something that happened in
+// an account that agents trade on, such as a direct trade (tradingEvent). Every other
+// kind resolves when its check clears, such as when the owner maps the broker account
+// or sets the setting.
 func OwnerResolves(k Kind) bool {
-	return k == KindAssertionFlagged || k == KindImportProblems || k == KindPasskeyAdded
+	return k == KindAssertionFlagged || k == KindImportProblems || k == KindPasskeyAdded || tradingEvent(k)
 }
 
 // OwnerOnly reports whether an item of kind k is for the owner's own signed-in
 // sessions alone, not for viewers, demo sessions, tokens or view plugins: a new
-// passkey, whose notice says on which hosts the owner signs in (D-183).
-func OwnerOnly(k Kind) bool { return k == KindPasskeyAdded }
+// passkey, whose notice says on which hosts the owner signs in (D-183), and
+// everything about agent trading (TradingKinds).
+func OwnerOnly(k Kind) bool { return k == KindPasskeyAdded || slices.Contains(TradingKinds(), k) }
 
 // ReadSubject returns the subject of an item of kind k as read access may
 // see it (D-137): an unmapped broker account's item names only the

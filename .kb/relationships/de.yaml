@@ -1462,6 +1462,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-013153ddc00e
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unwokenagents
+    to: TEST-attention-app-trading
+    created_at: 2026-12-25T03:22:19.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-806ec2340d1b
   - type: specified_by
     from: REQ-fiefs-thesis-version
     to: SCEN-fiefs-thesis-version
@@ -1483,3 +1490,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a699321aa271
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-therest-add
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:20:30.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-425ac3d6e204
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-therest-add
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:20:30.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14beeb387048

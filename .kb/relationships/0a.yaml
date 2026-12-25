@@ -1763,6 +1763,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-809b6622eaee
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-storedevent
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:51:40.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-227e6ebfb63d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-storedevent
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:51:40.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac841ae8cb69
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testcalendardownkeepseventswaking
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:18:19.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96d40f222527
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unstoppedagents
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T22:35:59.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14a8da4e8ab9
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-wake-limits-late
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:21:29.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-709f3e6822aa
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-wake-limits-late
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:21:30.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-886654f1b6f3
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unvaluedfiefs
+    to: TEST-attention-app-trading
+    created_at: 2026-12-25T03:22:31.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2828224daa4b
   - type: covered_by
     from: SYM-gateway-execution-account-allowance
     to: TEST-execution-compare-account
@@ -1791,6 +1840,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9b05484c348
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-accounts
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:32:51.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c41afec3bdb
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-accounts
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:32:51.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f1f645b25de
   - type: specified_by
     from: REQ-decision-d281-3-orders-explain-first
     to: SCEN-execution-account-compared-exactly

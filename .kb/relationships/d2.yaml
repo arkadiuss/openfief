@@ -1505,6 +1505,62 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-92628fd9e698
   - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-endwake
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:59:22.998Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f6f153914f8
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-endwake
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:59:23.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f22bc3334eb
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-eventssetaside
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:32:40.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-776fb08b47f8
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-eventssetaside
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:32:40.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43aa685a2bec
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-block-skipsatonce
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-25T01:28:12.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-393668d9f07d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-block-skipsatonce
+    to: TEST-orchestration-decide
+    created_at: 2026-12-25T01:28:13.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82182055972f
+  - type: implements
+    from: SYM-m1-orchestration-app-wakes-wakes-wakeagent
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:38:26.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3886734f506
+  - type: covered_by
+    from: SYM-m1-orchestration-app-wakes-wakes-wakeagent
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:38:26.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57e0989c8f6b
+  - type: implements
     from: SYM-m1-execution-app-simbroker-broker-broker-remembers
     to: REQ-execution-simulated-broker-connection
     created_at: 2026-12-24T17:05:23.899Z
@@ -1602,3 +1658,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9383d81e843
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-trading-tradingschemas
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-25T01:03:03.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db66c17871e3
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-trading-tradingschemas
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T01:03:03.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5bebd151ef0

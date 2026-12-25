@@ -1448,6 +1448,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d730a5ea3270
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-finish
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:55:06.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc8155236a4f
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-finish
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:55:06.241Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db8f0d509a7b
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-audit
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:55:51.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cdf2188daf1
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-audit
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:55:51.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b399f91a4831
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-told
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:18:46.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-051e81cce9fd
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testnextclosetakestheplaceofarepeat
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:35:15.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f795112810b6
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-held-test-testhanginglookupholdsupnoexpiry
     to: TEST-core-gateway-held-orders

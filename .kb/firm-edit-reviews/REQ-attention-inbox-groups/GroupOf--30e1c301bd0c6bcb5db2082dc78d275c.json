@@ -4,10 +4,10 @@
   "sourceFile": "internal/attention/scope.go",
   "symbol": "GroupOf",
   "verdict": "keeps",
-  "note": "The new kind prices-missing joins data coming in, beside failing syncs; no other kind moved. The author allowed checked reviews on 2026-12-24.",
+  "note": "Merge of two reviewed changes: missing prices and a late comparison with the broker are data coming in, a difference with the broker a number to check (D-196, as the author decided on 2026-12-25). No kind the requirement names moved. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:19e3c8e65df50d8b87c39a07cc58a5f41e2efe477879731fc8feaea85668d99d",
-  "codeHash": "sha256:056b442af3aa0c26ae0b614bb41bb05edc864a97f5f41e0729fcdc1eefeb3fc3",
-  "startLine": 85,
-  "endLine": 97,
-  "recordedAt": "2026-12-25T12:31:46.582Z"
+  "codeHash": "sha256:2827d27563cc53871a8d98a232e74160dfa2b64fffbab505e27dd093ddeb0911",
+  "startLine": 86,
+  "endLine": 99,
+  "recordedAt": "2026-12-25T15:04:58.722Z"
 }

@@ -1393,6 +1393,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d79fd8b8558e
   - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-hashediflong
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:31:49.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7275dc3ab73d
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-hashediflong
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:31:49.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb94b81402e1
+  - type: implements
     from: SYM-m1-execution-app-simbroker-market-state-fill
     to: REQ-execution-simulated-market
     created_at: 2026-12-24T17:10:39.848Z
@@ -1427,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32cb3c6b6bcc
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-testthedocumentedwaytoemptyademo
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T01:03:56.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355716de2bc4
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractcancelwithoutprices
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:09:37.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81128bd0e4ae

@@ -55,14 +55,15 @@ type Group int
 const (
 	// GroupDataComingIn: tickers to confirm, unmapped broker accounts, an audit
 	// log that is behind,
-	// failing syncs, import problems and market data that is missing, stopped
-	// or was dropped.
+	// failing syncs, import problems, market data that is missing, stopped or
+	// was dropped, and late comparisons with the broker.
 	GroupDataComingIn Group = iota + 1
-	// GroupNumbersToCheck: balance mismatches and price differences.
+	// GroupNumbersToCheck: balance mismatches, price differences and differences with the
+	// broker.
 	GroupNumbersToCheck
 	// GroupDecisions: transfers to confirm, missing settings, instruments to
-	// classify, assumed bond fees to confirm, new passkeys, and any kind the
-	// core doesn't know.
+	// classify, assumed bond fees to confirm, new passkeys, what else agent trading needs
+	// the owner for, and any kind the core doesn't know.
 	GroupDecisions
 )
 
@@ -85,9 +86,10 @@ func (g Group) String() string {
 func GroupOf(k Kind) Group {
 	switch k {
 	case KindTickerUnconfirmed, KindBrokerAccountUnmapped, KindSyncFailing, KindPricesMissing, KindImportProblems,
-		kindUndeclared, kindUndeclaredCrossChecks, kindMarketDataGap, KindAuditLogBehind:
+		kindUndeclared, kindUndeclaredCrossChecks, kindMarketDataGap, KindAuditLogBehind,
+		KindComparisonLate:
 		return GroupDataComingIn
-	case KindAssertionFlagged, KindCashCheckpointMismatch, KindPriceCheckFlagged:
+	case KindAssertionFlagged, KindCashCheckpointMismatch, KindPriceCheckFlagged, KindBrokerDifference, KindBrokerDifferenceLeft:
 		return GroupNumbersToCheck
 	case KindTransferBroken, KindTransferSuggested, KindSettingMissing, KindInstrumentUnclassified, KindBondFeeAssumed,
 		KindBondSeriesIncomplete, kindModelRouteBroken, kindModelTargetProposal, kindMaintainerFailing, KindViewPluginUngranted,
@@ -123,6 +125,8 @@ type Scope struct {
 //   - import-problems: the instance its detail names;
 //   - setting-missing "earlier-payments/<account>", an IKE's missing
 //     earlier payments (D-149): the account;
+//   - what agent trading needs the owner for (TradingKinds) "<account>" or
+//     "<account>/...": the account, but for a kill, which is of no account;
 //   - any other setting-missing, transfer-broken and transfer-suggested (a
 //     pair of transaction keys), model-route-broken (a role, a provider
 //     instance and a model, tied to no account), view-plugin-ungranted (a
@@ -151,7 +155,7 @@ func ScopeOf(it *Item) Scope {
 	case KindTransferBroken, KindTransferSuggested, kindModelRouteBroken, kindModelTargetProposal, kindMaintainerFailing, KindViewPluginUngranted,
 		KindAuditLogBehind, KindPasskeyAdded:
 	}
-	return Scope{}
+	return Scope{Account: tradingAccount(it.Kind, it.Subject)}
 }
 
 // earlierPaymentsSetting starts the subject of an IKE's missing earlier

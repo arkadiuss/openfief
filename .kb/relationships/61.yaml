@@ -1434,6 +1434,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-36b379c408d5
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saydirect
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:34:57.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60df23855a57
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saydirect
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:34:57.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec6e2f48af7c
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saydirect
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:34:57.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-688bbd6d84cd
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-stopped
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:07:47.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34bc915eb7ad
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-stopped
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:07:47.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6fe8e406da2
   - type: executable_for
     from: SYM-approval-views-app-answer-approvals-content-test-testformatsstay
     to: TEST-approval-formats

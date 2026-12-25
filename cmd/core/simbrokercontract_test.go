@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -44,6 +45,12 @@ func contract(t *testing.T, open func(t *testing.T) simbroker.Store) {
 		{name: "a cancel comes after the days' fills", run: contractCancel},
 		{name: "a cancel of nothing is no error", run: contractCancelNothing},
 		{name: "no prices, no change", run: contractNoPrices},
+		{name: "a cancel needs no prices", run: contractCancelWithoutPrices},
+		{name: "a price that comes late in the day", run: contractLatePrice},
+		{name: "fills of one day", run: contractOneDay},
+		{name: "a price of the last week", run: contractLastWeek},
+		{name: "a sale that doesn't bring its fee", run: contractSmallSales},
+		{name: "the longest numbers", run: contractLongNumbers},
 		{name: "a refused order never was", run: contractRefuses},
 		{name: "a reference taken twice", run: contractRepeatedReference},
 		{name: "events after a cursor", run: contractCursor},
@@ -74,6 +81,7 @@ type rig struct {
 	in    ledger.Instrument
 	clock time.Time
 	err   error  // the price source's
+	late  int    // the day whose price isn't there yet
 	next  string // the latest cursor
 }
 
@@ -97,7 +105,7 @@ func (r *rig) Closes(_ context.Context, in ledger.Instrument, first, last kernel
 		if err != nil {
 			return nil, fmt.Errorf("the week's days: %w", err)
 		}
-		if in == r.in && !d.Before(first) && !d.After(last) {
+		if in == r.in && !d.Before(first) && !d.After(last) && c.day != r.late {
 			out = append(out, simbroker.Close{Day: d, Price: wholePLN(c.price)})
 		}
 	}
@@ -106,7 +114,7 @@ func (r *rig) Closes(_ context.Context, in ledger.Instrument, first, last kernel
 
 // broker returns a broker that knows nothing but what the store does.
 func (r *rig) broker() *simbroker.Broker {
-	return simbroker.New(r.store, r, func() time.Time { return r.clock })
+	return simbroker.NewPlayed(r.store, r, func() time.Time { return r.clock })
 }
 
 // place places an order of 10 units, which the broker takes.
@@ -141,14 +149,32 @@ func (r *rig) events(t *testing.T, after string) []said {
 		s := said{Kind: e.Kind, Ref: e.Ref, At: e.At}
 		if e.Kind == executionapp.EventFill {
 			s.Price = e.Fill.Price.String()
-			if e.Instrument != r.in || e.Side == "" || !e.Fill.Quantity.Equal(e.Quantity) || !e.Fill.Fee.Equal(wholePLN(1)) || e.Fill.ID == "" || !e.Fill.At.Equal(e.At) || e.BrokerID == "" {
-				t.Errorf("order %s has the fill %+v; want it whole, with the fee, an ID and its time", e.Ref, e.Fill)
-			}
+			r.wantWholeFill(t, e)
+		}
+		if e.Kind == executionapp.EventCancelled {
+			wantWholeCancel(t, e)
 		}
 		out = append(out, s)
 	}
 	r.next = next
 	return out
+}
+
+// wantWholeFill checks what a fill says beside its price.
+func (r *rig) wantWholeFill(t *testing.T, e *executionapp.BrokerEvent) {
+	t.Helper()
+	if e.Instrument != r.in || e.Side == "" || !e.Fill.Quantity.Equal(e.Quantity) || !e.Fill.Fee.Equal(wholePLN(1)) || e.Fill.ID == "" || !e.Fill.At.Equal(e.At) || e.BrokerID == "" {
+		t.Errorf("order %s has the fill %+v; want it whole, with the fee, an ID and its time", e.Ref, e.Fill)
+	}
+}
+
+// wantWholeCancel checks a cancel of an order with a limit of 40 PLN: without the name of
+// its confirmation and what had filled, the gateway can't read it.
+func wantWholeCancel(t *testing.T, e *executionapp.BrokerEvent) {
+	t.Helper()
+	if e.Reference == "" || !e.Filled.IsZero() || e.BrokerID == "" || !e.Limit.Equal(wholePLN(40)) {
+		t.Errorf("order %s has the cancel %+v; want its confirmation's name, nothing filled and the order's own terms", e.Ref, e)
+	}
 }
 
 // fills returns the events that are fills.
@@ -278,7 +304,7 @@ func contractNoPrices(t *testing.T, r *rig) {
 	b := r.broker()
 	_, placing := b.Place(t.Context(), r.order("late", execution.SideBuy, 60))
 	_, listing := b.OpenOrders(t.Context(), practice)
-	for _, err := range []error{placing, listing, b.Cancel(t.Context(), practice, "dip")} {
+	for _, err := range []error{placing, listing} {
 		if !errors.Is(err, errNoPrices) || errors.Is(err, executionapp.ErrBrokerRejected) {
 			t.Errorf("err = %v, want the price source's and no rejection", err)
 		}
@@ -288,9 +314,157 @@ func contractNoPrices(t *testing.T, r *rig) {
 	r.wantStates(t, []execution.ClientRef{"late"})
 }
 
+// contractCancelWithoutPrices cancels an order while the prices can't be read, as a
+// kill does: the days that were missed are made up for after, for the other order.
+func contractCancelWithoutPrices(t *testing.T, r *rig) {
+	t.Helper()
+	r.place(t, "dip", execution.SideBuy, 49)
+	r.place(t, "low", execution.SideBuy, 40)
+	r.clock, r.err = december(4, 9), errNoPrices
+	noErr(t, "the contract", r.broker().Cancel(t.Context(), practice, "low"))
+	r.err = nil
+	r.clock = december(4, 8) // behind the time of the cancel
+	got := r.events(t, "")
+	wantSaid(t, got,
+		said{Kind: executionapp.EventAccepted, Ref: "dip", At: december(1, 9)}, said{Kind: executionapp.EventAccepted, Ref: "low", At: december(1, 9)},
+		said{Kind: executionapp.EventCancelled, Ref: "low", At: december(4, 9)}, said{Kind: executionapp.EventFill, Ref: "dip", Price: "48 PLN", At: december(3, 0)})
+	r.place(t, "last", execution.SideBuy, 48)
+	if last := r.events(t, r.next); len(last) != 2 || !last[0].At.Equal(december(4, 9)) {
+		t.Errorf("after the cancel the broker said %+v, want the order taken at no earlier time than the cancel's", last)
+	}
+}
+
+// contractLatePrice asks the broker before and after a day's price comes, about an
+// order that waited for that day and one placed on it. A price of a day that is over
+// comes too late.
+func contractLatePrice(t *testing.T, r *rig) {
+	t.Helper()
+	r.place(t, "before", execution.SideBuy, 49)
+	r.clock, r.late = december(3, 9), 3
+	wantSaid(t, r.fills(t))
+	r.place(t, "that day", execution.SideBuy, 48)
+	r.clock = december(3, 12)
+	wantSaid(t, r.fills(t))
+	r.clock, r.late = december(3, 15), 0
+	want := []said{
+		{Kind: executionapp.EventFill, Ref: "before", Price: "48 PLN", At: december(3, 0)},
+		{Kind: executionapp.EventFill, Ref: "that day", Price: "48 PLN", At: december(3, 9)},
+	}
+	wantSaid(t, r.fills(t), want...)
+	r.clock = december(4, 9)
+	wantSaid(t, r.fills(t), want...)
+}
+
+// contractOneDay has one day reach three orders, the last placed with the best limit.
+func contractOneDay(t *testing.T, r *rig) {
+	t.Helper()
+	r.clock = december(2, 9) // at 52
+	refs := []execution.ClientRef{"z", "m", "a"}
+	want := make([]said, 0, len(refs))
+	for i, ref := range refs {
+		r.place(t, ref, execution.SideBuy, 48+int64(i))
+		want = append(want, said{Kind: executionapp.EventFill, Ref: ref, Price: "48 PLN", At: december(3, 0)})
+	}
+	r.clock = december(3, 9)
+	wantSaid(t, r.fills(t), want...)
+}
+
+// contractLastWeek trades the instrument a week after its last price, and not a day
+// later.
+func contractLastWeek(t *testing.T, r *rig) {
+	t.Helper()
+	r.clock = december(14, 9)
+	r.place(t, "a week", execution.SideBuy, 60)
+	r.clock = december(15, 9)
+	if _, err := r.broker().Place(t.Context(), r.order("a day more", execution.SideBuy, 60)); !errors.Is(err, brokertest.ErrUnknownInstrument) {
+		t.Errorf("8 days after the last price: %v, want ErrUnknownInstrument", err)
+	}
+}
+
+// contractSmallSales sells single units at 1 PLN with a fee of 5 until the fees took
+// all but what a waiting buy holds: the account never owes anything.
+func contractSmallSales(t *testing.T, r *rig) {
+	t.Helper()
+	const small ledger.AccountID = "small"
+	b := r.broker()
+	noErr(t, "the contract", b.Open(t.Context(), small, wholePLN(600), wholePLN(5)))
+	place := func(ref string, side execution.Side, qty kernel.Quantity, limit int64) error {
+		_, err := b.Place(t.Context(), &executionapp.PlaceOrder{
+			Ref: execution.ClientRef(ref), Account: small, Instrument: r.in, Side: side, Quantity: qty, Limit: wholePLN(limit),
+		})
+		return err //nolint:wrapcheck // the test looks at the error itself
+	}
+	noErr(t, "the contract", place("held", execution.SideBuy, tens(1), 50)) // 95 PLN are left.
+	unit := kernel.NewQuantity(kernel.NewDecimal(1, -2))                    // It brings 0.50 PLN, and is sure of 0.01.
+	noErr(t, "the contract", place("waits", execution.SideBuy, quantity(1), 48))
+	took := 0
+	for i := range 20 {
+		if err := place(fmt.Sprintf("sale-%d", i), execution.SideSell, unit, 1); err == nil {
+			took++
+		} else if !errors.Is(err, brokertest.ErrInsufficientCash) {
+			t.Fatalf("sale %d: %v", i, err)
+		}
+	}
+	if took != 9 { // 42 PLN are free, a sale takes 4.50 of them and has to be sure of 4.99.
+		t.Errorf("%d sales were taken, want 9", took)
+	}
+	r.clock = december(3, 9)
+	cash, err := r.broker().Cash(t.Context(), small)
+	noErr(t, "the contract", err)
+	if got := cash[wholePLN(1).Currency()].String(); got != "1.5 PLN" {
+		t.Errorf("cash = %s, want 1.5 PLN", got)
+	}
+}
+
+// contractLongNumbers trades with the longest numbers the broker takes: what the
+// account comes to is one the gateway reads.
+func contractLongNumbers(t *testing.T, r *rig) {
+	t.Helper()
+	const long ledger.AccountID = "long"
+	number := func(s string) kernel.Decimal {
+		d, err := kernel.ParseDecimal(s)
+		noErr(t, "the contract", err)
+		return d
+	}
+	pln := func(s string) kernel.Money { return kernel.NewMoney(number(s), wholePLN(1).Currency()) }
+	b := r.broker()
+	most, least := strings.Repeat("9", 32), "0."+strings.Repeat("0", 29)+"1"
+	for _, terms := range [][2]string{{most + "9", "0"}, {"1", least + "1"}} {
+		if err := b.Open(t.Context(), "longer", pln(terms[0]), pln(terms[1])); !errors.Is(err, simbroker.ErrBadTerms) {
+			t.Errorf("opened with %s and a fee of %s: %v, want ErrBadTerms", terms[0], terms[1], err)
+		}
+	}
+	noErr(t, "the contract", b.Open(t.Context(), long, pln(most), pln(least)))
+	place := func(qty, limit string) error {
+		_, err := b.Place(t.Context(), &executionapp.PlaceOrder{
+			Ref: "long", Account: long, Instrument: r.in, Side: execution.SideBuy, Quantity: kernel.NewQuantity(number(qty)), Limit: pln(limit),
+		})
+		return err //nolint:wrapcheck // the test looks at the error itself
+	}
+	noErr(t, "the contract", place("1"+least[1:], "50"+least[1:31]))
+	tooLong := strings.Repeat("0", 126) + "1"
+	for _, o := range [][2]string{{"1" + least[1:] + "1", "50"}, {"1", "50" + least[1:]}, {"1", "50." + tooLong}} {
+		if err := place(o[0], o[1]); !errors.Is(err, brokertest.ErrInvalidOrder) {
+			t.Errorf("placed %s at %s: %v, want ErrInvalidOrder", o[0], o[1], err)
+		}
+	}
+	cash, err := r.broker().Cash(t.Context(), long)
+	noErr(t, "the contract", err)
+	if got := cash[wholePLN(1).Currency()].Amount().String(); len(got) > kernel.MaxDecimalBytes/2 {
+		t.Errorf("the cash %s is longer than the gateway reads", got)
+	}
+	events, _, err := r.broker().Events(t.Context(), long, "")
+	noErr(t, "the contract", err)
+	if len(events) != 4 { // The last order's numbers are longer than the gateway reads.
+		t.Errorf("%d events, want the order, its fill and two refusals", len(events))
+	}
+}
+
 func contractRefuses(t *testing.T, r *rig) {
 	t.Helper()
 	others, err := brokertest.Instruments(2)
+	noErr(t, "the contract", err)
+	euro, err := kernel.ParseCurrency("EUR")
 	noErr(t, "the contract", err)
 	tests := []struct {
 		name string
@@ -302,6 +476,10 @@ func contractRefuses(t *testing.T, r *rig) {
 		{name: "a sale of units not held", ref: "b", mind: func(o *executionapp.PlaceOrder) { o.Side = execution.SideSell }, want: brokertest.ErrInsufficientUnits},
 		{name: "an instrument without a price", ref: "c", mind: func(o *executionapp.PlaceOrder) { o.Instrument = others[1] }, want: brokertest.ErrUnknownInstrument},
 		{name: "a market order", ref: "d", mind: func(o *executionapp.PlaceOrder) { o.Limit = kernel.Money{} }, want: brokertest.ErrNotLimit},
+		{name: "in another currency", ref: "f", mind: func(o *executionapp.PlaceOrder) {
+			o.Limit = kernel.NewMoney(o.Limit.Amount(), euro)
+		}, want: brokertest.ErrInvalidOrder},
+		{name: "neither a buy nor a sale", ref: "g", mind: func(o *executionapp.PlaceOrder) { o.Side = "" }, want: brokertest.ErrInvalidOrder},
 		{name: "no units", ref: "e", mind: func(o *executionapp.PlaceOrder) { o.Quantity = tens(0) }, want: brokertest.ErrInvalidOrder},
 		{name: "no reference", mind: func(*executionapp.PlaceOrder) {}, want: simbroker.ErrNoReference},
 	}
@@ -318,7 +496,7 @@ func contractRefuses(t *testing.T, r *rig) {
 	}
 	got := r.events(t, "")
 	wantSaid(t, got, rejected...)
-	r.wantStates(t, []execution.ClientRef{"a", "b", "c", "d", "e", ""})
+	r.wantStates(t, []execution.ClientRef{"a", "b", "c", "d", "e", "f", "g", ""})
 	r.wantLeft(t, 10000, 0)
 }
 

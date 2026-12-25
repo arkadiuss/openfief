@@ -1469,6 +1469,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dcae5d8c801d
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-calendar
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:08:40.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a989daed4f14
+  - type: implements
+    from: SYM-m1-orchestration-app-needsowner-unreached
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:37:21.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b72ef69e54f
+  - type: covered_by
+    from: SYM-m1-orchestration-app-needsowner-unreached
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:37:21.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64f6b708ec78
   - type: implements
     from: SYM-m1-execution-app-simbroker-market-firstreached
     to: REQ-execution-simulated-market
@@ -1511,6 +1532,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6ae477cf0332
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-keptfills
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:32:27.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39fceb47b483
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-keptfills
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:32:27.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a601fb86218
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-askedchanges
     to: TEST-core-fief-approvals
@@ -1553,3 +1588,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6fb5e465a66e
+  - type: specified_by
+    from: REQ-tooling-archtest-test-broker
+    to: SCEN-tooling-archtest-test-broker
+    created_at: 2026-12-25T00:58:53.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a7b8840c648

@@ -1553,6 +1553,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f4069378f91
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-run-kind
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:02:05.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1be398d10dd5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-run-kind
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:02:05.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91bc3db2e05c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-run-kind
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:02:05.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0315bbb7fcf1
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-joberror-error
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:37.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c840cb85a933
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-joberror-error
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:37.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08db5de422b1
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-joberror-error
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:37.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0571df5e186
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-contract
     to: TEST-execution-simulated-broker-contract
@@ -1637,6 +1679,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-076801688ac8
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:04:56.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c108be965fa
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T19:04:56.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e08c5f6c1a38
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:04:56.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-482cf0b25c16
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-kill-test-laterunner
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:19:59.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a986584416c2
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-testleavingmanualwaitsforitsintents
     to: TEST-core-fief-approvals
@@ -1672,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07597b8deaac
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-ondemo
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:14:04.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68dfa34d37cd

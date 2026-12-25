@@ -1798,6 +1798,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef6a47c9a639
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-checktransition
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:49:06.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab3469069ec6
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-checktransition
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:49:06.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d357890f686
   - type: verified_by
     from: SCEN-execution-simulated-broker-stored
     to: TEST-execution-simulated-broker-contract
@@ -1938,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fe8e6f0ae154
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-stored
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T00:58:18.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42c78ce7e316
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-cancel
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:12:58.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9672f7103a4b

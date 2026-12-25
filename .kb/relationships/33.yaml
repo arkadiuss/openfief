@@ -1455,6 +1455,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-623c4d500883
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-run
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:07:18.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ad5b73f475f
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-run
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:07:18.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23285494e154
   - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-playyear
     to: TEST-core-simulated-broker

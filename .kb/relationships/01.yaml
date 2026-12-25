@@ -1721,6 +1721,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1da2d1d2dd31
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-distinct
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:32:57.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44ec988512c7
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-distinct
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:32:57.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fba02136bb7
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-notices-sweep
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:58.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ac9c2206524
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-fiefterms
     to: TEST-core-fief-approvals

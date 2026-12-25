@@ -1175,6 +1175,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a48a45aa54bd
+  - type: implements
+    from: SYM-orch-internal-orchestration-event-eventkind-wakes
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:48:20.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2661934cdba
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-event-eventkind-wakes
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:48:20.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df41fb9bf1f4
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-keptfills-test-gatewayfixture-misreported
     to: TEST-core-gateway-kept-fills
@@ -1182,6 +1196,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8b74921a196
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-onecause
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:42:48.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab24d4971a48
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-hold
     to: TEST-core-fief-approvals
@@ -1231,3 +1252,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c99a5b1b717e
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-wantwholecancel
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:09:22.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ee33de5af7d
+  - type: implements
+    from: SYM-m1-orchestration-app-wakes-wakes-unplanned
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T09:30:46.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9c369958233
+  - type: covered_by
+    from: SYM-m1-orchestration-app-wakes-wakes-unplanned
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T09:30:46.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4c0efe402d0

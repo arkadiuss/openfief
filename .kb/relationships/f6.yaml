@@ -1428,6 +1428,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e99e4fbeae31
   - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-wakesfixture-queued
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:06:56.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f66ad1c517b
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-wakes-wakes-keepplanned
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:20:54.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff18cecfe722
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-wakes-wakes-keepplanned
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:20:54.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bac042668e3
+  - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-contractdays
     to: TEST-execution-simulated-broker-contract
     created_at: 2026-12-24T16:59:59.071Z
@@ -1490,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b5bb58e6903d
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-book-test-owesnothing
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T01:04:44.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19fef240fce7

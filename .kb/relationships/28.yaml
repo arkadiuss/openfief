@@ -1714,3 +1714,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0cbeaeb0c36e
+  - type: executable_for
+    from: SYM-tradeatt-internal-views-app-uiv2-test-testagenttradingneedstheowneralone
+    to: TEST-views-app-uiv2
+    created_at: 2026-12-24T19:45:41.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67cd47b7817f

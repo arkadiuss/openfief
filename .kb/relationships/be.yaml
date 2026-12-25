@@ -1658,3 +1658,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-57c719e64a10
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-outsidefieffills
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:43:44.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eb4ab5689c7
