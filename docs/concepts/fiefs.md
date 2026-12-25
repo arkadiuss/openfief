@@ -464,6 +464,7 @@ flowchart LR
 - **Every figure comes from the core.** Amounts and percentages are decimal strings: each part of the usage in percent of the lease, the fall in percent of the peak.
 - **A record that can't be read hides no other.** A fief or an order whose rows make no valid one is listed with its ID, its state and *unreadable*, and the core logs why, without an amount.
 - **The history** has three sources: the changes of state in `fiefs.transition`, the decisions on the terms, and the breaches. A trigger writes `transition` whenever a fief's row changes its state, its suspension or its voiding, so no use case can forget it, and the table takes no update and no delete. What happened before the table was made isn't in it.
+- **What the wakes follow** is a list of its own, `Store.Followable`: the fiefs that are active or suspended ([wakes](wakes.md#how-it-works)).
 - **What isn't recorded says so.** The page shows the version of the thesis the owner approved, and says when a newer one exists. A fief that keeps none, such as a proposed one, shows the latest and says so. A version whose text no longer has the hash the owner signed shows no text, and the core logs it. Nothing values a fief yet, so its value, its peak and its fall are *not known yet*. The history can't tell a proposal the owner rejected from one the agent withdrew, and says *rejected or withdrawn*.
 
 ## Decisions

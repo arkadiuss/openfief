@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-687eb23a6198
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakes-followedfiefs
+    to: REQ-core-fiefs-followed
+    created_at: 2026-12-25T12:48:27.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28f815b70315
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakes-followedfiefs
+    to: TEST-core-fiefs-followed
+    created_at: 2026-12-25T12:48:27.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa8aaf91e6ad

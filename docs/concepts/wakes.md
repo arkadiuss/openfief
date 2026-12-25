@@ -80,6 +80,8 @@ stateDiagram-v2
 
 **The market.** `fiefMarkets` ([fiefwakes.go](../../cmd/core/fiefwakes.go)) answers both questions about a fief's market from what the fief holds and what its rules let it trade. The only trading calendar is the [simulated venue's](fiefs.md#how-it-works), whose days end at midnight in the install's time zone, so that is when its wakes are due. A fief with one instrument from elsewhere has no calendar: no schedule wakes its agent, and only events do. A day's prices have arrived once a close of that day is stored of every one of the instruments.
 
+**The fiefs.** `followedFiefs` in the same file tells which fiefs are active or suspended, and each one's agent, state and horizon. The horizon is that of the thesis's latest version, so an edit that changes it changes the default schedule. An active fief whose thesis can't be read wakes nobody.
+
 **River.** `internal/orchestration/jobs` has the five jobs: the tick every minute, the look at one fief, the run of one wake on a queue of its own, whose workers are how many agents are awake at once, the stop of one wake on another, and the forgetting once a day. None is tried again by River, since the next look does that.
 
 **Changes.** Each state of a wake and each setting of the owner's is written to the audit log in the transaction that stores it (D-211), and a change whose entry can't be written isn't made. The owner sets the schedule and the cap in their own session.

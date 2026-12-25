@@ -12,6 +12,9 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
+	"github.com/arkadiuss/openfief/internal/thesis"
+	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	"github.com/arkadiuss/openfief/internal/valuation"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
@@ -145,4 +148,48 @@ func TestFiefOutsideTheSimulatedVenue(t *testing.T) {
 	f.propose(t, "fief-2", "1000")
 	refused("a fief without rules", "fief-2", fiefsapp.ErrNoRuleSet)
 	refused("no such fief", "fief-3", fiefsapp.ErrUnknownFief)
+}
+
+// TestFiefsAsTheWakesSeeThem edits the thesis of a fief, suspends the fief and closes another:
+// the wakes follow the active and the suspended one, each with the horizon of the thesis's latest
+// version, and an active fief whose thesis can't be read isn't told of.
+func TestFiefsAsTheWakesSeeThem(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	theses := thesispg.New(joined(f.pool))
+	seen := &followedFiefs{fiefs: f.store, theses: theses}
+	for _, id := range []fiefs.ID{"fief-1", "fief-2", "fief-3"} {
+		f.open(t, id, "500", fiefs.ModeAutotrade)
+	}
+	f.propose(t, "fief-4", "500")
+	f.exec(t, "UPDATE fiefs.fief SET thesis_id = '"+testThesis+"'")
+	noErr(t, "closing fief-3", f.fiefs.Close(t.Context(), "fief-3", ownerSessionID))
+	if _, err := seen.View(t.Context(), "fief-1"); !errors.Is(err, thesis.ErrNotFound) {
+		t.Errorf("an active fief without its thesis: %v, want thesis.ErrNotFound", err)
+	}
+	want := func(id fiefs.ID, state fiefs.State, horizon thesis.Horizon) {
+		t.Helper()
+		got, err := seen.View(t.Context(), id)
+		noErr(t, "reading "+string(id), err)
+		if diff := cmp.Diff(orchestrationapp.FiefView{Agent: "agent-1", State: state, Horizon: horizon}, got); diff != "" {
+			t.Errorf("%s (-want +got):\n%s", id, diff)
+		}
+	}
+	want("fief-3", fiefs.StateClosed, "")
+	for i, horizon := range thesis.Horizons() {
+		d := draftSaying(t, "Demand lasts.")
+		d.Horizon = horizon
+		noErr(t, "saving the thesis", theses.Save(t.Context(), testThesis, i, f.at, d, nil))
+		want("fief-1", fiefs.StateActive, horizon)
+	}
+	f.exec(t, "UPDATE fiefs.fief SET state = 'suspended', suspension = 'kill' WHERE fief_id = 'fief-2'")
+	want("fief-2", fiefs.StateSuspended, thesis.HorizonShortTerm)
+	ids, err := seen.Followable(t.Context())
+	noErr(t, "listing the fiefs", err)
+	if diff := cmp.Diff([]fiefs.ID{"fief-1", "fief-2"}, ids); diff != "" {
+		t.Errorf("the fiefs to follow (-want +got):\n%s", diff)
+	}
+	if _, err := seen.View(t.Context(), "fief-9"); !errors.Is(err, fiefsapp.ErrUnknownFief) {
+		t.Errorf("a fief that isn't there: %v, want ErrUnknownFief", err)
+	}
 }

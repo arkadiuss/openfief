@@ -1273,3 +1273,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4125a0591c3a
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakes-followedfiefs-view
+    to: REQ-core-fiefs-followed
+    created_at: 2026-12-25T12:49:02.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3d6d9352f0e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakes-followedfiefs-view
+    to: TEST-core-fiefs-followed
+    created_at: 2026-12-25T12:49:02.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9414fe44f29f

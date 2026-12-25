@@ -133,3 +133,47 @@ func dayIn(at time.Time, loc *time.Location) (kernel.Date, error) {
 	}
 	return d, nil
 }
+
+// followableFiefs reads the fiefs and which of them have an agent to wake: *fiefspg.Store.
+type followableFiefs interface {
+	Read(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
+	Followable(ctx context.Context) ([]fiefs.ID, error)
+}
+
+// followedFiefs tell the agents' wakes of the fiefs, each with the horizon of its thesis's
+// latest version (D-260). Like fiefMarkets, nothing in serve makes one yet.
+type followedFiefs struct {
+	fiefs  followableFiefs
+	theses thesisReader
+}
+
+var _ orchestrationapp.Fiefs = (*followedFiefs)(nil)
+
+// Followable returns the fiefs that are active or suspended.
+func (f *followedFiefs) Followable(ctx context.Context) ([]fiefs.ID, error) {
+	ids, err := f.fiefs.Followable(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("the fiefs whose agents are woken: %w", err)
+	}
+	return ids, nil
+}
+
+// View returns the fief as orchestration reads it. An active fief whose thesis can't be read
+// fails, so its agent isn't woken for a text nobody can give it. Any other is told without a
+// horizon then: nobody wakes its agent, and one that still runs is stopped for what the fief's
+// state says.
+func (f *followedFiefs) View(ctx context.Context, fief fiefs.ID) (orchestrationapp.FiefView, error) {
+	r, err := f.fiefs.Read(ctx, fief)
+	if err != nil {
+		return orchestrationapp.FiefView{}, fmt.Errorf("the fief whose agent is woken: %w", err)
+	}
+	view := orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State}
+	followed, err := f.theses.Get(ctx, r.Thesis)
+	switch {
+	case err == nil:
+		view.Horizon = followed.Latest().Draft.Horizon
+	case view.State == fiefs.StateActive:
+		return orchestrationapp.FiefView{}, fmt.Errorf("the thesis of the fief whose agent is woken: %w", err)
+	}
+	return view, nil
+}

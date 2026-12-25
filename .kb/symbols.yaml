@@ -334727,3 +334727,86 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-markets
+  - id: SYM-m1-cmd-core-fiefwakes-followablefiefs
+    title: followableFiefs
+    status: active
+    sourceFile: cmd/core/fiefwakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T12:47:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fiefs-followed
+      - type: implements
+        target: REQ-core-fiefs-followed
+  - id: SYM-m1-cmd-core-fiefwakes-followedfiefs
+    title: followedFiefs
+    status: active
+    sourceFile: cmd/core/fiefwakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T12:47:37.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fiefs-followed
+      - type: implements
+        target: REQ-core-fiefs-followed
+  - id: SYM-m1-cmd-core-fiefwakes-followedfiefs-followable
+    title: followedFiefs.Followable
+    status: active
+    sourceFile: cmd/core/fiefwakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T12:47:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fiefs-followed
+      - type: implements
+        target: REQ-core-fiefs-followed
+  - id: SYM-m1-cmd-core-fiefwakes-followedfiefs-view
+    title: followedFiefs.View
+    status: active
+    sourceFile: cmd/core/fiefwakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T12:47:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fiefs-followed
+      - type: implements
+        target: REQ-core-fiefs-followed
+  - id: SYM-m1-fiefs-postgres-listing-store-followable
+    title: Store.Followable
+    status: active
+    sourceFile: internal/fiefs/postgres/listing.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T12:47:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fiefs-followed
+      - type: implements
+        target: REQ-core-fiefs-followed
+  - id: SYM-m1-cmd-core-fiefwakes-test-testfiefsasthewakesseethem
+    title: TestFiefsAsTheWakesSeeThem
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T12:47:37.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fiefs-followed
