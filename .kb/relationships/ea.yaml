@@ -1392,6 +1392,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9709d825d854
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-soldafterahigh
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:21:38.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b32f44679e7
   - type: implements
     from: SYM-mp-ingest-summissingprices
     to: REQ-ingest-missing-prices

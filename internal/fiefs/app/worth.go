@@ -72,6 +72,8 @@ type ValueStore interface {
 
 	// ValueHistory returns the fief's, as of one moment.
 	ValueHistory(ctx context.Context, fief fiefs.ID) (ValueHistory, error)
+	// UnvaluedFlows returns the fief's flows that moved money and have no value, oldest first.
+	UnvaluedFlows(ctx context.Context, fief fiefs.ID) ([]StoredFlow, error)
 	// SaveDayValues adds what the fief was worth at the end of days that have no value.
 	SaveDayValues(ctx context.Context, fief fiefs.ID, days []DayValue, at time.Time) error
 }
@@ -119,6 +121,17 @@ type MissedDay struct {
 	Why *fiefs.ValueUnknownError
 }
 
+// UnvaluedSweep is the oldest gain swept out of a fief that has no value. While it has none
+// the fief's peak isn't known, so its drawdown limit is checked against nothing.
+type UnvaluedSweep struct {
+	Flow FlowID
+	// Since is the day it was swept.
+	Since kernel.Date
+	// Why is why it has no value. For fiefs.UnknownNoPrice it may never get one: only a close
+	// from before the sweep gives it one, and none may ever be stored.
+	Why *fiefs.ValueUnknownError
+}
+
 // Look is what looking at a fief's value found.
 type Look struct {
 	// Found are the fief's peak and value at the end of each day to judge, oldest first,
@@ -129,13 +142,18 @@ type Look struct {
 	Found []fiefs.Valuation
 	// Unknown is why the value now isn't known, nil when it is.
 	Unknown *fiefs.ValueUnknownError
-	// Missed are the days still without a value.
+	// Unvalued is the sweep that keeps it from being known, if one does.
+	Unvalued *UnvaluedSweep
+	// Missed are the days still without a value. The last session's is always one of them
+	// until the close after it is stored.
 	Missed []MissedDay
 }
 
 // Look values the fief r at the end of every day since it opened that has no value yet,
 // and now, and stores the days' values. Only those raise the peak, and never the value
-// now: after a fill it is made of the fill's own price and of an earlier close. A day that
+// now: after a fill it is made of the fill's own price and of an earlier close, and its
+// closes may still be corrected. A day whose close may be, too, has no value yet
+// (fiefs.Book.DayValue), and is judged as the value now until then. A day that
 // can't be valued is left out and tried again by the next look, so that a price
 // acknowledged later still counts for its own day. It has to be called with the fief
 // locked, in the transaction that acts on what it finds, or a fall could be stored and
@@ -145,13 +163,13 @@ func (w *Worth) Look(ctx context.Context, r *Record) (Look, error) {
 		return Look{}, nil
 	}
 	if r.Unvalued {
-		return Look{Unknown: &fiefs.ValueUnknownError{Why: fiefs.UnknownFlowWaits}}, nil
+		return w.waits(ctx, r.Fief.ID)
 	}
 	at, err := w.store.Now(ctx)
 	if err != nil {
 		return Look{}, fmt.Errorf("reading the time: %w", err)
 	}
-	s, err := w.survey(ctx, r.Fief.ID, &StoredBook{Book: r.Fief.Budget.Book(), At: at})
+	s, err := w.survey(ctx, r, &StoredBook{Book: r.Fief.Budget.Book(), At: at})
 	if unknown, ok := errors.AsType[*fiefs.ValueUnknownError](err); ok {
 		return Look{Unknown: unknown}, nil
 	}
@@ -200,7 +218,7 @@ func (w *Worth) Valuation(ctx context.Context, r *Record) (fiefs.Valuation, erro
 	if err != nil {
 		return fiefs.Valuation{}, fmt.Errorf("reading the time: %w", err)
 	}
-	return w.valuation(ctx, r.Fief.ID, 0, &StoredBook{Book: r.Fief.Budget.Book(), At: at})
+	return w.valuation(ctx, r, 0, &StoredBook{Book: r.Fief.Budget.Book(), At: at})
 }
 
 // BeforeFlow returns the fief's peak and value just before the flow f (Valuer): by what
@@ -219,13 +237,30 @@ func (w *Worth) BeforeFlow(ctx context.Context, r *Record, f *StoredFlow) (fiefs
 	if book.Cash, err = book.Cash.Sub(f.moved()); err != nil {
 		return fiefs.Valuation{}, fmt.Errorf("putting back what the flow moved: %w", err)
 	}
-	return w.valuation(ctx, r.Fief.ID, f.ID, &book)
+	return w.valuation(ctx, r, f.ID, &book)
+}
+
+// waits returns the look at a fief with a sweep that has no value yet.
+func (w *Worth) waits(ctx context.Context, fief fiefs.ID) (Look, error) {
+	why := &fiefs.ValueUnknownError{Why: fiefs.UnknownFlowWaits}
+	flows, err := w.store.UnvaluedFlows(ctx, fief)
+	if err != nil {
+		return Look{}, fmt.Errorf("listing the flows without a value: %w", err)
+	}
+	if len(flows) == 0 {
+		return Look{Unknown: why}, nil
+	}
+	since, err := dayOf(flows[0].At, w.loc)
+	if err != nil {
+		return Look{}, err
+	}
+	return Look{Unknown: why, Unvalued: &UnvaluedSweep{Flow: flows[0].ID, Since: since, Why: why}}, nil
 }
 
 // valuation returns the fief's peak and value when it had what book says, before the flow
 // before, or now for none.
-func (w *Worth) valuation(ctx context.Context, id fiefs.ID, before FlowID, book *StoredBook) (fiefs.Valuation, error) {
-	s, err := w.survey(ctx, id, book)
+func (w *Worth) valuation(ctx context.Context, r *Record, before FlowID, book *StoredBook) (fiefs.Valuation, error) {
+	s, err := w.survey(ctx, r, book)
 	if err != nil {
 		return fiefs.Valuation{}, err
 	}
@@ -242,8 +277,8 @@ func (w *Worth) valuation(ctx context.Context, id fiefs.ID, before FlowID, book 
 // survey values the fief at every day over by book.At that has no value yet, and as book
 // has it then. It fails with a *fiefs.ValueUnknownError for a fief whose holdings weren't
 // stored from its opening on: its peak would be made up.
-func (w *Worth) survey(ctx context.Context, id fiefs.ID, book *StoredBook) (*survey, error) {
-	h, err := w.store.ValueHistory(ctx, id)
+func (w *Worth) survey(ctx context.Context, r *Record, book *StoredBook) (*survey, error) {
+	h, err := w.store.ValueHistory(ctx, r.Fief.ID)
 	if err != nil {
 		return nil, fmt.Errorf("reading the fief's history: %w", err)
 	}
@@ -272,15 +307,17 @@ func (w *Worth) survey(ctx context.Context, id fiefs.ID, book *StoredBook) (*sur
 	s := &survey{history: h}
 	s.value, err = book.Value(closes[len(days)])
 	s.unknown, _ = errors.AsType[*fiefs.ValueUnknownError](err)
-	s.addDays(days, books, closes)
+	// Whether a close is final depends on what the fief has now, also before a past flow.
+	now := r.Fief.Budget.Book()
+	s.addDays(days, books, closes, &now)
 	return s, nil
 }
 
 // addDays gives each of days its value, by what the fief held at its end and the closes
-// then, or notes why it has none.
-func (s *survey) addDays(days []kernel.Date, books []*fiefs.Book, closes []map[ledger.Instrument]fiefs.Close) {
+// then, or notes why it has none. now is what the fief has at present.
+func (s *survey) addDays(days []kernel.Date, books []*fiefs.Book, closes []map[ledger.Instrument]fiefs.Close, now *fiefs.Book) {
 	for i, d := range days {
-		value, err := books[i].DayValue(closes[i])
+		value, err := books[i].DayValue(closes[i], now)
 		if why, ok := errors.AsType[*fiefs.ValueUnknownError](err); ok {
 			s.missed = append(s.missed, MissedDay{Day: d, Why: why})
 			continue

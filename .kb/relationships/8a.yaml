@@ -1623,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c34c175c9a59
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testahighbeforeawholesalecounts
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:21:48.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-520e80b1bd7e

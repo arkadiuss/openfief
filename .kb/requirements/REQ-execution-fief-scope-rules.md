@@ -10,12 +10,12 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-240, D-242, D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
-  recorded_at: '2026-12-24T23:27:18.733Z'
-semantic_text: An intent is checked against the sides, the maximum notional and the expiry of its fief's scope as well as the pre-trade rules; the maximum notional and the expiry hold for sales too; an intent at the expiry is denied; an intent for another symbol of a listed ISIN is denied; the parameters of every rule come from the latest rule set of the fief; an intent of a fief without a readable rule set is refused and stores nothing but its attempt; an intent expires no later than the rule set it was submitted under; a policy decision names the version of the rule set and of each rule that read it.
+  recorded_at: '2026-12-25T09:56:40.585Z'
+semantic_text: An intent is checked against the sides, the maximum notional and the expiry of its fief's scope as well as the pre-trade rules; the instruments and the maximum notional are for buys alone, so a fief sells all it holds in one order, also of an instrument taken off its list; the sides and the expiry hold for sales too; an intent at the expiry is denied; a buy of another symbol of a listed ISIN is denied; the parameters of every rule come from the latest rule set of the fief; an intent of a fief without a readable rule set is refused and stores nothing but its attempt; an intent that waits at the scope's expiry is released when it is about to be routed or its owner approves it; an order routed before the scope's expiry still goes out; a policy decision names the version of the rule set and of each rule that read it.
 rationale: D-240 checks every intent against the scope before anything else, and a decision nobody can trace to its parameters can't be explained later.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: e0bbc0ddc7157437237e9122d0e3556eb4299154c272ad2359ee272e70d1d96f
+semantic_source_hash: 62814a5c84d97e175e29e40ffd6a815669a350d94cc0f8fe0265e0c6ed219c3f
 semantic_inventory:
   - claim_key: CLAIM-09A336CAA88EB132
     claim_text: An intent is checked against the sides, the maximum notional and the expiry of its fief's scope as well as the pre-trade rules
@@ -26,13 +26,22 @@ semantic_inventory:
       end: 126
     subjects:
       - execution.fief_policy
-  - claim_key: CLAIM-FF13FFD0EECDA7CD
-    claim_text: the maximum notional and the expiry hold for sales too
+  - claim_key: CLAIM-0B21F37847454E0A
+    claim_text: the instruments and the maximum notional are for buys alone, so a fief sells all it holds in one order, also of an instrument taken off its list
     role: descriptive
     status: missing
     span:
       start: 128
-      end: 182
+      end: 272
+    subjects:
+      - execution.fief_policy
+  - claim_key: CLAIM-CC97393B03D937C6
+    claim_text: the sides and the expiry hold for sales too
+    role: descriptive
+    status: missing
+    span:
+      start: 274
+      end: 317
     subjects:
       - execution.fief_policy
   - claim_key: CLAIM-2C3E067957C91713
@@ -40,17 +49,17 @@ semantic_inventory:
     role: normative
     status: ontology_gap
     span:
-      start: 184
-      end: 217
+      start: 319
+      end: 352
     subjects:
       - execution.fief_policy
-  - claim_key: CLAIM-6CCA4C95C8454C19
-    claim_text: an intent for another symbol of a listed ISIN is denied
+  - claim_key: CLAIM-B5E04E0CCC574FCE
+    claim_text: a buy of another symbol of a listed ISIN is denied
     role: normative
     status: ontology_gap
     span:
-      start: 219
-      end: 274
+      start: 354
+      end: 404
     subjects:
       - execution.fief_policy
   - claim_key: CLAIM-E89DF7ADA4CD9723
@@ -58,8 +67,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 276
-      end: 346
+      start: 406
+      end: 476
     subjects:
       - execution.fief_policy
   - claim_key: CLAIM-02A61713E746A9EB
@@ -67,17 +76,26 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 348
-      end: 441
+      start: 478
+      end: 571
     subjects:
       - execution.fief_policy
-  - claim_key: CLAIM-57F47DC2C70A39BF
-    claim_text: an intent expires no later than the rule set it was submitted under
-    role: descriptive
-    status: missing
+  - claim_key: CLAIM-93E248132BBF15C0
+    claim_text: an intent that waits at the scope's expiry is released when it is about to be routed or its owner approves it
+    role: normative
+    status: ontology_gap
     span:
-      start: 443
-      end: 510
+      start: 573
+      end: 682
+    subjects:
+      - execution.fief_policy
+  - claim_key: CLAIM-7EB5381077B8C7F6
+    claim_text: an order routed before the scope's expiry still goes out
+    role: normative
+    status: ontology_gap
+    span:
+      start: 684
+      end: 740
     subjects:
       - execution.fief_policy
   - claim_key: CLAIM-B9A814AD733BA191
@@ -85,23 +103,25 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 512
-      end: 593
+      start: 742
+      end: 823
     subjects:
       - execution.fief_policy
 logic_claims:
   - CLAIM-09A336CAA88EB132
-  - CLAIM-FF13FFD0EECDA7CD
+  - CLAIM-0B21F37847454E0A
+  - CLAIM-CC97393B03D937C6
   - CLAIM-2C3E067957C91713
-  - CLAIM-6CCA4C95C8454C19
+  - CLAIM-B5E04E0CCC574FCE
   - CLAIM-E89DF7ADA4CD9723
   - CLAIM-02A61713E746A9EB
-  - CLAIM-57F47DC2C70A39BF
+  - CLAIM-93E248132BBF15C0
+  - CLAIM-7EB5381077B8C7F6
   - CLAIM-B9A814AD733BA191
 id: REQ-execution-fief-scope-rules
 type: req
 ---
-An intent is checked against the sides, the maximum notional and the expiry of its fief's scope as well as the pre-trade rules; the maximum notional and the expiry hold for sales too; an intent at the expiry is denied; an intent for another symbol of a listed ISIN is denied; the parameters of every rule come from the latest rule set of the fief; an intent of a fief without a readable rule set is refused and stores nothing but its attempt; an intent expires no later than the rule set it was submitted under; a policy decision names the version of the rule set and of each rule that read it.
+An intent is checked against the sides, the maximum notional and the expiry of its fief's scope as well as the pre-trade rules; the instruments and the maximum notional are for buys alone, so a fief sells all it holds in one order, also of an instrument taken off its list; the sides and the expiry hold for sales too; an intent at the expiry is denied; a buy of another symbol of a listed ISIN is denied; the parameters of every rule come from the latest rule set of the fief; an intent of a fief without a readable rule set is refused and stores nothing but its attempt; an intent that waits at the scope's expiry is released when it is about to be routed or its owner approves it; an order routed before the scope's expiry still goes out; a policy decision names the version of the rule set and of each rule that read it.
 
 ## Context
 

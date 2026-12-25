@@ -67,26 +67,20 @@ func TestNoChangeUndoesATighteningUnseen(t *testing.T) {
 	}
 }
 
-// TestIntentNeverOutlivesItsRuleSet checks the expiry stored with an intent, which the
-// gateway sends no order after: its own, unless the rule set's comes first.
-func TestIntentNeverOutlivesItsRuleSet(t *testing.T) {
+// TestAnIntentKeepsItsOwnExpiry checks the expiry stored with an intent, which the gateway
+// sends no order after: its own and none else, however soon the rule set expires.
+func TestAnIntentKeepsItsOwnExpiry(t *testing.T) {
 	t.Parallel()
 	f := newRuledFixture(t)
 	expires := f.at.Add(time.Hour)
 	f.openWith(t, func(s *fiefs.RuleSpec) { s.Expires = expires })
-	for id, tt := range map[string]struct{ own, want time.Time }{
-		"none":    {time.Time{}, expires},
-		"later":   {expires.Add(time.Second), expires},
-		"earlier": {expires.Add(-time.Second), expires.Add(-time.Second)},
-	} {
+	for id, own := range map[string]time.Time{"none": {}, "later": expires.Add(time.Second), "earlier": expires.Add(-time.Second)} {
 		s := f.submission(t, "fief-1", id, execution.SideBuy, 1)
-		s.ExpiresAt = tt.own
+		s.ExpiresAt = own
 		_, err := f.ledger.Submit(t.Context(), s)
 		noErr(t, "submitting", err)
-		_, err = f.ledger.Route(t.Context(), s.Request.ID)
-		noErr(t, "routing", err)
-		if got := one[time.Time](t, f, "SELECT expires_at FROM execution.intent WHERE intent_id = '"+id+"'"); !got.Equal(tt.want) {
-			t.Errorf("an intent with %s expiry of its own expires at %s, want %s", id, got, tt.want)
+		if got := one[*time.Time](t, f, "SELECT expires_at FROM execution.intent WHERE intent_id = '"+id+"'"); own.IsZero() != (got == nil) || got != nil && !got.Equal(own) {
+			t.Errorf("an intent whose own expiry is %s (%s) is stored with %v", id, own, got)
 		}
 	}
 }
@@ -102,18 +96,18 @@ func TestMarketIsAskedLast(t *testing.T) {
 	noErr(t, "the ISIN", err)
 	for id, tt := range map[string]struct {
 		change func(*execution.Request)
-		rule   execution.RuleID
+		rules  []execution.RuleID
 	}{
-		"another-instrument": {func(r *execution.Request) { r.Instrument = ledger.Instrument{ISIN: isin, Symbol: "TESTB"} }, execution.RuleAllowList},
-		"a-sale":             {func(r *execution.Request) { r.Side = execution.SideSell }, execution.RuleScopeSide},
-		"too-large":          {func(r *execution.Request) { r.Quantity = quantity(21) }, execution.RuleScopeNotional},
+		"another-instrument": {func(r *execution.Request) { r.Instrument = ledger.Instrument{ISIN: isin, Symbol: "TESTB"} }, []execution.RuleID{execution.RuleAllowList}},
+		"a-sale":             {func(r *execution.Request) { r.Side = execution.SideSell }, []execution.RuleID{execution.RuleScopeSide, execution.RuleNoLeverage}},
+		"too-large":          {func(r *execution.Request) { r.Quantity = quantity(21) }, []execution.RuleID{execution.RuleScopeNotional}},
 	} {
 		s := f.submission(t, "fief-1", id, execution.SideBuy, 1)
 		tt.change(&s.Request)
 		i, err := f.ledger.Submit(t.Context(), s)
 		noErr(t, "submitting", err)
-		if i.State != execution.StateRejected || !slices.Equal(i.Decision.Rules, []execution.RuleID{tt.rule}) {
-			t.Errorf("intent %s is %s by %v, want %s to reject it", id, i.State, i.Decision.Rules, tt.rule)
+		if i.State != execution.StateRejected || !slices.Equal(i.Decision.Rules, tt.rules) {
+			t.Errorf("intent %s is %s by %v, want %v to reject it", id, i.State, i.Decision.Rules, tt.rules)
 		}
 	}
 	if n := asked.Load(); n != 0 {
@@ -351,7 +345,7 @@ func TestAnotherListingIsAnotherInstrument(t *testing.T) {
 
 // TestUnlistedInstrumentIsKeptUnderItsISIN sends an intent for a listed ISIN under another
 // symbol, and one for an ISIN that isn't listed: the allow-list denies both, though the market
-// data knows them, and each is kept under its ISIN, never under the symbol, which only the
+// data knows them, as a sale of what the fief doesn't hold is denied, and each is kept under its ISIN, never under the symbol, which only the
 // agent vouches for.
 func TestUnlistedInstrumentIsKeptUnderItsISIN(t *testing.T) {
 	t.Parallel()
@@ -367,7 +361,12 @@ func TestUnlistedInstrumentIsKeptUnderItsISIN(t *testing.T) {
 	f.wantRejected(t, "buy-2", execution.RuleAllowList, 1)
 	f.in.ISIN = other
 	f.wantRejected(t, "buy-3", execution.RuleAllowList, 1)
-	for id, want := range map[string]string{"buy-2": listed, "buy-3": isin} {
+	sale, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "sell-1", execution.SideSell, 1))
+	noErr(t, "submitting a sale", err)
+	if !slices.Equal(sale.Decision.Rules, []execution.RuleID{execution.RuleNoLeverage}) {
+		t.Errorf("a sale of what the fief doesn't hold is %s by %v, want it rejected by %s", sale.State, sale.Decision.Rules, execution.RuleNoLeverage)
+	}
+	for id, want := range map[string]string{"buy-2": listed, "buy-3": isin, "sell-1": isin} {
 		if kept := one[string](t, f, "SELECT isin || '/' || symbol FROM execution.intent WHERE intent_id = '"+id+"'"); kept != want+"/"+want {
 			t.Errorf("the intent %s is kept for %q, want %s in the symbol's place", id, kept, want)
 		}

@@ -1875,6 +1875,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a254615631ad
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-unvaluedmoney-valueflows
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:22:17.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a6a11afb0db
   - type: implements
     from: SYM-m1-plugins-eodhd-turns-syncrun-turns
     to: REQ-plugins-eodhd-quota

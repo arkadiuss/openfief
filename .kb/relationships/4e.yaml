@@ -1378,6 +1378,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c1f207f3ac8
+  - type: executable_for
+    from: SYM-m1-execution-scope-test-testscopeends
+    to: TEST-execution-scope
+    created_at: 2026-12-25T15:23:10.736Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3275f6dbab9
   - type: covered_by
     from: SYM-rights-cmd-core-authzwait-repairtimer-mark
     to: TEST-core-follows-tables
