@@ -1182,3 +1182,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-358d8909d303
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefgains
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:50:49.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-436d6ce307af
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefgains
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:50:49.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f938437632ec
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefgains
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:50:49.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bfd2889fafd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside-descriptor
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:51:54.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f35cb176f0b4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside-descriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:51:54.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d43fbda3ec0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside-descriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:51:54.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54f01b385164

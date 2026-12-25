@@ -1245,3 +1245,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ec7466a06d91
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:51:36.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-687cfc164163
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:51:36.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-211e94bbf69d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:51:36.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cea1cd947b60
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getreservedpercentoflease
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:57:23.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66fe9a02600e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getreservedpercentoflease
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:57:23.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f62e60bee33
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getreservedpercentoflease
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:57:23.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02956c85de64

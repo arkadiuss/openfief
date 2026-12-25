@@ -1378,3 +1378,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da687165a9be
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefresponse-protomessage
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:22:50.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5260a195084
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefresponse-protomessage
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:22:50.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d87223e950e0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefresponse-protomessage
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:22:50.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dda6cd1ec281

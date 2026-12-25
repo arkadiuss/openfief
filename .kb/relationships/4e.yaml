@@ -1238,3 +1238,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6ce700c26abe
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside-enum
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:51:42.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a480839b647
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside-enum
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:51:42.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9e6a2b26831
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside-enum
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:51:42.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb9c280da05d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftransition
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:11:48.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ec1c2b0646e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftransition
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:11:48.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-490d4950b4d4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftransition
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:11:48.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d1d0e93f2d3

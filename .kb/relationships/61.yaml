@@ -1469,3 +1469,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b83e735e91ac
+  - type: implements
+    from: SYM-m1-views-fief-fiefkill-reaches
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:37:44.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-152087ea2f02
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefkill-reaches
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:37:44.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a240bdcff75
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefkill-reaches
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:37:44.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce5f028d66e9

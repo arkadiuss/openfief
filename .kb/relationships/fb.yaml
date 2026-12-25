@@ -1532,3 +1532,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef5b1ceaa73f
+  - type: executable_for
+    from: SYM-m1-views-fief-test-testfiefpagesizes
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:36:13.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24ce9557b32c
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fieffillrow
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:43:23.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9547211ea7b4
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fieffillrow
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:43:23.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9ba87432d25
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fieffillrow
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:43:24.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92ce6e09fb01
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getcost
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:56:41.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01fe4c17ce57
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getcost
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:56:41.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c97d0273d20
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getcost
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:56:41.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31e30172ed80
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-getsources
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:00:28.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6e0ef1ec470
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-getsources
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:00:28.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7678175c450
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-getsources
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:00:28.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8caa4fc4cf89
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getreservations
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:06:31.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b6d2f230862
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getreservations
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:06:31.998Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a450756a32c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getreservations
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:06:32.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0be48569a16
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-file-openfief-views-v1-fief-service-proto-rawdescgzip
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:56:56.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f605d438c5fd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-file-openfief-views-v1-fief-service-proto-rawdescgzip
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:56:56.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51e770c3ea70
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-file-openfief-views-v1-fief-service-proto-rawdescgzip
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:56:56.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd9be9f4d463

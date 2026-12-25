@@ -1287,3 +1287,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f80af86d9b4d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-descriptor
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:02:48.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a34b93f1295
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-descriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:02:48.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ee26dea2c93
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-descriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:02:48.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f139ca8a4d92
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getroutingdecision
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:11:26.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd26a87e121a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getroutingdecision
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:11:26.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-285b03448ce4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getroutingdecision
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:11:26.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-435b79b74e4e

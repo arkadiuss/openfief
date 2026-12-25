@@ -48,7 +48,7 @@ type crumb struct {
 func overviewCrumb() crumb { return crumb{Href: "/", Text: "Overview"} }
 
 // accountsCrumb is a breadcrumb's step to the accounts.
-func accountsCrumb() crumb { return crumb{Href: accountsPath, Text: "Accounts"} }
+func accountsCrumb() crumb { return crumb{Href: accountsPath, Text: accountsTitle} }
 
 // The status pills' classes for good and bad news, and the chart kind of a
 // line over time.

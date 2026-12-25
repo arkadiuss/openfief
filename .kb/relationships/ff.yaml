@@ -1651,3 +1651,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcc87b1af98b
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-fiefservice-hasfiefs
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:33:48.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bd8fbe0f8df
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-fiefservice-hasfiefs
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:33:48.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27511f12349d
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-fiefservice-hasfiefs
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:33:48.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7966e7e8f222
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsrequest-getorigin
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:18:43.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90c8cb637b58
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsrequest-getorigin
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:18:43.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6dba8df9cd6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsrequest-getorigin
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:18:43.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77231d9632ab
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:20:56.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a98f36bbf531
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:20:56.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42f36ced2970
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:20:56.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a80e49b564a4

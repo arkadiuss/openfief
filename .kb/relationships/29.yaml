@@ -1455,3 +1455,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0d6577426bf
+  - type: implements
+    from: SYM-m1-views-app-fiefview-fiefview-views
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T20:30:30.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f4173c02df5
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:30:30.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-877d96d9c7a3
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:30:30.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c727bd122c97

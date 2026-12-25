@@ -1679,3 +1679,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8126b57bbf44
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-costof
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:25:56.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0a116ec4ce3
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-costof
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:25:56.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaf8bd1c743c

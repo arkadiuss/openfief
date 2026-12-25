@@ -1371,3 +1371,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d48116cea49
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-ledgerfixture-pages
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:23:13.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51c8fe2880b5
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-pbcount
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:34:56.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44d9a275e409
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbcount
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:34:56.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a97066cfcb9e
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbcount
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:34:56.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da6910abb8ba
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-fakes-test-fakefiefs-listfiefhistory
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:40:01.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd6ae9884975

@@ -1315,3 +1315,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2de659ff96ba
+  - type: specified_by
+    from: REQ-views-fief-page-whole-budget
+    to: SCEN-views-fief-page-whole-budget
+    created_at: 2026-12-24T19:42:27.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55185433d4f1
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-fiefsurroundings
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:25:45.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c36676b38a97
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-fiefsurroundings
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:25:45.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57fe42553475
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-protomessage
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:01:25.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c5463296275
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-protomessage
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:01:25.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e3fcaa4e1b5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-protomessage
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:01:25.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b8fbd74bada

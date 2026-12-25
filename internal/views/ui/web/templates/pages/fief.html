@@ -1,0 +1,147 @@
+{{/* A fief's page (D-235 to D-250). It only reads; a place for the owner's actions stays free beside the title. */}}
+{{define "page-head"}}
+{{with .Data}}
+{{template "breadcrumb" .Crumbs}}
+<div class="page-head">
+  <div>
+    <h1 class="fief-name">{{template "canton" .Over}}{{if .GetUnreadable}}A fief that can't be read{{else if .GetAccountName}}Fief in {{.GetAccountName}}{{else}}Fief{{end}}</h1>
+    <p class="pills head-pills"><span class="pill {{.State.Pill}}">{{.State.Label}}</span>{{with .Mode.Label}}<span class="pill pill-neutral">{{.}}</span>{{end}}{{if .HandedOver}}<span class="pill pill-neutral">Handed over</span>{{end}}</p>
+    <p class="muted">{{.State.Says}}{{with .Since}} Since <span class="mono">{{.}}</span>.{{end}}{{with .HandedOver}} Its account took over what it held on <span class="mono">{{.}}</span>.{{end}}</p>
+  </div>
+</div>
+{{end}}
+{{end}}
+{{define "part-next"}}{{if or .Next .Later}}<p class="part-next">{{if .Later}}<a href="{{.First}}">Back to the latest</a>{{end}}{{if .Next}}<a href="{{.Next}}" rel="next">Earlier ones</a>{{end}}</p>{{end}}{{end}}
+{{define "content"}}
+{{with .Data}}
+{{if .GetUnreadable}}
+<p class="alert alert-warn">The core can't read this fief's record, so its terms, thesis and budget aren't here. The log says why. Its orders and history below come from records of their own.</p>
+{{end}}
+
+{{if .Why.Label}}
+<section class="banner" aria-labelledby="why-title">
+  <h2 id="why-title" class="eyebrow">{{if .Suspended}}Why it is suspended{{else}}Why your approval no longer holds{{end}}</h2>
+  <p><strong>{{.Why.Label}}.</strong> {{.Why.Says}}</p>
+  {{with .Kills}}<ul>{{range .}}<li>{{.What}}{{with .At}} since <span class="mono">{{.}}</span>{{end}}.</li>{{end}}</ul>{{end}}
+</section>
+{{else if .Kills}}
+<section class="banner" aria-labelledby="why-title">
+  <h2 id="why-title" class="eyebrow">A kill holds it</h2>
+  <ul>{{range .Kills}}<li>{{.What}}{{with .At}} since <span class="mono">{{.}}</span>{{end}}.</li>{{end}}</ul>
+</section>
+{{end}}
+
+<section class="card" id="waiting" aria-labelledby="waiting-title">
+  <h2 id="waiting-title" class="eyebrow">Waits for you</h2>
+  {{with .Needs}}<p>{{.}}</p>{{end}}
+  {{if .Waiting.Unread}}<p class="alert alert-warn">The core didn't give the orders that wait for you just now. Reload the page to try again.</p>
+  {{else if .Waiting.Rows}}<ul class="plain fief-orders">{{range .Waiting.Rows}}{{template "fief-order" .}}{{end}}</ul>{{template "part-next" .Waiting}}
+  {{else}}<p class="muted">No order waits for you.</p>{{end}}
+  {{if and .Approvals (or .Needs .Waiting.Rows)}}<p><a href="/inbox/approvals">Open your approvals</a></p>{{end}}
+</section>
+
+{{if not .GetUnreadable}}
+<section class="card" id="budget" aria-labelledby="budget-title">
+  <h2 id="budget-title" class="eyebrow">Budget</h2>
+  {{if .Uses}}{{template "fief-meter" .}}{{end}}
+  <dl class="facts">
+    <div><dt>Lease</dt><dd class="mono">{{with .GetLease}}{{money .}}{{else}}Not set yet{{end}}</dd></div>
+    {{if .Uses}}<div><dt>Used</dt><dd class="mono">{{with .GetUsage.GetTotal}}{{money .}}{{else}}Not known{{end}}</dd></div>{{end}}
+    {{if .Runs}}<div><dt>Left</dt><dd class="mono">{{with .GetUsage.GetLeft}}{{money .}}{{else}}Not known{{end}}</dd></div>{{end}}
+    {{if .Runs}}<div><dt>Value</dt><dd>{{template "fief-value" .}}</dd></div>{{end}}
+    {{if .Runs}}<div><dt>Peak</dt><dd>{{with .GetValue}}<span class="mono">{{money .GetPeak}}</span>{{else}}Not known yet{{end}}</dd></div>{{end}}
+    {{if .Runs}}<div><dt>Fall from the peak</dt><dd>{{template "fief-fall" .}}</dd></div>{{end}}
+  </dl>
+  {{if .Uses}}
+  {{with .GetUsage}}
+  <div class="table"><table>
+    <caption class="sr-only">What uses the lease</caption>
+    <thead><tr><th scope="col">What uses the lease</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Of the lease</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="key-dot series-1" aria-hidden="true"></span>Holdings, at cost</th><td class="num">{{money .GetCost}}</td><td class="num">{{amount .GetCostPercentOfLease}}%</td></tr>
+      <tr><th scope="row"><span class="key-dot series-2" aria-hidden="true"></span>Open orders</th><td class="num">{{money .GetReserved}}</td><td class="num">{{amount .GetReservedPercentOfLease}}%</td></tr>
+      <tr><th scope="row"><span class="key-dot series-3" aria-hidden="true"></span>Kept for the fees of selling</th><td class="num">{{money .GetExitReserve}}</td><td class="num">{{amount .GetExitReservePercentOfLease}}%</td></tr>
+      <tr><th scope="row"><span class="key-dot series-4" aria-hidden="true"></span>Losses and fees not won back</th><td class="num">{{money .GetShortfall}}</td><td class="num">{{amount .GetShortfallPercentOfLease}}%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="help">A rise or fall of the market changes none of this: holdings count at what they cost.</p>
+  {{end}}
+  <h3>Holdings</h3>
+  {{if .GetHoldings}}
+  <div class="table"><table>
+    <thead><tr><th scope="col">Instrument</th><th scope="col" class="num">Units</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Kept for selling</th></tr></thead>
+    <tbody>{{range .GetHoldings}}<tr><th scope="row">{{template "fief-instrument" .GetInstrument}}</th><td class="num">{{amount .GetQuantity}}</td><td class="num">{{money .GetCost}}</td><td class="num">{{money .GetExitReserve}}</td></tr>{{end}}</tbody>
+  </table></div>
+  {{else}}<p class="muted">It holds nothing.</p>{{end}}
+  <h3>Reservations</h3>
+  {{if .GetReservations}}
+  <div class="table"><table>
+    <thead><tr><th scope="col">Open order</th><th scope="col" class="num">Units</th><th scope="col" class="num">Limit price</th><th scope="col" class="num">Holds of the lease</th></tr></thead>
+    <tbody>{{range .GetReservations}}<tr><th scope="row">{{sideWord .GetSide}} {{template "fief-instrument" .GetInstrument}}</th><td class="num">{{amount .GetQuantity}}</td><td class="num">{{money .GetLimitPrice}}</td><td class="num">{{money .GetHeld}}</td></tr>{{end}}</tbody>
+  </table></div>
+  {{else}}<p class="muted">No open order holds any of the lease.</p>{{end}}
+  {{else}}<p class="muted">{{if .Over}}The lease is over, and nothing uses it.{{else}}The lease isn't open yet, and nothing uses it.{{end}}</p>{{end}}
+</section>
+
+<section class="card" id="terms" aria-labelledby="terms-title">
+  <h2 id="terms-title" class="eyebrow">Terms</h2>
+  <dl class="facts">
+    <div><dt>Mode</dt><dd>{{with .Mode.Label}}{{.}}{{else}}Not set yet{{end}}{{with .Mode.Says}}<br><span class="muted">{{.}}</span>{{end}}</dd></div>
+    <div><dt>Gains</dt><dd>{{with .Gains.Label}}{{.}}{{else}}Not set yet{{end}}{{with .Gains.Says}}<br><span class="muted">{{.}}</span>{{end}}</dd></div>
+    {{with .GetCeiling}}<div><dt>Ceiling of the lease</dt><dd class="mono">{{money .}}</dd></div>{{end}}
+    <div><dt>Drawdown limit</dt><dd>{{with .Limit}}<span class="mono">{{amount .}}%</span> below its peak{{else}}Not set yet{{end}}</dd></div>
+    <div><dt>Account</dt><dd>{{if .GetAccountId}}<a href="/accounts/{{.GetAccountId}}">{{or .GetAccountName .GetAccountId}}</a>{{else}}Not chosen yet{{end}}</dd></div>
+    <div><dt>Sleeve</dt><dd>{{or .GetSleeveName .GetSleeveId}}</dd></div>
+    <div><dt>Agent</dt><dd>{{template "shown-id" .Agent}}</dd></div>
+    <div><dt>Fief</dt><dd class="mono ident">{{.GetId}}</dd></div>
+  </dl>
+</section>
+
+<section class="card" id="thesis" aria-labelledby="thesis-title">
+  <h2 id="thesis-title" class="eyebrow">Thesis</h2>
+  {{with .Thesis}}
+  <p>{{if .Approved}}You approved version {{.Approved}}.{{if gt .Latest .Approved}} A newer version exists, version {{.Latest}}. It changes nothing for this fief.{{end}}{{else if $.Data.Proposed}}You haven't approved a version of it yet{{if not .Missing}}; this is the latest, version {{.Version}}{{end}}.{{else}}Which version you approved isn't recorded{{if not .Missing}}; this is the latest, version {{.Version}}{{end}}.{{end}}</p>
+  {{if .Missing}}
+  <p class="alert alert-warn">Its text can't be read.</p>
+  <p class="help">Thesis {{template "shown-id" .ID}}</p>
+  {{else}}
+  <p class="muted">Text in a frame is the agent's own. OpenFief doesn't check it.</p>
+  {{template "shown-text" .Statement}}
+  <dl class="fief-thesis">
+    <dt>Horizon</dt><dd>{{.Horizon}}</dd>
+    <dt>Instruments</dt><dd>{{template "agent-list" .Instruments}}</dd>
+    <dt>Wrong if</dt><dd>{{template "agent-list" .Invalidation}}</dd>
+    <dt>Sources</dt><dd>{{template "agent-list" .Sources}}</dd>
+  </dl>
+  {{end}}
+  {{end}}
+</section>
+{{end}}
+
+<section class="card" id="orders" aria-labelledby="orders-title">
+  <h2 id="orders-title" class="eyebrow">Orders and fills</h2>
+  {{if .Orders.Unread}}<p class="alert alert-warn">The core didn't give the orders just now. Reload the page to try again.</p>
+  {{else if .Orders.Rows}}<ul class="plain fief-orders">{{range .Orders.Rows}}{{template "fief-order" .}}{{end}}</ul>{{template "part-next" .Orders}}
+  {{else}}<p class="muted">Its agent has asked for no trade yet.</p>{{end}}
+</section>
+
+<section class="card" id="history" aria-labelledby="history-title">
+  <h2 id="history-title" class="eyebrow">History</h2>
+  {{if .History.Unread}}<p class="alert alert-warn">The core didn't give the history just now. Reload the page to try again.</p>
+  {{else if .History.Rows}}
+  <ol class="plain fief-history">
+    {{range .History.Rows}}
+    <li>
+      <p class="muted mono">{{.At}}</p>
+      <h3>{{.Title}}</h3>
+      {{with .Detail}}<p>{{.}}</p>{{end}}
+      {{with .Terms}}<p class="muted">Lease {{money .Lease}} · {{.Mode}} · {{.Gains}}{{with .Ceiling}} up to {{money .}}{{end}} · suspended {{amount .Limit}}% below its peak</p>{{end}}
+      {{with .Fill}}<p class="help">Fill {{template "shown-id" .}}</p>{{end}}
+    </li>
+    {{end}}
+  </ol>
+  {{template "part-next" .History}}
+  {{else}}<p class="muted">Nothing is recorded yet.</p>{{end}}
+</section>
+{{end}}
+{{end}}

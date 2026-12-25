@@ -1280,3 +1280,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35f2b48f9380
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-enumdescriptor
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:50:43.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90a11263ab88
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-enumdescriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:50:43.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4d81a2e74b2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-enumdescriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:50:43.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-079a10ac0b78

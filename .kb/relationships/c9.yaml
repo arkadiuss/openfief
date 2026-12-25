@@ -1609,3 +1609,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a485c206716
+  - type: executable_for
+    from: SYM-m1-views-app-fiefview-fiefview-test-testnothingisreadforanyonebuttheowner
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:29:39.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0112aa245a5
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefs-test-fiefclient
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:32:37.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28d0bce71be9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getside
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:10:36.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60e02b38fa3a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getside
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:10:36.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-172ea5089b18
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getside
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:10:36.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c06f4e64092f

@@ -1588,3 +1588,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6c5493ecf35
+  - type: executable_for
+    from: SYM-m1-views-app-fiefview-fiefview-test-owners
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:28:42.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42115b6105ea
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-rulename
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:43:18.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afc42557f9a2
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-rulename
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:43:18.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ce69a0af2b2
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-rulename
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:43:18.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-764307bf351a

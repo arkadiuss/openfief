@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97fef29b9725
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-test-testafiefsordersandhistorypageapart
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:42:09.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e42d6b0df7f4

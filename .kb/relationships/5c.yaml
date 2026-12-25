@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e65d7149184
+  - type: implements
+    from: SYM-m1-fiefs-postgres-listing-store-listed
+    to: REQ-views-fief-damaged-hides-none
+    created_at: 2026-12-24T20:28:13.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a028377b562
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-listing-store-listed
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:28:13.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cad6b4788be

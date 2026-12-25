@@ -1077,3 +1077,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-169b948688d4
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-testthefiefscomeapageatatime
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:24:02.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47082e928abd
+  - type: implements
+    from: SYM-m1-views-fief-fiefreservation
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:37:30.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c46d462e501
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefreservation
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:37:30.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9ef2131670f
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefreservation
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:37:30.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a11630788eb8

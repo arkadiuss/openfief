@@ -1539,3 +1539,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d02c9f7c2a42
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-type
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:50:32.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fff6a0dd098b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-type
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:50:32.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16862dd353d9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-type
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:50:32.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23d7d5a03a70
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftransition-reset
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:11:55.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90ff015f93a5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftransition-reset
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:11:55.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-748e4fe74d77
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftransition-reset
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:11:55.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-672d952e68f6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryresponse-reset
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:56:07.165Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ff193057260
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryresponse-reset
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:56:07.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e08c3a8d1d5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryresponse-reset
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:56:07.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01f766300da7
