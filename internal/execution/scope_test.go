@@ -50,6 +50,8 @@ func TestFiefPolicyReadsTheRuleSet(t *testing.T) {
 		"another instrument": {rules: func(s *fiefs.RuleSpec) {
 			s.Instruments = []ledger.Instrument{{ISIN: isinOf(t, "PLTEST000028"), Symbol: "TESTB"}}
 		}, deny: execution.RuleAllowList},
+		"another listing listed":     {rules: func(s *fiefs.RuleSpec) { s.Instruments[0].Symbol += ".X" }, deny: execution.RuleAllowList},
+		"another listing of it":      {state: func(i *execution.Intent, _ *execution.RuleState) { i.Instrument.Symbol += ".X" }, deny: execution.RuleAllowList},
 		"a buy where only sales are": {rules: func(s *fiefs.RuleSpec) { s.Sides = []fiefs.Side{fiefs.SideSell} }, deny: execution.RuleScopeSide},
 		"a sale where only buys are": {rules: func(s *fiefs.RuleSpec) { s.Sides = []fiefs.Side{fiefs.SideBuy} }, state: sell, deny: execution.RuleScopeSide},
 		"no side":                    {state: func(i *execution.Intent, _ *execution.RuleState) { i.Side = "" }, deny: execution.RuleScopeSide},

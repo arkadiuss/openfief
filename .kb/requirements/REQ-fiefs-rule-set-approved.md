@@ -11,15 +11,16 @@ tags:
   - decision:D-265
   - decision:D-275
   - decision:D-276
+  - decision:D-270
 origin:
   kind: agent
   ref: Author decisions D-161, D-239, D-240, D-244, D-265, D-275, D-276 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
-  recorded_at: '2026-12-24T19:49:02.784Z'
-semantic_text: A fief is approved together with its rule set in one transaction on one approval; a fief whose present approval gave it no rule set isn't activated; the rule set of an approval that was voided doesn't count, nor is an intent judged by it; a rule set whose expiry has come isn't approved with a new fief; a tighter rule set is stored in the owner's session without an approval; a looser one is stored on an approval that is used once; a change is refused when another version than the one the owner saw holds; a rule set that can't be read counts as none, so any other needs an approval and gets the next version; every version of a rule set is kept and none is changed or deleted; the migration gives no rule set to a fief stored before.
+  recorded_at: '2026-12-24T23:27:15.030Z'
+semantic_text: A fief is approved together with its rule set in one transaction on one approval; a fief whose present approval gave it no rule set isn't activated; the rule set of an approval that was voided doesn't count, nor is an intent judged by it; a rule set whose expiry has come isn't approved with a new fief; a tighter rule set is stored in the owner's session without an approval; a looser one is stored on an approval that is used once; a change is refused when another version than the one the owner saw holds; a rule set that can't be read counts as none, so any other needs an approval and gets the next version; a reactivation may bring a rule set, looser or tighter, on the approval it has already, and stores it in the same transaction; a fief without a rule set in force is reactivated only with one; every version of a rule set is kept and none is changed or deleted; the migration gives no rule set to a fief stored before.
 rationale: The owner's one signature covers the fief and what its agent may do, so neither may come without the other, and a decision that names a version has to find it later.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 25582aa6216cfe9895cd203cc9124062dd9fe8e1dc5ea57b39e6e030c564df85
+semantic_source_hash: 203f3cab2c8ee8cbe7ad0cb49e2b52fa415ec0a38ad4515b2367645812e58cee
 semantic_inventory:
   - claim_key: CLAIM-CA5A6D543184DB81
     claim_text: A fief is approved together with its rule set in one transaction on one approval
@@ -93,13 +94,31 @@ semantic_inventory:
       end: 611
     subjects:
       - fiefs.rule_set_approval
+  - claim_key: CLAIM-57FA179BA3F6928D
+    claim_text: a reactivation may bring a rule set, looser or tighter, on the approval it has already, and stores it in the same transaction
+    role: descriptive
+    status: missing
+    span:
+      start: 613
+      end: 738
+    subjects:
+      - fiefs.rule_set_approval
+  - claim_key: CLAIM-F473F3539C2AF571
+    claim_text: a fief without a rule set in force is reactivated only with one
+    role: descriptive
+    status: missing
+    span:
+      start: 740
+      end: 803
+    subjects:
+      - fiefs.rule_set_approval
   - claim_key: CLAIM-CB2A2DC375EA9518
     claim_text: every version of a rule set is kept and none is changed or deleted
     role: descriptive
     status: missing
     span:
-      start: 613
-      end: 679
+      start: 805
+      end: 871
     subjects:
       - fiefs.rule_set_approval
   - claim_key: CLAIM-DCCFF65EF087D969
@@ -107,8 +126,8 @@ semantic_inventory:
     role: normative
     status: ontology_gap
     span:
-      start: 681
-      end: 736
+      start: 873
+      end: 928
     subjects:
       - fiefs.rule_set_approval
 logic_claims:
@@ -120,12 +139,14 @@ logic_claims:
   - CLAIM-1BF8FBA8125143BF
   - CLAIM-D47D9FEF4E4E6A66
   - CLAIM-A36A6D002613EE4C
+  - CLAIM-57FA179BA3F6928D
+  - CLAIM-F473F3539C2AF571
   - CLAIM-CB2A2DC375EA9518
   - CLAIM-DCCFF65EF087D969
 id: REQ-fiefs-rule-set-approved
 type: req
 ---
-A fief is approved together with its rule set in one transaction on one approval; a fief whose present approval gave it no rule set isn't activated; the rule set of an approval that was voided doesn't count, nor is an intent judged by it; a rule set whose expiry has come isn't approved with a new fief; a tighter rule set is stored in the owner's session without an approval; a looser one is stored on an approval that is used once; a change is refused when another version than the one the owner saw holds; a rule set that can't be read counts as none, so any other needs an approval and gets the next version; every version of a rule set is kept and none is changed or deleted; the migration gives no rule set to a fief stored before.
+A fief is approved together with its rule set in one transaction on one approval; a fief whose present approval gave it no rule set isn't activated; the rule set of an approval that was voided doesn't count, nor is an intent judged by it; a rule set whose expiry has come isn't approved with a new fief; a tighter rule set is stored in the owner's session without an approval; a looser one is stored on an approval that is used once; a change is refused when another version than the one the owner saw holds; a rule set that can't be read counts as none, so any other needs an approval and gets the next version; a reactivation may bring a rule set, looser or tighter, on the approval it has already, and stores it in the same transaction; a fief without a rule set in force is reactivated only with one; every version of a rule set is kept and none is changed or deleted; the migration gives no rule set to a fief stored before.
 
 ## Context
 

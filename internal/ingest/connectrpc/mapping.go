@@ -620,7 +620,29 @@ func priceFrom(field string, p *connectorv1.Price) (valuation.Price, error) {
 	if closing.Sign() <= 0 {
 		return valuation.Price{}, invalid(field+".close is not positive", nil)
 	}
-	return valuation.Price{Instrument: in.String(), Date: date, Close: closing}, nil
+	volume, err := volumeFrom(field+".volume", p.Volume)
+	if err != nil {
+		return valuation.Price{}, err
+	}
+	return valuation.Price{Instrument: in.String(), Date: date, Close: closing, Volume: volume}, nil
+}
+
+// volumeFrom translates a price's volume, a plain decimal that isn't negative. A
+// connector that sends none, as one older than the field, has none: nil, never
+// zero (D-273).
+func volumeFrom(field string, s *string) (*kernel.Quantity, error) {
+	if s == nil {
+		return nil, nil //nolint:nilnil // nil is no volume
+	}
+	d, err := decimalFrom(field, *s)
+	if err != nil {
+		return nil, err
+	}
+	if d.Sign() < 0 {
+		return nil, invalid(field+" is negative", nil)
+	}
+	q := kernel.NewQuantity(d)
+	return &q, nil
 }
 
 // fxRateFrom translates one FX rate to PLN; the rate must be positive.

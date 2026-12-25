@@ -267,3 +267,62 @@ func TestNoReactivationWithoutRules(t *testing.T) {
 	f.changeRuleSets(t, "UPDATE fiefs.rule_set SET isins = '{"+good+"}'")
 	noErr(t, "reactivating with a rule set", reapprove())
 }
+
+// TestReactivationBringsRules reactivates a fief whose rule set is damaged with another one,
+// looser than the first, on the one approval: an old version seen, an expired set and one in
+// another currency are refused, and asking again changes nothing.
+func TestReactivationBringsRules(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	scope := fiefsapp.Scope{Agent: "agent-1"}
+	_, err := f.ledger.Kill(t.Context(), scope)
+	noErr(t, "killing", err)
+	noErr(t, "clearing", f.clear(t, scope, newApproval()))
+	f.changeRuleSets(t, "UPDATE fiefs.rule_set SET isins = '{nonsense}'")
+	by := newApproval()
+	reapprove := func(c *fiefs.RuleChange) error {
+		_, bad := f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: by, Rules: c})
+		return bad //nolint:wrapcheck // the test matches it
+	}
+	looser := f.rules(t, func(s *fiefs.RuleSpec) { s.MaxNotional = zloty(t, "3000") })
+	expired := f.rules(t, func(s *fiefs.RuleSpec) { s.Expires = f.at })
+	for name, tt := range map[string]struct {
+		c    *fiefs.RuleChange
+		want error
+	}{
+		"another version seen": {seen(0, looser), fiefsapp.ErrRulesChanged},
+		"an expired set":       {seen(1, expired), fiefsapp.ErrRuleSetExpired},
+		"no set":               {seen(1, &fiefs.RuleSet{}), fiefs.ErrInvalidRuleSet},
+	} {
+		if got := reapprove(tt.c); !errors.Is(got, tt.want) {
+			t.Errorf("reactivating with %s: %v, want %v", name, got, tt.want)
+		}
+	}
+	if n := one[int](t, f, "SELECT count(*) FROM fiefs.rule_set"); n != 1 {
+		t.Errorf("the refused reactivations left %d rule sets, want 1", n)
+	}
+	for range 2 {
+		noErr(t, "reactivating", reapprove(seen(1, looser)))
+	}
+	if got := reapprove(nil); !errors.Is(got, fiefsapp.ErrApprovalUsed) {
+		t.Errorf("the approval without the rules it covered: %v, want ErrApprovalUsed", got)
+	}
+	s := f.submission(t, "fief-1", "buy-1", execution.SideBuy, 25)
+	i, err := f.ledger.Submit(t.Context(), s)
+	noErr(t, "submitting", err)
+	if i.State != execution.StateReserved || i.Decision.PolicyVersion != execution.PolicyVersion(2) {
+		t.Errorf("the intent is %s by %v under %s, want it reserved under version 2", i.State, i.Decision.Rules, i.Decision.PolicyVersion)
+	}
+}
+
+// TestAnotherListingIsAnotherInstrument sends an intent for a listed ISIN under another
+// symbol: the allow-list denies it.
+func TestAnotherListingIsAnotherInstrument(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	f.in.Symbol += ".X"
+	f.wantRejected(t, "buy-2", execution.RuleAllowList, 1)
+}

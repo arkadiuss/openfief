@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	stdsync "sync"
 	"testing"
@@ -182,7 +183,12 @@ func (f *fakeEODHD) Closes(_ context.Context, ticker string, from, to kernel.Dat
 		if err != nil {
 			return nil, fmt.Errorf("fake close: %w", err)
 		}
-		out = append(out, eodhd.Close{Date: d, Close: v})
+		cl := eodhd.Close{Date: d, Close: v}
+		if on == tradedOn {
+			units := kernel.NewQuantity(kernel.NewDecimal(tradedUnits, 0))
+			cl.Volume = &units
+		}
+		out = append(out, cl)
 	}
 	slices.SortFunc(out, func(a, b eodhd.Close) int { return a.Date.Compare(b.Date) })
 	return out, nil
@@ -201,11 +207,22 @@ func secretsDir(t *testing.T, key string) string {
 	return dir
 }
 
+// The one day the synthetic listings have a volume of, and that volume.
+const (
+	tradedOn    = "2025-01-03"
+	tradedUnits = 900
+)
+
 func price(isin, symbol, on, amount, currency string) *connectorv1.Price {
-	return &connectorv1.Price{
+	p := &connectorv1.Price{
 		Instrument: &connectorv1.Instrument{Isin: isin, Symbol: symbol}, Date: on,
 		Close: &connectorv1.Money{Amount: amount, Currency: currency},
 	}
+	if on == tradedOn {
+		units := strconv.Itoa(tradedUnits)
+		p.Volume = &units
+	}
+	return p
 }
 
 func level(on, value string) *connectorv1.IndexLevel {

@@ -322,7 +322,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 			execution.RuleScopeSide:        {execution.ParamSides: "buy,sell"},
 			execution.RuleScopeNotional:    {execution.ParamMaxNotional: "1000000", execution.ParamCurrency: "PLN"},
 			execution.RuleScopeExpiry:      {execution.ParamExpires: "2036-01-01T00:00:00Z"},
-			execution.RuleAllowList:        {execution.ParamISINs: ins[0].ISIN.String()},
+			execution.RuleAllowList:        {execution.ParamInstruments: ins[0].String()},
 			execution.RuleLimitOnly:        {},
 			execution.RulePriceBand:        {execution.ParamWidthPercent: "10"},
 			execution.RuleRateLimit:        {execution.ParamMaxIntents: "1000", execution.ParamWindow: "1h"},

@@ -145,7 +145,7 @@ func (s *syncRun) instrument(ctx context.Context, in instrument) error {
 			return nil
 		}
 		for _, symbol := range symbols {
-			prices = append(prices, delivery.Price(ledger.Instrument{ISIN: in.isin, Symbol: symbol}, cl.Date, m))
+			prices = append(prices, delivery.Price(ledger.Instrument{ISIN: in.isin, Symbol: symbol}, cl.Date, m, cl.Volume))
 		}
 	}
 	s.prices = append(s.prices, prices...)

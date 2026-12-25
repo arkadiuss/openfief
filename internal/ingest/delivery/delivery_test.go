@@ -275,13 +275,23 @@ func TestPriceAndIndexLevel(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ParseMoney: %v", err)
 	}
-	got := delivery.Price(synthetic(t), date(t, "2025-01-03"), closing)
+	got := delivery.Price(synthetic(t), date(t, "2025-01-03"), closing, nil)
 	want := &connectorv1.Price{
 		Instrument: &connectorv1.Instrument{Isin: "IETEST000026", Symbol: "TSTB"},
 		Date:       "2025-01-03", Close: &connectorv1.Money{Amount: "84.125", Currency: "GBP"},
 	}
 	if diff := cmp.Diff(want, got, protocmp.Transform()); diff != "" {
 		t.Errorf("Price (-want +got):\n%s", diff)
+	}
+	for _, traded := range []string{"12345.5", "0"} { // none traded is sent, unlike none known
+		units, err := kernel.ParseQuantity(traded)
+		if err != nil {
+			t.Fatalf("ParseQuantity: %v", err)
+		}
+		want.Volume = &traded
+		if diff := cmp.Diff(want, delivery.Price(synthetic(t), date(t, "2025-01-03"), closing, &units), protocmp.Transform()); diff != "" {
+			t.Errorf("Price with a volume (-want +got):\n%s", diff)
+		}
 	}
 	level := delivery.IndexLevel("FAKE20", date(t, "2001-01-03"), dec(t, "1522.60"))
 	wantLevel := &connectorv1.IndexLevel{Index: "FAKE20", Date: "2001-01-03", Level: "1522.6"}

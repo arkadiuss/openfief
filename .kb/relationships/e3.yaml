@@ -1406,3 +1406,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2dd0900abc0
+  - type: covered_by
+    from: SYM-m1-ingest-connectrpc-mapping-volumefrom
+    to: TEST-ingest-price-volume
+    created_at: 2026-12-24T23:28:07.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49c39e93b611
+  - type: implements
+    from: SYM-m1-ingest-connectrpc-mapping-volumefrom
+    to: REQ-ingest-price-volume
+    created_at: 2026-12-24T23:28:07.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ca2f3d05a6d

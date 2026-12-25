@@ -234,7 +234,9 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 // wide enough for them fails with fiefs.ErrLimitNotWider.
 //
 // A fief without a rule set in force that can be read fails with fiefsapp.ErrNoRuleSet,
-// since nothing its agent sends could be checked.
+// since nothing its agent sends could be checked, unless r brings one. That fails with
+// fiefsapp.ErrRulesChanged when the owner saw another version than the one that holds, and
+// with fiefsapp.ErrRuleSetExpired when its expiry has come.
 //
 // No intent waits then: what suspended the fief released its agent's, and a
 // sell-all's still open fails it with fiefs.ErrNotSettled. While a fill of its orders
@@ -271,7 +273,8 @@ func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Re
 // reactivate makes the step the reactivation r, as the decision d, whose Rest it
 // sets.
 func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactivation, d *fiefsapp.Decision) error {
-	if err := l.hasRules(ctx, s.was.Fief.ID); err != nil {
+	rules, err := l.rulesFor(ctx, s.was.Fief.ID, r)
+	if err != nil {
 		return err
 	}
 	open, err := l.store.Open(ctx, s.was.Fief.ID)
@@ -300,21 +303,50 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	if err = l.money.CheckReapproval(ctx, s.was, &next, r.TopUp.Sign() > 0); err != nil {
 		return fmt.Errorf("comparing with the cash: %w", err)
 	}
+	if bad := l.bringRules(ctx, next.ID, rules); bad != nil {
+		return bad
+	}
 	s.next, s.value = next, fiefsapp.ValueAround(&now, &did.Now)
 	d.Rest = did.Rest
 	s.decide(d)
 	return nil
 }
 
-// hasRules fails with fiefsapp.ErrNoRuleSet unless the fief has a rule set in force that
-// can be read. An expired one will do: it allows nothing until the owner gives it another.
-func (l *BudgetLedger) hasRules(ctx context.Context, fief fiefs.ID) error {
+// rulesFor returns the rule set to store with the reactivation r of the fief, nil when r
+// brings none. It then fails with fiefsapp.ErrNoRuleSet unless the fief has one in force
+// that can be read. An expired one will do: it allows nothing until the owner gives the
+// fief another.
+func (l *BudgetLedger) rulesFor(ctx context.Context, fief fiefs.ID, r *fiefs.Reactivation) (*fiefsapp.StoredRuleSet, error) {
 	now, err := fiefsapp.RulesNow(ctx, l.fiefs, fief)
 	if err != nil {
-		return fmt.Errorf("the fief's rules: %w", err)
+		return nil, fmt.Errorf("the fief's rules: %w", err)
 	}
-	if now.Rules.IsZero() {
-		return fiefsapp.ErrNoRuleSet
+	if r.Rules == nil {
+		if now.Rules.IsZero() {
+			return nil, fiefsapp.ErrNoRuleSet
+		}
+		return nil, nil //nolint:nilnil // the function says nil for none
+	}
+	if r.Rules.Seen != now.Version {
+		return nil, fiefsapp.ErrRulesChanged
+	}
+	at, err := l.now(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if spec := r.Rules.To.Spec(); !at.Before(spec.Expires) && !r.Rules.To.IsZero() {
+		return nil, fiefsapp.ErrRuleSetExpired
+	}
+	return &fiefsapp.StoredRuleSet{Rules: r.Rules.To, Version: now.Version + 1, Approval: r.Approval, SetAt: at}, nil
+}
+
+// bringRules stores the rule set a reactivation brings the fief, nil for none.
+func (l *BudgetLedger) bringRules(ctx context.Context, fief fiefs.ID, rules *fiefsapp.StoredRuleSet) error {
+	if rules == nil {
+		return nil
+	}
+	if err := l.fiefs.AddRuleSet(ctx, fief, rules); err != nil {
+		return fmt.Errorf("storing the rule set: %w", err)
 	}
 	return nil
 }
@@ -354,6 +386,10 @@ func askedReactivation(r *fiefs.Reactivation) string {
 	}
 	for _, id := range sortedNames(namesOf(r.AnsweredFills)) {
 		asked = fiefsapp.Asked(asked, "fill:"+strconv.Quote(id))
+	}
+	if r.Rules != nil {
+		// Left out otherwise, as in the decisions stored before a reactivation could bring rules.
+		asked = fiefsapp.Asked(asked, fiefsapp.AskedRules(r.Rules))
 	}
 	return asked
 }

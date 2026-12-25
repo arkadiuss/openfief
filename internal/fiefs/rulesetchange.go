@@ -86,6 +86,8 @@ func atMost(a, b kernel.Money) bool {
 //     before it, since no earlier rule set of the fief counts any more.
 //   - of a change of the rules: the fief and the whole Canonical of the RuleChange,
 //     which has the version seen in it.
+//   - of a reactivation that brings rules (Reactivation.Rules): the whole Canonical of
+//     that RuleChange, with the rest of the Reactivation.
 //
 // Whoever makes the text the owner signs puts these in it unchanged, and whoever takes
 // the approval compares them with what is about to be done.
@@ -112,8 +114,8 @@ func (c *RuleChange) Canonical() string {
 // parameter (RuleSet.Loosened) needs the owner's passkey approval by, and fails with
 // ErrApprovalNeeded without one; one that only tightens doesn't (D-244, D-265). The first
 // rule set of a fief that has none, the zero was, loosens. On a suspended fief a rule set
-// is only tightened, as every setting is (D-270): loosening it fails with ErrNotActive,
-// approved or not.
+// is only tightened, as every setting is (D-270): loosening it here fails with
+// ErrNotActive, approved or not, and goes with its reactivation (Reactivation.Rules).
 func (f *Fief) ChangeRules(was, to *RuleSet, by Approval) (Fief, error) {
 	next, err := f.move(EventChangeSettings)
 	if err != nil {

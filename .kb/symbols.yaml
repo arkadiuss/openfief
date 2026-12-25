@@ -307385,20 +307385,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-agent-view
-  - id: SYM-m1-execution-app-control-budgetledger-hasrules
-    title: BudgetLedger.hasRules
-    status: active
-    sourceFile: internal/execution/app/control.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
-      recorded_at: 2026-12-24T19:52:58.858Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-rules-guards
-      - type: implements
-        target: REQ-fiefs-rule-set-approved
   - id: SYM-m1-execution-app-ports-attemptid
     title: AttemptID
     status: active
@@ -313099,3 +313085,92 @@ symbols:
         target: TEST-core-fief-rules-guards
       - type: implements
         target: REQ-execution-market-asked-last
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testreactivationbringsrules
+    title: TestReactivationBringsRules
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T23:27:21.733Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testanotherlistingisanotherinstrument
+    title: TestAnotherListingIsAnotherInstrument
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T23:27:31.976Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-execution-app-control-budgetledger-rulesfor
+    title: BudgetLedger.rulesFor
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T23:27:41.830Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-ingest-connectrpc-mapping-volumefrom
+    title: volumeFrom
+    status: active
+    sourceFile: internal/ingest/connectrpc/mapping.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T23:28:03.206Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-price-volume
+      - type: implements
+        target: REQ-ingest-price-volume
+  - id: SYM-m1-ingest-connectrpc-volume-test-testpricevolume
+    title: TestPriceVolume
+    status: active
+    sourceFile: internal/ingest/connectrpc/volume_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-273 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T23:28:10.699Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-price-volume
+  - id: SYM-connector-gen-pb-price-get-volume
+    title: Price.GetVolume
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-273 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-24T23:28:19.365Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-price-volume
+      - type: implements
+        target: REQ-ingest-price-volume
+  - id: SYM-m1-execution-app-control-budgetledger-bringrules
+    title: BudgetLedger.bringRules
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
+      recorded_at: 2026-12-25T00:40:15.855Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-fiefs-rule-set-approved

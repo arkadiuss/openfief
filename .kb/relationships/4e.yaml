@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-608b8eafa60a
+  - type: executable_for
+    from: SYM-m1-ingest-connectrpc-volume-test-testpricevolume
+    to: TEST-ingest-price-volume
+    created_at: 2026-12-24T23:28:15.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6975ba19ce4f
