@@ -15,6 +15,9 @@ import (
 // units it had filled in all by then, with what tells it from another one.
 type Cancellation struct {
 	Event execution.Event
+	// By is who says so: the broker, or the core for an order that never went out or that
+	// the owner settled.
+	By fiefsapp.Party
 
 	Confirmation execution.Confirmation
 }
@@ -48,6 +51,7 @@ func (l *BudgetLedger) ConfirmCancel(ctx context.Context, id execution.IntentID,
 	said.At = said.At.Truncate(time.Microsecond)
 	var out Confirmed
 	outcome, err := l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+		s.by = c.By
 		switch {
 		case p.Order == nil, !p.Order.Confirmed():
 			return s.cancel(p, c.Event, &said)

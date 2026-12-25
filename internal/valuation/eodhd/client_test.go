@@ -152,7 +152,8 @@ func TestClientRejects(t *testing.T) {
 		wantErr error
 	}{
 		{name: "wrong API key", status: http.StatusUnauthorized, body: "Unauthenticated", wantErr: eodhd.ErrUnexpectedStatus},
-		{name: "plan limit used up", status: http.StatusPaymentRequired, wantErr: eodhd.ErrUnexpectedStatus},
+		{name: "plan limit used up", status: http.StatusPaymentRequired, wantErr: eodhd.ErrQuotaUsedUp},
+		{name: "too many requests in a minute", status: http.StatusTooManyRequests, wantErr: eodhd.ErrTooManyRequests},
 		{name: "server error", status: http.StatusInternalServerError, wantErr: eodhd.ErrUnexpectedStatus},
 		{name: "not JSON", status: http.StatusOK, body: "<html>", wantErr: eodhd.ErrMalformedResponse},
 		{name: "an error object", status: http.StatusOK, body: `{"error":"x"}`, wantErr: eodhd.ErrMalformedResponse},

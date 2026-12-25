@@ -16,6 +16,9 @@ var errBadWatermark = errors.New("watermark is not this connector's")
 // by its name. It travels as JSON; encoding/json writes map keys sorted, so
 // the same marks always give the same text.
 type watermark struct {
+	// Waiting are the ISINs and index names EODHD refused in the last sync, in the
+	// order they come first in the next one (inOrder).
+	Waiting []string          `json:"waiting,omitempty"`
 	Prices  map[string]string `json:"prices,omitempty"`
 	Indices map[string]string `json:"indices,omitempty"`
 }
@@ -65,7 +68,7 @@ func nextFrom(marks map[string]string, key string, start, today kernel.Date) (ke
 // String is the watermark's text; no marks at all is empty, like a first
 // sync's.
 func (w watermark) String() string {
-	if len(w.Prices) == 0 && len(w.Indices) == 0 {
+	if len(w.Prices) == 0 && len(w.Indices) == 0 && len(w.Waiting) == 0 {
 		return ""
 	}
 	b, err := json.Marshal(w)

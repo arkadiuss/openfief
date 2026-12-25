@@ -1442,12 +1442,68 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-cc4546d75760
   - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesources-followable
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:14:43.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59e50f92ed95
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-look
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T19:02:49.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba5a2ac7a745
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-look
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:02:49.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6200aab92ed
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-begin
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:06:11.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b596a04bf63
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-begin
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:06:11.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b27274e57af
+  - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-cash-test-history-ledgerhas
     to: TEST-core-gateway-random-faults
     created_at: 2026-12-24T17:13:16.426Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2dd0900abc0
+  - type: covered_by
+    from: SYM-gateway-execution-app-ports-whys
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:52.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-303d4a0a602e
+  - type: covered_by
+    from: SYM-gateway-execution-app-ports-whys
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:17:52.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fae817c3608e
+  - type: implements
+    from: SYM-gateway-execution-app-ports-whys
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:17:52.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf8eb36f8dfc
   - type: covered_by
     from: SYM-m1-ingest-connectrpc-mapping-volumefrom
     to: TEST-ingest-price-volume
@@ -1462,6 +1518,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ca2f3d05a6d
+  - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-newstoredcloses
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:00:15.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4202f9b425ed
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-newstoredcloses
+    to: REQ-execution-stored-closes
+    created_at: 2026-12-25T02:00:15.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccce1788546d
   - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-heldgrants-set
     to: TEST-identity-grants-at-once
@@ -1469,3 +1539,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a763cc1eebfd
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-get-kind
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:35:30.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96ca103a5cd2
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-get-kind
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:35:30.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12b78620451e

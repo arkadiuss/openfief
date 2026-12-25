@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d249-7-draft-only-submits-no-intent",
+  "sourceFile": "internal/execution/intent.go",
+  "symbol": "Submit",
+  "verdict": "keeps",
+  "note": "An intent whose ID or symbol isn't short plain text is refused first, before anything is stored; the check of the fief's state and mode after it is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:b9e7f68a0fe2fe412014c314814b1026f97d89b9dc4d818edac90a9670179eef",
+  "codeHash": "sha256:6668b447bba94d2a7b55581f2b3d728758869084e4571edaa6e49f983f203830",
+  "startLine": 170,
+  "endLine": 189,
+  "recordedAt": "2026-12-25T12:55:20.432Z"
+}

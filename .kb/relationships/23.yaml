@@ -1343,6 +1343,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bcabdae59224
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:03:02.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49f29c5af1ff
   - type: implements
     from: SYM-m1-views-app-fiefview-fiefview-caller
     to: REQ-views-fiefs-owner-only
@@ -1413,3 +1420,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1433ac1849e9
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:06:05.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b2ba00234d9
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:06:05.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dca42ab5db2
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:06:05.845Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d06a5ec7f852
+  - type: implements
+    from: SYM-m1-cmd-demo-seed-trading-dropall
+    to: REQ-demo-reset-empties-agent-trading
+    created_at: 2026-12-25T06:21:06.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0416358529e
+  - type: covered_by
+    from: SYM-m1-cmd-demo-seed-trading-dropall
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T06:21:06.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2961c756bdf

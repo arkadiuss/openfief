@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/audit.go",
   "symbol": "actionKinds",
   "verdict": "keeps",
-  "note": "The two actions for thesis grants name the holder and the target by kind and ID, as an account's grant does. The entries of the other actions are unchanged. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the merged list has main's grant actions and the trading ones; each still names its records by kind and ID, and who, when and the outcome stay fields of every entry. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:2f2541d7cfaaa3b7b632cd3ba8b382db0b48d1851923c5cceda3f8d23db30b35",
-  "codeHash": "sha256:8fd8d6bff87f05fb3b9db35a363e1c10410c7ab9199d4144006424afbb5144e0",
-  "startLine": 206,
-  "endLine": 237,
-  "recordedAt": "2026-12-24T22:18:24.153Z"
+  "codeHash": "sha256:761107b63ac2d21340c0afd0d028595a30aa350bf65e83adb6575bae2671c446",
+  "startLine": 202,
+  "endLine": 234,
+  "recordedAt": "2026-12-25T20:14:47.273Z"
 }

@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/audit.go",
   "symbol": "actionKinds",
   "verdict": "keeps",
-  "note": "The new actions take only the kinds of reference an account's grant takes, which are IDs, and the agents' toggle adds two fixed words to the closed list of settings. No amount or free text can get in. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the trading actions name records by ID and words of closed sets; none of their kinds holds an amount, a secret or free text. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:39c118a32c41e7232a23f8070b847ccf1c5cdfa4dbaa78796663a1efa79c133e",
-  "codeHash": "sha256:8fd8d6bff87f05fb3b9db35a363e1c10410c7ab9199d4144006424afbb5144e0",
-  "startLine": 206,
-  "endLine": 237,
-  "recordedAt": "2026-12-24T22:18:24.153Z"
+  "codeHash": "sha256:761107b63ac2d21340c0afd0d028595a30aa350bf65e83adb6575bae2671c446",
+  "startLine": 202,
+  "endLine": 234,
+  "recordedAt": "2026-12-25T20:14:47.273Z"
 }

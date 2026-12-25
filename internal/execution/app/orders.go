@@ -126,6 +126,7 @@ func (l *BudgetLedger) stateToRoute(ctx context.Context, book *rulebook, s *step
 
 // approved does what came of the second check of p's intent.
 func (s *step) approved(p *Placed, r *execution.ApprovalResult) error {
+	s.judged = true
 	decided := func(*execution.Intent) (execution.Intent, error) { return r.Intent, nil }
 	switch r.Outcome {
 	case execution.ApprovalRouted:
@@ -169,6 +170,7 @@ func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcom
 		if err != nil {
 			return err
 		}
+		s.judged = true
 		d, missing, err := book.policy.EvaluateAtRouting(&p.Intent, state)
 		switch {
 		case err != nil:
@@ -189,37 +191,113 @@ func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcom
 }
 
 // Waiting returns every fief's intents that hold a reservation and are no order yet,
-// oldest first. After a restart the caller routes those reserved (Route), and expires
-// those past their expiry (Expire).
+// oldest first. After a restart the caller routes those reserved (Route), and ends those
+// past their own expiry or their fief's scope's (Expire): one that awaits the owner would
+// otherwise hold its reservation until the owner answers.
 func (l *BudgetLedger) Waiting(ctx context.Context) ([]Waiting, error) {
 	out, err := l.store.Waiting(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("listing the waiting intents: %w", err)
 	}
+	ends := map[fiefs.ID]time.Time{}
+	for i := range out {
+		w := &out[i]
+		if w.Origin != execution.OriginAgent {
+			continue
+		}
+		at, known := ends[w.Fief]
+		if !known {
+			at = l.scopeEnds(ctx, w.Fief)
+			ends[w.Fief] = at
+		}
+		w.ScopeEndsAt = at
+	}
 	return out, nil
 }
 
-// Deny ends an intent the owner denied and releases its reservation.
-func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Deny) })
+// scopeEnds returns when the fief's scope expires, zero when its rules can't be read. That
+// ends no intent and keeps no other from being listed: without rules none is routed either.
+func (l *BudgetLedger) scopeEnds(ctx context.Context, fief fiefs.ID) time.Time {
+	policy, err := l.sources.Policy(ctx, fief)
+	if err != nil {
+		return time.Time{}
+	}
+	at, err := execution.ScopeEnds(policy.Params)
+	if err != nil {
+		return time.Time{}
+	}
+	return at.UTC()
 }
 
-// Expire ends an intent that expired before it was routed and releases its
-// reservation. A routed one's expiry cancels its order (Cancel).
+// Deny ends an intent the owner denied and releases its reservation. ownerSession is the
+// ID of their session, which the caller authenticated, and it fails with
+// fiefs.ErrOwnerNeeded without.
+func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID, ownerSession fiefsapp.OwnerSessionID) (Outcome, error) {
+	if _, err := ownerSession.Actor(); err != nil {
+		return Outcome{}, fmt.Errorf("denying an intent: %w", err)
+	}
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+		s.session = ownerSession
+		return s.release(p, (*execution.Intent).Deny)
+	})
+}
+
+// Expire ends an intent that expired before it was routed, by its own expiry or, for an
+// agent's, its fief's scope's, and releases its reservation. Both are read again here, with
+// the fief held and by the database's time, so one whose end the owner put off meanwhile
+// keeps waiting: nothing changes then, and Outcome.Released is empty. A routed one's expiry
+// cancels its order (Cancel).
 func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Expire) })
+	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
+		if _, err := p.Intent.Expire(); err != nil {
+			return fmt.Errorf("ending the intent: %w", err)
+		}
+		over, err := l.over(ctx, p)
+		if err != nil {
+			return err
+		}
+		if !over {
+			s.same = true
+			return nil
+		}
+		return s.release(p, (*execution.Intent).Expire)
+	})
+}
+
+// over says whether the intent's own expiry or its fief's scope's has passed. An end that is
+// zero never does.
+func (l *BudgetLedger) over(ctx context.Context, p *Placed) (bool, error) {
+	at, err := l.now(ctx)
+	if err != nil {
+		return false, err
+	}
+	passed := func(end time.Time) bool { return !end.IsZero() && !at.Before(end) }
+	if passed(p.ExpiresAt) {
+		return true, nil
+	}
+	return p.Intent.Origin == execution.OriginAgent && passed(l.scopeEnds(ctx, p.Intent.Fief)), nil
 }
 
 // Withdraw ends an intent its agent withdrew before it was routed and releases its
 // reservation. A routed one's withdrawal cancels its order (Gateway.Cancel).
 func (l *BudgetLedger) Withdraw(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Withdraw) })
+	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+		s.by = fiefsapp.PartyAgent
+		return s.release(p, (*execution.Intent).Withdraw)
+	})
 }
 
 // BrokerReject ends a routed intent whose order the broker refused and releases
 // its reservation. It is refused once the broker has accepted the order.
 func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) (Outcome, error) {
+	return l.endRejected(ctx, id, fiefsapp.PartyBroker)
+}
+
+// endRejected is BrokerReject for an order that by refused: the broker, or the core when
+// it can't place it.
+func (l *BudgetLedger) endRejected(ctx context.Context, id execution.IntentID, by fiefsapp.Party) (Outcome, error) {
 	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+		s.by = by
 		if p.Order != nil {
 			return &execution.OrderTransitionError{From: p.Order.State, Event: execution.EventBrokerReject}
 		}
@@ -232,6 +310,7 @@ func (l *BudgetLedger) BrokerReject(ctx context.Context, id execution.IntentID) 
 // changes nothing: the intent keeps the order it has.
 func (l *BudgetLedger) Accept(ctx context.Context, id execution.IntentID, o *execution.Order) (Outcome, error) {
 	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+		s.by = fiefsapp.PartyBroker
 		if o.Account == "" {
 			return fmt.Errorf("%w: it names no account", execution.ErrInvalidOrder)
 		}
@@ -332,6 +411,7 @@ func (l *BudgetLedger) bookFill(ctx context.Context, fief fiefs.ID, id execution
 	)
 	fees := l.feesOrNone(ctx, fief)
 	booked.Outcome, err = l.change(ctx, fief, func(ctx context.Context, s *step) error {
+		s.by = fiefsapp.PartyBroker
 		if failed := l.bookIntent(ctx, s, id, o, f, fees, &booked); failed != nil {
 			return failed
 		}

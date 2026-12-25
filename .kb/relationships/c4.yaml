@@ -1602,6 +1602,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3a9c8023751
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-start
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:59:10.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9de710bb61ec
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-start
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:59:10.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8e35e687c02
+  - type: implements
+    from: SYM-m1-orchestration-app-needsowner-wrapped
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T07:09:06.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13f8db006276
+  - type: implements
+    from: SYM-m1-orchestration-app-needsowner-wrapped
+    to: REQ-orchestration-failing
+    created_at: 2026-12-25T07:09:06.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-036612c36cca
+  - type: covered_by
+    from: SYM-m1-orchestration-app-needsowner-wrapped
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T07:09:06.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b91d84a9663
   - type: covered_by
     from: SYM-gateway-execution-account-books-feefor
     to: TEST-execution-compare-account
@@ -1630,3 +1665,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2946b84e9826
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-testcorefollowsitstables
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T02:54:41.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe59a763f28a
+  - type: implements
+    from: SYM-views-pb-missing-prices-kind
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:36:14.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d5745d51be1
+  - type: covered_by
+    from: SYM-views-pb-missing-prices-kind
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:36:14.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e15aa1f787af

@@ -1343,6 +1343,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-afb7da5b85c1
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testnothingtotell
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:41:22.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf4b6e891b4f
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-hashof
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:31:59.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6550c9bdde9
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-hashof
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:31:59.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57f00a06e4cc
   - type: covered_by
     from: SYM-approval-views-ui-approvalview-approvalview-readsafely
     to: TEST-ui-approvals
@@ -1364,3 +1385,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a36e7804c5b
+  - type: executable_for
+    from: SYM-fiefvalue-fiefs-worth-test-testbookoldestclose
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T02:02:43.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9709d825d854
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-soldafterahigh
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:21:38.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b32f44679e7
+  - type: implements
+    from: SYM-mp-ingest-summissingprices
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:08:33.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75647c05dcff
+  - type: covered_by
+    from: SYM-mp-ingest-summissingprices
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:08:33.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aad7373a3d70
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-book-test-testbookcheck
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T01:04:22.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e45f1cff39c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-fiefprices-test-testconnectorsymbols
+    to: TEST-core-connector-prices
+    created_at: 2026-12-25T19:16:48.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90d7fe462148

@@ -227,7 +227,7 @@ func TestAgentCantWithdrawWhatIsntItsOwn(t *testing.T) {
 	f.run(t)
 	id := f.submit(t, "fief-3", "waits", execution.SideBuy, 1).ID
 	f.fiefStore.locking = func(fiefs.ID) {
-		f.fiefStore.locking = nil
+		f.fiefStore.locking, f.byHand = nil, true
 		f.exec(t, "UPDATE execution.intent SET state = 'routed', route = 'by_hand' WHERE intent_id = 'waits'")
 	}
 	for _, event := range []execution.Event{execution.EventCancel, execution.EventCancel, execution.EventExpire} {

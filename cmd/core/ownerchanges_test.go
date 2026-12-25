@@ -810,15 +810,15 @@ func TestOwnerChangesWaitForTheLogInTheOutbox(t *testing.T) {
 	// The core's River client retries the job meanwhile, as it would in
 	// production, and fails while the log is gone.
 	id, args := waitingSettingsEntry(t, e.pool)
-	w := &auditWorker{log: identitypg.New(e.pool)}
-	if err := w.write(t.Context(), id, &args); err == nil {
+	w := auditWriterOver(t, e.pool, identitypg.New(e.pool))
+	if err := w.drain(t.Context(), id); err == nil {
 		t.Fatal("the worker wrote an entry with the log gone")
 	}
 	if _, err := e.pool.Exec(t.Context(), "ALTER TABLE identity.audit_log_away RENAME TO audit_log"); err != nil {
 		t.Fatalf("bringing the log back: %v", err)
 	}
 	for range 2 {
-		if err := w.write(t.Context(), id, &args); err != nil {
+		if err := w.drain(t.Context(), id); err != nil {
 			t.Fatalf("the worker with the log back: %v", err)
 		}
 	}

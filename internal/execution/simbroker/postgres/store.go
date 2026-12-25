@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strconv"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -22,6 +23,10 @@ var _ simbroker.Store = (*Store)(nil)
 // broker does nothing (D-68).
 var ErrNotDemo = errors.New("the database doesn't carry the demo's marker")
 
+// ErrOtherSeed reports a demo loaded with another seed than the one the broker's prices
+// are made with: it would fill orders at prices that the demo doesn't show.
+var ErrOtherSeed = errors.New("the demo was loaded with another seed than the broker's prices")
+
 // DB is what Store begins its transactions on, each its own: a *pgxpool.Pool.
 type DB interface {
 	Begin(ctx context.Context) (pgx.Tx, error)
@@ -30,11 +35,25 @@ type DB interface {
 // Store keeps the simulated broker's accounts in the simbroker schema. It
 // implements simbroker.Store.
 type Store struct {
-	db DB
+	db   DB
+	seed uint64
 }
 
-// New returns the store over db. Run Migrate first.
-func New(db DB) *Store { return &Store{db: db} }
+// New returns the store over db for a broker whose prices are made with the seed. Run
+// Migrate first.
+func New(db DB, seed uint64) *Store { return &Store{db: db, seed: seed} }
+
+// Now returns the database's clock (simbroker.Store).
+func (s *Store) Now(ctx context.Context) (time.Time, error) {
+	var at time.Time
+	err := s.do(ctx, func(tx pgx.Tx) error {
+		if err := tx.QueryRow(ctx, "SELECT clock_timestamp()").Scan(&at); err != nil {
+			return fmt.Errorf("asking the database for its time: %w", err)
+		}
+		return nil
+	})
+	return at.UTC(), err
+}
 
 // Open adds the account, unless it is there (simbroker.Store).
 func (s *Store) Open(ctx context.Context, a *simbroker.State) (*simbroker.State, error) {
@@ -105,11 +124,15 @@ func (s *Store) Events(ctx context.Context, account ledger.AccountID, n int64) (
 	return out, err
 }
 
-// do runs f in a transaction of its own on a database with the demo's marker.
+// do runs f in a transaction of its own on a demo that was loaded with the store's seed.
 func (s *Store) do(ctx context.Context, f func(tx pgx.Tx) error) error {
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
-		if err := onDemo(ctx, tx); err != nil {
+		seed, err := onDemo(ctx, tx)
+		if err != nil {
 			return err
+		}
+		if seed != strconv.FormatUint(s.seed, 10) {
+			return ErrOtherSeed
 		}
 		return f(tx)
 	})
@@ -119,24 +142,25 @@ func (s *Store) do(ctx context.Context, f func(tx pgx.Tx) error) error {
 	return nil
 }
 
-// onDemo fails with ErrNotDemo unless the database carries the demo's marker, which
-// then stays until tx ends.
-func onDemo(ctx context.Context, tx pgx.Tx) error {
+// onDemo returns the seed that the demo's marker names. The marker then stays as it is
+// until tx ends. It fails with ErrNotDemo on a database without one.
+func onDemo(ctx context.Context, tx pgx.Tx) (string, error) {
 	var there bool
 	if err := tx.QueryRow(ctx, "SELECT to_regclass('demo.marker') IS NOT NULL").Scan(&there); err != nil {
-		return fmt.Errorf("looking for the demo marker: %w", err)
+		return "", fmt.Errorf("looking for the demo marker: %w", err)
 	}
 	if !there {
-		return ErrNotDemo
+		return "", ErrNotDemo
 	}
-	err := tx.QueryRow(ctx, "SELECT demo FROM demo.marker WHERE demo FOR SHARE").Scan(&there)
+	var seed string
+	err := tx.QueryRow(ctx, "SELECT seed FROM demo.marker WHERE demo FOR SHARE").Scan(&seed)
 	if errors.Is(err, pgx.ErrNoRows) {
-		return ErrNotDemo
+		return "", ErrNotDemo
 	}
 	if err != nil {
-		return fmt.Errorf("reading the demo marker: %w", err)
+		return "", fmt.Errorf("reading the demo marker: %w", err)
 	}
-	return nil
+	return seed, nil
 }
 
 // load returns the account with its holdings and working orders, locked until tx

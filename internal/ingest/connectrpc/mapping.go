@@ -300,6 +300,36 @@ func problemFrom(field string, p *connectorv1.Problem) (ingest.Problem, error) {
 	return ingest.Problem{}, invalid(fmt.Sprintf("%s.kind %s", field, p.GetKind()), nil)
 }
 
+// missingPricesFrom translates what a delivery says about missing prices,
+// one entry per kind and capped (ingest.SumMissingPrices). A kind this core
+// doesn't know, such as a newer contract's, is ingest.MissingOther: a
+// delivery isn't refused for what only informs the owner.
+func missingPricesFrom(in []*connectorv1.MissingPrices) []ingest.MissingPrices {
+	kinds := missingPricesKinds()
+	in = in[:min(len(in), ingest.MaxMissingPricesEntries)]
+	out := make([]ingest.MissingPrices, 0, len(in))
+	for _, m := range in {
+		kind, ok := kinds[m.GetKind()]
+		if !ok {
+			kind = ingest.MissingOther
+		}
+		out = append(out, ingest.MissingPrices{Kind: kind, Count: int(min(m.GetCount(), ingest.MaxMissingPricesCount))})
+	}
+	return ingest.SumMissingPrices(out)
+}
+
+// missingPricesKinds returns a map of every contract kind of missing prices to the domain's.
+func missingPricesKinds() map[connectorv1.MissingPricesKind]ingest.MissingPricesKind {
+	return map[connectorv1.MissingPricesKind]ingest.MissingPricesKind{
+		connectorv1.MissingPricesKind_MISSING_PRICES_KIND_OTHER:             ingest.MissingOther,
+		connectorv1.MissingPricesKind_MISSING_PRICES_KIND_QUOTA_USED_UP:     ingest.MissingQuotaUsedUp,
+		connectorv1.MissingPricesKind_MISSING_PRICES_KIND_TOO_MANY_REQUESTS: ingest.MissingTooManyRequests,
+		connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED:        ingest.MissingNotListed,
+		connectorv1.MissingPricesKind_MISSING_PRICES_KIND_SEVERAL_LISTINGS:  ingest.MissingSeveralListings,
+		connectorv1.MissingPricesKind_MISSING_PRICES_KIND_CURRENCY:          ingest.MissingCurrency,
+	}
+}
+
 // modeTo translates an ingest mode into the contract.
 func modeTo(m ingest.Mode) (connectorv1.Mode, error) {
 	switch m {
@@ -352,7 +382,8 @@ func deliveryFrom(d *connectorv1.Delivery, id ingest.BatchID, watermark string) 
 	return app.Delivery{
 		Institution: ingest.InstitutionID(d.GetInstitution()), Mapping: m,
 		Prices: prices, FXRates: rates, IndexReadings: readings, IndexLevels: levels, BondTerms: terms,
-		CrossCheckPrices: crossChecks, InstrumentNames: names, RegistryISINs: isins, Watermark: watermark,
+		CrossCheckPrices: crossChecks, InstrumentNames: names, RegistryISINs: isins,
+		MissingPrices: missingPricesFrom(d.GetMissingPrices()), Watermark: watermark,
 	}, nil
 }
 

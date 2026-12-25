@@ -1,5 +1,5 @@
 ---
-title: 'Each input change must enqueue revaluations by fixed rules: a price, the accounts that held the instrument from its date; an FX rate or index reading, every account from its date or its month''s first day; bond terms, their holders from their first transaction; a tax wrapper, its account from its first transaction; an import, each changed account from its earliest affected date; the end of day, every account from its valued-through date.'
+title: 'Each input change must enqueue revaluations by fixed rules: a price whose close or its currency is new or changed, the accounts that held the instrument from its date; an FX rate or index reading, every account from its date or its month''s first day; bond terms, their holders from their first transaction; a tax wrapper, its account from its first transaction; an import, each changed account from its earliest affected date; the end of day, every account from its valued-through date.'
 status: open
 text_ref: docs/DESIGN.md#D-36
 tags:
@@ -8,29 +8,29 @@ tags:
   - confidence-band:high
   - provenance:docs-design-md-d-36
   - lane:strict
-semantic_text: 'Each input change must enqueue revaluations by fixed rules: a price, the accounts that held the instrument from its date; an FX rate or index reading, every account from its date or its month''s first day; bond terms, their holders from their first transaction; a tax wrapper, its account from its first transaction; an import, each changed account from its earliest affected date; the end of day, every account from its valued-through date.'
+semantic_text: 'Each input change must enqueue revaluations by fixed rules: a price whose close or its currency is new or changed, the accounts that held the instrument from its date; an FX rate or index reading, every account from its date or its month''s first day; bond terms, their holders from their first transaction; a tax wrapper, its account from its first transaction; an import, each changed account from its earliest affected date; the end of day, every account from its valued-through date.'
 logic_claims:
-  - CLAIM-027C2A8BCB07FB43
+  - CLAIM-FD027DF6B2FF1C9E
 semantic_clauses:
-  - 'Each input change must enqueue revaluations by fixed rules: a price, the accounts that held the instrument from its date; an FX rate or index reading, every account from its date or its month''s first day; bond terms, their holders from their first transaction; a tax wrapper, its account from its first transaction; an import, each changed account from its earliest affected date; the end of day, every account from its valued-through date.'
+  - 'Each input change must enqueue revaluations by fixed rules: a price whose close or its currency is new or changed, the accounts that held the instrument from its date; an FX rate or index reading, every account from its date or its month''s first day; bond terms, their holders from their first transaction; a tax wrapper, its account from its first transaction; an import, each changed account from its earliest affected date; the end of day, every account from its valued-through date.'
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 25a20759626654b605beac89304a1a9cb91d09cb170dacec250fa6c99a836378
+semantic_source_hash: 3614f0d3f156f8a7a8c62a5362875847988c6afb6ee7e8349f6b2ebd0e3d279b
 semantic_inventory:
-  - claim_key: CLAIM-027C2A8BCB07FB43
-    claim_text: 'Each input change must enqueue revaluations by fixed rules: a price, the accounts that held the instrument from its date; an FX rate or index reading, every account from its date or its month''s first day; bond terms, their holders from their first transaction; a tax wrapper, its account from its first transaction; an import, each changed account from its earliest affected date; the end of day, every account from its valued-through date'
+  - claim_key: CLAIM-FD027DF6B2FF1C9E
+    claim_text: 'Each input change must enqueue revaluations by fixed rules: a price whose close or its currency is new or changed, the accounts that held the instrument from its date; an FX rate or index reading, every account from its date or its month''s first day; bond terms, their holders from their first transaction; a tax wrapper, its account from its first transaction; an import, each changed account from its earliest affected date; the end of day, every account from its valued-through date'
     role: normative
     status: modeled
     span:
       start: 0
-      end: 439
+      end: 485
 origin:
   kind: agent
   recorded_at: '2026-10-28T07:30:32.396Z'
 id: REQ-valuation-revaluation-triggers
 type: req
 ---
-Each input change must enqueue revaluations by fixed rules: a price, the accounts that held the instrument from its date; an FX rate or index reading, every account from its date or its month's first day; bond terms, their holders from their first transaction; a tax wrapper, its account from its first transaction; an import, each changed account from its earliest affected date; the end of day, every account from its valued-through date.
+Each input change must enqueue revaluations by fixed rules: a price whose close or its currency is new or changed, the accounts that held the instrument from its date; an FX rate or index reading, every account from its date or its month's first day; bond terms, their holders from their first transaction; a tax wrapper, its account from its first transaction; an import, each changed account from its earliest affected date; the end of day, every account from its valued-through date.
 
 ## Context
 

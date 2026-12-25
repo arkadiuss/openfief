@@ -22,7 +22,7 @@ var (
 	// ErrOtherTerms reports an account opened before with other cash or another fee.
 	ErrOtherTerms = errors.New("the account is open with other cash or another fee")
 	// ErrBadTerms reports cash or a fee that no account can open with.
-	ErrBadTerms = errors.New("the cash and the fee are amounts of zero or more in one currency")
+	ErrBadTerms = errors.New("the cash and the fee are amounts of zero or more, of a sensible length, in one currency")
 	// ErrNoReference reports an order without the reference the gateway gives each.
 	ErrNoReference = errors.New("the order has no client reference")
 )
@@ -31,7 +31,7 @@ var (
 const lookback = 7
 
 // Closes is where the broker's prices come from: one price for each trading day,
-// which never changes once the day has begun.
+// which never changes once it is there. Today's may come late.
 type Closes interface {
 	// Closes returns the closes of in on the trading days from first to last, in
 	// date order. A day without one is no trading day, and an instrument without
@@ -42,6 +42,8 @@ type Closes interface {
 
 // Store keeps the broker's accounts.
 type Store interface {
+	// Now returns the time, by one clock for all replicas.
+	Now(ctx context.Context) (time.Time, error)
 	// Open adds the account under a Stream it chooses, unless it has it, and
 	// returns the account as it is then.
 	Open(ctx context.Context, s *State) (*State, error)
@@ -61,26 +63,46 @@ type Store interface {
 //
 // It has no timer. Every call first makes up for the days since the last one, once,
 // so what it says is the same however seldom it is asked, by whichever replica, and
-// after a restart. A call that can't read the prices changes nothing and fails.
+// after a restart. A call that can't read the prices changes nothing and fails, but
+// for a cancel, which leaves those days to be made up for.
 type Broker struct {
 	store  Store
 	prices Closes
-	now    func() time.Time
+	now    func(ctx context.Context) (time.Time, error)
 }
 
 // New returns the broker of the store's accounts, whose fills come from prices and
-// happen by now, the clock, whose location says when a day begins.
-func New(store Store, prices Closes, now func() time.Time) *Broker {
-	return &Broker{store: store, prices: prices, now: now}
+// happen by the store's clock, so that no replica's own can move an account ahead. A
+// day begins at midnight in loc.
+func New(store Store, prices Closes, loc *time.Location) *Broker {
+	return &Broker{store: store, prices: prices, now: func(ctx context.Context) (time.Time, error) {
+		at, err := store.Now(ctx)
+		return at.In(loc), err
+	}}
+}
+
+// NewPlayed is New with a clock of the caller's, whose location says when a day
+// begins, to play a time that is past. An account never goes back behind the latest
+// time it was asked at.
+func NewPlayed(store Store, prices Closes, now func() time.Time) *Broker {
+	return &Broker{store: store, prices: prices, now: func(context.Context) (time.Time, error) { return now(), nil }}
 }
 
 // Open opens an account with the cash and the flat fee of each order. Opening it
 // again with the same ones changes nothing.
+//
+// Open it well before anything trades on it. Asked about an order whose answer was
+// lost, the gateway needs to know that the broker remembers the time from a little
+// before the order on (Remembers), and an account that was opened within that time
+// says no.
 func (b *Broker) Open(ctx context.Context, account ledger.AccountID, cash, fee kernel.Money) error {
-	if account == "" || cash.Currency().IsZero() || cash.Sign() < 0 || fee.Sign() < 0 || !fee.Currency().Equal(cash.Currency()) {
+	if account == "" || !terms(cash, fee) {
 		return ErrBadTerms
 	}
-	at := b.now().Truncate(time.Microsecond)
+	at, err := b.clock(ctx)
+	if err != nil {
+		return err
+	}
 	today, err := dayOf(at)
 	if err != nil {
 		return err
@@ -96,6 +118,12 @@ func (b *Broker) Open(ctx context.Context, account ledger.AccountID, cash, fee k
 		return ErrOtherTerms
 	}
 	return nil
+}
+
+// terms says whether an account can be opened with the cash and the fee.
+func terms(cash, fee kernel.Money) bool {
+	return !cash.Currency().IsZero() && fee.Currency().Equal(cash.Currency()) && cash.Sign() >= 0 && fee.Sign() >= 0 &&
+		fit(maxTraded, cash.Amount(), fee.Amount())
 }
 
 // Place places the order, which may fill at once at today's price (app.Broker).
@@ -114,9 +142,14 @@ func (b *Broker) Direct(
 	return b.place(ctx, &app.PlaceOrder{Account: account, Instrument: in, Side: side, Quantity: qty, Limit: limit})
 }
 
-// Cancel cancels every open order under the reference (app.Broker).
+// Cancel cancels every open order under the reference (app.Broker). It does so even
+// while the prices can't be read, so that a kill never waits for them: the days since
+// the last call are then left to the next one, for the orders that are still open.
 func (b *Broker) Cancel(ctx context.Context, account ledger.AccountID, ref execution.ClientRef) error {
-	return b.change(ctx, account, func(s *State, at time.Time) error {
+	return b.lock(ctx, account, func(s *State, at time.Time, today kernel.Date) error {
+		if b.pass(ctx, s, at, today) != nil {
+			s.Clock = at.UTC()
+		}
 		if ref != "" {
 			s.Cancel(ref, at)
 		}
@@ -211,11 +244,7 @@ func (b *Broker) place(ctx context.Context, o *app.PlaceOrder) (execution.Broker
 		id      execution.BrokerOrderID
 		refused error
 	)
-	err := b.change(ctx, o.Account, func(s *State, at time.Time) error {
-		today, err := dayOf(at)
-		if err != nil {
-			return err
-		}
+	err := b.change(ctx, o.Account, func(s *State, at time.Time, today kernel.Date) error {
 		lately, err := b.closes(ctx, o.Instrument, today.AddDays(-lookback), today)
 		if err != nil {
 			return err
@@ -239,29 +268,49 @@ func (s *State) takeAt(o *app.PlaceOrder, at time.Time, today kernel.Date, latel
 		return s.refuse(o, at, ErrUnknownInstrument)
 	}
 	if last := len(lately) - 1; lately[last].Day.Equal(today) {
-		return s.Take(o, at, lately[last:])
+		return s.Take(o, at, today, lately[last:])
 	}
-	return s.Take(o, at, nil)
+	return s.Take(o, at, today, nil)
 }
 
 // settled returns the account once the days up to now have passed.
 func (b *Broker) settled(ctx context.Context, account ledger.AccountID) (*State, error) {
 	var out *State
-	err := b.change(ctx, account, func(s *State, _ time.Time) error {
+	err := b.change(ctx, account, func(s *State, _ time.Time, _ kernel.Date) error {
 		out = s.Clone()
 		return nil
 	})
 	return out, err
 }
 
-// change passes the days up to now, and has do change the account at that time.
-func (b *Broker) change(ctx context.Context, account ledger.AccountID, do func(s *State, at time.Time) error) error {
-	err := b.store.Change(ctx, account, func(s *State) error {
-		at, err := b.pass(ctx, s)
-		if err != nil {
+// change passes the days up to now, and has do change the account at that time, on the
+// day today.
+func (b *Broker) change(ctx context.Context, account ledger.AccountID, do func(s *State, at time.Time, today kernel.Date) error) error {
+	return b.lock(ctx, account, func(s *State, at time.Time, today kernel.Date) error {
+		if err := b.pass(ctx, s, at, today); err != nil {
 			return err
 		}
-		return do(s, at)
+		return do(s, at, today)
+	})
+}
+
+// lock has do change the account now, or at the account's own latest time if that is
+// later, on the day today.
+func (b *Broker) lock(ctx context.Context, account ledger.AccountID, do func(s *State, at time.Time, today kernel.Date) error) error {
+	now, err := b.clock(ctx)
+	if err != nil {
+		return err
+	}
+	err = b.store.Change(ctx, account, func(s *State) error {
+		at := now
+		if at.Before(s.Clock) {
+			at = s.Clock.In(at.Location())
+		}
+		today, dayErr := dayOf(at)
+		if dayErr != nil {
+			return dayErr
+		}
+		return do(s, at, today)
 	})
 	if err != nil {
 		return fmt.Errorf("the simulated broker: %w", err)
@@ -269,32 +318,34 @@ func (b *Broker) change(ctx context.Context, account ledger.AccountID, do func(s
 	return nil
 }
 
-// pass brings the account to now, or to its own latest time if that is later, and
-// returns which.
-func (b *Broker) pass(ctx context.Context, s *State) (time.Time, error) {
-	at := b.now().Truncate(time.Microsecond) // what PostgreSQL keeps of a time
-	if at.Before(s.Clock) {
-		at = s.Clock.In(at.Location())
-	}
-	today, err := dayOf(at)
+// clock returns the time, as exactly as PostgreSQL keeps one.
+func (b *Broker) clock(ctx context.Context) (time.Time, error) {
+	at, err := b.now(ctx)
 	if err != nil {
-		return time.Time{}, err
+		return time.Time{}, fmt.Errorf("the simulated broker's clock: %w", err)
 	}
+	return at.Truncate(time.Microsecond), nil
+}
+
+// pass brings the account to the time at on the day today, or leaves it as it is when
+// the prices since the last time can't be read.
+func (b *Broker) pass(ctx context.Context, s *State, at time.Time, today kernel.Date) error {
 	closes := map[ledger.Instrument][]Close{}
 	for i := range s.Working {
 		in := s.Working[i].Instrument
 		if _, read := closes[in]; read {
 			continue
 		}
+		var err error
 		if closes[in], err = b.closes(ctx, in, s.Through.AddDays(1), today); err != nil {
-			return time.Time{}, err
+			return err
 		}
 		if len(closes[in]) > 0 && !closes[in][0].Price.Currency().Equal(s.Cash.Currency()) {
-			return time.Time{}, ErrBadClose
+			return ErrBadClose
 		}
 	}
 	s.Pass(at, today, closes)
-	return at, nil
+	return nil
 }
 
 // closes returns the instrument's closes from first to last, none if first is after

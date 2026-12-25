@@ -470,14 +470,19 @@ type AuditBacklog interface {
 	// StuckEntries returns how many audit entries are waiting in the outbox
 	// after failing several attempts to enter the log, which the queue keeps
 	// retrying: none while the log keeps up.
-	StuckEntries(ctx context.Context) (int, error)
+	StuckEntries(ctx context.Context) (StuckEntries, error)
 }
+
+// StuckEntries are the audit entries that wait for too long: how many, and how many of them
+// the log refuses for what they say, which no retry changes by itself.
+type StuckEntries struct{ Waiting, Refused int }
 
 // AuditLogBehind is the check of the audit outbox (D-211, D-196): while any
 // audit entry has failed enough attempts to be written to the log, the log is
 // behind, a condition whose subject is AuditLogSubject and whose detail says
-// how many changes wait and that nothing is lost. The detail changes with the
-// count, so the owner sees it grow or shrink; the item clears when none is
+// how many changes wait and that nothing is lost, and tells an outage from
+// entries the log refuses. The detail changes with the
+// counts, so the owner sees it grow or shrink; the item clears when none is
 // stuck.
 func AuditLogBehind(b AuditBacklog) Check {
 	return Check{Kind: attention.KindAuditLogBehind, Find: func(ctx context.Context) ([]attention.Condition, error) {
@@ -485,19 +490,28 @@ func AuditLogBehind(b AuditBacklog) Check {
 		if err != nil {
 			return nil, fmt.Errorf("counting the audit entries that wait: %w", err)
 		}
-		if n <= 0 {
+		if n.Waiting <= 0 {
 			return nil, nil
 		}
 		return []attention.Condition{{Kind: attention.KindAuditLogBehind, Subject: AuditLogSubject, Detail: auditLogBehindDetail(n)}}, nil
 	}}
 }
 
-// auditLogBehindDetail words n stuck entries for the item and for the banner
+// auditLogBehindDetail words the stuck entries n for the item and for the banner
 // on the audit log page: how many changes wait, that OpenFief keeps retrying,
-// and where to look.
-func auditLogBehindDetail(n int) string {
-	if n == 1 {
-		return "1 change is waiting to enter the audit log; OpenFief keeps retrying. Check the database's health."
+// and where to look. What to look at differs: the database for an outage, and
+// the core's log for the refused ones, which are a fault in OpenFief.
+func auditLogBehindDetail(n StuckEntries) string {
+	waiting := strconv.Itoa(n.Waiting) + " changes are"
+	if n.Waiting == 1 {
+		waiting = "1 change is"
 	}
-	return strconv.Itoa(n) + " changes are waiting to enter the audit log; OpenFief keeps retrying. Check the database's health."
+	waiting += " waiting to enter the audit log; OpenFief keeps retrying."
+	if n.Refused < n.Waiting {
+		waiting += " Check the database's health."
+	}
+	if n.Refused == 0 {
+		return waiting
+	}
+	return waiting + " The audit log refuses " + strconv.Itoa(n.Refused) + " for what the entry says. That is a fault in OpenFief, not an outage, and it won't pass by itself: report the reason in the core's log."
 }

@@ -1084,20 +1084,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3195e3c043c
-  - type: implements
-    from: SYM-m1-fiefs-app-ports-scope
-    to: REQ-execution-stop-releases-intents
-    created_at: 2026-12-23T11:27:26.541Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0e983d17e880
-  - type: covered_by
-    from: SYM-m1-fiefs-app-ports-scope
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:27:26.562Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6dc4cd691a30
   - type: specified_by
     from: REQ-decision-d238-1-lease-not-below-usage
     to: SCEN-fiefs-lease-within-limit
@@ -1189,6 +1175,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-faa02328f886
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-run
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:54:22.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b21a5bf1094
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-run
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:54:22.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0157e43d1a78
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-run
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:54:22.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08a75a36915c
   - type: implements
     from: SYM-m1-execution-simbroker-postgres-migrate-migration
     to: REQ-execution-simulated-broker-stored
@@ -1301,6 +1308,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b87f75fa8640
+  - type: verified_by
+    from: SCEN-orchestration-stopping
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:17:38.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f77c166e53fb
+  - type: verified_by
+    from: SCEN-orchestration-stopping
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T21:17:38.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce833822aabc
+  - type: verified_by
+    from: SCEN-orchestration-stopping
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T21:17:38.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e03684c3f9dc
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testwakebetweenakillanditsevent
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:35:58.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f5ec704b651
   - type: covered_by
     from: SYM-approval-views-ui-fiefapprovals-amountwords
     to: TEST-ui-fief-approvals
@@ -1329,3 +1364,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9bfa31a6d902
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-teststoppedauditlogstopsnewordersalone
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:25:06.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e88823797e87
+  - type: specified_by
+    from: REQ-identity-audit-refused-entry-logged
+    to: SCEN-identity-audit-refused-entry-logged
+    created_at: 2026-12-25T17:00:37.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-050c56925d29
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-drawdown-unjudged
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T13:16:34.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7685cf815cc7
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-drawdown-unjudged
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T13:16:34.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5be8a598bf46
+  - type: verified_by
+    from: SCEN-identity-schema-restored
+    to: TEST-identity-schema-restored
+    created_at: 2026-12-25T02:53:21.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-181cc73c57d1
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-authorization-followtables
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T02:54:25.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59509bde24ab
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-authorization-followtables
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T02:54:25.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15d208a68888

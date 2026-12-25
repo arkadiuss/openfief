@@ -1574,6 +1574,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-083f60be8a2c
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-testregisterneedseverything
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:12:38.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-247a356474b7
   - type: covered_by
     from: SYM-gateway-execution-app-gatewaystore-outsidefill-whole
     to: TEST-core-kept-fill-answers
@@ -1616,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-926c3d27b0bc
+  - type: specified_by
+    from: REQ-identity-placements-at-once
+    to: SCEN-identity-placements-at-once
+    created_at: 2026-12-25T02:53:15.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7c58dd4d6a0
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testmanycorescheckafiefatonce
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:04:53.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-289f853b9f7f

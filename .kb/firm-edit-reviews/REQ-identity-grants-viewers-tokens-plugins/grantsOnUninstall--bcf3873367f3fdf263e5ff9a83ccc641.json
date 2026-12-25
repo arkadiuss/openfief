@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-viewers-tokens-plugins",
+  "sourceFile": "cmd/core/grants.go",
+  "symbol": "grantsOnUninstall",
+  "verdict": "keeps",
+  "note": "A plugin's grants still end with it. Only a comment and the log's text changed. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
+  "codeHash": "sha256:432cbc82bc523dd020401785632ffa0ea22dc82785d20c02f8963b5605ef7ce9",
+  "startLine": 210,
+  "endLine": 228,
+  "recordedAt": "2026-12-25T04:44:34.818Z"
+}

@@ -1378,6 +1378,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1077e1da912
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-tradingcalendar
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:53:11.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-691dd1e5ebef
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-tradingcalendar
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:53:11.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ed51e68937e
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-consider-insertopts
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:01:56.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-353dc1546a8f
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-consider-insertopts
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:01:56.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9fdef7c38fa
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-consider-insertopts
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:01:56.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14e07e2f778b
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-promise
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:05:38.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faa9cdded5fd
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-promise
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:05:38.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfa633c5c3dd
   - type: covered_by
     from: SYM-gateway-execution-unbooked-maybetraded
     to: TEST-execution-compare-account
@@ -1392,3 +1441,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d8b2df504f6
+  - type: verified_by
+    from: SCEN-core-trading-audit-foreign-ids
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:06.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08e0724488d8
+  - type: verified_by
+    from: SCEN-core-trading-audit-foreign-ids
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:17:06.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2138b8c9be5
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:19:54.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a6cbb9eea75
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:19:54.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41a47c1b2a95
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-finding-explained
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-25T07:40:11.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a06da88c4166
+  - type: implements
+    from: SYM-gateway-execution-reconcile-finding-explained
+    to: REQ-execution-masked-shortage-lasts
+    created_at: 2026-12-25T07:40:11.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f157a4996943
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-refusalcase
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:28:58.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4333ef6ea1b7
+  - type: implements
+    from: SYM-views-pb-sync-status-get-brought-no-prices
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:39:24.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69a9841dc42c
+  - type: covered_by
+    from: SYM-views-pb-sync-status-get-brought-no-prices
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:39:24.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb046391210f
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:35:44.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6afbc71f4498
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:35:44.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dd67c1caa84
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:35:44.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce30e4a79bd8

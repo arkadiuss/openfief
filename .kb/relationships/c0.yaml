@@ -1358,6 +1358,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7742df0d5cd9
   - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-testtradingentrynameswhoandwhat
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:23:55.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ced9531e75be
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-addintent
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:39:51.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-855eb954fdd3
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-everyone-checkowner
     to: TEST-core-fief-pages
     created_at: 2026-12-24T20:23:31.223Z
@@ -1413,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70e415460f99
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-proto-message
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:34:36.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d0c5054b5e7
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-proto-message
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:34:36.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa081c8ab679

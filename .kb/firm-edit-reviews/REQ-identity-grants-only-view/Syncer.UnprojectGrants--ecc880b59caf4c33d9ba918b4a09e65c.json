@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-only-view",
+  "sourceFile": "internal/identity/spicedb/syncer.go",
+  "symbol": "Syncer.UnprojectGrants",
+  "verdict": "keeps",
+  "note": "It only removes relations. The same relationships are written and removed; only a wait for another write now ends with the caller's context. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:9e532dbb0203673802a32b633814959a61a256ecd1fe445e010aa090d4dccb12",
+  "codeHash": "sha256:7e437fa7b6185009ed88965897189ac24e695ffa8b9ce269bf46163eeac2ed65",
+  "startLine": 270,
+  "endLine": 283,
+  "recordedAt": "2026-12-25T04:44:34.818Z"
+}

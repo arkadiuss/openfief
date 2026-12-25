@@ -232,7 +232,20 @@ type authorization struct {
 	start *startState
 }
 
-// startState is how far the start's reconcile of SpiceDB has got.
+// fellBehind marks that a change may not have reached SpiceDB, for the sweep and the
+// reconcile that follow (repair). It never blocks.
+func (az authorization) fellBehind() {
+	if az.start == nil {
+		return
+	}
+	select {
+	case az.start.behind <- struct{}{}:
+	default: // marked already, or nobody follows
+	}
+}
+
+// startState is how far the start's reconcile of SpiceDB has got, and whether another
+// has to follow.
 type startState struct {
 	// done is set once SpiceDB has answered and holds the schema and the
 	// relationships the core owns: the start's reconcile succeeded. It is
@@ -246,6 +259,9 @@ type startState struct {
 	// not answering (spicedbWaitReason); nil reports no reason. Set before
 	// the start's reconcile runs.
 	diagnose func(ctx context.Context, err error) string
+	// behind holds one mark while something may not have reached SpiceDB
+	// (fellBehind); nil, which takes none, in a command, where nobody follows.
+	behind chan struct{}
 }
 
 // waiting says what the core still waits for before it is ready, or "" when
@@ -282,8 +298,8 @@ func (az authorization) noteFailure(ctx context.Context, err error) string {
 // is there.
 type accessSyncer interface {
 	identityapp.GrantProjector
-	AccountPlaced(ctx context.Context, account, sleeve string) error
-	AccountUnplaced(ctx context.Context, account string) error
+	AccountPlaced(ctx context.Context, account string, sleeve func(context.Context) (string, error)) error
+	AccountUnplaced(ctx context.Context, account string, sleeve func(context.Context) (string, error)) error
 	Reconcile(ctx context.Context, load func(context.Context) (spicedb.Desired, error)) error
 }
 
@@ -329,6 +345,7 @@ func serveAuthorization(ctx context.Context, cfg *authzConfig, log *slog.Logger)
 	if err != nil {
 		return authorization{}, err
 	}
+	az.start.behind = make(chan struct{}, 1)
 	return m.watch(az), nil
 }
 
@@ -366,9 +383,20 @@ func dialSpiceDB(cfg *authzConfig) (spicedbConn, error) {
 	}, nil
 }
 
+// placementTimeout is how long SpiceDB is told of one placement, also when the caller
+// has gone: a write that is not followed by a second look could leave an older sleeve.
+const placementTimeout = 10 * time.Second
+
 // placementSync is portfolioapp.PlacementObserver over the syncer: it
 // translates the registry's IDs into the syncer's.
-type placementSync struct{ syncer accessSyncer }
+type placementSync struct {
+	syncer accessSyncer
+	// sleeves reads the sleeve of every account in one: what a placement says is
+	// what is stored when SpiceDB is written, not when it was made.
+	sleeves func(context.Context) (map[ledger.AccountID]portfolio.SleeveID, error)
+	// behind is told when SpiceDB could not be, so that a reconcile follows.
+	behind func()
+}
 
 var _ portfolioapp.PlacementObserver = placementSync{}
 
@@ -376,9 +404,12 @@ var _ portfolioapp.PlacementObserver = placementSync{}
 // committed (afterChange): SpiceDB is never called inside a change's
 // transaction. A failure is the observer's to repair, as the registry's
 // ErrPlacementNotObserved says.
-func (p placementSync) AccountPlaced(ctx context.Context, account ledger.AccountID, sleeve portfolio.SleeveID) error {
+func (p placementSync) AccountPlaced(ctx context.Context, account ledger.AccountID, _ portfolio.SleeveID) error {
 	return afterChange(ctx, func(ctx context.Context) error {
-		if err := p.syncer.AccountPlaced(ctx, string(account), string(sleeve)); err != nil {
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), placementTimeout)
+		defer cancel()
+		if err := p.syncer.AccountPlaced(ctx, string(account), p.sleeveOf(account)); err != nil {
+			p.behind()
 			return fmt.Errorf("%w: passing on a placement: %w", portfolioapp.ErrPlacementNotObserved, err)
 		}
 		return nil
@@ -389,7 +420,10 @@ func (p placementSync) AccountPlaced(ctx context.Context, account ledger.Account
 // committed.
 func (p placementSync) AccountRemoved(ctx context.Context, account ledger.AccountID) error {
 	return afterChange(ctx, func(ctx context.Context) error {
-		if err := p.syncer.AccountUnplaced(ctx, string(account)); err != nil {
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), placementTimeout)
+		defer cancel()
+		if err := p.syncer.AccountUnplaced(ctx, string(account), p.sleeveOf(account)); err != nil {
+			p.behind()
 			return fmt.Errorf("%w: passing on a removal: %w", portfolioapp.ErrPlacementNotObserved, err)
 		}
 		return nil
@@ -400,13 +434,25 @@ func (p placementSync) AccountRemoved(ctx context.Context, account ledger.Accoun
 // has a relationship to it, and its grants are the grants' to end.
 func (placementSync) SleeveRemoved(context.Context, portfolio.SleeveID) error { return nil }
 
+// sleeveOf returns what reads the sleeve account is in now, "" for none.
+func (p placementSync) sleeveOf(account ledger.AccountID) func(context.Context) (string, error) {
+	return func(ctx context.Context) (string, error) {
+		in, err := p.sleeves(ctx)
+		if err != nil {
+			return "", fmt.Errorf("reading the sleeves: %w", err)
+		}
+		return string(in[account]), nil
+	}
+}
+
 // registryOptions returns the options of the registry az needs: with
-// SpiceDB, the placement observer.
-func (az authorization) registryOptions() []portfolioapp.RegistryOption {
+// SpiceDB, the placement observer, which reads the accounts' sleeves with
+// sleeves.
+func (az authorization) registryOptions(sleeves func(context.Context) (map[ledger.AccountID]portfolio.SleeveID, error)) []portfolioapp.RegistryOption {
 	if az.syncer == nil {
 		return nil
 	}
-	return []portfolioapp.RegistryOption{portfolioapp.WithPlacementObserver(placementSync{az.syncer})}
+	return []portfolioapp.RegistryOption{portfolioapp.WithPlacementObserver(placementSync{syncer: az.syncer, sleeves: sleeves, behind: az.fellBehind})}
 }
 
 // startReconcile starts the reconcile of SpiceDB with what load says the core
@@ -423,12 +469,22 @@ func (az authorization) startReconcile(ctx context.Context, load func(context.Co
 			}
 		}()
 	}
-	return func(ctx context.Context) error {
-		if err := az.syncer.Reconcile(ctx, load); err != nil {
-			return fmt.Errorf("reconciling: %w", err)
-		}
-		return nil
+	return func(ctx context.Context) error { return reconcileOnce(ctx, az.syncer, load) }
+}
+
+// reconcileTimeout is how long one reconcile of SpiceDB, or one sweep before it, may take.
+// A reconcile keeps every other write to SpiceDB waiting, a revocation's too, so one that
+// reads a table that is locked, or a database that vanished, must end.
+const reconcileTimeout = time.Minute
+
+// reconcileOnce reconciles SpiceDB with what load says, within reconcileTimeout.
+func reconcileOnce(ctx context.Context, syncer accessSyncer, load func(context.Context) (spicedb.Desired, error)) error {
+	ctx, cancel := context.WithTimeout(ctx, reconcileTimeout)
+	defer cancel()
+	if err := syncer.Reconcile(ctx, load); err != nil {
+		return fmt.Errorf("reconciling: %w", err)
 	}
+	return nil
 }
 
 // markStarted records that the start's reconcile succeeded.
@@ -484,7 +540,7 @@ func reconcileAccess(ctx context.Context, syncer accessSyncer, load func(context
 	if failed == nil {
 		failed = func(context.Context, error) string { return "" }
 	}
-	err := syncer.Reconcile(ctx, load)
+	err := reconcileOnce(ctx, syncer, load)
 	if err == nil {
 		done()
 		log.Info("authorization reconciled with SpiceDB")
@@ -501,7 +557,7 @@ func reconcileAccess(ctx context.Context, syncer accessSyncer, load func(context
 				return
 			case <-t.C:
 			}
-			if err := syncer.Reconcile(ctx, load); err != nil {
+			if err := reconcileOnce(ctx, syncer, load); err != nil {
 				log.Warn("SpiceDB is not reconciled yet; every authorization check is refused and the core is not ready until it is, retrying",
 					"reason", failed(ctx, err), "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, spicedb.ErrInvalidID))
 				continue

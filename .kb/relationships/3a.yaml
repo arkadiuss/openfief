@@ -1036,6 +1036,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-16a1d2c97989
   - type: covered_by
+    from: SYM-gateway-fiefs-postgres-store-store-names
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:18:31.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad7fc3409615
+  - type: covered_by
+    from: SYM-gateway-fiefs-postgres-store-store-names
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:18:31.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce89fc9423cd
+  - type: implements
+    from: SYM-gateway-fiefs-postgres-store-store-names
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:18:31.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d72228688682
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-testeverytradingeventhasitsentry
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:23:46.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63f910e0b71a
+  - type: covered_by
     from: SYM-demo-seed-top-up
     to: TEST-demo-seed-top-up
     created_at: 2026-12-24T14:23:09.304Z
@@ -1119,3 +1147,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-421aaea1714f
+  - type: implements
+    from: SYM-attention-group-of
+    to: REQ-attention-agent-trading-groups
+    created_at: 2026-12-25T11:21:58.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee046dc25bad
+  - type: covered_by
+    from: SYM-attention-group-of
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-25T11:21:59.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e185aa532b9

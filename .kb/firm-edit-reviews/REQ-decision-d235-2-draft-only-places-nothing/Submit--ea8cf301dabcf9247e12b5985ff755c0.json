@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d235-2-draft-only-places-nothing",
+  "sourceFile": "internal/execution/intent.go",
+  "symbol": "Submit",
+  "verdict": "keeps",
+  "note": "An intent whose ID or symbol isn't short plain text is refused first, before anything is stored; the check of the fief's state and mode after it is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:728a1d1f35a9cd3788288589a6e518d8c06b89856725685868bad2e5681c12d4",
+  "codeHash": "sha256:6668b447bba94d2a7b55581f2b3d728758869084e4571edaa6e49f983f203830",
+  "startLine": 170,
+  "endLine": 189,
+  "recordedAt": "2026-12-25T12:55:20.432Z"
+}

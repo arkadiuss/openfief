@@ -196,7 +196,7 @@ func TestSaleWaitsForItsAccount(t *testing.T) {
 			back := f.loseAccount()
 			f.wantUntried(t, sale)
 			if cancel {
-				noErr(t, "cancelling the sale", f.gateway.CancelSale(t.Context(), openSaleOf("fief-1", sale)))
+				noErr(t, "cancelling the sale", f.gateway.CancelSale(t.Context(), openSaleOf("fief-1", sale), ownerSessionID))
 				f.want(t, string(sale), "released cancelled 0")
 			}
 			back()

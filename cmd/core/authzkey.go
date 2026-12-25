@@ -176,7 +176,7 @@ type gatedSyncer struct{ g *keyGate }
 
 var _ accessSyncer = gatedSyncer{}
 
-func (s gatedSyncer) AccountPlaced(ctx context.Context, account, sleeve string) error {
+func (s gatedSyncer) AccountPlaced(ctx context.Context, account string, sleeve func(context.Context) (string, error)) error {
 	sy, err := s.syncer()
 	if err != nil {
 		return err
@@ -187,12 +187,12 @@ func (s gatedSyncer) AccountPlaced(ctx context.Context, account, sleeve string) 
 	return nil
 }
 
-func (s gatedSyncer) AccountUnplaced(ctx context.Context, account string) error {
+func (s gatedSyncer) AccountUnplaced(ctx context.Context, account string, sleeve func(context.Context) (string, error)) error {
 	sy, err := s.syncer()
 	if err != nil {
 		return err
 	}
-	if err := sy.AccountUnplaced(ctx, account); err != nil {
+	if err := sy.AccountUnplaced(ctx, account, sleeve); err != nil {
 		return fmt.Errorf("SpiceDB's syncer: %w", err)
 	}
 	return nil

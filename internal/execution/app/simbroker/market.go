@@ -15,7 +15,7 @@ import (
 )
 
 // ErrBadClose reports a price source whose closes are out of order, outside the
-// days asked for, not positive or not in the account's currency.
+// days asked for, not positive, too long or not in the account's currency.
 var ErrBadClose = errors.New("the price source gave a close that can't be used")
 
 // Close is an instrument's one price of a trading day.
@@ -36,8 +36,19 @@ func FirstReached(side execution.Side, limit kernel.Money, closes []Close) (Clos
 	return Close{}, false
 }
 
+// How long the text of a number may be.
+const (
+	// maxReported is what the gateway reads: half of what the kernel does, with room
+	// for a sum.
+	maxReported = kernel.MaxDecimalBytes / 2
+	// maxTraded is for each number of an order, a close and the account's terms. A
+	// trade multiplies two of them, so what the cash comes to is still reported.
+	maxTraded = maxReported / 4
+)
+
 // State is an account at the broker, and what one call changed of it. Every working
-// order was tried on each day up to Through.
+// order was tried on each day up to Through on which it was there: such a day is over,
+// or the order's instrument has its price.
 type State struct {
 	Book
 
@@ -73,7 +84,8 @@ func (s *State) Clone() *State {
 // Pass brings the account to the day today, at the time at: it fills every working
 // order that a day since the last one reached, in the order of the days and, on one
 // day, as the orders were placed. closes are the prices of the working orders'
-// instruments on those days, each in date order.
+// instruments on those days, each in date order. No order fills on a day before the
+// one it was placed on, and today is tried again until each instrument has its price.
 func (s *State) Pass(at time.Time, today kernel.Date, closes map[ledger.Instrument][]Close) {
 	type due struct {
 		order Order
@@ -82,7 +94,7 @@ func (s *State) Pass(at time.Time, today kernel.Date, closes map[ledger.Instrume
 	var fills []due
 	for i := range s.Working {
 		o := s.Working[i]
-		if c, ok := FirstReached(o.Side, o.Limit, closes[o.Instrument]); ok {
+		if c, ok := FirstReached(o.Side, o.Limit, sincePlaced(&o, closes[o.Instrument], at.Location())); ok {
 			fills = append(fills, due{order: o, close: c})
 		}
 	}
@@ -91,14 +103,35 @@ func (s *State) Pass(at time.Time, today kernel.Date, closes map[ledger.Instrume
 		s.fill(&fills[i].order, fills[i].close, at.Location())
 	}
 	s.Clock = at.UTC()
-	if today.After(s.Through) {
-		s.Through = today
+	tried := today
+	for i := range s.Working {
+		if c := closes[s.Working[i].Instrument]; len(c) == 0 || !c[len(c)-1].Day.Equal(today) {
+			tried = today.AddDays(-1)
+		}
+	}
+	if tried.After(s.Through) {
+		s.Through = tried
 	}
 }
 
-// Take takes the order at the time at, on a day whose prices are closes, none or
-// one, or says why it is refused. An order that today's price reaches fills at once.
-func (s *State) Take(o *app.PlaceOrder, at time.Time, closes []Close) (execution.BrokerOrderID, error) {
+// sincePlaced returns the closes from the day on, in loc, that the order was placed on.
+func sincePlaced(o *Order, closes []Close, loc *time.Location) []Close {
+	first := slices.IndexFunc(closes, func(c Close) bool { return startOf(c.Day.AddDays(1), loc).After(o.Placed) })
+	if first < 0 {
+		return nil
+	}
+	return closes[first:]
+}
+
+// startOf returns when the day begins in loc.
+func startOf(d kernel.Date, loc *time.Location) time.Time {
+	return time.Date(d.Year(), d.Month(), d.Day(), 0, 0, 0, 0, loc)
+}
+
+// Take takes the order at the time at, on the day today, whose prices are closes,
+// none or one, or says why it is refused. An order that today's price reaches fills at
+// once, and one that comes before the price waits for it.
+func (s *State) Take(o *app.PlaceOrder, at time.Time, today kernel.Date, closes []Close) (execution.BrokerOrderID, error) {
 	if err := s.refusal(o); err != nil {
 		return s.refuse(o, at, err)
 	}
@@ -112,6 +145,9 @@ func (s *State) Take(o *app.PlaceOrder, at time.Time, closes []Close) (execution
 	s.report(app.EventAccepted, &taken, at)
 	if c, ok := FirstReached(taken.Side, taken.Limit, closes); ok {
 		s.fill(&taken, c, at.Location())
+	}
+	if yesterday := today.AddDays(-1); len(closes) == 0 && s.Through.After(yesterday) {
+		s.Through = yesterday
 	}
 	return taken.ID, nil
 }
@@ -131,10 +167,10 @@ func (s *State) Cancel(ref execution.ClientRef, at time.Time) {
 	}
 }
 
-// refuse reports that the order is refused, unless its numbers can't be stored, and
-// returns why.
+// refuse reports that the order is refused, unless the gateway couldn't read its
+// numbers, and returns why.
 func (s *State) refuse(o *app.PlaceOrder, at time.Time, why error) (execution.BrokerOrderID, error) {
-	if o.Ref != "" && readable(o.Quantity.Decimal(), o.Limit.Amount()) {
+	if o.Ref != "" && fit(maxReported, o.Quantity.Decimal(), o.Limit.Amount()) {
 		s.News = append(s.News, app.BrokerEvent{Kind: app.EventRejected, Ref: o.Ref, Quantity: o.Quantity, Limit: o.Limit, At: at.UTC()})
 	}
 	return "", why
@@ -145,27 +181,21 @@ func (s *State) refusal(o *app.PlaceOrder) error {
 	if err := s.Check(o.Instrument, o.Side, o.Quantity, o.Limit); err != nil {
 		return err
 	}
-	if !readable(o.Quantity.Decimal(), o.Limit.Amount(), s.Cash.Amount().Add(o.Limit.Mul(o.Quantity.Decimal()).Amount())) {
+	if !fit(maxTraded, o.Quantity.Decimal(), o.Limit.Amount()) {
 		return ErrInvalidOrder
 	}
 	return nil
 }
 
-// readable says whether the numbers can be read back once they are stored
-// (kernel.ParseDecimal).
-func readable(numbers ...kernel.Decimal) bool {
-	for _, d := range numbers {
-		if _, err := kernel.ParseDecimal(d.String()); err != nil {
-			return false
-		}
-	}
-	return true
+// fit says whether the text of each number is at most limit bytes long.
+func fit(limit int, numbers ...kernel.Decimal) bool {
+	return !slices.ContainsFunc(numbers, func(d kernel.Decimal) bool { return len(d.String()) > limit })
 }
 
 // fill fills the whole working order at the day's price. The fill is dated at the
 // start of the day in loc, or when the order was placed if that was later.
 func (s *State) fill(o *Order, c Close, loc *time.Location) {
-	at := time.Date(c.Day.Year(), c.Day.Month(), c.Day.Day(), 0, 0, 0, 0, loc)
+	at := startOf(c.Day, loc)
 	if o.Placed.After(at) {
 		at = o.Placed
 	}
@@ -194,10 +224,10 @@ func (s *State) report(kind app.BrokerEventKind, o *Order, at time.Time) *app.Br
 }
 
 // checkCloses says whether the closes are in date order, from first to last,
-// positive and in one currency.
+// positive, not too long and in one currency.
 func checkCloses(closes []Close, first, last kernel.Date) error {
 	for _, c := range closes {
-		if c.Day.Before(first) || c.Day.After(last) || c.Price.Sign() <= 0 || !c.Price.Currency().Equal(closes[0].Price.Currency()) {
+		if c.Day.Before(first) || c.Day.After(last) || c.Price.Sign() <= 0 || !fit(maxTraded, c.Price.Amount()) || !c.Price.Currency().Equal(closes[0].Price.Currency()) {
 			return ErrBadClose
 		}
 		first = c.Day.AddDays(1)

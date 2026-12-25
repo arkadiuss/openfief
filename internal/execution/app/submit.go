@@ -29,8 +29,9 @@ const maxDigits = 40
 type Submission struct {
 	Request execution.Request
 	MaxFee  kernel.Money
-	// ExpiresAt is when the intent is too late to be routed, zero for the expiry of the
-	// fief's rule set, which it never outlives.
+	// ExpiresAt is when the intent is too late to be routed, or to be sent once it is, zero
+	// for never. The expiry of the fief's scope is a rule's (execution.RuleScopeExpiry), which
+	// is checked when the intent is sent and when it is routed, and not after that.
 	ExpiresAt time.Time
 }
 
@@ -49,7 +50,8 @@ type Submission struct {
 //
 // An intent that can't be judged is an error and leaves nothing but the attempt, which
 // the rate limit counts from then on, unless the rules can't be read: one that is
-// malformed or whose ID is taken, one of a fief that isn't active or is in
+// malformed or whose ID is taken, one for an instrument by a symbol that the market data
+// doesn't have (execution.Request.CheckInstrument), one of a fief that isn't active or is in
 // draft_only mode, or one whose rules, market data or fees can't be read, or whose
 // account wasn't reconciled lately, or while the audit log can take no entry, with
 // ErrUnavailable (D-248), as is one whose rules changed or whose market data grew old
@@ -81,6 +83,9 @@ func (l *BudgetLedger) submit(ctx context.Context, j *judge) (execution.Intent, 
 	}
 	var out execution.Intent
 	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		if bad := l.holdAttempt(ctx, j); bad != nil {
+			return bad
+		}
 		kills, bad := l.fiefs.KillsOver(ctx, j.submission.Request.Fief)
 		if bad != nil {
 			return fmt.Errorf("reading the kills: %w", bad)
@@ -105,11 +110,24 @@ func (l *BudgetLedger) submit(ctx context.Context, j *judge) (execution.Intent, 
 	return out, err //nolint:wrapcheck // Submit wraps it
 }
 
+// holdAttempt keeps j's attempt, if it is over the limit, from being given back before the
+// transaction that ctx carries has ended.
+func (l *BudgetLedger) holdAttempt(ctx context.Context, j *judge) error {
+	if !j.over {
+		return nil
+	}
+	if err := l.store.Hold(ctx, j.attempt); err != nil {
+		return fmt.Errorf("%w: holding the attempt: %w", ErrUnavailable, err)
+	}
+	return nil
+}
+
 // giveBackWithin is how long an attempt's place may take to be given back.
 const giveBackWithin = 5 * time.Second
 
 // giveBack gives back the place that j's attempt has among those over the limit, since no
-// intent came of it (Attempts.GiveBack), also when whoever sent it is gone.
+// intent came of it (Attempts.GiveBack), also when whoever sent it is gone. If it can't be
+// known in time whether one did, the attempt stays and counts.
 func (l *BudgetLedger) giveBack(ctx context.Context, j *judge) error {
 	if !j.over {
 		return nil
@@ -122,9 +140,13 @@ func (l *BudgetLedger) giveBack(ctx context.Context, j *judge) error {
 	return nil
 }
 
-// check refuses an intent whose numbers are too long, or whose fee is none in the
+// check refuses an intent whose ID or symbol no agent may choose
+// (execution.Request.CheckSent), whose numbers are too long, or whose fee is none in the
 // currency of its limit price.
 func (s *Submission) check() error {
+	if err := s.Request.CheckSent(); err != nil {
+		return err //nolint:wrapcheck // the caller says what failed
+	}
 	for _, d := range []kernel.Decimal{s.Request.Quantity.Decimal(), s.Request.Limit.Amount(), s.MaxFee.Amount()} {
 		if len(d.String()) > maxDigits {
 			return fmt.Errorf("%w: a number of more than %d digits", execution.ErrInvalidIntent, maxDigits)
@@ -148,9 +170,7 @@ type rulebook struct {
 	// most is how many intents the agent may send in window.
 	most   int
 	window time.Duration
-	// expires is when the rule set expires.
-	expires time.Time
-	in      ledger.Instrument
+	in     ledger.Instrument
 	// market is what the market data has, once it was asked for.
 	market Market
 	asked  bool
@@ -202,9 +222,6 @@ func (l *BudgetLedger) readRules(ctx context.Context, fief fiefs.ID, in ledger.I
 	if b.most, err = strconv.Atoi(rate[execution.ParamMaxIntents]); err != nil {
 		return nil, fmt.Errorf("%w: reading the rate limit: %w", ErrUnavailable, err)
 	}
-	if b.expires, err = time.Parse(time.RFC3339, set.Params[execution.RuleScopeExpiry][execution.ParamExpires]); err != nil {
-		return nil, fmt.Errorf("%w: reading the scope's expiry: %w", ErrUnavailable, err)
-	}
 	return b, nil
 }
 
@@ -221,13 +238,13 @@ func (l *BudgetLedger) askMarket(ctx context.Context, b *rulebook) error {
 // rulebookToRoute reads what the intent i, about to be routed, is checked with once more.
 // The market data is asked for only when the rules that need none let i through: the owner
 // may have tightened them since. Without it nothing is routed, since those rules deny i
-// again.
+// again. What a sale may sell isn't among them: i holds its units already.
 func (l *BudgetLedger) rulebookToRoute(ctx context.Context, i *execution.Intent) (*rulebook, error) {
 	b, err := l.rulebook(ctx, i.Fief, i.Instrument)
 	if err != nil {
 		return nil, err
 	}
-	first := b.policy.BeforeMarket(execution.RuleRateLimit)
+	first := b.policy.BeforeMarket(execution.RuleRateLimit, execution.RuleNoLeverage)
 	d, err := first.Evaluate(i, &execution.RuleState{Now: b.at})
 	if err != nil {
 		return nil, fmt.Errorf("evaluating the rules: %w", err)
@@ -281,6 +298,9 @@ type judge struct {
 	// that it was over the rate limit.
 	attempt int64
 	over    bool
+	// symbols are those the market data has for the instrument's ISIN, once symbolsAsked.
+	symbols      []string
+	symbolsAsked bool
 }
 
 // prepare records the attempt to send j's intent and reads what the intent is checked
@@ -309,17 +329,23 @@ func (l *BudgetLedger) prepare(ctx context.Context, j *judge) error {
 	if bad := l.record(ctx, j, b, &Attempt{Fief: i.Fief, Intent: i.ID, At: at, Most: b.most, Window: b.window}); bad != nil {
 		return bad
 	}
-	if bad := l.available(ctx, i.Fief); bad != nil {
-		return bad
-	}
 	j.rulebook = b
 	return l.consult(ctx, j, &i, &rec)
 }
 
 // record records the attempt a to send j's intent, and tells b what the agent sent before.
-// It fails with ErrRateLimited or ErrIntentExists for one too many (Attempts).
+// It fails with ErrRateLimited or ErrIntentExists for one too many (Attempts), and while the
+// gateway takes no intent of the fief (available). That is asked after the attempt is
+// recorded, which counts whatever comes of it, but before it for one over the limit.
 func (l *BudgetLedger) record(ctx context.Context, j *judge, b *rulebook, a *Attempt) error {
 	did, err := l.store.Attempt(ctx, a)
+	if errors.Is(err, ErrOverLimit) {
+		if bad := l.available(ctx, a.Fief); bad != nil {
+			return bad
+		}
+		a.Open = true
+		did, err = l.store.Attempt(ctx, a)
+	}
 	if errors.Is(err, ErrRateLimited) || errors.Is(err, ErrIntentExists) {
 		return err //nolint:wrapcheck // Submit wraps it
 	}
@@ -328,7 +354,10 @@ func (l *BudgetLedger) record(ctx context.Context, j *judge, b *rulebook, a *Att
 	}
 	j.attempt, j.over = did.Number, did.Over
 	b.activity = execution.Activity{Repeats: did.Before}
-	return nil
+	if a.Open {
+		return nil
+	}
+	return l.available(ctx, a.Fief)
 }
 
 // consult asks for the market data and the fees that the intent i is judged with, unless
@@ -338,6 +367,13 @@ func (l *BudgetLedger) consult(ctx context.Context, j *judge, i *execution.Inten
 	if err != nil || d.Outcome == execution.OutcomeDeny {
 		return err
 	}
+	if j.symbols, err = l.sources.Symbols(ctx, i.Instrument.ISIN); err != nil {
+		return fmt.Errorf("%w: reading the instrument's symbols: %w", ErrUnavailable, err)
+	}
+	j.symbolsAsked = true
+	if j.submission.Request.CheckInstrument(j.symbols, &rec.Fief) != nil {
+		return nil //nolint:nilerr // judge.rule refuses it for that
+	}
 	if bad := l.askMarket(ctx, j.rulebook); bad != nil {
 		return bad
 	}
@@ -345,6 +381,18 @@ func (l *BudgetLedger) consult(ctx context.Context, j *judge, i *execution.Inten
 		return fmt.Errorf("%w: reading the fees: %w", ErrUnavailable, err)
 	}
 	return nil
+}
+
+// nameOf returns the instrument under which the intent i is judged and kept: under its ISIN
+// in the symbol's place when the fief's allow-list doesn't have it and the fief doesn't hold
+// it. Nobody but the agent vouches for its symbol then, which the owner would read, and the
+// market data isn't asked about it: the allow-list denies a buy of it, and RuleNoLeverage a
+// sale.
+func (j *judge) nameOf(i *execution.Intent, f *fiefs.Fief) ledger.Instrument {
+	if j.policy.Lists(i.Instrument) || f.Budget.Units(i.Instrument).Sign() > 0 {
+		return i.Instrument
+	}
+	return ledger.Instrument{ISIN: i.Instrument.ISIN, Symbol: i.Instrument.ISIN.String()}
 }
 
 // beforeMarket returns what the rules that need no market data make of i.
@@ -363,15 +411,6 @@ func (s *Submission) expired(at time.Time) error {
 		return fmt.Errorf("%w: it has expired", execution.ErrInvalidIntent)
 	}
 	return nil
-}
-
-// expiresAt returns when the intent is too late to be routed, or to be sent once it is:
-// its own expiry, or the rule set's when that comes first.
-func (j *judge) expiresAt() time.Time {
-	if own := j.submission.ExpiresAt; !own.IsZero() && own.Before(j.expires) {
-		return own
-	}
-	return j.expires
 }
 
 // ruling is a judged intent, and the fief with its reservation, or as it was
@@ -450,12 +489,13 @@ func (l *BudgetLedger) insert(ctx context.Context, j *judge, r *ruling) error {
 	if err := l.stillHolds(ctx, j.rulebook, r.intent.Fief, at); err != nil {
 		return err
 	}
-	n := &NewIntent{Intent: r.intent, ExpiresAt: j.expiresAt(), MaxFee: j.submission.MaxFee}
+	n := &NewIntent{Intent: r.intent, ExpiresAt: j.submission.ExpiresAt, MaxFee: j.submission.MaxFee}
 	if err := l.store.Insert(ctx, n, r.at); err != nil {
 		return fmt.Errorf("storing the intent: %w", err)
 	}
 	e := (&Placed{Intent: r.intent}).event("")
-	e.Fief, e.At = r.intent.Fief, r.at
+	e.Fief, e.At, e.By = r.intent.Fief, r.at, fiefsapp.PartyAgent
+	judged(&e, &r.intent.Decision)
 	return l.publish(ctx, []fiefsapp.Event{e})
 }
 
@@ -491,12 +531,18 @@ func (j *judge) rule(state *execution.RuleState) (ruling, error) {
 	if err != nil {
 		return ruling{}, fmt.Errorf("the intent: %w", err)
 	}
+	i.Instrument = j.nameOf(&i, state.Fief)
 	d, err := j.beforeMarket(&i, state)
 	if err != nil {
 		return ruling{}, err
 	}
 	if d.Outcome != execution.OutcomeAllow {
 		return reject(&i, state.Fief, &d)
+	}
+	if j.symbolsAsked {
+		if err = j.submission.Request.CheckInstrument(j.symbols, state.Fief); err != nil {
+			return ruling{}, fmt.Errorf("the intent: %w", err)
+		}
 	}
 	if !j.asked {
 		// What denied it before the market was asked no longer does.

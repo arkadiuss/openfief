@@ -1378,6 +1378,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89d725e8475b
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-forget-test-wakesfixture-stored
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:14:29.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d4e58eb04db
   - type: implements
     from: SYM-m1-execution-brokertest-lossy-lossy-faultnextcancel
     to: REQ-execution-simulated-broker-connection
@@ -1406,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c760890cc86
+  - type: covered_by
+    from: SYM-gateway-execution-app-events-eventkinds
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:26:15.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49027dc28e4a
+  - type: implements
+    from: SYM-gateway-execution-app-events-eventkinds
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:26:15.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e362721d257c

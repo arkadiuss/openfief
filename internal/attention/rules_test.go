@@ -86,6 +86,41 @@ func TestObserve(t *testing.T) {
 	}
 }
 
+// TestObserveCount checks that a condition with a count opens its acknowledged
+// item again only for a larger one, wherever else the detail differs, and
+// changes an open or owner-resolved item as any other condition does.
+func TestObserveCount(t *testing.T) {
+	t.Parallel()
+	const kind = attention.KindPricesMissing
+	for _, tt := range []struct {
+		name   string
+		state  attention.State
+		reason attention.Reason
+		before string
+		count  int
+		want   attention.State
+	}{
+		{name: "acknowledged, the same count in other words", state: attention.StateAcknowledged, reason: attention.ReasonAcknowledged, before: "9 were missing", count: 9},
+		{name: "acknowledged, a smaller one", state: attention.StateAcknowledged, reason: attention.ReasonAcknowledged, before: "9 missing", count: 8},
+		{name: "acknowledged, a larger one with more digits", state: attention.StateAcknowledged, reason: attention.ReasonAcknowledged, before: "9 missing", count: 10, want: attention.StateOpen},
+		{name: "acknowledged with a detail that has no count", state: attention.StateAcknowledged, reason: attention.ReasonAcknowledged, before: "some missing", count: 1, want: attention.StateOpen},
+		{name: "open, a smaller one", state: attention.StateOpen, reason: attention.ReasonRaised, before: "9 missing", count: 8, want: attention.StateOpen},
+		{name: "resolved by the owner, a smaller one", state: attention.StateResolved, reason: attention.ReasonResolved, before: "9 missing", count: 8, want: attention.StateOpen},
+		{name: "cleared, a smaller one", state: attention.StateResolved, reason: attention.ReasonCleared, before: "9 missing", count: 8, want: attention.StateOpen},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			item := itemIn(kind, tt.state, tt.reason)
+			item.Changes[1].Detail = tt.before
+			detail := strconv.Itoa(tt.count) + " missing"
+			got, ok := attention.Observe(item, &attention.Condition{Kind: kind, Subject: "s", Detail: detail, Count: tt.count}, true, t1())
+			if ok != (tt.want != 0) || got.State != tt.want || (ok && got.Detail != detail) {
+				t.Errorf("Observe = %+v, %v; want state %v", got, ok, tt.want)
+			}
+		})
+	}
+}
+
 func TestReconcile(t *testing.T) {
 	t.Parallel()
 	const kind = attention.KindBrokerAccountUnmapped
@@ -210,6 +245,10 @@ func TestConditionValidate(t *testing.T) {
 		{name: "kind with a trailing hyphen", cond: attention.Condition{Kind: "price-", Subject: "x"}, want: attention.ErrInvalidCondition},
 		{name: "subject too long", cond: attention.Condition{Kind: "k", Subject: strings.Repeat("x", attention.MaxSubjectLen+1)}, want: attention.ErrInvalidCondition},
 		{name: "detail too long", cond: attention.Condition{Kind: "k", Subject: "x", Detail: strings.Repeat("x", attention.MaxDetailLen+1)}, want: attention.ErrInvalidCondition},
+		{name: "a count its detail starts with", cond: attention.Condition{Kind: "k", Subject: "x", Detail: "5 of them", Count: 5}},
+		{name: "a count its detail doesn't start with", cond: attention.Condition{Kind: "k", Subject: "x", Detail: "50 of them", Count: 5}, want: attention.ErrInvalidCondition},
+		{name: "a count and no detail", cond: attention.Condition{Kind: "k", Subject: "x", Count: 5}, want: attention.ErrInvalidCondition},
+		{name: "a negative count", cond: attention.Condition{Kind: "k", Subject: "x", Detail: "-5 of them", Count: -5}, want: attention.ErrInvalidCondition},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

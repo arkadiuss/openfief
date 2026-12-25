@@ -1512,6 +1512,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4b3454f27f92
   - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testkillkeepsagentsasleep
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:18:07.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e03d3c94806
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testownersetswhenanagentwakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:20:07.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ceec6a88deb8
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-blame-test-teststopthatfailskeepsitsreason
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:32:42.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a177dd7bda3e
+  - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-rig-broker
     to: TEST-execution-simulated-broker-contract
     created_at: 2026-12-24T16:58:27.940Z
@@ -1574,3 +1595,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0be324f393c
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-attempt-ends
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:38:56.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e64b0d1610f
+  - type: implements
+    from: SYM-gateway-execution-app-placing-attempt-ends
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:38:56.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6607241529da
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gateway-serve
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:27:45.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c1e1c3bf1f3
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gateway-serve
+    to: REQ-execution-settings-conflict-stops-new-orders
+    created_at: 2026-12-25T02:27:45.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dba3f5364f93
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractasweepbeforetheschemaleavesthereconcilefree
+    to: TEST-identity-sweep-without-schema
+    created_at: 2026-12-25T05:13:07.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f027419c2ce
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-notargets-targetexists
+    to: TEST-identity-sweep-without-schema
+    created_at: 2026-12-25T05:13:27.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de3e95b103f2
+  - type: executable_for
+    from: SYM-valuation-test-for-prices
+    to: TEST-valuation-revaluation
+    created_at: 2026-12-25T06:04:45.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62b98f499056
+  - type: implements
+    from: SYM-tradeatt-internal-fiefs-app-needsowner-needsowner
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:39:39.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e9e56a4193a
+  - type: covered_by
+    from: SYM-tradeatt-internal-fiefs-app-needsowner-needsowner
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:39:39.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50b9b5d831cd

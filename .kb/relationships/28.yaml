@@ -1686,3 +1686,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8f49dad7b0d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-test-ledgersources-symbols
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T17:02:49.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09f1615dffc9
+  - type: covered_by
+    from: SYM-rights-cmd-core-authz-placementsync-sleeveof
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T02:53:47.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-378816f3f0e1
+  - type: implements
+    from: SYM-rights-cmd-core-authz-placementsync-sleeveof
+    to: REQ-identity-placements-at-once
+    created_at: 2026-12-25T02:53:47.629Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dc1fcf43863
+  - type: implements
+    from: SYM-mp-answer-missingpricestitle
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T06:11:24.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-274117da021b
+  - type: covered_by
+    from: SYM-mp-answer-missingpricestitle
+    to: TEST-ui-missing-prices-notes
+    created_at: 2026-12-25T06:11:24.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cbeaeb0c36e
+  - type: executable_for
+    from: SYM-tradeatt-internal-views-app-uiv2-test-testagenttradingneedstheowneralone
+    to: TEST-views-app-uiv2
+    created_at: 2026-12-24T19:45:41.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67cd47b7817f

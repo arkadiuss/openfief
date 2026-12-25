@@ -1533,6 +1533,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ef5b1ceaa73f
   - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-auditcheck-writeentries
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:23:06.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9df30602c1e9
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-intentid-test-ledgerfixture-wantoddtext
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T13:23:56.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-411737303f1f
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefrules-test-ruledsources
     to: TEST-core-fief-rules
     created_at: 2026-12-24T15:48:34.482Z
@@ -1680,6 +1694,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-cd9be9f4d463
   - type: implements
+    from: SYM-orch-internal-orchestration-schedule-tradingsession
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:47:58.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bac3cb8791e
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-tradingsession
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:59.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3bac5a6966c
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-decide-test-testeventcheck
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T16:10:58.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3c6f8075907
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testnobodyiswokenwhileitmaynotbe
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:17:48.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5acbea3c62e4
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-wakeattention-test-testowneristoldofanagentthatfails
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:37:10.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d45a3baf0f7c
+  - type: implements
     from: SYM-m1-execution-app-simbroker-market-state-clone
     to: REQ-execution-simulated-broker-stored
     created_at: 2026-12-24T17:09:28.993Z
@@ -1700,20 +1749,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80229251dfed
-  - type: covered_by
-    from: SYM-approval-fiefs-app-asking-asked
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:41:15.534Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5843af2a85c7
-  - type: implements
-    from: SYM-approval-fiefs-app-asking-asked
-    to: REQ-fiefs-asked-change-exact
-    created_at: 2026-12-24T14:41:15.632Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a16fd288edf8
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fake-test-fake-wait
     to: TEST-identity-reconcile-at-once
@@ -1721,3 +1756,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-27ca5e51d39e
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokerdatabase-test-testsimulatedbrokerneverkeepsadebt
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:06:43.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f7f3c5fda5c

@@ -448,6 +448,32 @@ func TestValuedThrough(t *testing.T) {
 	}
 }
 
+// TestForPrices checks that new closes revalue the accounts that held their
+// instruments, each from the earliest of its own prices, and nobody else.
+func TestForPrices(t *testing.T) {
+	t.Parallel()
+	price := func(instrument, day string) valuation.Price {
+		return valuation.Price{Instrument: instrument, Date: date(t, day)}
+	}
+	holders := map[string][]ledger.AccountID{"A": {"acc-1", "acc-2"}, "B": {"acc-2"}}
+	for _, tt := range []struct {
+		name   string
+		prices []valuation.Price
+		want   []valuation.Revaluation
+	}{
+		{name: "none"},
+		{name: "one nobody held", prices: []valuation.Price{price("C", "2026-03-02")}},
+		{
+			name: "two instruments", prices: []valuation.Price{price("A", "2026-03-05"), price("A", "2026-03-04"), price("B", "2026-03-02")},
+			want: []valuation.Revaluation{{Account: "acc-1", From: date(t, "2026-03-04")}, {Account: "acc-2", From: date(t, "2026-03-02")}},
+		},
+	} {
+		if diff := cmp.Diff(tt.want, valuation.ForPrices(tt.prices, holders), cmpopts.EquateEmpty()); diff != "" {
+			t.Errorf("%s (-want +got):\n%s", tt.name, diff)
+		}
+	}
+}
+
 func TestCoalesce(t *testing.T) {
 	t.Parallel()
 	got := valuation.Coalesce([]valuation.Revaluation{

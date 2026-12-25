@@ -1406,6 +1406,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd6ae9884975
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-consider
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:04:54.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de183a075d5d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-consider
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:04:54.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9624525411cd
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-consider
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:04:54.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da0a249354dc
+  - type: specified_by
+    from: REQ-orchestration-stopping
+    to: SCEN-orchestration-stopping
+    created_at: 2026-12-24T21:17:43.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-757fa6066f6f
+  - type: specified_by
+    from: REQ-orchestration-stopping
+    to: SCEN-orchestration-cleared-kill
+    created_at: 2026-12-25T01:27:58.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24b0016589e4
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-calls-wakes-killedsince
+    to: REQ-orchestration-stopping
+    created_at: 2026-12-25T01:28:32.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-106cb8608d9f
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-calls-wakes-killedsince
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:28:32.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48865ed66f19
   - type: specified_by
     from: REQ-execution-simulated-broker-demo-only
     to: SCEN-execution-simulated-broker-demo-only
@@ -1427,3 +1476,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a093a13923f
+  - type: implements
+    from: SYM-mp-ingest-missingpriceskind-string
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:08:05.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fab79868be0b
+  - type: covered_by
+    from: SYM-mp-ingest-missingpriceskind-string
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:08:05.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44fca8e6d86d
+  - type: executable_for
+    from: SYM-mp-test-eodhd-missingtext
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T06:17:25.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57ec17922ea1
+  - type: implements
+    from: SYM-views-pb-missing-prices-proto-message
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:40:38.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41c89a1a3a46
+  - type: covered_by
+    from: SYM-views-pb-missing-prices-proto-message
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:40:38.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e27f5da0b35

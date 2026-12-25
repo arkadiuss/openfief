@@ -495,14 +495,21 @@ func (cm *Commands) sync(ctx context.Context, c Caller, term string) (Card, erro
 
 // syncAnswer turns an instance's status and latest attempts into its answer,
 // today being today: when it started failing and for how long, how many attempts
-// in a row failed and with which error class, the last good sync and the next
-// try, then each of the latest attempts with its time and its error class.
+// in a row failed and with which error class, why prices are missing, the last
+// good sync, or the last with prices when it brought none, and the next try, then each of the latest attempts with its time and its error class.
 func syncAnswer(inst string, resp *viewsv1.ListSyncAttemptsResponse, today kernel.Date, links Links) Card {
 	st := resp.GetStatus()
 	card := Card{
 		Title: "The " + inst + " sync is working",
 		Text:  "Last good sync: " + orNone(st.GetLastSuccessAt()) + ". Next try: " + orNone(st.GetNextSyncAt()) + ". Every attempt keeps its error class, never its text.",
 		Link:  &Link{Href: links.Plugins(), Text: openPlugins},
+	}
+	if st.GetBroughtNoPrices() {
+		card.Title = "The last " + inst + " sync brought no prices"
+		card.Text = NoPricesNote(st) + " Next try: " + orNone(st.GetNextSyncAt()) + "."
+	}
+	if notes := MissingPricesNotes(st); len(notes) > 0 {
+		card.Text = strings.Join(notes, " ") + " " + card.Text
 	}
 	if st.GetFailures() > 0 {
 		card.Text = failureSummary(st, today) + " " + card.Text
@@ -569,6 +576,8 @@ func syncStatusRow(st *viewsv1.SyncStatus) Row {
 		state = "keeps failing"
 	case st.GetFailures() > 0:
 		state = "failed " + strconv.Itoa(int(st.GetFailures())) + "×"
+	case st.GetBroughtNoPrices():
+		state = "brought no prices"
 	}
 	return Row{Label: st.GetConnectorInstance(), Detail: "last attempt " + orNone(st.GetLastAttemptAt()), Figure: state}
 }
