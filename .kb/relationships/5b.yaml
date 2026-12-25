@@ -1336,6 +1336,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-966cc8b74525
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-drawdowns-check
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:59:08.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34bb33a634f8
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-drawdowns-check
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:59:08.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-855218741243
   - type: implements
     from: SYM-m1-fiefs-postgres-listing-scanlisted
     to: REQ-views-fief-damaged-hides-none

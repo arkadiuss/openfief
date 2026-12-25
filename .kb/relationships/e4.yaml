@@ -1301,6 +1301,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69cc53bbce62
+  - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-closehistory
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:01:07.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-045d34a38e6b
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-closehistory
+    to: REQ-execution-stored-closes
+    created_at: 2026-12-25T02:01:07.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-742d72c93838
   - type: implements
     from: SYM-m1-views-ui-fiefs-server-hasfiefs
     to: REQ-ui-fiefs-under-accounts

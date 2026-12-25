@@ -1365,6 +1365,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b4f7bfd569ca
   - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-utcday
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:02:07.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e463f2f72f0
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-utcday
+    to: REQ-execution-stored-closes
+    created_at: 2026-12-25T02:02:07.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9682e8d54e30
+  - type: covered_by
     from: SYM-rights-internal-identity-spicedb-syncer-tuple-string
     to: TEST-identity-reconcile-at-once
     created_at: 2026-12-24T23:43:21.870Z

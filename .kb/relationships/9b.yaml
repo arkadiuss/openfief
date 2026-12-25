@@ -1455,6 +1455,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a5837fcfa6cb
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testanacknowledgedclosecountsforitsownday
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:05:44.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b6310545df7
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-getpolicyversion
     to: REQ-views-fief-page-whole-budget

@@ -1504,6 +1504,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4160b32a165
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-survey-adddays
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:53:33.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53c0d28715a5
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-survey-adddays
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:53:33.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac934c073570
   - type: implements
     from: SYM-m1-views-ui-fiefs-partof
     to: REQ-ui-fief-pages-read-only

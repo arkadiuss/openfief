@@ -1385,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-165a4b273841
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-history-follow
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:54:45.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36b8cc83dc0a
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-history-follow
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:54:45.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cef6d833441

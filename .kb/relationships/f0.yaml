@@ -1526,6 +1526,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-dc3d2771ef5c
   - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-valueunknownerror-unwrap
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:46:41.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-018595e5fc1a
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-valueunknownerror-unwrap
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:46:41.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-018317aa8e16
+  - type: covered_by
     from: SYM-m1-execution-app-submit-rulebook-state
     to: TEST-core-budget-ledger
     created_at: 2026-12-25T03:36:07.897Z

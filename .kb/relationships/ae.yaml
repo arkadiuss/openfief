@@ -1623,6 +1623,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75cf18c647ea
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-book-oldestclose
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:47:28.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-095c842f0a10
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-oldestclose
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:47:28.863Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31bb04718482
   - type: executable_for
     from: SYM-rights-internal-identity-app-grants-test-refusetwice
     to: TEST-identity-grants-at-once
