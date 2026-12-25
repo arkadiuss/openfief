@@ -38,6 +38,10 @@ const (
 	// source may still correct it, and the day has no value yet. The value of the present is
 	// known by it.
 	UnknownCloseProvisional UnknownWhy = "close_provisional"
+	// UnknownCloseMissing: the close of a day's own session never came, and no later one
+	// either for as long as a price may be old. Whether the instrument fell that day isn't
+	// known, and waiting is unlikely to tell.
+	UnknownCloseMissing UnknownWhy = "close_missing"
 	// UnknownNoHistory: what the fief held then was never stored, as for a fief opened
 	// before it was.
 	UnknownNoHistory UnknownWhy = "no_history"
@@ -80,6 +84,10 @@ type Close struct {
 	// Provisional says that no later close is stored. Its source is asked for it again
 	// together with the next one, and may correct it then.
 	Provisional bool
+	// Overdue says that the newest close stored has had no later one for longer than a price
+	// may be old (Quote.TooOld), as when nobody holds the instrument any more and its source
+	// isn't asked. Nothing is expected to correct it or to follow it then.
+	Overdue bool
 	// Unknown is why there is no close to value by, empty when there is one.
 	Unknown UnknownWhy
 }
@@ -145,10 +153,13 @@ func (b *Book) OldestClose(closes map[ledger.Instrument]Close) kernel.Date {
 // DayValue is Value at the end of a day, for good: a day is valued once and may raise the
 // fief's peak. It fails while one of the day's own closes is awaited, which an earlier one
 // would hide, and while one is provisional, since a close corrected later would leave a wrong
-// peak behind.
+// peak behind. Neither waits for ever: a provisional close that is overdue is taken as final,
+// or a high just before a holding is sold would never count, and an awaited one is missing.
 func (b *Book) DayValue(closes map[ledger.Instrument]Close) (kernel.Money, error) {
 	for _, in := range sortedInstruments(b.Units) {
-		if closes[in].Awaited {
+		if c := closes[in]; c.Awaited && c.Overdue {
+			return kernel.Money{}, &ValueUnknownError{Why: UnknownCloseMissing, Instrument: in}
+		} else if c.Awaited {
 			return kernel.Money{}, &ValueUnknownError{Why: UnknownCloseAwaited, Instrument: in}
 		}
 	}
@@ -157,7 +168,7 @@ func (b *Book) DayValue(closes map[ledger.Instrument]Close) (kernel.Money, error
 		return kernel.Money{}, err
 	}
 	for _, in := range sortedInstruments(b.Units) {
-		if closes[in].Provisional {
+		if c := closes[in]; c.Provisional && !c.Overdue {
 			return kernel.Money{}, &ValueUnknownError{Why: UnknownCloseProvisional, Instrument: in}
 		}
 	}

@@ -157,6 +157,39 @@ func TestScopeExpires(t *testing.T) {
 	}
 }
 
+// TestAnIntentThatAwaitsTheOwnerCanEndWithTheScope has an intent with no expiry of its own
+// await the owner when the scope expires. The list says when the scope ends, so whoever reads
+// it can end the intent, which gives back what it reserved. The owner's own sale has no such
+// end, and a fief whose rules can't be read keeps none from being listed.
+func TestAnIntentThatAwaitsTheOwnerCanEndWithTheScope(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	ends := f.at.Add(time.Minute)
+	f.openWith(t, func(s *fiefs.RuleSpec) { s.Expires = ends })
+	_, err := f.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeApproveEach, "")
+	noErr(t, "changing the mode", err)
+	f.submit(t, "fief-1", "agents", execution.SideBuy, 1)
+	f.submit(t, "fief-1", "owners", execution.SideBuy, 1)
+	f.exec(t, "UPDATE execution.intent SET origin = 'sell_all' WHERE intent_id = 'owners'")
+	want := func(when string, end time.Time) {
+		t.Helper()
+		got, bad := f.ledger.Waiting(t.Context())
+		noErr(t, "listing", bad)
+		if len(got) != 2 || !got[0].ScopeEndsAt.Equal(end) || !got[0].ExpiresAt.IsZero() || !got[1].ScopeEndsAt.IsZero() {
+			t.Errorf("%s the waiting intents are %+v, want the scope's end at %s for the agent's alone", when, got, end)
+		}
+	}
+	want("in the scope", ends)
+	f.changeRuleSets(t, "DELETE FROM fiefs.rule_set")
+	want("without rules", time.Time{})
+	f.at = ends
+	_, err = f.ledger.Expire(t.Context(), "agents")
+	noErr(t, "ending it", err)
+	if r := f.get(t, "fief-1"); len(r.Fief.Budget.Reservations()) != 1 || f.intentState(t, "agents") != string(execution.StateReleased) {
+		t.Errorf("the intent is %s and the fief has %d reservations, want it released and 1", f.intentState(t, "agents"), len(r.Fief.Budget.Reservations()))
+	}
+}
+
 // TestNoActivationWithoutApprovedRules checks every way a fief comes to have no rule set
 // of its present approval: approved without one, and approved afresh without one after
 // a kill voided the approval that gave it one.

@@ -189,14 +189,42 @@ func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcom
 }
 
 // Waiting returns every fief's intents that hold a reservation and are no order yet,
-// oldest first. After a restart the caller routes those reserved (Route), and expires
-// those past their expiry (Expire).
+// oldest first. After a restart the caller routes those reserved (Route), and ends those
+// past their own expiry or their fief's scope's (Expire): one that awaits the owner would
+// otherwise hold its reservation until the owner answers.
 func (l *BudgetLedger) Waiting(ctx context.Context) ([]Waiting, error) {
 	out, err := l.store.Waiting(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("listing the waiting intents: %w", err)
 	}
+	ends := map[fiefs.ID]time.Time{}
+	for i := range out {
+		w := &out[i]
+		if w.Origin != execution.OriginAgent {
+			continue
+		}
+		at, known := ends[w.Fief]
+		if !known {
+			at = l.scopeEnds(ctx, w.Fief)
+			ends[w.Fief] = at
+		}
+		w.ScopeEndsAt = at
+	}
 	return out, nil
+}
+
+// scopeEnds returns when the fief's scope expires, zero when its rules can't be read. That
+// ends no intent and keeps no other from being listed: without rules none is routed either.
+func (l *BudgetLedger) scopeEnds(ctx context.Context, fief fiefs.ID) time.Time {
+	policy, err := l.sources.Policy(ctx, fief)
+	if err != nil {
+		return time.Time{}
+	}
+	at, err := execution.ScopeEnds(policy.Params)
+	if err != nil {
+		return time.Time{}
+	}
+	return at.UTC()
 }
 
 // Deny ends an intent the owner denied and releases its reservation.

@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3aae7cab3c4f
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-interruptedmoney-valueflows
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:22:08.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2957db554d4

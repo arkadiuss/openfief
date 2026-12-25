@@ -329486,3 +329486,195 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-overdue
+    title: overdue
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:20:41.346Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-fiefvalue-execution-app-drawdown-drawdowns-check-once
+    title: Drawdowns.check
+    status: active
+    sourceFile: internal/execution/app/drawdown.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:20:52.080Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-check
+  - id: SYM-m1-execution-scope-scopeends
+    title: ScopeEnds
+    status: active
+    sourceFile: internal/execution/scope.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:21:01.664Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-scope
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-scope-ruleparams-expires
+    title: RuleParams.expires
+    status: active
+    sourceFile: internal/execution/scope.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:21:11.812Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-scope
+      - type: implements
+        target: REQ-execution-fief-scope-rules
+  - id: SYM-m1-execution-app-orders-budgetledger-scopeends
+    title: BudgetLedger.scopeEnds
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:21:22.189Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-approval-rechecks-rules
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-soldafterahigh
+    title: valuedFixture.soldAfterAHigh
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:21:32.546Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testahighbeforeawholesalecounts
+    title: TestAHighBeforeAWholeSaleCounts
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:21:42.807Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testadaywhoseclosenevercomesistold
+    title: TestADayWhoseCloseNeverComesIsTold
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:21:52.519Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-interruptedmoney-valueflows
+    title: interruptedMoney.ValueFlows
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:22:02.624Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-unvaluedmoney-valueflows
+    title: unvaluedMoney.ValueFlows
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:22:12.396Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testasweepduringacheckisnonewithoutavalue
+    title: TestASweepDuringACheckIsNoneWithoutAValue
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:22:21.907Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-interruptedmoney
+    title: interruptedMoney
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:22:31.180Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-unvaluedmoney
+    title: unvaluedMoney
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:22:43.032Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-m1-cmd-core-fiefrules-test-testanintentthatawaitstheownercanendwiththescope
+    title: TestAnIntentThatAwaitsTheOwnerCanEndWithTheScope
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:22:54.028Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-m1-execution-scope-test-testscopeends
+    title: TestScopeEnds
+    status: active
+    sourceFile: internal/execution/scope_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-249, D-267, D-272 and D-278 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of a fief's value and the scope's expiry, 2026-12-25
+      recorded_at: 2026-12-25T15:23:05.151Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-scope

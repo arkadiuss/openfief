@@ -78,10 +78,25 @@ func (d *Drawdown) Unjudged() []fiefsapp.MissedDay {
 // step holds the fief as any other suspension does (Suspend), and asks for no kill, since
 // it only takes authority. An error is a fief that couldn't be checked at all.
 func (d *Drawdowns) Check(ctx context.Context, fief fiefs.ID) (Drawdown, error) {
+	for range checkTries {
+		found, settled, err := d.check(ctx, fief)
+		if err != nil || settled {
+			return found, err
+		}
+	}
+	return Drawdown{}, fmt.Errorf("%w: each time the fief was checked, a gain had just been swept", ErrUnavailable)
+}
+
+// checkTries is how often Check looks at a fief that sweeps a gain each time meanwhile.
+const checkTries = 5
+
+// check is Check once. It isn't settled when a fill swept a gain after the sweeps got their
+// values and before the fief was held: that one waits for nothing but the next try.
+func (d *Drawdowns) check(ctx context.Context, fief fiefs.ID) (Drawdown, bool, error) {
 	// A sweep that waits for its value keeps the peak from being known.
 	waits, err := asUnknown(d.ledger.money.ValueFlows(ctx, fief))
 	if err != nil {
-		return Drawdown{}, fmt.Errorf("checking the drawdown limit: %w", err)
+		return Drawdown{}, false, fmt.Errorf("checking the drawdown limit: %w", err)
 	}
 	var found Drawdown
 	out, err := d.ledger.change(ctx, fief, func(ctx context.Context, s *step) error {
@@ -100,14 +115,17 @@ func (d *Drawdowns) Check(ctx context.Context, fief fiefs.ID) (Drawdown, error) 
 		return s.suspend(fiefs.SuspensionDrawdownLimit)
 	})
 	if err != nil {
-		return Drawdown{}, err
+		return Drawdown{}, false, err
 	}
-	if found.Unvalued != nil && waits != nil {
+	if found.Unvalued != nil {
+		if waits == nil {
+			return Drawdown{}, false, nil
+		}
 		// Why the flow has none says more.
 		found.Unknown, found.Unvalued.Why = waits, waits
 	}
 	found.Outcome = out
-	return found, nil
+	return found, true, nil
 }
 
 // reaches says whether one of the valuations suspends the fief.

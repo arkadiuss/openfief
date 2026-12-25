@@ -114,6 +114,9 @@ type closeHistory struct {
 	calendar execution.Calendar
 	// noCalendar says that the market has none.
 	noCalendar bool
+	// overdue says that no close follows the last of prices, and that none has for longer
+	// than a price may be old (fiefs.Close.Overdue).
+	overdue bool
 }
 
 // history reads the closes and the calendar that closes at the moments need.
@@ -144,7 +147,20 @@ func (s *storedCloses) history(ctx context.Context, in ledger.Instrument, moment
 	case err != nil:
 		return nil, fmt.Errorf("the sessions of %s: %w", in, err)
 	}
+	out.overdue = overdue(prices[len(prices)-1].Date, out.calendar.Sessions, last)
 	return out, nil
+}
+
+// overdue says whether a close of the day newest, the last one stored, is by at too old to
+// be followed by another.
+func overdue(newest kernel.Date, sessions []execution.TradingSession, at time.Time) bool {
+	var q fiefs.Quote
+	for _, s := range sessions {
+		if s.Date.After(newest) && !s.Opens.After(at) {
+			q.AgeTradingDays++
+		}
+	}
+	return q.TooOld()
 }
 
 // closeAt returns the close of the latest session that had closed by at and has one.
@@ -174,7 +190,7 @@ func (h *closeHistory) closeAt(at time.Time) (fiefs.Close, error) {
 	latest := h.prices[len(h.prices)-1].Date
 	out := fiefs.Close{
 		Price: q.Price, Day: p.Date, AgeTradingDays: q.AgeTradingDays,
-		Awaited: latest.Before(newest), Provisional: !p.Date.Before(latest),
+		Awaited: latest.Before(newest), Provisional: !p.Date.Before(latest), Overdue: h.overdue,
 	}
 	if h.disputed[p.Date] {
 		out.Unknown = fiefs.UnknownPriceDisputed

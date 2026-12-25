@@ -152,14 +152,29 @@ func scopeNotional(params RuleParams) (verdict, error) {
 	}), nil
 }
 
+// ScopeEnds returns when the scope that params are of expires (ParamsOf), or fails with
+// ErrInvalidParams when they don't say.
+func ScopeEnds(params map[RuleID]RuleParams) (time.Time, error) {
+	return params[RuleScopeExpiry].expires()
+}
+
+// expires reads ParamExpires.
+func (p RuleParams) expires() (time.Time, error) {
+	at, err := time.Parse(time.RFC3339, p[ParamExpires])
+	if err != nil {
+		return time.Time{}, fmt.Errorf("%w: %s is a time", ErrInvalidParams, ParamExpires)
+	}
+	return at, nil
+}
+
 // scopeExpiry allows an intent before the expiry, and none when it isn't told the time.
 func scopeExpiry(params RuleParams) (verdict, error) {
 	if err := params.only(ParamExpires); err != nil {
 		return nil, err
 	}
-	expires, err := time.Parse(time.RFC3339, params[ParamExpires])
+	expires, err := params.expires()
 	if err != nil {
-		return nil, fmt.Errorf("%w: %s is a time", ErrInvalidParams, ParamExpires)
+		return nil, err
 	}
 	return always(func(_ *Intent, s *RuleState) bool { return !s.Now.IsZero() && s.Now.Before(expires) }), nil
 }

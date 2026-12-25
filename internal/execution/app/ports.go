@@ -89,14 +89,20 @@ type NewIntent struct {
 }
 
 // Waiting is an intent that holds a reservation and is no order yet: reserved, and
-// to be routed, or awaiting the owner. ExpiresAt is zero for one with no expiry of
-// its own.
+// to be routed, or awaiting the owner.
 type Waiting struct {
 	Intent      execution.IntentID
 	Fief        fiefs.ID
+	Origin      execution.Origin
 	State       execution.State
 	SubmittedAt time.Time
-	ExpiresAt   time.Time
+	// ExpiresAt is the intent's own expiry, zero for one with none.
+	ExpiresAt time.Time
+	// ScopeEndsAt is when its fief's scope expires, as its rules say now. No rule lets the
+	// intent through from then on, unless the owner sets a later expiry. It is zero for the
+	// owner's own sale, which no scope limits, and for a fief whose rules can't be read. The
+	// store leaves it out (BudgetLedger.Waiting).
+	ScopeEndsAt time.Time
 }
 
 // Why says why no fief took a fill. A fill kept for any of these reasons that is

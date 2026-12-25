@@ -233,3 +233,16 @@ func TestPolicyVersionNamesTheRuleSetAndTheRules(t *testing.T) {
 		t.Errorf("PolicyVersion(3) = %q, want the rule set's version and one of each of 9 rules", got)
 	}
 }
+
+// TestScopeEnds checks that the end read of the parameters is the first moment that the rule
+// denies, and that parameters without one give an error.
+func TestScopeEnds(t *testing.T) {
+	t.Parallel()
+	params := map[execution.RuleID]execution.RuleParams{execution.RuleScopeExpiry: {execution.ParamExpires: "2027-01-01T01:00:00+01:00"}}
+	if got, err := execution.ScopeEnds(params); err != nil || !got.Equal(time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC)) {
+		t.Errorf("the scope ends at %s, %v; want the start of 2027 in UTC", got, err)
+	}
+	if got, err := execution.ScopeEnds(nil); !errors.Is(err, execution.ErrInvalidParams) {
+		t.Errorf("without parameters the scope ends at %s, %v; want ErrInvalidParams", got, err)
+	}
+}
