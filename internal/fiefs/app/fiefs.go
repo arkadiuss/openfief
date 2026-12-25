@@ -186,7 +186,8 @@ func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID) error {
 
 // Activate opens an approved fief's lease. It fails with ErrNoRuleSet unless the
 // fief's approval gave it a rule set (ApproveWithRules), since its scope is set by then
-// (D-239), and with ErrKilled while a kill stands over the fief.
+// (D-239), with ErrKilled while a kill stands over the fief, and with ErrApprovalLapsed once
+// it was approved seven days ago.
 //
 // It fails with ErrSignerGone once the passkey that signed the approval is removed, also
 // while the approval isn't voided yet (D-276). A removal that comes meanwhile waits until
@@ -199,13 +200,16 @@ func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
 			if err != nil {
 				return fiefs.Fief{}, nil, err //nolint:wrapcheck // the caller says which change failed
 			}
+			if lapsed := s.stillLasts(ctx, id); lapsed != nil {
+				return fiefs.Fief{}, nil, lapsed
+			}
 			return next, nil, s.standsApproved(ctx, id)
 		})
 	})
 }
 
-// Expire closes an approved fief that was not activated in time, which gives
-// its lease back to the sleeve.
+// Expire closes an approved fief that isn't to be activated, whenever it was approved, which
+// gives its lease back to the sleeve. ExpireDue closes those whose time is up.
 func (s *Fiefs) Expire(ctx context.Context, id fiefs.ID) error {
 	return s.move(ctx, id, fiefs.EventExpire, (*fiefs.Fief).Expire)
 }

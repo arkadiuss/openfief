@@ -1707,3 +1707,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-687eb23a6198
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieflapsing-test-ledgerfixture-approvesagain
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:33:30.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9a466f43b5d

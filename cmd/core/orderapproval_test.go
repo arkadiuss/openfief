@@ -130,13 +130,9 @@ func checkedOrders() map[string]checkedOrder {
 			rule: "pre_trade_rules", reason: "unavailable", state: waits,
 			breaks: func(_ *testing.T, w *orderWorld) { w.sources.notReconciled = "fief-1" },
 		},
-		"a kill": {
-			rule: "order_state", state: "released",
-			breaks: func(t *testing.T, w *orderWorld) {
-				t.Helper()
-				_, err := w.replica.ledger.Kill(t.Context(), fiefsapp.Scope{})
-				noErr(t, "killing", err)
-			},
+		"a kill that is under way": {
+			rule: "kill", state: waits,
+			breaks: func(t *testing.T, w *orderWorld) { t.Helper(); w.owner.records(t, fiefsapp.Scope{}) },
 		},
 		"the fief is suspended": {
 			rule: "fief_state", reason: "not_active", state: waits,

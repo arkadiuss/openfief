@@ -1098,3 +1098,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6babe9579a65
+  - type: specified_by
+    from: REQ-fiefs-kill-ends-requests
+    to: SCEN-fiefs-kill-ends-requests
+    created_at: 2026-12-25T16:29:24.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2542f29fd618

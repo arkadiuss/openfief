@@ -33,7 +33,7 @@ func newRuledFixture(t *testing.T) *ledgerFixture {
 	t.Helper()
 	f := newLedgerFixture(t)
 	sources := &ruledSources{ledgerSources: f.sources, FiefRules: executionapp.NewFiefRules(f.store)}
-	f.ledger = executionapp.New(f.store, executionpg.New(joined(f.pool)), sources, f.fiefs, f.outbox)
+	f.ledger = executionapp.New(f.store, executionpg.New(joined(f.pool)), sources, f.fiefs, f.sources, f.outbox)
 	return f
 }
 

@@ -1350,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-531fb79a21ff
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefkillrequests-test-testkillisunfinishedwhilearequestcantbeended
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:31:18.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e40e6fc7655

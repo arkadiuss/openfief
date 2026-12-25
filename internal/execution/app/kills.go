@@ -64,7 +64,9 @@ func (t *telling) wait() { <-t.last }
 // Kill takes the authority of every fief in scope and says, for each, which orders
 // to cancel (D-245, D-275): an active fief is suspended, its agent's intents not
 // yet routed are released, those waiting for the owner included, and a fief
-// approved and not yet active goes back to proposed. It sells nothing.
+// approved and not yet active goes back to proposed. What waits for the owner's
+// approval about any of them is ended, so that it can't be approved once the kill is
+// cleared. It sells nothing.
 //
 // It is KillEach, with all the outcomes at the end. An error leaves the kill
 // standing and unfinished, unless it couldn't be recorded, and the caller cancels
@@ -306,6 +308,39 @@ func (l *BudgetLedger) stopScope(ctx context.Context, scope fiefsapp.Scope, run 
 			break
 		}
 	}
+	return errors.Join(errors.Join(failed...), l.voidProposed(ctx, scope, stands))
+}
+
+// voidProposed ends what waits for the owner about the fiefs in scope that are only
+// proposed: they have no authority to take, but the approval of one would give it some
+// once the kill is cleared. It ends once the kill was cleared. Asking for such an approval
+// reads the kills first, so past the barrier none is asked for any more.
+func (l *BudgetLedger) voidProposed(ctx context.Context, scope fiefsapp.Scope, stands func(context.Context) error) error {
+	var ids []fiefs.ID
+	err := l.within(ctx, barrierWait, func(ctx context.Context) error {
+		var err error
+		ids, err = l.fiefs.Proposed(ctx, scope)
+		return err //nolint:wrapcheck // wrapped below
+	})
+	if err != nil {
+		return fmt.Errorf("listing the proposed fiefs: %w", err)
+	}
+	var failed []error
+	for _, id := range ids {
+		err := l.within(ctx, barrierWait, func(ctx context.Context) error {
+			if err := l.requests.VoidRequests(ctx, id, nil); err != nil || stands == nil {
+				return err //nolint:wrapcheck // wrapped below
+			}
+			// Last, so that a request made since the kill was cleared is left alone.
+			return stands(ctx)
+		})
+		if errors.Is(err, errCleared) {
+			return nil
+		}
+		if err != nil {
+			failed = append(failed, fmt.Errorf("ending what waits about fief %s: %w", id, err))
+		}
+	}
 	return errors.Join(failed...)
 }
 
@@ -353,16 +388,20 @@ func (l *BudgetLedger) checkStands(ctx context.Context, scope fiefsapp.Scope) er
 // once the fief is stopped and held, fails: a fief approved again after the kill was
 // cleared stays active. One it can't stop has an outcome with no Fief, and its
 // orders all the same, read apart from the fief: the kill stands by then, so its
-// agent gets no other.
+// agent gets no other. What waits for the owner about the fief is ended with it, last,
+// as every change that uses an approval takes the fief first.
 func (l *BudgetLedger) stopOne(ctx context.Context, fief fiefs.ID, wait time.Duration, stands func(context.Context) error) (Outcome, error) {
 	var out Outcome
 	err := l.within(ctx, wait, func(ctx context.Context) error {
 		var err error
 		out, err = l.stop(ctx, fief, fiefs.SuspensionKill, func(_ context.Context, s *step) error { return s.kill() })
-		if err != nil || stands == nil {
+		if err == nil && stands != nil {
+			err = stands(ctx)
+		}
+		if err != nil {
 			return err
 		}
-		return stands(ctx)
+		return l.requests.VoidRequests(ctx, fief, out.Released)
 	})
 	if err == nil || errors.Is(err, errCleared) {
 		return out, err

@@ -1763,3 +1763,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6774971f212e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefkillrequests-test-fiefapprovalworld-killsandclears
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:30:46.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0bb0488737d

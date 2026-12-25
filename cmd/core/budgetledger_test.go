@@ -120,6 +120,8 @@ type ledgerSources struct {
 	// signers tell whether the passkey behind an approval still works. Without them each
 	// does, since these tests' approvals are nobody's.
 	signers fiefsapp.Signers
+	// requests are what waits for the owner. Without them nothing does.
+	requests executionapp.Requests
 	// latest is the latest version of every thesis, 0 when there is none.
 	latest int
 }
@@ -129,6 +131,13 @@ func (s *ledgerSources) LatestVersion(context.Context, string) (int, error) {
 		return 0, thesis.ErrNotFound
 	}
 	return s.latest, s.check("theses")
+}
+
+func (s *ledgerSources) VoidRequests(ctx context.Context, fief fiefs.ID, released []execution.IntentID) error {
+	if s.requests == nil {
+		return nil
+	}
+	return s.requests.VoidRequests(ctx, fief, released) //nolint:wrapcheck // the test reads the port's own error
 }
 
 func (s *ledgerSources) HoldSigner(ctx context.Context, by fiefs.Approval) error {
@@ -363,7 +372,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	f.store = store
 	intents := executionpg.New(joined(pool))
 	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.sources, followedTheses{f.sources}, f.outbox)
-	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.outbox)
+	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.sources, f.outbox)
 	return f
 }
 

@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-632aed599a96
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidrequests
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:30:15.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ce2607a8fe7
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidrequests
+    to: REQ-fiefs-kill-ends-requests
+    created_at: 2026-12-25T16:30:15.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69599a33d152

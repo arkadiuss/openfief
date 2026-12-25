@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3190bfdb5955
+  - type: verified_by
+    from: SCEN-fiefs-kill-ends-requests
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:29:21.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6eb49870f70d

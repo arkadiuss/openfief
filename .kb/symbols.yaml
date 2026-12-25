@@ -332941,3 +332941,314 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-pages
+  - id: SYM-approval-execution-app-kills-budgetledger-voidproposed
+    title: BudgetLedger.voidProposed
+    status: active
+    sourceFile: internal/execution/app/kills.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:29:36.194Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-kill-requests
+      - type: implements
+        target: REQ-fiefs-kill-ends-requests
+  - id: SYM-approval-execution-app-ports-requests
+    title: Requests
+    status: active
+    sourceFile: internal/execution/app/ports.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:29:46.001Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-kill-requests
+      - type: implements
+        target: REQ-fiefs-kill-ends-requests
+  - id: SYM-approval-fiefs-postgres-store-store-proposed
+    title: Store.Proposed
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:29:56.517Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-kill-requests
+      - type: implements
+        target: REQ-fiefs-kill-ends-requests
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidrequests
+    title: fiefApprovals.VoidRequests
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:30:08.031Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-kill-requests
+      - type: implements
+        target: REQ-fiefs-kill-ends-requests
+  - id: SYM-approval-cmd-core-fiefkillrequests-test-testkillendswhattheownerwasasked
+    title: TestKillEndsWhatTheOwnerWasAsked
+    status: active
+    sourceFile: cmd/core/fiefkillrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:30:22.613Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-kill-requests
+  - id: SYM-approval-cmd-core-fiefkillrequests-test-fiefapprovalworld-killsandclears
+    title: fiefApprovalWorld.killsAndClears
+    status: active
+    sourceFile: cmd/core/fiefkillrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:30:37.153Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-kill-requests
+  - id: SYM-approval-cmd-core-fiefkillrequests-test-testkillleavesotherfiefsrequests
+    title: TestKillLeavesOtherFiefsRequests
+    status: active
+    sourceFile: cmd/core/fiefkillrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:30:50.434Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-kill-requests
+  - id: SYM-approval-cmd-core-fiefkillrequests-test-testkillleavestherequesttoclearanother
+    title: TestKillLeavesTheRequestToClearAnother
+    status: active
+    sourceFile: cmd/core/fiefkillrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:30:59.576Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-kill-requests
+  - id: SYM-approval-cmd-core-fiefkillrequests-test-testkillisunfinishedwhilearequestcantbeended
+    title: TestKillIsUnfinishedWhileARequestCantBeEnded
+    status: active
+    sourceFile: cmd/core/fiefkillrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:31:10.688Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-kill-requests
+  - id: SYM-approval-cmd-core-fiefkillrequests-test-fiefapprovalworld-records
+    title: fiefApprovalWorld.records
+    status: active
+    sourceFile: cmd/core/fiefkillrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:31:24.010Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-kill-requests
+  - id: SYM-approval-cmd-core-fiefkillrequests-test-testkillendstherequestofanorder
+    title: TestKillEndsTheRequestOfAnOrder
+    status: active
+    sourceFile: cmd/core/fiefkillrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:31:37.399Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-kill-requests
+  - id: SYM-approval-cmd-core-budgetledger-test-ledgersources-voidrequests
+    title: ledgerSources.VoidRequests
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:31:49.683Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-kill-requests
+  - id: SYM-approval-fiefs-app-lapsing-fiefs-expiredue
+    title: Fiefs.ExpireDue
+    status: active
+    sourceFile: internal/fiefs/app/lapsing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:32:13.934Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-lapsing
+      - type: implements
+        target: REQ-fiefs-approval-lapses
+  - id: SYM-approval-fiefs-app-lapsing-fiefs-expirelapsed
+    title: Fiefs.expireLapsed
+    status: active
+    sourceFile: internal/fiefs/app/lapsing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:32:24.066Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-lapsing
+      - type: implements
+        target: REQ-fiefs-approval-lapses
+  - id: SYM-approval-fiefs-app-lapsing-fiefs-stilllasts
+    title: Fiefs.stillLasts
+    status: active
+    sourceFile: internal/fiefs/app/lapsing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:32:34.241Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-lapsing
+      - type: implements
+        target: REQ-fiefs-approval-lapses
+  - id: SYM-approval-fiefs-postgres-lapsing-store-approveduntil
+    title: Store.ApprovedUntil
+    status: active
+    sourceFile: internal/fiefs/postgres/lapsing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:32:44.303Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-lapsing
+      - type: implements
+        target: REQ-fiefs-approval-lapses
+  - id: SYM-approval-fiefs-postgres-lapsing-store-approvedat
+    title: Store.ApprovedAt
+    status: active
+    sourceFile: internal/fiefs/postgres/lapsing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:32:54.707Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-lapsing
+      - type: implements
+        target: REQ-fiefs-approval-lapses
+  - id: SYM-approval-fiefs-app-lapsing-approvedfiefs
+    title: ApprovedFiefs
+    status: active
+    sourceFile: internal/fiefs/app/lapsing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:33:04.478Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-lapsing
+      - type: implements
+        target: REQ-fiefs-approval-lapses
+  - id: SYM-approval-cmd-core-fieflapsing-test-ledgerfixture-approves
+    title: ledgerFixture.approves
+    status: active
+    sourceFile: cmd/core/fieflapsing_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:33:15.142Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-lapsing
+  - id: SYM-approval-cmd-core-fieflapsing-test-ledgerfixture-approvesagain
+    title: ledgerFixture.approvesAgain
+    status: active
+    sourceFile: cmd/core/fieflapsing_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:33:25.472Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-lapsing
+  - id: SYM-approval-cmd-core-fieflapsing-test-ledgerfixture-wantdue
+    title: ledgerFixture.wantDue
+    status: active
+    sourceFile: cmd/core/fieflapsing_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:33:35.130Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-lapsing
+  - id: SYM-approval-cmd-core-fieflapsing-test-testapprovedfieflapses
+    title: TestApprovedFiefLapses
+    status: active
+    sourceFile: cmd/core/fieflapsing_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:33:45.087Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-lapsing
+  - id: SYM-approval-cmd-core-fieflapsing-test-testnewapprovalstartsanew
+    title: TestNewApprovalStartsAnew
+    status: active
+    sourceFile: cmd/core/fieflapsing_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:33:54.907Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-lapsing
+  - id: SYM-approval-cmd-core-fieflapsing-test-testlapsedfiefsareclosedonce
+    title: TestLapsedFiefsAreClosedOnce
+    status: active
+    sourceFile: cmd/core/fieflapsing_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the end of an approved fief, 2026-12-25
+      recorded_at: 2026-12-25T16:34:04.406Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-lapsing
+  - id: SYM-approval-execution-app-ledger-killsfunc
+    title: killsFunc
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-25T16:34:53.605Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-kill-recorded-first

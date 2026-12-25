@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"slices"
@@ -241,11 +242,14 @@ func changesSince() map[string]changedSince {
 			w.compared(t, w.at, failed, findings)
 		}
 	}
+	// As if the kill had missed the request, which it ends.
 	killed := func(scope fiefsapp.Scope) func(*testing.T, *fiefApprovalWorld) {
 		return func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
-			_, err := w.ledger.Kill(t.Context(), scope)
-			noErr(t, "killing", err)
+			id := w.records(t, scope)
+			noErr(t, "finishing the kill", w.store.InTx(t.Context(), func(ctx context.Context) error {
+				return w.store.FinishKills(ctx, scope, []fiefsapp.KillID{id})
+			}))
 			noErr(t, "clearing", w.clear(t, scope, newApproval()))
 		}
 	}
@@ -384,8 +388,7 @@ func reapprovalRules() map[string]refusedChange {
 		}, "account_cash", ""},
 		"again: a kill stands": {kind, func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
-			_, err := w.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
-			noErr(t, "killing", err)
+			w.records(t, fiefsapp.Scope{Agent: "agent-1"})
 		}, "kill", ""},
 		"again: the connection isn't known": {kind, func(_ *testing.T, w *fiefApprovalWorld) {
 			w.sources.accounts = []fiefs.SleeveAccount{{ID: "account-1"}}

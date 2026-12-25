@@ -1623,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19ba729c3473
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefkillrequests-test-testkillleavesotherfiefsrequests
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:30:55.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b163f51a1164

@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b61f73e41ee4
+  - type: covered_by
+    from: SYM-approval-fiefs-postgres-store-store-proposed
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:30:03.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b377d394c1d7
+  - type: implements
+    from: SYM-approval-fiefs-postgres-store-store-proposed
+    to: REQ-fiefs-kill-ends-requests
+    created_at: 2026-12-25T16:30:03.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-128c4980aec7

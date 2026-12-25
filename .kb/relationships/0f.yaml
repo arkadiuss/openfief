@@ -1672,3 +1672,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c84e9cb9762a
+  - type: covered_by
+    from: SYM-approval-fiefs-postgres-lapsing-store-approvedat
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:33:00.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9f4e271d6c1
+  - type: implements
+    from: SYM-approval-fiefs-postgres-lapsing-store-approvedat
+    to: REQ-fiefs-approval-lapses
+    created_at: 2026-12-25T16:33:00.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c411a82e254

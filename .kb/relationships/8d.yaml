@@ -1595,3 +1595,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2aa49902331
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieflapsing-test-testnewapprovalstartsanew
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:34:00.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a18c780af1b3

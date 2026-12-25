@@ -273,6 +273,8 @@ type Stopping interface {
 	InTxToRecord(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error
 	// InScope returns the fiefs a kill of scope has to stop, always in one order.
 	InScope(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
+	// Proposed returns the fiefs in scope that are only proposed, always in one order.
+	Proposed(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
 	// Active says whether the fief is active, by its state alone, and false for one
 	// there is no row of.
 	Active(ctx context.Context, id fiefs.ID) (bool, error)
@@ -280,6 +282,14 @@ type Stopping interface {
 	// its rows can't be read, and for a kill voids the approval of one approved. It
 	// returns the state the fief is in then and whether that changed it.
 	Stop(ctx context.Context, id fiefs.ID, why fiefs.Suspension, at time.Time) (fiefs.State, bool, error)
+}
+
+// Requests are the approvals that wait for the owner, kept by who serves them.
+type Requests interface {
+	// VoidRequests ends every one about the fief, of whatever kind, and those to approve an
+	// order of the intents released, so that none can be approved any more (D-275). It runs in the transaction ctx carries and takes the
+	// requests' locks, which come after the fief's, so it is called last.
+	VoidRequests(ctx context.Context, fief fiefs.ID, released []execution.IntentID) error
 }
 
 // Money is what the use cases ask about a fief's money of the fiefs' own

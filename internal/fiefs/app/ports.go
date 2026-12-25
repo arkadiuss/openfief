@@ -280,6 +280,7 @@ type Clock interface {
 // Decisions finds the owner's decisions, and keeps the rule sets they set.
 type Decisions interface {
 	RuleSets
+	ApprovedFiefs
 
 	// Decided returns the decision stored on the approval, nil when there is none, and
 	// says whether another has replaced it.

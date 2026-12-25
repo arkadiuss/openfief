@@ -1966,3 +1966,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56c4b29c1e88
+  - type: specified_by
+    from: REQ-fiefs-approval-lapses
+    to: SCEN-fiefs-approval-lapses
+    created_at: 2026-12-25T16:32:04.416Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12c3664450f5

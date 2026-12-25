@@ -66,7 +66,7 @@ func newFiefApprovalWorldWith(t *testing.T, others identityapp.ApprovalKinds) *f
 	w.served.approvals, err = newApprovals(w.pool, cfg.ApprovalKinds, cfg.ApprovalCallbacks, now)
 	noErr(t, "the approvals", err)
 	w.theses = thesispg.New(joined(w.pool))
-	w.served.fiefs = w.fiefs
+	w.served.fiefs, w.sources.requests = w.fiefs, w.served
 	w.served.asking = fiefsapp.NewAsking(w.fiefs, thesisVersions{w.theses}, fiefLedger{w.ledger}, w.served)
 	for i, says := range []string{"Demand for chips lasts.", "Demand for chips grows."} {
 		noErr(t, "saving the thesis", w.theses.Save(t.Context(), testThesis, i, w.at, draftSaying(t, says), nil))
@@ -360,8 +360,7 @@ func refusedChanges() map[string]refusedChange {
 		"new: it isn't connected":        {"new fief", accounts(fiefs.SleeveAccount{ID: "account-1", Connection: fiefs.ConnectionNone}), "account_connection", ""},
 		"new: a kill stands": {"new fief", func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
-			_, err := w.ledger.Kill(t.Context(), fiefsapp.Scope{})
-			noErr(t, "killing", err)
+			w.records(t, fiefsapp.Scope{})
 		}, "kill", ""},
 		"new: withdrawn": {"new fief", func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()

@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dcd985c8eba4
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefkillrequests-test-fiefapprovalworld-records
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:31:31.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49f170bfd931

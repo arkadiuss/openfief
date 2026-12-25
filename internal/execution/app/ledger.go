@@ -20,16 +20,19 @@ type BudgetLedger struct {
 	store   Store
 	sources Sources
 	money   Money
-	outbox  fiefsapp.Outbox
+	// requests are what waits for the owner, which a kill ends.
+	requests Requests
+	outbox   fiefsapp.Outbox
 	// runs are the kills this process is at work on.
 	runs killRuns
 }
 
 // New returns the use cases over the two stores, which must join one
 // transaction and tell the time, with intents checked against sources, what a
-// fief is worth told by money and the events put in outbox.
-func New(f Fiefs, store Store, sources Sources, money Money, outbox fiefsapp.Outbox) *BudgetLedger {
-	return &BudgetLedger{fiefs: f, store: store, sources: sources, money: money, outbox: outbox}
+// fief is worth told by money, what waits for the owner ended by requests and the
+// events put in outbox.
+func New(f Fiefs, store Store, sources Sources, money Money, requests Requests, outbox fiefsapp.Outbox) *BudgetLedger {
+	return &BudgetLedger{fiefs: f, store: store, sources: sources, money: money, requests: requests, outbox: outbox}
 }
 
 // now returns the database's time, the one every replica shares: a rate limit

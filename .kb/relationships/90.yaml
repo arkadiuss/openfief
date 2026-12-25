@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9d27742077d
+  - type: covered_by
+    from: SYM-approval-fiefs-app-lapsing-approvedfiefs
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:33:10.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cb5a46a0b1b
+  - type: implements
+    from: SYM-approval-fiefs-app-lapsing-approvedfiefs
+    to: REQ-fiefs-approval-lapses
+    created_at: 2026-12-25T16:33:10.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63684485936b

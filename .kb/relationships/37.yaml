@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66715893da8f
+  - type: covered_by
+    from: SYM-approval-execution-app-ledger-killsfunc
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-25T16:34:58.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c30b212e1646
+  - type: implements
+    from: SYM-approval-execution-app-ledger-killsfunc
+    to: REQ-execution-kill-recorded-first
+    created_at: 2026-12-25T16:34:59.112Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67b9070d0b04

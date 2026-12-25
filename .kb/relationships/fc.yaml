@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f4b2e42c02d
+  - type: covered_by
+    from: SYM-approval-execution-app-ports-requests
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:29:51.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2ca4b6d6427
+  - type: implements
+    from: SYM-approval-execution-app-ports-requests
+    to: REQ-fiefs-kill-ends-requests
+    created_at: 2026-12-25T16:29:51.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0452f4c71cd
