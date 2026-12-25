@@ -5,6 +5,7 @@ package spicedb_test
 import (
 	"context"
 	"slices"
+	"strconv"
 	"testing"
 
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
@@ -13,29 +14,52 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity/spicedb"
 )
 
-// contractFiefs is two agents' fiefs, one of them over: agent-one had f3 for
-// the thesis it still has f1 for, and f4 for one it has no fief for any more.
+// contractFiefs is two agents' fiefs, two of them over: agent-one had f3 for the
+// thesis it still has f1 for, in an older version, and f4 for one it has no fief for
+// any more. Agent-two's f5 is for agent-one's thesis, in another version and on
+// another account. The IDs of t1 and 1/t1 differ by what a version's object puts
+// first.
 func contractFiefs() []identity.FiefLinks {
 	return []identity.FiefLinks{
-		{ID: "f1", Agent: "agent-one", Thesis: "t1", Account: "brokerage"},
-		{ID: "f2", Agent: "agent-two", Thesis: "t2"},
-		{ID: "f3", Thesis: "t1", Account: "brokerage"},
-		{ID: "f4", Thesis: "t4"},
+		{ID: "f1", Agent: "agent-one", Thesis: "t1", Version: 2, Followed: []int{2}, Account: "brokerage"},
+		{ID: "f2", Agent: "agent-two", Thesis: "t2", Version: 1},
+		{ID: "f3", Thesis: "t1", Version: 1, Followed: []int{1}, Account: "brokerage"},
+		{ID: "f4", Thesis: "t4", Followed: []int{1}},
+		{ID: "f5", Agent: "agent-two", Thesis: "t1", Version: 3, Followed: []int{2, 3}, Account: "bonds"},
+		{ID: "f6", Agent: "agent-three", Thesis: "1/t1", Version: 2},
 	}
 }
 
-// contractRecords is every fief and thesis of contractFiefs, and one of each
-// that the model has never seen.
+// contractRecords is every fief and thesis of contractFiefs, the first versions of
+// each thesis, and one of each that the model has never seen.
 func contractRecords() []identity.FiefRecord {
-	fiefs, theses := []string{"f1", "f2", "f3", "f4", "none"}, []string{"t1", "t2", "t4", "draft"}
-	out := make([]identity.FiefRecord, 0, len(fiefs)+len(theses))
+	fiefs, theses := []string{"f1", "f2", "f3", "f4", "f5", "f6", "none"}, []string{"t1", "t2", "t4", "1/t1", "draft"}
+	out := make([]identity.FiefRecord, 0, len(fiefs)+(1+contractVersions)*len(theses))
 	for _, id := range fiefs {
 		out = append(out, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: id})
 	}
 	for _, id := range theses {
 		out = append(out, identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: id})
+		for v := range contractVersions {
+			out = append(out, versionOf(id, v+1))
+		}
 	}
 	return out
+}
+
+// contractVersions is how many versions of each thesis are asked about.
+const contractVersions = 4
+
+func versionOf(thesis string, version int) identity.FiefRecord {
+	return identity.FiefRecord{Kind: identity.FiefRecordThesisVersion, ID: thesis, Version: version}
+}
+
+// objectOf is the object of r in SpiceDB.
+func objectOf(r identity.FiefRecord) string {
+	if r.Kind == identity.FiefRecordThesisVersion {
+		return strconv.Itoa(r.Version) + "/" + r.ID
+	}
+	return r.ID
 }
 
 // contractReaders is a holder of read access of every kind, each with the
@@ -105,8 +129,8 @@ func newFiefContract(t *testing.T) *contract {
 }
 
 // TestContractAgentActsOnItsOwnFief is D-261 against the real SpiceDB: an agent
-// acts on its own fief and that fief's thesis, and on no other agent's, none that
-// is over, none that isn't there; and it holds nothing of an account, a sleeve or
+// acts on its own fief and the version of its thesis that it follows, and on no other
+// agent's, no other version, none that is over, none that isn't there; and it holds nothing of an account, a sleeve or
 // the household, nor what the owner decides of its own fief.
 func TestContractAgentActsOnItsOwnFief(t *testing.T) {
 	t.Parallel()
@@ -120,7 +144,7 @@ func TestContractAgentActsOnItsOwnFief(t *testing.T) {
 			if got := c.agentMay(agent, r); got != want {
 				t.Errorf("SpiceDB: %s may act on %v = %v, the rule says %v", agent, r, got, want)
 			}
-			if c.holds("agent", string(agent), "change", string(r.Kind), r.ID) {
+			if c.holds("agent", string(agent), "change", string(r.Kind), objectOf(r)) {
 				t.Errorf("SpiceDB: %s may change %v", agent, r)
 			}
 		}
@@ -157,10 +181,18 @@ func TestContractNobodyElseActsAsAnAgent(t *testing.T) {
 				t.Errorf("SpiceDB: %s may change %v = %v, the rule says %v", who.Holder, r, got, want)
 			}
 		}
-		for typ, id := range map[string]string{"person": "owner", "script_token": "agent-one", "view_plugin": "agent-one", "demo_session": "agent-one"} {
-			if c.holds(typ, id, "act", string(r.Kind), r.ID) {
-				t.Errorf("SpiceDB: %s %s acts on %v as its agent", typ, id, r)
-			}
+		if r.Kind != identity.FiefRecordThesis { // nobody acts on one as an agent: the model has no word for it
+			c.wantNoAgent(r)
+		}
+	}
+}
+
+// wantNoAgent checks that no caller acts on r as its agent.
+func (c *contract) wantNoAgent(r identity.FiefRecord) {
+	c.t.Helper()
+	for typ, id := range map[string]string{"person": "owner", "script_token": "agent-one", "view_plugin": "agent-one", "demo_session": "agent-one"} {
+		if c.holds(typ, id, "act", string(r.Kind), objectOf(r)) {
+			c.t.Errorf("SpiceDB: %s %s acts on %v as its agent", typ, id, r)
 		}
 	}
 }
@@ -173,9 +205,6 @@ func TestContractAFiefChangesHands(t *testing.T) {
 	t.Parallel()
 	c := newFiefContract(t)
 	fief := func(id string) identity.FiefRecord { return identity.FiefRecord{Kind: identity.FiefRecordFief, ID: id} }
-	thesis := func(id string) identity.FiefRecord {
-		return identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: id}
-	}
 	check := func(step string, agent identity.AgentID, r identity.FiefRecord, want bool) {
 		t.Helper()
 		if got := c.agentMay(agent, r); got != want {
@@ -185,21 +214,24 @@ func TestContractAFiefChangesHands(t *testing.T) {
 	place := func(l identity.FiefLinks) {
 		t.Helper()
 		for range 2 { // it is idempotent
-			if err := c.syncer.PlaceFief(t.Context(), l); err != nil {
+			if err := c.syncer.PlaceFief(t.Context(), l.ID, func(context.Context) (identity.FiefLinks, error) { return l, nil }); err != nil {
 				t.Fatalf("PlaceFief: %v", err)
 			}
 		}
 	}
-	place(identity.FiefLinks{ID: "f1", Agent: "agent-three", Thesis: "t5"})
+	place(identity.FiefLinks{ID: "f1", Agent: "agent-three", Thesis: "t5", Version: 1})
 	check("leased to another agent", "agent-one", fief("f1"), false)
-	check("for another thesis", "agent-one", thesis("t1"), false)
+	check("for another thesis", "agent-one", versionOf("t1", 2), false)
 	check("leased to another agent", "agent-three", fief("f1"), true)
-	check("for another thesis", "agent-three", thesis("t5"), true)
-	check("the thesis it was for", "agent-three", thesis("t1"), false)
+	check("for another thesis", "agent-three", versionOf("t5", 1), true)
+	check("the thesis it was for", "agent-three", versionOf("t1", 2), false)
 	check("another fief stays", "agent-two", fief("f2"), true)
-	place(identity.FiefLinks{ID: "f1", Thesis: "t5"})
+	place(identity.FiefLinks{ID: "f1", Thesis: "t5", Version: 1})
 	check("over", "agent-three", fief("f1"), false)
-	check("over", "agent-three", thesis("t5"), false)
+	check("over", "agent-three", versionOf("t5", 1), false)
+	place(identity.FiefLinks{ID: "f1", Agent: "agent-three", Thesis: "t5", Version: 2, Followed: []int{1, 2}})
+	check("moved to a newer version", "agent-three", versionOf("t5", 2), true)
+	check("the version before", "agent-three", versionOf("t5", 1), false)
 	c.reconcileFiefs(contractFiefs()[:1])
 	check("reconciled", "agent-one", fief("f1"), true)
 	check("a fief that is gone", "agent-two", fief("f2"), false)
@@ -217,19 +249,23 @@ func TestContractAFiefChangesHands(t *testing.T) {
 // accountsOfFiefs is an account in the offensive sleeve, a household grant for
 // every kind of reader, and demo sessions.
 func accountsOfFiefs() spicedb.Desired {
-	return spicedb.Desired{Accounts: []string{"brokerage"}, Sleeves: map[string]string{"brokerage": "offensive"}, DemoSessions: true, Grants: householdGrants()}
+	return spicedb.Desired{Accounts: sightAccounts(), Sleeves: map[string]string{"brokerage": "offensive"}, DemoSessions: true, Grants: householdGrants()}
 }
 
 // sightAccounts is the accounts of the sight tests: brokerage in the sleeve
 // offensive, bonds in none.
 func sightAccounts() []string { return []string{"brokerage", "bonds"} }
 
-// sightFiefs is a fief in each of sightAccounts and one in none.
+// sightFiefs is a fief in each of sightAccounts and one in none, and two for one
+// thesis: f4 is over, on brokerage, and followed its versions 1 and 2; f5 is on bonds and
+// follows 3. Nothing follows 4.
 func sightFiefs() []identity.FiefLinks {
 	return []identity.FiefLinks{
-		{ID: "f1", Agent: "agent-one", Thesis: "t1", Account: "brokerage"},
-		{ID: "f2", Agent: "agent-two", Thesis: "t2", Account: "bonds"},
-		{ID: "f3", Thesis: "t3"},
+		{ID: "f1", Agent: "agent-one", Thesis: "t1", Version: 1, Account: "brokerage"},
+		{ID: "f2", Agent: "agent-two", Thesis: "t2", Version: 1, Account: "bonds"},
+		{ID: "f3", Thesis: "t3", Version: 1},
+		{ID: "f4", Thesis: "t4", Version: 2, Followed: []int{1, 2}, Account: "brokerage"},
+		{ID: "f5", Agent: "agent-one", Thesis: "t4", Version: 3, Account: "bonds"},
 	}
 }
 
@@ -321,7 +357,7 @@ func TestContractAThesisGrantEnds(t *testing.T) {
 	c.checkSight(identity.Caller{Holder: identity.HolderDemoSession, ID: "d"}, identity.FiefSight{Accounts: setOf(sightAccounts())})
 	who := identity.Caller{Holder: identity.HolderScriptToken, ID: "0123456789abcdef"}
 	grant := []identity.Grant{viewerGrant(identity.GrantHolderScriptToken, who.ID, accountTarget("bonds"))}
-	thesis := identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: "t2"}
+	thesis := versionOf("t2", 1)
 	for i, write := range []func(context.Context, []identity.Grant) error{c.syncer.Theses().ProjectGrants, c.syncer.Theses().UnprojectGrants} {
 		for range 2 {
 			if err := write(t.Context(), grant); err != nil {
@@ -353,16 +389,64 @@ func (c *contract) sees(who identity.Caller, a identity.FiefAction, r identity.F
 	return ok
 }
 
+// sightRecords is every fief and thesis of sightFiefs, version 1 of each thesis and
+// every version of the one two fiefs are for.
+func sightRecords() []identity.FiefRecord {
+	fiefs := sightFiefs()
+	out := make([]identity.FiefRecord, 0, 3+3*len(fiefs))
+	out = append(out, versionOf("t4", 2), versionOf("t4", 3), versionOf("t4", 4))
+	for _, l := range fiefs {
+		out = append(out, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: l.ID}, identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: l.Thesis}, versionOf(l.Thesis, 1))
+	}
+	return out
+}
+
+// TestContractTwoFiefsOfOneThesis checks the two ways a thesis is shared by fiefs. Two
+// agents on one thesis read each the version its own fief follows. And a viewer granted
+// the theses of one account, whose fief is over, keeps reading the versions that fief
+// followed, and never the one written for the fief the thesis moved to on another
+// account, nor one that no fief follows yet.
+func TestContractTwoFiefsOfOneThesis(t *testing.T) {
+	t.Parallel()
+	c := newContract(t)
+	c.reconcile(spicedb.Desired{Accounts: sightAccounts()})
+	viewer := identity.Caller{Holder: identity.HolderViewer, ID: "00000000000000cc"}
+	c.reconcileTheses(false, viewerGrant(identity.GrantHolderPerson, viewer.ID, accountTarget("brokerage")))
+	first := identity.FiefLinks{ID: "f1", Agent: "agent-one", Thesis: "t1", Version: 1, Followed: []int{1}, Account: "brokerage"}
+	second := identity.FiefLinks{ID: "f2", Agent: "agent-two", Thesis: "t1", Version: 2, Followed: []int{2}, Account: "bonds"}
+	check := func(step string, one, two, sees []int) {
+		t.Helper()
+		for v := range contractVersions {
+			r := versionOf("t1", v+1)
+			got := []bool{c.agentMay("agent-one", r), c.agentMay("agent-two", r), c.sees(viewer, identity.FiefActionView, r)}
+			want := []bool{slices.Contains(one, v+1), slices.Contains(two, v+1), slices.Contains(sees, v+1)}
+			if !slices.Equal(got, want) {
+				t.Errorf("%s, version %d: agent-one, agent-two, the viewer = %v, want %v", step, v+1, got, want)
+			}
+		}
+		if c.sees(viewer, identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: "t1"}) {
+			t.Errorf("%s: the viewer sees the thesis as a whole", step)
+		}
+	}
+	c.reconcileFiefs([]identity.FiefLinks{first, second})
+	check("two agents on one thesis", []int{1}, []int{2}, []int{1})
+	first.Agent = ""
+	c.reconcileFiefs([]identity.FiefLinks{first, second})
+	check("the first fief over", nil, []int{2}, []int{1})
+	second.Version, second.Followed = 3, []int{2, 3}
+	c.reconcileFiefs([]identity.FiefLinks{first, second})
+	check("the second one moved to a newer version", nil, []int{3}, []int{1})
+}
+
 // checkSight checks what who, holding grants that cover sight, sees and changes of
 // every record of sightFiefs against the rule.
 func (c *contract) checkSight(who identity.Caller, sight identity.FiefSight) {
 	c.t.Helper()
-	for _, l := range sightFiefs() {
-		for _, r := range []identity.FiefRecord{{Kind: identity.FiefRecordFief, ID: l.ID}, {Kind: identity.FiefRecordThesis, ID: l.Thesis}} {
-			for _, a := range []identity.FiefAction{identity.FiefActionChange, identity.FiefActionView, identity.FiefActionViewThesis} {
-				if got, want := c.sees(who, a, r), l.MayOnFief(who, sight, a, r); got != want {
-					c.t.Errorf("SpiceDB: %s seeing %v may %s %v = %v, the rule says %v", who.Holder, sight, a, r, got, want)
-				}
+	for _, r := range sightRecords() {
+		for _, a := range []identity.FiefAction{identity.FiefActionChange, identity.FiefActionView, identity.FiefActionViewThesis} {
+			want := slices.ContainsFunc(sightFiefs(), func(l identity.FiefLinks) bool { return l.MayOnFief(who, sight, a, r) })
+			if got := c.sees(who, a, r); got != want {
+				c.t.Errorf("SpiceDB: %s seeing %v may %s %v = %v, the rule says %v", who.Holder, sight, a, r, got, want)
 			}
 		}
 	}

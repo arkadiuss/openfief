@@ -330,7 +330,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	store := &clockedStore{Store: fiefspg.New(joined(pool), fiefspg.WithKillPools(joined(kills.recording), joined(kills.stopping))), now: func() time.Time { return f.at }}
 	f.store = store
 	intents := executionpg.New(joined(pool))
-	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.outbox)
+	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.outbox).WithAgentSwitch(agentsOn{})
 	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.outbox)
 	return f
 }

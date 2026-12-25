@@ -1805,3 +1805,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0336694c90ac
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-agents-fiefs-withagentswitch
+    to: TEST-core-activation-switch
+    created_at: 2026-12-25T13:30:18.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f59b83c584b4
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-agents-fiefs-withagentswitch
+    to: REQ-fiefs-activation-needs-agents-on
+    created_at: 2026-12-25T13:30:18.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d786739ea2a

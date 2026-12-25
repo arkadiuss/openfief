@@ -1672,3 +1672,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94c6813f7785
+  - type: specified_by
+    from: REQ-fiefs-activation-needs-agents-on
+    to: SCEN-fiefs-activation-needs-agents-on
+    created_at: 2026-12-25T13:28:29.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e05f5fabd5cc
+  - type: depends_on
+    from: REQ-fiefs-activation-needs-agents-on
+    to: REQ-core-agents-gate
+    created_at: 2026-12-25T13:28:29.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-444d8d9e875f

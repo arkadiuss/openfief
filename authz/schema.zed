@@ -125,23 +125,41 @@ definition fief {
 	// policy decision, its orders and fills: they follow its account's grant.
 	permission view = change + account->view
 
-	// view_thesis is reading its thesis, its reviews and the owner's feedback,
-	// which follow a grant of their own.
+	// view_thesis is reading its thesis in the versions it has followed, its reviews
+	// and the owner's feedback, which follow a grant of their own.
 	permission view_thesis = change + account->view_theses
 }
 
-// thesis is what a fief is for (D-229). A thesis with no fief has no
-// relationships, so nobody does anything with it through this model.
+// thesis is what a fief is for (D-229), as a whole: the owner's alone, since it
+// holds versions no fief ever followed. A thesis with no fief has no relationships.
 definition thesis {
-	// fief is a fief that is for the thesis.
+	relation household: household
+
+	// change is deciding anything about the thesis.
+	permission change = household->change_accounts
+
+	// view is reading all of it, whichever versions it has.
+	permission view = change
+}
+
+// thesis_version is one version of a thesis's text, by the version's number and the
+// thesis's ID ("2/t1"). A version no fief followed has no relationships: it is the
+// owner's alone, who reads it as part of the thesis.
+definition thesis_version {
+	// fief is a fief that follows the version or followed it once, also one that is
+	// over.
 	relation fief: fief
 
-	// act is what the agent of a fief for the thesis may do with it.
-	permission act = fief->act
+	// follower is a fief that follows it now.
+	relation follower: fief
 
-	// change is deciding anything about the thesis, the owner's alone.
+	// act is what the agent of a fief that follows the version now may do with it.
+	permission act = follower->act
+
+	// change is the owner's alone.
 	permission change = fief->change
 
-	// view is reading the thesis, which follows the theses' own grant.
+	// view is reading the version, which follows the theses' own grant of the account
+	// of a fief that follows or followed it.
 	permission view = fief->view_thesis
 }

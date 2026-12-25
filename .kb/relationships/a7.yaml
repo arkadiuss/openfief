@@ -1581,3 +1581,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4ee68b1e27d5
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-versionid
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-25T11:53:17.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ee2b7020919
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-versionid
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-25T11:53:17.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93b3bd7ed15e
+  - type: verified_by
+    from: SCEN-identity-fief-placed-late
+    to: TEST-identity-fief-placed-late
+    created_at: 2026-12-25T13:05:38.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be89a5b84d95

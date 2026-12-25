@@ -24,6 +24,8 @@ type Fiefs struct {
 	valuer   Valuer
 	kept     KeptFills
 	outbox   Outbox
+	// agents says whether a fief may become active; without it none does.
+	agents AgentSwitch
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
@@ -182,9 +184,14 @@ func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID) error {
 }
 
 // Activate opens an approved fief's lease. It fails with ErrKilled while a
-// kill stands over the fief.
+// kill stands over the fief, and with ErrAgentsOff while agents are off (D-212).
 func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
-	return s.move(ctx, id, fiefs.EventActivate, (*fiefs.Fief).Activate)
+	return s.inTx(ctx, fiefs.EventActivate, func(ctx context.Context) error {
+		if err := s.mayActivate(ctx); err != nil {
+			return err
+		}
+		return s.move(ctx, id, fiefs.EventActivate, (*fiefs.Fief).Activate)
+	})
 }
 
 // Expire closes an approved fief that was not activated in time, which gives
@@ -282,8 +289,12 @@ func (s *Fiefs) LockCash(ctx context.Context, id fiefs.ID) error {
 // top-up it also fails with ErrSleeveCash when the sleeve's leases, this fief's among
 // them, are more than its cash (D-238): a top-up only gives the fief back what its lease
 // lost, so what the leases may hold together covers every top-up of theirs. The caller
-// holds the locks of both (LockCash).
+// holds the locks of both (LockCash). The fief becomes active again, so it fails with
+// ErrAgentsOff while agents are off (D-212).
 func (s *Fiefs) CheckReapproval(ctx context.Context, was *Record, next *fiefs.Fief, toppedUp bool) error {
+	if err := s.mayActivate(ctx); err != nil {
+		return err
+	}
 	if toppedUp {
 		if err := s.fits(ctx, was, was.Fief.Budget.Lease().Amount()); err != nil {
 			return err

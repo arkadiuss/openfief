@@ -88,7 +88,7 @@ var errFiefsDown = errors.New("the fiefs can't be read")
 type fakeFiefs struct{ err error }
 
 func (f fakeFiefs) FiefsHolding(_ context.Context, r identity.FiefRecord) ([]identity.FiefLinks, error) {
-	l := identity.FiefLinks{ID: "f1", Agent: "agent-one", Thesis: "t1", Account: "a1"}
+	l := identity.FiefLinks{ID: "f1", Agent: "agent-one", Thesis: "t1", Version: 2, Followed: []int{1, 2}, Account: "a1"}
 	if f.err != nil || !l.Holds(r) {
 		return nil, f.err
 	}
@@ -135,7 +135,10 @@ func TestPolicyShowsFiefsByTheirTwoGrants(t *testing.T) {
 		}{
 			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: "f1"}, tt.numbers},
 			{identity.FiefActionViewThesis, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: "f1"}, tt.thesis},
-			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: "t1"}, tt.thesis},
+			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesisVersion, ID: "t1", Version: 2}, tt.thesis},
+			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesisVersion, ID: "t1", Version: 1}, tt.thesis},
+			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesisVersion, ID: "t1", Version: 3}, false},
+			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: "t1"}, false},
 			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: "draft"}, false},
 			{identity.FiefActionChange, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: "f1"}, false},
 		} {

@@ -47,6 +47,8 @@ func refusals() []refused {
 		{fiefs.ErrUnknownConnection, Refusal{Rule: ruleAccountConnection, Reason: "unknown"}},
 		// The owner can clear it: they decide on each intent that waits.
 		{ErrIntentsWait, Refusal{Rule: "waiting_intents", Reason: "undecided"}},
+		// The owner can clear it: they turn agents on in Settings.
+		{ErrAgentsOff, Refusal{Rule: "agents", Reason: "off"}},
 		// Denied: the owner has to ask anew.
 		{ErrKilled, Refusal{Rule: "kill"}},
 		{ErrAskedOtherwise, Refusal{Rule: ruleChangedSince}},

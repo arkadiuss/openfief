@@ -325778,3 +325778,257 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-fiefs
+  - id: SYM-rights-internal-identity-fief-fieflinks-follows
+    title: FiefLinks.Follows
+    status: active
+    sourceFile: internal/identity/fief.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a fief's thesis versions, 2026-12-24
+      recorded_at: 2026-12-25T11:52:43.198Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-sight
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-fief-test-versionrecord
+    title: versionRecord
+    status: active
+    sourceFile: internal/identity/fief_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a fief's thesis versions, 2026-12-24
+      recorded_at: 2026-12-25T11:52:55.686Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-sight
+  - id: SYM-rights-internal-identity-spicedb-fiefs-versionid
+    title: versionID
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a fief's thesis versions, 2026-12-24
+      recorded_at: 2026-12-25T11:53:09.392Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-fief-sight
+      - type: implements
+        target: REQ-identity-fief-two-grants
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-testcontracttwofiefsofonethesis
+    title: TestContractTwoFiefsOfOneThesis
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a fief's thesis versions, 2026-12-24
+      recorded_at: 2026-12-25T11:53:21.105Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-sight
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-wantnoagent
+    title: contract.wantNoAgent
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a fief's thesis versions, 2026-12-24
+      recorded_at: 2026-12-25T11:53:32.324Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-rights
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-objectof
+    title: objectOf
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a fief's thesis versions, 2026-12-24
+      recorded_at: 2026-12-25T11:53:44.178Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-sight
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-sightrecords
+    title: sightRecords
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a fief's thesis versions, 2026-12-24
+      recorded_at: 2026-12-25T11:53:55.850Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-sight
+  - id: SYM-rights-internal-identity-spicedb-fiefs-contract-test-versionof
+    title: versionOf
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_contract_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a fief's thesis versions, 2026-12-24
+      recorded_at: 2026-12-25T11:54:07.971Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-sight
+  - id: SYM-rights-internal-identity-spicedb-fiefs-test-testalateplacementendsnoagentanew
+    title: TestALatePlacementEndsNoAgentAnew
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on placing a fief, 2026-12-24
+      recorded_at: 2026-12-25T13:27:50.331Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-placed-late
+  - id: SYM-rights-internal-identity-spicedb-fiefs-test-stored
+    title: stored
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on placing a fief, 2026-12-24
+      recorded_at: 2026-12-25T13:28:01.783Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-placed-late
+  - id: SYM-rights-internal-identity-spicedb-fiefs-test-wanttuples
+    title: wantTuples
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The security review's finding on placing a fief, 2026-12-24
+      recorded_at: 2026-12-25T13:28:12.348Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-fief-placed-late
+  - id: SYM-rights-cmd-core-agents-agentgate-mayactivate
+    title: agentGate.MayActivate
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T13:28:32.720Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-activation-switch
+      - type: implements
+        target: REQ-fiefs-activation-needs-agents-on
+  - id: SYM-rights-cmd-core-agents-agentgate-toggled
+    title: agentGate.toggled
+    status: active
+    sourceFile: cmd/core/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T13:28:52.053Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-activation-switch
+      - type: implements
+        target: REQ-fiefs-activation-needs-agents-on
+  - id: SYM-rights-cmd-core-agents-test-testactivatingasksnospicedb
+    title: TestActivatingAsksNoSpiceDB
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T13:29:05.571Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-activation-switch
+  - id: SYM-rights-cmd-core-agents-test-testnofiefbecomesactivewhileagentsareoff
+    title: TestNoFiefBecomesActiveWhileAgentsAreOff
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T13:29:17.054Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-activation-switch
+  - id: SYM-rights-cmd-core-agents-test-agentson
+    title: agentsOn
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T13:29:28.442Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-activation-switch
+  - id: SYM-rights-cmd-core-agents-test-agentson-mayactivate
+    title: agentsOn.MayActivate
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T13:29:39.799Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-activation-switch
+  - id: SYM-rights-cmd-core-agents-test-wantanswer
+    title: wantAnswer
+    status: active
+    sourceFile: cmd/core/agents_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T13:29:49.940Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-activation-switch
+  - id: SYM-rights-internal-fiefs-app-agents-agentswitch
+    title: AgentSwitch
+    status: active
+    sourceFile: internal/fiefs/app/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T13:30:00.683Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-activation-switch
+      - type: implements
+        target: REQ-fiefs-activation-needs-agents-on
+  - id: SYM-rights-internal-fiefs-app-agents-fiefs-withagentswitch
+    title: Fiefs.WithAgentSwitch
+    status: active
+    sourceFile: internal/fiefs/app/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T13:30:11.178Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-activation-switch
+      - type: implements
+        target: REQ-fiefs-activation-needs-agents-on
+  - id: SYM-rights-internal-fiefs-app-agents-fiefs-mayactivate
+    title: Fiefs.mayActivate
+    status: active
+    sourceFile: internal/fiefs/app/agents.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T13:30:21.540Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-activation-switch
+      - type: implements
+        target: REQ-fiefs-activation-needs-agents-on

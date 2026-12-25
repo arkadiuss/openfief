@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ac95dc700aea
+  - type: specified_by
+    from: REQ-identity-fief-placed-late
+    to: SCEN-identity-fief-placed-late
+    created_at: 2026-12-25T13:23:48.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88f10809cb8c
+  - type: depends_on
+    from: REQ-identity-fief-placed-late
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-25T13:23:48.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bb820908a23
