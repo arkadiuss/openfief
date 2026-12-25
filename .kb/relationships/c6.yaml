@@ -1406,6 +1406,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fec98b3f9954
+  - type: implements
+    from: SYM-m1-fiefs-app-listing-historyentry-cursor
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:27:55.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e14d1842ab39
+  - type: covered_by
+    from: SYM-m1-fiefs-app-listing-historyentry-cursor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:27:55.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d12b539580a8
   - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-testsimulatedbrokerworksonlyonademo
     to: TEST-core-simulated-broker

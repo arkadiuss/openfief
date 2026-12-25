@@ -1252,6 +1252,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66eda82a6a62
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getlimitprice
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:10:55.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c358229620cb
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getlimitprice
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:10:55.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7b11e3a2f96
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getlimitprice
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:10:55.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-973de0e45a07
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse-descriptor
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:21:24.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f570926d0db2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse-descriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:21:24.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0afb91976848
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse-descriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:21:24.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-364f877464e5
   - type: executable_for
     from: SYM-gateway-execution-account-test-testledgershortofitsfiefs
     to: TEST-execution-compare-account
@@ -1287,3 +1329,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be77634c725d
+  - type: implements
+    from: SYM-m1-views-app-fiefview-names
+    to: REQ-views-fief-damaged-hides-none
+    created_at: 2026-12-25T02:20:14.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-868951bfbc3c
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-names
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-25T02:20:15.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c089052bdb5

@@ -1427,6 +1427,111 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6913330d5a5e
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-pbfieforder
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:35:33.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-925f4228ee3c
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbfieforder
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:35:33.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64a87feb8cce
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbfieforder
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:35:33.053Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af65dff5c728
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefgains-string
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:51:02.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7a20c9e424e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefgains-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:51:02.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b73ef2cdd22
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefgains-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:51:02.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9570f13a7d30
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-protoreflect
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:02:42.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e56b25e37210
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:02:42.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46431dc4c912
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:02:42.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11014399eb16
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:18:59.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9247a587eca
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:18:59.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-338a20e0e460
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:18:59.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62e41eefd9ee
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsrequest-getorigin
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:20:29.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1599b1c4254
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsrequest-getorigin
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:20:29.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74e129a6cd6b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsrequest-getorigin
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:20:29.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73b58fbce723
   - type: covered_by
     from: SYM-gateway-execution-app-settlingorder-refsof
     to: TEST-core-gateway-settling

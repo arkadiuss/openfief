@@ -1154,6 +1154,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-824e8259d63b
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefaccess-test-checkownersfief
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:22:34.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81c0efc9e47e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-isfiefhistoryentry-what
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:17:18.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f32f9f86328a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-isfiefhistoryentry-what
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:17:18.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd82258e597d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-isfiefhistoryentry-what
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:17:18.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7592f8aebd3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsrequest-getsessiontoken
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:18:51.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6167456f3703
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsrequest-getsessiontoken
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:18:51.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91b4bab0bf90
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsrequest-getsessiontoken
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:18:51.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c148fae1050e
   - type: verified_by
     from: SCEN-identity-agent-own-fief
     to: TEST-identity-fief-rights

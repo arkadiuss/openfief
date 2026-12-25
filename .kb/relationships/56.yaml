@@ -1406,6 +1406,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e7c862972fc2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getstatus
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:10:01.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf2ecfa99bf8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getstatus
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:10:01.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32b62a1bcbe0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getstatus
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:10:01.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac506965657b
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-agentmay
     to: TEST-identity-fief-rights

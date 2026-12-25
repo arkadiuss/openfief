@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
+	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
 // webFS holds the page templates and the static files the UI serves:
@@ -42,33 +43,36 @@ type page struct {
 // the number format f (D-113).
 func templateFuncs(f numberFormat) template.FuncMap {
 	return template.FuncMap{
-		"money":          f.money,
-		"amount":         f.amount,
-		"share":          share,
-		"percent":        percent,
-		"book":           bookLabel,
-		"instrument":     instrumentLabel,
-		"enum":           enumLabel,
-		"balance":        f.balance,
-		"missing":        missingLabel,
-		"wrapper":        wrapperLabel,
-		"formLabel":      formLabel,
-		"className":      classLabel,
-		"feeRule":        f.feeRule,
-		"trust":          trustLabel,
-		"unapproved":     unapproved,
-		"badge":          badgeOf,
-		"roleFields":     roleFields,
-		"sleeveSelect":   sleeveSelect,
-		"terms":          termsFields,
-		"themeColor":     themeColor,
-		"waitingRows":    waitingRows,
-		"signed":         f.signed,
-		"clientEvents":   func() bool { return false }, // execute sets the real answer
-		"askLink":        askLink,
-		"askVals":        askVals,
-		"thesisCardNote": func() string { return thesisCardNote },
-		"needsAction":    needsAction,
+		"money":           f.money,
+		"amount":          f.amount,
+		"share":           share,
+		"percent":         percent,
+		"book":            bookLabel,
+		"instrument":      instrumentLabel,
+		"enum":            enumLabel,
+		"balance":         f.balance,
+		"missing":         missingLabel,
+		"wrapper":         wrapperLabel,
+		"formLabel":       formLabel,
+		"className":       classLabel,
+		"feeRule":         f.feeRule,
+		"trust":           trustLabel,
+		"unapproved":      unapproved,
+		"badge":           badgeOf,
+		"roleFields":      roleFields,
+		"sleeveSelect":    sleeveSelect,
+		"terms":           termsFields,
+		"themeColor":      themeColor,
+		"waitingRows":     waitingRows,
+		"signed":          f.signed,
+		"clientEvents":    func() bool { return false }, // execute sets the real answer
+		"askLink":         askLink,
+		"askVals":         askVals,
+		"thesisCardNote":  func() string { return thesisCardNote },
+		"needsAction":     needsAction,
+		"sideWord":        sideWord,
+		"shownID":         shownID,
+		"shownInstrument": func(i *viewsv1.Instrument) []textPart { return shownID(instrumentLabel(i)) },
 
 		"proposalTarget": proposalTarget,
 		"driftPoints":    driftPoints,

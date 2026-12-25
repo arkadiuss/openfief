@@ -1392,6 +1392,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a182129fbce5
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-pbfiefthesis
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:35:21.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-540ecc17f53e
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbfiefthesis
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:35:21.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b19bbfd37f01
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbfiefthesis
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:35:21.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d61d0dbad15e
+  - type: implements
+    from: SYM-m1-views-fief-newfiefthesis
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:37:17.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8d1145b534b
+  - type: covered_by
+    from: SYM-m1-views-fief-newfiefthesis
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:37:17.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa4f64a50e68
+  - type: covered_by
+    from: SYM-m1-views-fief-newfiefthesis
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:37:17.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2c1c2ac0f9d
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contractreaders
     to: TEST-identity-fief-rights

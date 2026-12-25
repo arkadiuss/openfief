@@ -1735,6 +1735,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fce89c55a9a
+  - type: verified_by
+    from: SCEN-ui-fiefs-under-accounts
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T19:42:32.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51d9e1045a39
+  - type: verified_by
+    from: SCEN-ui-fiefs-under-accounts
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T19:42:32.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51f2cf19be4c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-descriptor
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:16:44.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f16708b465d6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-descriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:16:44.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-004c37938ce0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-descriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:16:44.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-737482b7be46
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-leasechange
     to: TEST-core-fief-approvals

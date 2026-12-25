@@ -1,0 +1,37 @@
+{{define "content"}}
+{{template "accounts-views" "fiefs"}}
+{{with .Data}}
+{{if .Fiefs}}
+<p class="lede">Each fief is one agent's budget for one thesis, inside one account. Text in a frame is the agent's own.</p>
+<ul class="plain fiefs">
+  {{range .Fiefs}}
+  <li class="card">
+    <div class="card-head">
+      <h2 class="fief-name">{{template "canton" .Over}}<a href="{{.Href}}">{{if .GetUnreadable}}A fief that can't be read{{else if .GetAccountName}}Fief in {{.GetAccountName}}{{else}}Fief{{end}}</a></h2>
+      <span class="pills"><span class="pill {{.State.Pill}}">{{.State.Label}}</span>{{with .Mode.Label}}<span class="pill pill-neutral">{{.}}</span>{{end}}</span>
+    </div>
+    {{if .GetUnreadable}}
+    <p class="alert alert-warn">The core can't read this fief's record. The log says why. The other fiefs are not affected.</p>
+    <p class="help">Fief {{template "shown-id" .GetId}}</p>
+    {{else}}
+    {{if .Statement}}{{template "shown-text" .Statement}}{{else}}<p class="muted">Its thesis can't be read.</p>{{end}}
+    {{if .Uses}}{{template "fief-meter" .}}{{end}}
+    <dl class="facts">
+      <div><dt>Lease</dt><dd class="mono">{{with .GetLease}}{{money .}}{{else}}Not set yet{{end}}</dd></div>
+      {{if .Uses}}<div><dt>Used</dt><dd class="mono">{{with .GetUsage.GetTotal}}{{money .}}{{else}}Not known{{end}}</dd></div>{{end}}
+      {{if .Runs}}<div><dt>Left</dt><dd class="mono">{{with .GetUsage.GetLeft}}{{money .}}{{else}}Not known{{end}}</dd></div>{{end}}
+      {{if .Runs}}<div><dt>Value</dt><dd>{{template "fief-value" .}}</dd></div>{{end}}
+      {{if .Runs}}<div><dt>Fall from the peak</dt><dd>{{template "fief-fall" .}}</dd></div>{{end}}
+      <div><dt>Account</dt><dd>{{if .GetAccountId}}<a href="/accounts/{{.GetAccountId}}">{{or .GetAccountName .GetAccountId}}</a>{{else}}Not chosen yet{{end}}</dd></div>
+      <div><dt>Agent</dt><dd>{{template "shown-id" .Agent}}</dd></div>
+    </dl>
+    {{end}}
+  </li>
+  {{end}}
+</ul>
+{{if .Next}}<p><a href="{{.Next}}" rel="next">More fiefs</a></p>{{end}}
+{{else}}
+<div class="card state">{{template "kasztan" "asleep"}}<div><p class="state-title">No fiefs yet.</p><p class="muted">A fief appears here as soon as one is proposed. It gets a lease only when you approve it.</p></div></div>
+{{end}}
+{{end}}
+{{end}}

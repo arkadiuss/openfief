@@ -1225,6 +1225,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-fad4b8313e4a
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-everyone
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:23:25.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-998e1bfc6661
+  - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-reconciletheses
     to: TEST-identity-fief-sight
     created_at: 2026-12-24T19:12:22.377Z

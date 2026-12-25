@@ -37,6 +37,8 @@
 // one; the page reports each state and the console holds no policy violation; the first UI has no widget.
 // The owner's approvals (D-244), over a test-only kind: what waits is listed and counted, a request's page shows what is signed, one passkey
 // prompt approves it, and one this UI can't read, or a page that shows something else, can't be approved.
+// The owner's fiefs (D-239): the Accounts page links to them, and the list and a fief's page can be read without JavaScript in both themes, at
+// 360 px and at desktop width, the meters drawn inside their track; a viewer's pages have no link and the pages are refused them.
 // The owner's switch for the pages' client events (D-227) is in Settings: on by default, off removes the reporting script from every page.
 // Usage: node scripts/ui-browser.mjs <screenshot-dir>
 // The browser is DOCS_CHROMIUM, else a Playwright-managed Chromium, else the installed Google Chrome.
@@ -87,6 +89,7 @@ const pages = {
   instrument: '/instruments/XX0000000001?account=acc-synthetic-1', 'instrument-isin-pending': '/instruments/PLCOI1130004', holdings: '/holdings?by=currency&key=EUR', inbox: '/inbox',
   'inbox-acknowledged': '/inbox?view=acknowledged', 'inbox-done': '/inbox?view=done', sleeves: '/sleeves', plugins: '/plugins',
   settings: '/settings', models: '/settings/models', theses: '/settings/theses', approvals: '/inbox/approvals', approval: '/inbox/approvals/00112233445566aa', 'approval-free-text': '/inbox/approvals/00112233445566dd', 'approval-unknown-kind': '/inbox/approvals/00112233445566cc', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
+  fiefs: '/fiefs', 'fief-active': '/fiefs/fief-active', 'fief-suspended': '/fiefs/fief-suspended', 'fief-proposed': '/fiefs/fief-proposed', 'fief-unreadable': '/fiefs/fief-unreadable', 'fief-revoked': '/fiefs/fief-revoked',
 };
 // The check pages D-192 removed; each redirects to the Inbox.
 const removedPages = ['/attention', '/tickers', '/assertions', '/price-checks', '/transfers'];
@@ -1245,6 +1248,43 @@ async function approvals(browser) {
   await ctx.close();
 }
 
+// fiefs checks the owner's fiefs (D-239) with JavaScript off, narrow and wide, in both themes: the Accounts page links to them, a fief opens from the
+// list, a meter's parts stay inside it, no page scrolls sideways, and the pages only read. A viewer has neither the link nor the pages.
+async function fiefs(browser) {
+  for (const [width, scheme] of [[360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']]) {
+    const label = `fiefs ${width} px ${scheme}`;
+    const ctx = await context(browser, { viewport: { width, height: 800 }, colorScheme: scheme, javaScriptEnabled: false }, true);
+    const page = await ctx.newPage();
+    await page.goto(base + '/accounts', { waitUntil: 'networkidle' });
+    await Promise.all([page.waitForURL('**/fiefs'), page.click('nav[aria-label="Accounts views"] a[href="/fiefs"]')]);
+    check(await page.locator('nav[aria-label="Main"] a[href="/accounts"][aria-current="page"]').isVisible(), `${label}: the navigation does not mark Accounts`);
+    check(await page.locator('.fiefs > li').count() === 5, `${label}: the list does not have the fakes' 5 fiefs`);
+    check(await sideways(page) <= 0, `${label}: the list scrolls sideways`);
+    await page.screenshot({ path: path.join(out, `nojs-${width}-${scheme}-fiefs.png`), fullPage: true });
+    for (const meter of await page.locator('.fief-meter svg').all()) {
+      const track = await meter.locator('.track').boundingBox();
+      for (const part of await meter.locator('.fill').all()) {
+        const box = await part.boundingBox();
+        check(box.x >= track.x - 1 && box.x + box.width <= track.x + track.width + 1, `${label}: a part of a meter lies outside it`);
+      }
+    }
+    await Promise.all([page.waitForURL('**/fiefs/fief-suspended'), page.click('a[href="/fiefs/fief-suspended"]')]);
+    check((await page.textContent('main')).includes('Why it is suspended'), `${label}: a suspended fief's page does not say why`);
+    check(await sideways(page) <= 0, `${label}: a fief's page scrolls sideways`);
+    check(await page.locator('main form').count() === 0, `${label}: a fief's page has a form`);
+    await ctx.close();
+  }
+  const ctx = await context(browser, { viewport: { width: 360, height: 780 } }, false);
+  const page = await ctx.newPage();
+  await page.goto(base + '/test/sign-in-viewer', { waitUntil: 'networkidle' });
+  await page.goto(base + '/accounts', { waitUntil: 'networkidle' });
+  check(await page.locator('a[href="/fiefs"]').count() === 0, "fiefs: a viewer's pages link to them");
+  for (const target of ['/fiefs', '/fiefs/fief-active']) {
+    check((await page.goto(base + target)).status() === 403, `fiefs: a viewer is not refused ${target}`);
+  }
+  await ctx.close();
+}
+
 // auditLog checks Settings' Audit log (D-211) at phone and desktop width: the filter applies from its form, a viewer's
 // row is named, and the table does not scroll the page sideways.
 async function auditLog(browser) {
@@ -1490,6 +1530,7 @@ try {
   await passkeyCheck(browser);
   await addPasskey(browser);
   await approvals(browser);
+  await fiefs(browser);
   await returnAfterLogin(browser);
   await people(browser);
   await auditLog(browser);

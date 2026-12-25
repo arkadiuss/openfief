@@ -1532,6 +1532,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b71e69db5151
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryresponse-protoreflect
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:56:27.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd0e39ac4e14
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryresponse-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:56:27.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-906662b2c55d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryresponse-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:56:27.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0523417106e
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-ask
     to: TEST-core-fief-approvals
