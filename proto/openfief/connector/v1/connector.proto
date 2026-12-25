@@ -224,6 +224,13 @@ message Price {
   string date = 2;
   // The closing price, in the currency the instrument is quoted in.
   Money close = 3;
+  // How many units were traded on that day, as a decimal string that isn't
+  // negative (D-273). It counts the units that close prices, so the two
+  // multiplied are the day's turnover: a volume the source adjusted for a
+  // later split goes with no unadjusted close. Leave it out when the source has
+  // none, or none that fits the close: no volume isn't a volume of "0", a day
+  // on which nothing was traded.
+  optional string volume = 4;
 }
 
 // FxRate is the value in its base currency of one unit of a currency on a

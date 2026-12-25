@@ -1455,6 +1455,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e86cea70874
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-amounttext
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:05:07.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ed3f4401f1a
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-amounttext
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:05:07.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e68e19c999f6
   - type: executable_for
     from: SYM-gateway-execution-account-test-share
     to: TEST-execution-compare-account
@@ -1504,6 +1518,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e0c80029f69
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-rulebooktoroute
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:53:48.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb42b7e98a7f
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-rulebooktoroute
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T19:53:48.845Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a7aeb17f1bb
   - type: executable_for
     from: SYM-m1-execution-app-simbroker-market-test-noerr
     to: TEST-execution-simulated-market

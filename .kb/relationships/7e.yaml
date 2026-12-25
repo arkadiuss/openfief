@@ -1427,6 +1427,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6913330d5a5e
+  - type: verified_by
+    from: SCEN-valuation-price-volume
+    to: TEST-valuation-price-volume
+    created_at: 2026-12-24T18:27:18.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f77c25104021
   - type: implements
     from: SYM-m1-views-connectapi-fiefs-pbfieforder
     to: REQ-views-fief-page-whole-budget

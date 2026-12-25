@@ -1336,6 +1336,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70ce348b9a75
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-rulesets
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:52:01.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65fb98441079
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-rulesets
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T15:52:01.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9e92dd0dabc
   - type: implements
     from: SYM-m1-views-ui-fiefwords-modeword
     to: REQ-ui-fief-pages-read-only

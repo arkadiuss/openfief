@@ -1372,20 +1372,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-2ace02154e78
   - type: implements
-    from: SYM-m1-execution-app-submit-budgetledger-state
-    to: REQ-execution-approval-rechecks-rules
-    created_at: 2026-12-23T18:44:00.596Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9fc1836980d6
-  - type: covered_by
-    from: SYM-m1-execution-app-submit-budgetledger-state
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T18:44:00.615Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1cf421dbc754
-  - type: implements
     from: SYM-m1-execution-postgres-store-intentrow-confirm
     to: REQ-execution-corrections-stored
     created_at: 2026-12-23T18:44:26.682Z
@@ -1588,6 +1574,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-326c3982a93c
+  - type: covered_by
+    from: SYM-m1-execution-simulatedvenue-simulatedturnoverdays
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:39:17.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-782a025bd3d6
+  - type: implements
+    from: SYM-m1-execution-simulatedvenue-simulatedturnoverdays
+    to: REQ-execution-stored-turnover
+    created_at: 2026-12-24T18:39:17.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b978929d71a5
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-attempts
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T23:02:25.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a776e4c24831
+  - type: implements
+    from: SYM-m1-execution-app-ports-attempts
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T23:02:25.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1e513418598
   - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-testagrantendedwhileitismadeleavesnothing
     to: TEST-identity-grants-at-once

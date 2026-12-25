@@ -1609,6 +1609,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28185455f9ab
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-askmarket
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:53:34.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0904f37aa989
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-askmarket
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T19:53:34.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c76741e8fad9
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testreactivationbringsrules
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T23:27:27.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca8d01745bd3
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-number
     to: REQ-views-fief-page-whole-budget

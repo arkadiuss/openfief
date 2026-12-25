@@ -446,13 +446,14 @@ func TestTwoApprovalsOfOneIntentCountOnce(t *testing.T) {
 }
 
 // everything is every row of the ledger's tables and of the outbox, with the
-// transaction that wrote it, so that a row written again as it was shows too.
+// transaction that wrote it, so that a row written again as it was shows too. The attempts
+// to send an intent aren't in it: they stay whatever comes of one.
 func (f *ledgerFixture) everything(t *testing.T) string {
 	t.Helper()
 	return one[string](t, f, `
 		SELECT string_agg(concat_ws(' ', schemaname, tablename, query_to_xml(format('SELECT t.xmin, t.* FROM %I.%I t ORDER BY t::text', schemaname, tablename), nulls => true, tableforest => true, targetns => '')::text),
 			E'\n' ORDER BY schemaname, tablename)
-		FROM pg_tables WHERE schemaname IN ('fiefs', 'execution') OR tablename = 'river_job'`)
+		FROM pg_tables WHERE (schemaname IN ('fiefs', 'execution') AND tablename <> 'attempt') OR tablename = 'river_job'`)
 }
 
 // TestApprovalNotTakenWritesNothing approves an intent while a rule's data is

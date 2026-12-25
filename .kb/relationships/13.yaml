@@ -1581,6 +1581,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8c2f48dc805
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-isin
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T15:59:45.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e80ef15be5d
   - type: implements
     from: SYM-m1-views-ui-fiefs-fiefkill
     to: REQ-ui-fief-pages-read-only

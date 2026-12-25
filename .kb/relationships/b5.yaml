@@ -1441,6 +1441,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b641d790251
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-sessions
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:35:41.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e08ce969d01
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-sessions
+    to: REQ-execution-simulated-calendar
+    created_at: 2026-12-24T18:35:41.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b31b87cd8b96
+  - type: specified_by
+    from: REQ-execution-market-asked-last
+    to: SCEN-execution-market-asked-last
+    created_at: 2026-12-24T19:49:21.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c33827913d6
+  - type: constrains
+    from: REQ-execution-market-asked-last
+    to: FACT-SUBJECT-EXECUTION-MARKET-ASKED-LAST
+    created_at: 2026-12-24T19:49:21.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b34624bb98bc
+  - type: covered_by
+    from: SYM-m1-execution-beforemarket-needsnomarket
+    to: TEST-execution-before-market
+    created_at: 2026-12-24T19:54:46.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d50ad0f67b8
+  - type: implements
+    from: SYM-m1-execution-beforemarket-needsnomarket
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T19:54:46.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19ef6ade4c60
   - type: implements
     from: SYM-m1-views-ui-fiefs-server-fiefspage
     to: REQ-ui-fief-pages-read-only

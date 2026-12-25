@@ -44,7 +44,7 @@ func inUSD(t *testing.T, amount string) kernel.Money {
 // intent, a buy of 10 units of TESTA at 100 PLN.
 func ruleParams() map[execution.RuleID]execution.RuleParams {
 	return map[execution.RuleID]execution.RuleParams{
-		execution.RuleAllowList:        {execution.ParamISINs: "PLTEST000010"},
+		execution.RuleAllowList:        {execution.ParamInstruments: "PLTEST000010/TESTA"},
 		execution.RulePriceBand:        {execution.ParamWidthPercent: "5"},
 		execution.RuleRateLimit:        {execution.ParamMaxIntents: "2", execution.ParamWindow: "1h"},
 		execution.RuleMinimumLiquidity: {execution.ParamMinTurnover: "50000", execution.ParamCurrency: "PLN"},
@@ -120,10 +120,10 @@ func TestAllowListRule(t *testing.T) {
 	t.Parallel()
 	checkRule(t, execution.RuleAllowList, []ruleCase{
 		{"the only one listed", nil, nil, true},
-		{"one of two listed", execution.RuleParams{execution.ParamISINs: "US0378331005, PLTEST000010"}, nil, true},
-		{"another is listed", execution.RuleParams{execution.ParamISINs: "US0378331005"}, nil, false},
-		{"a sale of one that isn't", execution.RuleParams{execution.ParamISINs: "US0378331005"}, sell, false},
-		{"another symbol of a listed ISIN", nil, func(i *execution.Intent, _ *execution.RuleState) { i.Instrument.Symbol = "TESTX" }, true},
+		{"one of two listed", execution.RuleParams{execution.ParamInstruments: "US0378331005/OTHER, PLTEST000010/TESTA"}, nil, true},
+		{"another is listed", execution.RuleParams{execution.ParamInstruments: "US0378331005/OTHER"}, nil, false},
+		{"a sale of one that isn't", execution.RuleParams{execution.ParamInstruments: "US0378331005/OTHER"}, sell, false},
+		{"another symbol of a listed ISIN", nil, func(i *execution.Intent, _ *execution.RuleState) { i.Instrument.Symbol = "TESTX" }, false},
 		{"no instrument", nil, func(i *execution.Intent, _ *execution.RuleState) { i.Instrument = ledger.Instrument{} }, false},
 	})
 }
@@ -239,6 +239,10 @@ func TestRateLimitRule(t *testing.T) {
 		{"an intent with no time", nil, after(&execution.Activity{Submitted: []execution.Submission{{Intent: "other-1"}}}), false},
 		{"an intent with no ID", nil, after(&execution.Activity{Submitted: []execution.Submission{{At: ruleNow()}}}), false},
 		{"itself and one before it", nil, after(&execution.Activity{Submitted: []execution.Submission{{Intent: "intent-1", At: ruleNow()}, {Intent: "other-1", At: ruleNow()}}}), true},
+		{"sent once before under its own ID", nil, after(&execution.Activity{Repeats: []time.Time{ruleNow().Add(-time.Minute)}}), true},
+		{"sent twice before under its own ID", nil, after(&execution.Activity{Repeats: []time.Time{ruleNow(), ruleNow().Add(-time.Hour)}}), false},
+		{"sent before the window too", nil, after(&execution.Activity{Repeats: []time.Time{ruleNow(), ruleNow().Add(-2 * time.Hour)}}), true},
+		{"sent before at no time", nil, after(&execution.Activity{Repeats: []time.Time{{}}}), false},
 		{"no current time", nil, func(_ *execution.Intent, s *execution.RuleState) { s.Now = time.Time{} }, false},
 	})
 }
@@ -379,9 +383,10 @@ func TestRulesRefuseBadParameters(t *testing.T) {
 		params execution.RuleParams
 	}{
 		{"no allow-list", execution.RuleAllowList, nil},
-		{"an empty allow-list", execution.RuleAllowList, execution.RuleParams{execution.ParamISINs: ""}},
-		{"a symbol on the allow-list", execution.RuleAllowList, execution.RuleParams{execution.ParamISINs: "PLTEST000010,TESTA"}},
-		{"an allow-list ending in a comma", execution.RuleAllowList, execution.RuleParams{execution.ParamISINs: "PLTEST000010,"}},
+		{"an empty allow-list", execution.RuleAllowList, execution.RuleParams{execution.ParamInstruments: ""}},
+		{"a symbol on the allow-list", execution.RuleAllowList, execution.RuleParams{execution.ParamInstruments: "PLTEST000010/TESTA,TESTB"}},
+		{"an instrument without a symbol", execution.RuleAllowList, execution.RuleParams{execution.ParamInstruments: "PLTEST000010"}},
+		{"an allow-list ending in a comma", execution.RuleAllowList, execution.RuleParams{execution.ParamInstruments: "PLTEST000010/TESTA,"}},
 		{"a parameter of limit orders only", execution.RuleLimitOnly, execution.RuleParams{"market": "yes"}},
 		{"no width", execution.RulePriceBand, nil},
 		{"a zero width", execution.RulePriceBand, band("0")},

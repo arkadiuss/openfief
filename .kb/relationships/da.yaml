@@ -1763,6 +1763,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c3378d8cc6b
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-available
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-25T03:35:52.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5df178baabe8
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-available
+    to: REQ-execution-needs-fresh-reconciliation
+    created_at: 2026-12-25T03:35:52.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b832c455d2e
   - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-interrupted-savegrant
     to: TEST-identity-grants-at-once

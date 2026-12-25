@@ -1280,6 +1280,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20560a291fd7
+  - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-parsed
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T20:20:08.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5608447ae46
+  - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-parsed
+    to: TEST-execution-agent-view
+    created_at: 2026-12-24T20:20:08.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ce2e7792254
   - type: verified_by
     from: SCEN-views-fief-page-whole-budget
     to: TEST-core-fief-pages

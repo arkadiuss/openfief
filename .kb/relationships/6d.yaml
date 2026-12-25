@@ -1707,6 +1707,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-39ca7018d856
+  - type: covered_by
+    from: SYM-m1-fiefs-app-rulesets-fiefs-tightenrules
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:58:44.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc875a8ff003
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-fiefs-tightenrules
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:58:44.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd7d33f36852
   - type: implements
     from: SYM-m1-views-fief-fiefpagesize
     to: REQ-views-fief-page-whole-budget

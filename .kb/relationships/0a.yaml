@@ -1651,6 +1651,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-275e02a91219
+  - type: specified_by
+    from: REQ-execution-latest-price
+    to: SCEN-execution-latest-price
+    created_at: 2026-12-24T15:46:28.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64a8ff653870
+  - type: constrains
+    from: REQ-execution-latest-price
+    to: FACT-SUBJECT-EXECUTION-LATEST-PRICE
+    created_at: 2026-12-24T15:46:28.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e70e56140a1
+  - type: executable_for
+    from: SYM-m1-cmd-core-budgetledger-test-ledgerfixture-rules
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:47:31.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c609a9990a2b
+  - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-market-sessions
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:51:10.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-805a31c62933
   - type: executable_for
     from: SYM-m1-views-ui-fiefs-test-testtheaccountspagelinkstothefiefsoncethereisone
     to: TEST-ui-fiefs
@@ -1805,3 +1833,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0336694c90ac
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-ledgerfixture-wantrows
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:37:22.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-624705b7c8f5

@@ -1610,6 +1610,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b424cbed1f12
   - type: executable_for
+    from: SYM-m1-execution-scope-test-testpolicyversionnamestherulesetandtherules
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:56:10.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d6dc834d8c3
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-testrulesetloosenedwherenothingcompares
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:01:35.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1a99bf9fad8
+  - type: executable_for
     from: SYM-gateway-cmd-core-budgetledger-misreported-test-testfillofanotherorderisnotthewithdrawnones
     to: TEST-core-budget-ledger
     created_at: 2026-12-24T14:47:18.373Z

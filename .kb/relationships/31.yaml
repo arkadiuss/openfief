@@ -1287,6 +1287,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ee76ec6af63
+  - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-market-fail
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:51:40.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c29e4c006e2c
   - type: implements
     from: SYM-m1-views-ui-fiefwords-entryof
     to: REQ-ui-fief-pages-read-only
@@ -1385,3 +1392,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-750949028d39
+  - type: covered_by
+    from: SYM-m1-execution-simulatedvenue-simulatedsessions
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:38:48.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28fcfe0c7db8
+  - type: implements
+    from: SYM-m1-execution-simulatedvenue-simulatedsessions
+    to: REQ-execution-simulated-calendar
+    created_at: 2026-12-24T18:38:48.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20303cf8b88f

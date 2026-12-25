@@ -1574,6 +1574,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8449ac6ea41
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-testchangerules
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:01:48.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03e9a03b84d7
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-side
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:02:01.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6b5a328502f
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-side
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:02:02.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d1256f9b713
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-getquoteagetradingdays
     to: REQ-views-fief-page-whole-budget

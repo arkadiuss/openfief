@@ -1399,6 +1399,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44b736ba503e
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-fiefrules-policy
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:52:32.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df422e90f30d
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-fiefrules-policy
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T15:52:32.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1949f33ec48b
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-calendars
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:53:04.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d775dc8b339
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-calendars
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T15:53:04.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7305904f37e
   - type: implements
     from: SYM-m1-views-fief-fieforder
     to: REQ-views-fief-page-whole-budget

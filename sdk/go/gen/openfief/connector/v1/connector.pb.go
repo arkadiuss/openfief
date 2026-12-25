@@ -1136,7 +1136,14 @@ type Price struct {
 	Instrument *Instrument            `protobuf:"bytes,1,opt,name=instrument,proto3" json:"instrument,omitempty"`
 	Date       string                 `protobuf:"bytes,2,opt,name=date,proto3" json:"date,omitempty"`
 	// The closing price, in the currency the instrument is quoted in.
-	Close         *Money `protobuf:"bytes,3,opt,name=close,proto3" json:"close,omitempty"`
+	Close *Money `protobuf:"bytes,3,opt,name=close,proto3" json:"close,omitempty"`
+	// How many units were traded on that day, as a decimal string that isn't
+	// negative (D-273). It counts the units that close prices, so the two
+	// multiplied are the day's turnover: a volume the source adjusted for a
+	// later split goes with no unadjusted close. Leave it out when the source has
+	// none, or none that fits the close: no volume isn't a volume of "0", a day
+	// on which nothing was traded.
+	Volume        *string `protobuf:"bytes,4,opt,name=volume,proto3,oneof" json:"volume,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1190,6 +1197,13 @@ func (x *Price) GetClose() *Money {
 		return x.Close
 	}
 	return nil
+}
+
+func (x *Price) GetVolume() string {
+	if x != nil && x.Volume != nil {
+		return *x.Volume
+	}
+	return ""
 }
 
 // FxRate is the value in its base currency of one unit of a currency on a
@@ -3815,13 +3829,15 @@ const file_openfief_connector_v1_connector_proto_rawDesc = "" +
 	"\aProblem\x126\n" +
 	"\x04kind\x18\x01 \x01(\x0e2\".openfief.connector.v1.ProblemKindR\x04kind\x12\x10\n" +
 	"\x03ref\x18\x02 \x01(\tR\x03ref\x12\x16\n" +
-	"\x06reason\x18\x03 \x01(\tR\x06reason\"\x92\x01\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\"\xba\x01\n" +
 	"\x05Price\x12A\n" +
 	"\n" +
 	"instrument\x18\x01 \x01(\v2!.openfief.connector.v1.InstrumentR\n" +
 	"instrument\x12\x12\n" +
 	"\x04date\x18\x02 \x01(\tR\x04date\x122\n" +
-	"\x05close\x18\x03 \x01(\v2\x1c.openfief.connector.v1.MoneyR\x05close\"`\n" +
+	"\x05close\x18\x03 \x01(\v2\x1c.openfief.connector.v1.MoneyR\x05close\x12\x1b\n" +
+	"\x06volume\x18\x04 \x01(\tH\x00R\x06volume\x88\x01\x01B\t\n" +
+	"\a_volume\"`\n" +
 	"\x06FxRate\x12\x1a\n" +
 	"\bcurrency\x18\x01 \x01(\tR\bcurrency\x12\x12\n" +
 	"\x04date\x18\x02 \x01(\tR\x04date\x12\x12\n" +
@@ -4239,6 +4255,7 @@ func file_openfief_connector_v1_connector_proto_init() {
 	if File_openfief_connector_v1_connector_proto != nil {
 		return
 	}
+	file_openfief_connector_v1_connector_proto_msgTypes[9].OneofWrappers = []any{}
 	file_openfief_connector_v1_connector_proto_msgTypes[35].OneofWrappers = []any{
 		(*ImportFileRequest_Header)(nil),
 		(*ImportFileRequest_Chunk)(nil),

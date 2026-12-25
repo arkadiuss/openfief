@@ -294,6 +294,9 @@ type Reactivation struct {
 	// active again, all three as they are to be, tighter or looser. Nil keeps
 	// them.
 	Settings *Settings
+	// Rules are the fief's rule set once active again, looser or tighter, with the
+	// version the owner saw. Nil keeps the one it has.
+	Rules *RuleChange
 	// Now is the fief's peak and value now, which the drawdown limit is
 	// compared with. Its FallPercent is what the owner is shown.
 	Now *Valuation
@@ -326,7 +329,8 @@ type ToppedUp struct {
 
 // ReapproveWith makes a suspended fief active again, on the owner's passkey
 // approval of r, which it fails with ErrApprovalNeeded without, and in r's
-// mode if it sets one; no intent of the fief is then left to carry over, since
+// mode if it sets one; a rule set r brings has to be one for the fief's lease, or it
+// fails with ErrInvalidRuleSet; no intent of the fief is then left to carry over, since
 // it needs every reservation closed. Like HandOver, it fails with ErrNotSettled unless every one of
 // orders, the fief's orders, is confirmed done, cancelled, filled or
 // reconciled, and while a reservation is still open: a fief is reactivated
@@ -551,7 +555,7 @@ func (f *Fief) topUp(amount kernel.Money, now *Valuation) (Budget, ToppedUp, err
 
 // reactivated returns the suspended fief active again in the mode and with the
 // settings of r, or its own. It fails without the owner's approval, for a mode
-// its account doesn't allow, for settings a new fief couldn't have, and for a
+// its account doesn't allow, for settings or rules a new fief couldn't have, and for a
 // drawdown limit not wide enough.
 func (f *Fief) reactivated(r *Reactivation) (Fief, error) {
 	next, err := f.move(EventReapprove)
@@ -573,6 +577,11 @@ func (f *Fief) reactivated(r *Reactivation) (Fief, error) {
 		}
 		next.Budget = f.Budget.clone()
 		next.Budget.gains, next.Budget.ceiling, next.DrawdownLimit = r.Settings.Gains, r.Settings.Ceiling, r.Settings.DrawdownLimit
+	}
+	if r.Rules != nil {
+		if err := r.Rules.To.checkFor(f); err != nil {
+			return Fief{}, err
+		}
 	}
 	return next, f.limitWidened(next.DrawdownLimit, r.Now)
 }

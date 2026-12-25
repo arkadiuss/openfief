@@ -1588,6 +1588,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5247fd71fe7
+  - type: covered_by
+    from: SYM-m1-fiefs-app-rulesets-storedruleset
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:57:22.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c98f85d81a9
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-storedruleset
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:57:22.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04a46a418018
   - type: verified_by
     from: SCEN-ui-approval-only-what-it-reads
     to: TEST-ui-approvals

@@ -46,9 +46,10 @@ func parseWatermark(s string) (watermark, error) {
 	return w, nil
 }
 
-// nextFrom is the first day to ask for key, whose marks are in marks: the
-// day after its mark, or start without one; and whether that day is due,
-// on or before today.
+// nextFrom is the first day to ask for key, whose marks are in marks: its
+// mark, or start without one; and whether that day is due, on or before
+// today. The marked day is asked for again, since what EODHD had of it may
+// have been a part of the day only, with a volume and a close to correct.
 func nextFrom(marks map[string]string, key string, start, today kernel.Date) (kernel.Date, bool) {
 	mark, ok := marks[key]
 	if !ok {
@@ -58,8 +59,7 @@ func nextFrom(marks map[string]string, key string, start, today kernel.Date) (ke
 	if err != nil { // parseWatermark checked every mark
 		return start, !start.After(today)
 	}
-	next := last.AddDays(1)
-	return next, !next.After(today)
+	return last, !last.After(today)
 }
 
 // String is the watermark's text; no marks at all is empty, like a first

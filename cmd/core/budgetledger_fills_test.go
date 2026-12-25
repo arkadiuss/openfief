@@ -321,7 +321,7 @@ func TestSuspendedFiefOverItsLeaseSellsEverything(t *testing.T) {
 	f := newLedgerFixture(t)
 	ins, err := brokertest.Instruments(2)
 	noErr(t, "the instruments", err)
-	f.sources.params[execution.RuleAllowList][execution.ParamISINs] = ins[0].ISIN.String() + "," + ins[1].ISIN.String()
+	f.sources.params[execution.RuleAllowList][execution.ParamInstruments] = ins[0].String() + "," + ins[1].String()
 	f.open(t, "fief-1", "1000", fiefs.ModeAutotrade)
 	f.buy(t, "fief-1", "buy-1", 4)
 	f.in = ins[1]

@@ -1553,6 +1553,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a474c05dedbe
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testnochangeundoesatighteningunseen
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:50:24.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a84cd1687f9a
   - type: implements
     from: SYM-m1-views-fief-fieforder-filled
     to: REQ-views-fief-page-whole-budget

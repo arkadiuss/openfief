@@ -1350,6 +1350,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fa799eadeda
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-ruleset-store-ruleset
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:59:05.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d23b0b84df8
+  - type: implements
+    from: SYM-m1-fiefs-postgres-ruleset-store-ruleset
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:59:05.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d38594dc554
   - type: implements
     from: SYM-m1-views-fief-fief
     to: REQ-views-fief-page-whole-budget

@@ -1329,6 +1329,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0edf4aa4c191
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-connector-test-without
+    to: TEST-plugins-eodhd-connector
+    created_at: 2026-12-25T02:20:40.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b61daf8c1d0
   - type: implements
     from: SYM-m1-cmd-core-fiefpages-fiefpages-history
     to: REQ-fiefs-transitions-kept

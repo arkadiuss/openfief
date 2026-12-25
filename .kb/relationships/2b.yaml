@@ -1420,6 +1420,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26b9cec74c04
+  - type: covered_by
+    from: SYM-m1-fiefs-app-rulesets-rulesets
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:57:31.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbeb7bda29fe
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-rulesets
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:57:32.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf827ea231e9
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testroutingasksnomarketforwhatisnolongerallowed
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:50:41.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2064172c87f1
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-ancient
+    to: TEST-execution-market-data
+    created_at: 2026-12-25T02:20:54.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2474029f6054
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-ancient
+    to: REQ-execution-latest-price
+    created_at: 2026-12-25T02:20:54.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-374b7b89b442
   - type: executable_for
     from: SYM-m1-views-ui-fiefs-fakes-test-nousage
     to: TEST-ui-fiefs

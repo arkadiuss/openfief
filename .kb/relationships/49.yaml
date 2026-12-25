@@ -1162,6 +1162,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-899c52378a64
   - type: covered_by
+    from: SYM-m1-fiefs-ruleset-ruleset-currency
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:04:06.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d999148270b
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-ruleset-currency
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:04:06.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cadecdd70f5a
+  - type: covered_by
     from: SYM-rights-internal-views-ui-afterlogin-returnpages
     to: TEST-ui-after-login
     created_at: 2026-12-24T16:07:47.822Z
@@ -1203,6 +1217,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8f5633d767ef
+  - type: covered_by
+    from: SYM-m1-execution-latestprice-calendar
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T19:55:15.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-631fee87af17
+  - type: implements
+    from: SYM-m1-execution-latestprice-calendar
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T19:55:15.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6e8222f596a
   - type: implements
     from: SYM-m1-views-ui-fiefs-fieflist
     to: REQ-ui-fief-pages-read-only

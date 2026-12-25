@@ -1442,6 +1442,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3a1a247caa51
   - type: covered_by
+    from: SYM-m1-fiefs-rulesetchange-ruleset-tightened
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:06:16.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dc7ed0d6d20
+  - type: implements
+    from: SYM-m1-fiefs-rulesetchange-ruleset-tightened
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:06:16.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18b724afc093
+  - type: covered_by
     from: SYM-gateway-execution-app-gatewaystore-outsidebooking
     to: TEST-core-kept-fill-answers
     created_at: 2026-12-24T14:49:32.386Z
@@ -1497,6 +1511,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71f39f14d5f1
+  - type: covered_by
+    from: SYM-m1-execution-turnover-marketday
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:40:52.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-015ca5aed2a3
+  - type: implements
+    from: SYM-m1-execution-turnover-marketday
+    to: REQ-execution-stored-turnover
+    created_at: 2026-12-24T18:40:52.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22ea571a6022
   - type: implements
     from: SYM-m1-cmd-core-fiefpages-fiefpages-orders
     to: REQ-views-fief-page-whole-budget

@@ -274,8 +274,10 @@ type Clock interface {
 	Now(ctx context.Context) (time.Time, error)
 }
 
-// Decisions finds the owner's decisions.
+// Decisions finds the owner's decisions, and keeps the rule sets they set.
 type Decisions interface {
+	RuleSets
+
 	// Decided returns the decision stored on the approval, nil when there is none, and
 	// says whether another has replaced it.
 	Decided(ctx context.Context, by fiefs.Approval) (*StoredDecision, error)

@@ -50,6 +50,9 @@ var (
 type Close struct {
 	Date  kernel.Date
 	Close kernel.Decimal
+	// Volume is how many units were traded that day (D-273), nil when EODHD
+	// has none that can be read, or adjusted it for a later split, which Close isn't.
+	Volume *kernel.Quantity
 }
 
 // Client calls EODHD's API with the owner's API key.
@@ -195,10 +198,52 @@ func text(raw json.RawMessage) string {
 
 // bar is one day of EODHD's end-of-day API. Close is kept as the number's
 // text, so that no price ever passes through a float; adjusted_close,
-// which back-adjusts for splits and dividends, is not used.
+// which back-adjusts for splits and dividends, only tells whether the day's
+// volume fits its close (volume). Those two may be anything at all: what isn't a number
+// takes the day's volume away and never its close.
 type bar struct {
-	Date  string      `json:"date"`
-	Close json.Number `json:"close"`
+	Date          string          `json:"date"`
+	Close         json.Number     `json:"close"`
+	AdjustedClose json.RawMessage `json:"adjusted_close"` //nolint:tagliatelle // EODHD's own name
+	Volume        json.RawMessage `json:"volume"`
+}
+
+// volume returns the units traded on the day with the close closing, or nil when
+// they aren't known in the units that close prices. EODHD adjusts a volume for
+// every split after its day and never the close, so before a 2-for-1 split the
+// two multiplied are twice the day's turnover. EODHD doesn't say here when a
+// split was, but adjusted_close differs from the close by its ratio, and by the
+// dividends since: a day on which the two differ by the ratio of a 5-for-4 split
+// or more has no volume, nor has one without an adjusted_close, or with either of the
+// two unreadable.
+func (b *bar) volume(closing kernel.Decimal) *kernel.Quantity {
+	v, err := kernel.ParseQuantity(number(b.Volume))
+	if err != nil || v.Sign() < 0 {
+		return nil
+	}
+	adjusted, err := kernel.ParseDecimal(number(b.AdjustedClose))
+	if err != nil || splitSince(closing, adjusted) {
+		return nil
+	}
+	return &v
+}
+
+// number is a JSON number's text, also of one written as a string, or "" for null, a
+// missing field or any other JSON value.
+func number(raw json.RawMessage) string {
+	var n json.Number
+	if json.Unmarshal(raw, &n) != nil {
+		return ""
+	}
+	return n.String()
+}
+
+// splitSince reports whether closing and adjusted, the same day's close and
+// adjusted close, differ by the ratio 5 to 4 or more, either way.
+func splitSince(closing, adjusted kernel.Decimal) bool {
+	const more, less = 5, 4
+	five, four := kernel.NewDecimal(more, 0), kernel.NewDecimal(less, 0)
+	return adjusted.Mul(five).Cmp(closing.Mul(four)) <= 0 || adjusted.Mul(four).Cmp(closing.Mul(five)) >= 0
 }
 
 // parseCloses maps an end-of-day response, sorted by date. A day whose
@@ -222,9 +267,10 @@ func parseCloses(body []byte) ([]Close, error) {
 		if err != nil {
 			return nil, fmt.Errorf("%w: %s: %w", ErrMalformedResponse, on, err)
 		}
-		if closing.Sign() > 0 {
-			out = append(out, Close{Date: on, Close: closing})
+		if closing.Sign() <= 0 {
+			continue
 		}
+		out = append(out, Close{Date: on, Close: closing, Volume: b.volume(closing)})
 	}
 	slices.SortStableFunc(out, func(a, b Close) int { return a.Date.Compare(b.Date) })
 	return out, nil

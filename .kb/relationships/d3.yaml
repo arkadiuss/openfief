@@ -1672,6 +1672,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ee59d86f7f2
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-ruleset-rulesetrow-rules
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:59:12.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5c61f1f3e23
+  - type: implements
+    from: SYM-m1-fiefs-postgres-ruleset-rulesetrow-rules
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:59:13.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32769741fc36
   - type: verified_by
     from: SCEN-execution-simulated-broker-demo-only
     to: TEST-core-simulated-broker
@@ -1735,6 +1749,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fce89c55a9a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testmarketisaskedlast
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:50:15.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a1f06ed34a0
   - type: verified_by
     from: SCEN-ui-fiefs-under-accounts
     to: TEST-ui-fiefs

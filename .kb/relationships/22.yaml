@@ -1357,6 +1357,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-67508195595a
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-testrulesetneedseveryparameterinrange
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:00:31.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e316940ed01
   - type: covered_by
     from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer-unprojectgrants
     to: TEST-identity-fief-sight
@@ -1392,6 +1399,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8617ff9b5315
+  - type: executable_for
+    from: SYM-m1-valuation-postgres-volume-test-testpricesbetween
+    to: TEST-valuation-price-volume
+    created_at: 2026-12-24T18:44:14.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abdbaf26b062
+  - type: covered_by
+    from: SYM-m1-fiefs-rulesetchange-rulechange-canonical
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T19:58:06.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f35b261fc958
+  - type: implements
+    from: SYM-m1-fiefs-rulesetchange-rulechange-canonical
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T19:58:06.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b4f17fc22ab
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-protoreflect
     to: REQ-views-fiefs-owner-only
@@ -1434,3 +1462,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84f9a755d24a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-testanattempthasashortid
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:02:50.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd5bb09b485a
