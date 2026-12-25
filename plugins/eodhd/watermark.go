@@ -42,6 +42,10 @@ type foundListing struct {
 // an instrument can move to another exchange or be quoted in another currency.
 const listingDays = 30
 
+// quietDays is how many days a found listing may bring no new close before EODHD is asked
+// for it again: longer than any holiday of the exchanges.
+const quietDays = 7
+
 // parseWatermark reads a watermark; empty is a first sync. Every mark must
 // be a date.
 func parseWatermark(s string) (watermark, error) {
@@ -101,7 +105,9 @@ func (w watermark) String() string {
 }
 
 // listing returns the listing kept for in, and whether there is one to use today: found
-// at most listingDays ago, on the exchange the owner named, if any.
+// at most listingDays ago, on the exchange the owner named, if any. One that brought no
+// new close for quietDays is looked for again after that many, since the instrument may
+// trade on another exchange now.
 func (w watermark) listing(in *instrument, today kernel.Date) (eodhd.Listing, bool) {
 	kept, ok := w.Listings[in.isin.String()]
 	if !ok || kept.Code == "" || !eodhd.SupportedExchange(kept.Exchange) || (in.exchange != "" && in.exchange != kept.Exchange) {
@@ -111,7 +117,20 @@ func (w watermark) listing(in *instrument, today kernel.Date) (eodhd.Listing, bo
 	if err != nil || found.After(today) || today.After(found.AddDays(listingDays)) {
 		return eodhd.Listing{}, false
 	}
+	if w.quiet(in, found, today) {
+		return eodhd.Listing{}, false
+	}
 	return eodhd.Listing{ISIN: in.isin, Code: kept.Code, Exchange: kept.Exchange, Currency: kept.Currency}, true
+}
+
+// quiet reports whether the listing found for in then has brought no new close for more
+// than quietDays.
+func (w watermark) quiet(in *instrument, found, today kernel.Date) bool {
+	if !today.After(found.AddDays(quietDays)) {
+		return false
+	}
+	last, err := kernel.ParseDate(w.Prices[in.isin.String()])
+	return err != nil || today.After(last.AddDays(quietDays))
 }
 
 // keep keeps l, found today.

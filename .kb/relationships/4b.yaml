@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d8dee3c2947
+  - type: implements
+    from: SYM-fq-ingest-pg-keepwatermark
+    to: REQ-ingest-watermark-owner
+    created_at: 2026-12-25T22:10:01.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3b63906a25a
+  - type: covered_by
+    from: SYM-fq-ingest-pg-keepwatermark
+    to: TEST-ingest-pg-watermark-origin
+    created_at: 2026-12-25T22:10:01.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0dc70ea9fc4

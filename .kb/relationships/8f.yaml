@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3347d9bcac5d
+  - type: executable_for
+    from: SYM-fq-test-sched-memstore-keepwatermark
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T22:10:48.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c684640dcccc

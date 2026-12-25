@@ -45,7 +45,7 @@ func TestMissingPricesStand(t *testing.T) {
 	}
 	unlisted := ingest.MissingPrices{Kind: ingest.MissingNotListed, Count: 1}
 	standing := func(m ingest.MissingPrices, h int) ingest.StandingMissingPrices {
-		return ingest.StandingMissingPrices{Kind: m.Kind, Count: m.Count, Last: at(h)}
+		return ingest.StandingMissingPrices{Kind: m.Kind, Count: m.Count, Held: m.Count, Last: at(h)}
 	}
 	for i, step := range []struct {
 		name    string
@@ -104,19 +104,19 @@ func TestSecondaryMissingPricesStand(t *testing.T) {
 	for i, step := range []struct {
 		hour, count, secondary int
 		wantCount              int
-		wantOnly               bool
+		wantHeld               int
 	}{
-		{hour: 1, count: 3, secondary: 3, wantCount: 3, wantOnly: true},
-		{hour: 7, count: 2, secondary: 1, wantCount: 3},
-		{hour: 13, count: 5, secondary: 5, wantCount: 5},
-		{hour: 36, count: 1, secondary: 1, wantCount: 5, wantOnly: true},
+		{hour: 1, count: 3, secondary: 3, wantCount: 3},
+		{hour: 7, count: 2, secondary: 1, wantCount: 3, wantHeld: 1},
+		{hour: 13, count: 5, secondary: 5, wantCount: 5, wantHeld: 1},
+		{hour: 36, count: 1, secondary: 1, wantCount: 5},
 	} {
 		got := syncedStatus(t, s, t0().Add(time.Duration(step.hour)*time.Hour), &ingest.Batch{
 			ID: ingest.BatchID("s-" + strconv.Itoa(i)), Institution: "eodhd", Source: app.SourceSync, Mode: ingest.ModeTransactions,
 			MissingPrices: []ingest.MissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: step.count, Secondary: step.secondary}},
 		})
-		if len(got.MissingPrices) != 1 || got.MissingPrices[0].Count != step.wantCount || got.MissingPrices[0].SecondaryOnly != step.wantOnly {
-			t.Errorf("hour %d: missing prices %+v, want %d, secondary only %v", step.hour, got.MissingPrices, step.wantCount, step.wantOnly)
+		if len(got.MissingPrices) != 1 || got.MissingPrices[0].Count != step.wantCount || got.MissingPrices[0].Held != step.wantHeld {
+			t.Errorf("hour %d: missing prices %+v, want %d, %d of them held", step.hour, got.MissingPrices, step.wantCount, step.wantHeld)
 		}
 	}
 	const insert = "INSERT INTO ingest.missing_prices (batch_id, kind, count"

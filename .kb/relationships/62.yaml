@@ -1924,3 +1924,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-60f8cde15d0e
+  - type: implements
+    from: SYM-fq-ingest-kube-textof
+    to: REQ-ingest-watermark-owner
+    created_at: 2026-12-25T22:09:36.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdb6928e744d
+  - type: covered_by
+    from: SYM-fq-ingest-kube-textof
+    to: TEST-ingest-kube
+    created_at: 2026-12-25T22:09:36.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39dab381d07f
+  - type: executable_for
+    from: SYM-fq-test-sched-testawatermarkstayswithitsplugin
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T22:10:56.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73889bb98d22

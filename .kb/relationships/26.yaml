@@ -1637,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49de18dda025
+  - type: executable_for
+    from: SYM-fq-test-watermarkorigin-next
+    to: TEST-ingest-watermark-origin
+    created_at: 2026-12-25T22:10:25.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e16a2f221d10

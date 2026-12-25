@@ -26,7 +26,7 @@ func troubled() syncsOnRecord {
 	for _, name := range []string{"gone", "kept"} {
 		out = append(out, ingest.SyncStatus{
 			Instance: name, Failures: 5, FailingSince: since, LastAttempt: since.Add(time.Hour), LastClass: ingest.SyncErrorTimeout,
-			MissingPrices: []ingest.StandingMissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: 5}},
+			MissingPrices: []ingest.StandingMissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: 5, Held: 5}},
 		})
 	}
 	return out

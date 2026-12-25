@@ -16,6 +16,7 @@ import (
 	"net"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	corev1 "k8s.io/api/core/v1"
@@ -194,7 +195,8 @@ func (d *Discovery) Declarations(_ context.Context, instance string) (ingest.Dec
 // may deliver bond terms and index levels from status.effective.bondTerms
 // and indexLevels (D-179), and index readings from
 // status.effective.indexReadings (D-186); a field that is missing or of another type
-// declares nothing.
+// declares nothing. Of a market-data connector it also reads where the running
+// image comes from.
 func DeployedDeclarations(u *unstructured.Unstructured) ingest.Declarations {
 	flag := func(fields ...string) bool {
 		v, found, err := unstructured.NestedBool(u.Object, append([]string{"status"}, fields...)...)
@@ -215,7 +217,39 @@ func DeployedDeclarations(u *unstructured.Unstructured) ingest.Declarations {
 			d.Institutions = append(d.Institutions, ingest.InstitutionID(in))
 		}
 	}
+	if d.MarketData {
+		d.Repository, d.Signer = deployedRepository(u), deployedSigner(u)
+	}
 	return d
+}
+
+// deployedRepository returns the repository of a Plugin resource's running image,
+// status.deployed.image without its tag and digest.
+func deployedRepository(u *unstructured.Unstructured) string {
+	repository, _, _ := strings.Cut(textOf(u, "status", "deployed", "image"), "@")
+	if tag := strings.LastIndex(repository, ":"); tag > strings.LastIndex(repository, "/") {
+		return repository[:tag]
+	}
+	return repository
+}
+
+// deployedSigner returns who signed a Plugin resource's running image: the kind and name of
+// status.signature, which is of spec.image, so empty unless that is the image that runs.
+func deployedSigner(u *unstructured.Unstructured) string {
+	name := textOf(u, "status", "signature", "signer")
+	if name == "" || textOf(u, "status", "deployed", "image") != textOf(u, "spec", "image") {
+		return ""
+	}
+	return textOf(u, "status", "signature", "signerKind") + "/" + name
+}
+
+// textOf returns u's text at fields, empty when there is none.
+func textOf(u *unstructured.Unstructured, fields ...string) string {
+	v, _, err := unstructured.NestedString(u.Object, fields...)
+	if err != nil {
+		return ""
+	}
+	return v
 }
 
 // BaseURL returns the URL the core calls instance at: http:// and its

@@ -164,6 +164,10 @@ type Condition struct {
 	// where the item keeps the count it was acknowledged at. Zero for a
 	// condition whose every change matters.
 	Count int
+	// Part is how many of Count matter more, so an acknowledged item opens again for
+	// more of them too. The detail then has it as the first number in parentheses, such as "5
+	// instruments (2 held or targeted) ...".
+	Part int
 }
 
 // Validate reports whether c has a valid kind, a subject of at most
@@ -178,24 +182,24 @@ func (c *Condition) Validate() error {
 		return fmt.Errorf("%w: %s: subject must have 1 to %d bytes", ErrInvalidCondition, c.Kind, MaxSubjectLen)
 	case len(c.Detail) > MaxDetailLen:
 		return fmt.Errorf("%w: %s: detail must have at most %d bytes", ErrInvalidCondition, c.Kind, MaxDetailLen)
-	case c.Count != 0 && !c.startsWithCount():
+	case (c.Count != 0 || c.Part != 0) && !c.startsWithCount():
 		return fmt.Errorf("%w: %s: the detail must start with the count %d", ErrInvalidCondition, c.Kind, c.Count)
 	}
 	return nil
 }
 
 // startsWithCount reports whether c's detail starts with its count, a
-// positive one.
+// positive one, and has its part, if any.
 func (c *Condition) startsWithCount() bool {
 	n, ok := leadingCount(c.Detail)
-	return ok && c.Count > 0 && n == c.Count
+	return ok && c.Count > 0 && n == c.Count && c.Part >= 0 && c.Part <= c.Count && partOf(c.Detail) == c.Part
 }
 
 // noMoreThan reports whether c counts something and counts no more of it
-// than detail, an earlier detail of it, starts with.
+// than detail, an earlier detail of it, starts with, and no more of its part.
 func (c *Condition) noMoreThan(detail string) bool {
 	n, ok := leadingCount(detail)
-	return c.Count > 0 && ok && c.Count <= n
+	return c.Count > 0 && ok && c.Count <= n && c.Part <= partOf(detail)
 }
 
 // alreadyIn reports whether cur, an item's current change, says all c would:
@@ -209,6 +213,17 @@ func leadingCount(detail string) (int, bool) {
 	first, _, _ := strings.Cut(detail, " ")
 	n, err := strconv.Atoi(first)
 	return n, err == nil
+}
+
+// partOf reads the part of its count a detail names in parentheses, "2" of "5 instruments
+// (2 held or targeted)", 0 for none.
+func partOf(detail string) int {
+	_, rest, _ := strings.Cut(detail, "(")
+	n, ok := leadingCount(rest)
+	if !ok {
+		return 0
+	}
+	return n
 }
 
 // State is where an item stands.

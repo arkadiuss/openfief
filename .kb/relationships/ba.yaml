@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a28c566df9f7
+  - type: implements
+    from: SYM-fq-ingest-standing-secondaryonly
+    to: REQ-ingest-secondary-missing-prices
+    created_at: 2026-12-25T22:10:09.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffde6472cd39
+  - type: covered_by
+    from: SYM-fq-ingest-standing-secondaryonly
+    to: TEST-ingest-pg-missing-prices
+    created_at: 2026-12-25T22:10:09.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d149388dce9

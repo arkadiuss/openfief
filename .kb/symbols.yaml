@@ -342287,3 +342287,238 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ingest-app-scheduler
+  - id: SYM-fq-ingest-watermarkorigin
+    title: WatermarkOrigin
+    status: active
+    sourceFile: internal/ingest/watermarkorigin.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:08:44.571Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-watermark-origin
+      - type: implements
+        target: REQ-ingest-watermark-owner
+  - id: SYM-fq-ingest-watermarkorigin-next
+    title: WatermarkOrigin.Next
+    status: active
+    sourceFile: internal/ingest/watermarkorigin.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:08:52.165Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-watermark-origin
+      - type: implements
+        target: REQ-ingest-watermark-owner
+  - id: SYM-fq-ingest-declarations-watermarkorigin
+    title: Declarations.WatermarkOrigin
+    status: active
+    sourceFile: internal/ingest/declarations.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:09:00.145Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-scheduler
+      - type: implements
+        target: REQ-ingest-watermark-owner
+  - id: SYM-fq-ingest-scheduler-ownwatermark
+    title: Scheduler.ownWatermark
+    status: active
+    sourceFile: internal/ingest/app/scheduler.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:09:08.012Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-scheduler
+      - type: implements
+        target: REQ-ingest-watermark-owner
+  - id: SYM-fq-ingest-kube-deployedrepository
+    title: deployedRepository
+    status: active
+    sourceFile: internal/ingest/kube/discovery.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:09:16.353Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-kube
+      - type: implements
+        target: REQ-ingest-watermark-owner
+  - id: SYM-fq-ingest-kube-deployedsigner
+    title: deployedSigner
+    status: active
+    sourceFile: internal/ingest/kube/discovery.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:09:24.321Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-kube
+      - type: implements
+        target: REQ-ingest-watermark-owner
+  - id: SYM-fq-ingest-kube-textof
+    title: textOf
+    status: active
+    sourceFile: internal/ingest/kube/discovery.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:09:32.314Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-kube
+      - type: implements
+        target: REQ-ingest-watermark-owner
+  - id: SYM-fq-ui-fiefpricegap
+    title: fiefPriceGap
+    status: active
+    sourceFile: internal/views/ui/fiefprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:09:40.492Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fq-eodhd-watermark-quiet
+    title: watermark.quiet
+    status: active
+    sourceFile: plugins/eodhd/watermark.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:09:48.898Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-listings
+      - type: implements
+        target: REQ-plugins-eodhd-kept-listing
+  - id: SYM-fq-ingest-pg-keepwatermark
+    title: Store.KeepWatermark
+    status: active
+    sourceFile: internal/ingest/postgres/store.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:09:57.215Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-pg-watermark-origin
+      - type: implements
+        target: REQ-ingest-watermark-owner
+  - id: SYM-fq-ingest-standing-secondaryonly
+    title: StandingMissingPrices.SecondaryOnly
+    status: active
+    sourceFile: internal/ingest/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:10:05.137Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-pg-missing-prices
+      - type: implements
+        target: REQ-ingest-secondary-missing-prices
+  - id: SYM-fq-attention-partof
+    title: partOf
+    status: active
+    sourceFile: internal/attention/item.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:10:13.097Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-rules
+      - type: implements
+        target: REQ-attention-missing-prices-item
+  - id: SYM-fq-test-watermarkorigin-next
+    title: TestWatermarkOriginNext
+    status: active
+    sourceFile: internal/ingest/watermarkorigin_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:10:21.472Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-watermark-origin
+  - id: SYM-fq-test-pg-keepwatermark
+    title: TestKeepWatermark
+    status: active
+    sourceFile: internal/ingest/postgres/watermarkorigin_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:10:29.414Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-pg-watermark-origin
+  - id: SYM-fq-test-kube-origin
+    title: TestDeployedDeclarationsOrigin
+    status: active
+    sourceFile: internal/ingest/kube/discovery_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:10:37.423Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-kube
+  - id: SYM-fq-test-sched-memstore-keepwatermark
+    title: memStore.KeepWatermark
+    status: active
+    sourceFile: internal/ingest/app/scheduler_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:10:44.865Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-scheduler
+  - id: SYM-fq-test-sched-testawatermarkstayswithitsplugin
+    title: TestAWatermarkStaysWithItsPlugin
+    status: active
+    sourceFile: internal/ingest/app/scheduler_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:10:52.363Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-scheduler
+  - id: SYM-fq-test-sched-testunreadablefiefskeepthewatermark
+    title: TestUnreadableFiefsKeepTheWatermark
+    status: active
+    sourceFile: internal/ingest/app/scheduler_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:11:00.245Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-scheduler
+  - id: SYM-fq-test-eodhd-quietlisting
+    title: quietListing
+    status: active
+    sourceFile: plugins/eodhd/listings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-3 to P-6, 2026-12-25
+      recorded_at: 2026-12-25T22:11:08.316Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-listings

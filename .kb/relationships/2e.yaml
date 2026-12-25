@@ -1861,3 +1861,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-929a83a96482
+  - type: implements
+    from: SYM-fq-ingest-declarations-watermarkorigin
+    to: REQ-ingest-watermark-owner
+    created_at: 2026-12-25T22:09:04.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4b0a967693c
+  - type: covered_by
+    from: SYM-fq-ingest-declarations-watermarkorigin
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T22:09:04.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-791d5a3b5188
+  - type: implements
+    from: SYM-fq-ingest-kube-deployedrepository
+    to: REQ-ingest-watermark-owner
+    created_at: 2026-12-25T22:09:20.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ac6875797b0
+  - type: covered_by
+    from: SYM-fq-ingest-kube-deployedrepository
+    to: TEST-ingest-kube
+    created_at: 2026-12-25T22:09:20.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19d43e7ee2b0

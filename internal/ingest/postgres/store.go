@@ -57,7 +57,8 @@ func (s *Store) ClaimSync(ctx context.Context, instance string, now, until time.
 		INSERT INTO ingest.connector_instances AS i (instance, lease_until) VALUES ($1, $3)
 		ON CONFLICT (instance) DO UPDATE SET lease_until = EXCLUDED.lease_until
 			WHERE i.lease_until IS NULL OR i.lease_until <= $2
-		RETURNING watermark, failures, open_batch,
+		RETURNING watermark, watermark_repository, watermark_signer, watermark_market_data, watermark_fief_instruments,
+			failures, open_batch,
 			(SELECT b.mode FROM ingest.import_batches b WHERE b.id = i.open_batch)`,
 		instance, now, until)
 	if err != nil {
@@ -84,13 +85,26 @@ func (s *Store) ReleaseSync(ctx context.Context, instance string, until time.Tim
 	return nil
 }
 
+// KeepWatermark stores origin as instance's, and empties its watermark unless
+// keep.
+func (s *Store) KeepWatermark(ctx context.Context, instance string, origin ingest.WatermarkOrigin, keep bool) error {
+	if _, err := s.pool.Exec(ctx, `
+		UPDATE ingest.connector_instances SET watermark = CASE WHEN $6 THEN watermark ELSE '' END, watermark_repository = $2,
+			watermark_signer = $3, watermark_market_data = $4, watermark_fief_instruments = $5
+		WHERE instance = $1`,
+		instance, origin.Repository, origin.Signer, origin.MarketData, origin.FiefInstruments, keep); err != nil {
+		return fmt.Errorf("storing the origin of %s's watermark: %w", instance, err)
+	}
+	return nil
+}
+
 // scanClaim reads one row of ClaimSync's RETURNING.
 func scanClaim(row pgx.CollectableRow) (app.SyncClaim, error) {
 	var (
 		c          app.SyncClaim
 		open, mode *string
 	)
-	if err := row.Scan(&c.Watermark, &c.Failures, &open, &mode); err != nil {
+	if err := row.Scan(&c.Watermark, &c.Origin.Repository, &c.Origin.Signer, &c.Origin.MarketData, &c.Origin.FiefInstruments, &c.Failures, &open, &mode); err != nil {
 		return app.SyncClaim{}, fmt.Errorf("scanning: %w", err)
 	}
 	if open != nil && mode != nil {

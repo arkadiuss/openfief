@@ -15,7 +15,7 @@ import (
 // the instance and the reason, its detail and count how many instruments and
 // indices the worst of those syncs missed. So a sync that repeats a reason
 // updates its item, another reason has its own, and an acknowledged item opens
-// again only when more are missing. It clears after a day of syncs without the
+// again only when more are missing, or more of what the owner holds or targets. It clears after a day of syncs without the
 // reason. A reason that kept no price of anything the owner holds or targets
 // from any of those syncs has a subject of its own, "<instance>/<reason>/secondary",
 // so that an acknowledged item about such instruments never hides that a price
@@ -31,7 +31,7 @@ func MissingPrices(s Syncs) Check {
 			for _, m := range statuses[i].MissingPrices {
 				out = append(out, attention.Condition{
 					Kind: attention.KindPricesMissing, Subject: missingPricesSubject(statuses[i].Instance, &m),
-					Detail: missingPricesDetail(&m), Count: m.Count,
+					Detail: missingPricesDetail(&m), Count: m.Count, Part: m.Held,
 				})
 			}
 		}
@@ -42,7 +42,7 @@ func MissingPrices(s Syncs) Check {
 // missingPricesSubject names the item of m, one of instance's reasons.
 func missingPricesSubject(instance string, m *ingest.StandingMissingPrices) string {
 	subject := instance + "/" + m.Kind.String()
-	if m.SecondaryOnly {
+	if m.SecondaryOnly() {
 		return subject + "/" + attention.SecondaryPrices
 	}
 	return subject
@@ -50,16 +50,20 @@ func missingPricesSubject(instance string, m *ingest.StandingMissingPrices) stri
 
 // missingPricesDetail words the instruments and indices m counts.
 func missingPricesDetail(m *ingest.StandingMissingPrices) string {
-	what, them := strconv.Itoa(m.Count)+" instruments and indices got no new prices in a sync.", "them"
+	counted, got, them := strconv.Itoa(m.Count)+" instruments and indices", " got no new prices in a sync.", "them"
 	if m.Count == 1 {
-		what, them = "1 instrument or index got no new price in a sync.", "it"
+		counted, got, them = "1 instrument or index", " got no new price in a sync.", "it"
 	}
-	if m.SecondaryOnly {
+	if m.Held > 0 {
+		counted += " (" + strconv.Itoa(m.Held) + " held or targeted)"
+	}
+	what := counted + got
+	if m.SecondaryOnly() {
 		what += " You neither hold nor target " + them + ": a fief may trade " + them + ", or only the connector's configuration lists " + them + "."
 	}
 	switch m.Kind {
 	case ingest.MissingQuotaUsedUp, ingest.MissingTooManyRequests:
-		if m.SecondaryOnly {
+		if m.SecondaryOnly() {
 			return what + " OpenFief asks for what you hold first."
 		}
 		return what + " OpenFief asks for " + them + " first in the next sync, what you hold before the rest."

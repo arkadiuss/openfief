@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"cmp"
 	"net/http"
 
 	"connectrpc.com/connect"
@@ -19,20 +20,31 @@ type fiefPriceSource struct {
 // fiefPriceSourceOf reads from the installed plugins whether one may be told what fiefs may
 // trade (D-123), and says what is missing when none may.
 func fiefPriceSourceOf(plugins []*viewsv1.Plugin) fiefPriceSource {
-	var asks, marketData string
+	var asks, asksBoth, marketData string
 	for _, p := range plugins {
 		switch {
 		case p.GetFiefInstruments():
 			return fiefPriceSource{Asked: true, Says: "Each sync of " + p.GetInstance() + " asks for their closes. The plugins page says why one brought none."}
-		case p.GetRequestedFiefInstruments() && asks == "":
-			asks = p.GetInstance()
+		case p.GetRequestedFiefInstruments() && p.GetMarketData():
+			asks = cmp.Or(asks, p.GetInstance())
+		case p.GetRequestedFiefInstruments():
+			asksBoth = cmp.Or(asksBoth, p.GetInstance())
 		case (p.GetMarketData() || p.GetRequestedMarketData()) && marketData == "":
 			marketData = p.GetInstance()
 		}
 	}
+	return fiefPriceGap(asks, asksBoth, marketData)
+}
+
+// fiefPriceGap says what is missing while no connector is told what fiefs may trade: the
+// grant's approval for asks, or that and the one for holdings for asksBoth, a newer version
+// of marketData, or a connector at all. Each is an instance, empty for none.
+func fiefPriceGap(asks, asksBoth, marketData string) fiefPriceSource {
 	switch {
 	case asks != "":
 		return fiefPriceSource{Says: "You haven't approved that " + asks + " is told what your fiefs may trade, so it isn't asked for their closes. Approve fiefInstruments in its PluginGrant to get them."}
+	case asksBoth != "":
+		return fiefPriceSource{Says: "You haven't approved that " + asksBoth + " is told what you hold and what your fiefs may trade, so it isn't asked for their closes. Approve both marketData and fiefInstruments in its PluginGrant to get them."}
 	case marketData != "":
 		return fiefPriceSource{Says: "The installed version of " + marketData + " doesn't ask to be told what your fiefs may trade, so it isn't asked for their closes. Upgrade it with the openfief command-line tool, which shows that part for you to approve."}
 	}

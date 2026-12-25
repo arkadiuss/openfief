@@ -135,9 +135,12 @@ type StandingMissingPrices struct {
 	Kind MissingPricesKind
 	// Count is the most instruments and indices one of those syncs missed.
 	Count int
-	// SecondaryOnly says that all any of those syncs missed were secondary
-	// (MissingPrices.Secondary).
-	SecondaryOnly bool
+	// Held is the most of them the owner holds or targets that one of those syncs
+	// missed: those that aren't secondary (MissingPrices.Secondary).
+	Held int
 	// Last is when the latest sync that had it ended.
 	Last time.Time
 }
+
+// SecondaryOnly reports that all any of those syncs missed were secondary.
+func (m *StandingMissingPrices) SecondaryOnly() bool { return m.Held == 0 }

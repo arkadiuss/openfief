@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/kube/discovery.go",
   "symbol": "DeployedDeclarations",
   "verdict": "keeps",
-  "note": "Keeps: it only gains the flag for fiefs' instruments beside the others, whose reading is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: two fields are new, the running image's repository and signer, read only of a market-data connector; every flag is read from the same place as before. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ff4a9bfe51a130930bc94179e2db9888dcbefe92811d9319045c91285ec18904",
-  "codeHash": "sha256:463fbe7fc0a5f177f0c949172a0c82c091e0ea3e435f2d8a3f74c6360a9a8f3f",
-  "startLine": 198,
-  "endLine": 219,
-  "recordedAt": "2026-12-25T19:55:03.792Z"
+  "codeHash": "sha256:687fd1ba20aad9d5f8d149007f40c80ec31964b3bd193e051bf63c0f101add31",
+  "startLine": 200,
+  "endLine": 224,
+  "recordedAt": "2026-12-25T22:17:53.327Z"
 }

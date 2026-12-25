@@ -17,6 +17,7 @@ func TestFiefPriceSource(t *testing.T) {
 	old := &viewsv1.Plugin{Instance: "prices-old", MarketData: true, RequestedMarketData: true}
 	waits := &viewsv1.Plugin{Instance: "prices-new", MarketData: true, RequestedMarketData: true, RequestedFiefInstruments: true}
 	told := &viewsv1.Plugin{Instance: "prices-told", MarketData: true, RequestedMarketData: true, RequestedFiefInstruments: true, FiefInstruments: true}
+	nothing := &viewsv1.Plugin{Instance: "prices-bare", RequestedMarketData: true, RequestedFiefInstruments: true}
 	broker := &viewsv1.Plugin{Instance: "broker"}
 	for _, tt := range []struct {
 		name    string
@@ -27,6 +28,8 @@ func TestFiefPriceSource(t *testing.T) {
 		{name: "none", plugins: []*viewsv1.Plugin{broker}, says: "No market-data connector is installed"},
 		{name: "a version that doesn't ask", plugins: []*viewsv1.Plugin{broker, old}, says: "The installed version of prices-old doesn't ask"},
 		{name: "not approved", plugins: []*viewsv1.Plugin{old, waits}, says: "You haven't approved that prices-new is told"},
+		{name: "neither approved", plugins: []*viewsv1.Plugin{broker, nothing}, says: "You haven't approved that prices-bare is told what you hold and what your fiefs may trade, so it isn't asked for their closes. Approve both marketData and fiefInstruments"},
+		{name: "one approved for market data and one for neither", plugins: []*viewsv1.Plugin{nothing, waits}, says: "You haven't approved that prices-new is told what your fiefs"},
 		{name: "approved", plugins: []*viewsv1.Plugin{old, waits, told}, asked: true, says: "Each sync of prices-told asks"},
 	} {
 		if got := fiefPriceSourceOf(tt.plugins); got.Asked != tt.asked || !strings.HasPrefix(got.Says, tt.says) {

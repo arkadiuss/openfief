@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -18,6 +19,11 @@ func keptListing(code, exchange, found string) string {
 		fakewISIN, fakewISIN, code, exchange, found)
 }
 
+// quietListing is a watermark that marks FAKEW on last and keeps its listing found on found.
+func quietListing(last, found string) string {
+	return strings.Replace(keptListing("FAKEW", "WAR", found), "2025-01-02", last, 1)
+}
+
 // TestAKeptListingSavesARequest checks when a sync takes the listing the watermark keeps,
 // which saves one of the day's requests, and when it asks EODHD's search again.
 func TestAKeptListingSavesARequest(t *testing.T) {
@@ -32,6 +38,9 @@ func TestAKeptListingSavesARequest(t *testing.T) {
 		{name: "found last month", watermark: keptListing("FAKEW", "WAR", "2024-12-04"), want: []string{closes}, found: "2024-12-04"},
 		{name: "on the exchange the config names", watermark: keptListing("FAKEW", "WAR", "2025-01-02"), exchange: "WAR", want: []string{closes}, found: "2025-01-02"},
 		{name: "found more than thirty days ago", watermark: keptListing("FAKEW", "WAR", "2024-12-03"), want: []string{search, closes}, found: "2025-01-03"},
+		{name: "quiet for eight days", watermark: quietListing("2024-12-26", "2024-12-26"), want: []string{search, "eod FAKEW.WAR 2024-12-26..2025-01-03"}, found: "2025-01-03"},
+		{name: "quiet for seven days", watermark: quietListing("2024-12-27", "2024-12-26"), want: []string{"eod FAKEW.WAR 2024-12-27..2025-01-03"}, found: "2024-12-26"},
+		{name: "quiet, and looked for again seven days ago", watermark: quietListing("2024-12-01", "2024-12-27"), want: []string{"eod FAKEW.WAR 2024-12-01..2025-01-03"}, found: "2024-12-27"},
 		{name: "found after today", watermark: keptListing("FAKEW", "WAR", "2025-02-03"), want: []string{search, closes}, found: "2025-01-03"},
 		{name: "without a day", watermark: keptListing("FAKEW", "WAR", ""), want: []string{search, closes}, found: "2025-01-03"},
 		{name: "on an exchange that isn't supported", watermark: keptListing("FAKEW", "NOWHERE", "2025-01-02"), want: []string{search, closes}, found: "2025-01-03"},

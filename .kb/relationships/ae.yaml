@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b5f6dd5b47d9
+  - type: implements
+    from: SYM-fq-ingest-kube-deployedsigner
+    to: REQ-ingest-watermark-owner
+    created_at: 2026-12-25T22:09:28.768Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92919d766830
+  - type: covered_by
+    from: SYM-fq-ingest-kube-deployedsigner
+    to: TEST-ingest-kube
+    created_at: 2026-12-25T22:09:28.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2ed007c3300

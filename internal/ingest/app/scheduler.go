@@ -39,6 +39,8 @@ type OpenBatch struct {
 type SyncClaim struct {
 	// Watermark is what the last successful sync returned, empty before it.
 	Watermark string
+	// Origin is whom that watermark belongs to.
+	Origin ingest.WatermarkOrigin
 	// Failures counts the attempts that failed since the last success.
 	Failures int
 	// Open is the batch a failed attempt left open, nil when none.
@@ -55,6 +57,9 @@ type SyncState struct {
 // SyncStore keeps each connector instance's watermark and sync state, and
 // the history of its import batches.
 type SyncStore interface {
+	// KeepWatermark stores origin as the claimed instance's, and empties its
+	// watermark unless keep.
+	KeepWatermark(ctx context.Context, instance string, origin ingest.WatermarkOrigin, keep bool) error
 	// StartBatch records b as the claimed instance's open batch, started at
 	// at; a batch it replaces is recorded as abandoned.
 	StartBatch(ctx context.Context, instance string, b OpenBatch, at time.Time) error
@@ -303,6 +308,9 @@ func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mo
 		return nil, fmt.Errorf("claiming %s: %w", instance, err)
 	}
 	plan, err := s.plan(ctx, instance, mode)
+	if err == nil {
+		err = s.ownWatermark(ctx, instance, &claim, plan.origin)
+	}
 	if err != nil {
 		err = fmt.Errorf("planning a sync of %s: %w", instance, err)
 		if rerr := s.Store.ReleaseSync(context.WithoutCancel(ctx), instance, until); rerr != nil {
@@ -311,6 +319,25 @@ func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mo
 		return nil, err
 	}
 	return func() (SyncResult, error) { return s.runBatches(ctx, instance, mode, &plan, claim) }, nil
+}
+
+// ownWatermark empties claim's watermark, in the store too, when it doesn't belong to the
+// plugin that runs as instance now (ingest.WatermarkOrigin), before anything is sent to it.
+// The sync then starts from the beginning, like a first one.
+func (s *Scheduler) ownWatermark(ctx context.Context, instance string, claim *SyncClaim, now ingest.WatermarkOrigin) error {
+	origin, keep := claim.Origin.Next(now)
+	if keep && origin == claim.Origin {
+		return nil
+	}
+	if err := s.Store.KeepWatermark(ctx, instance, origin, keep); err != nil {
+		return fmt.Errorf("the watermark's origin: %w", err)
+	}
+	claim.Origin = origin
+	if !keep {
+		claim.Watermark = ""
+		s.logger().Info("the connector starts from the beginning: its watermark was another plugin's or grant's", "instance", instance)
+	}
+	return nil
 }
 
 // runBatches runs the batches of an attempt of instance planned as plan,
@@ -347,6 +374,7 @@ type syncPlan struct {
 	held        []ingest.HeldAccount
 	terms       []ingest.BondTerms
 	provisional []ledger.Instrument
+	origin      ingest.WatermarkOrigin
 }
 
 // plan returns the plan of a sync of instance: mode when the caller asks
@@ -385,6 +413,7 @@ func (s *Scheduler) told(ctx context.Context, instance string, bound []ledger.Ac
 	if err != nil {
 		return syncPlan{}, err
 	}
+	p.origin = decl.WatermarkOrigin()
 	if decl.MarketData && s.Scope != nil {
 		if p.scope, err = s.marketDataScope(ctx, instance, decl.FiefInstruments); err != nil {
 			return syncPlan{}, fmt.Errorf("market-data scope: %w", err)

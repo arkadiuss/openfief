@@ -82,7 +82,7 @@ func (fakeHistory) SyncStatuses(context.Context) ([]ingest.SyncStatus, error) {
 	return []ingest.SyncStatus{{
 		Instance: "xtb-main", LastAttempt: minute(40), LastSuccess: minute(10), Failures: 3, FailingSince: minute(19),
 		LastClass: ingest.SyncErrorTimeout, NextSync: minute(55), LastPrices: minute(5),
-		MissingPrices: []ingest.StandingMissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: 5, SecondaryOnly: true, Last: minute(10)}},
+		MissingPrices: []ingest.StandingMissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: 5, Last: minute(10)}},
 	}}, nil
 }
 

@@ -72,6 +72,17 @@ func (m *memStore) ReleaseSync(_ context.Context, instance string, until time.Ti
 	return nil
 }
 
+func (m *memStore) KeepWatermark(_ context.Context, instance string, origin ingest.WatermarkOrigin, keep bool) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	in := m.get(instance)
+	in.claim.Origin = origin
+	if !keep {
+		in.claim.Watermark = ""
+	}
+	return nil
+}
+
 func (m *memStore) StartBatch(_ context.Context, instance string, b app.OpenBatch, _ time.Time) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -813,5 +824,78 @@ func TestUnreadableFiefsKeepTheHoldingsPriced(t *testing.T) {
 	}
 	if got := log.String(); !strings.Contains(got, "what fiefs may trade can't be read") || strings.Contains(got, "XX0000000001") {
 		t.Errorf("the log is %q, want that the fiefs' instruments can't be read and no ISIN", got)
+	}
+}
+
+// TestUnreadableFiefsKeepTheWatermark checks that a sync that can't read what fiefs may
+// trade gets the watermark of the one before, and the next good one gets its: the plugin
+// goes on where it was, with every mark and listing in it.
+func TestUnreadableFiefsKeepTheWatermark(t *testing.T) {
+	t.Parallel()
+	caller := &scriptedCaller{}
+	s, _ := scheduler(t, caller, newMemStore(), "prices")
+	s.Connectors.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"prices": {MarketData: true, FiefInstruments: true}}}
+	scopes := []app.ScopeSource{&fixedScope{}, &brokenFiefsScope{}, &fixedScope{}}
+	got := make([]string, 0, len(scopes))
+	for _, scope := range scopes {
+		s.Scope = scope
+		if _, err := s.SyncNow(t.Context(), "prices", 0); err != nil {
+			t.Fatalf("SyncNow: %v", err)
+		}
+		calls := caller.seen()
+		got = append(got, calls[len(calls)-1].Watermark)
+	}
+	if diff := cmp.Diff([]string{"", "after-b-1", "after-b-2"}, got); diff != "" {
+		t.Errorf("watermarks sent (-want +got):\n%s", diff)
+	}
+}
+
+// TestAWatermarkStaysWithItsPlugin follows an instance through an update, approvals and
+// another plugin under its name: a sync gets the last one's watermark only while it
+// belongs to the plugin that runs, and one that doesn't is gone from the store too, also
+// when the sync fails.
+func TestAWatermarkStaysWithItsPlugin(t *testing.T) {
+	t.Parallel()
+	const repo, signer = "registry.invalid/prices", "OpenFiefCI/ci"
+	told := ingest.Declarations{MarketData: true, FiefInstruments: true, Repository: repo, Signer: signer}
+	caller, store := &scriptedCaller{}, newMemStore()
+	s, _ := scheduler(t, caller, store, "prices")
+	store.get("prices").claim.Watermark = "from-before"
+	for i, step := range []struct {
+		name string
+		decl ingest.Declarations
+		fail bool
+		want string
+	}{
+		{name: "the first sync after the upgrade", decl: told, want: "from-before"},
+		{name: "the next one", decl: told, want: "after-b-1"},
+		{name: "fiefs no longer approved", decl: ingest.Declarations{MarketData: true, Repository: repo, Signer: signer}},
+		{name: "and then", decl: ingest.Declarations{MarketData: true, Repository: repo, Signer: signer}, want: "after-b-3"},
+		{name: "another signer, whose sync fails", decl: ingest.Declarations{MarketData: true, Repository: repo, Signer: "Owner/other"}, fail: true},
+		{name: "its retry", decl: ingest.Declarations{MarketData: true, Repository: repo, Signer: "Owner/other"}},
+		{name: "another repository", decl: ingest.Declarations{MarketData: true, Repository: "registry.invalid/other", Signer: "Owner/other"}},
+		{name: "no market data at all", decl: ingest.Declarations{}},
+		{name: "a broker's keeps its own", decl: ingest.Declarations{}, want: "after-b-7"},
+	} {
+		s.Connectors.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"prices": step.decl}}
+		caller.mu.Lock()
+		caller.errs = nil
+		if step.fail {
+			caller.errs = []error{errCaller}
+		}
+		caller.mu.Unlock()
+		if _, err := s.SyncNow(t.Context(), "prices", 0); (err != nil) != step.fail {
+			t.Fatalf("%s: SyncNow: %v", step.name, err)
+		}
+		calls := caller.seen()
+		if len(calls) != i+1 {
+			t.Fatalf("%s: %d calls, want %d", step.name, len(calls), i+1)
+		}
+		if got := calls[i].Watermark; got != step.want {
+			t.Errorf("%s: watermark %q, want %q", step.name, got, step.want)
+		}
+		if step.fail && store.get("prices").claim.Watermark != "" {
+			t.Errorf("%s: the store still has another plugin's watermark", step.name)
+		}
 	}
 }

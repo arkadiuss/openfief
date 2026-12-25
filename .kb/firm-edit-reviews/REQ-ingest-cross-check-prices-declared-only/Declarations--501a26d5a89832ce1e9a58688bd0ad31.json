@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/declarations.go",
   "symbol": "Declarations",
   "verdict": "keeps",
-  "note": "Keeps: it only gains the flag for fiefs' instruments beside the others, whose reading is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: two fields are new, the running image's repository and signer, read only of a market-data connector; every flag is read from the same place as before. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:717218206a2ddc208b8dc76f35045563e3af11b3ee82b62d9cb84aa50af9e452",
-  "codeHash": "sha256:e483462cf41c2b2b0cd554df91c372f8f82295c307ca8a6598cad0911bf50d2a",
+  "codeHash": "sha256:e7aefd505926d27cdc653853ca5733b0b6433d20d5b8561d033c79cf7edfe233",
   "startLine": 19,
-  "endLine": 41,
-  "recordedAt": "2026-12-25T19:55:03.792Z"
+  "endLine": 44,
+  "recordedAt": "2026-12-25T22:17:53.327Z"
 }
