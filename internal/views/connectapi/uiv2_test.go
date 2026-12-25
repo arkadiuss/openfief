@@ -82,7 +82,7 @@ func (fakeHistory) SyncStatuses(context.Context) ([]ingest.SyncStatus, error) {
 	return []ingest.SyncStatus{{
 		Instance: "xtb-main", LastAttempt: minute(40), LastSuccess: minute(10), Failures: 3, FailingSince: minute(19),
 		LastClass: ingest.SyncErrorTimeout, NextSync: minute(55), LastPrices: minute(5),
-		MissingPrices: []ingest.StandingMissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: 5, Last: minute(10)}},
+		MissingPrices: []ingest.StandingMissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: 5, SecondaryOnly: true, Last: minute(10)}},
 	}}, nil
 }
 
@@ -312,9 +312,10 @@ func TestRESTMissingPrices(t *testing.T) {
 			LastPricesAt    string `json:"lastPricesAt"`
 			BroughtNoPrices bool   `json:"broughtNoPrices"`
 			MissingPrices   []struct {
-				Kind   string `json:"kind"`
-				Count  int    `json:"count"`
-				LastAt string `json:"lastAt"`
+				Kind          string `json:"kind"`
+				Count         int    `json:"count"`
+				LastAt        string `json:"lastAt"`
+				SecondaryOnly bool   `json:"secondaryOnly"`
 			} `json:"missingPrices"`
 		} `json:"statuses"`
 	}
@@ -324,7 +325,7 @@ func TestRESTMissingPrices(t *testing.T) {
 	}
 	st := statuses.Statuses[0]
 	if !st.BroughtNoPrices || st.LastPricesAt != "2026-11-04T06:05:00Z" || len(st.MissingPrices) != 1 ||
-		st.MissingPrices[0].Kind != "MISSING_PRICES_KIND_QUOTA_USED_UP" || st.MissingPrices[0].Count != 5 || st.MissingPrices[0].LastAt != "2026-11-04T06:10:00Z" {
+		st.MissingPrices[0].Kind != "MISSING_PRICES_KIND_QUOTA_USED_UP" || st.MissingPrices[0].Count != 5 || st.MissingPrices[0].LastAt != "2026-11-04T06:10:00Z" || !st.MissingPrices[0].SecondaryOnly {
 		t.Errorf("missing prices = %+v, want 5 for a used-up quota and the last sync with prices", st)
 	}
 }

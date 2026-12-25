@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-core-calls-connectors",
+  "sourceFile": "sdk/go/gen/openfief/connector/v1/connector.pb.go",
+  "symbol": "SyncRequest",
+  "verdict": "keeps",
+  "note": "Keeps: one more field, fief_isins, in the request the core sends; the core still calls the connector's service. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:738d609f222e963fa65086ff0b3dcd5484eb5c9ada163ccc088f8652db91c5b3",
+  "codeHash": "sha256:6044566b18a05d7afba80c964dbca72037da87b98d4ad649ed5cef2ed65017d7",
+  "startLine": 2864,
+  "endLine": 2913,
+  "recordedAt": "2026-12-25T18:29:39.504Z"
+}

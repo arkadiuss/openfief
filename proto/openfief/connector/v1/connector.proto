@@ -436,6 +436,12 @@ message MissingPrices {
   // The core counts at most 100000 of a kind, and reads 32 entries of a
   // delivery at most.
   uint32 count = 2;
+  // How many of count are secondary: the request marks them as a fief's
+  // (fief_isins), or only the connector's own config lists them. When all
+  // are, the core tells the owner that nothing they hold or target is
+  // missing. An older connector leaves it 0. The core takes a number above
+  // count as 0.
+  uint32 secondary = 3;
 }
 
 // RegistryIsin is the registry's ISIN of an instrument the core holds under
@@ -638,6 +644,14 @@ message SyncRequest {
   // code, "00" and a check digit. Each once, in ISIN order. A connector
   // that knows the registry's ISIN of one delivers it in registry_isins.
   repeated Instrument provisional_instruments = 8;
+  // The ISINs among instruments that the owner neither holds nor targets in
+  // the model portfolio: the core asks for them only because a fief may
+  // trade them (D-93). Where the source's request limit runs short, the
+  // connector prices everything else of the request first, then these, then
+  // what only its own config lists. An ISIN not named here is held or a
+  // target, so a request without this field, as an older core sends it,
+  // means that of all of them.
+  repeated string fief_isins = 9;
 }
 
 // AccountHoldings is what one account holds on the day of a sync request

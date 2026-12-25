@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ab104931fbc
+  - type: implements
+    from: SYM-fp-viewsv1-missingprices-getsecondaryonly
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T18:10:14.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e62d0c7986fa
+  - type: covered_by
+    from: SYM-fp-viewsv1-missingprices-getsecondaryonly
+    to: TEST-ui-missing-prices-notes
+    created_at: 2026-12-25T18:10:15.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-466d29a4b4dc

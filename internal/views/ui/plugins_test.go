@@ -97,7 +97,7 @@ func missingPrices(h *harness) {
 	})
 	h.attention.add(&viewsv1.AttentionItem{
 		Id: 45, Kind: kindPricesMissing, Subject: "prices-main/quota-used-up", ConnectorInstance: "prices-main",
-		Detail: "5 instruments and indices got no new prices in a sync. OpenFief asks for them first in the next sync.",
+		Detail: "5 instruments and indices got no new prices in a sync. OpenFief asks for them first in the next sync, what you hold before the rest.",
 		State:  viewsv1.AttentionItemState_ATTENTION_ITEM_STATE_OPEN, Group: viewsv1.AttentionItemGroup_ATTENTION_ITEM_GROUP_DATA_COMING_IN,
 	})
 }
@@ -128,7 +128,7 @@ func TestInboxMissingPrices(t *testing.T) {
 	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox", ""), ownerSession))
 	wantStatus(t, rec, http.StatusOK)
 	wantBody(t, rec, "The request limit of prices-main for the day was used up",
-		"5 instruments and indices got no new prices in a sync. OpenFief asks for them first in the next sync.", "Open the plugins")
+		"5 instruments and indices got no new prices in a sync. OpenFief asks for them first in the next sync, what you hold before the rest.", "Open the plugins")
 }
 
 // TestPluginsPageMissingPrices checks that the plugins page says in a
@@ -151,7 +151,7 @@ func TestPluginsPageMissingPrices(t *testing.T) {
 	row, rest, _ := strings.Cut(after, "</tr>")
 	for _, want := range []string{
 		"Prices missing", "prices-main used up its request limit for the day: 5 instruments and indices got no new prices in a sync.",
-		"OpenFief asks for them first in the next sync.", "A larger plan with the provider raises the limit.",
+		"OpenFief asks for them first in the next sync, what you hold before the rest.", "A larger plan with the provider raises the limit.",
 		"The last sync, at 2026-03-31T18:00:00Z, brought no prices. The last one that did was at 2026-03-30T18:00:00Z.",
 	} {
 		if !strings.Contains(row, want) {

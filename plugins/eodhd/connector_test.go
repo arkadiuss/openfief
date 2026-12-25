@@ -245,6 +245,15 @@ func missed(kinds ...connectorv1.MissingPricesKind) []*connectorv1.MissingPrices
 	return out
 }
 
+// watchedMissed is missed for ones that only the config lists.
+func watchedMissed(kinds ...connectorv1.MissingPricesKind) []*connectorv1.MissingPrices {
+	out := missed(kinds...)
+	for _, m := range out {
+		m.Secondary = m.GetCount()
+	}
+	return out
+}
+
 type syncCase struct {
 	name          string
 	instruments   []rawInstrument
@@ -319,14 +328,14 @@ func syncCases() []syncCase {
 				"search " + syntISIN, "search " + nonISIN, "search " + fakewISIN, "eod FAKEW.WAR 2025-01-02..2025-01-02",
 			},
 			wantPrices:    []*connectorv1.Price{price(fakewISIN, "FAKEW", "2025-01-02", "42.1", "PLN")},
-			wantMissing:   missed(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, connectorv1.MissingPricesKind_MISSING_PRICES_KIND_SEVERAL_LISTINGS),
+			wantMissing:   watchedMissed(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, connectorv1.MissingPricesKind_MISSING_PRICES_KIND_SEVERAL_LISTINGS),
 			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-02"},"listings":{"XX0000FAKEW1":{"code":"FAKEW","exchange":"WAR","currency":"PLN","found":"2025-01-02"}}}`,
 		},
 		{
 			name: "an index ticker EODHD doesn't know is a missing price", today: "2025-01-02", start: "2025-01-02",
 			indices:       []rawIndex{{Name: "GONE", Ticker: "GONE.INDX"}},
 			wantAsked:     []string{"eod GONE.INDX 2025-01-02..2025-01-02"},
-			wantMissing:   missed(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED),
+			wantMissing:   watchedMissed(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED),
 			wantWatermark: "",
 		},
 		{

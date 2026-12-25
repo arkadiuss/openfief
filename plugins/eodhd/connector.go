@@ -86,7 +86,9 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 		return nil, status(connect.CodeFailedPrecondition, err)
 	}
 	s := syncRun{src: c.source(token), marks: marks, start: c.cfg.start, today: c.today(), missing: missing{}}
-	s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, t.withoutTicker)
+	for range t.withoutTicker {
+		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, held)
+	}
 	err = s.fetch(ctx, s.turns(&t))
 	c.logRefusal(cmp.Or(s.refused, refusalOf(err)), len(s.marks.Waiting))
 	if err != nil {
@@ -132,7 +134,7 @@ func (s *syncRun) instrument(ctx context.Context, in *instrument, from kernel.Da
 	key := in.isin.String()
 	listing, kept, err := s.listing(ctx, in)
 	if errors.Is(err, eodhd.ErrNotListed) || errors.Is(err, eodhd.ErrAmbiguous) {
-		s.missing.add(missingKindOf(err), 1)
+		s.missing.add(missingKindOf(err), in.class)
 		return nil
 	}
 	if err != nil {
@@ -144,7 +146,7 @@ func (s *syncRun) instrument(ctx context.Context, in *instrument, from kernel.Da
 		if kept {
 			return s.instrument(ctx, in, from)
 		}
-		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, 1)
+		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, in.class)
 		return nil
 	}
 	if err != nil {
@@ -155,7 +157,7 @@ func (s *syncRun) instrument(ctx context.Context, in *instrument, from kernel.Da
 	}
 	prices, err := in.prices(&listing, closes)
 	if err != nil {
-		s.missing.add(missingKindOf(err), 1)
+		s.missing.add(missingKindOf(err), in.class)
 		return nil
 	}
 	s.prices = append(s.prices, prices...)
@@ -210,31 +212,25 @@ func (in *instrument) prices(listing *eodhd.Listing, closes []eodhd.Close) ([]*c
 	return out, nil
 }
 
-// index adds ix's levels from the day from.
+// index adds ix's levels from the day from. A ticker EODHD doesn't know counts as missing
+// prices.
 func (s *syncRun) index(ctx context.Context, ix index, from kernel.Date) error {
-	closes, err := s.closes(ctx, ix.ticker, from)
-	if err != nil || len(closes) == 0 {
-		return err
+	closes, err := s.src.Closes(ctx, ix.ticker, from, s.today)
+	if errors.Is(err, eodhd.ErrNotFound) {
+		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, ix.class)
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("closes: %w", err)
+	}
+	if len(closes) == 0 {
+		return nil
 	}
 	for _, cl := range closes {
 		s.levels = append(s.levels, delivery.IndexLevel(ix.name, cl.Date, cl.Close))
 	}
 	s.marks.Indices[ix.name] = closes[len(closes)-1].Date.String()
 	return nil
-}
-
-// closes fetches ticker's closes from the date from to today, in date
-// order. A ticker EODHD doesn't know has none and counts as missing prices.
-func (s *syncRun) closes(ctx context.Context, ticker string, from kernel.Date) ([]eodhd.Close, error) {
-	closes, err := s.src.Closes(ctx, ticker, from, s.today)
-	if errors.Is(err, eodhd.ErrNotFound) {
-		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, 1)
-		return nil, nil
-	}
-	if err != nil {
-		return nil, fmt.Errorf("closes: %w", err)
-	}
-	return closes, nil
 }
 
 // readSecretFile reads one file of the Secret in dir, through an os.Root so

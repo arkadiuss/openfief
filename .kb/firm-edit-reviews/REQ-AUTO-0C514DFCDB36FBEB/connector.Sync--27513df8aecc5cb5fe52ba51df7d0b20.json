@@ -4,10 +4,10 @@
   "sourceFile": "plugins/eodhd/connector.go",
   "symbol": "connector.Sync",
   "verdict": "keeps",
-  "note": "The key is still read from the instance's Secret and required; the sync now counts what got no prices by reason instead of adding ingest problems. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the owner's API key and the source are read as before; only how missing prices are counted changes, with why each instrument was asked for; read in plugins/eodhd/connector.go. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:661599e32bd14e294951c72ed7258dc3b915134936b7acf840918e3e53797914",
-  "codeHash": "sha256:5b53fadb083b28fd492f2c2a2eadb99fe30eb5faa8bc8e987dc9c3b1e6ffa1c4",
+  "codeHash": "sha256:76c738fb000fa1d8162fdfccfbc0a0fa722be52f2aa0fe92fed82383a376274d",
   "startLine": 75,
-  "endLine": 101,
-  "recordedAt": "2026-12-25T12:31:46.582Z"
+  "endLine": 103,
+  "recordedAt": "2026-12-25T18:29:39.504Z"
 }

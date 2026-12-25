@@ -15,20 +15,33 @@ import (
 type MarketDataScope struct {
 	Instruments []ledger.Instrument
 	Indices     []string
+	// FiefOnly are the ISINs among Instruments that the owner neither holds
+	// nor targets, in order: a fief may trade them (D-240). They come after
+	// the others where the source's request limit runs short.
+	FiefOnly []ledger.ISIN
 }
 
-// NewMarketDataScope returns the scope of instruments and indices: each
-// once, instruments in ISIN then venue symbol order, indices by name. An
-// empty index name is left out.
-func NewMarketDataScope(instruments []ledger.Instrument, indices []string) MarketDataScope {
+// NewMarketDataScope returns the scope of the instruments the owner holds or
+// targets, of indices, and of the instruments fiefs may trade: each once,
+// instruments in ISIN then venue symbol order, indices by name. An instrument
+// of a fief whose ISIN is among the first is one of those, whatever its
+// symbol, since a price is found by ISIN alone (D-51). An empty index name is
+// left out.
+func NewMarketDataScope(instruments []ledger.Instrument, indices []string, fiefs []ledger.Instrument) MarketDataScope {
 	var out MarketDataScope
-	if len(instruments) > 0 {
-		out.Instruments = slices.Clone(instruments)
-		slices.SortFunc(out.Instruments, func(a, b ledger.Instrument) int {
+	if all := slices.Concat(instruments, fiefs); len(all) > 0 {
+		slices.SortFunc(all, func(a, b ledger.Instrument) int {
 			return cmp.Or(cmp.Compare(a.ISIN.String(), b.ISIN.String()), cmp.Compare(a.Symbol, b.Symbol))
 		})
-		out.Instruments = slices.Compact(out.Instruments)
+		out.Instruments = slices.Compact(all)
 	}
+	for i := range out.Instruments {
+		isin := out.Instruments[i].ISIN
+		if !slices.ContainsFunc(instruments, func(in ledger.Instrument) bool { return in.ISIN == isin }) {
+			out.FiefOnly = append(out.FiefOnly, isin)
+		}
+	}
+	out.FiefOnly = slices.Compact(out.FiefOnly)
 	for _, ix := range indices {
 		if ix != "" {
 			out.Indices = append(out.Indices, ix)

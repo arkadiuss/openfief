@@ -1745,6 +1745,10 @@ message MissingPrices {
   int32 count = 2;
   // When the latest sync that missed any for this reason ended.
   string last_at = 3;
+  // None of the 24 hours' syncs missed one the owner holds or targets in
+  // the model portfolio for this reason: only ones that a fief may trade or
+  // that the connector's configuration alone lists.
+  bool secondary_only = 4;
 }
 
 message ListSyncStatusesRequest {}

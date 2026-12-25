@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-434ec2d2917e
+  - type: verified_by
+    from: SCEN-ingest-secondary-missing-prices
+    to: TEST-ingest-pg-missing-prices
+    created_at: 2026-12-25T17:15:34.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ac8709e26fd

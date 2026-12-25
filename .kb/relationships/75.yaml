@@ -1602,3 +1602,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33062a9d60cd
+  - type: executable_for
+    from: SYM-fp-test-eodhd-testholdingscomefirst
+    to: TEST-plugins-eodhd-classes
+    created_at: 2026-12-25T17:15:07.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-085fba6f1ef7

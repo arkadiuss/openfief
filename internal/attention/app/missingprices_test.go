@@ -38,14 +38,23 @@ func TestMissingPrices(t *testing.T) {
 			statuses: []ingest.SyncStatus{missed(
 				ingest.StandingMissingPrices{Kind: ingest.MissingQuotaUsedUp, Count: 5}, ingest.StandingMissingPrices{Kind: ingest.MissingNotListed, Count: 1})},
 			want: []attention.Condition{
-				cond("quota-used-up", 5, "5 instruments and indices got no new prices in a sync. OpenFief asks for them first in the next sync."),
+				cond("quota-used-up", 5, "5 instruments and indices got no new prices in a sync. OpenFief asks for them first in the next sync, what you hold before the rest."),
 				cond("not-listed", 1, "1 instrument or index got no new price in a sync."),
 			},
 		},
 		{
 			name:     "one in too many requests",
 			statuses: []ingest.SyncStatus{missed(ingest.StandingMissingPrices{Kind: ingest.MissingTooManyRequests, Count: 1})},
-			want:     []attention.Condition{cond("too-many-requests", 1, "1 instrument or index got no new price in a sync. OpenFief asks for it first in the next sync.")},
+			want:     []attention.Condition{cond("too-many-requests", 1, "1 instrument or index got no new price in a sync. OpenFief asks for it first in the next sync, what you hold before the rest.")},
+		},
+		{
+			name: "nothing the owner holds or targets",
+			statuses: []ingest.SyncStatus{missed(
+				ingest.StandingMissingPrices{Kind: ingest.MissingQuotaUsedUp, Count: 3, SecondaryOnly: true}, ingest.StandingMissingPrices{Kind: ingest.MissingCurrency, Count: 1, SecondaryOnly: true})},
+			want: []attention.Condition{
+				cond("quota-used-up/secondary", 3, "3 instruments and indices got no new prices in a sync. You neither hold nor target them: a fief may trade them, or only the connector's configuration lists them. OpenFief asks for what you hold first."),
+				cond("currency/secondary", 1, "1 instrument or index got no new price in a sync. You neither hold nor target it: a fief may trade it, or only the connector's configuration lists it."),
+			},
 		},
 		{name: "the store fails", err: errSyncs},
 	} {

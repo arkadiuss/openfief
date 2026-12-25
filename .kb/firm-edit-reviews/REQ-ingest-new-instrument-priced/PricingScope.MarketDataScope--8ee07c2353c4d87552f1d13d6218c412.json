@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-new-instrument-priced",
+  "sourceFile": "internal/ingest/app/pricing.go",
+  "symbol": "PricingScope.MarketDataScope",
+  "verdict": "keeps",
+  "note": "Keeps: the instruments held today still go into the scope of every sync without configuration; only a third argument, nil here, is new. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:090587a065ea25b1471a6cb52dc4e21e697cfde6aa986fedba08526e4e4a31b1",
+  "codeHash": "sha256:2584e5e4126abc34ac44ab662e0c1192efce192d97c7f6a016ee154c7314dc23",
+  "startLine": 52,
+  "endLine": 66,
+  "recordedAt": "2026-12-25T18:29:39.504Z"
+}

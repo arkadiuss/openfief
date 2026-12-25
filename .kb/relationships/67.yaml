@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b35737fa0c32
+  - type: implements
+    from: SYM-fp-eodhd-tally
+    to: REQ-plugins-eodhd-holdings-first
+    created_at: 2026-12-25T17:14:28.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bd79d83d14d
+  - type: covered_by
+    from: SYM-fp-eodhd-tally
+    to: TEST-plugins-eodhd-classes
+    created_at: 2026-12-25T17:14:28.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e2fb6d3c5a

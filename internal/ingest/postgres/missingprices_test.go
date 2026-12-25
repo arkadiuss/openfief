@@ -93,3 +93,38 @@ func TestMissingPricesStand(t *testing.T) {
 		}
 	}
 }
+
+// TestSecondaryMissingPricesStand checks that a reason stands as secondary only while no
+// sync of the day missed one the owner holds or targets, that the database refuses more
+// secondary ones than there are, and that a row from before the column counts as none.
+func TestSecondaryMissingPricesStand(t *testing.T) {
+	t.Parallel()
+	pool := newPool(t)
+	s := postgres.New(pool)
+	for i, step := range []struct {
+		hour, count, secondary int
+		wantCount              int
+		wantOnly               bool
+	}{
+		{hour: 1, count: 3, secondary: 3, wantCount: 3, wantOnly: true},
+		{hour: 7, count: 2, secondary: 1, wantCount: 3},
+		{hour: 13, count: 5, secondary: 5, wantCount: 5},
+		{hour: 36, count: 1, secondary: 1, wantCount: 5, wantOnly: true},
+	} {
+		got := syncedStatus(t, s, t0().Add(time.Duration(step.hour)*time.Hour), &ingest.Batch{
+			ID: ingest.BatchID("s-" + strconv.Itoa(i)), Institution: "eodhd", Source: app.SourceSync, Mode: ingest.ModeTransactions,
+			MissingPrices: []ingest.MissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: step.count, Secondary: step.secondary}},
+		})
+		if len(got.MissingPrices) != 1 || got.MissingPrices[0].Count != step.wantCount || got.MissingPrices[0].SecondaryOnly != step.wantOnly {
+			t.Errorf("hour %d: missing prices %+v, want %d, secondary only %v", step.hour, got.MissingPrices, step.wantCount, step.wantOnly)
+		}
+	}
+	const insert = "INSERT INTO ingest.missing_prices (batch_id, kind, count"
+	if _, err := pool.Exec(t.Context(), insert+", secondary) VALUES ('s-0', 'other', 1, 2)"); err == nil {
+		t.Error("the database took more secondary ones than there are")
+	}
+	var secondary int
+	if err := pool.QueryRow(t.Context(), insert+") VALUES ('s-0', 'other', 1) RETURNING secondary").Scan(&secondary); err != nil || secondary != 0 {
+		t.Errorf("a row without the column has %d secondary, %v; want none", secondary, err)
+	}
+}

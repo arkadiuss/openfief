@@ -62,7 +62,7 @@ func (p *PricingScope) MarketDataScope(ctx context.Context) (ingest.MarketDataSc
 		}
 		held, indices = append(held, targets...), ix
 	}
-	return ingest.NewMarketDataScope(held, indices), nil
+	return ingest.NewMarketDataScope(held, indices, nil), nil
 }
 
 // held returns the instruments held today in any account, bonds with

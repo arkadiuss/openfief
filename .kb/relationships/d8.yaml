@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e27f5da0b35
+  - type: implements
+    from: SYM-fp-connectorv1-missingprices-getsecondary
+    to: REQ-ingest-secondary-missing-prices
+    created_at: 2026-12-25T18:18:22.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-659a3043a655
+  - type: covered_by
+    from: SYM-fp-connectorv1-missingprices-getsecondary
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T18:18:22.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1e517c34f7e

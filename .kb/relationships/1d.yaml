@@ -2022,3 +2022,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a7e494bb513
+  - type: constrains
+    from: REQ-ingest-secondary-missing-prices
+    to: FACT-SUBJECT-INGEST-MISSING-PRICES
+    created_at: 2026-12-25T17:15:36.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebe8ae7be8b2
+  - type: specified_by
+    from: REQ-ingest-secondary-missing-prices
+    to: SCEN-ingest-secondary-missing-prices
+    created_at: 2026-12-25T17:15:37.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdc0d09c69b7
+  - type: relates_to
+    from: REQ-ingest-secondary-missing-prices
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T17:17:21.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ae0c2f71023
