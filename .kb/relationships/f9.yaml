@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-afa41abd621c
+  - type: covered_by
+    from: SYM-approval-fiefs-app-voiding-fiefs-voidapprovalsignedas
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:28:31.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f70ee8e247f5
+  - type: implements
+    from: SYM-approval-fiefs-app-voiding-fiefs-voidapprovalsignedas
+    to: REQ-fiefs-removed-passkey-voids
+    created_at: 2026-12-25T01:28:32.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faa2ad92d98a

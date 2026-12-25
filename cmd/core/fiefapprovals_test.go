@@ -59,6 +59,7 @@ func newFiefApprovalWorld(t *testing.T) *fiefApprovalWorld {
 	w.served.approvals, err = newApprovals(w.pool, cfg.ApprovalKinds, cfg.ApprovalCallbacks, now)
 	noErr(t, "the approvals", err)
 	w.theses = thesispg.New(joined(w.pool))
+	w.served.fiefs = w.fiefs
 	w.served.asking = fiefsapp.NewAsking(w.fiefs, thesisVersions{w.theses}, fiefLedger{w.ledger}, w.served)
 	for i, says := range []string{"Demand for chips lasts.", "Demand for chips grows."} {
 		noErr(t, "saving the thesis", w.theses.Save(t.Context(), testThesis, i, w.at, draftSaying(t, says), nil))
@@ -85,12 +86,12 @@ func (w *fiefApprovalWorld) enroll(t *testing.T, origins identity.Origins) {
 	w.session = r.Session.Token
 }
 
-// proposeFor proposes a fief of 5,000 PLN for the test's thesis.
-func (w *fiefApprovalWorld) proposeFor(t *testing.T, id fiefs.ID) {
+// proposeFor proposes fief-1 with 5,000 PLN for the test's thesis.
+func (w *fiefApprovalWorld) proposeFor(t *testing.T) {
 	t.Helper()
 	l, err := fiefs.NewLease(zloty(t, "5000"))
 	noErr(t, "the lease", err)
-	noErr(t, "proposing", w.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: id, Agent: "agent-1", Sleeve: "sleeve-1", Thesis: testThesis, Lease: l}))
+	noErr(t, "proposing", w.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: testThesis, Lease: l}))
 }
 
 // approve has the owner sign the request and returns what became of it.
@@ -161,7 +162,7 @@ func openIn(mode fiefs.Mode) func(*testing.T, *fiefApprovalWorld) {
 }
 
 // proposed proposes fief-1.
-func proposed(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.proposeFor(t, "fief-1") }
+func proposed(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.proposeFor(t) }
 
 // asks puts the change before the owner, then the same again and for the other, checks what becomes of
 // the first request and returns the last.
@@ -579,7 +580,7 @@ func TestProposalNamesPlainIDs(t *testing.T) {
 func TestFiefKeepsTheVersionItWasApprovedWith(t *testing.T) {
 	t.Parallel()
 	w := newFiefApprovalWorld(t)
-	w.proposeFor(t, "fief-1")
+	w.proposeFor(t)
 	if v := w.get(t, "fief-1").ThesisVersion; v != (fiefs.ThesisVersion{}) {
 		t.Errorf("a proposed fief has the version %+v", v)
 	}

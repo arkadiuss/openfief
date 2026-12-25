@@ -1392,3 +1392,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6952a7519aaa
+  - type: verified_by
+    from: SCEN-fiefs-removed-passkey-voids
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:27:24.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2570a715734
+  - type: verified_by
+    from: SCEN-fiefs-removed-passkey-voids
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-25T01:27:24.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f43653b3f63

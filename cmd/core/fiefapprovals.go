@@ -23,7 +23,7 @@ const fiefApprovalLifetime = 7 * 24 * time.Hour
 
 // fiefApprovals is what joins the fiefs' use cases to the approvals: it puts what they
 // ask before the owner, in the format the built-in UI reads, and has them take what the
-// owner approves. The two need each other, so approvals and asking are set once both
+// owner approves. The two need each other, so its parts are set once both
 // are there, before anything is served.
 //
 // Nothing in serve makes one yet, so the core serves no approval of a fief
@@ -31,6 +31,7 @@ const fiefApprovalLifetime = 7 * 24 * time.Hour
 type fiefApprovals struct {
 	approvals *identityapp.Approvals
 	asking    *fiefsapp.Asking
+	fiefs     *fiefsapp.Fiefs
 }
 
 var _ fiefsapp.Requests = (*fiefApprovals)(nil)
@@ -54,6 +55,10 @@ func (f *fiefApprovals) RequestModeChange(ctx context.Context, owner fiefsapp.Ow
 // in the approval's transaction, which the caller joins to the core's pool
 // (identitypg.JoinedKinds).
 //
+// Only an approved new fief waits to be acted on, until it is activated, so only its
+// approval is voided with the passkey that signed it (D-276). The other changes are made as
+// they are approved, and stand.
+//
 // approvals.KindNewFief has to stay out of serve until the fief holds the instruments
 // it may trade and the parameters of its pre-trade rules (D-239, D-242) and its content
 // says them: the owner decides them with the rest, and would sign without them now.
@@ -61,14 +66,18 @@ func (f *fiefApprovals) kinds() identityapp.ApprovalKinds {
 	rules := func(take takerFunc) identityapp.ApprovalRules {
 		return identityapp.ApprovalRules{Lifetime: fiefApprovalLifetime, MaxContent: approvals.MaxContent, RecheckAtApproval: true, Taker: take}
 	}
+	newFief := rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+		return takeFief(ctx, r, approve, newFiefFormat(), f.asking.TakeNewFief)
+	})
+	newFief.Voider = voiderFunc(func(ctx context.Context, used *identity.Approval) error {
+		return f.fiefs.VoidApprovalSignedAs(ctx, fiefs.ID(used.Request.Item.Subject), fiefs.Approval(used.Request.ID))
+	})
 	reapproval := rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 		return takeFief(ctx, r, approve, reapprovalFormat(), f.asking.TakeReapproval)
 	})
 	reapproval.MaxContent = approvals.MaxReapproval
 	return identityapp.ApprovalKinds{
-		approvals.KindNewFief: rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
-			return takeFief(ctx, r, approve, newFiefFormat(), f.asking.TakeNewFief)
-		}),
+		approvals.KindNewFief: newFief,
 		approvals.KindLeaseChange: rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 			return takeFief(ctx, r, approve, leaseChangeFormat(), f.asking.TakeLeaseChange)
 		}),
@@ -77,6 +86,14 @@ func (f *fiefApprovals) kinds() identityapp.ApprovalKinds {
 		}),
 		approvals.KindReapproval: reapproval,
 	}
+}
+
+// voiderFunc takes back what a used approval did and nothing acted on.
+type voiderFunc func(ctx context.Context, used *identity.Approval) error
+
+// ApprovalEnded has the fiefs take back what the approval used did.
+func (v voiderFunc) ApprovalEnded(ctx context.Context, used *identity.Approval) error {
+	return v(ctx, used)
 }
 
 // takerFunc takes an approval of one kind: it returns nil once it is taken.

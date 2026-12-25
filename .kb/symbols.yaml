@@ -312110,3 +312110,194 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-approval-thesis
+  - id: SYM-approval-cmd-core-fiefapprovals-voiderfunc
+    title: voiderFunc
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:27:46.659Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-voiding
+      - type: implements
+        target: REQ-fiefs-removed-passkey-voids
+  - id: SYM-approval-cmd-core-fiefapprovals-voiderfunc-approvalended
+    title: voiderFunc.ApprovalEnded
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:28:02.852Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-voiding
+      - type: implements
+        target: REQ-fiefs-removed-passkey-voids
+  - id: SYM-approval-fiefs-app-voiding-fiefs-voidapprovalsignedas
+    title: Fiefs.VoidApprovalSignedAs
+    status: active
+    sourceFile: internal/fiefs/app/voiding.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:28:20.452Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-voiding
+      - type: implements
+        target: REQ-fiefs-removed-passkey-voids
+  - id: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-approvesnew
+    title: fiefApprovalWorld.approvesNew
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:28:40.603Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-changespasskey
+    title: fiefApprovalWorld.changesPasskey
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:29:02.026Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-approval-cmd-core-fiefvoiding-test-testremovedpasskeyvoidsthefiefitapproved
+    title: TestRemovedPasskeyVoidsTheFiefItApproved
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:29:21.767Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-wantafterremoval
+    title: fiefApprovalWorld.wantAfterRemoval
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:29:37.720Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-approval-cmd-core-fiefvoiding-test-testremovalwaitsfornofief
+    title: TestRemovalWaitsForNoFief
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:29:56.159Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-approval-cmd-core-fiefvoiding-test-testvoidsonlywhattheapprovaldecided
+    title: TestVoidsOnlyWhatTheApprovalDecided
+    status: active
+    sourceFile: cmd/core/fiefvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:30:12.843Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-voiding
+  - id: SYM-approval-identity-app-approvalends-auth-owevoids
+    title: Auth.oweVoids
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:30:29.333Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-voiding
+      - type: covered_by
+        target: TEST-identity-approval-voiding-app
+      - type: implements
+        target: REQ-fiefs-removed-passkey-voids
+  - id: SYM-approval-identity-app-approvalkinds-approvalkinds-voids
+    title: ApprovalKinds.voids
+    status: active
+    sourceFile: internal/identity/app/approvalkinds.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:30:46.186Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-voiding
+      - type: covered_by
+        target: TEST-identity-approval-voiding-app
+      - type: implements
+        target: REQ-fiefs-removed-passkey-voids
+  - id: SYM-approval-identity-app-approvalvoiding-test-testremovedpasskeytakesbackwhatitsusedapprovalsdid
+    title: TestRemovedPasskeyTakesBackWhatItsUsedApprovalsDid
+    status: active
+    sourceFile: internal/identity/app/approvalvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:31:06.737Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-voiding-app
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-usedapprovals
+    title: memAuthStore.UsedApprovals
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:31:25.273Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-voiding-app
+  - id: SYM-approval-identity-postgres-approvals-approvaltable-usedapprovals
+    title: approvalTable.UsedApprovals
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:31:42.852Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-voiding
+      - type: implements
+        target: REQ-fiefs-removed-passkey-voids
+  - id: SYM-approval-identity-postgres-approvals-approvaltable-summaries
+    title: approvalTable.summaries
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the removal of a passkey void the approvals of fiefs, 2026-12-25
+      recorded_at: 2026-12-25T01:32:02.506Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-voiding
+      - type: implements
+        target: REQ-fiefs-removed-passkey-voids

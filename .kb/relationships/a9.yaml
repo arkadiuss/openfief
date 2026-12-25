@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-671f5c43312b
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalvoiding-test-testremovedpasskeytakesbackwhatitsusedapprovalsdid
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-25T01:31:15.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-266f8af6a5d8

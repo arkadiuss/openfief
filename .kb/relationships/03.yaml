@@ -1483,3 +1483,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d86a9102c9c7
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-usedapprovals
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:31:52.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15fc366176bb
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-usedapprovals
+    to: REQ-fiefs-removed-passkey-voids
+    created_at: 2026-12-25T01:31:53.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31a835cb3703

@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7251d05b728
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefvoiding-test-testremovalwaitsfornofief
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:30:04.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a348469856e8

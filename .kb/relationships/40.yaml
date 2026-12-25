@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0825932e8e5a
+  - type: specified_by
+    from: REQ-fiefs-removed-passkey-voids
+    to: SCEN-fiefs-removed-passkey-voids
+    created_at: 2026-12-25T01:27:29.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-800c9143057e

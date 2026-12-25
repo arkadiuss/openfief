@@ -201,9 +201,10 @@ func (s *Fiefs) Expire(ctx context.Context, id fiefs.ID) error {
 //
 // The caller says which fiefs, since nothing here knows whose passkey signed what,
 // and accepts no approval of that passkey any more by then: this can't see one
-// still under way. Called in a transaction, that of the removal, it joins it. Each
-// fief is a savepoint, so one that can't be read or stored keeps neither the others
-// nor the removal: the error names it, it is still approved, and the caller has to
+// still under way. The core calls it right after a removal, for one fief at a time
+// (VoidApprovalSignedAs). Called in a transaction it joins it. Each
+// fief is a savepoint, so one that can't be read or stored keeps none of the others:
+// the error names it, it is still approved, and the caller has to
 // call again for it once it is repaired. When the transaction fails nothing is
 // returned as voided.
 func (s *Fiefs) VoidApprovals(ctx context.Context, ids []fiefs.ID) ([]fiefs.ID, error) {

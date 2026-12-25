@@ -133,6 +133,27 @@ func oweEnd(ctx context.Context, store ApprovalEnds, kinds ApprovalKinds, next *
 	return nil
 }
 
+// oweVoids notes in the transaction ctx carries, which removes the passkey credentialID,
+// which used approvals it signed the contexts that asked are still to take back as far as
+// nothing acted on them (ApprovalRules.Voider), and returns those.
+func (a *Auth) oweVoids(ctx context.Context, credentialID []byte) ([]identity.ApprovalID, error) {
+	used, err := a.store.UsedApprovals(ctx, credentialID)
+	if err != nil {
+		return nil, fmt.Errorf("listing the used approvals of a passkey: %w", err)
+	}
+	var owed []identity.ApprovalID
+	for i := range used {
+		if !a.kinds.voids(used[i].Kind) {
+			continue
+		}
+		if err := a.store.OweEnd(ctx, used[i].ID, a.now().UTC()); err != nil {
+			return nil, fmt.Errorf("noting the owed voiding of approval %s: %w", used[i].ID, err)
+		}
+		owed = append(owed, used[i].ID)
+	}
+	return owed, nil
+}
+
 // letGoSoon has the contexts let go of ids, which the owner's call just ended
 // and committed, so what they hold isn't held until the job's next run. A
 // failure is no failure of that call: the end stands and stays owed, and the

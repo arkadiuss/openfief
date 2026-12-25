@@ -1,0 +1,54 @@
+package app_test
+
+import (
+	"testing"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/identity/app"
+)
+
+// TestRemovedPasskeyTakesBackWhatItsUsedApprovalsDid checks that the context whose used
+// approval may not have been acted on takes it back once the passkey that signed it is
+// removed, and no other; that the passkey goes also when that context can't, which is then
+// asked again; and that the approval stays used (D-276).
+func TestRemovedPasskeyTakesBackWhatItsUsedApprovalsDid(t *testing.T) {
+	t.Parallel()
+	const kindStands = identity.ApprovalKind("test.stands")
+	f, voided := newApprovalFixture(t), &enders{stuck: func(string) bool { return true }}
+	f.serve(app.ApprovalKinds{kindChange: {Lifetime: lifetime, Ender: f.ended, Voider: voided}, kindStands: {Lifetime: lifetime, Ender: f.ended}})
+	stands := changeItem("subject-1", "b")
+	stands.Kind = kindStands
+	use := func(item *identity.ApprovalItem) identity.ApprovalID {
+		id := f.request(t, item)
+		f.approve(t, id)
+		f.wantUse(t, "it", id, item, nil)
+		return id
+	}
+	used, _ := use(changeItem("subject-1", "b")), use(stands)
+	removed := (&identity.Passkey{CredentialID: f.dev.CredentialID()}).ID()
+	second, _, err := f.addPasskey(t, f.token)
+	must(t, "adding a passkey", err)
+	session, err := f.login(t, second, local)
+	must(t, "signing in with it", err)
+	f.dev, f.token = second, session.Token
+	use(changeItem("subject-2", "b"))
+
+	_, err = f.auth.RemovePasskey(t.Context(), local, f.token, removed)
+	must(t, "removing it when the context can't take it back", err)
+	if keys, keysErr := f.store.Passkeys(t.Context()); keysErr != nil || len(keys) != 1 {
+		t.Errorf("%d passkeys, %v; want the other one", len(keys), keysErr)
+	}
+	voided.stuck = nil
+	f.clock.set(f.clock.now().Add(time.Minute))
+	for range 2 { // the second time nothing is owed
+		if failed, settleErr := f.approvals.SettleEnds(t.Context()); settleErr != nil || len(failed) != 0 {
+			t.Errorf("SettleEnds left %d, %v; want none", len(failed), settleErr)
+		}
+	}
+	if want := string(used) + " used"; len(voided.told) != 1 || voided.told[0] != want {
+		t.Errorf("the contexts took back %q, want %q alone", voided.told, want)
+	}
+	f.wantTold(t)
+	f.wantState(t, used, identity.ApprovalUsed)
+}

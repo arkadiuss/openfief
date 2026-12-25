@@ -87,7 +87,7 @@ func NewJoinedTaker(db DB, taker app.ApprovalTaker) *JoinedTaker {
 }
 
 // JoinedKinds returns kinds for the owner's side (app.WithApprovalKinds over this
-// package's Store): each taker and ender with the Store's transaction joined on
+// package's Store): each taker, ender and voider with the Store's transaction joined on
 // db. The consumers' side (NewApprovals over db) is given kinds as they are,
 // since its transactions are on db already.
 func JoinedKinds(db DB, kinds app.ApprovalKinds) app.ApprovalKinds {
@@ -98,6 +98,9 @@ func JoinedKinds(db DB, kinds app.ApprovalKinds) app.ApprovalKinds {
 		}
 		if rules.Ender != nil {
 			rules.Ender = &joinedEnder{db: db, next: rules.Ender}
+		}
+		if rules.Voider != nil {
+			rules.Voider = &joinedEnder{db: db, next: rules.Voider}
 		}
 		out[kind] = rules
 	}
@@ -241,17 +244,9 @@ const pendingAt = `state IN ('open', 'approved') AND expires_at > $1`
 // PendingApprovals returns up to limit approvals that are pending at at, in the
 // order of their cursors, from the one that follows after. It reads no content.
 func (t approvalTable) PendingApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.ApprovalSummary, error) {
-	rows, err := t.on(ctx).Query(ctx, `SELECT id, kind, subject, content_format, requested_at, expires_at, state, decided_at FROM identity.approvals
+	return t.summaries(ctx, `SELECT `+summaryColumns+` FROM identity.approvals
 		WHERE `+pendingAt+` AND (expires_at, id) > ($2, $3) ORDER BY expires_at, id LIMIT $4`,
 		at, after.ExpiresAt, string(after.ID), limit)
-	if err != nil {
-		return nil, fmt.Errorf("listing approvals: %w", err)
-	}
-	found, err := pgx.CollectRows(rows, scanSummary)
-	if err != nil {
-		return nil, fmt.Errorf("listing approvals: %w", err)
-	}
-	return found, nil
 }
 
 // CountPendingApprovals returns how many approvals of kind are pending at at.
@@ -298,12 +293,36 @@ func (t approvalTable) VoidApprovals(ctx context.Context) ([]identity.Approval, 
 		WHERE state = 'approved' AND NOT (`+standing+`) ORDER BY kind, subject FOR NO KEY UPDATE OF a SKIP LOCKED`)
 }
 
+// UsedApprovals returns every used approval that the passkey credentialID signed and whose
+// end isn't owed, by kind and subject. It reads no content and locks nothing.
+func (t approvalTable) UsedApprovals(ctx context.Context, credentialID []byte) ([]identity.ApprovalSummary, error) {
+	return t.summaries(ctx, `SELECT `+summaryColumns+` FROM identity.approvals
+		WHERE state = 'used' AND credential_id = $1 AND NOT EXISTS (SELECT FROM identity.approval_ends_owed WHERE approval_id = id)
+		ORDER BY kind, subject, decided_at`, credentialID)
+}
+
 // DueApprovals returns up to limit pending approvals whose expiry has come by
 // at, in the order of their cursors, from the one that follows after.
 func (t approvalTable) DueApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error) {
 	return t.many(ctx, `SELECT `+approvalColumns+` FROM identity.approvals
 		WHERE state IN ('open', 'approved') AND expires_at <= $1 AND (expires_at, id) > ($2, $3) ORDER BY expires_at, id LIMIT $4`,
 		at, after.ExpiresAt, string(after.ID), limit)
+}
+
+// summaryColumns are what scanSummary reads.
+const summaryColumns = `id, kind, subject, content_format, requested_at, expires_at, state, decided_at`
+
+// summaries returns the approvals that sql, which selects summaryColumns, finds.
+func (t approvalTable) summaries(ctx context.Context, sql string, args ...any) ([]identity.ApprovalSummary, error) {
+	rows, err := t.on(ctx).Query(ctx, sql, args...)
+	if err != nil {
+		return nil, fmt.Errorf("listing approvals: %w", err)
+	}
+	found, err := pgx.CollectRows(rows, scanSummary)
+	if err != nil {
+		return nil, fmt.Errorf("listing approvals: %w", err)
+	}
+	return found, nil
 }
 
 // one returns the approval sql finds, or an error wrapping
@@ -394,7 +413,7 @@ func scanApproval(row pgx.CollectableRow) (identity.Approval, error) {
 	return a, nil
 }
 
-// scanSummary reads a row of PendingApprovals.
+// scanSummary reads a row of summaryColumns.
 func scanSummary(row pgx.CollectableRow) (identity.ApprovalSummary, error) {
 	var (
 		s       identity.ApprovalSummary

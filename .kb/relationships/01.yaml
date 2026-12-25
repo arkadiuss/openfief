@@ -1707,3 +1707,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6432aa0fb07
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-wantafterremoval
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:29:47.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f119f5f794e9

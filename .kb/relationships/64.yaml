@@ -1567,3 +1567,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-22daaee0ec87
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-auth-owevoids
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:30:37.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c805ab74ff43
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-auth-owevoids
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-25T01:30:37.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9219e7da6b4
+  - type: implements
+    from: SYM-approval-identity-app-approvalends-auth-owevoids
+    to: REQ-fiefs-removed-passkey-voids
+    created_at: 2026-12-25T01:30:37.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-416d8d38c287

@@ -78,13 +78,18 @@ type ApprovalLists interface {
 	// other step of them waits until it ends. It passes over one that another
 	// transaction holds.
 	VoidApprovals(ctx context.Context) ([]identity.Approval, error)
+	// UsedApprovals returns every used approval that the passkey credentialID signed and
+	// whose end isn't owed, by kind and subject. It has nothing wait.
+	UsedApprovals(ctx context.Context, credentialID []byte) ([]identity.ApprovalSummary, error)
 	// DueApprovals returns up to limit pending approvals whose expiry has come
 	// by at, in the order of their cursors, from the one that follows after.
 	DueApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error)
 }
 
 // ApprovalEnds keeps which approvals ended while the context that asked has not
-// yet let go of what it holds for them (identity.OwedEnd).
+// yet let go of what it holds for them (identity.OwedEnd). A used approval is among them
+// from the removal of the passkey that signed it until that context took back what nothing
+// acted on (ApprovalRules.Voider).
 type ApprovalEnds interface {
 	// OweEnd notes that the end of the approval id, which came at at, is owed,
 	// to be tried from then on. The caller does it in the transaction that ends

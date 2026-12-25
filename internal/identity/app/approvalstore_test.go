@@ -100,6 +100,18 @@ func (m *memAuthStore) VoidApprovals(context.Context) ([]identity.Approval, erro
 	return slices.DeleteFunc(approved, func(a identity.Approval) bool { return m.stands(&a) }), nil
 }
 
+func (m *memAuthStore) UsedApprovals(_ context.Context, credentialID []byte) ([]identity.ApprovalSummary, error) {
+	used := m.approvalsWhere(func(a *identity.Approval) bool {
+		_, owed := m.owed[a.Request.ID]
+		return a.State == identity.ApprovalUsed && bytes.Equal(a.Signature.CredentialID, credentialID) && !owed
+	})
+	out := make([]identity.ApprovalSummary, 0, len(used))
+	for i := range used {
+		out = append(out, used[i].Summary())
+	}
+	return out, nil
+}
+
 func (m *memAuthStore) EndApprovalRound(context.Context) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
