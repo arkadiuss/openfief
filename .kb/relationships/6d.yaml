@@ -1833,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50114df5916a
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcash-accounttransactions
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:49:24.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc7ce0729f1e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcash-accounttransactions
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:49:24.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df8dcb41d5e2

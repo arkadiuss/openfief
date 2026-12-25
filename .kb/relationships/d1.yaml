@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e090d54e34ef
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-fee-flatfee
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-25T06:52:55.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85b102f833c7
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-fee-flatfee
+    to: TEST-execution-simbroker-fee
+    created_at: 2026-12-25T06:52:55.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7179df35f06a

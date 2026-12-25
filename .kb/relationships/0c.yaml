@@ -1301,3 +1301,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d072536ffdee
+  - type: implements
+    from: SYM-m1-cmd-core-fiefprices-storedlatest
+    to: REQ-core-demo-latest-price
+    created_at: 2026-12-25T06:53:26.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10de5c7c6760
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefprices-storedlatest
+    to: TEST-core-stored-latest-price
+    created_at: 2026-12-25T06:53:26.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f0b77da916e

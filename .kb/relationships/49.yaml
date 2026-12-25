@@ -1322,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-03bc1939a7c3
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcash-bookedfills
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:49:35.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2539161be3f3
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcash-bookedfills
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:49:36.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e4a718761a7

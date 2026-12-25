@@ -1560,3 +1560,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f53e70b6c29
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-testcashofanaccountwithanopeningbalance
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:54:36.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b35275c02548

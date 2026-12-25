@@ -60,3 +60,33 @@ func (c *connectorPrices) LatestPrice(ctx context.Context, in ledger.Instrument)
 	}
 	return &execution.LatestPrice{Instrument: listing, Price: latest.Close, Session: latest.Date, Source: answer.Source}, nil
 }
+
+// storedDays is how many days back a stored close is still a latest price. How old one may
+// be for an intent is the price band's to say; this only bounds what is read.
+const storedDays = 28
+
+// storedLatest tells the latest close that is stored of an instrument. It is for the demo
+// alone, whose made-up instruments no market-data connector lists: with real ones the owner's
+// connector is asked (connectorPrices, D-243). Nothing in serve makes one yet either.
+type storedLatest struct {
+	prices pricesBetween
+	// today is the date of a question, in the install's time zone.
+	today func() kernel.Date
+}
+
+var _ executionapp.LatestPrices = (*storedLatest)(nil)
+
+// LatestPrice returns the latest stored close of the instrument that isn't after today, with
+// no tick, and nil when there is none in the last storedDays days.
+func (s *storedLatest) LatestPrice(ctx context.Context, in ledger.Instrument) (*execution.LatestPrice, error) {
+	today := s.today()
+	stored, err := s.prices.PricesBetween(ctx, in.String(), today.AddDays(-storedDays), today)
+	if err != nil {
+		return nil, fmt.Errorf("the stored prices: %w", err)
+	}
+	if len(stored) == 0 {
+		return nil, nil //nolint:nilnil // the port says nil for none
+	}
+	p := &stored[len(stored)-1]
+	return &execution.LatestPrice{Instrument: in, Price: p.Close, Session: p.Date, Source: p.Source}, nil
+}

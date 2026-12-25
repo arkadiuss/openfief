@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f54372cc286c
+  - type: implements
+    from: SYM-m1-cmd-core-fiefconnections-tradingconnections
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:51:46.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3463c995209
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefconnections-tradingconnections
+    to: TEST-core-fief-connections
+    created_at: 2026-12-25T06:51:46.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fc1d55d7c50

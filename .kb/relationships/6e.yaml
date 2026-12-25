@@ -1539,3 +1539,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a13316678ee
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcash-sleeveregistry
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:49:59.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e25e7015057d
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcash-sleeveregistry
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:49:59.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-421a04f9bb0d

@@ -89,6 +89,8 @@ type ledgerSources struct {
 	// accounts are those of every sleeve, and accountCash the cash of each.
 	accounts    []fiefs.SleeveAccount
 	accountCash map[ledger.AccountID]kernel.Money
+	// real answers for the accounts and the cash from the portfolio's records, if it is set.
+	real *fiefCash
 	// besides is what every account's ledger has besides the fills.
 	besides execution.Amounts
 	// onBesides is called once, after it is read, if set. Two replicas may read at once.
@@ -151,25 +153,37 @@ func (s *ledgerSources) AuditLog(ctx context.Context) error {
 	}
 }
 
-func (s *ledgerSources) SleeveCash(context.Context, fiefsapp.SleeveID, kernel.Currency) (kernel.Money, error) {
+func (s *ledgerSources) SleeveCash(ctx context.Context, sleeve fiefsapp.SleeveID, c kernel.Currency) (kernel.Money, error) {
+	if s.real != nil {
+		return s.real.SleeveCash(ctx, sleeve, c)
+	}
 	if s.onCash != nil {
 		s.onCash()
 	}
 	return s.cash, s.check("cash")
 }
 
-func (s *ledgerSources) SleeveAccounts(context.Context, fiefsapp.SleeveID) ([]fiefs.SleeveAccount, error) {
+func (s *ledgerSources) SleeveAccounts(ctx context.Context, sleeve fiefsapp.SleeveID) ([]fiefs.SleeveAccount, error) {
+	if s.real != nil {
+		return s.real.SleeveAccounts(ctx, sleeve)
+	}
 	return s.accounts, s.check("accounts")
 }
 
-func (s *ledgerSources) AccountCash(_ context.Context, account ledger.AccountID, _ kernel.Currency) (kernel.Money, error) {
+func (s *ledgerSources) AccountCash(ctx context.Context, account ledger.AccountID, c kernel.Currency) (kernel.Money, error) {
+	if s.real != nil {
+		return s.real.AccountCash(ctx, account, c)
+	}
 	if s.onAccountCash != nil {
 		s.onAccountCash()
 	}
 	return s.accountCash[account], s.check("account cash")
 }
 
-func (s *ledgerSources) BesidesFills(context.Context, ledger.AccountID) (execution.Amounts, error) {
+func (s *ledgerSources) BesidesFills(ctx context.Context, account ledger.AccountID) (execution.Amounts, error) {
+	if s.real != nil {
+		return s.real.BesidesFills(ctx, account)
+	}
 	s.reading.Lock()
 	out, do := s.besides, s.onBesides
 	s.onBesides = nil

@@ -327914,3 +327914,504 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefcash-accounttransactions
+    title: accountTransactions
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefcash-bookedfills
+    title: bookedFills
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefcash-spentonholdings
+    title: spentOnHoldings
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefcash-sleeveregistry
+    title: sleeveRegistry
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefcash-fiefcash
+    title: fiefCash
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefcash-fiefcash-sleeveaccounts
+    title: fiefCash.SleeveAccounts
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefcash-fiefcash-accountcash
+    title: fiefCash.AccountCash
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefcash-fiefcash-sleevecash
+    title: fiefCash.SleeveCash
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefcash-fiefcash-besidesfills
+    title: fiefCash.BesidesFills
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefcash-fiefcash-booked
+    title: fiefCash.booked
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefcash-postedto
+    title: postedTo
+    status: active
+    sourceFile: cmd/core/fiefcash.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefconnections-tradingconnection
+    title: tradingConnection
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-connections
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefconnections-tradingconnections
+    title: tradingConnections
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-connections
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefconnections-tradingconnections-accounts
+    title: tradingConnections.accounts
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-connections
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefconnections-tradingconnections-has
+    title: tradingConnections.has
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-connections
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefconnections-tradingconnections-find
+    title: tradingConnections.find
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-connections
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefconnections-fieffees
+    title: fiefFees
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-connections
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefconnections-fieffees-fees
+    title: fiefFees.Fees
+    status: active
+    sourceFile: cmd/core/fiefconnections.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-connections
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-execution-app-simbroker-fee-flatfee
+    title: FlatFee
+    status: active
+    sourceFile: internal/execution/app/simbroker/fee.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simbroker-fee
+      - type: implements
+        target: REQ-execution-simulated-broker-connection
+  - id: SYM-m1-execution-app-simbroker-fee-flatfee-fee
+    title: FlatFee.Fee
+    status: active
+    sourceFile: internal/execution/app/simbroker/fee.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-simbroker-fee
+      - type: implements
+        target: REQ-execution-simulated-broker-connection
+  - id: SYM-m1-fiefs-postgres-store-store-cost
+    title: Store.Cost
+    status: active
+    sourceFile: internal/fiefs/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-cash
+      - type: implements
+        target: REQ-core-fief-account-money
+  - id: SYM-m1-cmd-core-fiefprices-storedlatest
+    title: storedLatest
+    status: active
+    sourceFile: cmd/core/fiefprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-stored-latest-price
+      - type: implements
+        target: REQ-core-demo-latest-price
+  - id: SYM-m1-cmd-core-fiefprices-storedlatest-latestprice
+    title: storedLatest.LatestPrice
+    status: active
+    sourceFile: cmd/core/fiefprices.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-stored-latest-price
+      - type: implements
+        target: REQ-core-demo-latest-price
+  - id: SYM-m1-cmd-core-fiefcash-test-cashfixture
+    title: cashFixture
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: Author decisions in section 4 of docs/DESIGN.md, with the coordinator session's findings and brief, 2026-12-25
+      recorded_at: 2026-12-25T07:38:40.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-fiefcash-test-newcashfixture
+    title: newCashFixture
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-fiefcash-test-cashfixture-date
+    title: cashFixture.date
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-fiefcash-test-cashfixture-header
+    title: cashFixture.header
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-fiefcash-test-cashfixture-opens
+    title: cashFixture.opens
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-fiefcash-test-cashfixture-adds
+    title: cashFixture.adds
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-fiefcash-test-cashfixture-wantcash
+    title: cashFixture.wantCash
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-fiefcash-test-testcashofanaccountwithanopeningbalance
+    title: TestCashOfAnAccountWithAnOpeningBalance
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-fiefcash-test-testleaseabovetherealcashisrefused
+    title: TestLeaseAboveTheRealCashIsRefused
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-fiefcash-test-testcashthatcantbetold
+    title: TestCashThatCantBeTold
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-fiefconnections-test-namedaccounts
+    title: namedAccounts
+    status: active
+    sourceFile: cmd/core/fiefconnections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions in section 4 of docs/DESIGN.md, with the coordinator session's findings and brief, 2026-12-25
+      recorded_at: 2026-12-25T07:39:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-connections
+  - id: SYM-m1-cmd-core-fiefconnections-test-namedaccounts-account
+    title: namedAccounts.Account
+    status: active
+    sourceFile: cmd/core/fiefconnections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-connections
+  - id: SYM-m1-cmd-core-fiefconnections-test-testfieffees
+    title: TestFiefFees
+    status: active
+    sourceFile: cmd/core/fiefconnections_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-connections
+  - id: SYM-m1-cmd-core-fiefprices-stored-test-teststoredlatestprice
+    title: TestStoredLatestPrice
+    status: active
+    sourceFile: cmd/core/fiefprices_stored_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-stored-latest-price
+  - id: SYM-m1-execution-app-simbroker-fee-test-testflatfee
+    title: TestFlatFee
+    status: active
+    sourceFile: internal/execution/app/simbroker/fee_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-238, D-243, D-248, D-280 and D-285 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-25
+      recorded_at: 2026-12-25T06:48:52.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simbroker-fee

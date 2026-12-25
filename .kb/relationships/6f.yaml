@@ -1532,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-879886088463
+  - type: implements
+    from: SYM-m1-cmd-core-fiefconnections-fieffees-fees
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:52:42.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbda34e16316
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefconnections-fieffees-fees
+    to: TEST-core-fief-connections
+    created_at: 2026-12-25T06:52:42.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1ce6cb885ee

@@ -228,6 +228,19 @@ func (s *Store) Leased(ctx context.Context, sleeve app.SleeveID, c kernel.Curren
 		FROM fiefs.fief WHERE sleeve_id = $1`, string(sleeve), c.String(), string(except))
 }
 
+// Cost adds up what the holdings cost in currency c of the sleeve's fiefs on the accounts
+// whose lease is out: what those have already spent of the sleeve's cash.
+func (s *Store) Cost(ctx context.Context, sleeve app.SleeveID, accounts []ledger.AccountID, c kernel.Currency) (kernel.Money, error) {
+	on := make([]string, len(accounts))
+	for i, a := range accounts {
+		on[i] = string(a)
+	}
+	t, err := s.total(ctx, c, `
+		SELECT COALESCE(sum(cost) FILTER (WHERE currency = $2 AND `+leaseIsOut+`), 0)::text, COALESCE(sum(version), 0)::text
+		FROM fiefs.fief WHERE sleeve_id = $1 AND account_id = ANY($3)`, string(sleeve), c.String(), on)
+	return t.Total, err
+}
+
 // Active reads the fief's state alone.
 func (s *Store) Active(ctx context.Context, id fiefs.ID) (bool, error) {
 	var active bool

@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9bef600e9ef
+  - type: specified_by
+    from: REQ-core-demo-latest-price
+    to: SCEN-core-demo-latest-price
+    created_at: 2026-12-25T06:49:17.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fba7bdfa607
