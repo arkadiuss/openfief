@@ -6,8 +6,8 @@ import (
 )
 
 // The kinds of what agent trading needs the owner for. Their checks are
-// app.TradingChecks. They are strings rather than Kinds, since GroupOf, which knows
-// the kinds D-196 names, takes them as any other: the owner decides what each means.
+// app.TradingChecks. They are strings rather than Kinds, since GroupOf names only those
+// that aren't decisions.
 // Each is the owner's alone (OwnerOnly).
 const (
 	// KindDirectTrade is a trade or an open order on an account kept for agents

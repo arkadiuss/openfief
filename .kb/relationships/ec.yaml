@@ -1854,3 +1854,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3181463cd134
+  - type: verified_by
+    from: SCEN-attention-agent-trading-groups
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-25T11:20:47.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bed1b2f4a886

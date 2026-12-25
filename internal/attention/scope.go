@@ -49,14 +49,15 @@ type Group int
 const (
 	// GroupDataComingIn: tickers to confirm, unmapped broker accounts, an audit
 	// log that is behind,
-	// failing syncs, import problems and market data that stopped or was
-	// dropped.
+	// failing syncs, import problems, market data that stopped or was
+	// dropped, and late comparisons with the broker.
 	GroupDataComingIn Group = iota + 1
-	// GroupNumbersToCheck: balance mismatches and price differences.
+	// GroupNumbersToCheck: balance mismatches, price differences and differences with the
+	// broker.
 	GroupNumbersToCheck
 	// GroupDecisions: transfers to confirm, missing settings, instruments to
-	// classify, assumed bond fees to confirm, new passkeys, and any kind the
-	// core doesn't know.
+	// classify, assumed bond fees to confirm, new passkeys, what else agent trading needs
+	// the owner for, and any kind the core doesn't know.
 	GroupDecisions
 )
 
@@ -79,9 +80,10 @@ func (g Group) String() string {
 func GroupOf(k Kind) Group {
 	switch k {
 	case KindTickerUnconfirmed, KindBrokerAccountUnmapped, KindSyncFailing, KindImportProblems,
-		kindUndeclared, kindUndeclaredCrossChecks, kindMarketDataGap, KindAuditLogBehind:
+		kindUndeclared, kindUndeclaredCrossChecks, kindMarketDataGap, KindAuditLogBehind,
+		KindComparisonLate:
 		return GroupDataComingIn
-	case KindAssertionFlagged, KindCashCheckpointMismatch, KindPriceCheckFlagged:
+	case KindAssertionFlagged, KindCashCheckpointMismatch, KindPriceCheckFlagged, KindBrokerDifference, KindBrokerDifferenceLeft:
 		return GroupNumbersToCheck
 	case KindTransferBroken, KindTransferSuggested, KindSettingMissing, KindInstrumentUnclassified, KindBondFeeAssumed,
 		KindBondSeriesIncomplete, kindModelRouteBroken, kindModelTargetProposal, kindMaintainerFailing, KindViewPluginUngranted,
