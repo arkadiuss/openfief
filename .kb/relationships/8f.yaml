@@ -1280,6 +1280,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20560a291fd7
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-oldstore
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:11:50.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-353d079f8334
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-oldstore
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:11:50.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3325884718ae
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-holdings
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:05:41.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2105cb4cdf4e
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-holdings
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:05:41.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27f9c0ea20ff
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-holdings
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:05:41.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f63f56825ff
   - type: covered_by
     from: SYM-gateway-execution-app-settlingorder-settling-byword
     to: TEST-core-gateway-settling
@@ -1308,17 +1343,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c0752572fe9
-  - type: implements
-    from: SYM-orch-internal-orchestration-app-ports-oldstore
-    to: REQ-orchestration-keeping
-    created_at: 2026-12-25T01:11:50.620Z
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-theleased
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:51:49.852Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-353d079f8334
-  - type: covered_by
-    from: SYM-orch-internal-orchestration-app-ports-oldstore
-    to: TEST-core-wakes-forget
-    created_at: 2026-12-25T01:11:50.802Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3325884718ae
+    id: rel-165a4b273841

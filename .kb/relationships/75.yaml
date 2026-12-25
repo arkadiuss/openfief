@@ -1442,16 +1442,37 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-efeb266cf3ec
   - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-marketat-order
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:32:08.815Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3c925933b2a1
-  - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-newapprovalsharness
     to: TEST-ui-approvals
     created_at: 2026-12-24T11:58:49.138Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce630f19a73a
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-newfief
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:43:28.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-852c4be7e590
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-newfief
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:43:28.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-168b6cada1f3
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokerdatabase-test-testthemarkerstayswhilethesimulatedbrokerwrites
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:06:25.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e7827b9743d
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-testnoorderfillsbeforeitwasplaced
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T01:08:02.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33062a9d60cd

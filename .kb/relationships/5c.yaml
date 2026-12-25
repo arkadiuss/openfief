@@ -1399,6 +1399,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e65d7149184
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-decide-test-testrefofalwayspasses
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T19:03:50.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5c8082d6924
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-blame-test-testkillclearedsincestillrefusescalls
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:31:48.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38a325c5f71e
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-demopool
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:54:52.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfb791c365ea
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-state-pass
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:09:38.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96ef9e336155
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-state-pass
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:09:38.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-761b6040ccba
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-state-pass
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:09:38.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac798dd823ee
   - type: covered_by
     from: SYM-gateway-execution-app-settlingorder-gateway-checklisted
     to: TEST-core-gateway-settling
@@ -1427,17 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-207c8ae7b7e0
-  - type: executable_for
-    from: SYM-orch-internal-orchestration-decide-test-testrefofalwayspasses
-    to: TEST-orchestration-decide
-    created_at: 2026-12-24T19:03:50.450Z
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-state-pass
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:13:08.967Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-b5c8082d6924
-  - type: executable_for
-    from: SYM-orch-cmd-core-wakes-blame-test-testkillclearedsincestillrefusescalls
-    to: TEST-core-wakes-blame
-    created_at: 2026-12-25T01:31:48.887Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-38a325c5f71e
+    id: rel-1aeea6a57f7a

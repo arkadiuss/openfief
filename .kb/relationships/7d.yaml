@@ -1672,6 +1672,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70bed37d0372
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-followed
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:51:49.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75b8064c4774
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-followed
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:51:49.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ef5ea4e8b94
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-decide-test-testdecide
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T16:10:45.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce9ab7c84954
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-cash-test-history-startcash
     to: TEST-core-gateway-random-faults
@@ -1700,24 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-670bb1b6fa03
-  - type: implements
-    from: SYM-orch-internal-orchestration-app-ports-followed
-    to: REQ-orchestration-wake-schedule
-    created_at: 2026-12-24T15:51:49.509Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-75b8064c4774
   - type: covered_by
-    from: SYM-orch-internal-orchestration-app-ports-followed
-    to: TEST-core-wakes
-    created_at: 2026-12-24T15:51:49.543Z
+    from: SYM-approval-fiefs-app-asking-asking-askmodechange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:40:16.540Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9ef5ea4e8b94
-  - type: executable_for
-    from: SYM-orch-internal-orchestration-decide-test-testdecide
-    to: TEST-orchestration-decide
-    created_at: 2026-12-24T16:10:45.391Z
+    id: rel-b22d8df8bb44
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-asking-askmodechange
+    to: REQ-fiefs-asked-change-possible
+    created_at: 2026-12-24T14:40:16.598Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-ce9ab7c84954
+    id: rel-8635b5e92d32

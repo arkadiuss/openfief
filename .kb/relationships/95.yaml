@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b847d9b51dd6
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testrefusedtakebackisnotofferedagain
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:07:27.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4f7bfd569ca

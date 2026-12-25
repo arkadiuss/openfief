@@ -1378,3 +1378,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02526ae1c7c0
+  - type: specified_by
+    from: REQ-decision-d281-5-shortage-suspends-every-fief-it-may-be-of
+    to: SCEN-execution-account-compared-exactly
+    created_at: 2026-12-24T19:55:05.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b3e00079c5c
+  - type: specified_by
+    from: REQ-decision-d281-5-shortage-suspends-every-fief-it-may-be-of
+    to: SCEN-execution-direct-trades
+    created_at: 2026-12-24T19:55:06.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36902ca83ea3
+  - type: specified_by
+    from: REQ-decision-d292-4-re-approval-names-the-settled-orders
+    to: SCEN-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T19:55:44.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-718801432fca
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-beginload
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T06:21:13.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b9b8fb3f337
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-unbookedreport-filled
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:19:47.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec1ae0248f9a
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-unbookedreport-filled
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:19:48.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c958fac4644

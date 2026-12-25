@@ -15,10 +15,13 @@ import (
 const StopOverdue = 5 * time.Minute
 
 // Unwoken is an active fief whose agent should have been reached long ago: by the wake planned
-// for then, or, when Planned is zero, by any at all, since no wake could be planned since Since.
+// for then, or, when Planned is zero, by any at all since Since, as no wake could be planned
+// since then or none reached it. Unreadable says that what is stored of the fief can't be read, so
+// that nothing wakes its agent and nobody can say since when.
 type Unwoken struct {
 	Fief           fiefs.ID
 	Planned, Since time.Time
+	Unreadable     bool
 }
 
 // Unstopped is an agent that still runs though it was told to stop: since when, and how its
@@ -42,6 +45,36 @@ type SetAside struct {
 type Failing struct {
 	Fief  fiefs.ID
 	Since time.Time
+}
+
+// Unreached is a fief that no wake reached the agent of since the time, though nothing known
+// was in the way.
+type Unreached struct {
+	Fief  fiefs.ID
+	Since time.Time
+}
+
+// Unreached returns the active and suspended fiefs whose last wakes reached no agent
+// (orchestration.Unheard), as many in a row as Limits.Failures: an agent that can't be
+// started, as with a bad image or no room for it. The owner has to know.
+func (s *Wakes) Unreached(ctx context.Context) ([]Unreached, error) {
+	found, err := s.Store.UnreachedFiefs(ctx, s.Limits.Failures)
+	if err != nil || len(found) == 0 {
+		return nil, wrapped("looking for agents that couldn't be woken", err)
+	}
+	followable, err := s.Fiefs.Followable(ctx)
+	if err != nil {
+		return nil, wrapped("looking for agents that couldn't be woken", err)
+	}
+	return slices.DeleteFunc(found, func(f Unreached) bool { return !slices.Contains(followable, f.Fief) }), nil
+}
+
+// wrapped says what was being done when err isn't nil.
+func wrapped(doing string, err error) error {
+	if err == nil {
+		return nil
+	}
+	return fmt.Errorf("%s: %w", doing, err)
 }
 
 // Failing returns the active and suspended fiefs whose last wakes failed, as many in a row as
@@ -82,8 +115,10 @@ func (s *Wakes) SetAside(ctx context.Context) ([]SetAside, error) {
 
 // Unwoken returns the active fiefs that no agent was reached for, longer ago than a wake may take
 // (Limits.Late), whatever the reason is: no worker, a switch or a calendar that can't be
-// read, or a runner that starts none. It says none while agents are known to be off, or
-// their permissions not to be enforced: then none is to be woken.
+// read, or a runner that starts none. With them are those of Unreached, whose wakes in a row
+// reached nobody, also when none of them was planned: to the owner both are one thing. It says
+// none while agents are known to be off, or their permissions not to be enforced: then none
+// is to be woken. A fief that can't be read is one of them, and keeps no other from being told of.
 func (s *Wakes) Unwoken(ctx context.Context) ([]Unwoken, error) {
 	if s.asleep(ctx) {
 		return nil, nil
@@ -92,18 +127,36 @@ func (s *Wakes) Unwoken(ctx context.Context) ([]Unwoken, error) {
 	if err != nil {
 		return nil, fmt.Errorf("looking for agents that weren't woken: %w", err)
 	}
-	before := s.Now().Add(-s.Limits.Late())
+	unreached, err := s.Unreached(ctx)
+	if err != nil {
+		return nil, err
+	}
+	now := s.Now()
 	var out []Unwoken
 	for _, id := range followable {
-		u, late, err := s.waits(ctx, id, before)
-		if err != nil {
+		u, late, err := s.waits(ctx, id, now)
+		switch {
+		case err != nil && ctx.Err() != nil:
 			return nil, fmt.Errorf("looking for agents that weren't woken: %w", err)
-		}
-		if late {
+		case err != nil:
+			out = append(out, Unwoken{Fief: id, Unreadable: true})
+		case late || u.among(unreached, now):
 			out = append(out, u)
 		}
 	}
 	return out, nil
+}
+
+// among says whether the fief is among those unreached, and since when if no planned wake says so.
+func (u *Unwoken) among(unreached []Unreached, now time.Time) bool {
+	at := slices.IndexFunc(unreached, func(r Unreached) bool { return r.Fief == u.Fief })
+	if at < 0 {
+		return false
+	}
+	if u.Planned.IsZero() || u.Planned.After(now) {
+		u.Planned, u.Since = time.Time{}, unreached[at].Since
+	}
+	return true
 }
 
 // asleep says whether agents are known to be off or not to have their permissions enforced.
@@ -116,8 +169,9 @@ func (s *Wakes) asleep(ctx context.Context) bool {
 	return false
 }
 
-// waits says whether the fief is active and has waited for its agent since before.
-func (s *Wakes) waits(ctx context.Context, id fiefs.ID, before time.Time) (Unwoken, bool, error) {
+// waits returns since when the fief waits for its agent, and whether that is longer than a wake
+// may take. It is of no fief when the fief isn't active.
+func (s *Wakes) waits(ctx context.Context, id fiefs.ID, now time.Time) (Unwoken, bool, error) {
 	view, err := s.Fiefs.View(ctx, id)
 	if err != nil || view.State != fiefs.StateActive {
 		return Unwoken{}, false, err //nolint:wrapcheck // the caller says what was read
@@ -135,5 +189,5 @@ func (s *Wakes) waits(ctx context.Context, id fiefs.ID, before time.Time) (Unwok
 		}
 		since = u.Since
 	}
-	return u, !since.After(before), nil
+	return u, !since.After(now.Add(-s.Limits.Late())), nil
 }

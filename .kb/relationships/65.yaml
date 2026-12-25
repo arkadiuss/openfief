@@ -1413,6 +1413,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cbea675c5a08
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-owner-wakes-seteventwakes
+    to: REQ-orchestration-owner-settings
+    created_at: 2026-12-24T15:56:47.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f9fc71f8277
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-owner-wakes-seteventwakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:56:47.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c521553d2078
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-onrun
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:06:58.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2a95ef9e0eb
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-onrun
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:06:58.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70df48456393
   - type: covered_by
     from: SYM-gateway-execution-app-receiving-gateway-bookdirect
     to: TEST-core-gateway-direct-trades
@@ -1484,33 +1512,33 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1a65b3d18fe4
   - type: implements
-    from: SYM-orch-internal-orchestration-app-owner-wakes-seteventwakes
-    to: REQ-orchestration-owner-settings
-    created_at: 2026-12-24T15:56:47.638Z
+    from: SYM-gateway-execution-app-receiving-gateway-bookdirect
+    to: REQ-decision-d281-1-trade-without-reference-is-direct
+    created_at: 2026-12-24T19:56:17.429Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-7f9fc71f8277
-  - type: covered_by
-    from: SYM-orch-internal-orchestration-app-owner-wakes-seteventwakes
-    to: TEST-core-wakes
-    created_at: 2026-12-24T15:56:47.667Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c521553d2078
+    id: rel-bd9f7d0adce5
   - type: implements
-    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-onrun
-    to: REQ-orchestration-one-wake
-    created_at: 2026-12-24T16:06:58.185Z
+    from: SYM-gateway-execution-app-receiving-gateway-bookdirect
+    to: REQ-decision-d281-4-direct-trade-booked-outside-any-fief
+    created_at: 2026-12-24T19:56:17.542Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-e2a95ef9e0eb
+    id: rel-0a4a14a4de12
   - type: covered_by
-    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-onrun
-    to: TEST-core-wakes
-    created_at: 2026-12-24T16:06:58.335Z
+    from: SYM-approval-cmd-core-fiefapprovals-newfiefformat
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:48:45.457Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-70df48456393
+    id: rel-2c3a3302d425
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-newfiefformat
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:48:45.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0614ea348de
   - type: implements
     from: SYM-m1-demo-prices-walkof
     to: REQ-demo-prices-fixed-by-day
@@ -1525,3 +1553,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-918abf18a8ce
+  - type: verified_by
+    from: SCEN-tooling-archtest-test-broker
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-25T00:58:13.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acbeb472689f

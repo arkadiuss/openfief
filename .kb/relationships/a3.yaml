@@ -1763,6 +1763,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5d9373bbf09
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-blame-test-testkillfrombeforethewakestopsnothing
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:32:08.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef939021c658
   - type: covered_by
     from: SYM-gateway-execution-account-feein
     to: TEST-execution-compare-account
@@ -1777,10 +1784,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a130b01225a1
-  - type: executable_for
-    from: SYM-orch-cmd-core-wakes-blame-test-testkillfrombeforethewakestopsnothing
-    to: TEST-core-wakes-blame
-    created_at: 2026-12-25T01:32:08.258Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ef939021c658

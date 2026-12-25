@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -25,6 +26,9 @@ const (
 	// approvalsPageSize is how many requests a page lists. Each row reads its
 	// request's content, for what it asks.
 	approvalsPageSize = 20
+	// approvalsReadTime is how long all the reads of one page take together at most,
+	// well below what one call to the core may: a request that isn't read by then says so.
+	approvalsReadTime = 10 * time.Second
 	// approvalsCounted is how many the navigation counts at most, the core's largest
 	// page.
 	approvalsCounted = 200
@@ -155,6 +159,19 @@ const stillUnsure = "OpenFief gave no answer to your last decision on an approva
 // the request id: its page, which asks the core anew.
 func unsurePath(id string) string { return approvalPath(id) + "?" + unsureParam }
 
+// notWithdrawnParam has a request's page say that the core refused to take the approval
+// back, as it does once its time has run out by its own clock.
+const notWithdrawnParam = "not-withdrawn"
+
+// notWithdrawn is st, of an approval the core refused to take back and has not noted
+// the end of yet: it is not offered again.
+func notWithdrawn(st approvalStatus) approvalStatus {
+	st.Unused = false
+	st.Label = "Approved, about to end"
+	st.Says = "The core didn't take your approval back: its time has run out, or something else is ending it now. Reload this page in a minute to see what became of it."
+	return st
+}
+
 // clearlyRefused reports whether err is the core's answer that it did not do what was
 // asked. After any other failure it may have.
 func clearlyRefused(err error) bool {
@@ -196,7 +213,9 @@ func (s *server) approvalsPage(w http.ResponseWriter, r *http.Request, sess sess
 		s.errorPage(w, r, http.StatusNotFound, noApprovals)
 		return
 	}
-	got, err := s.approvals.ListApprovals(r.Context(), connect.NewRequest(&identityv1.ListApprovalsRequest{
+	ctx, cancel := context.WithTimeout(r.Context(), s.approvalsTime)
+	defer cancel()
+	got, err := s.approvals.ListApprovals(ctx, connect.NewRequest(&identityv1.ListApprovalsRequest{
 		Origin: sess.Origin, SessionToken: sess.Token, PageSize: approvalsPageSize, PageToken: r.URL.Query().Get("after"),
 	}))
 	if err != nil {
@@ -207,29 +226,53 @@ func (s *server) approvalsPage(w http.ResponseWriter, r *http.Request, sess sess
 	if next := got.Msg.GetNextPageToken(); next != "" {
 		data.Next = approvalsPath + "?after=" + url.QueryEscape(next)
 	}
-	for _, a := range got.Msg.GetApprovals() {
-		row := s.listedApproval(r, sess, a)
+	rows := s.listedApprovals(ctx, sess, got.Msg.GetApprovals())
+	for i := range rows {
+		row := &rows[i]
 		switch { // it may have ended since the core listed it
 		case row.Status.Open:
-			data.Waiting = append(data.Waiting, row)
+			data.Waiting = append(data.Waiting, *row)
 		case row.Status.Unused:
-			data.Unused = append(data.Unused, row)
+			data.Unused = append(data.Unused, *row)
 		}
 	}
 	s.show(w, r, http.StatusOK, "approvals", page{Title: "Approvals", Session: &sess, Data: data})
 }
 
+// listedApprovals returns the rows of what the core listed. Their reads share the time
+// of ctx, so once one of them got no answer in it, none is asked for any more, whichever
+// of the two clocks ended it: the core's call or ctx.
+func (s *server) listedApprovals(ctx context.Context, sess session, listed []*identityv1.Approval) []approvalRow {
+	out := make([]approvalRow, 0, len(listed))
+	late := false
+	for _, a := range listed {
+		if late = late || ctx.Err() != nil; late {
+			out = append(out, s.unreadApproval(a))
+			continue
+		}
+		row, err := s.listedApproval(ctx, sess, a)
+		late = connect.CodeOf(err) == connect.CodeDeadlineExceeded
+		out = append(out, row)
+	}
+	return out
+}
+
+// unreadApproval returns the row of a that the core listed and didn't give.
+func (s *server) unreadApproval(a *identityv1.Approval) approvalRow {
+	row := s.describeApproval(&identityv1.GetApprovalResponse{Approval: a}).approvalRow
+	row.Unread = true
+	return row
+}
+
 // listedApproval returns the row of a, which the core listed, with what it asks. When
 // the core doesn't give the request now, the row says so: it hides no other one.
-func (s *server) listedApproval(r *http.Request, sess session, a *identityv1.Approval) approvalRow {
-	full, err := s.getApproval(r, sess, a.GetId())
+func (s *server) listedApproval(ctx context.Context, sess session, a *identityv1.Approval) (approvalRow, error) {
+	full, err := s.getApproval(ctx, sess, a.GetId())
 	if err != nil {
-		s.log.WarnContext(r.Context(), "reading a listed approval", "code", connect.CodeOf(err).String())
-		full = &identityv1.GetApprovalResponse{Approval: a}
+		s.log.WarnContext(ctx, "reading a listed approval", "code", connect.CodeOf(err).String())
+		return s.unreadApproval(a), err
 	}
-	row := s.describeApproval(full).approvalRow
-	row.Unread = err != nil
-	return row
+	return s.describeApproval(full).approvalRow, nil
 }
 
 // approvalPage shows one request with everything that is signed, and what became of
@@ -239,19 +282,23 @@ func (s *server) approvalPage(w http.ResponseWriter, r *http.Request, sess sessi
 		s.errorPage(w, r, http.StatusNotFound, noApprovals)
 		return
 	}
-	got, err := s.getApproval(r, sess, r.PathValue("id"))
+	got, err := s.getApproval(r.Context(), sess, r.PathValue("id"))
 	if err != nil {
 		s.approvalFailed(w, r, "GetApproval", err)
 		return
 	}
 	data := s.describeApproval(got)
-	data.Unsure = r.URL.Query().Has(unsureParam)
+	if r.URL.Query().Has(notWithdrawnParam) && data.Status.Unused {
+		data.Status = notWithdrawn(data.Status)
+	}
+	// What became of it is known once it has ended, whatever the owner's decision came to.
+	data.Unsure = r.URL.Query().Has(unsureParam) && (data.Status.Open || data.Status.Unused)
 	s.show(w, r, http.StatusOK, "approval", page{Title: "Approval request", Session: &sess, Data: data})
 }
 
 // getApproval reads the request id with its content.
-func (s *server) getApproval(r *http.Request, sess session, id string) (*identityv1.GetApprovalResponse, error) {
-	got, err := s.approvals.GetApproval(r.Context(), connect.NewRequest(&identityv1.GetApprovalRequest{
+func (s *server) getApproval(ctx context.Context, sess session, id string) (*identityv1.GetApprovalResponse, error) {
+	got, err := s.approvals.GetApproval(ctx, connect.NewRequest(&identityv1.GetApprovalRequest{
 		Origin: sess.Origin, SessionToken: sess.Token, ApprovalId: id,
 	}))
 	if err != nil {
@@ -315,8 +362,8 @@ func approvalStatuses() map[identityv1.ApprovalState]approvalStatus {
 // statusOf says what became of the request a at now. An open one whose expiry has come
 // has expired, whether the core has noted it yet or not. One the owner approved can be
 // taken back until the core says that it ended: this clock may be ahead of the core's,
-// which could still use the approval. A state this UI doesn't know
-// leaves the owner nothing to do.
+// which could still use the approval. Past its expiry it says that this
+// probably comes too late. A state this UI doesn't know leaves the owner nothing to do.
 func statusOf(a *identityv1.Approval, now time.Time) approvalStatus {
 	statuses := approvalStatuses()
 	st, known := statuses[a.GetState()]
@@ -326,6 +373,9 @@ func statusOf(a *identityv1.Approval, now time.Time) approvalStatus {
 	expires := a.GetExpiresAt().AsTime()
 	if st.Open && !now.Before(expires) {
 		st = statuses[identityv1.ApprovalState_APPROVAL_STATE_EXPIRED]
+	}
+	if st.Unused && !now.Before(expires) {
+		st.Says = "You approved it at {decided}. Its time has probably run out: it could be used until {expires}. You can still try to take your approval back."
 	}
 	st.Says = strings.NewReplacer("{decided}", when(a.GetDecidedAt().AsTime()), "{expires}", when(expires)).Replace(st.Says)
 	return st
@@ -401,7 +451,7 @@ func (s *server) approvalFinish(w http.ResponseWriter, r *http.Request, sess ses
 // denial leaves everything as it is.
 func (s *server) denyApproval(w http.ResponseWriter, r *http.Request, sess session) {
 	id := r.PathValue("id")
-	s.decideApproval(w, r, sess, "DenyApproval", func() error {
+	s.decideApproval(w, r, sess, "DenyApproval", approvalPath(id), func() error {
 		_, err := s.approvals.DenyApproval(r.Context(), connect.NewRequest(&identityv1.DenyApprovalRequest{Origin: sess.Origin, SessionToken: sess.Token, ApprovalId: id}))
 		return err //nolint:wrapcheck // decideApproval answers by its code
 	})
@@ -410,24 +460,26 @@ func (s *server) denyApproval(w http.ResponseWriter, r *http.Request, sess sessi
 // withdrawApproval takes back an approval that wasn't used yet (WithdrawApproval).
 func (s *server) withdrawApproval(w http.ResponseWriter, r *http.Request, sess session) {
 	id := r.PathValue("id")
-	s.decideApproval(w, r, sess, "WithdrawApproval", func() error {
+	s.decideApproval(w, r, sess, "WithdrawApproval", approvalPath(id)+"?"+notWithdrawnParam, func() error {
 		_, err := s.approvals.WithdrawApproval(r.Context(), connect.NewRequest(&identityv1.WithdrawApprovalRequest{Origin: sess.Origin, SessionToken: sess.Token, ApprovalId: id}))
 		return err //nolint:wrapcheck // decideApproval answers by its code
 	})
 }
 
 // decideApproval runs decide, the owner's call named method, and opens the request's
-// page again. When the request can't be decided on any more, that page says what
-// became of it, so it is the answer too, as it is when the core didn't answer.
-func (s *server) decideApproval(w http.ResponseWriter, r *http.Request, sess session, method string, decide func() error) {
+// page again. When the request can't be decided on any more, that page, at late, says
+// what became of it, so it is the answer too, as it is when the core didn't answer.
+func (s *server) decideApproval(w http.ResponseWriter, r *http.Request, sess session, method, late string, decide func() error) {
 	if !sess.Inbox.Approvals.Served {
 		s.errorPage(w, r, http.StatusNotFound, noApprovals)
 		return
 	}
-	// Both paths stay under approvalsPath whatever the ID is: approvalPath escapes it.
+	// Every path stays under approvalsPath whatever the ID is: approvalPath escapes it.
 	to := approvalPath(r.PathValue("id"))
 	switch err := decide(); {
-	case err == nil, connect.CodeOf(err) == connect.CodeFailedPrecondition:
+	case err == nil:
+	case connect.CodeOf(err) == connect.CodeFailedPrecondition:
+		to = late
 	case clearlyRefused(err):
 		s.approvalFailed(w, r, method, err)
 		return

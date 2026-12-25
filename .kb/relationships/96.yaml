@@ -1301,3 +1301,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1cf653892b19
+  - type: implements
+    from: SYM-m1-execution-brokertest-memory-memory-orders
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:12:34.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-872830a71d0c
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-memory-memory-orders
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:12:34.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de302079819f
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testviewthatkeepsbytesisrefused
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:07:21.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a2d16fa3a9e
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-fit
+    to: REQ-execution-simulated-broker-cash
+    created_at: 2026-12-25T01:01:26.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b62593e566b6
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-fit
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:01:26.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72fd46e065a8
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-fit
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T01:01:26.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5debff9ea5c0

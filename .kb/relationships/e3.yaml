@@ -1393,13 +1393,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ecbfc9b7c586
   - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-ledgerhas
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T17:13:16.426Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d2dd0900abc0
-  - type: executable_for
     from: SYM-orch-cmd-core-wakes-test-wakesources-followable
     to: TEST-core-wakes
     created_at: 2026-12-24T16:14:43.686Z
@@ -1434,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b27274e57af
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-ledgerhas
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:13:16.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2dd0900abc0

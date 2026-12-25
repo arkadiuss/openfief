@@ -1406,20 +1406,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c6806e84a27
-  - type: covered_by
-    from: SYM-gateway-execution-account-shareof
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T12:56:46.360Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7b9b74ff49e9
-  - type: implements
-    from: SYM-gateway-execution-account-shareof
-    to: REQ-execution-account-compared-exactly
-    created_at: 2026-12-24T12:56:46.400Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f73802e5ab26
   - type: implements
     from: SYM-orch-internal-orchestration-app-wakes-wakes-stop
     to: REQ-orchestration-one-wake
@@ -1462,3 +1448,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a60b18ac6b04
+  - type: implements
+    from: SYM-m1-orchestration-postgres-wakes-store-heard
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:39:13.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66c0f71d6023
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-wakes-store-heard
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:39:13.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5ff57977648
+  - type: covered_by
+    from: SYM-gateway-execution-account-shareof
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:56:46.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b9b74ff49e9
+  - type: implements
+    from: SYM-gateway-execution-account-shareof
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:56:46.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f73802e5ab26

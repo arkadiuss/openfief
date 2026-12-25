@@ -30,8 +30,10 @@ type Trading interface {
 	// broker is older than one is good for (D-286).
 	LateComparisons(ctx context.Context) ([]LateComparison, error)
 	// BrokerDifferences returns what the last completed comparisons confirmed to differ,
-	// but for what the other methods return.
+	// but for what the other methods return, in the accounts that are compared.
 	BrokerDifferences(ctx context.Context) ([]BrokerDifference, error)
+	// LeftDifferences returns the same of the accounts that nobody compares any more.
+	LeftDifferences(ctx context.Context) ([]BrokerDifference, error)
 	// StandingKills returns the kills the owner hasn't cleared, one for each scope.
 	StandingKills(ctx context.Context) ([]StandingKill, error)
 	// UnvaluedFiefs returns the fiefs whose value around a flow of cash isn't known (D-272).
@@ -47,7 +49,8 @@ type TradingAgents interface {
 	EventsSetAside(ctx context.Context) ([]EventsSetAside, error)
 	// FailingAgents returns the agents that failed too many times in a row.
 	FailingAgents(ctx context.Context) ([]FailingAgent, error)
-	// UnwokenAgents returns the active fiefs whose planned wake is long overdue.
+	// UnwokenAgents returns the active fiefs whose planned wake is long overdue, or whose
+	// wakes reached nobody too many times in a row.
 	UnwokenAgents(ctx context.Context) ([]UnwokenAgent, error)
 }
 
@@ -157,10 +160,12 @@ type FailingAgent struct {
 }
 
 // UnwokenAgent is an agent that should have woken at Planned and wasn't reached, or, when
-// Planned is zero, whose wakes couldn't be planned since Since.
+// Planned is zero, whose wakes couldn't be planned, or didn't reach it, since Since.
 type UnwokenAgent struct {
 	Fief           string
 	Planned, Since time.Time
+	// Unreadable says that the fief's records can't be read, so that nothing wakes its agent.
+	Unreadable bool
 }
 
 // UnvaluedFief is a fief whose value isn't known around a flow of cash at Since, the first
@@ -175,14 +180,15 @@ type UnvaluedFief struct {
 // of it stops, or trades past the agents, without the owner being told.
 func TradingChecks(t Trading) []Check {
 	return []Check{
-		tradingCheck(attention.KindDirectTrade, fewOfADay(t.DirectTrades, sayDirect, sayMoreDirect), itself),
+		fewOfADay(attention.KindDirectTrade, t.DirectTrades, sayDirect, sayMoreDirect),
 		tradingCheck(attention.KindOutsideFiefFill, t.OutsideFiefFills, sayOutside),
-		tradingCheck(attention.KindBrokerReportUnbooked, fewOfADay(t.UnbookedReports, sayReport, sayMoreReports), itself),
+		fewOfADay(attention.KindBrokerReportUnbooked, t.UnbookedReports, sayReport, sayMoreReports),
 		tradingCheck(attention.KindFiefSuspended, t.SuspendedFiefs, saySuspended),
 		tradingCheck(attention.KindOrderUnaccounted, t.UnaccountedOrders, sayUnaccounted),
 		tradingCheck(attention.KindFillKept, t.KeptFills, sayKept),
 		tradingCheck(attention.KindComparisonLate, t.LateComparisons, sayLate),
 		tradingCheck(attention.KindBrokerDifference, t.BrokerDifferences, sayDifference),
+		tradingCheck(attention.KindBrokerDifferenceLeft, t.LeftDifferences, sayLeft),
 		tradingCheck(attention.KindKillStands, t.StandingKills, sayKill),
 		tradingCheck(attention.KindAgentNotStopped, t.UnstoppedAgents, sayUnstopped),
 		tradingCheck(attention.KindAgentEventsSetAside, t.EventsSetAside, saySetAside),
@@ -203,19 +209,27 @@ func tradingCheck[T any](kind attention.Kind, list func(context.Context) ([]T, e
 		if err != nil {
 			return nil, fmt.Errorf("listing %s: %w", kind, err)
 		}
-		out, named := make([]attention.Condition, 0, len(found)), map[string]bool{}
+		out := make([]saying, 0, len(found))
 		for i := range found {
-			said := say(&found[i])
-			if named[said.about] {
-				continue
-			}
-			named[said.about] = true
-			// One detail too long would keep every item of the kind from being raised.
-			detail := cut(said.text, attention.MaxDetailLen-len("...")) // cut adds the mark
-			out = append(out, attention.Condition{Kind: kind, Subject: said.about, Detail: detail})
+			out = append(out, say(&found[i]))
 		}
-		return out, nil
+		return conditions(kind, out), nil
 	}}
+}
+
+// conditions returns one condition for each subject of said, by the first that has it.
+func conditions(kind attention.Kind, said []saying) []attention.Condition {
+	out, named := make([]attention.Condition, 0, len(said)), map[string]bool{}
+	for _, s := range said {
+		if named[s.about] {
+			continue
+		}
+		named[s.about] = true
+		// One detail too long would keep every item of the kind from being raised.
+		detail := cut(s.text, attention.MaxDetailLen-len("...")) // cut adds the mark
+		out = append(out, attention.Condition{Kind: kind, Subject: s.about, Detail: detail})
+	}
+	return out
 }
 
 // subjectOf names what an item is about in an account. A name of the broker's may be
@@ -361,17 +375,24 @@ func sayLate(c *LateComparison) saying {
 		" Orders already at the broker stay there. Check that the trading connection is up and signed in, and the database's health."}
 }
 
-func sayDifference(d *BrokerDifference) saying {
-	var subject string
+// subject names the account and what of it differs.
+func (d *BrokerDifference) subject() string {
 	switch {
 	case d.Currency != "":
-		subject = subjectOf(d.Account, "cash", d.Currency)
+		return subjectOf(d.Account, "cash", d.Currency)
 	case d.Order != "":
-		subject = subjectOf(d.Account, "order", d.Order)
-	default:
-		subject = subjectOf(d.Account, "units", d.ISIN, d.Symbol)
+		return subjectOf(d.Account, "order", d.Order)
 	}
-	return saying{subject, whatDiffers(d) + " Compare the broker's own history with the account here, and import what is missing. This closes once both agree."}
+	return subjectOf(d.Account, "units", d.ISIN, d.Symbol)
+}
+
+// sayLeft asks the owner, since no comparison will ever say that both agree.
+func sayLeft(d *BrokerDifference) saying {
+	return saying{d.subject(), whatDiffers(d) + " Nobody compares this account any more, so OpenFief can't see whether that is still so. Compare the broker's own history with the account here, import what is missing, then resolve this."}
+}
+
+func sayDifference(d *BrokerDifference) saying {
+	return saying{d.subject(), whatDiffers(d) + " Compare the broker's own history with the account here, and import what is missing. This closes once both agree."}
 }
 
 // whatDiffers says what a kind of difference is and what it means for the money.
@@ -468,9 +489,13 @@ func saySetAside(e *EventsSetAside) saying {
 
 // sayUnwoken doesn't know what kept the agent asleep, so it names what may have.
 func sayUnwoken(u *UnwokenAgent) saying {
+	if u.Unreadable {
+		return saying{hashedIfLong(u.Fief), fmt.Sprintf("OpenFief can't read its own records of fief %q, so it doesn't wake the fief's agent, and nobody looks after the fief. It keeps what it holds, and its orders stay as they are. "+
+			"Check the database's health, and look at the account at the broker meanwhile. This closes once the records can be read and nothing else keeps the agent asleep.", cut(u.Fief, maxNameInText))}
+	}
 	what := "should have woken at " + atText(u.Planned) + ", and hasn't been reached since"
 	if u.Planned.IsZero() {
-		what = "hasn't been woken or had its next wake planned since " + atText(u.Since)
+		what = "hasn't been reached since " + atText(u.Since) + ", though it should have woken or had its next wake planned"
 	}
 	return saying{hashedIfLong(u.Fief), fmt.Sprintf("The agent of fief %q %s. The fief keeps what it holds, and its orders stay as they are, "+
 		"but nobody looks after it. Check that OpenFief's workers run, that it can start agents, and that it can read the trading calendar and its switches. This closes once the agent has woken.",

@@ -1469,27 +1469,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b8fc45b39e77
-  - type: covered_by
-    from: SYM-gateway-execution-postgres-outside-wholenumber
-    to: TEST-core-gateway-direct-trades
-    created_at: 2026-12-24T13:01:24.030Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d8c5c807aa92
-  - type: implements
-    from: SYM-gateway-execution-postgres-outside-wholenumber
-    to: REQ-execution-account-compared-exactly
-    created_at: 2026-12-24T13:01:24.073Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b3dc47f20ab1
-  - type: specified_by
-    from: REQ-execution-unaccounted-order-suspends
-    to: SCEN-execution-unaccounted-order-suspends
-    created_at: 2026-12-24T13:39:34.061Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a5c227e3f0f8
   - type: specified_by
     from: REQ-orchestration-asleep
     to: SCEN-orchestration-asleep
@@ -1525,3 +1504,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4a1348f6e5a
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testwakenobodyheardistriedagain
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:37.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fbe0d4d4b06
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-outside-wholenumber
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T13:01:24.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8c5c807aa92
+  - type: implements
+    from: SYM-gateway-execution-postgres-outside-wholenumber
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T13:01:24.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3dc47f20ab1
+  - type: specified_by
+    from: REQ-execution-unaccounted-order-suspends
+    to: SCEN-execution-unaccounted-order-suspends
+    created_at: 2026-12-24T13:39:34.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5c227e3f0f8
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:50:28.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0abcb44a787
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:50:28.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3dcdc87ea9de

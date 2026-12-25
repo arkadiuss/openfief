@@ -53,15 +53,15 @@ func (s *Store) Record(ctx context.Context, w *app.Wake, events []app.EventID) (
 	var id app.WakeID
 	err := s.db.QueryRow(ctx, `
 		WITH wake AS (
-			INSERT INTO orchestration.wake (fief_id, agent_id, cause, due_at, no_prices, state, recorded_at, overdue_at)
-			VALUES ($1, $2, $3, $4, $8, 'recorded', $5, $6) RETURNING wake_id
+			INSERT INTO orchestration.wake (fief_id, agent_id, cause, due_at, no_prices, state, recorded_at, overdue_at, try, for_at)
+			VALUES ($1, $2, $3, $4, $8, 'recorded', $5, $6, $9, $10) RETURNING wake_id
 		), taken AS (
 			UPDATE orchestration.event SET state = 'taken' WHERE event_id = ANY($7) RETURNING event_id
 		), told AS (
 			INSERT INTO orchestration.wake_event (wake_id, event_id) SELECT wake_id, event_id FROM wake, taken
 		)
 		SELECT wake_id FROM wake`,
-		string(w.Fief), string(w.Agent), string(w.Cause), due, w.Recorded, w.Overdue, events, w.NoPrices).Scan(&id)
+		string(w.Fief), string(w.Agent), string(w.Cause), due, w.Recorded, w.Overdue, events, w.NoPrices, w.Try, w.For).Scan(&id)
 	if err != nil {
 		return 0, fmt.Errorf("storing a wake: %w", err)
 	}
@@ -78,6 +78,17 @@ func (s *Store) Start(ctx context.Context, id app.WakeID, at, overdue time.Time)
 func (s *Store) Postpone(ctx context.Context, id app.WakeID, overdue time.Time) (bool, error) {
 	return s.changed(ctx, "postponing a wake",
 		"UPDATE orchestration.wake SET overdue_at = $2 WHERE wake_id = $1 AND state = 'recorded' AND overdue_at < $2", id, overdue)
+}
+
+// Heard stores when the wake's agent was awake, for the first caller only.
+func (s *Store) Heard(ctx context.Context, id app.WakeID, at time.Time) error {
+	return s.exec(ctx, "storing that an agent is awake",
+		"UPDATE orchestration.wake SET awake_at = $2 WHERE wake_id = $1 AND awake_at IS NULL AND state = 'running'", id, at)
+}
+
+// GiveUp stores that the wake isn't tried again.
+func (s *Store) GiveUp(ctx context.Context, id app.WakeID) error {
+	return s.exec(ctx, "giving up a wake", "UPDATE orchestration.wake SET given_up = true WHERE wake_id = $1", id)
 }
 
 // AskStop stores that a running wake is to be stopped, for the first caller since before
@@ -110,25 +121,25 @@ func (s *Store) EndWake(ctx context.Context, id app.WakeID, was orchestration.Wa
 }
 
 // wakeColumns are what scanWake reads.
-const wakeColumns = `SELECT wake_id, fief_id, agent_id, cause, due_at, no_prices, state, failure, block, overdue_at, recorded_at, started_at, ended_at, stop_since, stop_state, stop_failure, stop_block,
+const wakeColumns = `SELECT wake_id, fief_id, agent_id, cause, due_at, no_prices, state, failure, block, overdue_at, recorded_at, started_at, ended_at, stop_since, stop_state, stop_failure, stop_block, awake_at, try, for_at, given_up,
 	(SELECT coalesce(array_agg(e.kind ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id),
 	(SELECT coalesce(array_agg(e.ref ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id)
 	FROM orchestration.wake w `
 
 func scanWake(row pgx.Row) (app.Wake, error) {
 	var (
-		w                             app.Wake
-		fief, agent                   string
-		due, started, ended, stopping *time.Time
-		kinds, refs                   []string
+		w                                    app.Wake
+		fief, agent                          string
+		due, started, ended, stopping, awake *time.Time
+		kinds, refs                          []string
 	)
-	err := row.Scan(&w.ID, &fief, &agent, &w.Cause, &due, &w.NoPrices, &w.State, &w.Failure, &w.Block, &w.Overdue, &w.Recorded, &started, &ended, &stopping, &w.StopFor.State, &w.StopFor.Failure, &w.StopFor.Block, &kinds, &refs)
+	err := row.Scan(&w.ID, &fief, &agent, &w.Cause, &due, &w.NoPrices, &w.State, &w.Failure, &w.Block, &w.Overdue, &w.Recorded, &started, &ended, &stopping, &w.StopFor.State, &w.StopFor.Failure, &w.StopFor.Block, &awake, &w.Try, &w.For, &w.GivenUp, &kinds, &refs)
 	if err != nil {
 		return app.Wake{}, err //nolint:wrapcheck // the callers say what they were reading
 	}
 	w.Fief, w.Agent = fiefs.ID(fief), fiefsapp.AgentID(agent)
 	w.Due, w.Started, w.Ended, w.StopSince = utc(due), utc(started), utc(ended), utc(stopping)
-	w.Overdue, w.Recorded = w.Overdue.UTC(), w.Recorded.UTC()
+	w.Overdue, w.Recorded, w.For, w.Awake = w.Overdue.UTC(), w.Recorded.UTC(), w.For.UTC(), utc(awake)
 	for i := range kinds {
 		w.Events = append(w.Events, orchestration.Event{Fief: w.Fief, Kind: orchestration.EventKind(kinds[i]), Ref: refs[i]})
 	}
@@ -172,10 +183,10 @@ func (s *Store) WithOpenWake(ctx context.Context) ([]fiefs.ID, error) {
 	return ids, nil
 }
 
-// CappedWakes counts the wakes events caused, without those that never started.
+// CappedWakes counts the wakes events caused, without those that ended and reached no agent.
 func (s *Store) CappedWakes(ctx context.Context, fief fiefs.ID, day orchestration.Day) (int, error) {
 	var n int
-	err := s.db.QueryRow(ctx, "SELECT count(*) FROM orchestration.wake WHERE fief_id = $1 AND cause = 'event' AND (ended_at IS NULL OR started_at IS NOT NULL) AND recorded_at >= $2 AND recorded_at < $3",
+	err := s.db.QueryRow(ctx, "SELECT count(*) FROM orchestration.wake WHERE fief_id = $1 AND cause = 'event' AND (ended_at IS NULL OR awake_at IS NOT NULL) AND recorded_at >= $2 AND recorded_at < $3",
 		string(fief), day.Begins, day.Ends).Scan(&n)
 	if err != nil {
 		return 0, fmt.Errorf("counting a day's wakes: %w", err)

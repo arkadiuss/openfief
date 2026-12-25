@@ -173,24 +173,27 @@ func (f *fiefAttention) LateComparisons(ctx context.Context) ([]attentionapp.Lat
 	return out, nil
 }
 
-// BrokerDifferences returns what differs from the broker's figures.
+// BrokerDifferences returns what differs from the broker's figures in the accounts that are
+// compared with them.
 func (f *fiefAttention) BrokerDifferences(ctx context.Context) ([]attentionapp.BrokerDifference, error) {
-	accounts, err := f.accounts(ctx, false)
+	compared, err := f.accounts(ctx, true)
 	if err != nil {
 		return nil, err
 	}
-	found, err := f.orders.StandingDifferences(ctx, accounts)
+	return f.differences(ctx, compared)
+}
+
+// LeftDifferences returns what differed when the accounts were last compared that aren't any more.
+func (f *fiefAttention) LeftDifferences(ctx context.Context) ([]attentionapp.BrokerDifference, error) {
+	compared, err := f.accounts(ctx, true)
 	if err != nil {
-		return nil, fmt.Errorf("reading the differences: %w", err)
+		return nil, err
 	}
-	out := make([]attentionapp.BrokerDifference, 0, len(found))
-	for i := range found {
-		d := &found[i]
-		out = append(out, attentionapp.BrokerDifference{
-			Account: d.Account, Kind: string(d.Kind), Order: string(d.Ref), ISIN: d.ISIN, Symbol: d.Symbol, Currency: d.Currency,
-		})
+	all, err := f.accounts(ctx, false)
+	if err != nil {
+		return nil, err
 	}
-	return out, nil
+	return f.differences(ctx, slices.DeleteFunc(all, func(a ledger.AccountID) bool { return slices.Contains(compared, a) }))
 }
 
 // StandingKills returns one kill for each scope that has any, however often the owner
@@ -243,7 +246,7 @@ func (f *fiefAttention) UnwokenAgents(ctx context.Context) ([]attentionapp.Unwok
 	}
 	out := make([]attentionapp.UnwokenAgent, 0, len(found))
 	for _, u := range found {
-		out = append(out, attentionapp.UnwokenAgent{Fief: string(u.Fief), Planned: u.Planned, Since: u.Since})
+		out = append(out, attentionapp.UnwokenAgent{Fief: string(u.Fief), Planned: u.Planned, Since: u.Since, Unreadable: u.Unreadable})
 	}
 	return out, nil
 }
@@ -296,6 +299,22 @@ func (f *fiefAttention) EventsSetAside(ctx context.Context) ([]attentionapp.Even
 			continue
 		}
 		out = append(out, attentionapp.EventsSetAside{Fief: string(a.Fief), Events: a.Events, Latest: a.Latest})
+	}
+	return out, nil
+}
+
+// differences returns what differs in the accounts.
+func (f *fiefAttention) differences(ctx context.Context, accounts []ledger.AccountID) ([]attentionapp.BrokerDifference, error) {
+	found, err := f.orders.StandingDifferences(ctx, accounts)
+	if err != nil {
+		return nil, fmt.Errorf("reading the differences: %w", err)
+	}
+	out := make([]attentionapp.BrokerDifference, 0, len(found))
+	for i := range found {
+		d := &found[i]
+		out = append(out, attentionapp.BrokerDifference{
+			Account: d.Account, Kind: string(d.Kind), Order: string(d.Ref), ISIN: d.ISIN, Symbol: d.Symbol, Currency: d.Currency,
+		})
 	}
 	return out, nil
 }

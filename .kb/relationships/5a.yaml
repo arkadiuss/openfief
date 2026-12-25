@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e0c80029f69
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testwakeistriedthreetimes
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:49.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f39e778ba3b
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-noerr
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:07:40.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58ca97509a56

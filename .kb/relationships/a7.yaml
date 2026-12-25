@@ -1427,20 +1427,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33dcf7824a45
-  - type: covered_by
-    from: SYM-gateway-execution-account-numbers
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T12:58:45.322Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-29fe23a00e91
-  - type: implements
-    from: SYM-gateway-execution-account-numbers
-    to: REQ-execution-account-compared-exactly
-    created_at: 2026-12-24T12:58:45.360Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dd31cc6da642
   - type: implements
     from: SYM-orch-internal-orchestration-postgres-store-store-intx
     to: REQ-orchestration-one-wake
@@ -1490,3 +1476,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66c3a479501a
+  - type: implements
+    from: SYM-m1-orchestration-repeat-unheard
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:32:34.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91e07aeb06e6
+  - type: covered_by
+    from: SYM-m1-orchestration-repeat-unheard
+    to: TEST-orchestration-repeat
+    created_at: 2026-12-25T06:32:34.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2fe6b7349b2
+  - type: covered_by
+    from: SYM-m1-orchestration-repeat-unheard
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:32:34.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-337989d6dadb
+  - type: implements
+    from: SYM-m1-orchestration-app-wakes-idof
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:38:43.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34ccb9dbd4da
+  - type: covered_by
+    from: SYM-m1-orchestration-app-wakes-idof
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:38:43.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8454ac29b5c
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractrepeatedreference
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:00:55.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abe21a8248ec
+  - type: covered_by
+    from: SYM-gateway-execution-account-numbers
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:58:45.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29fe23a00e91
+  - type: implements
+    from: SYM-gateway-execution-account-numbers
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:58:45.360Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd31cc6da642
+  - type: verified_by
+    from: SCEN-fiefs-held-is-busy
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:03:28.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ee68b1e27d5
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokerdatabase-test-testreplicasmigratethesimulatedbrokeronce
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:06:59.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-581a70d0ceac

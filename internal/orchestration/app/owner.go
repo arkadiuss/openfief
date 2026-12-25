@@ -69,7 +69,7 @@ func (s *Wakes) SetSchedule(ctx context.Context, session fiefsapp.OwnerSessionID
 		if err := s.Store.PassDue(ctx, fief, now); err != nil {
 			return false, err //nolint:wrapcheck // set says what was being done
 		}
-		if err := s.Store.SetSchedule(ctx, fief, schedule, owed); err != nil {
+		if err := s.Store.SetSchedule(ctx, fief, schedule, owed, now); err != nil {
 			return false, err //nolint:wrapcheck // as above
 		}
 		return true, s.Queue.Consider(ctx, fief)

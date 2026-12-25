@@ -21,6 +21,7 @@ type fakeTrading struct {
 	kept            []app.KeptFill
 	late            []app.LateComparison
 	differences     []app.BrokerDifference
+	left            []app.BrokerDifference
 	kills           []app.StandingKill
 	unstopped       []app.UnstoppedAgent
 	aside           []app.EventsSetAside
@@ -66,6 +67,10 @@ func (f *fakeTrading) LateComparisons(context.Context) ([]app.LateComparison, er
 
 func (f *fakeTrading) BrokerDifferences(context.Context) ([]app.BrokerDifference, error) {
 	return f.differences, f.err
+}
+
+func (f *fakeTrading) LeftDifferences(context.Context) ([]app.BrokerDifference, error) {
+	return f.left, f.err
 }
 
 func (f *fakeTrading) StandingKills(context.Context) ([]app.StandingKill, error) {
@@ -126,7 +131,7 @@ func everything(name string) *fakeTrading {
 		f.unstopped = append(f.unstopped, app.UnstoppedAgent{Fief: name + why, Agent: name, Since: at, Why: why})
 	}
 	f.failing = []app.FailingAgent{{Fief: name, Since: at}}
-	f.unwoken = []app.UnwokenAgent{{Fief: name, Planned: at}, {Fief: name + "1", Since: at}}
+	f.unwoken = []app.UnwokenAgent{{Fief: name, Planned: at}, {Fief: name + "1", Since: at}, {Fief: name + "2", Unreadable: true}}
 	f.unvalued = []app.UnvaluedFief{{Account: "a", Fief: name, Since: at}}
 	f.aside = []app.EventsSetAside{{Fief: name, Events: 1, Latest: at}, {Fief: name + "1", Events: 1200, Latest: at}}
 	for _, why := range []string{"kill", "lease_breach", "drawdown_limit", "reconciliation_mismatch", "unheard_of"} {
@@ -140,7 +145,7 @@ func everything(name string) *fakeTrading {
 		if strings.HasSuffix(kind, "cash") {
 			d.Symbol, d.Currency = "", kind[:3]
 		}
-		f.differences = append(f.differences, d)
+		f.differences, f.left = append(f.differences, d), append(f.left, d)
 	}
 	return f
 }
@@ -154,7 +159,7 @@ func TestTradingItemsFit(t *testing.T) {
 	for _, name := range []string{"fief-of-tech", longest()} {
 		f := everything(name)
 		items := told(t, f)
-		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued)
+		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.left) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued)
 		if len(items) != want {
 			t.Errorf("%d items, want %d", len(items), want)
 		}

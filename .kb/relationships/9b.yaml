@@ -1420,6 +1420,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89817f787b88
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-store
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:13:29.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13c353b82adb
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-store
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:13:29.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b08c3cc5ff3
   - type: verified_by
     from: SCEN-execution-answered-fill-named
     to: TEST-core-kept-fill-answers
@@ -1490,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e69e7b29870c
+  - type: verified_by
+    from: SCEN-attention-unreadable-fief
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T09:18:45.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b3d80cf5f35

@@ -1330,19 +1330,40 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-6710cf17ae61
   - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-settling-test-testonlyordersofoneaccountaresettledtogether
-    to: TEST-core-gateway-settling
-    created_at: 2026-12-24T13:40:24.485Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cd630029963d
-  - type: executable_for
     from: SYM-orch-cmd-core-wakes-test-testnobodyiswokenwhileitisntknown
     to: TEST-core-wakes
     created_at: 2026-12-24T16:17:58.430Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa18a7da218e
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-orders
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:05:14.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94dbdbe01a05
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-orders
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:05:14.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c74bf44ee3e3
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-orders
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:05:14.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28b80f8417fb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-settling-test-testonlyordersofoneaccountaresettledtogether
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:24.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd630029963d
   - type: covered_by
     from: SYM-approval-views-ui-approvals-server-describeapproval
     to: TEST-ui-approvals

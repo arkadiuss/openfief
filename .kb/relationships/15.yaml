@@ -1525,3 +1525,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eed17eaf00b3
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testlistwaitsonceforthecore
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:07:42.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3378cc92b705
+  - type: implements
+    from: SYM-m1-attention-app-trading-conditions
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:25:04.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45522f846b8a
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-conditions
+    to: TEST-attention-app-trading
+    created_at: 2026-12-25T09:25:05.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9988e461a1e
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-conditions
+    to: TEST-core-fief-attention
+    created_at: 2026-12-25T09:25:05.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9397292eeb7a

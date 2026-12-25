@@ -1280,3 +1280,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06751dee5790
+  - type: covered_by
+    from: SYM-approval-fiefs-postgres-store-store-intxwaiting
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:07:12.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf0822e52381
+  - type: implements
+    from: SYM-approval-fiefs-postgres-store-store-intxwaiting
+    to: REQ-fiefs-held-is-busy
+    created_at: 2026-12-24T17:07:12.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd66fe3f9bc2

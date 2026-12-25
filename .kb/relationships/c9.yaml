@@ -1602,6 +1602,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4081b5ce5e83
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-job
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:15:52.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90cca4d48d3d
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-receive
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:16:31.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3561311cc8e1
   - type: covered_by
     from: SYM-gateway-execution-postgres-byhand-store-hasanswer
     to: TEST-core-kept-fill-answers
@@ -1637,24 +1651,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0685a3c54128
-  - type: executable_for
-    from: SYM-orch-cmd-core-wakes-test-wakesfixture-job
-    to: TEST-core-wakes
-    created_at: 2026-12-24T16:15:52.659Z
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-newfiefof
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:49:16.484Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-90cca4d48d3d
-  - type: executable_for
-    from: SYM-orch-cmd-core-wakes-test-wakesfixture-receive
-    to: TEST-core-wakes
-    created_at: 2026-12-24T16:16:31.447Z
+    id: rel-81bd96a76aa8
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-newfiefof
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:49:16.555Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-3561311cc8e1
+    id: rel-70b27127b65e
   - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-marketat-fills
+    from: SYM-approval-cmd-core-fiefapprovals-test-askedchange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:53:41.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62ef99482841
+  - type: executable_for
+    from: SYM-approval-kernel-id-test-testisrecordid
+    to: TEST-kernel-record-id
+    created_at: 2026-12-24T17:08:45.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f9c5d61c69b
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-testadayistrieduntilitisover
     to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:32:24.179Z
+    created_at: 2026-12-25T01:07:46.751Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-7a485c206716
+    id: rel-f91a16dde4e6
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractlongnumbers
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:11:10.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ac3bdce01fa
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-sayday
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:20:55.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b1c289f719e
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-sayday
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:20:55.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9ed07c30c92

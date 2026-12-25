@@ -45,6 +45,15 @@ func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context) error) er
 	return nil
 }
 
+// Now returns the database's clock.
+func (s *Store) Now(ctx context.Context) (time.Time, error) {
+	var at time.Time
+	if err := s.db.QueryRow(ctx, "SELECT clock_timestamp()").Scan(&at); err != nil {
+		return time.Time{}, fmt.Errorf("reading the database's clock: %w", err)
+	}
+	return at.UTC(), nil
+}
+
 // Follow returns the fief as orchestration keeps it, storing it first if it is new.
 func (s *Store) Follow(ctx context.Context, fief fiefs.ID) (app.Followed, error) {
 	return s.readFief(ctx, fief, "")
@@ -63,8 +72,9 @@ func (s *Store) Begin(ctx context.Context, fief fiefs.ID, at time.Time) error {
 }
 
 // SetSchedule stores the schedule the owner set, and the wake still owed under the last
-// one.
-func (s *Store) SetSchedule(ctx context.Context, fief fiefs.ID, schedule orchestration.Schedule, owed time.Time) error {
+// one. A wake planned for before now that reached no agent stays planned: another schedule
+// doesn't make up for it, and the owner is still to be told.
+func (s *Store) SetSchedule(ctx context.Context, fief fiefs.ID, schedule orchestration.Schedule, owed, now time.Time) error {
 	var weekday *int
 	if schedule.Cadence == orchestration.CadenceWeekly {
 		day := int(schedule.Weekday)
@@ -74,8 +84,9 @@ func (s *Store) SetSchedule(ctx context.Context, fief fiefs.ID, schedule orchest
 	if !owed.IsZero() {
 		at = &owed
 	}
-	return s.exec(ctx, "storing a schedule", "UPDATE orchestration.fief SET cadence = $2, weekday = $3, owed_at = $4, planned_at = $4 WHERE fief_id = $1",
-		string(fief), string(schedule.Cadence), weekday, at)
+	return s.exec(ctx, "storing a schedule", `
+		UPDATE orchestration.fief SET cadence = $2, weekday = $3, owed_at = $4, planned_at = CASE WHEN planned_at <= $5 THEN planned_at ELSE $4 END
+		WHERE fief_id = $1`, string(fief), string(schedule.Cadence), weekday, at, now)
 }
 
 // SetEventWakes stores the cap the owner set.

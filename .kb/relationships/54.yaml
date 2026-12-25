@@ -1595,20 +1595,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-724d53fca83a
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-unheardtrade
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T17:12:53.833Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-35b96768a492
-  - type: executable_for
-    from: SYM-tradeatt-internal-attention-app-trading-test-told
-    to: TEST-attention-app-trading
-    created_at: 2026-12-24T19:44:39.926Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-132125c14bce
   - type: implements
     from: SYM-orch-internal-orchestration-app-ports-switches
     to: REQ-orchestration-asleep
@@ -1644,6 +1630,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c5c45d9736a
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-unheardtrade
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:12:53.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35b96768a492
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-told
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:39.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-132125c14bce
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-requestby
+    to: TEST-identity-approval-app
+    created_at: 2026-12-24T17:54:52.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eec597fb1cb3
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-requestby
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:54:52.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee21ac0a4669
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-requestby
+    to: REQ-identity-approval-asker
+    created_at: 2026-12-24T17:54:52.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79d80e664ac2
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-requestby
+    to: REQ-identity-approval-changed-content
+    created_at: 2026-12-24T17:54:52.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6446ead730f9
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-requestby
+    to: REQ-decision-d276-4-any-change-makes-a-new-request
+    created_at: 2026-12-24T17:54:53.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf099ac4cb9e
   - type: verified_by
     from: SCEN-demo-price-each-trading-day
     to: TEST-core-demo-prices
@@ -1665,3 +1700,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0fc21a6e778
+  - type: implements
+    from: SYM-m1-cmd-core-demomarket-democloses-closes
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T16:54:42.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66b462d06696
+  - type: covered_by
+    from: SYM-m1-cmd-core-demomarket-democloses-closes
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T16:54:42.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b1e9e9cdd72
+  - type: covered_by
+    from: SYM-m1-cmd-core-demomarket-democloses-closes
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:54:43.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01453d6ff779
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-store-change
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:13:48.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2d0fb1476f8
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-store-change
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:13:48.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45989e2b83b4

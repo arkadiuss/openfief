@@ -1532,6 +1532,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dfb16255cf5a
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-complete
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:54:41.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b52d7910ee1
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-complete
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:54:41.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43c2bc0eeb96
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testrunningwakeisstopped
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:07:42.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c440c763c46f
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testoddreferenceleavesthesenderitschange
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:09:34.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80ba6ec092b6
   - type: covered_by
     from: SYM-gateway-execution-account-numbers-known
     to: TEST-execution-compare-account
@@ -1588,31 +1616,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-468b95ea7ada
-  - type: implements
-    from: SYM-orch-internal-orchestration-app-wakes-wakes-complete
-    to: REQ-orchestration-one-wake
-    created_at: 2026-12-24T15:54:41.604Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7b52d7910ee1
   - type: covered_by
-    from: SYM-orch-internal-orchestration-app-wakes-wakes-complete
-    to: TEST-core-wakes
-    created_at: 2026-12-24T15:54:41.632Z
+    from: SYM-approval-fiefs-app-asked-leasechange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:38:21.271Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-43c2bc0eeb96
-  - type: executable_for
-    from: SYM-orch-cmd-core-wakes-stop-test-testrunningwakeisstopped
-    to: TEST-core-wakes-stop
-    created_at: 2026-12-24T19:07:42.969Z
+    id: rel-43ebb62437e2
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-leasechange
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:38:21.463Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-c440c763c46f
-  - type: executable_for
-    from: SYM-orch-cmd-core-wakes-stop-test-testoddreferenceleavesthesenderitschange
-    to: TEST-core-wakes-stop
-    created_at: 2026-12-24T19:09:34.854Z
+    id: rel-b8157a5f9e99
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-leasechange
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:43:35.623Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-80ba6ec092b6
+    id: rel-41385e98e562
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-leasechange
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:43:35.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9c75392f262
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-store-now
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:01:45.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5ccfc2b91a0
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-store-now
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:01:45.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-998688c85d3f

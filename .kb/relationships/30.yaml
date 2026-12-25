@@ -1301,3 +1301,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1409a4a06d76
+  - type: implements
+    from: SYM-m1-execution-brokertest-lossy-lossy-land
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:11:37.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9c7d18c8afd
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-lossy-lossy-land
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:11:37.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b63892c1c029
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-compoundsto
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:05:19.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca11c724e28b
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-testnoparthidesorfakesanother
+    to: TEST-approval-formats
+    created_at: 2026-12-24T17:09:36.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d759fbfb5426

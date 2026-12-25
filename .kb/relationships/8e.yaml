@@ -1679,13 +1679,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8126b57bbf44
-  - type: specified_by
-    from: REQ-execution-kept-fill-answered
-    to: SCEN-execution-kept-fill-answered
-    created_at: 2026-12-24T14:45:09.642Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c1375d95b322
   - type: implements
     from: SYM-orch-internal-orchestration-app-ports-eventstore
     to: REQ-orchestration-event-wakes
@@ -1707,3 +1700,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4888fabdaf9
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-simulated-wantorders
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:56:51.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3dd5036ffd2
+  - type: implements
+    from: SYM-m1-execution-brokertest-lossy-lossy
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:11:18.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa84952b2799
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-lossy-lossy
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:11:18.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2d9fa0fc4c5
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-load
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:14:17.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-130ea12738b1
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-load
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:14:17.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cd0914ae935
+  - type: specified_by
+    from: REQ-execution-kept-fill-answered
+    to: SCEN-execution-kept-fill-answered
+    created_at: 2026-12-24T14:45:09.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1375d95b322
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-signedleasechange
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:49:25.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc92f7d218ca
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-signedleasechange
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:49:25.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71795a7a6f9c

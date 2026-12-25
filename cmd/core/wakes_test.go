@@ -149,7 +149,18 @@ type wakesFixture struct {
 	sources *wakeSources
 	runner  *runnertest.Runner
 	wakes   *orchestrationapp.Wakes
+	// ahead is how far the replica's clock is ahead of the database's.
+	ahead time.Duration
 }
+
+// clockedWakes is orchestration's store with a clock of the test's.
+type clockedWakes struct {
+	*orchestrationpg.Store
+
+	now func() time.Time
+}
+
+func (s clockedWakes) Now(context.Context) (time.Time, error) { return s.now(), nil }
 
 func newWakesFixture(t *testing.T) *wakesFixture {
 	t.Helper()
@@ -168,7 +179,7 @@ func newWakesFixture(t *testing.T) *wakesFixture {
 func (f *wakesFixture) service(t *testing.T, queue orchestrationapp.Queue) *orchestrationapp.Wakes {
 	t.Helper()
 	s, err := orchestrationapp.New(&orchestrationapp.Setup{
-		Store: orchestrationpg.New(joined(f.pool)), Fiefs: f.sources, Kills: f.fiefs, Switches: f.sources, Calendar: f.sources, Prices: f.sources,
+		Store: clockedWakes{Store: orchestrationpg.New(joined(f.pool)), now: func() time.Time { return f.at.Add(-f.ahead) }}, Fiefs: f.sources, Kills: f.fiefs, Switches: f.sources, Calendar: f.sources, Prices: f.sources,
 		Runner: f.runner, Queue: queue, Auditor: f.sources, Limits: wakeLimits(), Location: time.UTC, Now: func() time.Time { return f.at },
 	})
 	noErr(t, "building orchestration", err)
@@ -576,20 +587,22 @@ func TestCrashMidWakeLeavesNoFiefStuck(t *testing.T) {
 		_ = f.drain(t)                   //nolint:errcheck // it never returns
 	}()
 	f.runner.OnRun(nil)
-	f.tick(t, "2026-03-02 11:31") // within its time and the time to stop it
+	f.tick(t, "2026-03-02 11:32") // within its time, the time to stop it and a minute to store that
 	f.want(t, "event running exec-1")
-	f.setTime(t, "2026-03-02 11:32")
+	f.setTime(t, "2026-03-02 11:33")
 	f.runner.FailStop(errAgent)
 	if err := f.look(t); !errors.Is(err, errAgent) {
 		t.Errorf("an agent that can't be stopped: %v, want its error", err)
 	}
 	f.want(t, "event running exec-1") // no second wake beside one that may still run
 	f.runner.FailStop(nil)
-	f.tick(t, "2026-03-02 11:33") // asked again
+	f.tick(t, "2026-03-02 11:34") // asked again
 	f.want(t, "event failed core_lost exec-1")
 	if n := len(f.runner.Stopped()); n != 1 {
 		t.Errorf("%d wakes were stopped, want the one that crashed", n)
 	}
+	f.tick(t, "2026-03-02 12:30") // the agent had heard of it, so it isn't tried again
+	f.want(t, "event failed core_lost exec-1")
 	f.tick(t, "2026-03-02 17:00")
 	f.want(t, "event failed core_lost exec-1", "schedule done exec-1")
 }

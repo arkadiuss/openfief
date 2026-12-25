@@ -1483,6 +1483,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e9361df4076
+  - type: implements
+    from: SYM-m1-execution-brokertest-memory-memory-change
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:12:27.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee209725807f
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-memory-memory-change
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:12:27.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc599f015bfb
   - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-decodetestchange
     to: TEST-ui-approvals

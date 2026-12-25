@@ -1413,6 +1413,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-888774af99e8
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-passdue
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:58:05.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f71bb8eaf6b5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-passdue
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:58:05.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f05bb2dd99b5
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-closes
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:07:08.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14cacf139cf1
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-closes
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:07:08.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13c415208a57
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-closes
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:07:08.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89dc1363b4d2
   - type: covered_by
     from: SYM-gateway-execution-postgres-byhand-unnamed
     to: TEST-core-kept-fill-answers
@@ -1434,17 +1469,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-491a4439c528
+  - type: verified_by
+    from: SCEN-approval-formats-one-text
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:36:10.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60de1f4a00bb
+  - type: verified_by
+    from: SCEN-approval-formats-one-text
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:36:10.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a04de663e0f
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-refusein
+    to: TEST-approval-formats
+    created_at: 2026-12-24T17:09:48.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb2d4ef60e1a
   - type: implements
-    from: SYM-orch-internal-orchestration-postgres-store-store-passdue
-    to: REQ-orchestration-wake-schedule
-    created_at: 2026-12-24T15:58:05.960Z
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-differences
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:27:41.139Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-f71bb8eaf6b5
+    id: rel-6e3a01e14b41
   - type: covered_by
-    from: SYM-orch-internal-orchestration-postgres-store-store-passdue
-    to: TEST-core-wakes
-    created_at: 2026-12-24T15:58:05.984Z
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-differences
+    to: TEST-core-fief-attention
+    created_at: 2026-12-25T09:27:41.301Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-f05bb2dd99b5
+    id: rel-352af373c51e

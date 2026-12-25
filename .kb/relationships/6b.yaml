@@ -1630,6 +1630,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ccac6ca62dd7
+  - type: covered_by
+    from: SYM-approval-kernel-id-isalnum
+    to: TEST-kernel-record-id
+    created_at: 2026-12-24T17:08:34.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa80cc87ac15
+  - type: implements
+    from: SYM-approval-kernel-id-isalnum
+    to: REQ-fiefs-plain-ids
+    created_at: 2026-12-24T17:08:35.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3715690257e
   - type: executable_for
     from: SYM-m1-demo-crosscheck-test-flaggedmarks
     to: TEST-demo-cross-checks
@@ -1665,3 +1679,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24b388558534
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzenforced-test-testwrapperspassonthatgrantsareenforced
+    to: TEST-core-mcp
+    created_at: 2026-12-24T16:30:21.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eb8142b9c8d

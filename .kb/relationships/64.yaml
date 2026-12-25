@@ -1441,6 +1441,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c015305086e
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-intx
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:55:56.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0792aaf83682
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-intx
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:55:56.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-017158dca017
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:58:42.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d32d7dabc17e
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:58:42.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b0abb76e6ed
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractcursor
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:01:01.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbaeea1ec5c0
   - type: covered_by
     from: SYM-gateway-execution-reconcile-differencekind-ofaccount
     to: TEST-execution-compare-with-broker
@@ -1497,34 +1532,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa55fe77fbe3
-  - type: implements
-    from: SYM-orch-internal-orchestration-app-wakes-wakes-intx
-    to: REQ-orchestration-one-wake
-    created_at: 2026-12-24T15:55:56.861Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0792aaf83682
-  - type: covered_by
-    from: SYM-orch-internal-orchestration-app-wakes-wakes-intx
-    to: TEST-core-wakes
-    created_at: 2026-12-24T15:55:56.878Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-017158dca017
-  - type: implements
-    from: SYM-orch-internal-orchestration-postgres-store-store
-    to: REQ-orchestration-one-wake
-    created_at: 2026-12-24T15:58:42.598Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d32d7dabc17e
-  - type: covered_by
-    from: SYM-orch-internal-orchestration-postgres-store-store
-    to: TEST-core-wakes
-    created_at: 2026-12-24T15:58:42.623Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6b0abb76e6ed
   - type: covered_by
     from: SYM-approval-views-ui-approvals-approvalscount
     to: TEST-ui-approvals
@@ -1560,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf9181defb70
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-settleorders
+    to: REQ-decision-d292-2-unaccounted-orders-settled-together
+    created_at: 2026-12-24T19:56:39.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f005aedb726
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-settleorders
+    to: REQ-decision-d292-3-settling-needs-a-matching-account
+    created_at: 2026-12-24T19:56:39.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03fdcfe0f9b1

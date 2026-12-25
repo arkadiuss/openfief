@@ -1469,6 +1469,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c6fe8e406da2
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-testformatsstay
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:45:36.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d10d040534d
   - type: implements
     from: SYM-m1-demo-crosscheck-flaggedday
     to: REQ-demo-dataset-flagged-price-check
@@ -1483,24 +1490,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b5ae220e0eac
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-closes
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:33:53.921Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a72e8f8b6cd5
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-closes
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:33:53.965Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4cdc919e5422
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-closes
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:33:53.999Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b83e735e91ac

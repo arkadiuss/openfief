@@ -545,27 +545,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d939351d8a57
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-market-events
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:36:13.407Z
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testademosyearisplayeddaybyday
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:55:10.222Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-4094ea054443
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-events
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:36:13.483Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9489d44e84fc
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-events
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:36:13.530Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-39d780656dd0
+    id: rel-46515bf6614d
   - type: executable_for
     from: SYM-core-test-helper-coupon-connector
     to: TEST-core-bond-coupons
@@ -1721,13 +1707,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28bfef64a0e9
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-test-history-tradeunreported
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T13:10:43.741Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-739c310fb71f
   - type: implements
     from: SYM-orch-internal-orchestration-app-wakes-wakes-start
     to: REQ-orchestration-one-wake
@@ -1756,6 +1735,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-556755c6776d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-tradeunreported
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T13:10:43.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739c310fb71f
+  - type: verified_by
+    from: SCEN-fiefs-asked-change-possible
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:35:45.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-083ee725d732
   - type: implements
     from: SYM-demo-seed-loaded-dataset
     to: REQ-demo-later-day-continues

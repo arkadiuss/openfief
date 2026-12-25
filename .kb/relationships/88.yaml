@@ -1336,41 +1336,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d5041daa808
-  - type: covered_by
-    from: SYM-gateway-execution-unbooked-maybetraded
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:15:57.138Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b83b0f43d009
-  - type: implements
-    from: SYM-gateway-execution-unbooked-maybetraded
-    to: REQ-execution-unbooked-order-explains
-    created_at: 2026-12-24T17:15:57.271Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8d8b2df504f6
-  - type: implements
-    from: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
-    to: REQ-attention-agent-trading
-    created_at: 2026-12-24T19:35:44.429Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6afbc71f4498
-  - type: covered_by
-    from: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
-    to: TEST-attention-app-trading
-    created_at: 2026-12-24T19:35:44.510Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5dd67c1caa84
-  - type: covered_by
-    from: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
-    to: TEST-core-fief-attention
-    created_at: 2026-12-24T19:35:44.584Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ce30e4a79bd8
   - type: implements
     from: SYM-orch-internal-orchestration-app-ports-tradingcalendar
     to: REQ-orchestration-wake-schedule
@@ -1407,27 +1372,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-14e07e2f778b
   - type: implements
-    from: SYM-m1-execution-brokertest-market-market-fill
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:37:11.187Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8abc0d9c4b11
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-fill
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:37:11.228Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a23e78db0331
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-fill
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:37:11.265Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2abe6a6f0e71
-  - type: implements
     from: SYM-orch-internal-orchestration-runnertest-runnertest-promise
     to: REQ-orchestration-one-wake
     created_at: 2026-12-24T19:05:38.146Z
@@ -1441,3 +1385,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cfa633c5c3dd
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-maybetraded
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:15:57.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b83b0f43d009
+  - type: implements
+    from: SYM-gateway-execution-unbooked-maybetraded
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:15:57.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d8b2df504f6
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:35:44.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6afbc71f4498
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:35:44.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dd67c1caa84
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayunaccounted
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:35:44.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce30e4a79bd8

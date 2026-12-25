@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -41,7 +42,7 @@ func fiefWith(t *testing.T, mode fiefs.Mode) *fiefs.Fief {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if f, err = f.Approve(&fiefs.Terms{Approval: "passkey-0", Account: "account-1", Connection: accountFor(mode), Mode: mode, DrawdownLimit: kernel.NewDecimal(50, 0)}); err != nil {
+	if f, err = f.Approve(&fiefs.Terms{Approval: "passkey-0", Thesis: fiefs.ThesisVersion{Number: 1, SHA256: strings.Repeat("0a", 32)}, Account: "account-1", Connection: accountFor(mode), Mode: mode, DrawdownLimit: kernel.NewDecimal(50, 0)}); err != nil {
 		t.Fatal(err)
 	}
 	if f, err = f.Activate(); err != nil {

@@ -1385,6 +1385,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23032d41854d
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-notwithdrawn
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:07:02.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a07aff78b452
+  - type: implements
+    from: SYM-approval-views-ui-approvals-notwithdrawn
+    to: REQ-ui-approvals-follow-the-core
+    created_at: 2026-12-24T14:07:02.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0562926631c7
   - type: executable_for
     from: SYM-m1-cmd-core-demoprices-test-checkloadeddemo
     to: TEST-core-demo-prices
@@ -1392,10 +1406,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2bab8b6e671
-  - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-testmarketcancelcomesafterthedaysfills
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:33:01.557Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d1ec95c5c2be

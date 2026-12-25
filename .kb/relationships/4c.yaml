@@ -1462,48 +1462,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d49fd5d920ed
-  - type: verified_by
-    from: SCEN-execution-unimported-cash-suspends-none
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:07:08.912Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-09e92e7b6110
-  - type: verified_by
-    from: SCEN-execution-unimported-cash-suspends-none
-    to: TEST-core-gateway-shortages
-    created_at: 2026-12-24T17:07:09.063Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9e2e0b0a1407
-  - type: verified_by
-    from: SCEN-execution-unimported-cash-suspends-none
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T17:07:09.264Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ff3ec8129241
-  - type: implements
-    from: SYM-tradeatt-cmd-core-fiefattention-fiefrecords
-    to: REQ-attention-agent-trading
-    created_at: 2026-12-24T19:31:27.997Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-80a660ce072b
-  - type: covered_by
-    from: SYM-tradeatt-cmd-core-fiefattention-fiefrecords
-    to: TEST-core-fief-attention
-    created_at: 2026-12-24T19:31:28.041Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-470877f4d066
-  - type: executable_for
-    from: SYM-tradeatt-internal-attention-app-trading-test-everything
-    to: TEST-attention-app-trading
-    created_at: 2026-12-24T19:44:55.354Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2b1b779320d5
   - type: implements
     from: SYM-orch-internal-orchestration-jobs-jobs-stop-insertopts
     to: REQ-orchestration-one-wake
@@ -1567,3 +1525,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ad1e1592ba5
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractreplicas
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:01:18.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-230797a0343a
+  - type: verified_by
+    from: SCEN-execution-unimported-cash-suspends-none
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:07:08.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09e92e7b6110
+  - type: verified_by
+    from: SCEN-execution-unimported-cash-suspends-none
+    to: TEST-core-gateway-shortages
+    created_at: 2026-12-24T17:07:09.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e2e0b0a1407
+  - type: verified_by
+    from: SCEN-execution-unimported-cash-suspends-none
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:07:09.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff3ec8129241
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefrecords
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:31:27.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80a660ce072b
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefrecords
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:31:28.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-470877f4d066
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-everything
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:55.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b1b779320d5
+  - type: specified_by
+    from: REQ-decision-d294-1-not-this-fiefs-ends-the-keeping
+    to: SCEN-execution-kept-fill-answered
+    created_at: 2026-12-24T19:55:51.962Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9c4d4a16767
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-changedat
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:48:02.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a00c580c773

@@ -41,9 +41,13 @@ const (
 	// account.
 	KindComparisonLate = "broker-comparison-late"
 	// KindBrokerDifference is a difference between the broker's figures and the
-	// ledger that lasted long enough to count (D-247, D-281). It clears once a
-	// comparison doesn't find it. Subject: the account and what differs.
+	// ledger that lasted long enough to count (D-247, D-281), in an account that is
+	// compared. It clears once a comparison doesn't find it. Subject: the account and what differs.
 	KindBrokerDifference = "broker-difference"
+	// KindBrokerDifferenceLeft is such a difference in an account that nobody compares any
+	// more, as its last fief is over and its connection gone, so no comparison can clear it.
+	// The owner resolves it. Subject: the account and what differs.
+	KindBrokerDifferenceLeft = "broker-difference-left"
 	// KindKillStands is a kill the owner hasn't cleared (D-275). Subject: its scope.
 	KindKillStands = "kill-stands"
 	// KindAgentNotStopped is an agent that still runs some minutes after it was told
@@ -56,7 +60,7 @@ const (
 	// the install says otherwise. It clears once a wake is done. Subject: the fief.
 	KindAgentFailing = "agent-wakes-failing"
 	// KindAgentNotWoken is an active fief whose planned wake is long overdue: no agent of
-	// it was reached, whatever kept it. It clears once one is, or agents are switched
+	// it was reached, whatever kept it, its own records included when they can't be read. It clears once one is, or agents are switched
 	// off. Subject: the fief.
 	KindAgentNotWoken = "agent-not-woken"
 	// KindFiefUnvalued is a fief whose value around a flow of cash isn't known, so its
@@ -69,7 +73,7 @@ const (
 func TradingKinds() []Kind {
 	return []Kind{
 		KindDirectTrade, KindOutsideFiefFill, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
-		KindBrokerReportUnbooked, KindComparisonLate, KindBrokerDifference, KindKillStands,
+		KindBrokerReportUnbooked, KindComparisonLate, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
 		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
 		KindAgentNotWoken, KindFiefUnvalued,
 	}
@@ -78,7 +82,7 @@ func TradingKinds() []Kind {
 // tradingEvent says whether k is a kind of something that happened and stays so: no
 // check clears its item, so the owner resolves it.
 func tradingEvent(k Kind) bool {
-	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside
+	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft
 }
 
 // tradingAccount returns the account an item of a trading kind is tied to, empty for

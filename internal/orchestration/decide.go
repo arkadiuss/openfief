@@ -20,6 +20,16 @@ var ErrInvalidCap = errors.New("a day's cap on event wakes is zero or more")
 // held for the next wake.
 const MaxEventsPerWake = 50
 
+// minOtherEvents are the places in a full wake that the owner's feedback leaves to other
+// events, so that a pile of it doesn't keep a fill from the agent.
+const minOtherEvents = 10
+
+// FeedbackRoom returns how many of the owner's feedbacks one wake tells the agent of, when
+// there are that many and that many other events. The others get the places that are left.
+func FeedbackRoom(feedback, others int) int {
+	return min(feedback, MaxEventsPerWake-min(others, minOtherEvents))
+}
+
 // MaxFailedTellings is how many wakes may fail with an event before it is set aside: no
 // later wake takes it, since it may be what breaks the agent. The owner's feedback never
 // is: it goes with every wake until one is done, and the owner is told that the agent fails.
@@ -168,6 +178,10 @@ type Situation struct {
 	Waiting []EventKind
 	// EventWakes is how many wakes of the day count against Cap.
 	EventWakes, Cap int
+	// Repeat is the cause of the last wake when it reached no agent and is tried again,
+	// empty otherwise, and Paused that it isn't time for that yet.
+	Repeat Cause
+	Paused bool
 }
 
 // Decision is what to do about a Situation.
@@ -188,6 +202,9 @@ type Decision struct {
 	NoPrices bool
 	// Stop is why the wake that runs is stopped, BlockNone when it goes on.
 	Stop Block
+	// Repeat says that Wake is the last wake tried again, and GiveUp that the last one
+	// isn't tried again any more.
+	Repeat, GiveUp bool
 }
 
 // Decide returns what a situation calls for:
@@ -203,6 +220,10 @@ type Decision struct {
 //     else for the owner's feedback, else for events, within the day's cap. Events over
 //     the cap are held. A scheduled wake waits for the day's prices, up to a limit, and
 //     events still wake the agent meanwhile.
+//   - A wake that reached no agent (Unheard) is tried again, and what happens in the pause
+//     before that waits for it: but for a scheduled wake that falls due, which takes its
+//     place. It is given up once anything known is in the way, also a kill or a breach that
+//     is over by now, so that clearing it starts no agent.
 func Decide(s *Situation) (Decision, error) {
 	if err := CheckCap(s.Cap); err != nil {
 		return Decision{}, fmt.Errorf("deciding on a wake: %w", err)
@@ -222,9 +243,23 @@ func Decide(s *Situation) (Decision, error) {
 
 // wake returns what an agent that may be woken, and doesn't run, is woken for.
 func (s *Situation) wake() Decision {
-	if !s.Due.IsZero() && (s.Prices == Yes || s.WaitedEnough) {
+	switch {
+	case !s.Due.IsZero() && (s.Prices == Yes || s.WaitedEnough):
 		return Decision{Wake: CauseSchedule, PassDue: true, NoPrices: s.Prices != Yes}
+	case s.Repeat == "":
+		return s.next()
+	case slices.ContainsFunc(s.Waiting, func(k EventKind) bool { return !k.Wakes() }), s.Repeat.Capped() && s.EventWakes >= s.Cap:
+		d := s.next()
+		d.GiveUp = true
+		return d
+	case s.Paused:
+		return Decision{}
 	}
+	return Decision{Wake: s.Repeat, Repeat: true}
+}
+
+// next returns what the waiting events call for.
+func (s *Situation) next() Decision {
 	cause := causeOf(s.Waiting)
 	if cause.Capped() && s.EventWakes >= s.Cap {
 		cause = ""
@@ -234,7 +269,7 @@ func (s *Situation) wake() Decision {
 
 // blocked returns what the situation calls for while the block is known to be in the way.
 func (s *Situation) blocked(block Block) Decision {
-	d := Decision{Hold: len(s.Waiting) > 0, PassDue: block.SkipsAtOnce(), PassLate: !block.SkipsAtOnce()}
+	d := Decision{Hold: len(s.Waiting) > 0, PassDue: block.SkipsAtOnce(), PassLate: !block.SkipsAtOnce(), GiveUp: s.Repeat != ""}
 	if s.Running && block.StopsRunning() {
 		d.Stop = block
 	} else {

@@ -951,20 +951,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd904efbb147
-  - type: implements
-    from: SYM-m1-execution-brokertest-brokertest-broker-freeunits
-    to: REQ-execution-simulated-broker
-    created_at: 2026-12-22T23:19:18.750Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-becaa9c64273
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-brokertest-broker-freeunits
-    to: TEST-execution-brokertest
-    created_at: 2026-12-22T23:19:18.790Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6279d034542c
   - type: covered_by
     from: SYM-approval-sdk-go-gen-openfief-identity-v1-approval.pb-beginapprovalresponse-reset
     to: TEST-identity-approval-connectapi
@@ -1259,6 +1245,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef3c2ae94c7a
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-hold
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:58:59.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fec9a0ac708
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-hold
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:58:59.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fb3bb633ce0
   - type: covered_by
     from: SYM-gateway-execution-settlement-books-others
     to: TEST-execution-settlement
@@ -1294,20 +1294,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dcce8a07862e
-  - type: implements
-    from: SYM-orch-internal-orchestration-postgres-wakes-store-hold
-    to: REQ-orchestration-event-wakes
-    created_at: 2026-12-24T15:58:59.119Z
+  - type: specified_by
+    from: REQ-decision-d292-1-unaccounted-order-kept-and-suspends
+    to: SCEN-execution-unaccounted-order-suspends
+    created_at: 2026-12-24T19:55:20.825Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-5fec9a0ac708
-  - type: covered_by
-    from: SYM-orch-internal-orchestration-postgres-wakes-store-hold
-    to: TEST-core-wakes
-    created_at: 2026-12-24T15:58:59.138Z
+    id: rel-6b1d82726133
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-askmode
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:53:54.140Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-1fb3bb633ce0
+    id: rel-f51c817dc066
   - type: executable_for
     from: SYM-m1-demo-prices-test-testpricesgolden
     to: TEST-demo-prices
@@ -1322,3 +1322,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fdd70c365ef
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeattention-unwoken-test-testnobodyistoldofatrythatwasgivenup
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T07:31:53.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-240c3d0edff4
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-testbrokerrefusesclosesitcantuse
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:08:49.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b9e6a9be80f
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-book-test-tookorrefused
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T01:15:48.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be2ac2a03c5a

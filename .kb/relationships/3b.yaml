@@ -1441,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f99922bf7532
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-waiting
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T01:07:29.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04c140de93ab

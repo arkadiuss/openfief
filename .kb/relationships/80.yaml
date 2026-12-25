@@ -1189,6 +1189,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d112875a4be
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-forget
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:12:56.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7da9696c04ed
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-forget
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-25T01:12:56.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c41be270aa35
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-due
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:09:48.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a901ca85ba61
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-due
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:09:48.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2123e56cff2
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-due
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:09:48.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-632e62887187
   - type: verified_by
     from: SCEN-execution-settled-by-hand-is-named
     to: TEST-core-gateway-settling
@@ -1267,16 +1302,16 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-96083b336e1b
   - type: implements
-    from: SYM-orch-internal-orchestration-jobs-jobs-forget
-    to: REQ-orchestration-keeping
-    created_at: 2026-12-25T01:12:56.570Z
+    from: SYM-gateway-execution-app-byhand-budgetledger-namebyhand
+    to: REQ-decision-d292-4-re-approval-names-the-settled-orders
+    created_at: 2026-12-24T19:56:50.058Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-7da9696c04ed
-  - type: covered_by
-    from: SYM-orch-internal-orchestration-jobs-jobs-forget
-    to: TEST-orchestration-jobs
-    created_at: 2026-12-25T01:12:56.650Z
+    id: rel-e01d4b6ab2fe
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-refusedchange-want
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:55.859Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-c41be270aa35
+    id: rel-4f8d56f7f699

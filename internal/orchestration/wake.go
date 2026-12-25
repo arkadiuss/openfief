@@ -51,9 +51,10 @@ func BlamesEvents(state WakeState, failure Failure) bool {
 }
 
 // Reached says whether a wake that ended so did what a wake is for: it reached the agent, or
-// something known was in its way. Else nobody knows why the agent slept, and the owner has to.
-func Reached(state WakeState, failure Failure, block Block) bool {
-	return state.Ended() && failure != FailureNotStarted && failure != FailureCoreLost && block != BlockUnknown
+// something known was in its way. Else (Unheard) nobody knows why the agent slept, and the
+// owner has to.
+func Reached(state WakeState, failure Failure, block Block, awake bool) bool {
+	return state.Ended() && !Unheard(state, failure, block, awake)
 }
 
 // ErrWakeTransition reports a step a wake can't take from its state.
@@ -84,8 +85,9 @@ type Limits struct {
 	Start time.Duration
 	// Run is how long an agent may work in one wake.
 	Run time.Duration
-	// Stop is how long stopping it may take. A wake still running that long after its
-	// time is one whose core crashed, and any other replica ends it.
+	// Stop is how long stopping it may take. A wake still running after both, and a minute
+	// for its core to store how it ended, is one whose core crashed, and any other
+	// replica ends it.
 	Stop time.Duration
 	// Prices is how long after the close a scheduled wake waits at most for the day's
 	// prices. Then the agent wakes without them, and is told so.
@@ -127,14 +129,19 @@ func (l Limits) Check() error {
 }
 
 // Late is how long after it was due a scheduled wake may still end by itself: it waits for the
-// prices, then for its place, and runs its time. One that hasn't by then is late.
-func (l Limits) Late() time.Duration { return l.Prices + l.Start + l.Run + l.Stop }
+// prices, then for its place, and runs its time, and its end is stored. One that hasn't by then
+// is late.
+func (l Limits) Late() time.Duration { return l.Prices + l.Start + l.Run + l.Stop + storing }
+
+// storing is what a core gets beside Run and Stop to store that a wake started and ended, so
+// that one that stops an agent slowly isn't taken for crashed.
+const storing = time.Minute
 
 // Overdue returns when a wake that got to the state at `at` is overdue: one that
 // should have started, or that should have ended.
 func (l Limits) Overdue(state WakeState, at time.Time) time.Time {
 	if state == WakeRunning {
-		return at.Add(l.Run + l.Stop)
+		return at.Add(l.Run + l.Stop + storing)
 	}
 	return at.Add(l.Start)
 }

@@ -1476,6 +1476,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce426da50814
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-timeout
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:00.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef40ffdadd06
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-timeout
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:01.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3223539d731
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-timeout
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:01.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e6e3ae78cef
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-at
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:08:17.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6accf428f06a
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-newwakesfixture
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:15:24.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-015c062558bb
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:11:03.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bccec55e9482
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:11:03.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0698546baeec
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:11:03.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4d52b988595
   - type: covered_by
     from: SYM-gateway-execution-account-leeway
     to: TEST-execution-compare-account
@@ -1539,38 +1595,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ed81a2877793
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-check
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:44:37.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac79e31793e1
   - type: implements
-    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-timeout
-    to: REQ-orchestration-one-wake
-    created_at: 2026-12-24T16:03:00.984Z
+    from: SYM-approval-views-app-answer-approvals-content-check
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:44:37.729Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-ef40ffdadd06
-  - type: covered_by
-    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-timeout
-    to: TEST-orchestration-jobs
-    created_at: 2026-12-24T16:03:01.008Z
+    id: rel-a22a5444ed09
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-check
+    to: REQ-fiefs-plain-ids
+    created_at: 2026-12-24T17:09:11.407Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-d3223539d731
-  - type: covered_by
-    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-timeout
-    to: TEST-core-wakes
-    created_at: 2026-12-24T16:03:01.035Z
+    id: rel-1124df51c6e1
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: REQ-execution-simulated-broker-cash
+    created_at: 2026-12-25T01:12:30.489Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-3e6e3ae78cef
-  - type: executable_for
-    from: SYM-orch-internal-orchestration-schedule-test-at
-    to: TEST-orchestration-schedule
-    created_at: 2026-12-24T16:08:17.174Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6accf428f06a
-  - type: executable_for
-    from: SYM-orch-cmd-core-wakes-test-newwakesfixture
-    to: TEST-core-wakes
-    created_at: 2026-12-24T16:15:24.965Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-015c062558bb
+    id: rel-aea3cacffa02
