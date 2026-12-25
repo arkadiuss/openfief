@@ -531,30 +531,36 @@ const (
 	// The owner approved a request with the passkey named, and it was not taken,
 	// because a rule could not be checked. The request stays open.
 	AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN AuditAction = 76
+	// A grant of the theses, the reviews and the owner's feedback of the fiefs in
+	// an account, a sleeve or the household was given; the entry names its holder,
+	// then its target.
+	AuditAction_AUDIT_ACTION_THESIS_GRANT_CREATED AuditAction = 77
+	// Such a grant ended; the entry names its holder, then its target.
+	AuditAction_AUDIT_ACTION_THESIS_GRANT_REVOKED AuditAction = 78
 	// An agent sent an intent and the rules decided on it (D-242, D-250): ok when
 	// they allowed it, refused with the rule that denied it. This and the other
 	// trading actions name their records by ID, never an amount.
-	AuditAction_AUDIT_ACTION_INTENT_SUBMITTED AuditAction = 77
+	AuditAction_AUDIT_ACTION_INTENT_SUBMITTED AuditAction = 79
 	// An intent came to another state, which the entry names.
-	AuditAction_AUDIT_ACTION_INTENT_CHANGED AuditAction = 78
+	AuditAction_AUDIT_ACTION_INTENT_CHANGED AuditAction = 80
 	// An intent's order was sent or came to another state, which the entry names.
-	AuditAction_AUDIT_ACTION_ORDER_CHANGED AuditAction = 79
+	AuditAction_AUDIT_ACTION_ORDER_CHANGED AuditAction = 81
 	// A fill booked to the fief of its order.
-	AuditAction_AUDIT_ACTION_FILL_BOOKED AuditAction = 80
+	AuditAction_AUDIT_ACTION_FILL_BOOKED AuditAction = 82
 	// A fill its fief can't take, kept aside for the cause the entry names.
-	AuditAction_AUDIT_ACTION_FILL_KEPT AuditAction = 81
+	AuditAction_AUDIT_ACTION_FILL_KEPT AuditAction = 83
 	// A fill of an order the core didn't send, booked outside any fief.
-	AuditAction_AUDIT_ACTION_DIRECT_TRADE_BOOKED AuditAction = 82
+	AuditAction_AUDIT_ACTION_DIRECT_TRADE_BOOKED AuditAction = 84
 	// A fief's lifecycle, lease, mode or settings changed, as the entry names.
-	AuditAction_AUDIT_ACTION_FIEF_CHANGED AuditAction = 83
+	AuditAction_AUDIT_ACTION_FIEF_CHANGED AuditAction = 85
 	// A kill began to stand; the entry names its number and its scope.
-	AuditAction_AUDIT_ACTION_KILL_RECORDED AuditAction = 84
+	AuditAction_AUDIT_ACTION_KILL_RECORDED AuditAction = 86
 	// The owner cleared a kill, with the approval the entry names.
-	AuditAction_AUDIT_ACTION_KILL_CLEARED AuditAction = 85
+	AuditAction_AUDIT_ACTION_KILL_CLEARED AuditAction = 87
 	// A confirmed difference between the ledger and the broker.
-	AuditAction_AUDIT_ACTION_BROKER_DIFFERENCE AuditAction = 86
+	AuditAction_AUDIT_ACTION_BROKER_DIFFERENCE AuditAction = 88
 	// A report of the broker's that couldn't be booked.
-	AuditAction_AUDIT_ACTION_BROKER_REPORT_KEPT AuditAction = 87
+	AuditAction_AUDIT_ACTION_BROKER_REPORT_KEPT AuditAction = 89
 )
 
 // Enum value maps for AuditAction.
@@ -624,17 +630,19 @@ var (
 		74: "AUDIT_ACTION_APPROVAL_WITHDRAWN",
 		75: "AUDIT_ACTION_APPROVAL_REFUSED",
 		76: "AUDIT_ACTION_APPROVAL_NOT_TAKEN",
-		77: "AUDIT_ACTION_INTENT_SUBMITTED",
-		78: "AUDIT_ACTION_INTENT_CHANGED",
-		79: "AUDIT_ACTION_ORDER_CHANGED",
-		80: "AUDIT_ACTION_FILL_BOOKED",
-		81: "AUDIT_ACTION_FILL_KEPT",
-		82: "AUDIT_ACTION_DIRECT_TRADE_BOOKED",
-		83: "AUDIT_ACTION_FIEF_CHANGED",
-		84: "AUDIT_ACTION_KILL_RECORDED",
-		85: "AUDIT_ACTION_KILL_CLEARED",
-		86: "AUDIT_ACTION_BROKER_DIFFERENCE",
-		87: "AUDIT_ACTION_BROKER_REPORT_KEPT",
+		77: "AUDIT_ACTION_THESIS_GRANT_CREATED",
+		78: "AUDIT_ACTION_THESIS_GRANT_REVOKED",
+		79: "AUDIT_ACTION_INTENT_SUBMITTED",
+		80: "AUDIT_ACTION_INTENT_CHANGED",
+		81: "AUDIT_ACTION_ORDER_CHANGED",
+		82: "AUDIT_ACTION_FILL_BOOKED",
+		83: "AUDIT_ACTION_FILL_KEPT",
+		84: "AUDIT_ACTION_DIRECT_TRADE_BOOKED",
+		85: "AUDIT_ACTION_FIEF_CHANGED",
+		86: "AUDIT_ACTION_KILL_RECORDED",
+		87: "AUDIT_ACTION_KILL_CLEARED",
+		88: "AUDIT_ACTION_BROKER_DIFFERENCE",
+		89: "AUDIT_ACTION_BROKER_REPORT_KEPT",
 	}
 	AuditAction_value = map[string]int32{
 		"AUDIT_ACTION_UNSPECIFIED":                   0,
@@ -701,17 +709,19 @@ var (
 		"AUDIT_ACTION_APPROVAL_WITHDRAWN":            74,
 		"AUDIT_ACTION_APPROVAL_REFUSED":              75,
 		"AUDIT_ACTION_APPROVAL_NOT_TAKEN":            76,
-		"AUDIT_ACTION_INTENT_SUBMITTED":              77,
-		"AUDIT_ACTION_INTENT_CHANGED":                78,
-		"AUDIT_ACTION_ORDER_CHANGED":                 79,
-		"AUDIT_ACTION_FILL_BOOKED":                   80,
-		"AUDIT_ACTION_FILL_KEPT":                     81,
-		"AUDIT_ACTION_DIRECT_TRADE_BOOKED":           82,
-		"AUDIT_ACTION_FIEF_CHANGED":                  83,
-		"AUDIT_ACTION_KILL_RECORDED":                 84,
-		"AUDIT_ACTION_KILL_CLEARED":                  85,
-		"AUDIT_ACTION_BROKER_DIFFERENCE":             86,
-		"AUDIT_ACTION_BROKER_REPORT_KEPT":            87,
+		"AUDIT_ACTION_THESIS_GRANT_CREATED":          77,
+		"AUDIT_ACTION_THESIS_GRANT_REVOKED":          78,
+		"AUDIT_ACTION_INTENT_SUBMITTED":              79,
+		"AUDIT_ACTION_INTENT_CHANGED":                80,
+		"AUDIT_ACTION_ORDER_CHANGED":                 81,
+		"AUDIT_ACTION_FILL_BOOKED":                   82,
+		"AUDIT_ACTION_FILL_KEPT":                     83,
+		"AUDIT_ACTION_DIRECT_TRADE_BOOKED":           84,
+		"AUDIT_ACTION_FIEF_CHANGED":                  85,
+		"AUDIT_ACTION_KILL_RECORDED":                 86,
+		"AUDIT_ACTION_KILL_CLEARED":                  87,
+		"AUDIT_ACTION_BROKER_DIFFERENCE":             88,
+		"AUDIT_ACTION_BROKER_REPORT_KEPT":            89,
 	}
 )
 
@@ -7002,7 +7012,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b\x12\x1a\n" +
 	"\x16AUDIT_ACTOR_KIND_AGENT\x10\t\x12\x1b\n" +
 	"\x17AUDIT_ACTOR_KIND_BROKER\x10\n" +
-	"*\xe7\x14\n" +
+	"*\xb5\x15\n" +
 	"\vAuditAction\x12\x1c\n" +
 	"\x18AUDIT_ACTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14AUDIT_ACTION_SIGN_IN\x10\x01\x12\x19\n" +
@@ -7068,18 +7078,20 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	" AUDIT_ACTION_APPROVAL_SUPERSEDED\x10I\x12#\n" +
 	"\x1fAUDIT_ACTION_APPROVAL_WITHDRAWN\x10J\x12!\n" +
 	"\x1dAUDIT_ACTION_APPROVAL_REFUSED\x10K\x12#\n" +
-	"\x1fAUDIT_ACTION_APPROVAL_NOT_TAKEN\x10L\x12!\n" +
-	"\x1dAUDIT_ACTION_INTENT_SUBMITTED\x10M\x12\x1f\n" +
-	"\x1bAUDIT_ACTION_INTENT_CHANGED\x10N\x12\x1e\n" +
-	"\x1aAUDIT_ACTION_ORDER_CHANGED\x10O\x12\x1c\n" +
-	"\x18AUDIT_ACTION_FILL_BOOKED\x10P\x12\x1a\n" +
-	"\x16AUDIT_ACTION_FILL_KEPT\x10Q\x12$\n" +
-	" AUDIT_ACTION_DIRECT_TRADE_BOOKED\x10R\x12\x1d\n" +
-	"\x19AUDIT_ACTION_FIEF_CHANGED\x10S\x12\x1e\n" +
-	"\x1aAUDIT_ACTION_KILL_RECORDED\x10T\x12\x1d\n" +
-	"\x19AUDIT_ACTION_KILL_CLEARED\x10U\x12\"\n" +
-	"\x1eAUDIT_ACTION_BROKER_DIFFERENCE\x10V\x12#\n" +
-	"\x1fAUDIT_ACTION_BROKER_REPORT_KEPT\x10W*\x90\x01\n" +
+	"\x1fAUDIT_ACTION_APPROVAL_NOT_TAKEN\x10L\x12%\n" +
+	"!AUDIT_ACTION_THESIS_GRANT_CREATED\x10M\x12%\n" +
+	"!AUDIT_ACTION_THESIS_GRANT_REVOKED\x10N\x12!\n" +
+	"\x1dAUDIT_ACTION_INTENT_SUBMITTED\x10O\x12\x1f\n" +
+	"\x1bAUDIT_ACTION_INTENT_CHANGED\x10P\x12\x1e\n" +
+	"\x1aAUDIT_ACTION_ORDER_CHANGED\x10Q\x12\x1c\n" +
+	"\x18AUDIT_ACTION_FILL_BOOKED\x10R\x12\x1a\n" +
+	"\x16AUDIT_ACTION_FILL_KEPT\x10S\x12$\n" +
+	" AUDIT_ACTION_DIRECT_TRADE_BOOKED\x10T\x12\x1d\n" +
+	"\x19AUDIT_ACTION_FIEF_CHANGED\x10U\x12\x1e\n" +
+	"\x1aAUDIT_ACTION_KILL_RECORDED\x10V\x12\x1d\n" +
+	"\x19AUDIT_ACTION_KILL_CLEARED\x10W\x12\"\n" +
+	"\x1eAUDIT_ACTION_BROKER_DIFFERENCE\x10X\x12#\n" +
+	"\x1fAUDIT_ACTION_BROKER_REPORT_KEPT\x10Y*\x90\x01\n" +
 	"\fAuditOutcome\x12\x1d\n" +
 	"\x19AUDIT_OUTCOME_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +

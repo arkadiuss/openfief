@@ -58,7 +58,8 @@ func TestPlanner(t *testing.T) {
 		{
 			name: "a price: accounts that held the instrument, from its date",
 			plan: func() ([]valuation.Revaluation, error) {
-				return p.ForInstrument(t.Context(), etf, date(t, "2026-03-04"))
+				holders, err := p.Holders(t.Context(), map[string]bool{etf: true, "XX0000000001/NONE": true})
+				return valuation.ForPrices([]valuation.Price{usdPrice(t, "2026-03-04", "1")}, holders), err
 			},
 			want: revals(t, "acc-1", "2026-03-04"),
 		},
@@ -276,6 +277,10 @@ func TestRecordRejectsInvalidInputs(t *testing.T) {
 		}},
 		{name: "bond terms without a series", record: func(r *app.InputRecorder) error {
 			return r.RecordBondTerms(t.Context(), bond, &pl.Terms{}, "bonds")
+		}},
+		{name: "a negative volume", record: func(r *app.InputRecorder) error {
+			volume := kernel.NewQuantity(dec(t, "-1"))
+			return r.RecordPrices(t.Context(), []valuation.Price{{Instrument: "SYNTH", Date: date(t, "2026-03-02"), Close: money(t, "1", "PLN"), Volume: &volume, Source: "vendor"}})
 		}},
 		{name: "bond terms without a source", record: func(r *app.InputRecorder) error {
 			return r.RecordBondTerms(t.Context(), bond, &pl.Terms{Series: series, EarlyRedemptionFee: money(t, "2", "PLN")}, "")

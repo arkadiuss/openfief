@@ -56,6 +56,9 @@ var (
 	// because the ledger wasn't compared with the broker lately (D-248). Nothing
 	// is stored, and it may be sent again.
 	ErrUnavailable = errors.New("the intent can't be checked now")
+	// ErrRateLimited reports an intent that wasn't taken because its agent sent as many as
+	// its rules allow, and an earlier one was rejected for that already (Attempts).
+	ErrRateLimited = errors.New("the agent sent as many intents as its rules allow")
 	// ErrExpired reports an intent past its own expiry, which is neither approved nor
 	// routed any more. It holds its reservation until BudgetLedger.Expire.
 	ErrExpired = errors.New("the intent has expired")
@@ -65,7 +68,7 @@ var (
 type Placed struct {
 	Intent execution.Intent
 	Order  *execution.Order
-	// ExpiresAt is the intent's own expiry, zero for one sent without.
+	// ExpiresAt is the intent's own expiry (NewIntent), zero for none.
 	ExpiresAt time.Time
 	// Approval is the owner's approval that the routing decision was made on, empty
 	// without one.
@@ -75,7 +78,8 @@ type Placed struct {
 // NewIntent is an intent to store for the first time.
 type NewIntent struct {
 	Intent execution.Intent
-	// ExpiresAt is its own expiry, zero for none, and MaxFee the fee its agent expects,
+	// ExpiresAt is its own expiry, or its rule set's when that is earlier, and zero for
+	// none, and MaxFee the fee its agent expects,
 	// zero for the owner's own.
 	ExpiresAt time.Time
 	MaxFee    kernel.Money
@@ -146,10 +150,59 @@ type UnbookedFill struct {
 	Fill  execution.Fill
 }
 
+// Attempt is one time an agent sends an intent to a fief whose rules let it send Most in
+// Window.
+type Attempt struct {
+	Fief   fiefs.ID
+	Intent execution.IntentID
+	At     time.Time
+	Most   int
+	Window time.Duration
+}
+
+// Attempted is an attempt that was recorded.
+type Attempted struct {
+	Number int64
+	// Over says that the window had as many as the agent may send already.
+	Over bool
+	// Before are the times the agent sent an intent in the window before it, the latest ones
+	// and at most one more than it may send.
+	Before []time.Time
+}
+
+// OverTries is how many attempts over the limit one window holds at the most. One is
+// enough for the owner to be told. The others are those sent before it was rejected.
+const OverTries = 10
+
+// Attempts keeps the times agents sent an intent, which the rate limit counts.
+type Attempts interface {
+	// Attempt records a, which stays whatever comes of it for fiefs.MaxRateWindow, and
+	// returns it with those before it. A fief's attempts are recorded one after another, so
+	// each sees every one before it.
+	//
+	// Once the window has Most of them it is the door that a flood ends at: it records
+	// nothing and costs neither the fief's lock nor a row. It fails with
+	//
+	//   - ErrIntentExists when an intent has the ID,
+	//   - ErrRateLimited when an intent was rejected for the limit in the window, or OverTries
+	//     attempts over the limit are there,
+	//   - ErrUnavailable in place of that when the ID was sent before and no intent has it:
+	//     that attempt may still become one.
+	//
+	// So the window's first intent over the limit is one like any other, with its decision
+	// and its event.
+	Attempt(ctx context.Context, a *Attempt) (Attempted, error)
+	// GiveBack takes back an attempt over the limit that no intent came of, so that it doesn't
+	// keep out the one the owner is to be told of. It does nothing for any other.
+	GiveBack(ctx context.Context, number int64) error
+}
+
 // Store keeps the intents, their policy decisions, orders and fills. Its
 // methods join the transaction ctx carries (Fiefs.InTx). A fief's intents
 // change only while the fief is locked, or with its version.
 type Store interface {
+	Attempts
+
 	Listings
 	OwnersWords
 
@@ -164,9 +217,6 @@ type Store interface {
 	// Open returns every intent of the fief that holds a reservation: reserved,
 	// awaiting the owner, or routed with an order not yet settled.
 	Open(ctx context.Context, fief fiefs.ID) ([]Placed, error)
-	// SubmittedSince returns the intents the fief's agent submitted since from,
-	// whatever became of them.
-	SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]execution.Submission, error)
 	// Save stores where an intent and its order are now, the intent's routing
 	// decision with its approval, and the order's new fills and confirmations. It
 	// fails with fiefsapp.ErrFillElsewhere for a fill whose execution ID is booked to
@@ -290,6 +340,8 @@ type Policy struct {
 type Market struct {
 	Quote    *fiefs.Quote
 	Turnover *execution.Turnover
+	// Source is the connector instance the quote is from, empty with no quote.
+	Source string
 }
 
 // Sources tells what an intent is checked against. Every method but PolicyVersion

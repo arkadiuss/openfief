@@ -9,6 +9,12 @@ import (
 // (D-196, ingest.SyncStatus.KeepsFailing). Subject: the instance.
 const KindSyncFailing Kind = "connector-sync-failing"
 
+// KindPricesMissing is one reason why a market-data connector instance got no
+// new prices of some instruments and indices in the last day (D-130, D-196,
+// ingest.SyncStatus.MissingPrices). Subject: the instance and the reason, such
+// as "eodhd/quota-used-up".
+const KindPricesMissing Kind = "prices-missing"
+
 // Kinds other contexts raise through their own ports, named here so the
 // read API can group and scope their items; a test checks them against
 // the raising contexts' constants.
@@ -49,14 +55,15 @@ type Group int
 const (
 	// GroupDataComingIn: tickers to confirm, unmapped broker accounts, an audit
 	// log that is behind,
-	// failing syncs, import problems and market data that stopped or was
-	// dropped.
+	// failing syncs, import problems, market data that is missing, stopped or
+	// was dropped, and late comparisons with the broker.
 	GroupDataComingIn Group = iota + 1
-	// GroupNumbersToCheck: balance mismatches and price differences.
+	// GroupNumbersToCheck: balance mismatches, price differences and differences with the
+	// broker.
 	GroupNumbersToCheck
 	// GroupDecisions: transfers to confirm, missing settings, instruments to
-	// classify, assumed bond fees to confirm, new passkeys, and any kind the
-	// core doesn't know.
+	// classify, assumed bond fees to confirm, new passkeys, what else agent trading needs
+	// the owner for, and any kind the core doesn't know.
 	GroupDecisions
 )
 
@@ -78,10 +85,11 @@ func (g Group) String() string {
 // core doesn't know is a decision: the owner decides what it means.
 func GroupOf(k Kind) Group {
 	switch k {
-	case KindTickerUnconfirmed, KindBrokerAccountUnmapped, KindSyncFailing, KindImportProblems,
-		kindUndeclared, kindUndeclaredCrossChecks, kindMarketDataGap, KindAuditLogBehind:
+	case KindTickerUnconfirmed, KindBrokerAccountUnmapped, KindSyncFailing, KindPricesMissing, KindImportProblems,
+		kindUndeclared, kindUndeclaredCrossChecks, kindMarketDataGap, KindAuditLogBehind,
+		KindComparisonLate:
 		return GroupDataComingIn
-	case KindAssertionFlagged, KindCashCheckpointMismatch, KindPriceCheckFlagged:
+	case KindAssertionFlagged, KindCashCheckpointMismatch, KindPriceCheckFlagged, KindBrokerDifference, KindBrokerDifferenceLeft:
 		return GroupNumbersToCheck
 	case KindTransferBroken, KindTransferSuggested, KindSettingMissing, KindInstrumentUnclassified, KindBondFeeAssumed,
 		KindBondSeriesIncomplete, kindModelRouteBroken, kindModelTargetProposal, kindMaintainerFailing, KindViewPluginUngranted,
@@ -111,12 +119,14 @@ type Scope struct {
 //     bond-fee-assumed and bond-series-incomplete "<ISIN>": the instrument;
 //   - market-data-gap "<account>/<kind>/<key>": the account, and the
 //     instrument of a prices series;
-//   - broker-account-unmapped and ticker-unconfirmed "<instance>/...",
-//     connector-sync-failing, bond-terms-or-index-levels-undeclared and
+//   - broker-account-unmapped, ticker-unconfirmed and prices-missing
+//     "<instance>/...", connector-sync-failing, bond-terms-or-index-levels-undeclared and
 //     cross-check-prices-undeclared "<instance>": the instance;
 //   - import-problems: the instance its detail names;
 //   - setting-missing "earlier-payments/<account>", an IKE's missing
 //     earlier payments (D-149): the account;
+//   - what agent trading needs the owner for (TradingKinds) "<account>" or
+//     "<account>/...": the account, but for a kill, which is of no account;
 //   - any other setting-missing, transfer-broken and transfer-suggested (a
 //     pair of transaction keys), model-route-broken (a role, a provider
 //     instance and a model, tied to no account), view-plugin-ungranted (a
@@ -131,7 +141,7 @@ func ScopeOf(it *Item) Scope {
 		return accountScope(it.Kind, parts)
 	case KindPriceCheckFlagged, KindInstrumentUnclassified, KindBondFeeAssumed, KindBondSeriesIncomplete:
 		return Scope{Instrument: parts[0]}
-	case KindBrokerAccountUnmapped, KindTickerUnconfirmed, KindSyncFailing, kindUndeclared, kindUndeclaredCrossChecks:
+	case KindBrokerAccountUnmapped, KindTickerUnconfirmed, KindSyncFailing, KindPricesMissing, kindUndeclared, kindUndeclaredCrossChecks:
 		return Scope{Instance: parts[0]}
 	case KindImportProblems:
 		if instance, _, found := strings.Cut(it.Current().Detail, ": "); found {
@@ -145,7 +155,7 @@ func ScopeOf(it *Item) Scope {
 	case KindTransferBroken, KindTransferSuggested, kindModelRouteBroken, kindModelTargetProposal, kindMaintainerFailing, KindViewPluginUngranted,
 		KindAuditLogBehind, KindPasskeyAdded:
 	}
-	return Scope{}
+	return Scope{Account: tradingAccount(it.Kind, it.Subject)}
 }
 
 // earlierPaymentsSetting starts the subject of an IKE's missing earlier

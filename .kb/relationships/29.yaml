@@ -1455,6 +1455,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0d6577426bf
+  - type: implements
+    from: SYM-m1-views-app-fiefview-fiefview-views
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T20:30:30.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f4173c02df5
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:30:30.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-877d96d9c7a3
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:30:30.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c727bd122c97
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-fiefs-test-testpolicyknowsnoagent
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:56:58.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3fbd4b50853
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-fieftuples
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:58:20.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1012304b40c4
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-fieftuples
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:58:20.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fc413fe9496
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-runworker-work
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:22.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0b1ffe42f44
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-runworker-work
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:22.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22f6b4dcfc95
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-runworker-work
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:22.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac9053d1eb3a
   - type: covered_by
     from: SYM-gateway-execution-account-sent-maybefilled
     to: TEST-execution-compare-account
@@ -1490,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24673ecbfd03
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeattention-unwoken-test-testnewschedulemakesupfornowake
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T09:28:56.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77f59b197f04
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeattention-unwoken-test-testanunreadablefiefhidesnoother
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T09:30:09.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43e12383a0b2

@@ -170,21 +170,6 @@ func (s *Store) Fief(ctx context.Context, id execution.IntentID) (fiefs.ID, erro
 	return fiefs.ID(fief), nil
 }
 
-// SubmittedSince returns the intents the fief's agent submitted since from.
-func (s *Store) SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time) ([]execution.Submission, error) {
-	rows, err := s.db.Query(ctx, `
-		SELECT intent_id, submitted_at FROM execution.intent WHERE fief_id = $1 AND submitted_at >= $2 AND origin = 'agent' ORDER BY submitted_at`,
-		string(fief), from)
-	if err != nil {
-		return nil, fmt.Errorf("reading the fief's activity: %w", err)
-	}
-	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[execution.Submission])
-	if err != nil {
-		return nil, fmt.Errorf("reading the fief's activity: %w", err)
-	}
-	return out, nil
-}
-
 // Save stores where p's intent and order are now, the intent's routing decision
 // and the order's new fills and confirmations.
 func (s *Store) Save(ctx context.Context, p *app.Placed, at time.Time) error {
@@ -575,14 +560,20 @@ func (s *Store) Open(ctx context.Context, fief fiefs.ID) ([]app.Placed, error) {
 
 // OpenOrders reads names and states only, all of them text, so no other value of
 // a row can keep an order out. An order counts by its own state, whatever its
-// intent says, and an intent routed with no order yet as one on its way.
+// intent says, and an intent routed with no order yet as one on its way. A kill waits for
+// this, so both are found by an index of the open ones alone, however many others there are.
 func (s *Store) OpenOrders(ctx context.Context, fief fiefs.ID) (app.OpenOrders, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT i.intent_id, COALESCE(o.broker_order_id, ''), COALESCE(o.account_id, ''),
-			o.intent_id IS NULL OR (o.broker_order_id <> '' AND o.account_id <> ''), i.origin = $2
-		FROM execution.intent i LEFT JOIN execution.broker_order o USING (intent_id)
-		WHERE i.fief_id = $1 AND CASE WHEN o.intent_id IS NULL THEN i.state = 'routed' ELSE o.state IN ('working', 'partially_filled') END
-		ORDER BY i.submitted_at, i.intent_id`, string(fief), string(execution.OriginSellAll))
+		SELECT intent_id, broker_order_id, account_id, named, origin = $2 FROM (
+			SELECT i.intent_id, '' AS broker_order_id, '' AS account_id, true AS named, i.origin, i.submitted_at
+			FROM execution.intent i
+			WHERE i.fief_id = $1 AND i.state = 'routed' AND NOT EXISTS (SELECT FROM execution.broker_order o WHERE o.intent_id = i.intent_id)
+			UNION ALL
+			SELECT i.intent_id, o.broker_order_id, o.account_id, o.broker_order_id <> '' AND o.account_id <> '', i.origin, i.submitted_at
+			FROM execution.broker_order o JOIN execution.intent i USING (intent_id)
+			WHERE i.fief_id = $1 AND o.state IN ('working', 'partially_filled')
+		) AS open
+		ORDER BY submitted_at, intent_id`, string(fief), string(execution.OriginSellAll))
 	if err != nil {
 		return app.OpenOrders{}, fmt.Errorf("listing the open orders: %w", err)
 	}

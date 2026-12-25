@@ -1560,3 +1560,122 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c33c87c8aa67
+  - type: verified_by
+    from: SCEN-fiefs-rule-set-approved
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:47:18.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06e65e7e1561
+  - type: executable_for
+    from: SYM-m1-execution-simulatedvenue-test-testsimulatedsessionsageaprice
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:39:51.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4989eb3edbb7
+  - type: verified_by
+    from: SCEN-fiefs-rule-set-approved
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:49:44.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79aa9fc6ffc3
+  - type: implements
+    from: SYM-m1-fiefs-postgres-listing-store-list
+    to: REQ-views-fief-damaged-hides-none
+    created_at: 2026-12-24T20:28:04.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e358601f680f
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-listing-store-list
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:28:04.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ec02aa3c369
+  - type: covered_by
+    from: SYM-rights-internal-views-ui-afterlogin-iscontrol
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:08:42.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ca57a64e45d
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-iscontrol
+    to: REQ-ui-return-after-login
+    created_at: 2026-12-24T16:08:42.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fa6ee2d242d
+  - type: covered_by
+    from: SYM-rights-internal-identity-fief-fiefaction-needsthesisgrant
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:07:03.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8207dc15fb1b
+  - type: implements
+    from: SYM-rights-internal-identity-fief-fiefaction-needsthesisgrant
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:07:03.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9253ff6f51c
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-changed
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:58:24.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab6ece6a0e10
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-changed
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:58:24.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a77b03151848
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-dated
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:16:34.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f28319c6519
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-dated
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:16:35.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82a037e7f3b1
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-policyversionid
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-25T19:20:42.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02ba837e578c
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-policyversionid
+    to: TEST-core-trading-audit
+    created_at: 2026-12-25T19:20:42.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bc3acd00aa5
+  - type: implements
+    from: SYM-gateway-identity-audittrading-policyversionid
+    to: REQ-core-trading-audit-foreign-ids
+    created_at: 2026-12-25T19:20:43.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1bc3eb6b051
+  - type: implements
+    from: SYM-gateway-identity-audittrading-policyversionid
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-25T19:20:43.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2b3643570f9

@@ -24,7 +24,7 @@ func (f *ledgerFixture) approved(t *testing.T, id fiefs.ID, agent fiefsapp.Agent
 	f.proposeOf(t, id, agent, sleeve)
 	of := terms(fiefs.ModeApproveEach)
 	of.Gains, of.Ceiling = fiefs.GainsCompound, zloty(t, "6000")
-	noErr(t, "approving", f.fiefs.Approve(t.Context(), id, of))
+	noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), id, of, f.rules(t, func(*fiefs.RuleSpec) {})))
 }
 
 // wantVoided checks that the fief is proposed again for why, with its lease and
@@ -162,7 +162,9 @@ func TestVoidedFiefNeedsANewApproval(t *testing.T) {
 				noErr(t, "killing", err)
 				f.wantVoided(t, "fief-1", fiefs.VoidingKill)
 			}
-			approve := func() error { return f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeDraftOnly)) }
+			approve := func() error {
+				return f.fiefs.ApproveWithRules(t.Context(), "fief-1", terms(fiefs.ModeDraftOnly), f.rules(t, func(*fiefs.RuleSpec) {}))
+			}
 			if err := approve(); !errors.Is(err, fiefsapp.ErrKilled) {
 				t.Errorf("approving under the kill: %v, want ErrKilled", err)
 			}

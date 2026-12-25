@@ -52,7 +52,7 @@ func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fi
 	if err = l.notKilled(ctx, &was); err != nil {
 		return Approved{}, fmt.Errorf("approving the intent: %w", err)
 	}
-	book, err := l.rulebook(ctx, was.Intent.Fief, was.Intent.Instrument)
+	book, err := l.rulebookToRoute(ctx, &was.Intent)
 	if err != nil {
 		return Approved{}, fmt.Errorf("approving the intent: %w", err)
 	}
@@ -121,7 +121,7 @@ func (l *BudgetLedger) stateToRoute(ctx context.Context, book *rulebook, s *step
 	if err := l.stillHolds(ctx, book, s.was.Fief.ID, at); err != nil {
 		return nil, err
 	}
-	return l.state(ctx, book, s.was, at)
+	return book.state(s.was, at), nil
 }
 
 // approved does what came of the second check of p's intent.
@@ -157,7 +157,7 @@ func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcom
 	if err = l.notKilled(ctx, &was); err != nil {
 		return Outcome{}, fmt.Errorf("routing the intent: %w", err)
 	}
-	book, err := l.rulebook(ctx, was.Intent.Fief, was.Intent.Instrument)
+	book, err := l.rulebookToRoute(ctx, &was.Intent)
 	if err != nil {
 		return Outcome{}, fmt.Errorf("routing the intent: %w", err)
 	}

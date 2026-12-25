@@ -4,6 +4,7 @@ import (
 	"iter"
 	"time"
 
+	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/valuation"
 )
@@ -18,20 +19,8 @@ const (
 )
 
 // pricePath is one instrument's synthetic closes, in hundredths of its
-// currency, on business days.
+// currency, on the simulated venue's trading days.
 type pricePath map[kernel.Date]int64
-
-// isBusinessDay reports whether d is Monday to Friday. Holidays are
-// ignored: the demo's markets never close.
-func isBusinessDay(d kernel.Date) bool {
-	switch time.Date(d.Year(), d.Month(), d.Day(), 0, 0, 0, 0, time.UTC).Weekday() {
-	case time.Saturday, time.Sunday:
-		return false
-	case time.Monday, time.Tuesday, time.Wednesday, time.Thursday, time.Friday:
-		return true
-	}
-	return true
-}
 
 // firstTradingDay is the calendar date every price walk starts on. It never moves
 // with today, so a day's price depends on the seed and the day alone. It is the
@@ -56,7 +45,7 @@ func walk(in *Instrument, seed uint64) iter.Seq2[kernel.Date, int64] {
 	return func(yield func(kernel.Date, int64) bool) {
 		r, cents := newRNG(seed), in.startCents
 		for d := firstTradingDay(); ; d = d.AddDays(1) {
-			if !isBusinessDay(d) {
+			if !execution.SimulatedTradingDay(d) {
 				continue
 			}
 			if !yield(d, cents) {
@@ -99,7 +88,7 @@ func Prices(seed uint64, first, last kernel.Date) ([]valuation.Price, error) {
 	}
 	var out []valuation.Price
 	for i := range ins {
-		out = append(out, prices(&ins[i], cut(walkOf(seed, i, &ins[i]), first, last), first, last)...)
+		out = append(out, prices(seed, i, &ins[i], cut(walkOf(seed, i, &ins[i]), first, last), first, last)...)
 	}
 	return out, nil
 }
@@ -107,14 +96,33 @@ func Prices(seed uint64, first, last kernel.Date) ([]valuation.Price, error) {
 // cents returns an amount in hundredths as a decimal.
 func cents(n int64) kernel.Decimal { return kernel.NewDecimal(n, centsExp) }
 
-// prices returns path as end-of-day prices of in (D-21), in date order from
-// first to last.
-func prices(in *Instrument, path pricePath, first, last kernel.Date) []valuation.Price {
+// The units of an instrument a synthetic trading day sees traded, at least and
+// at most.
+const (
+	minVolume = 20_000
+	maxVolume = 200_000
+)
+
+// volumeOf returns the synthetic volume of the i-th instrument of the catalog on
+// day d (D-273). Like a close, it depends on the seed and the day alone, and it
+// is drawn apart from the closes, so it changes none of them.
+func volumeOf(seed uint64, i int, d kernel.Date) kernel.Quantity {
+	const dayShift = 32
+	day := uint64(firstTradingDay().DaysUntil(d)) << dayShift //nolint:gosec // no price is before the first trading day
+	r := newRNG(seed ^ streamVolume ^ uint64(i+1) ^ day)      //nolint:gosec // an index of the catalog
+	return kernel.NewQuantity(kernel.NewDecimal(r.between(minVolume, maxVolume), 0))
+}
+
+// prices returns path as end-of-day prices of in, the i-th instrument of the
+// catalog (D-21), each with its day's volume, in date order from first to last.
+func prices(seed uint64, i int, in *Instrument, path pricePath, first, last kernel.Date) []valuation.Price {
 	var out []valuation.Price
 	for d := first; !d.After(last); d = d.AddDays(1) {
 		if c, ok := path[d]; ok {
+			volume := volumeOf(seed, i, d)
 			out = append(out, valuation.Price{
-				Instrument: in.Instrument.String(), Date: d, Close: kernel.NewMoney(cents(c), in.Currency), Source: PriceSource,
+				Instrument: in.Instrument.String(), Date: d, Close: kernel.NewMoney(cents(c), in.Currency),
+				Volume: &volume, Source: PriceSource,
 			})
 		}
 	}

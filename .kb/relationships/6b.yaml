@@ -1603,12 +1603,40 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b424cbed1f12
   - type: executable_for
+    from: SYM-m1-execution-scope-test-testpolicyversionnamestherulesetandtherules
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:56:10.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d6dc834d8c3
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-testrulesetloosenedwherenothingcompares
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:01:35.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1a99bf9fad8
+  - type: executable_for
     from: SYM-gateway-cmd-core-budgetledger-misreported-test-testfillofanotherorderisnotthewithdrawnones
     to: TEST-core-budget-ledger
     created_at: 2026-12-24T14:47:18.373Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12c409897054
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-lostreports
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:39:00.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc31454d661b
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-lostreports
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:39:00.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccac6ca62dd7
   - type: covered_by
     from: SYM-approval-kernel-id-isalnum
     to: TEST-kernel-record-id
@@ -1644,3 +1672,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-257a934bb2f2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:08:56.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be3f0e814933
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:08:56.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82a11d0b11a1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:08:56.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40f1f3a5fcd6
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-needsowner-failing
+    to: REQ-orchestration-failing
+    created_at: 2026-12-24T21:18:25.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29d81b59c82c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-needsowner-failing
+    to: TEST-core-wakes-prices
+    created_at: 2026-12-24T21:18:25.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba018fb4726c
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-saymoredirect
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:17:17.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70f678764af7
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-saymoredirect
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:17:17.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24b388558534
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzenforced-test-testwrapperspassonthatgrantsareenforced
+    to: TEST-core-mcp
+    created_at: 2026-12-24T16:30:21.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eb8142b9c8d
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-withfiefs
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:07:52.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c10ddbeb826
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-withfiefs
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:07:52.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48862505e38e
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-testcontractwhoseeswhatofafief
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:12:01.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6774971f212e
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractareplacedschemaiswrittenagain
+    to: TEST-identity-schema-restored
+    created_at: 2026-12-25T02:56:55.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40d80687dcf8

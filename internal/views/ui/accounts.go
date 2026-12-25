@@ -18,12 +18,19 @@ import (
 // connectorCapability is the capability of a plugin that feeds accounts.
 const connectorCapability = "connector"
 
+// accountsTitle is the title of the accounts' page, and the name of its place in the
+// navigation.
+const accountsTitle = "Accounts"
+
 // accountsData is what the account forms show (D-72): the accounts with
 // the connector instances bound to each, the broker accounts the
 // instances reported, mapped and unmapped, the sleeves and connector
 // instances to pick from, the page the forms return to, and the core's
 // reason when it refused one.
 type accountsData struct {
+	// HasFiefs reports that the page links to the owner\'s fiefs: there is one, or
+	// the core could not say.
+	HasFiefs  bool
 	Owner     bool
 	Accounts  []accountEntry
 	Sleeves   []*viewsv1.Sleeve
@@ -154,11 +161,11 @@ func (s *server) renderAccounts(w http.ResponseWriter, r *http.Request, sess ses
 		return
 	}
 	if emptyForViewer(sess, len(data.Accounts)) {
-		s.nothingShared(w, r, sess, "Accounts")
+		s.nothingShared(w, r, sess, accountsTitle)
 		return
 	}
-	data.Error = message
-	s.show(w, r, status, "accounts", page{Title: "Accounts", Session: &sess, Data: data})
+	data.Error, data.HasFiefs = message, s.hasFiefs(r, sess)
+	s.show(w, r, status, "accounts", page{Title: accountsTitle, Session: &sess, Data: data})
 }
 
 // accountEntryDone sends the browser back where the form came from, or,

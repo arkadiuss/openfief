@@ -1,0 +1,476 @@
+package main
+
+import (
+	"errors"
+	"reflect"
+	"slices"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+	"github.com/arkadiuss/openfief/internal/valuation"
+	valuationapp "github.com/arkadiuss/openfief/internal/valuation/app"
+	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
+)
+
+// valuedFixture is the budget ledger's fixture with its fiefs valued by stored closes. It
+// is Monday 2 March 2026, and the drawdown limit of its fiefs is 20%.
+type valuedFixture struct {
+	*ledgerFixture
+
+	venue  *simulatedVenue
+	closes *valuationpg.Store
+	worth  *fiefsapp.Worth
+	checks *executionapp.Drawdowns
+}
+
+func newValuedFixture(t *testing.T) *valuedFixture {
+	t.Helper()
+	f := &valuedFixture{ledgerFixture: newLedgerFixture(t)}
+	f.venue = &simulatedVenue{trades: []ledger.Instrument{f.in}, loc: time.UTC}
+	f.restart(t)
+	return f
+}
+
+// restart makes every use case anew over the same database, as a core that starts does.
+func (f *valuedFixture) restart(t *testing.T) {
+	t.Helper()
+	store, err := joinedStore(f.pool)
+	noErr(t, "the prices' store", err)
+	closes, err := newStoredCloses(f.pool, f.venue)
+	noErr(t, "the closes", err)
+	f.closes, f.worth = store, fiefsapp.NewWorth(f.store, closes, time.UTC)
+	intents := executionpg.New(joined(f.pool))
+	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.worth, intents, f.outbox)
+	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, f.outbox)
+	f.checks = executionapp.NewDrawdowns(f.ledger, f.worth)
+}
+
+// closeOf stores the close of the fixture's instrument on day.
+func (f *valuedFixture) closeOf(t *testing.T, day, price string) {
+	t.Helper()
+	noErr(t, "storing a close", f.closes.SavePrices(t.Context(), []valuation.Price{
+		{Instrument: f.in.String(), Date: demoDate(t, day), Close: zloty(t, price), Source: "market-1"},
+	}, nil))
+}
+
+// on sets the clock to ten in the morning of day, UTC.
+func (f *valuedFixture) on(t *testing.T, day string) {
+	t.Helper()
+	at, err := time.Parse(time.DateTime, day+" 10:00:00")
+	noErr(t, "the time", err)
+	f.at = at
+}
+
+// check checks the fief fief-1 against its limit, and fails the test on an error.
+func (f *valuedFixture) check(t *testing.T) executionapp.Drawdown {
+	t.Helper()
+	got, err := f.checks.Check(t.Context(), "fief-1")
+	noErr(t, "checking the drawdown limit", err)
+	return got
+}
+
+// peak returns the fief's peak and value now.
+func (f *valuedFixture) peak(t *testing.T) fiefs.Valuation {
+	t.Helper()
+	r := f.get(t, "fief-1")
+	v, err := f.worth.Valuation(t.Context(), &r)
+	noErr(t, "valuing the fief", err)
+	return v
+}
+
+// wantPeak fails the test unless the fief's peak and value are these.
+func (f *valuedFixture) wantPeak(t *testing.T, peak, value string) {
+	t.Helper()
+	if v := f.peak(t); v.Peak.Amount().String() != peak || v.Value.Amount().String() != value {
+		t.Errorf("the fief's peak and value are %s and %s, want %s and %s", v.Peak, v.Value, peak, value)
+	}
+}
+
+// holding opens fief-1 with 5,000 PLN and has it buy 40 units at 100 PLN, for a fee of
+// 1 PLN, on Monday, whose close is 100 too. It has 999 PLN in cash then.
+func (f *valuedFixture) holding(t *testing.T) {
+	t.Helper()
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.closeOf(t, "2026-02-27", "100")
+	f.buy(t, "fief-1", "buy-1", 40)
+	f.closeOf(t, "2026-03-02", "100")
+}
+
+// TestAFiefIsSuspendedAtItsDrawdownLimit checks the limit at one PLN on either side of it:
+// 20% below 5,000 PLN. What is suspended releases the agent's intents, says so once in one
+// event and sells nothing (D-246).
+func TestAFiefIsSuspendedAtItsDrawdownLimit(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.holding(t)
+	f.on(t, "2026-03-04")
+	f.closeOf(t, "2026-03-03", "75.05")
+	if got, want := f.check(t), (executionapp.Drawdown{Outcome: executionapp.Outcome{Fief: fiefs.StateActive}}); !reflect.DeepEqual(got, want) {
+		t.Fatalf("worth 4,001 PLN the check found %+v, want %+v", got, want)
+	}
+	f.submit(t, "fief-1", "buy-2", execution.SideBuy, 1)
+	f.on(t, "2026-03-05")
+	f.closeOf(t, "2026-03-04", "75")
+	got := f.check(t)
+	want := executionapp.Drawdown{Outcome: executionapp.Outcome{Fief: fiefs.StateSuspended, Released: []execution.IntentID{"buy-2"}}, Reached: true}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("worth 3,999 PLN the check found %+v, want %+v", got, want)
+	}
+	r := f.get(t, "fief-1")
+	if r.Fief.Suspension != fiefs.SuspensionDrawdownLimit || !r.Fief.Budget.Units(f.in).Equal(quantity(40)) {
+		t.Errorf("the fief is suspended for %q with %v units, want the drawdown limit and all 40", r.Fief.Suspension, r.Fief.Budget.Units(f.in))
+	}
+	if again := f.check(t); again.Reached {
+		t.Error("a second check suspends the fief again")
+	}
+	told := slices.DeleteFunc(f.events(t, "fief-1"), func(kind string) bool { return kind != "fief.suspend" })
+	if len(told) != 1 {
+		t.Errorf("%d events say that the fief was suspended, want 1", len(told))
+	}
+}
+
+// TestThePeakIsKeptOverARestart checks that a close the fief has fallen from since still
+// counts once the core starts again, that no lower one lowers it, and that days nobody
+// looked at are looked at in their order, each with what the fief held then.
+func TestThePeakIsKeptOverARestart(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.holding(t)
+	f.on(t, "2026-03-06")
+	f.closeOf(t, "2026-03-03", "150")
+	f.closeOf(t, "2026-03-04", "130")
+	f.closeOf(t, "2026-03-05", "120")
+	if got := f.check(t); got.Reached || len(got.Missed) != 0 {
+		t.Fatalf("20%% above its fall the check found %+v, want an active fief", got)
+	}
+	f.restart(t)
+	f.wantPeak(t, "6999", "5799")
+	// A price delivered again changes no day that has its value.
+	f.closeOf(t, "2026-03-03", "100")
+	f.wantPeak(t, "6999", "5799")
+	f.on(t, "2026-03-07")
+	f.closeOf(t, "2026-03-06", "115")
+	if got := f.check(t); !got.Reached {
+		t.Errorf("20%% below its peak the check found %+v, want the fief suspended", got)
+	}
+}
+
+// TestManyCoresCheckAFiefAtOnce has many checks of the same fief run at once:
+// every day is valued once and the fief suspended by one of them.
+func TestManyCoresCheckAFiefAtOnce(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.holding(t)
+	f.on(t, "2026-03-06")
+	f.closeOf(t, "2026-03-03", "150")
+	f.closeOf(t, "2026-03-04", "140")
+	f.closeOf(t, "2026-03-05", "110")
+	// More than the pool has connections.
+	const cores = 2 * ledgerConns
+	reached := make([]bool, cores)
+	errs := make([]error, cores)
+	var wg sync.WaitGroup
+	for i := range cores {
+		wg.Go(func() {
+			got, err := f.checks.Check(t.Context(), "fief-1")
+			reached[i], errs[i] = got.Reached, err
+		})
+	}
+	wg.Wait()
+	noErr(t, "checking", errors.Join(errs...))
+	n := 0
+	for _, r := range reached {
+		if r {
+			n++
+		}
+	}
+	if days := one[int](t, f.ledgerFixture, "SELECT count(*) FROM fiefs.day_value"); n != 1 || days != 4 {
+		t.Errorf("%d checks suspended the fief and %d days have a value, want 1 and 4", n, days)
+	}
+	f.wantPeak(t, "6999", "5399")
+}
+
+// TestAnUnknownValueSuspendsNothing checks each way a fief's value isn't known: the check
+// says why, and neither suspends the fief nor moves its peak.
+func TestAnUnknownValueSuspendsNothing(t *testing.T) {
+	t.Parallel()
+	tests := map[string]struct {
+		// prepare leaves the fief on 2026-03-05 with a value nobody can tell.
+		prepare func(t *testing.T, f *valuedFixture)
+		want    fiefs.UnknownWhy
+	}{
+		"a disputed close": {func(t *testing.T, f *valuedFixture) {
+			t.Helper()
+			f.closeOf(t, "2026-03-03", "100")
+			f.closeOf(t, "2026-03-04", "10")
+			f.crossCheck(t, "2026-03-04", "100")
+		}, fiefs.UnknownPriceDisputed},
+		"a close in another currency": {func(t *testing.T, f *valuedFixture) {
+			t.Helper()
+			euro, err := kernel.ParseCurrency("EUR")
+			noErr(t, "the currency", err)
+			noErr(t, "storing a close", f.closes.SavePrices(t.Context(), []valuation.Price{
+				{Instrument: f.in.String(), Date: demoDate(t, "2026-03-04"), Close: kernel.NewMoney(kernel.NewDecimal(10, 0), euro), Source: "market-1"},
+			}, nil))
+		}, fiefs.UnknownOtherCurrency},
+		"no calendar": {func(t *testing.T, f *valuedFixture) {
+			t.Helper()
+			f.venue = &simulatedVenue{loc: time.UTC}
+			f.restart(t)
+		}, fiefs.UnknownNoCalendar},
+		"a close too old": {func(t *testing.T, f *valuedFixture) {
+			t.Helper()
+			f.on(t, "2026-03-11")
+		}, fiefs.UnknownPriceTooOld},
+		"no history": {func(t *testing.T, f *valuedFixture) {
+			t.Helper()
+			f.forgetBooks(t)
+		}, fiefs.UnknownNoHistory},
+	}
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newValuedFixture(t)
+			f.holding(t)
+			f.on(t, "2026-03-05")
+			tt.prepare(t, f)
+			got := f.check(t)
+			if got.Reached || got.Fief != fiefs.StateActive || got.Unknown == nil || got.Unknown.Why != tt.want {
+				t.Errorf("the check found %+v (%v), want an active fief whose value isn't known for %s", got, got.Unknown, tt.want)
+			}
+			r := f.get(t, "fief-1")
+			if v, err := f.fiefs.Valuation(t.Context(), &r); !errors.Is(err, fiefsapp.ErrFlowUnvalued) || !errors.Is(err, fiefs.ErrValueUnknown) {
+				t.Errorf("the value is %v, %v; want it refused", v, err)
+			}
+		})
+	}
+}
+
+// crossCheck stores another source's price of the fixture's instrument.
+func (f *valuedFixture) crossCheck(t *testing.T, day, price string) {
+	t.Helper()
+	noErr(t, "storing a cross-check price", f.closes.SaveCrossCheckPrices(t.Context(), []valuation.CrossCheckPrice{
+		{Instrument: f.in.String(), Date: demoDate(t, day), Close: zloty(t, price), Source: "broker-1"},
+	}))
+}
+
+// acknowledge has the owner acknowledge every flagged price check.
+func (f *valuedFixture) acknowledge(t *testing.T) {
+	t.Helper()
+	checks, err := valuationapp.NewCrossChecks(f.closes, nil).PriceChecks(t.Context())
+	noErr(t, "the price checks", err)
+	for i := range checks {
+		if checks[i].Status != valuation.PriceFlagged {
+			continue
+		}
+		ack, err := valuation.Acknowledge(&checks[i])
+		noErr(t, "acknowledging", err)
+		noErr(t, "storing it", f.closes.AppendPriceCheckAcknowledgement(t.Context(), &ack))
+	}
+}
+
+// forgetBooks takes away what the fiefs held, as for one opened before it was stored.
+func (f *valuedFixture) forgetBooks(t *testing.T) {
+	t.Helper()
+	_, err := f.pool.Exec(t.Context(), "ALTER TABLE fiefs.book DISABLE TRIGGER book_append_only; DELETE FROM fiefs.book; ALTER TABLE fiefs.book ENABLE TRIGGER book_append_only")
+	noErr(t, "forgetting the books", err)
+}
+
+// TestAnAcknowledgedCloseCountsForItsOwnDay checks a disputed close that the owner
+// acknowledges days later, when the price is back: a fall still suspends the fief, and a
+// high still raises the peak that the days after it are measured from.
+func TestAnAcknowledgedCloseCountsForItsOwnDay(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		disputed, peak string
+	}{
+		"a fall": {"70", "5000"},
+		"a high": {"160", "7399"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newValuedFixture(t)
+			f.holding(t)
+			f.on(t, "2026-03-05")
+			f.closeOf(t, "2026-03-03", tt.disputed)
+			f.crossCheck(t, "2026-03-03", "100")
+			f.closeOf(t, "2026-03-04", "100")
+			got := f.check(t)
+			if got.Reached || got.Unknown != nil || len(got.Missed) != 1 || got.Missed[0].Why.Why != fiefs.UnknownPriceDisputed {
+				t.Fatalf("with a disputed close the check found %+v, want Tuesday missed", got)
+			}
+			f.acknowledge(t)
+			if got = f.check(t); !got.Reached || len(got.Missed) != 0 {
+				t.Errorf("once it is acknowledged the check found %+v, want the fief suspended", got)
+			}
+			f.wantPeak(t, tt.peak, "4999")
+		})
+	}
+}
+
+// TestAnAcknowledgedFallFromBeforeAReactivationIsPast checks that a day from before the
+// owner made the fief active again no longer suspends it.
+func TestAnAcknowledgedFallFromBeforeAReactivationIsPast(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.holding(t)
+	f.on(t, "2026-03-05")
+	f.closeOf(t, "2026-03-03", "70")
+	f.crossCheck(t, "2026-03-03", "100")
+	f.closeOf(t, "2026-03-04", "100")
+	f.check(t)
+	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
+	noErr(t, "suspending", err)
+	_, err = f.ledger.Reapprove(t.Context(), "fief-1", &fiefs.Reactivation{Approval: newApproval(), Mode: fiefs.ModeAutotrade})
+	noErr(t, "reapproving", err)
+	f.acknowledge(t)
+	if got := f.check(t); got.Reached || len(got.Missed) != 0 || got.Fief != fiefs.StateActive {
+		t.Errorf("the check found %+v, want an active fief", got)
+	}
+}
+
+// TestADayWaitsForItsOwnClose checks that a day whose close isn't in yet isn't valued by
+// the one before, and that a session with no close at all is, once a later one is in.
+func TestADayWaitsForItsOwnClose(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.holding(t)
+	f.on(t, "2026-03-04")
+	got := f.check(t)
+	if got.Unknown != nil || len(got.Missed) != 1 || got.Missed[0].Why.Why != fiefs.UnknownCloseAwaited {
+		t.Fatalf("before Tuesday's close is in the check found %+v, want Tuesday missed and a value now", got)
+	}
+	f.closeOf(t, "2026-03-03", "150")
+	f.check(t)
+	f.wantPeak(t, "6999", "6999")
+	f.on(t, "2026-03-06")
+	f.closeOf(t, "2026-03-05", "140")
+	if got = f.check(t); len(got.Missed) != 0 {
+		t.Errorf("with a session that has no close the check missed %v, want none", got.Missed)
+	}
+}
+
+// TestALookAfterAFillRaisesNoPeak buys 10 units at 100 PLN whose last close is 150: worth
+// more at once, the fief has no new peak until a session closes. A buy above the last
+// close is a loss at once, which suspends the fief when it is large enough.
+func TestALookAfterAFillRaisesNoPeak(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.closeOf(t, "2026-02-27", "150")
+	f.buy(t, "fief-1", "buy-1", 10)
+	f.check(t)
+	f.wantPeak(t, "5000", "5499")
+	f.closeOf(t, "2026-03-02", "150")
+	f.on(t, "2026-03-03")
+	f.check(t)
+	f.wantPeak(t, "5499", "5499")
+
+	f = newValuedFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.closeOf(t, "2026-02-27", "50")
+	f.buy(t, "fief-1", "buy-1", 40)
+	if got := f.check(t); !got.Reached {
+		t.Errorf("worth 2,999 PLN after a buy the check found %+v, want the fief suspended", got)
+	}
+}
+
+// TestASweepIsValuedByItsOwnDay sells at a gain while no close is known, and values the
+// sweep days later, after the price fell: as if it had been valued at once, so the fall
+// since counts in full (D-272).
+func TestASweepIsValuedByItsOwnDay(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.buy(t, "fief-1", "buy-1", 40)
+	f.closeOf(t, "2026-03-02", "150")
+	f.on(t, "2026-03-04")
+	id := f.place(t, "fief-1", "sell-1", execution.SideSell, 20)
+	sold := f.fillOf(t, "exec-sell", 20)
+	sold.Price = zloty(t, "150")
+	booked, err := f.fill(t, id, sold)
+	noErr(t, "selling", err)
+	if booked.Unvalued || booked.Booking.Swept.Amount().String() != "998" {
+		t.Fatalf("the sale swept %v and is unvalued: %t; want 998 PLN with a value", booked.Booking.Swept, booked.Unvalued)
+	}
+	// 6,998 PLN before the sweep and 6,000 after it, so the peak of 6,999 is scaled by that.
+	f.wantPeak(t, "6000.857387825093", "6000")
+
+	late := newValuedFixture(t)
+	late.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	late.buy(t, "fief-1", "buy-1", 40)
+	late.on(t, "2026-03-04")
+	id = late.place(t, "fief-1", "sell-1", execution.SideSell, 20)
+	sold = late.fillOf(t, "exec-sell", 20)
+	sold.Price = zloty(t, "150")
+	booked, err = late.fill(t, id, sold)
+	noErr(t, "selling", err)
+	if !booked.Unvalued {
+		t.Fatal("a sweep with no close is valued")
+	}
+	if got := late.check(t); got.Reached || got.Unknown == nil || got.Unknown.Why != fiefs.UnknownNoPrice {
+		t.Errorf("before the sweep has a value the check found %+v, want no price as the reason", got)
+	}
+	late.on(t, "2026-03-06")
+	late.closeOf(t, "2026-03-02", "150")
+	late.closeOf(t, "2026-03-05", "85")
+	if got := late.check(t); !got.Reached {
+		t.Errorf("worth 4,700 PLN the check found %+v, want the fief suspended", got)
+	}
+	late.wantPeak(t, "6000.857387825093", "4700")
+}
+
+// TestASweepAboveTheLastCloseIsNoLooserLimit sells 20 of 40 units at 150 PLN when their
+// last close is 100. The fief is worth 5,998 PLN until the gain is swept, and 5,000 after.
+// The gain counts for the peak though no close has shown it: it left the fief and can't
+// count at a later one, and a peak of 5,000 scaled by the sweep alone would be about 4,168.
+func TestASweepAboveTheLastCloseIsNoLooserLimit(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.holding(t)
+	f.on(t, "2026-03-03")
+	id := f.place(t, "fief-1", "sell-1", execution.SideSell, 20)
+	sold := f.fillOf(t, "exec-sell", 20)
+	sold.Price = zloty(t, "150")
+	_, err := f.fill(t, id, sold)
+	noErr(t, "selling", err)
+	f.wantPeak(t, "5000", "5000")
+}
+
+// TestAFiefWithNoHoldingNeedsNoClose checks that a fief with cash alone is always valued.
+func TestAFiefWithNoHoldingNeedsNoClose(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	f.on(t, "2026-03-09")
+	if got := f.check(t); got.Reached || got.Unknown != nil || len(got.Missed) != 0 {
+		t.Errorf("the check found %+v, want an active fief", got)
+	}
+	f.wantPeak(t, "5000", "5000")
+}
+
+// TestStoredClosesSayTheirDay checks the day of the close that an instrument is valued by,
+// before and after its last session's own is in.
+func TestStoredClosesSayTheirDay(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	closes, err := newStoredCloses(f.pool, f.venue)
+	noErr(t, "the closes", err)
+	f.on(t, "2026-03-04")
+	for _, day := range []string{"2026-03-02", "2026-03-03"} {
+		f.closeOf(t, day, "100")
+		got, err := closes.ClosesAt(t.Context(), []ledger.Instrument{f.in}, []time.Time{f.at})
+		noErr(t, "reading the closes", err)
+		if c := got[0][f.in]; !c.Day.Equal(demoDate(t, day)) || c.Awaited != (day == "2026-03-02") {
+			t.Errorf("with a close of %s stored the closes are %+v", day, got)
+		}
+	}
+}

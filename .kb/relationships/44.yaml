@@ -1865,6 +1865,132 @@ relationships:
       },
     {
         type: executable_for,
+        from: SYM-m1-views-ui-fiefs-fakes-test-fieftime,
+        to: TEST-ui-fiefs,
+        created_at: 2026-12-24T20:40:20.660Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-bb31a90f0c4a
+      },
+    {
+        type: implements,
+        from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-type,
+        to: REQ-views-fief-page-whole-budget,
+        created_at: 2026-12-24T20:54:00.830Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-f383ba895c4b
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-type,
+        to: TEST-core-fief-access,
+        created_at: 2026-12-24T20:54:00.896Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-c879b503bd17
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-type,
+        to: TEST-core-fief-pages,
+        created_at: 2026-12-24T20:54:00.939Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-bf5f11da4c8f
+      },
+    {
+        type: implements,
+        from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-reset,
+        to: REQ-fiefs-transitions-kept,
+        created_at: 2026-12-24T21:13:22.950Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-0b9e95d49b99
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-reset,
+        to: TEST-core-fief-access,
+        created_at: 2026-12-24T21:13:23.001Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-e5300d00d5f2
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-reset,
+        to: TEST-core-fief-pages,
+        created_at: 2026-12-24T21:13:23.039Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-12de70a17970
+      },
+    {
+        type: specified_by,
+        from: REQ-attention-agent-wakes,
+        to: SCEN-attention-agent-wakes,
+        created_at: 2026-12-24T22:30:37.163Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-388f9a31147f
+      },
+    {
+        type: specified_by,
+        from: REQ-attention-agent-wakes,
+        to: SCEN-attention-agent-not-woken,
+        created_at: 2026-12-25T03:16:11.936Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-677d0c44cfd1
+      },
+    {
+        type: implements,
+        from: SYM-tradeatt-internal-fiefs-app-needsowner-unvaluedfief,
+        to: REQ-attention-agent-trading,
+        created_at: 2026-12-25T03:19:28.851Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-fa7f7ab30913
+      },
+    {
+        type: covered_by,
+        from: SYM-tradeatt-internal-fiefs-app-needsowner-unvaluedfief,
+        to: TEST-core-fief-attention-stays,
+        created_at: 2026-12-25T03:19:28.948Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-a89e6d5856e3
+      },
+    {
+        type: executable_for,
+        from: SYM-tradeatt-cmd-core-fiefattention-stays-test-testanoutageistoldofoncewhicheversidefails,
+        to: TEST-core-fief-attention-stays,
+        created_at: 2026-12-25T03:22:40.254Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-d49c48030773
+      },
+    {
+        type: implements,
+        from: SYM-m1-orchestration-app-needsowner-unwoken-among,
+        to: REQ-attention-agent-wakes,
+        created_at: 2026-12-25T07:31:25.714Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-19155eb308e3
+      },
+    {
+        type: covered_by,
+        from: SYM-m1-orchestration-app-needsowner-unwoken-among,
+        to: TEST-core-wake-attention-unwoken,
+        created_at: 2026-12-25T07:31:25.824Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-a6e62d4f18a4
+      },
+    {
+        type: executable_for,
         from: SYM-approval-views-app-answer-approvals-content-test-modechange,
         to: TEST-approval-formats,
         created_at: 2026-12-24T17:09:23.891Z,
@@ -1874,20 +2000,38 @@ relationships:
       },
     {
         type: covered_by,
-        from: SYM-gateway-cmd-core-tradingaudit-fiefnames,
-        to: TEST-core-trading-audit,
-        created_at: 2026-12-24T20:19:35.913Z,
+        from: SYM-rights-internal-identity-spicedb-syncer-objectof,
+        to: TEST-identity-reconcile-at-once,
+        created_at: 2026-12-24T23:44:20.219Z,
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
-        id: rel-c45c8d91a1fc
+        id: rel-0596cc7669f2
       },
     {
         type: implements,
-        from: SYM-gateway-cmd-core-tradingaudit-fiefnames,
-        to: REQ-core-trading-audit-with-the-change,
-        created_at: 2026-12-24T20:19:36.015Z,
+        from: SYM-rights-internal-identity-spicedb-syncer-objectof,
+        to: REQ-identity-grants-at-once,
+        created_at: 2026-12-24T23:44:20.253Z,
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
-        id: rel-f6a17e26a9a1
+        id: rel-3b6a21c1e5ec
+      },
+    {
+        type: executable_for,
+        from: SYM-mp-test-attention-app-testmissingprices,
+        to: TEST-attention-app-missing-prices,
+        created_at: 2026-12-25T06:16:04.437Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-f90e6537c5d8
+      },
+    {
+        type: specified_by,
+        from: REQ-attention-agent-wakes,
+        to: SCEN-attention-unreadable-fief,
+        created_at: 2026-12-25T09:19:03.874Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-d8a1ddacf2ea
       }
   ]

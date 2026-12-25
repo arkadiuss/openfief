@@ -1371,6 +1371,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-646eb1a89203
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-nextpart
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:44:52.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf8c0b64881e
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-nextpart
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:44:52.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d32c177fdddc
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-nextpart
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:44:52.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8951cc8106c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getunreadable
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:05:02.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96dbf0d64722
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getunreadable
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:05:02.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90a76d3f02fe
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getunreadable
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:05:02.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1577cc1e0035
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-revokegrants
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:15:48.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a17199dd70cf
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-revokegrants
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:15:48.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2ca9da1011d
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-wakeattention-test-testowneristoldofanagentthatisnotstopped
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:36:56.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02526ae1c7c0
   - type: specified_by
     from: REQ-decision-d281-5-shortage-suspends-every-fief-it-may-be-of
     to: SCEN-execution-account-compared-exactly
@@ -1392,3 +1455,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-718801432fca
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-beginload
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T06:21:13.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b9b8fb3f337
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-unbookedreport-filled
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:19:47.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec1ae0248f9a
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-unbookedreport-filled
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:19:48.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c958fac4644

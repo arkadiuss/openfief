@@ -125,12 +125,15 @@ func preview(text string) string {
 // when writes a time as the pages write it: the day and the minute, in UTC.
 func when(t time.Time) string { return t.UTC().Format("2006-01-02 15:04") + " UTC" }
 
+// The words of a thesis's horizon.
+const longTerm, shortTerm = "Long-term", "Short-term"
+
 // horizonWords says a horizon as the page does.
 func horizonWords(h thesisv1.Horizon) string {
 	if h == thesisv1.Horizon_HORIZON_SHORT_TERM {
-		return "Short-term"
+		return shortTerm
 	}
-	return "Long-term"
+	return longTerm
 }
 
 // thesisPage shows a draft thesis, its edit form and its versions.

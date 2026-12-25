@@ -26,10 +26,11 @@
   {{if .DemoLoading}}
   <p class="alert alert-info" role="status"><strong>Demo data is loading.</strong> The synthetic demo portfolio is still being loaded. Refresh in a minute to view the demo.</p>
   {{end}}
-  <div class="actions"><button type="button" class="primary" data-webauthn="login">Sign in with passkey</button>
-  {{if .DemoLoading}}<a class="button" href="/login">Refresh</a>{{end}}
+  <div class="actions"><button type="button" class="primary" data-webauthn="login"{{with .Next}} data-next="{{.}}"{{end}}>Sign in with passkey</button>
+  {{if .DemoLoading}}<a class="button" href="/login{{with .Next}}?next={{.}}{{end}}">Refresh</a>{{end}}
   {{if .Demo}}
   <form method="post" action="/login/demo" class="inline">
+    {{with .Next}}<input type="hidden" name="next" value="{{.}}">{{end}}
     <button type="submit">View demo</button>
   </form>
   {{end}}

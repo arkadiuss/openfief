@@ -5,7 +5,8 @@
 # long each took and the total. A merge being committed needs no special case: what is staged then is the merge's
 # diff against its first parent (HEAD), so the selection covers what the merge brings in. Only FULL selects the
 # full check, task check:commit:full. If the selector itself fails, so does the commit. With DRY_RUN=1 it only
-# prints the plan (task check:plan).
+# prints the plan (task check:plan). The docs build it runs may take the last coverage report kept
+# (KIBI_COVERAGE_CACHE=latest, scripts/kibi-coverage.sh), unless the caller sets the variable.
 # Usage: check-commit.sh <task executable> "<Go module dirs>" [FULL]
 set -euo pipefail
 # SECONDS counts from here, so the closing total includes planning.
@@ -30,6 +31,8 @@ fi
 if [ "${DRY_RUN:-}" = 1 ]; then
   exit 0
 fi
+
+export KIBI_COVERAGE_CACHE="${KIBI_COVERAGE_CACHE:-latest}"
 
 # Each plan line is a task and its variables, tab-separated. The plan is read on its own descriptor, so a task
 # that reads standard input can't swallow the lines after it.

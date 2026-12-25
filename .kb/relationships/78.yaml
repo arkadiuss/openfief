@@ -1616,3 +1616,157 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c85be0771bbd
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-postgres-worth-flowrow-flow
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:57:29.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9842e82438e3
+  - type: implements
+    from: SYM-fiefvalue-fiefs-postgres-worth-flowrow-flow
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:57:29.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cafe83516058
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefentry
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:43:36.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-beec5fbd45c0
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefentry
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:43:36.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9081727c9f4
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefentry
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:43:36.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35c94aa1211d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-enum
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:48:37.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-917269533ad4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-enum
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:48:37.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d41f5d275fcc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-enum
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:48:37.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-899572b9070d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-reset
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:59:11.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b90bd155631d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-reset
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:59:11.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-795502acfd7c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-reset
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:59:11.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-691e6297476d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse-reset
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:19:06.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f062010055dd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse-reset
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:19:06.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-986d8ed39e6b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse-reset
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:19:06.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a64e28f0e361
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-directtrades
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:31:40.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a66c4059d50
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-directtrades
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:31:40.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a21a246ff82
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-whysuspended
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:35:27.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e58ff9dee43
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-whysuspended
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:35:27.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef50e4732549
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-whysuspended
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:35:27.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c9d24ce8170
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-decision
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:51:09.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fa060b13953
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-decision
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:51:09.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a75df708e8e1
+  - type: verified_by
+    from: SCEN-orchestration-failing
+    to: TEST-core-wakes-prices
+    created_at: 2026-12-24T21:17:40.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cab483620543

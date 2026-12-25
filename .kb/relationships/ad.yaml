@@ -1770,6 +1770,111 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ae9872cc5ed
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefs-test-testafiefthatcantbeshownhidesnoother
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:32:47.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-907f090f8b5e
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-pbstamp
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:34:47.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bd48d7b0702
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbstamp
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:34:47.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-710322eeb2aa
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbstamp
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:34:47.165Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85e7905e3388
+  - type: implements
+    from: SYM-m1-views-fief-fieftransition
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:38:35.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59d384d8ce41
+  - type: covered_by
+    from: SYM-m1-views-fief-fieftransition
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:38:35.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edc0082b0f8d
+  - type: covered_by
+    from: SYM-m1-views-fief-fieftransition
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:38:36.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e50154af962
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-unimplementedfiefservicehandler-hasfiefs
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:58:40.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c5fa48cde4b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-unimplementedfiefservicehandler-hasfiefs
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:58:40.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-776f5495b5de
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-unimplementedfiefservicehandler-hasfiefs
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:58:40.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f6acb2fb763
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-mayonfief
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:56:19.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40054a1da1d6
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-mayonfief
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:56:19.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23d74a0e7335
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-fiefs-test-testpolicyshowsfiefsbytheirtwogrants
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:08:39.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85a659b44860
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-mayonfief
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:13:34.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fdab1e6d373
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-mayonfief
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:13:34.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e0d16a98437
   - type: verified_by
     from: SCEN-execution-direct-trades
     to: TEST-core-gateway-direct-trades
@@ -1840,3 +1945,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-248f775e0a2b
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-ledgerfixture-wantlimitreached
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:37:48.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af2332dd1ffe
+  - type: executable_for
+    from: SYM-mp-test-ui-testinboxmissingprices
+    to: TEST-ui-plugins
+    created_at: 2026-12-25T06:18:15.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3481e4f613d6
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-testresetemptiestheagentstrading
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T01:03:43.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e379e77950b8

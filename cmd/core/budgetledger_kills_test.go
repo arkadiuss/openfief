@@ -47,7 +47,7 @@ func authorities() map[string]authority {
 			event: "fief.activate", before: func(t *testing.T, f *ledgerFixture) {
 				t.Helper()
 				f.propose(t, "fief-1", "5000")
-				noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeAutotrade)))
+				noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), "fief-1", terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})))
 			},
 			do: func(ctx context.Context, _ *testing.T, f *ledgerFixture) error {
 				return f.fiefs.Activate(ctx, "fief-1")

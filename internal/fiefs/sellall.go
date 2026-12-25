@@ -103,8 +103,11 @@ func (f *Fief) SellAll(r *SellAllRequest, fees FeeSchedule) (Fief, []Exit, []Unp
 
 // instruments returns every instrument the fief holds any of, by ISIN and
 // symbol.
-func (b *Budget) instruments() []ledger.Instrument {
-	return slices.SortedFunc(maps.Keys(b.units), func(x, y ledger.Instrument) int {
+func (b *Budget) instruments() []ledger.Instrument { return sortedInstruments(b.units) }
+
+// sortedInstruments returns the instruments of units, by ISIN and symbol.
+func sortedInstruments(units map[ledger.Instrument]kernel.Quantity) []ledger.Instrument {
+	return slices.SortedFunc(maps.Keys(units), func(x, y ledger.Instrument) int {
 		return cmp.Or(cmp.Compare(x.ISIN.String(), y.ISIN.String()), cmp.Compare(x.Symbol, y.Symbol))
 	})
 }

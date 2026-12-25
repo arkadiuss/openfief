@@ -1483,6 +1483,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-595e1f636c61
+  - type: covered_by
+    from: SYM-m1-fiefs-rulesetchange-fief-changerules
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:06:54.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-191d80f6e591
+  - type: implements
+    from: SYM-m1-fiefs-rulesetchange-fief-changerules
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:06:55.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ace3a0f09cd
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-listpages
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:24:08.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c5f3d23640e
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-test-testthelistshowseachfiefwithitsbudget
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:41:51.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a17881307711
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-attext
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:34:40.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9769ed5bdf5
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-attext
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:34:40.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5648cfa1e6a1
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-attext
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:34:40.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de6e24c5580f
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-stoppingcloses-closes
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:56:16.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c65efbbbd6ce
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testgatewaylosesanswersofthesimulatedbroker
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:57:17.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4424aa9dd29
   - type: executable_for
     from: SYM-approval-identity-postgres-approvaltakerlimit-test-testtimedoutapprovalendswhiletheauditlogisheld
     to: TEST-identity-approval-taker-limit-postgres
@@ -1518,3 +1581,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0202407cbcc6
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-testagrantwrittenwhileitisrevokedleavesnothing
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:42:30.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33a7db13c745
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-testtwomovesthatcross
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:56:10.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3234e2a9ec16
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-contract-test-newcontract
+    to: TEST-identity-schema-restored
+    created_at: 2026-12-25T04:22:36.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-206d03409b87

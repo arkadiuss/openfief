@@ -1259,6 +1259,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1c9d480e853
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-marketdata-market
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:53:43.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55120a7f2cda
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-marketdata-market
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T15:53:44.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8889454bcdd9
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-test-history-tradedirectly
     to: TEST-core-gateway-random-faults
@@ -1315,3 +1329,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-deac21d3b6a2
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-seen
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T19:51:44.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-966cc8b74525
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-drawdowns-check
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:59:08.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34bb33a634f8
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-drawdowns-check
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:59:08.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-855218741243
+  - type: implements
+    from: SYM-m1-fiefs-postgres-listing-scanlisted
+    to: REQ-views-fief-damaged-hides-none
+    created_at: 2026-12-24T20:28:21.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d4c914686a8
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-listing-scanlisted
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:28:21.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e9f78d19f21
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-postgres-store-store-reached
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:21:56.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a6d6d813f92
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-postgres-store-store-reached
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:21:56.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7edd0f09a37c

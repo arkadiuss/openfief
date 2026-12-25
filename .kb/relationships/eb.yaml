@@ -1406,3 +1406,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1aa2d9f1d3b
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-closeof
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:03:40.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-275e5a064672
+  - type: covered_by
+    from: SYM-rights-internal-identity-fief-fiefaction
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:54:39.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-045ed54ea57d
+  - type: implements
+    from: SYM-rights-internal-identity-fief-fiefaction
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:54:39.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cec4d9d7ac81
+  - type: implements
+    from: SYM-mp-attention-condition-startswithcount
+    to: REQ-attention-missing-prices-item
+    created_at: 2026-12-25T06:09:57.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00d2ff320ee8
+  - type: implements
+    from: SYM-mp-attention-condition-startswithcount
+    to: REQ-attention-reconcile
+    created_at: 2026-12-25T06:09:57.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f114a25b12b0
+  - type: covered_by
+    from: SYM-mp-attention-condition-startswithcount
+    to: TEST-attention-rules
+    created_at: 2026-12-25T06:09:57.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a47c1e118a16
+  - type: executable_for
+    from: SYM-mp-test-ingest-rpc-testoldercorestillsyncs
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:15:08.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e607a269423
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testfiefsuspendedagainistoldofagain
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:42:13.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b1bd48d8bd6
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-limits-overdue
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:49:19.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d34c6ca06902
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-limits-overdue
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:49:19.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a8125bff196
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-wakes-wakes-keepreached
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:21:05.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0124c36085d0
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-wakes-wakes-keepreached
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:21:05.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddfaa8549d19

@@ -32,7 +32,9 @@ func NewInputRecorder(planner *Planner, recorder Recorder, pack jurisdiction.Pac
 }
 
 // RecordPrices stores end-of-day prices (D-21) and enqueues a revaluation of
-// every account that held each instrument, from the price's date.
+// every account that held an instrument with a new or changed close, from the
+// earliest such price's date. A price sent again as it is stored, or with
+// another volume only, changes no value and enqueues none.
 func (r *InputRecorder) RecordPrices(ctx context.Context, prices []valuation.Price) error {
 	_, err := r.RecordPricesChanged(ctx, prices)
 	return err
@@ -42,29 +44,36 @@ func (r *InputRecorder) RecordPrices(ctx context.Context, prices []valuation.Pri
 // new or differed from the stored one: a sync that sends the same prices
 // again changed none (D-211).
 func (r *InputRecorder) RecordPricesChanged(ctx context.Context, prices []valuation.Price) (int, error) {
-	earliest := map[string]kernel.Date{}
+	instruments := map[string]bool{}
 	for i := range prices {
-		p := &prices[i]
-		if p.Instrument == "" || p.Close.Sign() <= 0 || p.Date.IsZero() {
-			return 0, fmt.Errorf("%w: price of %q on %s", ErrInvalidInput, p.Instrument, p.Date)
+		if err := checkPrice(&prices[i]); err != nil {
+			return 0, err
 		}
-		if d, ok := earliest[p.Instrument]; !ok || p.Date.Before(d) {
-			earliest[p.Instrument] = p.Date
-		}
+		instruments[prices[i].Instrument] = true
 	}
-	var revals []valuation.Revaluation
-	for instrument, from := range earliest {
-		got, err := r.planner.ForInstrument(ctx, instrument, from)
-		if err != nil {
-			return 0, fmt.Errorf("recording prices: %w", err)
-		}
-		revals = append(revals, got...)
+	holders, err := r.planner.Holders(ctx, instruments)
+	if err != nil {
+		return 0, fmt.Errorf("recording prices: %w", err)
 	}
-	changed, err := r.recorder.SavePricesChanged(ctx, prices, valuation.Coalesce(revals))
+	changed, err := r.recorder.SavePricesChanged(ctx, prices, func(revalued []valuation.Price) []valuation.Revaluation {
+		return valuation.ForPrices(revalued, holders)
+	})
 	if err != nil {
 		return 0, fmt.Errorf("recording prices: %w", err)
 	}
 	return changed, nil
+}
+
+// checkPrice returns ErrInvalidInput for a price without an instrument, a date or a
+// positive close, or with a negative volume.
+func checkPrice(p *valuation.Price) error {
+	if p.Instrument == "" || p.Close.Sign() <= 0 || p.Date.IsZero() {
+		return fmt.Errorf("%w: price of %q on %s", ErrInvalidInput, p.Instrument, p.Date)
+	}
+	if p.Volume != nil && p.Volume.Sign() < 0 {
+		return fmt.Errorf("%w: volume of %q on %s", ErrInvalidInput, p.Instrument, p.Date)
+	}
+	return nil
 }
 
 // RecordFXRates stores FX rates (D-20), each naming its base currency

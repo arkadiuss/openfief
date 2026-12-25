@@ -1,0 +1,481 @@
+// OpenFief's contract for the owner's pages of their fiefs (docs/DESIGN.md
+// D-55, D-229, D-235 to D-249). It only reads: nothing here approves, changes
+// or stops a fief.
+//
+// A fief's records are the owner's alone. FiefService is no part of the read
+// API (D-137): ReadService serves none of it, so no script token, demo
+// session, MCP client or Ask box reads it, and a viewer's session is refused
+// here.
+//
+// The core serves FiefService on its plugin port (D-115) to the view plugin
+// that serves browsers, and to no other. Calling conventions are the
+// AuthService's (proto/openfief/identity/v1/auth.proto):
+// - Every call carries the view plugin's projected ServiceAccount token
+//   (audience openfief-core, D-27) as "Authorization: Bearer <token>"; a call
+//   without one, or from another plugin, fails with PERMISSION_DENIED.
+// - Every request carries origin and the owner's session_token. A missing,
+//   unknown, expired or revoked session fails with UNAUTHENTICATED; a
+//   read-scoped session, or an origin off the core's allow-list, fails with
+//   PERMISSION_DENIED.
+// - A fief that doesn't exist fails with NOT_FOUND, and a page token or size
+//   that is out of range with INVALID_ARGUMENT.
+//
+// Money, quantities and percentages are decimal strings, never numbers, and
+// every percentage says what it is of. The text an agent writes, its thesis and
+// the IDs and symbols it names, is untrusted: a page shows it as text and marks
+// it as the agent's.
+syntax = "proto3";
+
+package openfief.views.v1;
+
+import "google/protobuf/timestamp.proto";
+import "openfief/views/v1/read_service.proto";
+
+// FiefService reads the owner's fiefs.
+service FiefService {
+  // HasFiefs says whether there is any fief, for the navigation.
+  rpc HasFiefs(HasFiefsRequest) returns (HasFiefsResponse);
+
+  // ListFiefs returns the fiefs a page at a time: those that are over, closed
+  // or handed over, last, and the newest first otherwise.
+  rpc ListFiefs(ListFiefsRequest) returns (ListFiefsResponse);
+
+  // GetFief returns one fief.
+  rpc GetFief(GetFiefRequest) returns (GetFiefResponse);
+
+  // ListFiefOrders returns what a fief's agent asked to trade and what became
+  // of it, the latest first, a page at a time.
+  rpc ListFiefOrders(ListFiefOrdersRequest) returns (ListFiefOrdersResponse);
+
+  // ListFiefHistory returns what happened to a fief, the latest first, a page
+  // at a time: its changes of state with their reasons, the decisions on its
+  // terms and its breaches.
+  rpc ListFiefHistory(ListFiefHistoryRequest) returns (ListFiefHistoryResponse);
+}
+
+// FiefState is where a fief is in its life (D-239).
+enum FiefState {
+  FIEF_STATE_UNSPECIFIED = 0;
+  // It waits for the owner's approval.
+  FIEF_STATE_PROPOSED = 1;
+  // The owner approved it, and it isn't open yet.
+  FIEF_STATE_APPROVED = 2;
+  // Its agent may ask to trade.
+  FIEF_STATE_ACTIVE = 3;
+  // What its agent asks to trade is refused and its holdings stay, until the
+  // owner approves it again.
+  FIEF_STATE_SUSPENDED = 4;
+  // The owner took its authority back for good.
+  FIEF_STATE_REVOKED = 5;
+  // It is over.
+  FIEF_STATE_CLOSED = 6;
+}
+
+// FiefMode is how an agent's order comes to be placed (D-235).
+enum FiefMode {
+  // The owner hasn't set one: the fief isn't approved.
+  FIEF_MODE_UNSPECIFIED = 0;
+  FIEF_MODE_DRAFT_ONLY = 1;
+  FIEF_MODE_MANUAL = 2;
+  FIEF_MODE_APPROVE_EACH = 3;
+  FIEF_MODE_AUTOTRADE = 4;
+}
+
+// FiefSuspension is why a fief is suspended (D-239).
+enum FiefSuspension {
+  FIEF_SUSPENSION_UNSPECIFIED = 0;
+  // The owner killed it, its agent, its sleeve or everything (D-245).
+  FIEF_SUSPENSION_KILL = 1;
+  // A fill took more than its order held of the lease, or the usage past the
+  // lease (D-247).
+  FIEF_SUSPENSION_LEASE_BREACH = 2;
+  // Its value fell to its drawdown limit (D-246).
+  FIEF_SUSPENSION_DRAWDOWN_LIMIT = 3;
+  // What the broker reported differs from what OpenFief's books and the fief's
+  // orders say (D-247).
+  FIEF_SUSPENSION_RECONCILIATION_MISMATCH = 4;
+}
+
+// FiefVoiding is why the owner's approval of a fief was voided before the fief
+// was opened (D-239).
+enum FiefVoiding {
+  FIEF_VOIDING_UNSPECIFIED = 0;
+  FIEF_VOIDING_KILL = 1;
+  // The passkey that signed it was removed (D-276).
+  FIEF_VOIDING_PASSKEY_REMOVED = 2;
+}
+
+// FiefGains is what becomes of a fief's gains (D-237).
+enum FiefGains {
+  // The owner hasn't set it: the fief isn't approved.
+  FIEF_GAINS_UNSPECIFIED = 0;
+  // They go back to the sleeve.
+  FIEF_GAINS_SWEEP = 1;
+  // They raise the lease, up to its ceiling.
+  FIEF_GAINS_COMPOUND = 2;
+}
+
+// FiefUsage is what uses a fief's lease (D-236): amounts at cost, never at
+// market value.
+message FiefUsage {
+  // What the open orders hold.
+  Money reserved = 1;
+  // What the holdings cost, without the fees of buying them.
+  Money cost = 2;
+  // What is kept for the fees of selling the holdings.
+  Money exit_reserve = 3;
+  // What losses and fees took from the lease and no gain has filled up yet
+  // (D-237).
+  Money shortfall = 4;
+  // All four.
+  Money total = 5;
+  // What may still be reserved: the lease less the total, never below zero.
+  Money left = 6;
+  // Each of the parts and the total in percent of the lease, rounded to two
+  // decimal places. The total may pass 100 after a breach.
+  string reserved_percent_of_lease = 7;
+  string cost_percent_of_lease = 8;
+  string exit_reserve_percent_of_lease = 9;
+  string shortfall_percent_of_lease = 10;
+  string total_percent_of_lease = 11;
+}
+
+// FiefValue is what a fief is worth (D-246, D-272).
+message FiefValue {
+  Money value = 1;
+  // The highest value it had, which its drawdown limit is measured from.
+  Money peak = 2;
+  // How far the value is below the peak, in percent of the peak.
+  string fall_percent_of_peak = 3;
+}
+
+// FiefThesis is the text a fief is about (D-229). The agent wrote it, or the
+// Ask box's model did, unless the owner edited it.
+message FiefThesis {
+  string id = 1;
+  // The version whose text this is, 0 when the thesis can't be read: only its ID
+  // is known then.
+  int32 version = 2;
+  string statement = 3;
+  // "long_term" or "short_term".
+  string horizon = 4;
+  repeated string instruments = 5;
+  repeated string invalidation = 6;
+  repeated string sources = 7;
+  // The version the owner approved the fief on, 0 when it isn't recorded.
+  int32 approved_version = 8;
+  // The thesis's latest version.
+  int32 latest_version = 9;
+}
+
+// FiefHolding is what a fief holds of an instrument.
+message FiefHolding {
+  Instrument instrument = 1;
+  string quantity = 2;
+  // What it cost, without the fees of buying it.
+  Money cost = 3;
+  // What is kept of the lease for the fees of selling it.
+  Money exit_reserve = 4;
+}
+
+// TradeSide says whether an order buys or sells.
+enum TradeSide {
+  TRADE_SIDE_UNSPECIFIED = 0;
+  TRADE_SIDE_BUY = 1;
+  TRADE_SIDE_SELL = 2;
+}
+
+// FiefReservation is what an open order holds (D-241).
+message FiefReservation {
+  // The ID of the intent it is held for.
+  string id = 1;
+  TradeSide side = 2;
+  Instrument instrument = 3;
+  // What is still to buy or sell.
+  string quantity = 4;
+  Money limit_price = 5;
+  // What it holds of the lease: a buy's cost at its limit price with its fees,
+  // and for a sale only the fee of selling.
+  Money held = 6;
+}
+
+// FiefKillScope is what a kill reaches (D-245).
+enum FiefKillScope {
+  FIEF_KILL_SCOPE_UNSPECIFIED = 0;
+  FIEF_KILL_SCOPE_EVERYTHING = 1;
+  FIEF_KILL_SCOPE_SLEEVE = 2;
+  FIEF_KILL_SCOPE_AGENT = 3;
+}
+
+// FiefKill is a kill over a fief that the owner hasn't cleared.
+message FiefKill {
+  FiefKillScope scope = 1;
+  google.protobuf.Timestamp killed_at = 2;
+}
+
+// Fief is a fief as its page shows it (D-55).
+message Fief {
+  string id = 1;
+  FiefState state = 2;
+  // When it came to that state; unset when it isn't recorded.
+  google.protobuf.Timestamp state_since = 3;
+  // Whether OpenFief can't read the fief's record. Only id, state and
+  // state_since are set then.
+  bool unreadable = 4;
+
+  string agent_id = 5;
+  string sleeve_id = 6;
+  string sleeve_name = 7;
+  // The account it trades on, empty until the owner picked one (D-285).
+  string account_id = 8;
+  string account_name = 9;
+
+  FiefMode mode = 10;
+  Money lease = 11;
+  FiefGains gains = 12;
+  // The most the lease may grow to; set only when gains compound.
+  Money ceiling = 13;
+  // How far the value may fall before the fief is suspended, in percent of the
+  // peak; empty until the owner set it.
+  string drawdown_limit_percent_of_peak = 14;
+  FiefUsage usage = 15;
+  // Unset while nothing values the fief.
+  FiefValue value = 16;
+
+  FiefThesis thesis = 17;
+  repeated FiefHolding holdings = 18;
+  repeated FiefReservation reservations = 19;
+
+  // Why it is suspended, while it is.
+  FiefSuspension suspension = 20;
+  // Why it waits for the owner's approval again, if it was approved before.
+  FiefVoiding voided = 21;
+  repeated FiefKill kills = 22;
+  // When a revoked fief handed its holdings over to the owner (D-239).
+  google.protobuf.Timestamp handed_over_at = 23;
+}
+
+// FiefOrderStatus is what became of what an agent asked to trade (D-249).
+enum FiefOrderStatus {
+  FIEF_ORDER_STATUS_UNSPECIFIED = 0;
+  // A rule denied it when the agent sent it.
+  FIEF_ORDER_STATUS_REJECTED = 1;
+  // The rules allowed it and it holds its part of the lease.
+  FIEF_ORDER_STATUS_RESERVED = 2;
+  // It waits for the owner to approve it or to place it by hand.
+  FIEF_ORDER_STATUS_AWAITING_OWNER = 3;
+  // It was given up before it was an order, and holds nothing any more.
+  FIEF_ORDER_STATUS_RELEASED = 4;
+  // It is on its way to the broker, or the owner places it by hand.
+  FIEF_ORDER_STATUS_ROUTED = 5;
+  // It is open at the broker.
+  FIEF_ORDER_STATUS_WORKING = 6;
+  FIEF_ORDER_STATUS_PARTIALLY_FILLED = 7;
+  FIEF_ORDER_STATUS_FILLED = 8;
+  FIEF_ORDER_STATUS_CANCELLED = 9;
+  // Its fills are booked.
+  FIEF_ORDER_STATUS_COMMITTED = 10;
+  // Its fills are booked and match the broker's.
+  FIEF_ORDER_STATUS_RECONCILED = 11;
+}
+
+// FiefQuoteBasis is what the price is that a rule judged an order by (D-278).
+enum FiefQuoteBasis {
+  FIEF_QUOTE_BASIS_UNSPECIFIED = 0;
+  FIEF_QUOTE_BASIS_SESSION = 1;
+  FIEF_QUOTE_BASIS_LAST_CLOSE = 2;
+  FIEF_QUOTE_BASIS_LAST_CLOSE_IN_SESSION = 3;
+}
+
+// FiefDecision is a decision of the rules on an order (D-242).
+message FiefDecision {
+  bool allowed = 1;
+  // The IDs of the rules that matched: for a deny, those that denied it.
+  repeated string rules = 2;
+  // The version of the rules that decided.
+  string policy_version = 3;
+  // The price the order's own was compared with; unset when none was.
+  Money quote_price = 4;
+  FiefQuoteBasis quote_basis = 5;
+  // How many trading days old that price was.
+  int32 quote_age_trading_days = 6;
+}
+
+// FiefFill is a fill of an order: what the broker did.
+message FiefFill {
+  string id = 1;
+  string quantity = 2;
+  Money price = 3;
+  Money fee = 4;
+  google.protobuf.Timestamp filled_at = 5;
+}
+
+// FiefOrder is an intent of a fief with the order it became, if it did.
+message FiefOrder {
+  // The intent's ID, which the agent gave it.
+  string id = 1;
+  FiefOrderStatus status = 2;
+  google.protobuf.Timestamp submitted_at = 3;
+  // Whether OpenFief can't read the rest of its record.
+  bool unreadable = 4;
+  // Whether it is one of the owner's own sales, of everything the fief holds
+  // (D-266), rather than the agent's.
+  bool owners = 5;
+  // Whether the owner places it by hand (D-235).
+  bool by_hand = 6;
+  TradeSide side = 7;
+  Instrument instrument = 8;
+  string quantity = 9;
+  Money limit_price = 10;
+  // The version of the thesis the agent acted on.
+  int32 thesis_version = 11;
+  // When it is too late to approve or place it; unset for never.
+  google.protobuf.Timestamp expires_at = 12;
+  // The rules' decision when it was sent.
+  FiefDecision decision = 13;
+  // The rules' second decision, made when the owner approved it; unset when
+  // there was none.
+  FiefDecision routing_decision = 14;
+  // How much of quantity is filled.
+  string filled_quantity = 15;
+  repeated FiefFill fills = 16;
+}
+
+// FiefTransition is a change of a fief's state.
+message FiefTransition {
+  // Unspecified for the proposal.
+  FiefState from = 1;
+  FiefState to = 2;
+  FiefSuspension suspension = 3;
+  FiefVoiding voided = 4;
+}
+
+// FiefTermsEvent is what a decision on a fief's terms was.
+enum FiefTermsEvent {
+  FIEF_TERMS_EVENT_UNSPECIFIED = 0;
+  FIEF_TERMS_EVENT_APPROVE = 1;
+  FIEF_TERMS_EVENT_CHANGE_LEASE = 2;
+  FIEF_TERMS_EVENT_CHANGE_MODE = 3;
+  FIEF_TERMS_EVENT_CHANGE_SETTINGS = 4;
+  FIEF_TERMS_EVENT_REAPPROVE = 5;
+}
+
+// FiefTermsDecision is a decision on a fief's terms, which are as they were
+// after it (D-244, D-265).
+message FiefTermsDecision {
+  FiefTermsEvent event = 1;
+  // Whether the owner approved it with a passkey; a change that tightens needs no
+  // approval.
+  bool approved = 2;
+  FiefMode mode = 3;
+  Money lease = 4;
+  FiefGains gains = 5;
+  Money ceiling = 6;
+  string drawdown_limit_percent_of_peak = 7;
+  // Whether the terms can't be read: only event is set then.
+  bool unreadable = 8;
+}
+
+// FiefBreachKind is what a fill broke (D-247).
+enum FiefBreachKind {
+  FIEF_BREACH_KIND_UNSPECIFIED = 0;
+  // Its price was past its order's limit.
+  FIEF_BREACH_KIND_PAST_LIMIT = 1;
+  // It was for more units than its order had left.
+  FIEF_BREACH_KIND_PAST_ORDER = 2;
+  // It took more than its order held.
+  FIEF_BREACH_KIND_PAST_RESERVATION = 3;
+  // It took the usage past the lease.
+  FIEF_BREACH_KIND_PAST_LEASE = 4;
+  // It sold more than the fief held.
+  FIEF_BREACH_KIND_PAST_HOLDINGS = 5;
+  // Its fee was above the broker's fee table.
+  FIEF_BREACH_KIND_PAST_FEE_SCHEDULE = 6;
+  // Its fee couldn't be compared with the broker's fee table.
+  FIEF_BREACH_KIND_FEE_NOT_CHECKED = 7;
+}
+
+// FiefBreach is a breach a fill raised.
+message FiefBreach {
+  FiefBreachKind kind = 1;
+  // The fill's ID, empty for one no fill raised.
+  string fill_id = 2;
+}
+
+// FiefHistoryEntry is one thing that happened to a fief.
+message FiefHistoryEntry {
+  google.protobuf.Timestamp at = 1;
+  oneof what {
+    FiefTransition transition = 2;
+    FiefTermsDecision terms = 3;
+    FiefBreach breach = 4;
+  }
+}
+
+message HasFiefsRequest {
+  string origin = 1;
+  string session_token = 2;
+}
+
+message HasFiefsResponse {
+  bool any = 1;
+}
+
+message ListFiefsRequest {
+  string origin = 1;
+  string session_token = 2;
+  // The most fiefs to return, 1 to 100; 0 means 20.
+  int32 page_size = 3;
+  // The next_page_token of the previous page; empty for the first page.
+  string page_token = 4;
+}
+
+message ListFiefsResponse {
+  repeated Fief fiefs = 1;
+  // Pass as page_token to get the next page; empty on the last page.
+  string next_page_token = 2;
+}
+
+message GetFiefRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+}
+
+message GetFiefResponse {
+  Fief fief = 1;
+}
+
+message ListFiefOrdersRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  // Only those that wait for the owner.
+  bool awaiting_owner = 4;
+  // The most orders to return, 1 to 100; 0 means 20.
+  int32 page_size = 5;
+  // The next_page_token of the previous page; empty for the first page.
+  string page_token = 6;
+}
+
+message ListFiefOrdersResponse {
+  repeated FiefOrder orders = 1;
+  // Pass as page_token to get the next page; empty on the last page.
+  string next_page_token = 2;
+}
+
+message ListFiefHistoryRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+  // The most entries to return, 1 to 100; 0 means 20.
+  int32 page_size = 4;
+  // The next_page_token of the previous page; empty for the first page.
+  string page_token = 5;
+}
+
+message ListFiefHistoryResponse {
+  repeated FiefHistoryEntry entries = 1;
+  // Pass as page_token to get the next page; empty on the last page.
+  string next_page_token = 2;
+}

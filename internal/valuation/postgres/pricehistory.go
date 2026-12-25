@@ -18,13 +18,13 @@ import (
 // series' (SourceOf).
 func (s *Store) PriceHistory(ctx context.Context, isin string, from, to kernel.Date) ([]valuation.Price, error) {
 	rows, err := s.pool.Query(ctx, `
-		SELECT instrument, date::text, close::text, currency, source FROM valuation.prices
+		SELECT instrument, date::text, close::text, currency, volume::text, source FROM valuation.prices
 		WHERE (instrument = $1 OR starts_with(instrument, $1 || '/')) AND date BETWEEN $2 AND $3
 		ORDER BY instrument COLLATE "C", date, source COLLATE "C"`, isin, from.String(), to.String())
 	if err != nil {
 		return nil, fmt.Errorf("loading the price history of %s: %w", isin, err)
 	}
-	out, err := pgx.CollectRows(rows, scanPrice)
+	out, err := pgx.CollectRows(rows, scanTraded)
 	if err != nil {
 		return nil, fmt.Errorf("loading the price history of %s: %w", isin, err)
 	}
@@ -37,8 +37,9 @@ func (s *Store) PriceHistory(ctx context.Context, isin string, from, to kernel.D
 // (D-195).
 func (s *Store) LatestPrices(ctx context.Context, isin string) ([]valuation.Price, error) {
 	rows, err := s.pool.Query(ctx, `
-		SELECT instrument, day, closing, currency, source FROM (
-			SELECT DISTINCT ON (instrument, source) instrument, date::text AS day, close::text AS closing, currency, source
+		SELECT instrument, day, closing, currency, volume, source FROM (
+			SELECT DISTINCT ON (instrument, source) instrument, date::text AS day, close::text AS closing, currency,
+				volume::text AS volume, source
 			FROM valuation.prices
 			WHERE instrument = $1 OR starts_with(instrument, $1 || '/')
 			ORDER BY instrument, source, date DESC) latest
@@ -46,7 +47,7 @@ func (s *Store) LatestPrices(ctx context.Context, isin string) ([]valuation.Pric
 	if err != nil {
 		return nil, fmt.Errorf("loading the latest prices of %s: %w", isin, err)
 	}
-	out, err := pgx.CollectRows(rows, scanPrice)
+	out, err := pgx.CollectRows(rows, scanTraded)
 	if err != nil {
 		return nil, fmt.Errorf("loading the latest prices of %s: %w", isin, err)
 	}

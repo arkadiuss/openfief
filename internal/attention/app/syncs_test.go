@@ -114,11 +114,18 @@ func sweepSyncs(t *testing.T, item *attention.Item, st *ingest.SyncStatus, at ti
 	if err != nil {
 		t.Fatalf("Find: %v", err)
 	}
+	reconcileInto(t, item, conds, at)
+}
+
+// reconcileInto appends to item what reconciling conds, its kind's conditions,
+// at the time at changes.
+func reconcileInto(t *testing.T, item *attention.Item, conds []attention.Condition, at time.Time) {
+	t.Helper()
 	var stored []attention.Item
 	if len(item.Changes) > 0 {
 		stored = []attention.Item{*item}
 	}
-	steps, err := attention.Reconcile(attention.KindSyncFailing, stored, conds, at)
+	steps, err := attention.Reconcile(item.Kind, stored, conds, at)
 	if err != nil {
 		t.Fatalf("Reconcile: %v", err)
 	}

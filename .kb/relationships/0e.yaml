@@ -1427,6 +1427,118 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c35d70cd58e8
+  - type: covered_by
+    from: SYM-m1-valuation-postgres-store-store-pricesbetween
+    to: TEST-valuation-price-volume
+    created_at: 2026-12-24T18:43:00.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96c58cba2e73
+  - type: implements
+    from: SYM-m1-valuation-postgres-store-store-pricesbetween
+    to: REQ-valuation-price-volume
+    created_at: 2026-12-24T18:43:00.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c01d98d37720
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-ledgerfixture-countsmarket
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:51:22.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f12d8c13d0b1
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefs-test-fiefports-list
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:32:11.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cef7bef2092
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-descriptor
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:53:55.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35f79b8fcaa0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-descriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:53:55.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-298ae4f9d1b4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-descriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:53:55.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51ea52de9670
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:13:14.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ae22c4ea5aa
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:13:14.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e30aa119297d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:13:14.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38621c8a2755
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-syncer-theses
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:12:42.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac61acdba59d
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-syncer-theses
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:12:42.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c98a446a1b37
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-limits
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:12:23.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25bc2f28aed1
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-want
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:16:46.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a05e6c7eae3
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-kill-test-wakesfixture-running
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:19:51.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eccca3773322
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-tens
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:02:14.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b36f70dba002
   - type: executable_for
     from: SYM-gateway-execution-settlement-test-testbeside
     to: TEST-execution-settlement
@@ -1469,6 +1581,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05b59832e121
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unbookedreports
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:43:51.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca7764fcfd85
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-latecomparisons
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:19.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-188ebf567cd0
   - type: implements
     from: SYM-gateway-execution-app-answering-budgetledger-notthefiefs
     to: REQ-decision-d294-1-not-this-fiefs-ends-the-keeping

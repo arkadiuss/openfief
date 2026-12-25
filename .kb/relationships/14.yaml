@@ -1498,26 +1498,19 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-49dd492e8463
   - type: implements
-    from: SYM-m1-execution-brokertest-market-market-orders
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:35:08.172Z
+    from: SYM-m1-execution-simbroker-postgres-store-queueevent
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:15:05.763Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-16e4aca21208
+    id: rel-6245edb0b2b7
   - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-orders
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:35:08.226Z
+    from: SYM-m1-execution-simbroker-postgres-store-queueevent
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:15:05.844Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-05ab2d46c5e0
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-orders
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:35:08.273Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9c0151c24e8c
+    id: rel-ac0269a8e7d1
   - type: covered_by
     from: SYM-approval-views-ui-approvals-exactly
     to: TEST-ui-approvals
@@ -1574,3 +1567,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f9ed860aa6a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-fiefnames
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:22:51.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2e2a1541ec3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-protoreflect
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:04:34.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a56c215f8f6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:04:34.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9672a76c096
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:04:34.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6b05df36ebf
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-string
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:09:32.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f75ef7e1625b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:09:32.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea3894fda523
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:09:32.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8aef59d9a52f
+  - type: implements
+    from: SYM-mp-ingest-parsemissingpriceskind
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:08:13.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-373cf0768836
+  - type: covered_by
+    from: SYM-mp-ingest-parsemissingpriceskind
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:08:13.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79126f616031
+  - type: executable_for
+    from: SYM-mp-test-attention-app-testmissingpricesitem
+    to: TEST-attention-app-missing-prices
+    created_at: 2026-12-25T06:16:13.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c0f11df15c7
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:43:31.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f4ff757f687
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unaccountedorders
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:05.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f32ed8f5f8ca
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-outsidetrade-when
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:16:19.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42a0ca7677db
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-outsidetrade-when
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:16:19.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf230fd8d03

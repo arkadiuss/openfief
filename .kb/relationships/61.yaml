@@ -1434,6 +1434,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-36b379c408d5
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saydirect
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:34:57.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60df23855a57
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saydirect
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:34:57.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec6e2f48af7c
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saydirect
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:34:57.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-688bbd6d84cd
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-stopped
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:07:47.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34bc915eb7ad
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-stopped
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:07:47.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6fe8e406da2
   - type: executable_for
     from: SYM-approval-views-app-answer-approvals-content-test-testformatsstay
     to: TEST-approval-formats
@@ -1455,24 +1490,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b5ae220e0eac
+  - type: specified_by
+    from: REQ-demo-day-volume
+    to: SCEN-demo-day-volume
+    created_at: 2026-12-24T18:33:48.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56ca5fb1f355
+  - type: constrains
+    from: REQ-demo-day-volume
+    to: FACT-SUBJECT-DEMO-DAY-VOLUME
+    created_at: 2026-12-24T18:33:48.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d6052baf78f
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-missedday
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:49:17.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78fbc83ab8b7
   - type: implements
-    from: SYM-m1-execution-brokertest-market-closes
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:33:53.921Z
+    from: SYM-fiefvalue-fiefs-app-worth-missedday
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:49:17.663Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-a72e8f8b6cd5
+    id: rel-2f9bc9699b67
+  - type: implements
+    from: SYM-m1-views-fief-fiefkill-reaches
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:37:44.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-152087ea2f02
   - type: covered_by
-    from: SYM-m1-execution-brokertest-market-closes
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:33:53.965Z
+    from: SYM-m1-views-fief-fiefkill-reaches
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:37:44.750Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-4cdc919e5422
+    id: rel-5a240bdcff75
   - type: covered_by
-    from: SYM-m1-execution-brokertest-market-closes
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:33:53.999Z
+    from: SYM-m1-views-fief-fiefkill-reaches
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:37:44.778Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-b83e735e91ac
+    id: rel-ce5f028d66e9

@@ -1518,6 +1518,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f03e4b0fc48
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:59:04.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfb706bee3d8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:59:04.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a1820872de4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:59:04.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11773c53fe82
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-reset
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:09:26.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba326876dcc6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-reset
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:09:26.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-707bfa147197
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-reset
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:09:26.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9ad42f0e729
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-agentsenforced
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:57:32.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-775c086f5ed7
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-agentsenforced
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:57:32.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c0f91e49288
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-neverawake
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:17.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5c1d0f4b8f9
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-takeleasechange
     to: TEST-core-fief-approvals

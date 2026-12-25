@@ -1259,20 +1259,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf3a1df9256c
-  - type: implements
-    from: SYM-m1-execution-brokertest-brokertest-broker-freecash
-    to: REQ-execution-simulated-broker
-    created_at: 2026-12-22T23:19:11.625Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-94cfaf10692e
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-brokertest-broker-freecash
-    to: TEST-execution-brokertest
-    created_at: 2026-12-22T23:19:11.676Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ab9d917506b5
   - type: executable_for
     from: SYM-m1-fiefs-lease-property-test-brokeninvariant
     to: TEST-fiefs-budget-property
@@ -1476,6 +1462,167 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9ed81825840
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefprices-quoteasker
+    to: TEST-core-connector-prices
+    created_at: 2026-12-24T15:48:03.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c7f1543aff7
+  - type: implements
+    from: SYM-m1-cmd-core-fiefprices-quoteasker
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T15:48:03.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc3d5576b102
+  - type: implements
+    from: SYM-m1-execution-postgres-listing-store-list
+    to: REQ-views-fief-damaged-hides-none
+    created_at: 2026-12-24T20:27:12.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbcab96c500f
+  - type: covered_by
+    from: SYM-m1-execution-postgres-listing-store-list
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:27:12.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74178241af0d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:55:50.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4753e9e96c07
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:55:50.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9449581fbed7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:55:50.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47819046552e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-descriptor
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:56:28.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8007e535825f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-descriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:56:28.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8206ab34b99e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-descriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:56:28.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ccad27d1eb2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse-protoreflect
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:21:18.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d17a16dca5d5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:21:19.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a85813cf3bf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:21:19.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dc07579a7a3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefordersrequest-descriptor
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:52:58.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca6d3123240f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefordersrequest-descriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:52:58.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15c4a5eabc25
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefordersrequest-descriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:52:58.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54797a3f3217
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-revoke
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:15:19.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-495acd569e82
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-revoke
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:15:19.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef73f40ea5e3
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-askstop
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T19:03:19.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e70007345c31
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-askstop
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:03:19.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfa20d97e00c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-askstop
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:03:20.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ea55a8e5fe6
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-holdings
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:14:22.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c60a98b1fb6a
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-holdings
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:14:23.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-603fd1aaf1d5
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-wantevents
     to: TEST-core-gateway-direct-trades
@@ -1511,27 +1658,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ebc96728d8ce
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-close
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:33:41.218Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d66cb4d9d2b2
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-close
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:33:41.264Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-27e1fd2a6a3a
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-close
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:33:41.319Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2d683ae4cb5a
   - type: covered_by
     from: SYM-gateway-cmd-core-tradingaudit-auditedof
     to: TEST-core-trading-audit
@@ -1553,3 +1679,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2af68e84ed9c
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-onceperside
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T01:45:57.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9b0554f69cf
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-onceperside
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-25T01:45:57.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6a63f3a0bb4
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-in
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:56:23.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-937b70dbb65f
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-kind-string
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:32:28.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d75e6444d46
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-kind-string
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:32:28.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93d6faed44a2
+  - type: implements
+    from: SYM-views-pb-sync-status-get-last-prices-at
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:39:01.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-306c1e0c60de
+  - type: covered_by
+    from: SYM-views-pb-sync-status-get-last-prices-at
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:39:02.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04978bd518f6
+  - type: implements
+    from: SYM-tooling-kibi-coverage-keep-report
+    to: REQ-tooling-kibi-coverage-cache
+    created_at: 2026-12-25T14:03:22.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-672f38c8feec
+  - type: covered_by
+    from: SYM-tooling-kibi-coverage-keep-report
+    to: TEST-tooling-kibi-coverage
+    created_at: 2026-12-25T14:03:22.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4906f0c92a9

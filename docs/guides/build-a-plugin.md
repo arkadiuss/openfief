@@ -196,6 +196,8 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 }
 ```
 
+A connector that delivers prices writes each with `delivery.Price`, and gives the units traded that day as `volume` when its source has them (D-273). Leave it out otherwise, since `"0"` says that nothing was traded. The volume must count the units that the close prices: if your source adjusts volumes for later splits and closes not, leave out those from before a split.
+
 The rules every connector follows:
 
 - **Echo the batch ID.** The core makes one per [import batch](../glossary.md) and refuses a delivery whose `batch_id` differs. A failed batch is retried with the same ID, so delivering it twice must do no harm.

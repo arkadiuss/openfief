@@ -224,27 +224,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b0a9a3d60e2f
   - type: implements
-    from: SYM-demo-seed-load
-    to: REQ-demo-real-pipelines
-    created_at: 2026-12-24T14:23:02.810Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1f731189bfba
-  - type: implements
-    from: SYM-demo-seed-load
-    to: REQ-demo-later-day-continues
-    created_at: 2026-12-24T14:23:02.873Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-315a589e4dd7
-  - type: covered_by
-    from: SYM-demo-seed-load
-    to: TEST-demo-seed-load
-    created_at: 2026-12-24T14:23:02.939Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4e0c80029f69
-  - type: implements
     from: SYM-views-pb-list-cash-request-get-date
     to: REQ-views-api-contract
     created_at: 2026-10-28T09:31:11.412Z
@@ -1476,6 +1455,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e86cea70874
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-amounttext
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:05:07.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ed3f4401f1a
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-amounttext
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:05:07.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e68e19c999f6
   - type: executable_for
     from: SYM-gateway-execution-account-test-share
     to: TEST-execution-compare-account
@@ -1518,3 +1511,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a26e06beb94
+  - type: implements
+    from: SYM-demo-seed-load
+    to: REQ-demo-real-pipelines
+    created_at: 2026-12-24T14:23:02.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f731189bfba
+  - type: implements
+    from: SYM-demo-seed-load
+    to: REQ-demo-later-day-continues
+    created_at: 2026-12-24T14:23:02.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-315a589e4dd7
+  - type: covered_by
+    from: SYM-demo-seed-load
+    to: TEST-demo-seed-load
+    created_at: 2026-12-24T14:23:02.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e0c80029f69
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-rulebooktoroute
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:53:48.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb42b7e98a7f
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-rulebooktoroute
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T19:53:48.845Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a7aeb17f1bb
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testwakeistriedthreetimes
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:49.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f39e778ba3b
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-noerr
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:07:40.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58ca97509a56

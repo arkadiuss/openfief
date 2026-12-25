@@ -141,7 +141,7 @@ func ChangeWords() []string {
 		"sending", "working", "partially_filled", "filled", "cancelled", "committed", "reconciled",
 		"cancel_requested", "corrected", "answer_unknown", "settled_at_booked", "settled_by_owner", "ended_by_list",
 		// Of a fief.
-		"propose", "approve", "reject", "withdraw", "activate", "expire", "void_approval", "change_lease", "change_mode", "change_settings",
+		"propose", "approve", "reject", "withdraw", "activate", "expire", "void_approval", "change_lease", "change_mode", "change_settings", "change_rules",
 		"suspend", "reapprove", "revoke", "hand_over", "close", "breach", "flow_valued",
 	}
 }
@@ -228,8 +228,10 @@ func (r Ref) validateTradingRef() error {
 // shape.
 func validTradingRef(r Ref) bool {
 	switch r.Kind { //nolint:exhaustive // the kinds of the trading entries; any other has no such ID
-	case RefFief, RefAgent, RefIntent, RefOrder, RefFill, RefPolicyVersion:
+	case RefFief, RefAgent, RefIntent, RefOrder, RefFill:
 		return isPlainRecordID(r.ID)
+	case RefPolicyVersion:
+		return isPolicyVersion(r.ID)
 	case RefKill:
 		return isPositiveDecimal(r.ID, maxReconciliationDigits)
 	case RefRule:
@@ -243,6 +245,22 @@ func validTradingRef(r Ref) bool {
 		return slices.Contains(CauseWords(), r.ID)
 	}
 	return false
+}
+
+// isPolicyVersion reports whether s is the version of a policy (execution.PolicyVersion): a plain
+// ID, or two with a '/' between them, such as "rule-set-3/rules-1.1".
+func isPolicyVersion(s string) bool {
+	set, rules, found := strings.Cut(s, "/")
+	return isPlainRecordID(set) && (!found || isPlainRecordID(rules))
+}
+
+// PolicyVersionID returns version as an entry names it: as it is when it has the shape of one,
+// so the owner can read which rule set decided, and else as RecordID does.
+func PolicyVersionID(version string) string {
+	if isPolicyVersion(version) {
+		return version
+	}
+	return RecordID(version)
 }
 
 // isRuleName reports whether s is the name of a rule: lower-case letters, '.' and '-'.

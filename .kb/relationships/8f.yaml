@@ -1280,6 +1280,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20560a291fd7
+  - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-parsed
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T20:20:08.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5608447ae46
+  - type: executable_for
+    from: SYM-m1-execution-app-fiefrules-test-parsed
+    to: TEST-execution-agent-view
+    created_at: 2026-12-24T20:20:08.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ce2e7792254
+  - type: verified_by
+    from: SCEN-views-fief-page-whole-budget
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T19:42:27.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49efc8cef15c
+  - type: verified_by
+    from: SCEN-views-fief-page-whole-budget
+    to: TEST-views-fief
+    created_at: 2026-12-24T19:42:27.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f8a10f8800b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-breach
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:17:34.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54fb4d304eca
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-breach
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:17:34.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-940b61724868
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-breach
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:17:34.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-464028146f69
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-oldstore
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:11:50.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-353d079f8334
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-oldstore
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:11:50.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3325884718ae
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-holdings
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:05:41.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2105cb4cdf4e
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-holdings
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:05:41.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27f9c0ea20ff
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-holdings
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:05:41.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f63f56825ff
   - type: covered_by
     from: SYM-gateway-execution-app-settlingorder-settling-byword
     to: TEST-core-gateway-settling
@@ -1350,3 +1434,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-099ba1dd68d3
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-history-follow
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:54:45.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36b8cc83dc0a
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-history-follow
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:54:45.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cef6d833441
+  - type: specified_by
+    from: REQ-plugins-eodhd-quota
+    to: SCEN-plugins-eodhd-quota
+    created_at: 2026-12-25T04:25:59.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47555e9e9e57
+  - type: constrains
+    from: REQ-plugins-eodhd-quota
+    to: FACT-SUBJECT-PLUGINS-EODHD-QUOTA
+    created_at: 2026-12-25T04:25:59.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33f830eac2d8

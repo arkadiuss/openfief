@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-bond-terms-index-levels-declared-approved",
+  "sourceFile": "internal/ingest/app/connectors.go",
+  "symbol": "Connectors.keepDeclared",
+  "verdict": "keeps",
+  "note": "Bond terms and index levels are still dropped by declaredDeliveries unless declared and approved; before it, missing prices from a connector that isn't market data are dropped too. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:c7d1591aba993530cc8329b364b4c6b227554032ebbc4f884c06461831b1516f",
+  "codeHash": "sha256:41fad61dbf7c833f445f78cdc6801176ed0a18c06a7fa2e1989d401a8c302f59",
+  "startLine": 724,
+  "endLine": 734,
+  "recordedAt": "2026-12-25T12:31:46.582Z"
+}

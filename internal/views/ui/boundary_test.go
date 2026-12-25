@@ -28,7 +28,8 @@ import (
 // AttentionService client the owner's actions on attention items (D-130),
 // and the AskModelService client the Ask box's questions to the core, which
 // runs the conversation with the model (D-203, D-231), and the ThesisService
-// client the owner's draft theses (D-229), which are on no read path.
+// client the owner's draft theses (D-229), which are on no read path, and the
+// FiefService client the owner's fiefs, which are the owner's alone (D-137).
 func TestReadsOnlyThroughPublicAPI(t *testing.T) {
 	t.Parallel()
 	files, err := filepath.Glob("*.go")

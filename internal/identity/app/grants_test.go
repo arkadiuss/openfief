@@ -102,7 +102,10 @@ func newFakeDirectory() *fakeDirectory {
 	}
 }
 
-func (d *fakeDirectory) TargetExists(_ context.Context, t identity.GrantTarget) (bool, error) {
+func (d *fakeDirectory) TargetExists(ctx context.Context, t identity.GrantTarget) (bool, error) {
+	if err := ctx.Err(); err != nil {
+		return false, fmt.Errorf("the directory: %w", err)
+	}
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	switch t.Kind {
@@ -149,6 +152,22 @@ func (d *fakeDirectory) AccessViewPlugins(ctx context.Context) ([]string, error)
 	return slices.DeleteFunc(names, func(name string) bool { return name == pluginUI }), nil
 }
 
+// addSleeve makes the sleeve id again.
+func (d *fakeDirectory) addSleeve(id string) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	d.sleeves[id] = true
+}
+
+// remove takes the account, the sleeve or the plugin away.
+func (d *fakeDirectory) remove(id string) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	delete(d.accounts, id)
+	delete(d.sleeves, id)
+	delete(d.plugins, id)
+}
+
 // fakeModel is an app.GrantProjector that records what it was told, one line
 // per grant as "project|unproject holder target".
 type fakeModel struct {
@@ -171,8 +190,28 @@ func (f *fakeModel) record(op string, grants []identity.Grant) error {
 	if f.fail != nil {
 		return f.fail
 	}
+	if err := refuseTwice(grants); err != nil {
+		return err
+	}
 	for i := range grants {
 		f.log = append(f.log, fmt.Sprintf("%s %s:%s %s:%s", op, grants[i].Holder.Kind, grants[i].Holder.ID, grants[i].Target.Kind, grants[i].Target.ID))
+	}
+	return nil
+}
+
+// errTwice is SpiceDB's refusal of a call that names one relationship twice
+// (TestContractOneCallNamesARelationshipOnce).
+var errTwice = errors.New("fake model: more than one update of a relationship in one call")
+
+// refuseTwice returns errTwice when two of grants stand for the same relationship.
+func refuseTwice(grants []identity.Grant) error {
+	seen := map[identity.GrantMatch]bool{}
+	for i := range grants {
+		m := identity.GrantMatch{Holder: grants[i].Holder, Target: grants[i].Target}
+		if seen[m] {
+			return errTwice
+		}
+		seen[m] = true
 	}
 	return nil
 }
@@ -437,8 +476,9 @@ func TestRevokeGrant(t *testing.T) {
 	if diff := cmp.Diff(want, f.grantTrail()); diff != "" {
 		t.Errorf("grant entries (-want +got):\n%s", diff)
 	}
-	// The second revocation removes the relationship again, which is idempotent and repairs a model that missed it.
-	wantModel := []string{"unproject script_token:" + tok.ID + " sleeve:" + sleeveCore, "unproject script_token:" + tok.ID + " sleeve:" + sleeveCore}
+	// The first revocation removes the relationship before the row ends and after it; the second one again, which is
+	// idempotent and repairs a model that missed it.
+	wantModel := slices.Repeat([]string{"unproject script_token:" + tok.ID + " sleeve:" + sleeveCore}, 3)
 	if diff := cmp.Diff(wantModel, f.model.lines()); diff != "" {
 		t.Errorf("passed to the authorization model (-want +got):\n%s", diff)
 	}

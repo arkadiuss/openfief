@@ -1869,6 +1869,132 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9dc6870aa005
   - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-ruleset
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:00:09.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e879e0eddf63
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-withfiefservice
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T20:25:19.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdad40dc1372
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-withfiefservice
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:25:19.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc28ab831462
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-test-testeverywordofthefiefcontracthasonehere
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:42:23.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b3ad7897a95
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-server-fiefsfailed
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:44:47.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eeb845ccc753
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-server-fiefsfailed
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:44:47.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a5ca106173d
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-server-fiefsfailed
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:44:47.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e560ffb47d7c
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefword-pill
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:45:35.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8380667afaba
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefword-pill
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:45:35.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2e88a845112
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefword-pill
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:45:35.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-418dafedd86c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-enumdescriptor
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:49:13.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffbfa7c816cf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-enumdescriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:49:13.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d11d5580355b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-enumdescriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:49:13.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d415ad84042
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule-dues
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:47:14.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63aec6383c80
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-schedule-dues
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:14.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2d012591d7b
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-notroubles-failing
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T22:34:50.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47d45c1124e5
+  - type: implements
+    from: SYM-m1-orchestration-repeat-attempt
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:32:47.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c59a0bb56f3a
+  - type: covered_by
+    from: SYM-m1-orchestration-repeat-attempt
+    to: TEST-orchestration-repeat
+    created_at: 2026-12-25T06:32:47.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af44af0dc891
+  - type: executable_for
     from: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-knows
     to: TEST-core-gateway-shortages
     created_at: 2026-12-24T17:14:47.977Z
@@ -1889,3 +2015,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28b2693a917e
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofeachfillthatiskept
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:42:25.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa79a18ebed4
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokerdatabase-test-everyday
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:05:33.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d283306a30c9

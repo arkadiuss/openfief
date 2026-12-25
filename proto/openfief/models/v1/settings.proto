@@ -77,7 +77,7 @@ message GetModelSettingsRequest {
 
 // FeatureToggle is one feature's toggle.
 message FeatureToggle {
-  // "ask", "maintainer" or "mcp".
+  // "ask", "maintainer", "mcp" or "agents".
   string feature = 1;
   bool enabled = 2;
 }

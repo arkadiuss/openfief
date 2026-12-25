@@ -99,8 +99,8 @@ func TestTradingEntryNamesWhoAndWhat(t *testing.T) {
 		want  string
 	}{
 		"an intent the rules allowed": {
-			fiefsapp.Event{Kind: "intent.reserved", Intent: "buy-1", Policy: "rules-1", By: fiefsapp.PartyAgent},
-			"agent/agent-1 intent_submitted ok" + whose + " intent=buy-1 policy_version=rules-1 change=reserved",
+			fiefsapp.Event{Kind: "intent.reserved", Intent: "buy-1", Policy: "rule-set-3/rules-1.1", By: fiefsapp.PartyAgent},
+			"agent/agent-1 intent_submitted ok" + whose + " intent=buy-1 policy_version=rule-set-3/rules-1.1 change=reserved",
 		},
 		"one that two rules denied": {
 			fiefsapp.Event{Kind: "intent.rejected", Intent: "buy-1", Policy: "rules-1", Rules: []string{"price-band", "order.limit-only"}, By: fiefsapp.PartyAgent},
@@ -218,10 +218,18 @@ func auditedChanges() map[string]func(*testing.T, *ledgerFixture) func(context.C
 		"revoke": func(t *testing.T, f *ledgerFixture) change {
 			t.Helper()
 			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
-			return second(func(ctx context.Context) (executionapp.Outcome, error) {
+			return withoutAnswer(func(ctx context.Context) (executionapp.Outcome, error) {
 				return f.ledger.Revoke(ctx, "fief-1", ownerSessionID)
 			})
 		},
+	}
+	out["tighten the rules"] = func(t *testing.T, f *ledgerFixture) change {
+		t.Helper()
+		f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+		small := f.rules(t, func(s *fiefs.RuleSpec) { s.MaxNotional = zloty(t, "99") })
+		return func(ctx context.Context) error {
+			return f.fiefs.TightenRules(ctx, "fief-1", seen(1, small), ownerSessionID)
+		}
 	}
 	for name, a := range authorities() {
 		out[name] = func(t *testing.T, f *ledgerFixture) change {
@@ -247,14 +255,14 @@ func auditedChanges() map[string]func(*testing.T, *ledgerFixture) func(context.C
 			t.Helper()
 			f.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
 			f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
-			return second(func(ctx context.Context) (executionapp.Outcome, error) { return do(f, ctx) })
+			return withoutAnswer(func(ctx context.Context) (executionapp.Outcome, error) { return do(f, ctx) })
 		}
 	}
 	out["accept"] = func(t *testing.T, f *ledgerFixture) change {
 		t.Helper()
 		f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 		i := f.route(t, "fief-1", "buy-1", execution.SideBuy, 2)
-		return second(func(ctx context.Context) (executionapp.Outcome, error) {
+		return withoutAnswer(func(ctx context.Context) (executionapp.Outcome, error) {
 			return f.ledger.Accept(ctx, i.ID, orderOf(&i))
 		})
 	}
@@ -264,7 +272,7 @@ func auditedChanges() map[string]func(*testing.T, *ledgerFixture) func(context.C
 		id, fill := f.place(t, "fief-1", "buy-1", execution.SideBuy, 2), f.fillOf(t, "exec-1", 1)
 		p, err := executionpg.New(joined(f.pool)).Intent(t.Context(), id)
 		noErr(t, "reading the intent", err)
-		return second(func(ctx context.Context) (executionapp.Booked, error) {
+		return withoutAnswer(func(ctx context.Context) (executionapp.Booked, error) {
 			return f.ledger.Fill(ctx, id, orderOf(&p.Intent), fill)
 		})
 	}
@@ -272,7 +280,7 @@ func auditedChanges() map[string]func(*testing.T, *ledgerFixture) func(context.C
 		t.Helper()
 		f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 		id := f.place(t, "fief-1", "buy-1", execution.SideBuy, 2)
-		return second(func(ctx context.Context) (executionapp.Confirmed, error) {
+		return withoutAnswer(func(ctx context.Context) (executionapp.Confirmed, error) {
 			return f.ledger.ConfirmCancel(ctx, id, cancelOf(execution.EventCancel, 0))
 		})
 	}
@@ -286,8 +294,8 @@ func auditedChanges() map[string]func(*testing.T, *ledgerFixture) func(context.C
 	return out
 }
 
-// second returns do without its answer.
-func second[T any](do func(context.Context) (T, error)) func(context.Context) error {
+// withoutAnswer returns do without its answer.
+func withoutAnswer[T any](do func(context.Context) (T, error)) func(context.Context) error {
 	return func(ctx context.Context) error {
 		_, err := do(ctx)
 		return err

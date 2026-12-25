@@ -412,13 +412,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e30c347c586
-  - type: covered_by
-    from: SYM-demo-seed-top-up
-    to: TEST-demo-seed-top-up
-    created_at: 2026-12-24T14:23:09.304Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-70c4ee26ccb5
   - type: implements
     from: SYM-ingest-app-holdings-scope-held-accounts
     to: REQ-ingest-sync-carries-holdings
@@ -1014,6 +1007,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70cf42d20db7
+  - type: covered_by
+    from: SYM-m1-fiefs-rulesetchange-ruleparameter
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:05:23.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-229c3233b497
+  - type: implements
+    from: SYM-m1-fiefs-rulesetchange-ruleparameter
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:05:23.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20477c9ac70e
   - type: executable_for
     from: SYM-approval-cmd-core-budgetledger-test-thesistext
     to: TEST-core-fief-approvals
@@ -1056,3 +1063,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63f910e0b71a
+  - type: covered_by
+    from: SYM-demo-seed-top-up
+    to: TEST-demo-seed-top-up
+    created_at: 2026-12-24T14:23:09.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70c4ee26ccb5
+  - type: implements
+    from: SYM-m1-fiefs-postgres-listing-scanhistory
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:28:35.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43d4952fdf77
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-listing-scanhistory
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:28:35.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b363e64c6c3c
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-callerof
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T20:33:29.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d257b44f42a
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-callerof
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:33:29.840Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ec0ed5ec51f
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-callerof
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:33:29.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4f62c1b1bb3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-string
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:49:33.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b3dda365c04
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:49:33.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39922a4ff549
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:49:33.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aad6464c27e4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getleft
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:57:17.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c2fae8d67e2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getleft
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:57:17.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29ea68472e1b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getleft
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:57:17.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-421aaea1714f
+  - type: implements
+    from: SYM-attention-group-of
+    to: REQ-attention-agent-trading-groups
+    created_at: 2026-12-25T11:21:58.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee046dc25bad
+  - type: covered_by
+    from: SYM-attention-group-of
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-25T11:21:59.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e185aa532b9
