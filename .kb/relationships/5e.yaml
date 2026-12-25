@@ -1798,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ee3fd8330ca
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-testnofiefisleasedtonobody
+    to: TEST-core-fief-leased-to-install
+    created_at: 2026-12-25T22:58:56.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9657609c29bd

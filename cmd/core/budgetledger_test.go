@@ -366,7 +366,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	f.outbox.audit = &tradingAudit{queue: entries, fiefs: store}
 	f.checkLater(t, dsn)
 	intents := executionpg.New(joined(pool))
-	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.outbox).WithAgentSwitch(agentsOn{})
+	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.outbox).WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
 	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.outbox)
 	return f
 }

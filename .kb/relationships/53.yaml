@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc16ead94293
+  - type: verified_by
+    from: SCEN-identity-fief-leased-to-install
+    to: TEST-core-fief-leased-to-install
+    created_at: 2026-12-25T22:58:05.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f536b1abe99a

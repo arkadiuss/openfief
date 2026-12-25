@@ -27,6 +27,9 @@ type Access struct {
 	// The state can't: a kill, or the removal of the passkey that signed it, makes an
 	// approved fief proposed again (D-239).
 	ApprovedAt time.Time
+	// AgentUID is the install of the agent's plugin that the last of those approvals
+	// leased the fief to (Decision.AgentUID), empty when the owner never approved it.
+	AgentUID string
 }
 
 // SharedAccount returns the account whose grants let others than the owner see the
@@ -45,12 +48,12 @@ func (a *Access) SharedAccount() ledger.AccountID {
 // active or suspended is leased to one. A proposed fief gives its agent nothing yet, and
 // one that is over nothing any more.
 //
-// installed is when the plugin instance of the agent's name was installed, to the second,
-// and zero when none is. The owner leased the fief to the instance they saw, so one
-// installed since, under the name of one that is gone, gets nothing until they approve
-// the fief again.
-func (a *Access) ActingAgent(installed time.Time) AgentID {
-	if !a.Leased() || installed.IsZero() || !installed.Before(a.ApprovedAt.Truncate(time.Second)) {
+// installed is the UID of the plugin instance installed under the agent's name, and empty
+// when none is. The owner leased the fief to the one that was there, so another under the
+// same name, installed since or by a restore of the cluster, gets nothing until they
+// approve the fief again.
+func (a *Access) ActingAgent(installed string) AgentID {
+	if !a.Leased() || installed == "" || installed != a.AgentUID {
 		return ""
 	}
 	return a.Agent

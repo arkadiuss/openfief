@@ -1,7 +1,6 @@
--- The grants of the theses, the reviews and the owner's conversations with the agents of the fiefs in an account, a
--- sleeve or the household, apart from the accounts' grants (identity.grants, D-209): neither gives the other. The table
--- starts empty, since nobody holds one until the owner gives it. Its rows mean and keep what those of identity.grants
--- do (0006).
+-- The grants of the theses, the reviews and the owner's feedback of the fiefs in an account, a sleeve or the household,
+-- apart from the accounts' grants (identity.grants, D-209): neither gives the other. The table starts empty, since
+-- nobody holds one until the owner gives it. Its rows mean and keep what those of identity.grants do (0006).
 CREATE TABLE identity.thesis_grants (
     id          bigserial PRIMARY KEY,
     holder_kind text NOT NULL CHECK (holder_kind IN ('person', 'script_token', 'view_plugin')),

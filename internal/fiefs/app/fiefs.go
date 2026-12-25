@@ -26,6 +26,8 @@ type Fiefs struct {
 	outbox   Outbox
 	// agents says whether a fief may become active; without it none does.
 	agents AgentSwitch
+	// installs says which install an approval leases a fief to; without it none is approved.
+	installs AgentInstalls
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
@@ -164,6 +166,10 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 				return fiefs.Fief{}, nil, err
 			}
 			asked.Connection, d.Connection = on.Connection, on.Connection
+		}
+		var err error
+		if d.AgentUID, err = s.AgentInstall(ctx, r); err != nil {
+			return fiefs.Fief{}, nil, err
 		}
 		next, err := r.Fief.Approve(&asked)
 		return next, nil, err //nolint:wrapcheck // the caller says which change failed

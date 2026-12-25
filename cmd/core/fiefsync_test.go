@@ -108,10 +108,10 @@ func newPlacedFixture(t *testing.T) *placedFixture {
 	f := &placedFixture{ledgerFixture: newLedgerFixture(t), model: &heldModel{}}
 	placing := fiefPlacing{next: f.outbox, insert: f.outbox.insert}
 	intents := executionpg.New(joined(f.pool))
-	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, placing).WithAgentSwitch(agentsOn{})
-	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, placing)
-	f.agents = &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", CreatedAt: f.at.Add(-time.Hour)}}}
+	f.agents = &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one"}}}
 	f.access = fiefAccess{store: f.store, agents: f.agents, log: quiet()}
+	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, placing).WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.access)
+	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, placing)
 	f.az = authorization{syncer: spicedb.NewSyncer(f.model)}
 	return f
 }
@@ -293,11 +293,11 @@ func TestFiefsInTheModelAreRepaired(t *testing.T) {
 	f := newPlacedFixture(t)
 	f.proposeOnAccount(t)
 	noErr(t, "approving", f.fiefs.Approve(t.Context(), "f1", terms(fiefs.ModeApproveEach)))
+	f.agents.records = append(f.agents.records, views.PluginRecord{Instance: "Not A Name", UID: "uid-odd"})
 	f.proposeOf(t, "f2", "agent-1", "sleeve-1")
-	noErr(t, "approving", f.fiefs.Approve(t.Context(), "f2", terms(fiefs.ModeApproveEach)))
 	_, err := f.pool.Exec(t.Context(), "UPDATE fiefs.fief SET agent_id = 'Not A Name' WHERE fief_id = 'f2'")
 	noErr(t, "making its agent's name none", err)
-	f.agents.records = append(f.agents.records, views.PluginRecord{Instance: "Not A Name", CreatedAt: f.agents.records[0].CreatedAt})
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), "f2", terms(fiefs.ModeApproveEach)))
 	f.model.held = []string{"account:a#household@household:home", "fief:gone#agent@agent:agent-1", "thesis_version:1/thesis-9#fief@fief:gone"}
 	f.model.err = errDown
 	if err := f.access.repair(t.Context(), f.az); !errors.Is(err, errDown) {
@@ -402,7 +402,6 @@ func TestWhatEndedIsOverWhileThePluginsAreUnknown(t *testing.T) {
 	f := newPlacedFixture(t)
 	approve := func(id fiefs.ID) {
 		t.Helper()
-		f.proposeOf(t, id, "agent-1", "sleeve-1")
 		noErr(t, "approving", f.fiefs.Approve(t.Context(), id, terms(fiefs.ModeApproveEach)))
 	}
 	s, err := f.az.spicedbSyncer()
@@ -415,6 +414,7 @@ func TestWhatEndedIsOverWhileThePluginsAreUnknown(t *testing.T) {
 	}
 	const account, agent, followed, follows = "account@account:account-1", "agent@agent:agent-1", "1 fief", "1 follower"
 	for _, id := range []fiefs.ID{"ended", "missed", "leased"} {
+		f.proposeOf(t, id, "agent-1", "sleeve-1")
 		approve(id)
 		place(id, nil)
 	}
@@ -425,7 +425,13 @@ func TestWhatEndedIsOverWhileThePluginsAreUnknown(t *testing.T) {
 	f.wantHeld(t, "ended, by its job", "ended", account, followed)
 	_, err = f.fiefs.VoidApprovals(t.Context(), []fiefs.ID{"missed"})
 	noErr(t, "voiding", err)
+	f.proposeOf(t, "new", "agent-1", "sleeve-1")
+	if err := f.fiefs.Approve(t.Context(), "new", terms(fiefs.ModeApproveEach)); !errors.Is(err, viewsapp.ErrPluginsUnknown) {
+		t.Errorf("approving with the plugins unknown = %v, want it to say so", err)
+	}
+	f.agents.unsynced = false
 	approve("new")
+	f.agents.unsynced = true
 	place("new", viewsapp.ErrPluginsUnknown)
 	if err := f.access.repair(t.Context(), f.az); !errors.Is(err, viewsapp.ErrPluginsUnknown) {
 		t.Errorf("the repair with the plugins unknown = %v, want it to say so", err)
@@ -481,20 +487,93 @@ func TestAReinstalledAgentInheritsNoFief(t *testing.T) {
 	uninstalled("agent-1")
 	f.model.err = nil
 	leased("uninstalled while SpiceDB was down", true)
-	f.agents.records = []views.PluginRecord{{Instance: "agent-1", CreatedAt: f.at.Add(time.Minute)}}
+	f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-two"}}
 	noErr(t, "repairing", f.access.repair(t.Context(), f.az))
 	leased("another installed under its name", false)
 	f.agents.records = first
 	noErr(t, "repairing", f.access.repair(t.Context(), f.az))
 	leased("the first one still there", true)
-	f.agents.records = []views.PluginRecord{{Instance: "agent-1", CreatedAt: first[0].CreatedAt, Deleting: true}}
+	f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Deleting: true}}
 	uninstalled("agent-1")
 	leased("being uninstalled", false)
-	f.agents.records = []views.PluginRecord{{Instance: "agent-1", CreatedAt: f.at.Add(time.Minute)}}
+	f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-two"}}
 	_, err := f.fiefs.VoidApprovals(t.Context(), []fiefs.ID{"f1"})
 	noErr(t, "removing the passkey", err)
-	f.at = f.at.Add(time.Hour)
 	noErr(t, "approving again", f.fiefs.Approve(t.Context(), "f1", terms(fiefs.ModeApproveEach)))
 	f.work(t)
 	leased("approved again", true)
+}
+
+// TestAReactivatedFiefIsItsAgentsOfNow checks that approving a suspended fief again leases it
+// to the plugin installed then, and that it stays suspended while that can't be told.
+func TestAReactivatedFiefIsItsAgentsOfNow(t *testing.T) {
+	t.Parallel()
+	f := newPlacedFixture(t)
+	f.open(t, "f1", "2000", fiefs.ModeApproveEach)
+	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	noErr(t, "killing", err)
+	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
+	f.agents.records[0].UID = "uid-two"
+	again := &fiefs.Reactivation{Approval: newApproval(), Mode: fiefs.ModeApproveEach}
+	f.agents.unsynced = true
+	if _, err = f.ledger.Reapprove(t.Context(), "f1", again); !errors.Is(err, viewsapp.ErrPluginsUnknown) {
+		t.Errorf("Reapprove with the plugins unknown = %v, want it to say so", err)
+	}
+	f.agents.unsynced = false
+	uid := func() string {
+		t.Helper()
+		a, readErr := f.store.AccessOf(t.Context(), "f1")
+		noErr(t, "reading", readErr)
+		return a.AgentUID
+	}
+	if got := uid(); got != "uid-one" {
+		t.Errorf("the suspended fief is leased to %q, want uid-one", got)
+	}
+	_, err = f.ledger.Reapprove(t.Context(), "f1", again)
+	noErr(t, "approving again", err)
+	if got := uid(); got != "uid-two" {
+		t.Errorf("the reactivated fief is leased to %q, want uid-two", got)
+	}
+}
+
+// TestNoFiefIsLeasedToNobody checks that an approval of a fief, and one again after a stop,
+// is refused while its agent isn't installed, is being uninstalled or can't be told, also
+// when nothing was wired to tell it, so that no fief holds money without an agent. The
+// approval stays unused: it does what it says once the agent is there.
+func TestNoFiefIsLeasedToNobody(t *testing.T) {
+	t.Parallel()
+	f := newPlacedFixture(t)
+	installed := f.agents.records
+	refused := func(step string, state fiefs.State, do func(*fiefsapp.Fiefs) error) {
+		t.Helper()
+		f.agents.records = nil
+		if err := do(f.fiefs); !errors.Is(err, fiefsapp.ErrAgentNotInstalled) {
+			t.Errorf("%s without the agent = %v, want ErrAgentNotInstalled", step, err)
+		}
+		f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Deleting: true}}
+		if err := do(f.fiefs); !errors.Is(err, fiefsapp.ErrAgentNotInstalled) {
+			t.Errorf("%s while the agent is uninstalled = %v, want ErrAgentNotInstalled", step, err)
+		}
+		f.agents.records = installed
+		if err := do(f.fiefs.WithAgentInstalls(nil)); !errors.Is(err, fiefsapp.ErrAgentUnknown) {
+			t.Errorf("%s with nothing to ask = %v, want ErrAgentUnknown", step, err)
+		}
+		if got := f.get(t, "f1").Fief.State; got != state {
+			t.Fatalf("%s refused left the fief %s, want %s", step, got, state)
+		}
+		noErr(t, step, do(f.fiefs))
+	}
+	f.proposeOnAccount(t)
+	rules := f.rules(t, func(*fiefs.RuleSpec) {})
+	first := terms(fiefs.ModeApproveEach)
+	refused("approving", fiefs.StateProposed, func(s *fiefsapp.Fiefs) error { return s.ApproveWithRules(t.Context(), "f1", first, rules) })
+	noErr(t, "activating", f.fiefs.Activate(t.Context(), "f1"))
+	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	noErr(t, "killing", err)
+	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
+	again := &fiefs.Reactivation{Approval: newApproval(), Mode: fiefs.ModeApproveEach}
+	refused("approving again", fiefs.StateSuspended, func(s *fiefsapp.Fiefs) error {
+		_, againErr := executionapp.New(f.store, executionpg.New(joined(f.pool)), f.sources, s, f.outbox).Reapprove(t.Context(), "f1", again)
+		return againErr //nolint:wrapcheck // the test wants the error itself
+	})
 }

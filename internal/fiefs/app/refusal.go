@@ -24,6 +24,7 @@ const (
 	ruleAccount           = "account"
 	ruleAccountCash       = "account_cash"
 	ruleAccountConnection = "account_connection"
+	ruleAgentInstalled    = "agent_installed"
 
 	reasonBusy = "busy"
 )
@@ -45,12 +46,15 @@ func refusals() []refused {
 		{ErrAccountBusy, Refusal{Rule: ruleAccountCash, Reason: reasonBusy}},
 		{ErrFlowUnvalued, Refusal{Rule: ruleFiefValue, Reason: "unvalued"}},
 		{fiefs.ErrUnknownConnection, Refusal{Rule: ruleAccountConnection, Reason: "unknown"}},
+		{ErrAgentUnknown, Refusal{Rule: ruleAgentInstalled, Reason: "unknown"}},
 		// The owner can clear it: they decide on each intent that waits.
 		{ErrIntentsWait, Refusal{Rule: "waiting_intents", Reason: "undecided"}},
 		// The owner can clear it: they turn agents on in Settings.
 		{ErrAgentsOff, Refusal{Rule: "agents", Reason: "off"}},
 		// Denied: the owner has to ask anew.
 		{ErrKilled, Refusal{Rule: "kill"}},
+		// Once the agent's plugin is installed.
+		{ErrAgentNotInstalled, Refusal{Rule: ruleAgentInstalled}},
 		{ErrAskedOtherwise, Refusal{Rule: ruleChangedSince}},
 		{ErrNoApprovalNeeded, Refusal{Rule: ruleChangedSince}},
 		{ErrNoThesisVersion, Refusal{Rule: "thesis_version"}},

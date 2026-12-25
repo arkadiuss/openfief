@@ -1574,3 +1574,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43e12383a0b2
+  - type: specified_by
+    from: REQ-identity-fief-leased-to-install
+    to: SCEN-identity-fief-leased-to-install
+    created_at: 2026-12-25T22:58:07.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e343f536050
+  - type: depends_on
+    from: REQ-identity-fief-leased-to-install
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T22:58:07.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2eb2d0a50de

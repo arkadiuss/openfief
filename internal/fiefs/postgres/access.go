@@ -21,7 +21,8 @@ const readAccess = `
 	SELECT f.fief_id, f.agent_id, f.thesis_id, f.account_id, f.state,
 		CASE WHEN f.state = 'proposed' THEN 0 ELSE COALESCE(f.thesis_version, 0) END,
 		ARRAY(SELECT DISTINCT d.thesis_version FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.thesis_version IS NOT NULL ORDER BY 1),
-		COALESCE((SELECT max(d.decided_at) FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.event IN ('approve', 'reapprove')), '0001-01-01 00:00:00+00')
+		COALESCE((SELECT max(d.decided_at) FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.event IN ('approve', 'reapprove')), '0001-01-01 00:00:00+00'),
+		COALESCE((SELECT d.agent_uid FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.event IN ('approve', 'reapprove') ORDER BY d.decision_id DESC LIMIT 1), '')
 	FROM fiefs.fief f`
 
 // AccessOf implements app.AccessStore.

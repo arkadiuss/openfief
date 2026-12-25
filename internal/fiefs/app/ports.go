@@ -139,6 +139,10 @@ type Decision struct {
 	// Thesis is the version of its thesis a new fief is approved with, zero for any
 	// other decision.
 	Thesis fiefs.ThesisVersion
+	// AgentUID is the install of the agent's plugin that an approval of the fief, or its
+	// approval again after a stop, leases it to (AgentInstalls), and empty for any
+	// other decision.
+	AgentUID string
 	// Asked is what was asked for, as Asked writes it, so that the same change asked
 	// for again on its approval is known from another one.
 	Asked string

@@ -7,7 +7,6 @@ import (
 	"log/slog"
 	"slices"
 	"strings"
-	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/riverqueue/river"
@@ -27,7 +26,8 @@ import (
 // about it is refused.
 //
 // Nothing runs it yet: serve has no fiefs. What starts them there starts this too, with
-// onUninstall called for each plugin that is removed.
+// onUninstall called for each plugin that is removed, and gives it to the fiefs' use cases
+// (Fiefs.WithAgentInstalls).
 type fiefAccess struct {
 	store fiefsapp.AccessStore
 	// agents are the installed plugins, nil outside a cluster, where no agent runs and
@@ -36,12 +36,15 @@ type fiefAccess struct {
 	log    *slog.Logger
 }
 
-var _ identityapp.FiefReader = fiefAccess{}
+var (
+	_ identityapp.FiefReader = fiefAccess{}
+	_ fiefsapp.AgentInstalls = fiefAccess{}
+)
 
 // linksOf returns what the authorization model holds of a fief. Who besides the owner
 // may reach its records follows from it alone, and fiefsapp.Access says it. installed is
-// when each plugin instance was installed.
-func linksOf(a *fiefsapp.Access, installed map[string]time.Time) identity.FiefLinks {
+// the UID of each installed plugin instance.
+func linksOf(a *fiefsapp.Access, installed map[string]string) identity.FiefLinks {
 	return identity.FiefLinks{
 		ID: string(a.ID), Agent: identity.AgentID(a.ActingAgent(installed[string(a.Agent)])),
 		Thesis: a.Thesis, Version: a.Version, Followed: a.Followed, Account: string(a.SharedAccount()),
@@ -73,9 +76,15 @@ func (f fiefAccess) FiefsHolding(ctx context.Context, r identity.FiefRecord) ([]
 	return f.links(of, nil), nil
 }
 
-// installed returns when each plugin instance was installed, without those being
+// AgentInstall implements fiefsapp.AgentInstalls.
+func (f fiefAccess) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (string, error) {
+	installed, err := f.installed(ctx)
+	return installed[string(agent)], err
+}
+
+// installed returns the UID of each plugin instance by its name, without those being
 // uninstalled. It fails while the plugins aren't known yet.
-func (f fiefAccess) installed(ctx context.Context) (map[string]time.Time, error) {
+func (f fiefAccess) installed(ctx context.Context) (map[string]string, error) {
 	if f.agents == nil {
 		return nil, nil //nolint:nilnil // no cluster, no agents
 	}
@@ -83,10 +92,10 @@ func (f fiefAccess) installed(ctx context.Context) (map[string]time.Time, error)
 	if err != nil {
 		return nil, fmt.Errorf("reading which agents are installed: %w", err)
 	}
-	out := make(map[string]time.Time, len(records))
+	out := make(map[string]string, len(records))
 	for i := range records {
 		if !records[i].Deleting {
-			out[records[i].Instance] = records[i].CreatedAt
+			out[records[i].Instance] = records[i].UID
 		}
 	}
 	return out, nil
@@ -95,7 +104,7 @@ func (f fiefAccess) installed(ctx context.Context) (map[string]time.Time, error)
 // links returns the links of the fiefs the model can hold. One it can't, such as a fief
 // whose agent isn't named as a plugin instance is, is left out, so everything of it is
 // refused and the others are written all the same.
-func (f fiefAccess) links(of []fiefsapp.Access, installed map[string]time.Time) []identity.FiefLinks {
+func (f fiefAccess) links(of []fiefsapp.Access, installed map[string]string) []identity.FiefLinks {
 	out := make([]identity.FiefLinks, 0, len(of))
 	for i := range of {
 		l := linksOf(&of[i], installed)

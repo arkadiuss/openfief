@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/app/fiefs.go",
   "symbol": "Fiefs.Approve",
   "verdict": "keeps",
-  "note": "The approval's content now also carries the thesis version and hash. The account is still part of it, and Fief.Approve still refuses another account than the one named before. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the approval also keeps the install of the agent; the account it signs and its check are untouched. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dca9a72ca2efe79fad8d63189c3516aa750f4bd6ef21312805c846ca21c421f2",
-  "codeHash": "sha256:9ea3edf3d3fe75f30c6c8afd2f52f3578668cfbd2237903967fe8963b758010d",
-  "startLine": 133,
-  "endLine": 151,
-  "recordedAt": "2026-12-24T16:23:01.054Z"
+  "codeHash": "sha256:4f7d79ab175496627381fca0bab0eeb8fe417867d53e78aa8d3e0ab04bb31f93",
+  "startLine": 155,
+  "endLine": 177,
+  "recordedAt": "2026-12-25T23:19:04.251Z"
 }

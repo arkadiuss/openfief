@@ -22,16 +22,17 @@ func TestAccess(t *testing.T) {
 		for name, tt := range map[string]struct {
 			approved time.Time
 			account  ledger.AccountID
+			uid      string
 			agent    app.AgentID
 		}{
 			"never approved": {},
-			"approved once":  {approved: approved, account: "a1", agent: leased},
+			"approved once":  {approved: approved, account: "a1", uid: "uid-one", agent: leased},
 		} {
-			a := app.Access{ID: "f1", Agent: "agent-one", Thesis: "t1", Account: "a1", State: state, ApprovedAt: tt.approved}
+			a := app.Access{ID: "f1", Agent: "agent-one", Thesis: "t1", Account: "a1", State: state, ApprovedAt: tt.approved, AgentUID: tt.uid}
 			if got := a.SharedAccount(); got != tt.account {
 				t.Errorf("%q, %s: shared with %q's grant, want %q", state, name, got, tt.account)
 			}
-			if got := a.ActingAgent(approved.Add(-time.Hour)); got != tt.agent {
+			if got := a.ActingAgent("uid-one"); got != tt.agent {
 				t.Errorf("%q, %s: %q acts, want %q", state, name, got, tt.agent)
 			}
 		}
@@ -39,21 +40,21 @@ func TestAccess(t *testing.T) {
 }
 
 // TestTheAgentOfAReinstalledPlugin checks that only the plugin instance the owner leased
-// the fief to acts on it: not one installed since under the same name, one that may have
-// been in the same second, or none.
+// the fief to acts on it: not another under the same name, nor any when the approval names
+// none.
 func TestTheAgentOfAReinstalledPlugin(t *testing.T) {
 	t.Parallel()
-	approved := time.Date(2026, 11, 13, 8, 0, 0, 700, time.UTC)
-	a := app.Access{Agent: "agent-one", State: fiefs.StateActive, ApprovedAt: approved}
 	for name, tt := range map[string]struct {
-		installed time.Time
-		want      app.AgentID
+		approved, installed string
+		want                app.AgentID
 	}{
-		"before":             {approved.Truncate(time.Second).Add(-time.Second), "agent-one"},
-		"in the same second": {approved.Truncate(time.Second), ""},
-		"since":              {approved.Add(time.Minute), ""},
-		"not installed":      {time.Time{}, ""},
+		"the same":             {"uid-one", "uid-one", "agent-one"},
+		"another":              {"uid-one", "uid-two", ""},
+		"not installed":        {"uid-one", "", ""},
+		"approved without one": {"", "uid-one", ""},
+		"neither has a UID":    {"", "", ""},
 	} {
+		a := app.Access{Agent: "agent-one", State: fiefs.StateActive, AgentUID: tt.approved}
 		if got := a.ActingAgent(tt.installed); got != tt.want {
 			t.Errorf("%s: %q acts, want %q", name, got, tt.want)
 		}

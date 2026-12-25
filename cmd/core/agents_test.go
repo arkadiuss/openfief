@@ -189,6 +189,13 @@ type agentsOn struct{ why error }
 
 func (a agentsOn) MayActivate(context.Context) error { return a.why }
 
+// everyAgent is a cluster in which every agent is installed, each once.
+type everyAgent struct{}
+
+func (everyAgent) AgentInstall(_ context.Context, agent fiefsapp.AgentID) (string, error) {
+	return "uid-of-" + string(agent), nil
+}
+
 // TestNoFiefBecomesActiveWhileAgentsAreOff checks D-212 on both steps that make a fief
 // active, its activation and its approval again after a suspension: neither happens
 // while agents are off, while nobody can tell, or with no switch to ask, and the fief,
@@ -199,7 +206,7 @@ func TestNoFiefBecomesActiveWhileAgentsAreOff(t *testing.T) {
 	f := newLedgerFixture(t)
 	f.approved(t, "f1", "agent-1", "sleeve-1")
 	intents := executionpg.New(joined(f.pool))
-	bare := fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.outbox)
+	bare := fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.outbox).WithAgentInstalls(everyAgent{})
 	on, off := f.fiefs, map[string]*fiefsapp.Fiefs{
 		"off": bare.WithAgentSwitch(agentsOn{errAgentsToggleOff}), "not known": bare.WithAgentSwitch(agentsOn{errMCPDown}), "no switch": bare,
 	}
