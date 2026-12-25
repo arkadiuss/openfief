@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ef88a999a1b
+  - type: covered_by
+    from: SYM-rights-internal-views-app-answer-toolbox-uncheckable
+    to: TEST-core-mcp-without-key
+    created_at: 2026-12-25T14:45:13.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-113a5c53fd35
+  - type: implements
+    from: SYM-rights-internal-views-app-answer-toolbox-uncheckable
+    to: REQ-views-mcp-says-rights-unknown
+    created_at: 2026-12-25T14:45:13.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d6e72a3ca03

@@ -119,9 +119,24 @@ func (t *Toolbox) Call(ctx context.Context, token, name, args string) ToolResult
 	if connect.CodeOf(err) == connect.CodeUnauthenticated {
 		return ToolResult{Outcome: ToolUnauthenticated, Text: ToolFailure("the token is not accepted")}
 	}
+	if uncheckable(err) {
+		return ToolResult{Outcome: ToolReadFailed, Text: ToolFailure("%s", rightsUnknown)}
+	}
 	// What failed is not the caller's to see: the result says only that the
 	// read did not work.
 	return ToolResult{Outcome: ToolReadFailed, Text: ToolFailure("the data could not be read")}
+}
+
+// rightsUnknown is what a caller is told while the core can't check what they may read,
+// as when SpiceDB is down or its key is missing: that nothing is wrong with the call or
+// the token, and who can find out more. What is missing is the owner's to read.
+const rightsUnknown = "the core can't check right now what this token may read, so it reads nothing; the reason is in the core's log, for its owner"
+
+// uncheckable reports whether err is the read API saying that it can't tell who may read
+// what (kernel.ErrAuthzUnavailable), whose text is all a client gets of it.
+func uncheckable(err error) bool {
+	said, ok := errors.AsType[*connect.Error](err)
+	return ok && said.Code() == connect.CodeUnavailable && said.Message() == kernel.ErrAuthzUnavailable.Error()
 }
 
 // caller returns who the answerers read as: the token and the number format

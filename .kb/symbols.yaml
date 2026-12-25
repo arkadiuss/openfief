@@ -326032,3 +326032,39 @@ symbols:
         target: TEST-core-activation-switch
       - type: implements
         target: REQ-fiefs-activation-needs-agents-on
+  - id: SYM-rights-cmd-core-mcpnokey-test-testmcpwithoutspicedbskey
+    title: TestMCPWithoutSpiceDBsKey
+    status: active
+    sourceFile: cmd/core/mcpnokey_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a missing SpiceDB key, 2026-12-24
+      recorded_at: 2026-12-25T14:44:58.018Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mcp-without-key
+  - id: SYM-rights-internal-views-app-answer-toolbox-uncheckable
+    title: uncheckable
+    status: active
+    sourceFile: internal/views/app/answer/toolbox.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a missing SpiceDB key, 2026-12-24
+      recorded_at: 2026-12-25T14:45:07.569Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-mcp-without-key
+      - type: implements
+        target: REQ-views-mcp-says-rights-unknown
+  - id: SYM-rights-internal-views-app-answer-toolbox-test-testtoolboxsaysitcantcheckwhatatokenmayread
+    title: TestToolboxSaysItCantCheckWhatATokenMayRead
+    status: active
+    sourceFile: internal/views/app/answer/toolbox_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on a missing SpiceDB key, 2026-12-24
+      recorded_at: 2026-12-25T14:45:16.416Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-mcp-without-key

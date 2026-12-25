@@ -1560,3 +1560,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d447bf0dbea
+  - type: specified_by
+    from: REQ-views-mcp-says-rights-unknown
+    to: SCEN-views-mcp-rights-unknown
+    created_at: 2026-12-25T14:44:55.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20e8dbd32047
