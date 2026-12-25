@@ -1812,3 +1812,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05844de6c8de
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-place
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:57:12.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f09a576ca88
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-place
+    to: REQ-identity-placements-at-once
+    created_at: 2026-12-25T02:57:12.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d20599aad640

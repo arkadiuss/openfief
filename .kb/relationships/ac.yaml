@@ -1448,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0af4d2c894a
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-afterrevocation
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T02:55:44.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70a38e25d781
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-afterrevocation
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-25T02:55:44.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b30bb3785b87

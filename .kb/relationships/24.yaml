@@ -1455,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa440519d2cf
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-notargets-viewplugininstalled
+    to: TEST-identity-sweep-without-schema
+    created_at: 2026-12-25T05:13:40.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5ee276c0eb8

@@ -1154,6 +1154,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90b628b268d5
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-testwhatisgoneleavesnograntinthetable
+    to: TEST-identity-gone-grants
+    created_at: 2026-12-25T05:12:16.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2228245cea
   - type: implements
     from: SYM-m1-views-connectapi-fiefs-fiefservice-listfieforders
     to: REQ-views-fief-page-whole-budget

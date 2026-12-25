@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-authz-spicedb-answers",
+  "sourceFile": "cmd/core/authzkey.go",
+  "symbol": "gatedSyncer.AccountPlaced",
+  "verdict": "keeps",
+  "note": "Only the parameter changed; the gate and SpiceDB's answers are the same. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:3fa2afbefe1b953ea3ecdb984119d4841eb8350de0c337a64d431cf9c4fcf2b1",
+  "codeHash": "sha256:afdac0fc47b92265ffe4e27045a2f320e8fbde704476887ed79f8c8db1732ee6",
+  "startLine": 179,
+  "endLine": 188,
+  "recordedAt": "2026-12-25T03:29:52.005Z"
+}

@@ -102,7 +102,10 @@ func newFakeDirectory() *fakeDirectory {
 	}
 }
 
-func (d *fakeDirectory) TargetExists(_ context.Context, t identity.GrantTarget) (bool, error) {
+func (d *fakeDirectory) TargetExists(ctx context.Context, t identity.GrantTarget) (bool, error) {
+	if err := ctx.Err(); err != nil {
+		return false, fmt.Errorf("the directory: %w", err)
+	}
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	switch t.Kind {
@@ -147,6 +150,13 @@ func (d *fakeDirectory) AccessViewPlugins(ctx context.Context) ([]string, error)
 		return nil, err
 	}
 	return slices.DeleteFunc(names, func(name string) bool { return name == pluginUI }), nil
+}
+
+// addSleeve makes the sleeve id again.
+func (d *fakeDirectory) addSleeve(id string) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	d.sleeves[id] = true
 }
 
 // remove takes the account, the sleeve or the plugin away.

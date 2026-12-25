@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6c795011523
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-sleeveof
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:56:44.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06a7958b0c7d

@@ -1189,3 +1189,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5aa05980139c
+  - type: verified_by
+    from: SCEN-identity-placements-at-once
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:53:13.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edc2a608edac

@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82feb5409cd5
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzsync-test-insleeves
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T02:54:12.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e6d2a83f826
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-testdemoreconcileswhatdidnotreachspicedb
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T02:54:55.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c810ac027d6

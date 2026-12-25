@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2946b84e9826
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-testcorefollowsitstables
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T02:54:41.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe59a763f28a

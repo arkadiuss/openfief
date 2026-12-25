@@ -288,9 +288,7 @@ func TestCallbacksLeaveThePoolToTheOwner(t *testing.T) {
 	}
 	w.awaitHeld(t, 3) // one of each kind
 	w.within(t, "removing the passkey", w.removeSigner)
-	if n := w.db.Stat().AcquiredConns(); n > 4 {
-		t.Errorf("%d of 6 connections are held, want 3 by the calls, and one that is moving", n)
-	}
+	w.awaitHeldAtMost(t, 3) // each call that is still being refused holds one for a moment
 }
 
 // onPool has the consumers of w, and the calls to their takers and enders, run on a
@@ -538,6 +536,18 @@ func (w *approvalWorld) awaitHeld(t *testing.T, n int32) {
 		select {
 		case <-deadline:
 			t.Fatalf("only %d connections are held, want %d", w.db.Stat().AcquiredConns(), n)
+		case <-time.After(time.Millisecond):
+		}
+	}
+}
+
+// awaitHeldAtMost returns once no more than n connections of w's pool are held.
+func (w *approvalWorld) awaitHeldAtMost(t *testing.T, n int32) {
+	t.Helper()
+	for deadline := time.After(soon); w.db.Stat().AcquiredConns() > n; {
+		select {
+		case <-deadline:
+			t.Fatalf("%d connections are still held, want at most %d", w.db.Stat().AcquiredConns(), n)
 		case <-time.After(time.Millisecond):
 		}
 	}

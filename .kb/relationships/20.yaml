@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-08331ea99215
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzsync-test-testplacementsyncpassesidson
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T02:54:06.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abd602a7b54a
+  - type: executable_for
+    from: SYM-rights-internal-identity-postgres-approvalforce-test-approvalworld-awaitheldatmost
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-25T07:14:22.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32cb3c6b6bcc

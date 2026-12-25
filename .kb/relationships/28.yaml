@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8f49dad7b0d
+  - type: covered_by
+    from: SYM-rights-cmd-core-authz-placementsync-sleeveof
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T02:53:47.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-378816f3f0e1
+  - type: implements
+    from: SYM-rights-cmd-core-authz-placementsync-sleeveof
+    to: REQ-identity-placements-at-once
+    created_at: 2026-12-25T02:53:47.629Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dc1fcf43863

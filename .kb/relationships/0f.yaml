@@ -1560,6 +1560,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dab12c72266c
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-lock
+    to: TEST-identity-model-write-wait
+    created_at: 2026-12-25T04:23:04.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e4e49d5f96b
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-lock
+    to: REQ-identity-model-write-wait
+    created_at: 2026-12-25T04:23:04.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69eb9f47effb
   - type: implements
     from: SYM-m1-views-ui-fiefwords-ruleof
     to: REQ-ui-fief-pages-read-only

@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a130b01225a1
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-testacallerwholeavesstillgetsthechecks
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T02:55:01.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cda7d2bafd1

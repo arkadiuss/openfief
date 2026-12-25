@@ -1448,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b5fe5cc6fbc
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzsync-test-insleeves-read
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T02:54:19.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71da4e0284da
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grants-test-fakedirectory-addsleeve
+    to: TEST-identity-gone-grants
+    created_at: 2026-12-25T05:12:57.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de10d9740e3d

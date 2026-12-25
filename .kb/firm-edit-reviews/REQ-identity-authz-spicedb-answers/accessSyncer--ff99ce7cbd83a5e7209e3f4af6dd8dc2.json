@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-authz-spicedb-answers",
+  "sourceFile": "cmd/core/authz.go",
+  "symbol": "accessSyncer",
+  "verdict": "keeps",
+  "note": "SpiceDB still answers. What is told of a placement is now the sleeve the portfolio holds by then, read again after the write, so an older move can't stay. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:3fa2afbefe1b953ea3ecdb984119d4841eb8350de0c337a64d431cf9c4fcf2b1",
+  "codeHash": "sha256:667dd6daf215dae221cda6c4d1eb3658c966d75d52350103458d3f9e1d58807e",
+  "startLine": 299,
+  "endLine": 304,
+  "recordedAt": "2026-12-25T03:29:52.005Z"
+}

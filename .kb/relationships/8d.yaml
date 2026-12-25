@@ -1525,6 +1525,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8f577254a03
+  - type: specified_by
+    from: REQ-identity-schema-restored
+    to: SCEN-identity-schema-restored
+    created_at: 2026-12-25T02:53:24.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c755154dd46
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkillscope-type
     to: REQ-views-fief-page-whole-budget

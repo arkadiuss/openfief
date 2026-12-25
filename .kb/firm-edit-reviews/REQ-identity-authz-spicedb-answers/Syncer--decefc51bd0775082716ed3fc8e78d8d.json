@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-authz-spicedb-answers",
+  "sourceFile": "internal/identity/spicedb/syncer.go",
+  "symbol": "Syncer",
+  "verdict": "keeps",
+  "note": "The lock's kind changed and a remembered schema text is gone. SpiceDB still answers every check. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:3fa2afbefe1b953ea3ecdb984119d4841eb8350de0c337a64d431cf9c4fcf2b1",
+  "codeHash": "sha256:f10dcc799f57859e236dc567786a9d4cb2f87fc9c00e1fac58a40271bae823a1",
+  "startLine": 81,
+  "endLine": 92,
+  "recordedAt": "2026-12-25T04:44:34.818Z"
+}

@@ -1161,3 +1161,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e6342268dc7
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-testarevocationthatfailsgivestheaccessback
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T02:55:14.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ab86373210a

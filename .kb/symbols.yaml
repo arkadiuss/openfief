@@ -179564,19 +179564,6 @@ symbols:
         target: TEST-identity-grants-app
       - type: implements
         target: REQ-identity-grants-per-account-sleeve-household
-  - id: SYM-grants-internal-identity-app-grants-grants-gonesides
-    title: Grants.goneSides
-    status: active
-    sourceFile: internal/identity/app/grants.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-11-13T10:05:52.169Z
-    relationships:
-      - type: covered_by
-        target: TEST-identity-grants-app
-      - type: implements
-        target: REQ-identity-grants-per-account-sleeve-household
   - id: SYM-grants-internal-identity-app-grants-grants-revokestored
     title: Grants.revokeStored
     status: active
@@ -255507,19 +255494,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-authz-wait
-  - id: SYM-core-authzwait-demo-step
-    title: authorization.demoStep
-    status: active
-    sourceFile: cmd/core/authzwait.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-11-22T09:29:10.722Z
-    relationships:
-      - type: covered_by
-        target: TEST-core-authz-wait
-      - type: implements
-        target: REQ-demo-spicedb-reconciled-after-reseed
   - id: SYM-core-authzwait-placements
     title: placements
     status: active
@@ -327734,6 +327708,1045 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-models-postgres-store
+  - id: SYM-rights-cmd-core-authz-authorization-fellbehind
+    title: authorization.fellBehind
+    status: active
+    sourceFile: cmd/core/authz.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:53:27.438Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authz-authorization-registryoptions
+    title: authorization.registryOptions
+    status: active
+    sourceFile: cmd/core/authz.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:53:37.686Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authz-placementsync-sleeveof
+    title: placementSync.sleeveOf
+    status: active
+    sourceFile: cmd/core/authz.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:53:43.716Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-authz-sync
+      - type: implements
+        target: REQ-identity-placements-at-once
+  - id: SYM-rights-cmd-core-authz-test-testnewauthorizationpolicy
+    title: TestNewAuthorizationPolicy
+    status: active
+    sourceFile: cmd/core/authz_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:53:50.242Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-authz-flags
+  - id: SYM-rights-cmd-core-authz-test-testnewauthorizationspicedb
+    title: TestNewAuthorizationSpiceDB
+    status: active
+    sourceFile: cmd/core/authz_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:53:56.635Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-authz-flags
+  - id: SYM-rights-cmd-core-authzsync-test-testplacementsyncpassesidson
+    title: TestPlacementSyncPassesIDsOn
+    status: active
+    sourceFile: cmd/core/authzsync_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:54:03.126Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-authz-sync
+  - id: SYM-rights-cmd-core-authzsync-test-insleeves
+    title: inSleeves
+    status: active
+    sourceFile: cmd/core/authzsync_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:54:08.653Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-authz-sync
+  - id: SYM-rights-cmd-core-authzsync-test-insleeves-read
+    title: inSleeves.read
+    status: active
+    sourceFile: cmd/core/authzsync_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:54:14.802Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-authz-sync
+  - id: SYM-rights-cmd-core-authzwait-authorization-followtables
+    title: authorization.followTables
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:54:21.058Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authzwait-repeated
+    title: repeated
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:54:27.048Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authzwait-repeated-report
+    title: repeated.report
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:54:32.231Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authzwait-test-testcorefollowsitstables
+    title: TestCoreFollowsItsTables
+    status: active
+    sourceFile: cmd/core/authzwait_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:54:37.929Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-cmd-core-authzwait-test-testcorereconcilesnowandthen
+    title: TestCoreReconcilesNowAndThen
+    status: active
+    sourceFile: cmd/core/authzwait_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:54:44.036Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-cmd-core-authzwait-test-testdemoreconcileswhatdidnotreachspicedb
+    title: TestDemoReconcilesWhatDidNotReachSpiceDB
+    status: active
+    sourceFile: cmd/core/authzwait_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:54:51.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-internal-identity-app-grantrace-test-testacallerwholeavesstillgetsthechecks
+    title: TestACallerWhoLeavesStillGetsTheChecks
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:54:57.296Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testarevocationendswhatwasgivenwhileitwasopen
+    title: TestARevocationEndsWhatWasGivenWhileItWasOpen
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:55:03.326Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testarevocationthatfailsgivestheaccessback
+    title: TestARevocationThatFailsGivesTheAccessBack
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:55:10.529Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-testthesweependsarevokedviewersgrants
+    title: TestTheSweepEndsARevokedViewersGrants
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:55:16.126Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-grantfixture-grantbeforecommit
+    title: grantFixture.grantBeforeCommit
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:55:20.968Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grantrace-test-grantfixture-viewer
+    title: grantFixture.viewer
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:55:26.247Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grants-grants-withrepair
+    title: Grants.WithRepair
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:55:33.504Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-at-once
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-internal-identity-app-grants-grants-afterrevocation
+    title: Grants.afterRevocation
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:55:40.238Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-app-grants-grants-fellbehind
+    title: Grants.fellBehind
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:55:47.274Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-at-once
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-internal-identity-app-grants-grants-viewergone
+    title: Grants.viewerGone
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:55:53.668Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-grants-at-once
+      - type: implements
+        target: REQ-identity-grants-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-testatablethatneverstopschanging
+    title: TestATableThatNeverStopsChanging
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:56:00.071Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-testtwomovesthatcross
+    title: TestTwoMovesThatCross
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:56:06.437Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-crossmoves
+    title: crossMoves
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:56:12.842Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-in
+    title: in
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:56:18.625Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-move
+    title: move
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:56:25.148Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-moved
+    title: moved
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:56:31.762Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-sleeveof
+    title: sleeveOf
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:56:39.320Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-converge-test-wantsleeve
+    title: wantSleeve
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:56:45.945Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-reconcile-at-once
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractareplacedschemaiswrittenagain
+    title: TestContractAReplacedSchemaIsWrittenAgain
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:56:51.203Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-schema-restored
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-countedschemas
+    title: countedSchemas
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:56:57.091Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-schema-restored
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-countedschemas-writeschema
+    title: countedSchemas.WriteSchema
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:57:02.619Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-schema-restored
+  - id: SYM-rights-internal-identity-spicedb-syncer-syncer-place
+    title: Syncer.place
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:57:08.189Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-reconcile-at-once
+      - type: implements
+        target: REQ-identity-placements-at-once
+  - id: SYM-rights-internal-identity-spicedb-syncer-test-testsyncerfails
+    title: TestSyncerFails
+    status: active
+    sourceFile: internal/identity/spicedb/syncer_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:57:19.632Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-spicedb-syncer
+  - id: SYM-rights-internal-identity-spicedb-syncer-test-testsyncerrefusesaniditcanttake
+    title: TestSyncerRefusesAnIDItCantTake
+    status: active
+    sourceFile: internal/identity/spicedb/syncer_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:57:25.367Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-spicedb-syncer
+  - id: SYM-rights-internal-identity-spicedb-syncer-test-testsyncerreportsafailedwrite
+    title: TestSyncerReportsAFailedWrite
+    status: active
+    sourceFile: internal/identity/spicedb/syncer_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:57:31.115Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-spicedb-syncer
+  - id: SYM-rights-internal-identity-spicedb-syncer-test-testsyncerwritesareplacedschemaagain
+    title: TestSyncerWritesAReplacedSchemaAgain
+    status: active
+    sourceFile: internal/identity/spicedb/syncer_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
+      recorded_at: 2026-12-25T02:57:36.752Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-schema-restored
+  - id: SYM-rights-cmd-core-authz-reconcileonce
+    title: reconcileOnce
+    status: active
+    sourceFile: cmd/core/authz.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:20:51.608Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-identity-model-write-wait
+  - id: SYM-rights-cmd-core-authzsync-test-writelog
+    title: writeLog
+    status: active
+    sourceFile: cmd/core/authzsync_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:20:59.530Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-authz-sync
+  - id: SYM-rights-cmd-core-authzsync-test-writelog-writerelationships
+    title: writeLog.WriteRelationships
+    status: active
+    sourceFile: cmd/core/authzsync_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:21:05.784Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-authz-sync
+  - id: SYM-rights-cmd-core-authzwait-demofollower
+    title: demoFollower
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:21:11.945Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authzwait-demofollower-step
+    title: demoFollower.step
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:21:17.849Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authzwait-repair
+    title: repair
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:21:23.932Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-identity-failed-grant-end
+  - id: SYM-rights-cmd-core-authzwait-repair-due
+    title: repair.due
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:21:29.947Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-identity-failed-grant-end
+  - id: SYM-rights-cmd-core-authzwait-repair-run
+    title: repair.run
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:21:36.111Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-identity-failed-grant-end
+  - id: SYM-rights-cmd-core-authzwait-test-testdemotriesaforcedreconcileagain
+    title: TestDemoTriesAForcedReconcileAgain
+    status: active
+    sourceFile: cmd/core/authzwait_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:21:42.500Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-cmd-core-authzwait-test-testnoreconcilewaitsforever
+    title: TestNoReconcileWaitsForever
+    status: active
+    sourceFile: cmd/core/authzwait_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:21:48.957Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-cmd-core-authzwait-test-testrepairsweepsforamarkonly
+    title: TestRepairSweepsForAMarkOnly
+    status: active
+    sourceFile: cmd/core/authzwait_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:21:55.612Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-cmd-core-authzwait-test-authorization-repairing
+    title: authorization.repairing
+    status: active
+    sourceFile: cmd/core/authzwait_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:22:03.194Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-cmd-core-grants-sweepgone
+    title: sweepGone
+    status: active
+    sourceFile: cmd/core/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:22:09.727Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-deleted-sleeve-grant
+      - type: implements
+        target: REQ-identity-failed-grant-end
+  - id: SYM-rights-cmd-core-grants-test-testadeletedsleevesgrantstaysended
+    title: TestADeletedSleevesGrantStaysEnded
+    status: active
+    sourceFile: cmd/core/grants_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:22:17.260Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-deleted-sleeve-grant
+  - id: SYM-rights-internal-identity-spicedb-contract-test-contractclient
+    title: contractClient
+    status: active
+    sourceFile: internal/identity/spicedb/contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:22:23.787Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-schema-restored
+  - id: SYM-rights-internal-identity-spicedb-contract-test-newcontract
+    title: newContract
+    status: active
+    sourceFile: internal/identity/spicedb/contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:22:30.871Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-schema-restored
+  - id: SYM-rights-internal-identity-spicedb-converge-test-testawritewaitsnolongerthanitscaller
+    title: TestAWriteWaitsNoLongerThanItsCaller
+    status: active
+    sourceFile: internal/identity/spicedb/converge_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:22:38.917Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-model-write-wait
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractanemptyspicedbgetstheschema
+    title: TestContractAnEmptySpiceDBGetsTheSchema
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:22:47.178Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-schema-restored
+  - id: SYM-rights-internal-identity-spicedb-syncer-syncer-lock
+    title: Syncer.lock
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:22:57.352Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-model-write-wait
+      - type: implements
+        target: REQ-identity-model-write-wait
+  - id: SYM-rights-internal-identity-spicedb-syncer-syncer-unlock
+    title: Syncer.unlock
+    status: active
+    sourceFile: internal/identity/spicedb/syncer.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:23:08.001Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-model-write-wait
+      - type: implements
+        target: REQ-identity-model-write-wait
+  - id: SYM-rights-internal-identity-spicedb-syncer-test-schemalog-diffschema
+    title: schemaLog.DiffSchema
+    status: active
+    sourceFile: internal/identity/spicedb/syncer_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings H-1 to H-4, 2026-12-25
+      recorded_at: 2026-12-25T04:23:17.707Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-schema-restored
+  - id: SYM-rights-cmd-core-authzwait-repairtimer
+    title: repairTimer
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:10:26.517Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authzwait-repairtimer-mark
+    title: repairTimer.mark
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:10:37.444Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authzwait-repairtimer-restart
+    title: repairTimer.restart
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:10:50.293Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authzwait-repairtimer-takes
+    title: repairTimer.takes
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:11:04.343Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-follows-tables
+      - type: implements
+        target: REQ-core-spicedb-repaired
+  - id: SYM-rights-cmd-core-authzwait-test-testamarkthatcomeswiththetickisswept
+    title: TestAMarkThatComesWithTheTickIsSwept
+    status: active
+    sourceFile: cmd/core/authzwait_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:11:14.161Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-cmd-core-authzwait-test-testchangesinarowdonotputtherepairoff
+    title: TestChangesInARowDoNotPutTheRepairOff
+    status: active
+    sourceFile: cmd/core/authzwait_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:11:28.552Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-cmd-core-authzwait-test-testdemosweepsonlywhatstaysput
+    title: TestDemoSweepsOnlyWhatStaysPut
+    status: active
+    sourceFile: cmd/core/authzwait_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:11:35.958Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-internal-identity-app-grantrace-test-testasweepasksagainbeforeitends
+    title: TestASweepAsksAgainBeforeItEnds
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:11:44.437Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-gone-grants
+  - id: SYM-rights-internal-identity-app-grantrace-test-testasweepgoesonpastagrantitcannotend
+    title: TestASweepGoesOnPastAGrantItCannotEnd
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:11:56.297Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-gone-grants
+  - id: SYM-rights-internal-identity-app-grantrace-test-testwhatisgoneleavesnograntinthetable
+    title: TestWhatIsGoneLeavesNoGrantInTheTable
+    status: active
+    sourceFile: internal/identity/app/grantrace_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:12:08.478Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-gone-grants
+  - id: SYM-rights-internal-identity-app-grants-grants-end
+    title: Grants.end
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:12:18.816Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-gone-grants
+      - type: implements
+        target: REQ-identity-failed-grant-end
+  - id: SYM-rights-internal-identity-app-grants-grants-endifgone
+    title: Grants.endIfGone
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:12:29.072Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-gone-grants
+      - type: implements
+        target: REQ-identity-failed-grant-end
+  - id: SYM-rights-internal-identity-app-grants-grants-endstored
+    title: Grants.endStored
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:12:39.552Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-identity-gone-grants
+      - type: implements
+        target: REQ-identity-failed-grant-end
+  - id: SYM-rights-internal-identity-app-grants-test-fakedirectory-addsleeve
+    title: fakeDirectory.addSleeve
+    status: active
+    sourceFile: internal/identity/app/grants_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:12:50.326Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-gone-grants
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractasweepbeforetheschemaleavesthereconcilefree
+    title: TestContractASweepBeforeTheSchemaLeavesTheReconcileFree
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:13:00.146Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-sweep-without-schema
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-notargets
+    title: noTargets
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:13:09.841Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-sweep-without-schema
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-notargets-targetexists
+    title: noTargets.TargetExists
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:13:19.290Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-sweep-without-schema
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-notargets-viewplugininstalled
+    title: noTargets.ViewPluginInstalled
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:13:31.093Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-sweep-without-schema
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant
+    title: oneGrant
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:13:42.890Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-identity-sweep-without-schema
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant-appendaudit
+    title: oneGrant.AppendAudit
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:13:48.849Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-sweep-without-schema
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant-atomically
+    title: oneGrant.Atomically
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:13:55.048Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-sweep-without-schema
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant-grants
+    title: oneGrant.Grants
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:14:00.726Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-sweep-without-schema
+  - id: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant-revokegrants
+    title: oneGrant.RevokeGrants
+    status: active
+    sourceFile: internal/identity/spicedb/grants_contract_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings I-1 to I-4, 2026-12-25
+      recorded_at: 2026-12-25T05:14:06.859Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-sweep-without-schema
+  - id: SYM-rights-cmd-core-authzwait-test-within
+    title: within
+    status: active
+    origin:
+      kind: agent
+      ref: The architecture test on sleeps in tests, 2026-12-25
+      recorded_at: 2026-12-25T06:40:36.291Z
+    granularity_reason: module-level-behavior
+    sourceFile: cmd/core/authzwait_test.go
+    symbol_role: behavioral
+    relationships:
+      - type: executable_for
+        target: TEST-core-follows-tables
+  - id: SYM-rights-internal-identity-postgres-approvalforce-test-approvalworld-awaitheldatmost
+    title: approvalWorld.awaitHeldAtMost
+    status: active
+    sourceFile: internal/identity/postgres/approvalforce_test.go
+    origin:
+      kind: agent
+      ref: A flaky count of connections found while testing a1a451b3, 2026-12-25
+      recorded_at: 2026-12-25T07:14:15.338Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-force-postgres
   - id: SYM-m1-views-ui-fiefs-test-testafiefspageopensaftersigningin
     title: TestAFiefsPageOpensAfterSigningIn
     status: active

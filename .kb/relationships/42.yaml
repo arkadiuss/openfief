@@ -1588,3 +1588,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06d4229cee59
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-countedschemas
+    to: TEST-identity-schema-restored
+    created_at: 2026-12-25T02:57:00.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87369916b153
