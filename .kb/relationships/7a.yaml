@@ -1386,6 +1386,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e71dff4d4b88
   - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractdirect
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:01:09.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cadc983b452d
+  - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-directfill
     to: TEST-core-gateway-direct-trades
     created_at: 2026-12-24T12:55:20.963Z

@@ -1540,6 +1540,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5d2addc2702b
   - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-said
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T16:58:56.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98a279535645
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractrefuses
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:00:49.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ee25a1bf397
+  - type: implements
+    from: SYM-m1-execution-brokertest-memory-memory-open
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:12:20.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9dc65b49b5c
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-memory-memory-open
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:12:20.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f949bf81b011
+  - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradethatleavesenoughsuspendsnobody
     to: TEST-core-gateway-direct-trades
     created_at: 2026-12-24T12:55:44.616Z

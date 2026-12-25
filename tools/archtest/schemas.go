@@ -10,10 +10,11 @@ import (
 )
 
 // schemaOwners maps each PostgreSQL schema a context owns to that context:
-// every context's own, and River's job queue, which valuation migrates and
-// runs (D-36).
+// every context's own, River's job queue, which valuation migrates and
+// runs (D-36), and the simulated broker's records, which execution keeps apart from
+// its own (D-233).
 func schemaOwners() map[string]string {
-	owners := map[string]string{"river": ctxValuation}
+	owners := map[string]string{"river": ctxValuation, "simbroker": ctxExecution}
 	for ctx := range contextMap() {
 		owners[ctx] = ctx
 	}

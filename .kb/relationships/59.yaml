@@ -1280,6 +1280,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f81219e97476
+  - type: implements
+    from: SYM-m1-execution-brokertest-lossy-lossy-faultnext
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:11:25.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c51ba55557e
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-lossy-lossy-faultnext
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:11:25.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da5afad7467d
   - type: executable_for
     from: SYM-approval-views-app-answer-approvals-content-test-newfief
     to: TEST-approval-formats

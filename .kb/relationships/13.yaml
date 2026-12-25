@@ -1588,6 +1588,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3327e3e3fe9a
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-simulated-restart
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:56:44.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20e4d767c0e2
   - type: covered_by
     from: SYM-approval-views-ui-fiefapprovals-atstakewords
     to: TEST-ui-fief-approvals

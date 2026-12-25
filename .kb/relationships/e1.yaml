@@ -1343,3 +1343,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a48c490e1347
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-rig-closes
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T16:58:17.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b025b7f2593

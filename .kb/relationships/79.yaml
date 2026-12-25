@@ -1630,6 +1630,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01b5a3548f15
+  - type: implements
+    from: SYM-m1-execution-brokertest-memory-remembered
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:12:06.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df785bf21803
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-memory-remembered
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:12:06.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d08ceece34b7
   - type: covered_by
     from: SYM-gateway-execution-account-books-comparecash
     to: TEST-execution-compare-account

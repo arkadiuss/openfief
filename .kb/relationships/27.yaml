@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6260d52da2d2
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-everycall
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:28:00.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed4a05003778

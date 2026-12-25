@@ -1476,6 +1476,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ebe3e408f00
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractreplicas
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:01:18.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-230797a0343a
   - type: verified_by
     from: SCEN-execution-unimported-cash-suspends-none
     to: TEST-execution-compare-account

@@ -1609,24 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-37d741502df9
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-broker-setnext
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:37:37.258Z
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-placearound
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:55:29.568Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-b9198d78fa6e
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-broker-setnext
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:37:37.285Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8ec24ecfbe6b
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-broker-setnext
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:37:37.349Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2a2fcfeb809b
+    id: rel-19069fee99f9

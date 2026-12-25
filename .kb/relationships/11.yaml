@@ -1364,6 +1364,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-247573fc42ba
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-closesfunc
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:08:22.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-788e7251e09d
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-takerfunc
     to: TEST-core-fief-approvals

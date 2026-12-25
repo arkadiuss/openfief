@@ -1294,6 +1294,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-efe8fb6ab100
+  - type: implements
+    from: SYM-m1-execution-brokertest-lossy-lossy-cancel
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:11:51.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a17983e19c0d
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-lossy-lossy-cancel
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:11:51.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1dd06837393
   - type: covered_by
     from: SYM-gateway-execution-account-leeway-short
     to: TEST-execution-compare-account

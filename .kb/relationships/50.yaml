@@ -1245,6 +1245,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98ff7cc7e568
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractweekend
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:00:09.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6953b0c4b399
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-testadaybeginswheretheclockis
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:08:41.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ce0002be486
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-scanevent
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:14:42.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12a7686d77bb
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-scanevent
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:14:42.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dd4da191cbc
   - type: covered_by
     from: SYM-approval-views-ui-approvalview-approvalviewsof
     to: TEST-ui-approvals
@@ -1259,27 +1287,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-631038693f91
-  - type: covered_by
-    from: SYM-rights-cmd-core-authzenforced-gatedauthorizer-enforcestokengrants
-    to: TEST-core-mcp
-    created_at: 2026-12-24T16:30:11.222Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4f24f6408be5
-  - type: implements
-    from: SYM-rights-cmd-core-authzenforced-gatedauthorizer-enforcestokengrants
-    to: REQ-views-mcp-needs-grant-enforcement
-    created_at: 2026-12-24T16:30:11.244Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-30def1d852f1
-  - type: executable_for
-    from: SYM-rights-internal-identity-spicedb-fake-test-matches
-    to: TEST-identity-fief-rights
-    created_at: 2026-12-24T18:38:52.578Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d178d5a37c3d
   - type: covered_by
     from: SYM-gateway-execution-unbooked-allowance-explainboth
     to: TEST-execution-compare-account
@@ -1301,3 +1308,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ef70aafdab1
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzenforced-gatedauthorizer-enforcestokengrants
+    to: TEST-core-mcp
+    created_at: 2026-12-24T16:30:11.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f24f6408be5
+  - type: implements
+    from: SYM-rights-cmd-core-authzenforced-gatedauthorizer-enforcestokengrants
+    to: REQ-views-mcp-needs-grant-enforcement
+    created_at: 2026-12-24T16:30:11.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30def1d852f1
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fake-test-matches
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T18:38:52.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d178d5a37c3d
