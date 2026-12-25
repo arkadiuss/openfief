@@ -340423,6 +340423,126 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-plugins
+  - id: SYM-fp-attention-installedsyncs
+    title: InstalledSyncs
+    status: active
+    sourceFile: internal/attention/app/checks.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T13:07:56.427Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-sync-checks
+      - type: implements
+        target: REQ-attention-uninstalled-syncs
+  - id: SYM-fp-attention-installedsyncs-syncstatuses
+    title: InstalledSyncs.SyncStatuses
+    status: active
+    sourceFile: internal/attention/app/checks.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T13:08:13.726Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-sync-checks
+      - type: implements
+        target: REQ-attention-uninstalled-syncs
+  - id: SYM-fp-core-syncchecks
+    title: syncChecks
+    status: active
+    sourceFile: cmd/core/syncchecks.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T13:08:33.857Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-sync-checks
+      - type: implements
+        target: REQ-attention-uninstalled-syncs
+  - id: SYM-fp-core-syncsof
+    title: syncsOf
+    status: active
+    sourceFile: cmd/core/syncchecks.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T13:08:54.791Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-sync-checks
+      - type: implements
+        target: REQ-attention-uninstalled-syncs
+  - id: SYM-fp-test-core-testsyncchecksofinstalledplugins
+    title: TestSyncChecksOfInstalledPlugins
+    status: active
+    sourceFile: cmd/core/syncchecks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T13:09:13.568Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-sync-checks
+  - id: SYM-fp-test-core-testsyncchecksneverguess
+    title: TestSyncChecksNeverGuess
+    status: active
+    sourceFile: cmd/core/syncchecks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T13:09:41.020Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-sync-checks
+  - id: SYM-fp-test-core-troubled
+    title: troubled
+    status: active
+    sourceFile: cmd/core/syncchecks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T13:09:58.039Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-sync-checks
+  - id: SYM-fp-test-core-subjectsof
+    title: subjectsOf
+    status: active
+    sourceFile: cmd/core/syncchecks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T13:10:15.330Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-sync-checks
+  - id: SYM-fp-test-core-syncsonrecord
+    title: syncsOnRecord
+    status: active
+    sourceFile: cmd/core/syncchecks_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T13:10:31.495Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-sync-checks
+  - id: SYM-fp-test-core-syncsonrecord-syncstatuses
+    title: syncsOnRecord.SyncStatuses
+    status: active
+    sourceFile: cmd/core/syncchecks_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T13:10:48.070Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-sync-checks
   - id: SYM-fp-eodhd-foundlisting
     title: foundListing
     status: active

@@ -1490,3 +1490,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-237ca925d2df
+  - type: implements
+    from: SYM-fp-attention-installedsyncs
+    to: REQ-attention-uninstalled-syncs
+    created_at: 2026-12-25T13:08:07.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4dd7f86b331
+  - type: covered_by
+    from: SYM-fp-attention-installedsyncs
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:08:07.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26fbfc62bdb3

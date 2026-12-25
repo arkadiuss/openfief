@@ -215,7 +215,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		return nil, err
 	}
 	agents, attn, err := newAgentsAndAttention(pool, changes, auth, cfg.Auth.Origins, l, vstore, checks, now, log,
-		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location, demo: cfg.Auth.DemoSessions}, ungrantedViewPluginsIn(installed, acc.grants))
+		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location, demo: cfg.Auth.DemoSessions}, append(syncChecks(ingestpg.New(joined(pool)), installed), ungrantedViewPluginsIn(installed, acc.grants))...)
 	if err != nil {
 		return nil, err
 	}

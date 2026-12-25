@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Only the handler of the plugin port is wrapped, to serve the owner's fief pages. The River client, its workers and the revaluation jobs are as they were. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: only the wiring of the attention checks for syncs moved to syncchecks.go. How changes enqueue revaluations in River is untouched; read in cmd/core/core.go and attention.go. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:82e5acfcea9f57556a77217d58d937b66b591d5842e970064e2fc1330fa6d98a",
+  "codeHash": "sha256:0083328e668d8cd9d3ccc70cbb0845126f85afb5e65d3c26af833f245b2c82b2",
   "startLine": 194,
   "endLine": 256,
-  "recordedAt": "2026-12-25T00:19:45.643Z"
+  "recordedAt": "2026-12-25T17:54:18.133Z"
 }

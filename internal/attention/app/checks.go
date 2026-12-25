@@ -325,6 +325,36 @@ type Syncs interface {
 	SyncStatuses(ctx context.Context) ([]ingest.SyncStatus, error)
 }
 
+// InstalledSyncs are the statuses of Syncs that are of an instance Installed
+// names, so an uninstalled one, whose syncs stay on record, needs nothing from
+// the owner any more: its items clear, and none is raised for it.
+type InstalledSyncs struct {
+	Syncs Syncs
+	// Installed returns the names of the installed plugin instances, running or
+	// not. While they aren't known it fails, and so do the checks that read
+	// the statuses: no item is raised or cleared on a guess.
+	Installed func(ctx context.Context) ([]string, error)
+}
+
+// SyncStatuses implements Syncs.
+func (s InstalledSyncs) SyncStatuses(ctx context.Context) ([]ingest.SyncStatus, error) {
+	names, err := s.Installed(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("the installed plugins: %w", err)
+	}
+	statuses, err := s.Syncs.SyncStatuses(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("the syncs of the installed plugins: %w", err)
+	}
+	out := make([]ingest.SyncStatus, 0, len(statuses))
+	for i := range statuses {
+		if slices.Contains(names, statuses[i].Instance) {
+			out = append(out, statuses[i])
+		}
+	}
+	return out, nil
+}
+
 // FailingSyncs is the check of connector syncs (D-196): each instance whose
 // sync keeps failing (ingest.SyncStatus.KeepsFailing) is a condition, its
 // subject the instance, its detail when the failures began, to the minute,

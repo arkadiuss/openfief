@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71b4a44eb3cb
+  - type: executable_for
+    from: SYM-fp-test-core-syncsonrecord
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:10:40.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a021b7d24119
