@@ -24,9 +24,10 @@ func (noWakes) Consider(context.Context, fiefs.ID) error          { return nil }
 func (noWakes) Run(context.Context, app.WakeID) (app.Wake, error) { return app.Wake{}, nil }
 
 func (noWakes) Stop(context.Context, app.WakeID) error { return nil }
+func (noWakes) Forget(context.Context) error           { return nil }
 
 func limits() orchestration.Limits {
-	return orchestration.Limits{Start: time.Minute, Run: time.Hour, Stop: time.Minute, Prices: time.Hour, Failures: 1}
+	return orchestration.Limits{Start: time.Minute, Run: time.Hour, Stop: time.Minute, Prices: time.Hour, Failures: 1, KeepEvents: time.Hour, KeepWakes: time.Hour}
 }
 
 func TestRegisterNeedsEverything(t *testing.T) {

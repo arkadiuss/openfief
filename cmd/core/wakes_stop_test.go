@@ -289,8 +289,8 @@ func TestNewScheduleKeepsTheWakeThatWaits(t *testing.T) {
 	}
 	f.sources.noCalendar = true
 	daily := orchestration.Schedule{Cadence: orchestration.CadenceTradingDay}
-	if err := f.wakes.SetSchedule(t.Context(), ownerSessionID, "fief-1", daily); !errors.Is(err, errSourceDown) {
-		t.Errorf("while it isn't known what is due: %v, want it refused", err)
+	if err := f.wakes.SetSchedule(t.Context(), ownerSessionID, "fief-1", daily); !errors.Is(err, errSourceDown) || !errors.Is(err, orchestrationapp.ErrNoCalendar) {
+		t.Errorf("while it isn't known what is due: %v, want it refused, saying that the calendar can't be read", err)
 	}
 }
 

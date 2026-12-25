@@ -1259,3 +1259,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd73a2a01ba8
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-forget-test-wakesfixture-forget
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:14:44.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e86bd9bd6fdf

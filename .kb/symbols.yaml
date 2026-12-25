@@ -309457,3 +309457,229 @@ symbols:
         target: REQ-orchestration-wake-prices
       - type: implements
         target: REQ-orchestration-wake-schedule
+  - id: SYM-orch-internal-orchestration-app-forget-wakes-forget
+    title: Wakes.Forget
+    status: active
+    sourceFile: internal/orchestration/app/forget.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:10:57.488Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-forget
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-app-forget-forget
+    title: forget
+    status: active
+    sourceFile: internal/orchestration/app/forget.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:11:25.342Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-forget
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-app-ports-oldstore
+    title: OldStore
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:11:43.459Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-forget
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-postgres-forget-store-forgetevents
+    title: Store.ForgetEvents
+    status: active
+    sourceFile: internal/orchestration/postgres/forget.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:11:56.012Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-forget
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-postgres-forget-store-forgetwakes
+    title: Store.ForgetWakes
+    status: active
+    sourceFile: internal/orchestration/postgres/forget.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:12:15.017Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-forget
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-postgres-forget-store-forget
+    title: Store.forget
+    status: active
+    sourceFile: internal/orchestration/postgres/forget.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:12:34.002Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-forget
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-jobs-jobs-forget
+    title: Forget
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:12:50.523Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-jobs-jobs-forgetworker
+    title: forgetWorker
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:13:00.999Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-jobs-jobs-forget-kind
+    title: Forget.Kind
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:13:11.153Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-jobs-jobs-forget-insertopts
+    title: Forget.InsertOpts
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:13:24.288Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-jobs-jobs-forgetworker-timeout
+    title: forgetWorker.Timeout
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:13:37.765Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-jobs-jobs-forgetworker-work
+    title: forgetWorker.Work
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:13:52.589Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-jobs
+      - type: implements
+        target: REQ-orchestration-keeping
+  - id: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-forget
+    title: noWakes.Forget
+    status: active
+    sourceFile: internal/orchestration/jobs/jobs_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:14:08.107Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-jobs
+  - id: SYM-orch-cmd-core-wakes-forget-test-wakesfixture-stored
+    title: wakesFixture.stored
+    status: active
+    sourceFile: cmd/core/wakes_forget_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:14:23.688Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-forget
+  - id: SYM-orch-cmd-core-wakes-forget-test-wakesfixture-forget
+    title: wakesFixture.forget
+    status: active
+    sourceFile: cmd/core/wakes_forget_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:14:35.449Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-forget
+  - id: SYM-orch-cmd-core-wakes-forget-test-testoldeventsandwakesareforgotten
+    title: TestOldEventsAndWakesAreForgotten
+    status: active
+    sourceFile: cmd/core/wakes_forget_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:14:52.145Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-forget
+  - id: SYM-orch-cmd-core-wakes-forget-test-testoldeventsareforgotteninparts
+    title: TestOldEventsAreForgottenInParts
+    status: active
+    sourceFile: cmd/core/wakes_forget_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
+      recorded_at: 2026-12-25T01:15:06.746Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-forget

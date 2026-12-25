@@ -43,7 +43,7 @@ func (s *Wakes) Plan(ctx context.Context, fief fiefs.ID) (Plan, error) {
 	}
 	cal, err := s.Calendar.Sessions(ctx, fief, now, now.Add(lookAhead))
 	if err != nil {
-		return Plan{}, fmt.Errorf("planning a fief's wakes: %w", err)
+		return Plan{}, fmt.Errorf("planning a fief's wakes: %w: %w", ErrNoCalendar, err)
 	}
 	if p.Next, err = p.Schedule.Next(now, cal); err != nil {
 		return Plan{}, fmt.Errorf("planning a fief's wakes: %w", err)
@@ -53,8 +53,8 @@ func (s *Wakes) Plan(ctx context.Context, fief fiefs.ID) (Plan, error) {
 
 // SetSchedule sets the fief's schedule from now on, by the owner in session. It wakes
 // nobody for a time that has passed, but for a wake that was due under the last schedule
-// and still waits, as for one that runs: that one is kept. So it fails while the trading
-// calendar can't be read. The schedule there is already changes nothing.
+// and still waits, as for one that runs: that one is kept. So it fails with
+// ErrNoCalendar while the trading calendar can't be read. The schedule there is already changes nothing.
 func (s *Wakes) SetSchedule(ctx context.Context, session fiefsapp.OwnerSessionID, fief fiefs.ID, schedule orchestration.Schedule) error {
 	if err := schedule.Check(); err != nil {
 		return fmt.Errorf("setting a schedule: %w", err)

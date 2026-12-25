@@ -1693,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24b1fe66edf7
+  - type: specified_by
+    from: REQ-orchestration-keeping
+    to: SCEN-orchestration-keeping
+    created_at: 2026-12-25T01:10:49.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4888fabdaf9

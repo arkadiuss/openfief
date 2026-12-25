@@ -72,6 +72,7 @@ CREATE TABLE orchestration.wake (
 -- One wake at a time per fief, over any number of replicas.
 CREATE UNIQUE INDEX wake_one_open ON orchestration.wake (fief_id) WHERE ended_at IS NULL;
 CREATE INDEX wake_history ON orchestration.wake (fief_id, wake_id DESC);
+CREATE INDEX wake_ended ON orchestration.wake (ended_at);
 
 -- The events each wake took. One whose wake didn't end as done is taken by a later one too.
 CREATE TABLE orchestration.wake_event (
@@ -79,3 +80,4 @@ CREATE TABLE orchestration.wake_event (
     event_id bigint NOT NULL REFERENCES orchestration.event (event_id),
     PRIMARY KEY (wake_id, event_id)
 );
+CREATE INDEX wake_event_event ON orchestration.wake_event (event_id);

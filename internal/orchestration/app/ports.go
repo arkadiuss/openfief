@@ -27,6 +27,9 @@ var (
 	ErrNotKnown = errors.New("whether the agent may be woken isn't known")
 	// ErrWakeStopped is how a runner refuses to start a wake that was stopped.
 	ErrWakeStopped = errors.New("the wake was stopped")
+	// ErrNoCalendar reports a trading calendar that can't be read, so that when an agent
+	// wakes isn't known.
+	ErrNoCalendar = errors.New("the trading calendar can't be read")
 	// ErrInvalidSetup reports a service built without what it needs.
 	ErrInvalidSetup = errors.New("orchestration lacks what it needs")
 )
@@ -104,9 +107,19 @@ type Store interface {
 	EventStore
 	WakeStore
 	FailureStore
+	OldStore
 	// InTx runs fn in one transaction, which every store and port on the same database
 	// joins through the context it hands on.
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
+}
+
+// OldStore forgets what was kept long enough, most at once, and returns how many it was.
+type OldStore interface {
+	// ForgetEvents deletes the events whose last wake ended before the time as done. One
+	// that is still to be told, or was set aside, stays.
+	ForgetEvents(ctx context.Context, before time.Time, most int) (int, error)
+	// ForgetWakes deletes the wakes that ended before the time.
+	ForgetWakes(ctx context.Context, before time.Time, most int) (int, error)
 }
 
 // FiefStore keeps when each fief's agent wakes.

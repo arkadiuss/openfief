@@ -223,6 +223,8 @@ func TestLimits(t *testing.T) {
 		"no time for the prices":            func(l *orchestration.Limits) { l.Prices = 0 },
 		"prices waited for until the close": func(l *orchestration.Limits) { l.Prices = 24 * time.Hour },
 		"no number of failures":             func(l *orchestration.Limits) { l.Failures = 0 },
+		"events not kept":                   func(l *orchestration.Limits) { l.KeepEvents = 0 },
+		"wakes kept shorter than events":    func(l *orchestration.Limits) { l.KeepWakes = l.KeepEvents - time.Hour },
 	} {
 		bad := orchestration.DefaultLimits()
 		spoil(&bad)

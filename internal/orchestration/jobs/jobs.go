@@ -1,6 +1,6 @@
 // Package jobs runs the orchestration context's River jobs: looking every minute for
 // agents to wake, looking at one fief at once when something happened to it, running the
-// wakes, and stopping them (docs/DESIGN.md D-260). They ride on the one River client the
+// wakes, stopping them, and forgetting the old ones once a day (docs/DESIGN.md D-260). They ride on the one River client the
 // revaluation workers use (internal/valuation/postgres, D-36), whose leader inserts
 // every periodic job once for all replicas.
 //
@@ -37,6 +37,8 @@ const (
 	StopQueue = "wake_stops"
 	// Every is how often every fief is looked at.
 	Every = time.Minute
+	// ForgetEvery is how often old events and wakes are deleted.
+	ForgetEvery = 24 * time.Hour
 	// lookTimeout bounds a look, which only reads and stores.
 	lookTimeout = 5 * time.Minute
 	// storing is what a wake's jobs get beside the wake's own limits, to read and store.
@@ -54,6 +56,15 @@ func (Tick) Kind() string { return "orchestration.tick" }
 
 // InsertOpts puts the job on Queue. It isn't tried again: the next one follows.
 func (Tick) InsertOpts() river.InsertOpts { return river.InsertOpts{Queue: Queue, MaxAttempts: 1} }
+
+// Forget is the job that deletes the old events and wakes.
+type Forget struct{}
+
+// Kind names the job kind.
+func (Forget) Kind() string { return "orchestration.forget" }
+
+// InsertOpts puts the job on Queue. It isn't tried again: the next one follows.
+func (Forget) InsertOpts() river.InsertOpts { return river.InsertOpts{Queue: Queue, MaxAttempts: 1} }
 
 // Consider is the job that looks at one fief.
 type Consider struct {
@@ -99,9 +110,10 @@ type Wakes interface {
 	Consider(ctx context.Context, fief fiefs.ID) error
 	Run(ctx context.Context, id app.WakeID) (app.Wake, error)
 	Stop(ctx context.Context, id app.WakeID) error
+	Forget(ctx context.Context) error
 }
 
-// Register adds the workers of the four jobs over wakes, which end within limits.
+// Register adds the workers of the five jobs over wakes, which end within limits.
 func Register(workers *river.Workers, wakes Wakes, limits orchestration.Limits, log *slog.Logger) error {
 	if wakes == nil || log == nil {
 		return fmt.Errorf("%w: what it calls and a logger", ErrInvalidJob)
@@ -111,6 +123,7 @@ func Register(workers *river.Workers, wakes Wakes, limits orchestration.Limits, 
 	}
 	err := errors.Join(
 		river.AddWorkerSafely(workers, &tickWorker{wakes: wakes, log: log}),
+		river.AddWorkerSafely(workers, &forgetWorker{wakes: wakes, log: log}),
 		river.AddWorkerSafely(workers, &considerWorker{wakes: wakes, log: log}),
 		river.AddWorkerSafely(workers, &runWorker{wakes: wakes, limits: limits, log: log}),
 		river.AddWorkerSafely(workers, &stopWorker{wakes: wakes, limits: limits, log: log}),
@@ -121,10 +134,14 @@ func Register(workers *river.Workers, wakes Wakes, limits orchestration.Limits, 
 	return nil
 }
 
-// Periodic returns the periodic insert of Tick, also at the start.
-func Periodic() *river.PeriodicJob {
-	return river.NewPeriodicJob(river.PeriodicInterval(Every), func() (river.JobArgs, *river.InsertOpts) { return Tick{}, nil },
-		&river.PeriodicJobOpts{ID: Tick{}.Kind(), RunOnStart: true})
+// Periodic returns the periodic inserts of Tick and Forget, also at the start.
+func Periodic() []*river.PeriodicJob {
+	return []*river.PeriodicJob{
+		river.NewPeriodicJob(river.PeriodicInterval(Every), func() (river.JobArgs, *river.InsertOpts) { return Tick{}, nil },
+			&river.PeriodicJobOpts{ID: Tick{}.Kind(), RunOnStart: true}),
+		river.NewPeriodicJob(river.PeriodicInterval(ForgetEvery), func() (river.JobArgs, *river.InsertOpts) { return Forget{}, nil },
+			&river.PeriodicJobOpts{ID: Forget{}.Kind(), RunOnStart: true}),
+	}
 }
 
 type tickWorker struct {
@@ -140,6 +157,21 @@ func (*tickWorker) Timeout(*river.Job[Tick]) time.Duration { return lookTimeout 
 // Work asks for a look at every fief.
 func (w *tickWorker) Work(ctx context.Context, _ *river.Job[Tick]) error {
 	return failed(ctx, w.log, "looking for agents to wake", w.wakes.Tick(ctx))
+}
+
+type forgetWorker struct {
+	river.WorkerDefaults[Forget]
+
+	wakes Wakes
+	log   *slog.Logger
+}
+
+// Timeout bounds deleting the old events and wakes: the rest goes the next day.
+func (*forgetWorker) Timeout(*river.Job[Forget]) time.Duration { return lookTimeout }
+
+// Work deletes the old events and wakes.
+func (w *forgetWorker) Work(ctx context.Context, _ *river.Job[Forget]) error {
+	return failed(ctx, w.log, "forgetting old events and wakes", w.wakes.Forget(ctx))
 }
 
 type considerWorker struct {
@@ -203,7 +235,7 @@ func failed(ctx context.Context, log *slog.Logger, doing string, err error) erro
 	if err == nil {
 		return nil
 	}
-	safe := kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, app.ErrNotKnown, app.ErrUnknownWake, orchestration.ErrCalendar,
+	safe := kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, app.ErrNotKnown, app.ErrNoCalendar, app.ErrUnknownWake, orchestration.ErrCalendar,
 		orchestration.ErrInvalidSchedule, orchestration.ErrWakeTransition)
 	log.LogAttrs(ctx, slog.LevelError, "orchestration job failed", slog.String("doing", doing), slog.String("error", safe))
 	return &JobError{Doing: doing, Safe: safe}

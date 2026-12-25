@@ -544,7 +544,7 @@ func (s *Wakes) due(ctx context.Context, f *Followed, view FiefView, now time.Ti
 	}
 	cal, err := s.Calendar.Sessions(ctx, f.Fief, f.Through, now)
 	if err != nil {
-		return time.Time{}, fmt.Errorf("whether a scheduled wake is due: %w", err)
+		return time.Time{}, fmt.Errorf("whether a scheduled wake is due: %w: %w", ErrNoCalendar, err)
 	}
 	at, found, err := schedule.LastDue(f.Through, now, cal)
 	if err != nil {
