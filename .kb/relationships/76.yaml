@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f2ff3d1e5ab
+  - type: implements
+    from: SYM-mp-ingest-pg-appendmissingprices
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:09:36.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62fda2456b25
+  - type: covered_by
+    from: SYM-mp-ingest-pg-appendmissingprices
+    to: TEST-ingest-pg-missing-prices
+    created_at: 2026-12-25T06:09:37.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55290141f0f9

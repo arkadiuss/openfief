@@ -1252,3 +1252,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93bcca183de3
+  - type: implements
+    from: SYM-mp-eodhd-missing-add
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:30.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99771a1787ae
+  - type: implements
+    from: SYM-mp-eodhd-missing-add
+    to: REQ-plugins-eodhd-sync
+    created_at: 2026-12-25T06:12:30.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40bfe065cf2b
+  - type: covered_by
+    from: SYM-mp-eodhd-missing-add
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:30.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f38010139422

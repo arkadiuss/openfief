@@ -3,6 +3,7 @@ package ingest
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/ledger"
@@ -129,6 +130,23 @@ type SyncStatus struct {
 	LastClass SyncErrorClass
 	// NextSync is when the next attempt is due; zero when it is due at once.
 	NextSync time.Time
+	// LastPrices is when the latest successful sync that brought a price or
+	// an index level ended; zero when none has, or none since the history
+	// keeps it.
+	LastPrices time.Time
+	// MissingPrices are the kinds of missing prices that stand, in the
+	// kinds' order.
+	MissingPrices []StandingMissingPrices
+}
+
+// BroughtNoPrices reports whether the latest successful sync brought no
+// price at all and said that some are missing, so it isn't the all-is-well
+// that a success is otherwise.
+func (s *SyncStatus) BroughtNoPrices() bool {
+	if s.LastPrices.Equal(s.LastSuccess) {
+		return false
+	}
+	return slices.ContainsFunc(s.MissingPrices, func(m StandingMissingPrices) bool { return m.Last.Equal(s.LastSuccess) })
 }
 
 // What "keeps failing" means (KeepsFailing): enough failed attempts in a

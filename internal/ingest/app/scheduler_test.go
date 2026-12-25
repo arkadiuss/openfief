@@ -320,19 +320,17 @@ func TestSchedulerRetriesWithTheSameBatch(t *testing.T) {
 	}
 }
 
-// TestSchedulerTakesADeliveryWithAProblemAsDone syncs a market-data connector whose
+// TestSchedulerTakesMissingPricesAsDone syncs a market-data connector whose
 // provider's quota ran out on the way: the prices it delivered are stored with its
 // watermark, and the next sync comes after the usual interval, not after the short wait of
 // a failed one, which would ask the provider again and again.
-func TestSchedulerTakesADeliveryWithAProblemAsDone(t *testing.T) {
+func TestSchedulerTakesMissingPricesAsDone(t *testing.T) {
 	t.Parallel()
 	caller, store, stores := &scriptedCaller{}, newMemStore(), &fakeStores{}
 	s, c := scheduler(t, caller, store, "xtb-main")
 	s.Connectors = connectors(t, caller, &fakeLedger{}, stores)
 	full := delivery(t)
-	caller.base = app.Delivery{Institution: "xtb", Prices: full.Prices, Mapping: ingest.Mapping{
-		Problems: []ingest.Problem{ingest.Unsupported("EODHD", "the request limit is used up: 2 of 5 instruments got no new prices")},
-	}}
+	caller.base = app.Delivery{Institution: "xtb", Prices: full.Prices, MissingPrices: []ingest.MissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: 2}}}
 
 	tick(t, s)
 	if len(stores.prices) != 1 || stores.prices[0].Instrument != full.Prices[0].Instrument {

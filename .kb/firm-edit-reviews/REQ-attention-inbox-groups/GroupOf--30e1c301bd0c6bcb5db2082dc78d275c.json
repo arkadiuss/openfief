@@ -4,10 +4,10 @@
   "sourceFile": "internal/attention/scope.go",
   "symbol": "GroupOf",
   "verdict": "keeps",
-  "note": "The new kind passkey-added joins the decisions, since the owner decides whether the passkey is theirs. No kind the requirement names moved. Agent's review, not shown to the author.",
+  "note": "The new kind prices-missing joins data coming in, beside failing syncs; no other kind moved. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:19e3c8e65df50d8b87c39a07cc58a5f41e2efe477879731fc8feaea85668d99d",
-  "codeHash": "sha256:faf6673e6a4a969557eaa4fbc42f29d2c9ae89fe930ca0a601ac7354b40f4b89",
-  "startLine": 79,
-  "endLine": 91,
-  "recordedAt": "2026-12-23T21:21:19.385Z"
+  "codeHash": "sha256:056b442af3aa0c26ae0b614bb41bb05edc864a97f5f41e0729fcdc1eefeb3fc3",
+  "startLine": 85,
+  "endLine": 97,
+  "recordedAt": "2026-12-25T12:31:46.582Z"
 }

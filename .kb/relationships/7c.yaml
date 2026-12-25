@@ -1630,3 +1630,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8601a91bc3f5
+  - type: implements
+    from: SYM-mp-attention-condition-nomorethan
+    to: REQ-attention-missing-prices-item
+    created_at: 2026-12-25T06:10:07.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0829b1c10ea5
+  - type: implements
+    from: SYM-mp-attention-condition-nomorethan
+    to: REQ-attention-reconcile
+    created_at: 2026-12-25T06:10:07.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17c976410911
+  - type: covered_by
+    from: SYM-mp-attention-condition-nomorethan
+    to: TEST-attention-rules
+    created_at: 2026-12-25T06:10:07.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed28cec790eb

@@ -22,6 +22,7 @@ const (
 	KindTransferSuggested = "transfer-suggested"
 	KindUnclassified      = "instrument-unclassified"
 	KindSyncFailing       = "connector-sync-failing"
+	KindPricesMissing     = "prices-missing"
 	KindCashCheckpoint    = "cash-checkpoint-mismatch"
 	KindBondFeeAssumed    = "bond-fee-assumed"
 	KindBondSeries        = "bond-series-incomplete"
@@ -57,6 +58,7 @@ func KindLabel(kind string) string {
 		"market-data-gap":                       "Market data stopped arriving",
 		"bond-terms-or-index-levels-undeclared": "Bond terms, index levels or readings dropped",
 		KindSyncFailing:                         "Sync keeps failing",
+		KindPricesMissing:                       "Prices missing",
 		KindCashCheckpoint:                      "Cash balance differs",
 		KindBondFeeAssumed:                      "Bond fee to confirm",
 		KindBondSeries:                          "Bond series still without its ISIN or terms",
@@ -97,6 +99,15 @@ func subjectTitles() map[string]string {
 	}
 }
 
+// instanceTitles are the titles of the kinds that are about a connector
+// instance, as formats of it.
+func instanceTitles() map[string]string {
+	return map[string]string{
+		KindBrokerUnmapped: "Map a broker account %s reported",
+		KindSyncFailing:    "The %s sync keeps failing",
+	}
+}
+
 // ItemTitle says in a few words what an item asks of the owner.
 func ItemTitle(it *viewsv1.AttentionItem) string {
 	if title, ok := fixedTitles()[it.GetKind()]; ok {
@@ -106,14 +117,15 @@ func ItemTitle(it *viewsv1.AttentionItem) string {
 	if format, ok := subjectTitles()[it.GetKind()]; ok {
 		return fmt.Sprintf(format, subject)
 	}
+	if format, ok := instanceTitles()[it.GetKind()]; ok {
+		return fmt.Sprintf(format, it.GetConnectorInstance())
+	}
 	switch it.GetKind() {
 	case KindTicker:
 		_, symbol, _ := strings.Cut(subject, "/")
 		return "Confirm the ISIN of " + symbol
-	case KindBrokerUnmapped:
-		return "Map a broker account " + it.GetConnectorInstance() + " reported"
-	case KindSyncFailing:
-		return "The " + it.GetConnectorInstance() + " sync keeps failing"
+	case KindPricesMissing:
+		return missingPricesTitle(it.GetConnectorInstance(), subject)
 	case KindPriceCheck:
 		return "The price of " + subject + " differs"
 	case KindAssertion:
@@ -124,6 +136,25 @@ func ItemTitle(it *viewsv1.AttentionItem) string {
 		return settingTitle(subject)
 	}
 	return KindLabel(it.GetKind())
+}
+
+// missingPricesTitle titles the item of instance's missing prices by the
+// reason its subject, "<instance>/<reason>", names (ingest.MissingPricesKind).
+func missingPricesTitle(instance, subject string) string {
+	_, reason, _ := strings.Cut(subject, "/")
+	switch reason {
+	case "quota-used-up":
+		return "The request limit of " + instance + " for the day was used up"
+	case "too-many-requests":
+		return "A sync of " + instance + " made too many requests at once"
+	case "not-listed":
+		return "Prices " + instance + " doesn't have"
+	case "several-listings":
+		return "Listed on several exchanges at " + instance
+	case "currency":
+		return "Quoted by " + instance + " in a currency OpenFief can't use"
+	}
+	return "Prices " + instance + " didn't get"
 }
 
 // settingTitle titles a missing setting's item by its subject: an IKE's

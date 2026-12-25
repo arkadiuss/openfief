@@ -2,8 +2,11 @@ package ui
 
 import (
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
+
+	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
 // TestPluginsPage checks that a session of either scope sees the installed
@@ -27,9 +30,9 @@ func TestPluginsPage(t *testing.T) {
 				t.Errorf("%d forms on the plugins page, want only sign-out", forms)
 			}
 			wantNoBody(t, rec, "<button type=\"submit\">", `action="/plugins`)
-			// The session reads the settings and the open attention items, then the plugins.
-			if got := seen(h.read, func() []string { return h.read.bearers }); len(got) != 3 || got[0] != "Bearer "+token || got[1] != got[0] || got[2] != got[0] {
-				t.Errorf("read API bearers = %q, want the session's token three times", got)
+			// The session reads the settings and the open attention items, then the plugins and their syncs.
+			if got := seen(h.read, func() []string { return h.read.bearers }); len(got) != 4 || slices.ContainsFunc(got, func(b string) bool { return b != "Bearer "+token }) {
+				t.Errorf("read API bearers = %q, want the session's token four times", got)
 			}
 		})
 	}
@@ -80,6 +83,67 @@ func TestPluginsPageDeliveries(t *testing.T) {
 	}
 	if n := strings.Count(body, ">Bond terms<") + strings.Count(body, ">Index readings<"); n != 0 {
 		t.Errorf("%d plugins marked as delivering bond terms, want none approved", n)
+	}
+}
+
+// missingPrices has prices-main's last sync end without prices, its request
+// limit used up, with the open item the core raises for it.
+func missingPrices(h *harness) {
+	h.read.locked(func() {
+		h.read.syncs = []*viewsv1.SyncStatus{{
+			ConnectorInstance: "prices-main", LastSuccessAt: "2026-03-31T18:00:00Z", LastPricesAt: "2026-03-30T18:00:00Z", BroughtNoPrices: true,
+			MissingPrices: []*viewsv1.MissingPrices{{Kind: viewsv1.MissingPricesKind_MISSING_PRICES_KIND_QUOTA_USED_UP, Count: 5}},
+		}}
+	})
+	h.attention.add(&viewsv1.AttentionItem{
+		Id: 45, Kind: kindPricesMissing, Subject: "prices-main/quota-used-up", ConnectorInstance: "prices-main",
+		Detail: "5 instruments and indices got no new prices in a sync. OpenFief asks for them first in the next sync.",
+		State:  viewsv1.AttentionItemState_ATTENTION_ITEM_STATE_OPEN, Group: viewsv1.AttentionItemGroup_ATTENTION_ITEM_GROUP_DATA_COMING_IN,
+	})
+}
+
+// TestInboxMissingPrices checks the Inbox's item about missing prices: its
+// reason, how many, that the next sync asks for them first, and the way to
+// the plugins page.
+func TestInboxMissingPrices(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	missingPrices(h)
+	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox", ""), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "The request limit of prices-main for the day was used up",
+		"5 instruments and indices got no new prices in a sync. OpenFief asks for them first in the next sync.", "Open the plugins")
+}
+
+// TestPluginsPageMissingPrices checks that the plugins page says in a
+// market-data connector's status why prices were missing in the last day, what the
+// owner can do, and that its last sync brought none; and says nothing of it
+// for the others, or for a session that may not see the connector's syncs.
+func TestPluginsPageMissingPrices(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	page := func() string {
+		rec := h.serve(t, withSession(request(http.MethodGet, "/plugins", ""), ownerSession))
+		wantStatus(t, rec, http.StatusOK)
+		return rec.Body.String()
+	}
+	if body := page(); strings.Contains(body, "Prices missing") {
+		t.Errorf("the page says prices are missing without a sync that said so:\n%s", body)
+	}
+	missingPrices(h)
+	_, after, _ := strings.Cut(page(), "prices-main")
+	row, rest, _ := strings.Cut(after, "</tr>")
+	for _, want := range []string{
+		"Prices missing", "prices-main used up its request limit for the day: 5 instruments and indices got no new prices in a sync.",
+		"OpenFief asks for them first in the next sync.", "A larger plan with the provider raises the limit.",
+		"The last sync, at 2026-03-31T18:00:00Z, brought no prices. The last one that did was at 2026-03-30T18:00:00Z.",
+	} {
+		if !strings.Contains(row, want) {
+			t.Errorf("prices-main's row lacks %q:\n%s", want, row)
+		}
+	}
+	if strings.Contains(rest, "Prices missing") {
+		t.Errorf("another plugin says prices are missing:\n%s", rest)
 	}
 }
 

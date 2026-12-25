@@ -1706,6 +1706,45 @@ message SyncStatus {
   // failed, spanning at least fifteen minutes, which raises an attention
   // item of kind "connector-sync-failing" (D-196).
   bool keeps_failing = 8;
+  // When the latest successful sync that brought a price or an index level
+  // ended, RFC 3339, UTC; empty when none has, or none since the core keeps
+  // it.
+  string last_prices_at = 9;
+  // True when the latest successful sync brought no price at all and said
+  // that some are missing.
+  bool brought_no_prices = 10;
+  // Why prices were missing in the 24 hours before the latest successful
+  // sync, each kind once; each raises an attention item of kind
+  // "prices-missing". Empty when none were.
+  repeated MissingPrices missing_prices = 11;
+}
+
+// MissingPricesKind says why a market-data connector got no new prices of
+// some instruments and indices.
+enum MissingPricesKind {
+  MISSING_PRICES_KIND_UNSPECIFIED = 0;
+  // Any other reason.
+  MISSING_PRICES_KIND_OTHER = 1;
+  // The source's request limit of the day was used up.
+  MISSING_PRICES_KIND_QUOTA_USED_UP = 2;
+  // The source asked for a pause after too many requests in a short time.
+  MISSING_PRICES_KIND_TOO_MANY_REQUESTS = 3;
+  // The source doesn't list them.
+  MISSING_PRICES_KIND_NOT_LISTED = 4;
+  // The source lists them on several exchanges, and nothing says which one
+  // to take.
+  MISSING_PRICES_KIND_SEVERAL_LISTINGS = 5;
+  // The source quotes them in a currency the connector can't use.
+  MISSING_PRICES_KIND_CURRENCY = 6;
+}
+
+// MissingPrices is one reason for missing prices, and how many instruments
+// and indices the worst sync of the 24 hours missed for it.
+message MissingPrices {
+  MissingPricesKind kind = 1;
+  int32 count = 2;
+  // When the latest sync that missed any for this reason ended.
+  string last_at = 3;
 }
 
 message ListSyncStatusesRequest {}

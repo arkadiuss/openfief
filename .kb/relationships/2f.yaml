@@ -1245,3 +1245,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fea95523d6b2
+  - type: executable_for
+    from: SYM-mp-test-ingest-pg-syncedstatus
+    to: TEST-ingest-pg-missing-prices
+    created_at: 2026-12-25T06:19:37.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aae2e4c6783e

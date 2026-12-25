@@ -1,5 +1,5 @@
 ---
-title: 'Attention items of kinds D-196 doesn''t name must be grouped too: a market-data gap and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn''t know as decisions.'
+title: 'Attention items of kinds D-196 doesn''t name must be grouped too: a market-data gap, missing prices and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn''t know as decisions.'
 status: open
 text_ref: docs/DESIGN.md#D-196
 tags:
@@ -8,29 +8,29 @@ tags:
   - confidence-band:high
   - provenance:docs-design-md-d-196
   - lane:strict
-semantic_text: 'Attention items of kinds D-196 doesn''t name must be grouped too: a market-data gap and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn''t know as decisions.'
+semantic_text: 'Attention items of kinds D-196 doesn''t name must be grouped too: a market-data gap, missing prices and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn''t know as decisions.'
 logic_claims:
-  - CLAIM-0D9A4528FB0649A2
+  - CLAIM-6782A8B506455CEE
 semantic_clauses:
-  - 'Attention items of kinds D-196 doesn''t name must be grouped too: a market-data gap and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn''t know as decisions.'
+  - 'Attention items of kinds D-196 doesn''t name must be grouped too: a market-data gap, missing prices and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn''t know as decisions.'
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 9467316cc5a782b3cd230405ac64e109e2e15f327bac62d04785b8856ebefa83
+semantic_source_hash: 7a50f1d5d0d3f7dc3c33b478433d3259f65adef10aae9ca40088f4401337b62d
 semantic_inventory:
-  - claim_key: CLAIM-0D9A4528FB0649A2
-    claim_text: 'Attention items of kinds D-196 doesn''t name must be grouped too: a market-data gap and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn''t know as decisions'
+  - claim_key: CLAIM-6782A8B506455CEE
+    claim_text: 'Attention items of kinds D-196 doesn''t name must be grouped too: a market-data gap, missing prices and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn''t know as decisions'
     role: normative
     status: modeled
     span:
       start: 0
-      end: 209
+      end: 225
 origin:
   kind: agent
   recorded_at: '2026-11-06T01:27:00.962Z'
 id: REQ-attention-group-of-kind
 type: req
 ---
-Attention items of kinds D-196 doesn't name must be grouped too: a market-data gap and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn't know as decisions.
+Attention items of kinds D-196 doesn't name must be grouped too: a market-data gap, missing prices and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn't know as decisions.
 
 ## Context
 

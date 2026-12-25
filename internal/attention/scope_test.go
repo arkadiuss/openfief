@@ -20,6 +20,7 @@ func TestGroupOf(t *testing.T) {
 		{attention.KindTickerUnconfirmed, attention.GroupDataComingIn},
 		{attention.KindBrokerAccountUnmapped, attention.GroupDataComingIn},
 		{attention.KindSyncFailing, attention.GroupDataComingIn},
+		{attention.KindPricesMissing, attention.GroupDataComingIn},
 		{attention.KindImportProblems, attention.GroupDataComingIn},
 		{ingest.KindUndeclaredDeliveries, attention.GroupDataComingIn},
 		{ingest.KindUndeclaredCrossCheckPrices, attention.GroupDataComingIn},
@@ -103,6 +104,10 @@ func TestScopeOf(t *testing.T) {
 		{
 			name: "an unmapped broker account names its instance only", kind: attention.KindBrokerAccountUnmapped, subject: "ibkr-main/U0000001",
 			want: attention.Scope{Instance: "ibkr-main"},
+		},
+		{
+			name: "missing prices are their instance's", kind: attention.KindPricesMissing, subject: "eodhd/quota-used-up",
+			want: attention.Scope{Instance: "eodhd"},
 		},
 		{
 			name: "a broken model route is tied to no account", kind: "model-route-broken", subject: "ask/llm/vendor/synthetic-8b",

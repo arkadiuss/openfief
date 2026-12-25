@@ -25,7 +25,10 @@ type Step struct {
 //   - Found with no item, or with a resolved item whose condition had
 //     cleared: the item is raised or reopened.
 //   - Found with an open or acknowledged item and another detail: it is
-//     open again with the new detail, so the owner sees what changed.
+//     open again with the new detail, so the owner sees what changed. An
+//     acknowledged item of a condition with a count (Condition.Count) opens
+//     again only for a larger one, and otherwise keeps the detail the owner
+//     acknowledged.
 //   - Found with an item the owner resolved: it stays resolved while the
 //     detail is the same, and reopens when it changes.
 //   - Not found with an open or acknowledged item: it is resolved as
@@ -40,10 +43,10 @@ func Observe(it *Item, cond *Condition, present bool, at time.Time) (Change, boo
 		if !present {
 			return it.next(StateResolved, ReasonCleared, cur.Detail, at), true
 		}
-		if cond.Detail != cur.Detail {
-			return it.next(StateOpen, ReasonChanged, cond.Detail, at), true
+		if cond.alreadyIn(cur) {
+			return Change{}, false
 		}
-		return Change{}, false
+		return it.next(StateOpen, ReasonChanged, cond.Detail, at), true
 	case StateResolved:
 		if !present || (cur.Reason == ReasonResolved && cond.Detail == cur.Detail) {
 			return Change{}, false

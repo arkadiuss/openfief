@@ -4,10 +4,8 @@ import (
 	"cmp"
 	"context"
 	"errors"
-	"fmt"
 	"slices"
 
-	"github.com/arkadiuss/openfief/internal/ingest"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/valuation/eodhd"
 )
@@ -63,15 +61,17 @@ func inOrder(turns []turn, waiting []string) []turn {
 }
 
 // fetch takes turns one after the other. When EODHD refuses one, it asks for nothing
-// more: the refused turn and those after it keep their marks and wait for the next sync,
-// and one problem counts them. A refusal of the first turn is the sync's error, as any
-// other failure is: with nothing done there is nothing to keep.
+// more: the refused turn and those after it keep their marks, wait for the next sync and
+// are counted as missing prices. A quota that is used up already at the first turn is no
+// failure either: a retry before midnight GMT would get nothing, and the owner is told
+// why. Too many requests in a minute, at the first turn, are the sync's error, so the core
+// tries again after its first wait.
 func (s *syncRun) fetch(ctx context.Context, turns []turn) error {
 	s.marks.Waiting = nil
 	for i := range turns {
 		err := turns[i].fetch(ctx, turns[i].from)
 		reason := refusalOf(err)
-		if err != nil && (i == 0 || reason == nil) {
+		if err != nil && (reason == nil || (i == 0 && !errors.Is(reason, eodhd.ErrQuotaUsedUp))) {
 			return err
 		}
 		if reason == nil {
@@ -81,8 +81,7 @@ func (s *syncRun) fetch(ctx context.Context, turns []turn) error {
 		for j := range turns[i:] {
 			s.marks.Waiting = append(s.marks.Waiting, turns[i+j].key)
 		}
-		s.problems = append(s.problems, ingest.Unsupported("EODHD", fmt.Sprintf(
-			"%s: %d of %d instruments and indices got no new prices; they come first in the next sync", reason, len(turns)-i, len(turns))))
+		s.missing.add(missingKindOf(reason), len(turns)-i)
 		return nil
 	}
 	return nil

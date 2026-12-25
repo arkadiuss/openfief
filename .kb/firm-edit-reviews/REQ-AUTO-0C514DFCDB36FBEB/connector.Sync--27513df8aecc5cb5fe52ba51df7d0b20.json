@@ -4,10 +4,10 @@
   "sourceFile": "plugins/eodhd/connector.go",
   "symbol": "connector.Sync",
   "verdict": "keeps",
-  "note": "It still reads the owner's key first, makes every request with it and delivers only what EODHD answered. New are the order, and that a refusal keeps what was fetched. The author allowed checked reviews on 2026-12-24.",
+  "note": "The key is still read from the instance's Secret and required; the sync now counts what got no prices by reason instead of adding ingest problems. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:661599e32bd14e294951c72ed7258dc3b915134936b7acf840918e3e53797914",
-  "codeHash": "sha256:a308493d47e8cacbdd1d80dd3e50f7dcc58466336f731a037a1b87d4821d48dc",
-  "startLine": 76,
+  "codeHash": "sha256:5b53fadb083b28fd492f2c2a2eadb99fe30eb5faa8bc8e987dc9c3b1e6ffa1c4",
+  "startLine": 75,
   "endLine": 101,
-  "recordedAt": "2026-12-25T05:41:43.450Z"
+  "recordedAt": "2026-12-25T12:31:46.582Z"
 }

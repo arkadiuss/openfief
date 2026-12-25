@@ -6,7 +6,6 @@ import (
 	"regexp"
 	"slices"
 
-	"github.com/arkadiuss/openfief/internal/ingest"
 	"github.com/arkadiuss/openfief/internal/ledger"
 	connectorv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/connector/v1"
 )
@@ -23,12 +22,14 @@ var indexName = regexp.MustCompile(`^[A-Za-z0-9_-]+$`)
 var errBadRequest = errors.New("invalid sync request")
 
 // targets is what one sync prices: instruments, each by ISIN once, and
-// market indices, each by name once, and the requested indices it can't
-// fetch.
+// market indices, each by name once, and how many requested indices it
+// can't fetch.
 type targets struct {
 	instruments []instrument
 	indices     []index
-	problems    []ingest.Problem
+	// withoutTicker counts the requested indices whose name can't be a ticker
+	// and that the config gives none.
+	withoutTicker int
 }
 
 // targetsFor returns what a sync of req prices (D-93): the config's
@@ -37,7 +38,7 @@ type targets struct {
 // symbols an ISIN's closes are delivered under; and the config's indices,
 // then each index the core asked for by name, fetched as the ticker of the
 // same name (D-96), such as WIG20.INDX. A requested index whose name can't
-// be a ticker is a problem. An instrument that isn't a valid ISIN and
+// be a ticker is only counted. An instrument that isn't a valid ISIN and
 // symbol is errBadRequest.
 func (c *config) targetsFor(req *connectorv1.SyncRequest) (targets, error) {
 	out := targets{instruments: slices.Clone(c.instruments), indices: slices.Clone(c.indices)}
@@ -66,7 +67,7 @@ func (c *config) targetsFor(req *connectorv1.SyncRequest) (targets, error) {
 			continue
 		}
 		if !indexName.MatchString(name) {
-			out.problems = append(out.problems, ingest.Unsupported(name, "no EODHD index ticker for this name; list it in the config with its ticker"))
+			out.withoutTicker++
 			continue
 		}
 		out.indices = append(out.indices, index{name: name, ticker: name + indexTickerSuffix})

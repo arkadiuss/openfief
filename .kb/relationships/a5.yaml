@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6c795011523
+  - type: implements
+    from: SYM-mp-ui-pluginrow
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T06:11:50.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05e591780eee
+  - type: covered_by
+    from: SYM-mp-ui-pluginrow
+    to: TEST-ui-plugins
+    created_at: 2026-12-25T06:11:50.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-994a58979f9c

@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d81c4a996101
+  - type: implements
+    from: SYM-views-pb-missing-prices
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:39:55.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-767ce635bba7
+  - type: covered_by
+    from: SYM-views-pb-missing-prices
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:39:55.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07597b8deaac

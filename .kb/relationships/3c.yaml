@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b8eefa1f6a2
+  - type: executable_for
+    from: SYM-mp-test-attention-testobservecount
+    to: TEST-attention-rules
+    created_at: 2026-12-25T06:15:43.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5caf906e0878

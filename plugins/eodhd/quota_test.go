@@ -84,8 +84,8 @@ type meteredSyncs struct {
 }
 
 // syncOn syncs isins on date with left requests, and returns the ISINs and indices that
-// got a value, in the order they were fetched, and the problems.
-func (m *meteredSyncs) syncOn(t *testing.T, date string, left int, isins []string) ([]string, []*connectorv1.Problem, error) {
+// got a value, in the order they were fetched, and the missing prices (missingText).
+func (m *meteredSyncs) syncOn(t *testing.T, date string, left int, isins []string) ([]string, []*connectorv1.MissingPrices, error) {
 	t.Helper()
 	today := day(t, date)
 	c := &connector{
@@ -109,7 +109,20 @@ func (m *meteredSyncs) syncOn(t *testing.T, date string, left int, isins []strin
 	for _, l := range resp.Msg.GetDelivery().GetIndexLevels() {
 		priced = append(priced, l.GetIndex())
 	}
-	return priced, resp.Msg.GetDelivery().GetProblems(), nil
+	if problems := resp.Msg.GetDelivery().GetProblems(); len(problems) > 0 {
+		t.Errorf("%s: problems %v, want none: an instrument without a price isn't a row left out", date, problems)
+	}
+	return priced, resp.Msg.GetDelivery().GetMissingPrices(), nil
+}
+
+// missingText writes missing prices as their kinds and counts, "quota-used-up 2".
+func missingText(in []*connectorv1.MissingPrices) string {
+	out := make([]string, 0, len(in))
+	for _, m := range in {
+		kind := strings.TrimPrefix(m.GetKind().String(), "MISSING_PRICES_KIND_")
+		out = append(out, fmt.Sprintf("%s %d", strings.ReplaceAll(strings.ToLower(kind), "_", "-"), m.GetCount()))
+	}
+	return strings.Join(out, ", ")
 }
 
 // TestAUsedUpQuotaKeepsWhatWasFetched has EODHD refuse after the third of five
@@ -122,7 +135,7 @@ func TestAUsedUpQuotaKeepsWhatWasFetched(t *testing.T) {
 		{"2025-01-02", strings.Join(isins[:3], " ")},
 		{"2025-01-03", strings.Join([]string{isins[3], isins[4], isins[0]}, " ")},
 	} {
-		priced, problems, err := m.syncOn(t, tt.date, 6, isins)
+		priced, missing, err := m.syncOn(t, tt.date, 6, isins)
 		if err != nil {
 			t.Errorf("the sync of %s stored nothing: %v", tt.date, err)
 			continue
@@ -130,9 +143,8 @@ func TestAUsedUpQuotaKeepsWhatWasFetched(t *testing.T) {
 		if got := strings.Join(priced, " "); got != tt.want {
 			t.Errorf("%s: prices of %s, want %s", tt.date, got, tt.want)
 		}
-		want := "EODHD's request limit for the day is used up: 2 of 5 instruments and indices got no new prices; they come first in the next sync"
-		if len(problems) != 1 || problems[0].GetReason() != want || problems[0].GetKind() != connectorv1.ProblemKind_PROBLEM_KIND_UNSUPPORTED {
-			t.Errorf("%s: problems %v, want one that says %q", tt.date, problems, want)
+		if missingText(missing) != "quota-used-up 2" {
+			t.Errorf("%s: missing prices %q, want quota-used-up 2", tt.date, missingText(missing))
 		}
 		if m.src.asked != 7 {
 			t.Errorf("%s: %d requests, want none after the first refusal", tt.date, m.src.asked)
@@ -148,31 +160,39 @@ type refusalCase struct {
 	left     int
 	// want are the ones with a value, and waiting those that come first next time.
 	want, waiting []string
-	reason        string
+	missing       string
 }
 
-// TestARefusalInTheMiddle has EODHD refuse at other places than between two instruments,
-// and for other reasons.
-func TestARefusalInTheMiddle(t *testing.T) {
+// TestARefusalKeepsTheRestWaiting has EODHD refuse at other places than between two
+// instruments, the very first request among them, and for other reasons.
+func TestARefusalKeepsTheRestWaiting(t *testing.T) {
 	t.Parallel()
 	isins := syntheticISINs(t, 4)
 	tests := []refusalCase{
 		{
 			name: "the search is answered and the closes are not", refusal: eodhd.ErrQuotaUsedUp, left: 5,
-			want: isins[:2], waiting: []string{isins[2], isins[3], "WIG20"}, reason: "EODHD's request limit for the day is used up: 3 of 5",
+			want: isins[:2], waiting: []string{isins[2], isins[3], "WIG20"}, missing: "quota-used-up 3",
 		},
 		{
 			name: "at an index", refusal: eodhd.ErrQuotaUsedUp, left: 8,
-			want: isins, waiting: []string{"WIG20"}, reason: "EODHD's request limit for the day is used up: 1 of 5",
+			want: isins, waiting: []string{"WIG20"}, missing: "quota-used-up 1",
 		},
 		{
 			name: "too many requests in a minute", refusal: eodhd.ErrTooManyRequests, left: 2,
 			want: isins[:1], waiting: []string{isins[1], isins[2], isins[3], "WIG20"},
-			reason: "EODHD asks for a pause after too many requests in a minute: 4 of 5",
+			missing: "too-many-requests 4",
 		},
 		{
 			name: "after an instrument EODHD doesn't list", refusal: eodhd.ErrQuotaUsedUp, unlisted: isins[:1], left: 1,
-			waiting: []string{isins[1], isins[2], isins[3], "WIG20"}, reason: "EODHD's request limit for the day is used up: 4 of 5",
+			waiting: []string{isins[1], isins[2], isins[3], "WIG20"}, missing: "quota-used-up 4, not-listed 1",
+		},
+		{
+			name: "the quota is used up already", refusal: eodhd.ErrQuotaUsedUp, left: 0,
+			waiting: []string{isins[0], isins[1], isins[2], isins[3], "WIG20"}, missing: "quota-used-up 5",
+		},
+		{
+			name: "it runs out at the first closes", refusal: eodhd.ErrQuotaUsedUp, left: 1,
+			waiting: []string{isins[0], isins[1], isins[2], isins[3], "WIG20"}, missing: "quota-used-up 5",
 		},
 	}
 	for _, tt := range tests {
@@ -183,7 +203,7 @@ func TestARefusalInTheMiddle(t *testing.T) {
 	}
 }
 
-// checkRefusal checks one case of TestARefusalInTheMiddle.
+// checkRefusal checks one case of TestARefusalKeepsTheRestWaiting.
 func checkRefusal(t *testing.T, tt *refusalCase, isins []string) {
 	t.Helper()
 	// Each has a mark, which only a value may move.
@@ -192,15 +212,15 @@ func checkRefusal(t *testing.T, tt *refusalCase, isins []string) {
 		before.Prices[isin] = "2025-01-01"
 	}
 	m := &meteredSyncs{src: &meteredEODHD{refusal: tt.refusal, unlisted: tt.unlisted}, indices: []string{"WIG20"}, watermark: before.String()}
-	priced, problems, err := m.syncOn(t, "2025-01-02", tt.left, isins)
+	priced, missing, err := m.syncOn(t, "2025-01-02", tt.left, isins)
 	if err != nil {
 		t.Fatalf("Sync: %v", err)
 	}
 	if diff := cmp.Diff(tt.want, priced); diff != "" {
 		t.Errorf("values (-want +got):\n%s", diff)
 	}
-	if last := problems[len(problems)-1].GetReason(); len(problems) != 1+len(tt.unlisted) || !strings.HasPrefix(last, tt.reason) {
-		t.Errorf("problems %v, want one more that starts with %q", problems, tt.reason)
+	if got := missingText(missing); got != tt.missing {
+		t.Errorf("missing prices %q, want %q", got, tt.missing)
 	}
 	for _, isin := range tt.want {
 		before.Prices[isin] = "2025-01-02"
@@ -211,10 +231,10 @@ func checkRefusal(t *testing.T, tt *refusalCase, isins []string) {
 	}
 }
 
-// TestASyncThatFetchedNothingFails checks which failures still are the whole sync's, as
-// they were: a refusal of the first request, which names its reason, and any status but
-// the two that refuse further requests, wherever it comes.
-func TestASyncThatFetchedNothingFails(t *testing.T) {
+// TestFailuresOfTheWholeSync checks which failures are the whole sync's: too many requests
+// at the first one, which the core's own wait answers, and any status but the two that
+// refuse further requests, wherever it comes.
+func TestFailuresOfTheWholeSync(t *testing.T) {
 	t.Parallel()
 	for _, tt := range []struct {
 		name    string
@@ -222,8 +242,6 @@ func TestASyncThatFetchedNothingFails(t *testing.T) {
 		left    int
 		reason  string
 	}{
-		{name: "the quota is used up already", refusal: eodhd.ErrQuotaUsedUp, reason: "EODHD's request limit for the day is used up"},
-		{name: "used up at the first closes", refusal: eodhd.ErrQuotaUsedUp, left: 1, reason: "EODHD's request limit for the day is used up"},
 		{name: "too many requests before the first", refusal: eodhd.ErrTooManyRequests, reason: "EODHD asks for a pause"},
 		{name: "a wrong key later on", refusal: fmt.Errorf("%w: 401", eodhd.ErrUnexpectedStatus), left: 4, reason: "unexpected EODHD response status: 401"},
 		{name: "a forbidden request later on", refusal: fmt.Errorf("%w: 403", eodhd.ErrUnexpectedStatus), left: 4, reason: "unexpected EODHD response status: 403"},
@@ -273,14 +291,14 @@ func TestNobodyWaitsForEver(t *testing.T) {
 	}
 }
 
-// TestTheLogSaysThatTheQuotaRanOut checks the plugin's log, the one place that keeps the
-// reason, for a sync that delivers something and one that fails: it names no instrument.
+// TestTheLogSaysThatTheQuotaRanOut checks the plugin's log for a sync that prices
+// something and one that prices nothing: it names no instrument.
 func TestTheLogSaysThatTheQuotaRanOut(t *testing.T) {
 	t.Parallel()
-	for left, want := range map[int]string{2: "quota_used_up=true waiting=3", 0: "quota_used_up=true waiting=0"} {
+	for left, want := range map[int]string{2: "quota_used_up=true waiting=3", 0: "quota_used_up=true waiting=4"} {
 		var out strings.Builder
 		m := &meteredSyncs{src: &meteredEODHD{refusal: eodhd.ErrQuotaUsedUp}, log: slog.New(slog.NewTextHandler(&out, nil))}
-		if _, _, err := m.syncOn(t, "2025-01-02", left, syntheticISINs(t, 4)); (err != nil) != (left == 0) {
+		if _, _, err := m.syncOn(t, "2025-01-02", left, syntheticISINs(t, 4)); err != nil {
 			t.Fatalf("with %d requests left: %v", left, err)
 		}
 		if got := out.String(); !strings.Contains(got, want) || strings.Contains(got, "QTA") {

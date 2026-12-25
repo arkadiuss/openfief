@@ -1448,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56cd8799fda9
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-descriptor
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:35:10.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a7e06ea5aab
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-descriptor
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:35:10.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05a0ea01529c

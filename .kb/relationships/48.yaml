@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af6501456d99
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-kind-enum
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:32:12.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62cb7ac31570
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-kind-enum
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:32:12.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2da427deec67

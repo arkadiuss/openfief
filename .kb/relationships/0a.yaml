@@ -1840,3 +1840,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-624705b7c8f5
+  - type: executable_for
+    from: SYM-mp-test-ingest-app-testsynckeepsmissingprices
+    to: TEST-ingest-app-missing-prices
+    created_at: 2026-12-25T06:13:36.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a90383e1ca97

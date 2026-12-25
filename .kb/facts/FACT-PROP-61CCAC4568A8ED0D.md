@@ -16,8 +16,8 @@ canonical_key: mcp-kibi-model-requirement:attention.group_of_kind:groups_unnamed
 operator: eq
 value_type: bool
 value_bool: true
-claim_key: CLAIM-0D9A4528FB0649A2
-claim_text: 'Attention items of kinds D-196 doesn''t name must be grouped too: a market-data gap and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn''t know as decisions.'
+claim_key: CLAIM-6782A8B506455CEE
+claim_text: 'Attention items of kinds D-196 doesn''t name must be grouped too: a market-data gap, missing prices and dropped undeclared deliveries as data coming in, an instrument to classify and any kind the core doesn''t know as decisions.'
 origin:
   kind: agent
   recorded_at: '2026-11-06T01:26:59.410Z'
