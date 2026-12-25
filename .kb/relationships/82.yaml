@@ -1469,6 +1469,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49334c49d2ed
+  - type: covered_by
+    from: SYM-m1-valuation-app-record-checkprice
+    to: TEST-valuation-price-volume
+    created_at: 2026-12-24T18:41:51.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55e82f8a50e4
+  - type: implements
+    from: SYM-m1-valuation-app-record-checkprice
+    to: REQ-valuation-price-volume
+    created_at: 2026-12-24T18:41:51.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ec2f41c3b29
+  - type: executable_for
+    from: SYM-m1-execution-latestprice-test-testquoteatofacalendarthatends
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T19:55:27.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4fcb153375a
   - type: specified_by
     from: REQ-ui-fief-pages-read-only
     to: SCEN-ui-fief-pages-read-only

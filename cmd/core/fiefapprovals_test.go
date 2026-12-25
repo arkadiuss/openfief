@@ -610,6 +610,12 @@ func TestFiefKeepsTheVersionItWasApprovedWith(t *testing.T) {
 	noErr(t, "asking again", err)
 	_, err = w.approve(t, id)
 	noErr(t, "approving again", err)
+	if early := w.fiefs.Activate(t.Context(), "fief-1"); !errors.Is(early, fiefsapp.ErrNoRuleSet) {
+		t.Errorf("activating on an approval that signs no rule set: %v, want ErrNoRuleSet", early)
+	}
+	by := one[string](t, w.ledgerFixture, "SELECT approval_ref FROM fiefs.decision WHERE event = 'approve' ORDER BY decision_id DESC LIMIT 1")
+	set := &fiefsapp.StoredRuleSet{Rules: *w.rules(t, func(*fiefs.RuleSpec) {}), Version: 1, Approval: fiefs.Approval(by), SetAt: w.at}
+	noErr(t, "giving it the rule set", w.store.AddRuleSet(t.Context(), "fief-1", set))
 	noErr(t, "activating", w.fiefs.Activate(t.Context(), "fief-1"))
 	if v := w.get(t, "fief-1").ThesisVersion; v.Number != 3 {
 		t.Errorf("the fief has version %d once active, want 3", v.Number)

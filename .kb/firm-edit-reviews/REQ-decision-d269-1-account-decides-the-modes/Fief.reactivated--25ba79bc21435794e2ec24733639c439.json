@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d269-1-account-decides-the-modes",
+  "sourceFile": "internal/fiefs/fief.go",
+  "symbol": "Fief.reactivated",
+  "verdict": "keeps",
+  "note": "The mode is checked against the account as before. Only a check of the rule set is added after it. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:2da3fc400383bed127290ec433deab99f744d4ce2f35775190e9a8a21ac85428",
+  "codeHash": "sha256:d27552c5a2f2294a5697d6538e8d312705d0f5a00554c50efcf44d5cf2121cde",
+  "startLine": 560,
+  "endLine": 587,
+  "recordedAt": "2026-12-25T01:15:35.229Z"
+}

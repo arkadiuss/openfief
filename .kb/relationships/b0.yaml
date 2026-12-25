@@ -1469,6 +1469,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5903c9e1764e
+  - type: executable_for
+    from: SYM-m1-valuation-eodhd-volume-test-testclosesvolume
+    to: TEST-valuation-eodhd-volume
+    created_at: 2026-12-24T18:42:48.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd0d007051f6
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkillscope-number
     to: REQ-views-fief-page-whole-budget

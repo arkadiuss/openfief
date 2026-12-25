@@ -1868,6 +1868,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9dc6870aa005
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-ruleset
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:00:09.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e879e0eddf63
   - type: implements
     from: SYM-m1-cmd-core-fiefpages-withfiefservice
     to: REQ-views-fiefs-owner-only

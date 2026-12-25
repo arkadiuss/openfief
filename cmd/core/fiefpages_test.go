@@ -287,10 +287,10 @@ func TestAFiefsHistoryHasEveryChangeOfState(t *testing.T) {
 	}
 	f.propose(t, "fief-1", "5000")
 	f.later()
-	step("approving", f.fiefs.Approve(ctx, "fief-1", terms(fiefs.ModeAutotrade)))
+	step("approving", f.fiefs.ApproveWithRules(ctx, "fief-1", terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})))
 	step("killing", second(f.ledger.Kill(ctx, agent)))
 	step("clearing", f.clear(t, agent, newApproval()))
-	step("approving again", f.fiefs.Approve(ctx, "fief-1", terms(fiefs.ModeAutotrade)))
+	step("approving again", f.fiefs.ApproveWithRules(ctx, "fief-1", terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})))
 	step("activating", f.fiefs.Activate(ctx, "fief-1"))
 	i := f.place(t, "fief-1", "buy-1", execution.SideBuy, 5)
 	over := f.fillOf(t, "exec-1", 5)

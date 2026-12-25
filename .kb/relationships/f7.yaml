@@ -1154,6 +1154,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-824e8259d63b
+  - type: covered_by
+    from: SYM-m1-execution-app-ledger-step-told
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-25T02:41:29.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-931c8bc8c752
+  - type: implements
+    from: SYM-m1-execution-app-ledger-step-told
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-25T02:41:29.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a88e0800672
   - type: executable_for
     from: SYM-m1-cmd-core-fiefaccess-test-checkownersfief
     to: TEST-core-fief-access

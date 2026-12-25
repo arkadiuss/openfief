@@ -21,7 +21,7 @@ var ErrInvalidParams = errors.New("invalid rule parameters")
 // The rule types that ship with OpenFief, a closed set (D-242). A fief's
 // policy has all of them (NewPolicy).
 const (
-	// RuleAllowList allows only the instruments of ParamISINs.
+	// RuleAllowList allows only the instruments of ParamInstruments.
 	RuleAllowList RuleID = "instrument.allow-list"
 	// RuleLimitOnly allows only an intent with a limit price.
 	RuleLimitOnly RuleID = "order.limit-only"
@@ -41,8 +41,9 @@ const (
 // The parameters of the built-in rules. A rule needs every one of its own and
 // takes no other.
 const (
-	// ParamISINs is the allow-list: ISINs separated by commas, at least one.
-	ParamISINs = "isins"
+	// ParamInstruments is the allow-list: whole instruments separated by commas, at least
+	// one, each its ISIN, a slash and its symbol.
+	ParamInstruments = "instruments"
 	// ParamWidthPercent is the price band's width on each side of the quote,
 	// in percent of the quote: a decimal above 0 and under 100.
 	ParamWidthPercent = "width_percent"
@@ -71,6 +72,14 @@ const liquidityVersion = "2"
 // close where the open session has no quote (D-278).
 const bandVersion = "2"
 
+// allowListVersion is the allow-list rule's version: 2 since it compares the whole
+// instrument, where 1 let any symbol of a listed ISIN through.
+const allowListVersion = "2"
+
+// rateLimitVersion is the rate-limit rule's version: 2 since it counts the attempts that
+// came to nothing, where 1 counted the intents alone.
+const rateLimitVersion = "2"
+
 // turnoverDays is how many completed trading days the minimum-liquidity rule
 // averages the turnover over (D-273).
 const turnoverDays = 20
@@ -85,6 +94,9 @@ type Activity struct {
 	// out by its ID. Those older than the rate limit's
 	// window may be left out, and the owner's sell-all isn't the agent's (D-271).
 	Submitted []Submission
+	// Repeats are when the agent sent an intent under the ID of the one under
+	// evaluation before, which couldn't be checked then. Each counts as any other does.
+	Repeats []time.Time
 }
 
 // Submission is one intent the agent submitted, and when.
@@ -94,11 +106,16 @@ type Submission struct {
 }
 
 // others returns how many intents other than the one with ID id were submitted
-// at from or later.
+// at from or later, with how often that one was sent before.
 func (a *Activity) others(id IntentID, from time.Time) int {
 	count := 0
 	for _, s := range a.Submitted {
 		if s.Intent != id && !s.At.Before(from) {
+			count++
+		}
+	}
+	for _, at := range a.Repeats {
+		if !at.Before(from) {
 			count++
 		}
 	}
@@ -107,7 +124,7 @@ func (a *Activity) others(id IntentID, from time.Time) int {
 
 // unread says whether a submission lacks its intent's ID or its time.
 func (a *Activity) unread() bool {
-	return slices.ContainsFunc(a.Submitted, func(s Submission) bool { return s.Intent == "" || s.At.IsZero() })
+	return slices.ContainsFunc(a.Repeats, time.Time.IsZero) || slices.ContainsFunc(a.Submitted, func(s Submission) bool { return s.Intent == "" || s.At.IsZero() })
 }
 
 // TradingDay is what an instrument traded on its market in one completed
@@ -211,10 +228,10 @@ func always(allows func(i *Intent, s *RuleState) bool) verdict {
 // builtIn returns the built-in rules.
 func builtIn() []builtInRule {
 	return []builtInRule{
-		{RuleAllowList, builtInVersion, allowList},
+		{RuleAllowList, allowListVersion, allowList},
 		{RuleLimitOnly, builtInVersion, limitOnly},
 		{RulePriceBand, bandVersion, priceBand},
-		{RuleRateLimit, builtInVersion, rateLimit},
+		{RuleRateLimit, rateLimitVersion, rateLimit},
 		{RuleNoLeverage, builtInVersion, noLeverage},
 		{RuleMinimumLiquidity, liquidityVersion, minimumLiquidity},
 	}
@@ -244,23 +261,26 @@ func (b builtInRule) rule() RuleFunc {
 	}}
 }
 
-// allowList allows an intent for an instrument whose ISIN is on the list,
-// whatever its symbol.
+// allowList allows an intent for an instrument on the list, whose ISIN and symbol
+// both match: another listing of the same ISIN has another price and another market.
 func allowList(params RuleParams) (verdict, error) {
-	if err := params.only(ParamISINs); err != nil {
+	if err := params.only(ParamInstruments); err != nil {
 		return nil, err
 	}
-	var listed []ledger.ISIN
-	for code := range strings.SplitSeq(params[ParamISINs], ",") {
-		isin, err := ledger.ParseISIN(strings.TrimSpace(code))
+	var listed []ledger.Instrument
+	for name := range strings.SplitSeq(params[ParamInstruments], ",") {
+		code, symbol, _ := strings.Cut(strings.TrimSpace(name), "/")
+		isin, err := ledger.ParseISIN(code)
 		if err != nil {
-			return nil, fmt.Errorf("%w: %s: %w", ErrInvalidParams, ParamISINs, err)
+			return nil, fmt.Errorf("%w: %s: %w", ErrInvalidParams, ParamInstruments, err)
 		}
-		listed = append(listed, isin)
+		in := ledger.Instrument{ISIN: isin, Symbol: symbol}
+		if err := in.Validate(); err != nil {
+			return nil, fmt.Errorf("%w: %s: %w", ErrInvalidParams, ParamInstruments, err)
+		}
+		listed = append(listed, in)
 	}
-	return always(func(i *Intent, _ *RuleState) bool {
-		return slices.ContainsFunc(listed, i.Instrument.ISIN.Equal)
-	}), nil
+	return always(func(i *Intent, _ *RuleState) bool { return slices.Contains(listed, i.Instrument) }), nil
 }
 
 // limitOnly allows an intent with a limit price above zero. An intent has no

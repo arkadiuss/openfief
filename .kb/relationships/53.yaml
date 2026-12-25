@@ -1343,6 +1343,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9fcc20a8aa10
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-consult
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T20:20:20.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec0e1a45b894
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-consult
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T20:20:20.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-328d3fc7d957
   - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-orderlines
     to: TEST-core-fief-pages

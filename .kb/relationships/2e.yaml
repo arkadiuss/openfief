@@ -1567,6 +1567,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ef688a69946
+  - type: executable_for
+    from: SYM-m1-execution-scope-test-scopedrules
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:55:14.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed9bcf5cec1d
   - type: specified_by
     from: REQ-demo-later-day-continues
     to: SCEN-demo-later-day-continues
@@ -1609,6 +1616,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a8341f7236e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefturnover-storedturnovers-turnover
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:36:25.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5897f14e98d8
+  - type: implements
+    from: SYM-m1-cmd-core-fiefturnover-storedturnovers-turnover
+    to: REQ-execution-stored-turnover
+    created_at: 2026-12-24T18:36:25.318Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8622ede1fa58
   - type: executable_for
     from: SYM-m1-views-ui-fiefs-fakes-test-eur
     to: TEST-ui-fiefs

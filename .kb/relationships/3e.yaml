@@ -1281,6 +1281,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-01cc4ce5d9a5
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-newruledfixture
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:49:07.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-286647d6c57e
+  - type: executable_for
     from: SYM-m1-views-ui-fiefs-fakes-test-activehistory
     to: TEST-ui-fiefs
     created_at: 2026-12-24T20:41:18.239Z

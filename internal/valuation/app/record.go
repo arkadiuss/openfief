@@ -45,8 +45,8 @@ func (r *InputRecorder) RecordPricesChanged(ctx context.Context, prices []valuat
 	earliest := map[string]kernel.Date{}
 	for i := range prices {
 		p := &prices[i]
-		if p.Instrument == "" || p.Close.Sign() <= 0 || p.Date.IsZero() {
-			return 0, fmt.Errorf("%w: price of %q on %s", ErrInvalidInput, p.Instrument, p.Date)
+		if err := checkPrice(p); err != nil {
+			return 0, err
 		}
 		if d, ok := earliest[p.Instrument]; !ok || p.Date.Before(d) {
 			earliest[p.Instrument] = p.Date
@@ -65,6 +65,18 @@ func (r *InputRecorder) RecordPricesChanged(ctx context.Context, prices []valuat
 		return 0, fmt.Errorf("recording prices: %w", err)
 	}
 	return changed, nil
+}
+
+// checkPrice returns ErrInvalidInput for a price without an instrument, a date or a
+// positive close, or with a negative volume.
+func checkPrice(p *valuation.Price) error {
+	if p.Instrument == "" || p.Close.Sign() <= 0 || p.Date.IsZero() {
+		return fmt.Errorf("%w: price of %q on %s", ErrInvalidInput, p.Instrument, p.Date)
+	}
+	if p.Volume != nil && p.Volume.Sign() < 0 {
+		return fmt.Errorf("%w: volume of %q on %s", ErrInvalidInput, p.Instrument, p.Date)
+	}
+	return nil
 }
 
 // RecordFXRates stores FX rates (D-20), each naming its base currency

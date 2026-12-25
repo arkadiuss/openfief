@@ -1329,6 +1329,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d94efdf0c08
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-submission-expired
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:54:08.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e4bcf621512
+  - type: implements
+    from: SYM-m1-execution-app-submit-submission-expired
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T19:54:08.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfaa5f60a684
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-enumdescriptor
     to: REQ-views-fief-page-whole-budget

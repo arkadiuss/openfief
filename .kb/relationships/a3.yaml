@@ -1763,6 +1763,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5d9373bbf09
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-ruleset-values
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:04:51.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8aacad916892
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-ruleset-values
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:04:52.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8395e510eed0
   - type: executable_for
     from: SYM-m1-views-app-fiefview-fiefview-test-testafiefisfoundorunknown
     to: TEST-views-fief-use-cases

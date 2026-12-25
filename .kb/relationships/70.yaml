@@ -1001,6 +1001,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9b189920df1c
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefturnover-test-fixedclock
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:37:15.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bc902b9aff3
+  - type: executable_for
     from: SYM-m1-views-ui-fiefs-fakes-test-terms
     to: TEST-ui-fiefs
     created_at: 2026-12-24T20:41:11.966Z

@@ -1476,6 +1476,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-651276216a0f
+  - type: executable_for
+    from: SYM-m1-valuation-postgres-volume-test-saved
+    to: TEST-valuation-price-volume
+    created_at: 2026-12-24T18:44:02.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f1f6896b272
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-getcost
     to: REQ-views-fief-page-whole-budget
@@ -1518,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc3d2771ef5c
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-rulebook-state
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-25T03:36:07.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0979d2884f24
+  - type: implements
+    from: SYM-m1-execution-app-submit-rulebook-state
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-25T03:36:08.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-523c38976d85

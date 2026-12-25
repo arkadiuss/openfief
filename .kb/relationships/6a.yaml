@@ -1134,12 +1134,47 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3b8b3ff3b32e
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-ruledsources-policy
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:48:47.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-296ccd792bd5
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-ruledsources-policyversion
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:48:59.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-525263e50fb3
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-testnoquoteneverpasses
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:50:23.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54003e7d236c
+  - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-instate
     to: TEST-ui-approvals
     created_at: 2026-12-24T11:57:39.545Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c39a9af6c043
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-attempt
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:55:48.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2525046ca36e
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-attempt
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T19:55:48.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3871d6d6ed52
   - type: implements
     from: SYM-m1-fiefs-postgres-listing-store-history
     to: REQ-fiefs-transitions-kept
@@ -1217,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c00824f2149
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-attempt
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:36:23.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb9175f224dd
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-attempt
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T03:36:23.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfcc6ee15aa5

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-core-calls-connectors",
+  "sourceFile": "sdk/go/gen/openfief/connector/v1/connector.pb.go",
+  "symbol": "Price",
+  "verdict": "keeps",
+  "note": "Generated code of an additive change: Price has an optional volume. The service the core calls to sync and to import is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:738d609f222e963fa65086ff0b3dcd5484eb5c9ada163ccc088f8652db91c5b3",
+  "codeHash": "sha256:19d86799cf4782490f4bacab4508b6d7f306199b599b0153d79da89107302f10",
+  "startLine": 1134,
+  "endLine": 1149,
+  "recordedAt": "2026-12-25T01:15:35.229Z"
+}

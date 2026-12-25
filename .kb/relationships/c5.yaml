@@ -1392,6 +1392,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ba13074bc47
+  - type: verified_by
+    from: SCEN-execution-agent-told-codes
+    to: TEST-execution-agent-view
+    created_at: 2026-12-24T19:49:42.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa22297b156d
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testuncheckedintentscountfortherate
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:50:50.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93d7283adbd9
   - type: implements
     from: SYM-m1-views-connectapi-fiefs-fiefword
     to: REQ-views-fief-page-whole-budget

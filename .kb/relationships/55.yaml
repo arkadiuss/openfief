@@ -1259,6 +1259,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bfd6b96ffc94
+  - type: covered_by
+    from: SYM-m1-fiefs-app-rulesets-fiefs-approvewithrules
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:57:53.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4370719926de
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-fiefs-approvewithrules
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:57:53.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f48164899f4
+  - type: covered_by
+    from: SYM-m1-fiefs-rulesetchange-atmost
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:06:45.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fde153a99abc
+  - type: implements
+    from: SYM-m1-fiefs-rulesetchange-atmost
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:06:45.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0012001667f
   - type: executable_for
     from: SYM-gateway-cmd-core-budgetledger-answers-test-answeredfill-wrong
     to: TEST-core-kept-fill-answers
@@ -1273,6 +1301,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d75313c8ab0
+  - type: covered_by
+    from: SYM-m1-execution-app-agentview-agentcode-of-error
+    to: TEST-execution-agent-view
+    created_at: 2026-12-24T20:19:58.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8725952e10f2
+  - type: implements
+    from: SYM-m1-execution-app-agentview-agentcode-of-error
+    to: REQ-execution-agent-told-codes
+    created_at: 2026-12-24T20:19:58.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9546715a1bf6
   - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-testadamagedfiefhidesnoother
     to: TEST-core-fief-pages

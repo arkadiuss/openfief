@@ -3,6 +3,7 @@ package demo
 import (
 	"time"
 
+	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
@@ -54,7 +55,7 @@ func dateOf(t time.Time) kernel.Date {
 func (p *period) businessDay(n int) (kernel.Date, bool) {
 	d := dateOf(time.Date(p.year, p.month, 1, 0, 0, 0, 0, time.UTC))
 	for seen := 0; d.Month() == p.month; d = d.AddDays(1) {
-		if !isBusinessDay(d) {
+		if !execution.SimulatedTradingDay(d) {
 			continue
 		}
 		seen++

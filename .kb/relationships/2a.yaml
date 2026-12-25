@@ -1469,6 +1469,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b8fc45b39e77
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-testnointentwithoutaruleset
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:50:11.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e5b7950f318
+  - type: executable_for
+    from: SYM-m1-execution-beforemarket-test-outcomeof
+    to: TEST-execution-before-market
+    created_at: 2026-12-24T20:20:31.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79b2c221652c
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-getinstrument
     to: REQ-views-fief-page-whole-budget

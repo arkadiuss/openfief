@@ -1469,6 +1469,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-930e26796705
+  - type: executable_for
+    from: SYM-m1-valuation-eodhd-volume-test-traded
+    to: TEST-valuation-eodhd-volume
+    created_at: 2026-12-24T18:42:36.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35d963c735c3
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getstate
     to: REQ-views-fief-page-whole-budget
@@ -1553,3 +1560,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8be168c1128b
+  - type: covered_by
+    from: SYM-m1-execution-app-control-budgetledger-rulesfor
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T23:27:46.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4771c7b7f600
+  - type: implements
+    from: SYM-m1-execution-app-control-budgetledger-rulesfor
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T23:27:46.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a97009cf3404
