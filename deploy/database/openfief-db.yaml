@@ -15,6 +15,10 @@ spec:
   # newer (D-244). Changing the major upgrades the database in place, with it stopped; back it up first.
   imageName: ghcr.io/cloudnative-pg/postgresql:18-system-trixie
   instances: 1
+  # A restart, which an upgrade needs, first waits this long for open connections to close. The core and SpiceDB keep
+  # theirs, so CloudNativePG's default of 180 seconds only makes OpenFief unavailable for as long. A transaction
+  # still open then is rolled back.
+  smartShutdownTimeout: 10
   resources:
     requests:
       cpu: 100m
