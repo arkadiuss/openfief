@@ -1378,6 +1378,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2323bd1a193d
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-migrate-migrations
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:13:12.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-098e7ad36e70
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-migrate-migrations
+    to: TEST-execution-simulated-broker-migrations
+    created_at: 2026-12-24T17:13:12.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e4f0c5707c1
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-migrate-migrations
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:13:12.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee4a4471c493
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-wantoutside
     to: TEST-core-gateway-direct-trades

@@ -1385,6 +1385,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28922e12f188
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-firstreached
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:09:10.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a34153a74d2a
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-firstreached
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:09:10.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5f63f906354
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-firstreached
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:09:10.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e750e12bda3
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-cash-test-history-catchup
     to: TEST-core-gateway-random-faults

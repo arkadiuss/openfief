@@ -1308,6 +1308,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4a0b39b267e
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-dayof
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:07:29.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-258d7296cf89
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-dayof
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:07:29.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c19949fb3dea
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-dayof
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:07:29.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a65ae65eb0f
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-proposefor
     to: TEST-core-fief-approvals
@@ -1315,45 +1336,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6fc4b779a17a
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-market-cash
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:36:00.251Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-038442fed8d0
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-cash
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:36:00.308Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-583aca4f49c8
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-cash
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:36:00.372Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6b12a951288c
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-dayof
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:37:49.343Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2db55adf5bf9
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-dayof
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:37:49.366Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-52cc99353757
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-dayof
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:37:49.404Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5a7d4e3a8642

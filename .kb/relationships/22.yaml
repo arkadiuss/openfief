@@ -1378,3 +1378,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8617ff9b5315
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-settled
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:06:37.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeecc05ed9a2
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-settled
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:06:37.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33526723e618
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-settled
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:06:37.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84f9a755d24a

@@ -1609,3 +1609,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28185455f9ab
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-book-book-freecash
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-24T17:03:18.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62a7a0ffc0a1
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-book-book-freecash
+    to: TEST-execution-brokertest
+    created_at: 2026-12-24T17:03:18.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e0edec3b1a3
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-book-book-freecash
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:03:18.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f317cdb230b0

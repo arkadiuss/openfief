@@ -1413,6 +1413,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-888774af99e8
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-closes
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:07:08.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14cacf139cf1
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-closes
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:07:08.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13c415208a57
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-closes
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:07:08.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89dc1363b4d2
   - type: covered_by
     from: SYM-gateway-execution-postgres-byhand-unnamed
     to: TEST-core-kept-fill-answers

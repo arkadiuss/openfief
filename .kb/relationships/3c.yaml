@@ -1273,6 +1273,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7be7fe7c41b9
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-decoder-money
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:15:41.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53c1dc046d3c
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-decoder-money
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:15:41.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dc3c59b0e45
   - type: covered_by
     from: SYM-approval-fiefs-app-refusal-refusal
     to: TEST-fiefs-refusal
