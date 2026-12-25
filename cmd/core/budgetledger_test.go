@@ -124,6 +124,8 @@ type ledgerSources struct {
 	requests executionapp.Requests
 	// latest is the latest version of every thesis, 0 when there is none.
 	latest int
+	// schedule is the broker's fee schedule, when it isn't fee for any execution.
+	schedule fiefs.FeeSchedule
 }
 
 func (s *ledgerSources) LatestVersion(context.Context, string) (int, error) {
@@ -174,6 +176,9 @@ func (s *ledgerSources) Market(ctx context.Context, _ ledger.Instrument) (execut
 }
 
 func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
+	if s.schedule != nil {
+		return s.schedule, s.check("fees")
+	}
 	return brokertest.FlatFee{Amount: s.fee}, s.check("fees")
 }
 

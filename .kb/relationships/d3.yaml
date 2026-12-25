@@ -1854,3 +1854,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b17b2adcd06
+  - type: verified_by
+    from: SCEN-fiefs-fee-breach-one-rule
+    to: TEST-core-order-fees
+    created_at: 2026-12-25T18:53:27.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c9a09e8f176
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-endingsubjects
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T18:57:10.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4537dd87df1e
+  - type: implements
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-endingsubjects
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T18:57:10.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8491daa79789

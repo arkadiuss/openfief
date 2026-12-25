@@ -1707,3 +1707,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f5d4d10b8d43
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-budget-excess
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T18:55:53.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73ab8ea93699
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-budget-excess
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-25T18:55:53.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c98cb3d287da

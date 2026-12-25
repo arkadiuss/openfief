@@ -1637,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-215513f55ea0
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderfees-test-testfillisjudgedbyitsordersfees
+    to: TEST-core-order-fees
+    created_at: 2026-12-25T18:54:47.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-365001142dc3

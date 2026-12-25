@@ -1399,3 +1399,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-52d3f9c3b526
+  - type: executable_for
+    from: SYM-approval-kernel-currency-test-testcurrencyplaces
+    to: TEST-kernel-currency
+    created_at: 2026-12-25T18:57:38.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf37e638950

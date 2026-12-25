@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fill.go",
   "symbol": "Budget.Commit",
   "verdict": "keeps",
-  "note": "The execution ID is still checked first, so a repeat changes nothing.",
+  "note": "Keeps: only the call that judges the fee changed: it now also sees the order's earlier fills. A repeated ID still returns first and changes nothing. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:123f3661e2349a4ba7cb3ae40b367a57083c88424fa7b201d6ce6e829e88bb7f",
-  "codeHash": "sha256:2148c98cbf6321699fa6a8df2776c46f9f2fe52ff5c7cb4152a4100610d599ce",
-  "startLine": 238,
-  "endLine": 272,
-  "recordedAt": "2026-12-23T15:14:28.300Z"
+  "codeHash": "sha256:7d7b33851fc90fcfa8cf409339d1c7693f6c266c3b42e802446994c677c671ce",
+  "startLine": 242,
+  "endLine": 276,
+  "recordedAt": "2026-12-25T19:12:55.690Z"
 }

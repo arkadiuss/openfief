@@ -40,7 +40,11 @@ type OrderRequests interface {
 	// done in it first (OrderAsking.EndOrder).
 	RequestOrder(ctx context.Context, o *AskedOrder, until time.Time) error
 	// OrdersAsked tells of an intent whether the owner is asked to approve its order now.
+	// It sees what the transaction ctx carries did.
 	OrdersAsked(ctx context.Context) (func(execution.IntentID) bool, error)
+	// OrdersEnding tells of an intent whether a request about its order ended, denied or out
+	// of time, and OrderAsking.EndOrder wasn't done for it yet.
+	OrdersEnding(ctx context.Context) (func(execution.IntentID) bool, error)
 }
 
 // Closes tells when the markets of instruments close.
@@ -95,7 +99,7 @@ func (a *OrderAsking) AskWaiting(ctx context.Context) error {
 // session the order would trade in closes, or until the intent's own expiry if that comes
 // first (D-276). Without knowing when that is, nothing is asked. It fails with ErrNotAsked
 // for an intent that no approval is asked for, with ErrExpired for one past its expiry, and
-// with ErrTooManyAsked while MaxAsked older ones of its fief wait.
+// with ErrTooManyAsked while the owner is asked about MaxAsked others of its fief.
 func (a *OrderAsking) AskOrder(ctx context.Context, id execution.IntentID) error {
 	if err := a.askOrder(ctx, id); err != nil {
 		return fmt.Errorf("asking for the approval of an order: %w", err)
@@ -252,7 +256,11 @@ func (a *OrderAsking) putBeforeOwner(ctx context.Context, rec *fiefsapp.Record, 
 	if err != nil {
 		return fmt.Errorf("reading the fief's open intents: %w", err)
 	}
-	err = checkRoom(open, p.Intent.ID)
+	isAsked, err := a.requests.OrdersAsked(ctx)
+	if err != nil {
+		return fmt.Errorf("listing the orders the owner is asked about: %w", err)
+	}
+	err = checkRoom(open, p.Intent.ID, isAsked)
 	if err != nil {
 		return err
 	}

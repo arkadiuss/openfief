@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f6613f6c213f
+  - type: executable_for
+    from: SYM-approval-fiefs-lease-test-bookof
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T19:03:24.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db6f473a7928

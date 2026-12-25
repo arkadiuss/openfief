@@ -48,7 +48,22 @@ func (o *orderApprovals) OrdersAsked(ctx context.Context) (func(execution.Intent
 	if err != nil {
 		return nil, err //nolint:wrapcheck // the approvals say what failed
 	}
-	return func(id execution.IntentID) bool { return subjects[approvals.OrderSubject(string(id))] }, nil
+	return amongOrders(subjects), nil
+}
+
+// OrdersEnding tells of an intent whether a request about its order ended and the intent isn't
+// released for it yet.
+func (o *orderApprovals) OrdersEnding(ctx context.Context) (func(execution.IntentID) bool, error) {
+	subjects, err := o.approvals.EndingSubjects(ctx, approvals.KindOrder)
+	if err != nil {
+		return nil, err //nolint:wrapcheck // the approvals say what failed
+	}
+	return amongOrders(subjects), nil
+}
+
+// amongOrders tells of an intent whether its order is among subjects.
+func amongOrders(subjects map[string]bool) func(execution.IntentID) bool {
+	return func(id execution.IntentID) bool { return subjects[approvals.OrderSubject(string(id))] }
 }
 
 // FiefsNotAsked returns the fiefs with an order that waits and that the owner isn't asked

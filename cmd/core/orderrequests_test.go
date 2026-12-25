@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"slices"
@@ -12,6 +13,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/identity"
+	"github.com/arkadiuss/openfief/internal/ledger"
 	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
 )
 
@@ -179,6 +181,66 @@ func TestOwnerIsAskedAboutTenOrdersAtMost(t *testing.T) {
 		t.Errorf("asking about one more: %v, want ErrTooManyAsked", err)
 	}
 	noErr(t, "asking about the last of the ten again", w.orders.asking.AskOrder(t.Context(), id(executionapp.MaxAsked-1)))
+}
+
+// closesAfter is a venue that doesn't know when it closes the first times it is asked.
+type closesAfter struct {
+	*simulatedVenue
+
+	fails int
+}
+
+// NextClose fails until fails is used up.
+func (c *closesAfter) NextClose(ctx context.Context, in ledger.Instrument, at time.Time) (time.Time, error) {
+	if c.fails > 0 {
+		c.fails--
+		return time.Time{}, errNoCalendar
+	}
+	return c.simulatedVenue.NextClose(ctx, in, at)
+}
+
+// TestOrdersThatCantBeAskedTakeNoPlace checks that the owner is asked about an order though
+// the ten before it can't be put before them.
+func TestOrdersThatCantBeAskedTakeNoPlace(t *testing.T) {
+	t.Parallel()
+	w := newOrderWorld(t)
+	for i := range executionapp.MaxAsked + 1 {
+		w.submit(t, "fief-1", fmt.Sprintf("buy-%02d", i), execution.SideBuy, 1)
+	}
+	w.orders.asking = executionapp.NewOrderAsking(w.replica.ledger,
+		&closesAfter{simulatedVenue: &simulatedVenue{trades: []ledger.Instrument{w.in}, loc: time.UTC}, fails: executionapp.MaxAsked}, w.orders)
+	if err := w.orders.asking.AskWaiting(t.Context()); !errors.Is(err, errNoCalendar) {
+		t.Errorf("asking: %v, want %v", err, errNoCalendar)
+	}
+	content, err := approvals.Decode[approvals.Order](w.owner.request(t, w.asked(t)).Request.Item.Content.Bytes)
+	noErr(t, "reading the one request", err)
+	if want := approvals.Quote(fmt.Sprintf("buy-%02d", executionapp.MaxAsked)); content.Intent != want {
+		t.Errorf("the owner is asked about %s, want %s", content.Intent, want)
+	}
+}
+
+// TestRequestThatRanOutIsntMissing checks that the owner isn't told of an order whose request
+// ran out, at each step until its intent is released for it.
+func TestRequestThatRanOutIsntMissing(t *testing.T) {
+	t.Parallel()
+	w := newOrderWorld(t)
+	w.asks(t)
+	w.passes(7 * 24 * time.Hour)
+	told := func(when string) {
+		t.Helper()
+		if found := w.notAsked(t); len(found) != 0 {
+			t.Errorf("%s, the owner is told of %v", when, found)
+		}
+	}
+	told("before anything ended the request")
+	_, err := w.orders.approvals.ExpireDue(t.Context())
+	noErr(t, "expiring", err)
+	told("before the intent is released")
+	w.settles(t)
+	told("after it is")
+	if n := one[int](t, w.ledgerFixture, "SELECT count(*)::int FROM execution.intent WHERE state = 'awaiting_approval'"); n != 0 {
+		t.Errorf("%d intents still wait", n)
+	}
 }
 
 // TestOwnerIsToldOfOrdersNotAsked checks that an order which couldn't be put before the owner

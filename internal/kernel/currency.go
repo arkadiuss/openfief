@@ -38,3 +38,16 @@ func (c Currency) IsZero() bool { return c.code == "" }
 
 // String returns the ISO 4217 code.
 func (c Currency) String() string { return c.code }
+
+// minorUnitPlaces are the decimal places of a minor unit that is a hundredth of its currency.
+const minorUnitPlaces = 2
+
+// Places returns the decimal places of c's smallest unit (ISO 4217): none for a currency
+// without a smaller one, such as JPY, and two for the others a broker trades in.
+func (c Currency) Places() int32 {
+	switch c.code {
+	case "JPY", "KRW", "ISK", "CLP", "VND":
+		return 0
+	}
+	return minorUnitPlaces
+}

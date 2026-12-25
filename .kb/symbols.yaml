@@ -333869,3 +333869,310 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-attention-order-not-asked
+  - id: SYM-approval-cmd-core-orderfees-test-onepercent
+    title: onePercent
+    status: active
+    sourceFile: cmd/core/orderfees_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:53:59.516Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-fees
+  - id: SYM-approval-cmd-core-orderfees-test-onepercent-fee
+    title: onePercent.Fee
+    status: active
+    sourceFile: cmd/core/orderfees_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:54:21.229Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-fees
+  - id: SYM-approval-cmd-core-orderfees-test-testfillisjudgedbyitsordersfees
+    title: TestFillIsJudgedByItsOrdersFees
+    status: active
+    sourceFile: cmd/core/orderfees_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:54:38.333Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-fees
+  - id: SYM-approval-fiefs-orderfee-filled
+    title: Filled
+    status: active
+    sourceFile: internal/fiefs/orderfee.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:54:52.339Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-fiefs-orderfee-orderfees
+    title: OrderFees
+    status: active
+    sourceFile: internal/fiefs/orderfee.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:55:10.652Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-fiefs-orderfee-budget-pastschedule
+    title: Budget.pastSchedule
+    status: active
+    sourceFile: internal/fiefs/orderfee.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:55:31.752Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-fiefs-orderfee-budget-excess
+    title: Budget.excess
+    status: active
+    sourceFile: internal/fiefs/orderfee.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:55:47.685Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-fiefs-orderfee-roundedup
+    title: roundedUp
+    status: active
+    sourceFile: internal/fiefs/orderfee.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:55:57.361Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
+  - id: SYM-approval-execution-app-orders-feesof
+    title: feesOf
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:56:07.929Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-kernel-currency-currency-places
+    title: Currency.Places
+    status: active
+    sourceFile: internal/kernel/currency.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:56:19.627Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-kernel-currency
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-cmd-core-orderapproval-orderapprovals-ordersending
+    title: orderApprovals.OrdersEnding
+    status: active
+    sourceFile: cmd/core/orderapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:56:30.782Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-cmd-core-orderapproval-amongorders
+    title: amongOrders
+    status: active
+    sourceFile: cmd/core/orderapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:56:46.666Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-identity-app-approvals-approvals-endingsubjects
+    title: Approvals.EndingSubjects
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:56:56.239Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-identity-postgres-approvalends-approvaltable-endingsubjects
+    title: approvalTable.EndingSubjects
+    status: active
+    sourceFile: internal/identity/postgres/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:57:04.745Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-endingsubjects
+    title: memAuthStore.EndingSubjects
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:57:14.200Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-containment-app
+  - id: SYM-approval-fiefs-lease-test-testfeesofanorderarejudgedtogether
+    title: TestFeesOfAnOrderAreJudgedTogether
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:57:23.362Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-approval-kernel-currency-test-testcurrencyplaces
+    title: TestCurrencyPlaces
+    status: active
+    sourceFile: internal/kernel/currency_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:57:32.743Z
+    relationships:
+      - type: executable_for
+        target: TEST-kernel-currency
+  - id: SYM-approval-cmd-core-orderrequests-test-closesafter
+    title: closesAfter
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:57:41.762Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-closesafter-nextclose
+    title: closesAfter.NextClose
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:57:50.598Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testordersthatcantbeaskedtakenoplace
+    title: TestOrdersThatCantBeAskedTakeNoPlace
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:57:59.425Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testrequestthatranoutisntmissing
+    title: TestRequestThatRanOutIsntMissing
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T18:58:08.389Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-execution-app-unasked-orderasking-requested
+    title: OrderAsking.requested
+    status: active
+    sourceFile: internal/execution/app/unasked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T19:03:08.532Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-fiefs-lease-test-bookof
+    title: bookOf
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T19:03:18.932Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-approval-fiefs-lease-test-chargedfill
+    title: chargedFill
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T19:32:09.560Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget

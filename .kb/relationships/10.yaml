@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79af938c582a
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-endingsubjects
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T18:57:00.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc021a0ff303
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-endingsubjects
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T18:57:00.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ffdc2e2a84a

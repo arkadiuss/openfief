@@ -548,8 +548,9 @@ func (b *Budget) add(r *Reservation, uses kernel.Money) (Budget, error) {
 	return out, nil
 }
 
-// scheduled returns the fee schedule's fee for units at price, which must be
-// in the lease's currency and not negative.
+// scheduled returns the fee schedule's fee for units at price, rounded up to its
+// currency's smallest unit, as a broker charges it. It must be in the lease's
+// currency and not negative.
 func (b *Budget) scheduled(fees FeeSchedule, units kernel.Quantity, price kernel.Money) (kernel.Money, error) {
 	fee, err := fees.Fee(units, price)
 	if err != nil {
@@ -558,7 +559,7 @@ func (b *Budget) scheduled(fees FeeSchedule, units kernel.Quantity, price kernel
 	if err := b.nonNegative(fee); err != nil {
 		return kernel.Money{}, fmt.Errorf("estimating a fee: %w", err)
 	}
-	return fee, nil
+	return roundedUp(fee)
 }
 
 // setExit sets the exit-fee reserve of the holding of in, forgetting one of

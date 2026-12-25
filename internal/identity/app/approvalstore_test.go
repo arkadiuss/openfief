@@ -192,6 +192,16 @@ func (m *memAuthStore) OwedEndsOf(ctx context.Context, kind identity.ApprovalKin
 	return out, nil
 }
 
+func (m *memAuthStore) EndingSubjects(ctx context.Context, kind identity.ApprovalKind, _ time.Time) ([]string, error) {
+	var out []string
+	for _, o := range m.allOwed() {
+		if a, err := m.Approval(ctx, o.ID); err == nil && a.Request.Item.Kind == kind {
+			out = append(out, a.Request.Item.Subject)
+		}
+	}
+	return out, nil
+}
+
 func (m *memAuthStore) ClaimEnd(_ context.Context, owed *identity.OwedEnd, next time.Time) (bool, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()

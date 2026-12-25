@@ -1945,3 +1945,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7dd2f984c23
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-closesafter-nextclose
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T18:57:55.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7bc0a190742

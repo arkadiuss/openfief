@@ -1602,3 +1602,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28556a9f812c
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderfees-test-onepercent-fee
+    to: TEST-core-order-fees
+    created_at: 2026-12-25T18:54:30.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a939c4a2f037

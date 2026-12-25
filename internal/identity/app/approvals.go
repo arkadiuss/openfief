@@ -227,6 +227,21 @@ func (a *Approvals) PendingSubjects(ctx context.Context, kind identity.ApprovalK
 	}
 }
 
+// EndingSubjects returns what a request of kind ended about whose context hasn't let go of
+// what it holds for it: one that ran out, whether that was noted yet or not, was denied or
+// ended otherwise (SettleEnds).
+func (a *Approvals) EndingSubjects(ctx context.Context, kind identity.ApprovalKind) (map[string]bool, error) {
+	found, err := a.store.EndingSubjects(ctx, kind, a.now().UTC())
+	if err != nil {
+		return nil, fmt.Errorf("listing the approvals that ended: %w", err)
+	}
+	out := make(map[string]bool, len(found))
+	for _, subject := range found {
+		out[subject] = true
+	}
+	return out, nil
+}
+
 // Approval returns the approval id with its evidence, or an error wrapping
 // ErrUnknownApproval. It says nothing of whether the approval may be used: only
 // Use does.

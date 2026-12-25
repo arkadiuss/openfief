@@ -11,10 +11,10 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
-// MaxAsked is how many orders of one fief the owner is asked to approve at once: the oldest
-// that wait. It is well below what the approvals keep of all fiefs' orders together, so one
-// agent that sends many leaves room for the others', and more than an owner decides on in
-// one go.
+// MaxAsked is how many orders of one fief the owner is asked to approve at once. It is well
+// below what the approvals keep of all fiefs' orders together, so one agent that sends many
+// leaves room for the others', and more than an owner decides on in one go. The open requests
+// are counted under the fief's lock, which each new one of the fief takes too.
 const MaxAsked = 10
 
 // askingTime is how long an order may wait before the owner is told that it wasn't put before
@@ -22,14 +22,20 @@ const MaxAsked = 10
 const askingTime = 2 * time.Minute
 
 // ErrTooManyAsked reports an order that isn't put before the owner yet, since they are asked
-// to approve MaxAsked older ones of its fief.
+// to approve MaxAsked others of its fief.
 var ErrTooManyAsked = errors.New("the owner is asked about as many orders of the fief as they are at once")
 
-// checkRoom fails with ErrTooManyAsked unless the intent id is among the first MaxAsked of
-// those of its fief that wait for an approval. open are the fief's open intents, oldest first.
-// Whatever else waits is asked for as the ones before it are decided.
-func checkRoom(open []Placed, id execution.IntentID) error {
-	if at := slices.Index(asked(open), id); at < 0 || at >= MaxAsked {
+// checkRoom fails with ErrTooManyAsked when the owner is asked to approve MaxAsked orders of the
+// intent id's fief already and its own isn't among them. open are the fief's open intents, and
+// isAsked says of which the owner is asked. One nobody can be asked about takes no place.
+func checkRoom(open []Placed, id execution.IntentID, isAsked func(execution.IntentID) bool) error {
+	var others int
+	for _, o := range asked(open) {
+		if o != id && isAsked(o) {
+			others++
+		}
+	}
+	if others >= MaxAsked && !isAsked(id) {
 		return ErrTooManyAsked
 	}
 	return nil
@@ -39,6 +45,7 @@ func checkRoom(open []Placed, id execution.IntentID) error {
 // owner isn't asked about, though it was sent a while ago: whatever kept it from them, they
 // have to hear of it. That is a fief with more orders than MaxAsked, or one whose orders the
 // approvals had no room for, whose market's close nobody knew, or for which the asking failed.
+// An order whose request ended is none of them: its intent is released as that is settled.
 // A fief that can't be read is among them. Each is named once, the one that waits longest first.
 func (a *OrderAsking) NotAsked(ctx context.Context) ([]fiefs.ID, error) {
 	at, err := a.ledger.now(ctx)
@@ -50,14 +57,14 @@ func (a *OrderAsking) NotAsked(ctx context.Context) ([]fiefs.ID, error) {
 		return nil, err
 	}
 	// Read after the intents: a request made in between is one of these.
-	open, err := a.requests.OrdersAsked(ctx)
+	requested, err := a.requested(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("listing the orders the owner is asked about: %w", err)
+		return nil, err
 	}
 	var out []fiefs.ID
 	for i := range all {
 		w := &all[i]
-		if !w.overdue(at) || open(w.Intent) || slices.Contains(out, w.Fief) {
+		if !w.overdue(at) || requested(w.Intent) || slices.Contains(out, w.Fief) {
 			continue
 		}
 		asks, err := a.asks(ctx, w)
@@ -69,6 +76,20 @@ func (a *OrderAsking) NotAsked(ctx context.Context) ([]fiefs.ID, error) {
 		}
 	}
 	return out, nil
+}
+
+// requested tells of an intent whether there is a request about its order: one the owner is
+// asked, or one that ended and isn't settled.
+func (a *OrderAsking) requested(ctx context.Context) (func(execution.IntentID) bool, error) {
+	open, err := a.requests.OrdersAsked(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("listing the orders the owner is asked about: %w", err)
+	}
+	ending, err := a.requests.OrdersEnding(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("listing the orders whose request ended: %w", err)
+	}
+	return func(id execution.IntentID) bool { return open(id) || ending(id) }, nil
 }
 
 // overdue says whether w waits for the owner at at, and has for longer than the asking takes.

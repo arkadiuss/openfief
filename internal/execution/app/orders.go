@@ -441,7 +441,7 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 		}
 		return nil
 	}
-	if booked.Booking, err = s.book(&p.Intent, f, found.Breaches, fees); err != nil {
+	if booked.Booking, err = s.book(&p.Intent, &order, f, found.Breaches, fees); err != nil {
 		return err
 	}
 	if s.fill != nil {
@@ -501,15 +501,15 @@ func (p *Placed) filledIn(o *execution.Order) *execution.Order {
 	return &out
 }
 
-// book books the fill f of i, with the breaches the order found, to the fief's
+// book books the fill f of i's order, with the breaches the order found, to the fief's
 // budget and lots.
-func (s *step) book(i *execution.Intent, f *execution.Fill, breaches []fiefs.Breach, fees fiefs.FeeSchedule) (fiefs.Booking, error) {
+func (s *step) book(i *execution.Intent, o *execution.Order, f *execution.Fill, breaches []fiefs.Breach, fees fiefs.FeeSchedule) (fiefs.Booking, error) {
 	var (
 		booking fiefs.Booking
 		err     error
 	)
 	if i.Side == execution.SideBuy {
-		p := &fiefs.Purchase{ID: f.ID, Instrument: i.Instrument, Units: f.Quantity, Price: f.Price, Cost: f.Cost(), Fee: f.Fee, Breaches: breaches}
+		p := &fiefs.Purchase{ID: f.ID, Instrument: i.Instrument, Units: f.Quantity, Price: f.Price, Cost: f.Cost(), Fee: f.Fee, Order: feesOf(o, f), Breaches: breaches}
 		day, bad := dayOf(f.At)
 		if bad != nil {
 			return fiefs.Booking{}, bad
@@ -522,7 +522,7 @@ func (s *step) book(i *execution.Intent, f *execution.Fill, breaches []fiefs.Bre
 			return fiefs.Booking{}, fmt.Errorf("selling the lots: %w", bad)
 		}
 		s.next, booking, err = s.was.Fief.Sell(i.Decision.Reservation, &fiefs.Sale{
-			ID: f.ID, Instrument: i.Instrument, Units: f.Quantity, Price: f.Price, LotsCost: cost, Proceeds: f.Cost(), Fee: f.Fee, Breaches: breaches,
+			ID: f.ID, Instrument: i.Instrument, Units: f.Quantity, Price: f.Price, LotsCost: cost, Proceeds: f.Cost(), Fee: f.Fee, Order: feesOf(o, f), Breaches: breaches,
 		}, fees)
 		s.lots = lots
 	}
@@ -538,6 +538,18 @@ func (s *step) book(i *execution.Intent, f *execution.Fill, breaches []fiefs.Bre
 	}
 	s.fill = &fiefsapp.Fill{ID: f.ID, Reservation: i.Decision.Reservation, Booking: booking, At: f.At}
 	return booking, nil
+}
+
+// feesOf returns what the fee of the fill f of the order o is judged by: the order, and its
+// fills but f.
+func feesOf(o *execution.Order, f *execution.Fill) fiefs.OrderFees {
+	out := fiefs.OrderFees{Units: o.Quantity, Limit: o.Limit}
+	for i := range o.Fills {
+		if e := &o.Fills[i]; e.ID != f.ID {
+			out.Earlier = append(out.Earlier, fiefs.Filled{Units: e.Quantity, Price: e.Price, Fee: e.Fee})
+		}
+	}
+	return out
 }
 
 // dayOf returns the day, in UTC, of a fill, which its lot is dated.

@@ -1309,6 +1309,78 @@ func sellUnscheduled(fee string) func(*testing.T, *fiefs.Budget) (fiefs.Budget, 
 	}
 }
 
+// TestFeesOfAnOrderAreJudgedTogether books the fills of one order, a buy's and a sale's, whose
+// fees the broker splits as it likes: only what the fees come to beyond the schedule's fee for
+// the whole order, and beyond its fees for the fills so far, is a breach, and once.
+func TestFeesOfAnOrderAreJudgedTogether(t *testing.T) {
+	t.Parallel()
+	const past = fiefs.BreachPastFeeSchedule
+	type chargedFill struct {
+		units int64
+		price string
+		fee   string
+		want  []fiefs.Breach
+	}
+	for name, tt := range map[string]struct {
+		fees  feeTable
+		units int64
+		sale  bool
+		fills []chargedFill
+	}{
+		"the whole order's fee with a buy's first fill": {percentFee(), 10, false, []chargedFill{{4, "100", "10", nil}, {6, "100", "0", nil}}},
+		"the whole order's fee with a sale's first":     {percentFee(), 10, true, []chargedFill{{4, "100", "10", nil}, {6, "100", "0", nil}}},
+		"a sale's at a price above its limit":           {percentFee(), 10, true, []chargedFill{{4, "110", "11", nil}, {6, "110", "0", nil}}},
+		"a fee rounded up":                              {feeTable{rate: kernel.NewDecimal(1234, -6)}, 10, false, []chargedFill{{10, "100", "1.24", nil}}},
+		"a flat minimum with the first fill":            {minFee(), 10, false, []chargedFill{{1, "100", "10", nil}, {9, "100", "0", nil}}},
+		// The reservation holds one minimum, so what the second takes past it is its bug signal.
+		"a minimum with every fill":          {minFee(), 10, false, []chargedFill{{5, "100", "10", nil}, {5, "100", "10", []fiefs.Breach{fiefs.BreachPastReservation}}}},
+		"a charge past all of it":            {percentFee(), 10, false, []chargedFill{{4, "100", "10.01", []fiefs.Breach{past}}}},
+		"a second fee after the whole one":   {percentFee(), 10, false, []chargedFill{{4, "90", "10", nil}, {6, "90", "6", []fiefs.Breach{past}}}},
+		"a fill after a charge told of once": {percentFee(), 10, false, []chargedFill{{4, "90", "12", []fiefs.Breach{past}}, {6, "90", "0", nil}}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			b := newBudget(t)
+			if tt.sale {
+				b = buyWith(t, &b, tt.units, "1000", "0", tt.fees)
+				b = must(t)(b.ReserveSale("i-1", saleReservation(t, tt.units, "100", "0"), tt.fees))
+			} else {
+				b = must(t)(b.Reserve("i-1", buyReservation(t, tt.units, "100", "0"), tt.fees))
+			}
+			order := fiefs.OrderFees{Units: units(tt.units), Limit: pln(t, "100")}
+			for i, f := range tt.fills {
+				var got []fiefs.Breach
+				b, got = bookOf(t, &b, &order, tt.sale, tt.fees, f.units, f.price, f.fee)
+				if !slices.Equal(got, f.want) {
+					t.Errorf("fill %d: breaches = %v; want %v", i+1, got, f.want)
+				}
+			}
+		})
+	}
+}
+
+// bookOf books the next fill of the reservation i-1, a buy's, or a sale's of units that cost 100
+// PLN each, adds it to order's fills and returns its breaches.
+func bookOf(t *testing.T, b *fiefs.Budget, order *fiefs.OrderFees, sells bool, fees fiefs.FeeSchedule, n int64, price, fee string) (fiefs.Budget, []fiefs.Breach) {
+	t.Helper()
+	worth := func(price string) string { return pln(t, price).Mul(units(n).Decimal()).Amount().String() }
+	var (
+		out     fiefs.Budget
+		booking fiefs.Booking
+	)
+	if sells {
+		s := sale(t, n, worth("100"), worth(price), fee)
+		s.Order = *order
+		out, booking = mustBook(t)(b.Sell("i-1", s, fees))
+	} else {
+		p := purchase(t, n, worth(price), fee)
+		p.Order = *order
+		out, booking = mustBook(t)(b.Commit("i-1", p, fees))
+	}
+	order.Earlier = append(order.Earlier, fiefs.Filled{Units: units(n), Price: pln(t, price), Fee: pln(t, fee)})
+	return out, booking.Breaches
+}
+
 // TestOrderFeeIsWhatIsReservedForIt checks what a reservation holds for its order's own fee,
 // which the owner signs: the larger of the agent's estimate and the schedule's fee, without the
 // exit-fee reserve a buy holds besides, and for a sale what its holding's reserve pays of it too.
