@@ -225,6 +225,13 @@ func price(isin, symbol, on, amount, currency string) *connectorv1.Price {
 	return p
 }
 
+// without returns p with no volume, as a listing's price has under another symbol than its
+// own.
+func without(p *connectorv1.Price) *connectorv1.Price {
+	p.Volume = nil
+	return p
+}
+
 func level(on, value string) *connectorv1.IndexLevel {
 	return &connectorv1.IndexLevel{Index: "FAKE20", Date: on, Level: value}
 }
@@ -274,15 +281,23 @@ func syncCases() []syncCase {
 			wantWatermark: synced,
 		},
 		{
-			name: "a later sync continues after each mark", instruments: both, indices: fake20, start: "2025-01-02",
+			name: "a later sync reads each marked day again and goes on after it", instruments: both, indices: fake20, start: "2025-01-02",
 			watermark: lagging, today: "2025-01-03",
-			wantAsked:     []string{"search " + fakewISIN, "eod FAKEW.WAR 2025-01-03..2025-01-03"},
-			wantPrices:    []*connectorv1.Price{price(fakewISIN, "FAKEW", "2025-01-03", "42.5", "PLN")},
+			wantAsked: []string{
+				"search " + fakewISIN, "eod FAKEW.WAR 2025-01-02..2025-01-03",
+				"search " + syntISIN, "eod SYNT.LSE 2025-01-03..2025-01-03", "eod FAKE20.INDX 2025-01-03..2025-01-03",
+			},
+			wantPrices: []*connectorv1.Price{
+				price(fakewISIN, "FAKEW", "2025-01-02", "42.1", "PLN"), price(fakewISIN, "FAKEW", "2025-01-03", "42.5", "PLN"),
+				price(syntISIN, "SYNTL", "2025-01-03", "84.2", "GBP"),
+			},
+			wantLevels:    []*connectorv1.IndexLevel{level("2025-01-03", "2399.5")},
 			wantWatermark: synced,
 		},
 		{
 			name: "nothing new keeps the watermark", instruments: both[:1], watermark: `{"prices":{"XX0000FAKEW1":"2025-01-03"}}`,
-			today: "2025-01-06", wantAsked: []string{"search " + fakewISIN, "eod FAKEW.WAR 2025-01-04..2025-01-06"},
+			today: "2025-01-06", wantAsked: []string{"search " + fakewISIN, "eod FAKEW.WAR 2025-01-03..2025-01-06"},
+			wantPrices:    []*connectorv1.Price{price(fakewISIN, "FAKEW", "2025-01-03", "42.5", "PLN")},
 			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-03"}}`,
 		},
 		{
@@ -324,15 +339,16 @@ func syncCases() []syncCase {
 			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-02"},"indices":{"FAKE20":"2025-01-02"}}`,
 		},
 		{
-			name: "a watched ISIN the core asks for is delivered under both symbols", start: "2025-01-02", today: "2025-01-02",
+			name: "a watched ISIN the core asks for is delivered under both symbols, its volume under the listing's", start: "2025-01-03", today: "2025-01-03",
 			instruments: []rawInstrument{{ISIN: syntISIN, Exchange: "LSE", Symbol: "SYNTL"}}, indices: fake20,
-			asked: []*connectorv1.Instrument{{Isin: syntISIN, Symbol: "SYNT2"}, {Isin: syntISIN, Symbol: "SYNTL"}}, askedIndices: []string{"FAKE20"},
-			wantAsked: []string{"search " + syntISIN, "eod SYNT.LSE 2025-01-02..2025-01-02", "eod FAKE20.INDX 2025-01-02..2025-01-02"},
+			asked: []*connectorv1.Instrument{{Isin: syntISIN, Symbol: "SYNT2"}, {Isin: syntISIN, Symbol: "SYNTL"}, {Isin: syntISIN, Symbol: "SYNT"}}, askedIndices: []string{"FAKE20"},
+			wantAsked: []string{"search " + syntISIN, "eod SYNT.LSE 2025-01-03..2025-01-03", "eod FAKE20.INDX 2025-01-03..2025-01-03"},
 			wantPrices: []*connectorv1.Price{
-				price(syntISIN, "SYNTL", "2025-01-02", "84.125", "GBP"), price(syntISIN, "SYNT2", "2025-01-02", "84.125", "GBP"),
+				price(syntISIN, "SYNTL", "2025-01-03", "84.2", "GBP"), without(price(syntISIN, "SYNT2", "2025-01-03", "84.2", "GBP")),
+				without(price(syntISIN, "SYNT", "2025-01-03", "84.2", "GBP")),
 			},
-			wantLevels:    []*connectorv1.IndexLevel{level("2025-01-02", "2401.17")},
-			wantWatermark: `{"prices":{"XX00000SYNT3":"2025-01-02"},"indices":{"FAKE20":"2025-01-02"}}`,
+			wantLevels:    []*connectorv1.IndexLevel{level("2025-01-03", "2399.5")},
+			wantWatermark: `{"prices":{"XX00000SYNT3":"2025-01-03"},"indices":{"FAKE20":"2025-01-03"}}`,
 		},
 		{
 			name: "an ambiguous ISIN and an index name that is no ticker are problems on every sync", start: "2025-01-02", today: "2025-01-02",
@@ -428,8 +444,9 @@ func TestNextFrom(t *testing.T) {
 		wantFrom                string
 		wantDue                 bool
 	}{
-		{name: "the day after the mark", key: "A", start: "2024-01-01", today: "2025-01-06", wantFrom: "2025-01-04", wantDue: true},
-		{name: "marked today is not due", key: "A", start: "2024-01-01", today: "2025-01-03", wantFrom: "2025-01-04"},
+		{name: "the marked day again", key: "A", start: "2024-01-01", today: "2025-01-06", wantFrom: "2025-01-03", wantDue: true},
+		{name: "marked today, again", key: "A", start: "2024-01-01", today: "2025-01-03", wantFrom: "2025-01-03", wantDue: true},
+		{name: "a mark after today is not due", key: "A", start: "2024-01-01", today: "2025-01-02", wantFrom: "2025-01-03"},
 		{name: "no mark starts at start", key: "B", start: "2024-01-01", today: "2025-01-06", wantFrom: "2024-01-01", wantDue: true},
 		{name: "a start after today is not due", key: "B", start: "2025-02-01", today: "2025-01-06", wantFrom: "2025-02-01"},
 	}

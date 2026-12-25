@@ -308,6 +308,10 @@ func TestReactivationBringsRules(t *testing.T) {
 	if got := reapprove(nil); !errors.Is(got, fiefsapp.ErrApprovalUsed) {
 		t.Errorf("the approval without the rules it covered: %v, want ErrApprovalUsed", got)
 	}
+	if n := one[int](t, f, `SELECT count(*) FROM river.river_job
+		WHERE args->'event'->>'Kind' = 'fief.change_rules' AND args->'event'->>'Fief' = 'fief-1' AND args->'event'->>'Approval' = $1`, string(by)); n != 1 {
+		t.Errorf("the reactivation told %d changes of the rules, want 1 on its approval", n)
+	}
 	s := f.submission(t, "fief-1", "buy-1", execution.SideBuy, 25)
 	i, err := f.ledger.Submit(t.Context(), s)
 	noErr(t, "submitting", err)

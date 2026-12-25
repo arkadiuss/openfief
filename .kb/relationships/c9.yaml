@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d495f6450fe4
+  - type: covered_by
+    from: SYM-m1-plugins-eodhd-connector-instrument-prices
+    to: TEST-plugins-eodhd-connector
+    created_at: 2026-12-25T02:41:21.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00a7b2d9e1fc
+  - type: implements
+    from: SYM-m1-plugins-eodhd-connector-instrument-prices
+    to: REQ-ingest-price-volume
+    created_at: 2026-12-25T02:41:22.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e47fe8542fbb

@@ -51,7 +51,7 @@ type Close struct {
 	Date  kernel.Date
 	Close kernel.Decimal
 	// Volume is how many units were traded that day (D-273), nil when EODHD
-	// has none or adjusted it for a later split, which Close isn't.
+	// has none that can be read, or adjusted it for a later split, which Close isn't.
 	Volume *kernel.Quantity
 }
 
@@ -199,12 +199,13 @@ func text(raw json.RawMessage) string {
 // bar is one day of EODHD's end-of-day API. Close is kept as the number's
 // text, so that no price ever passes through a float; adjusted_close,
 // which back-adjusts for splits and dividends, only tells whether the day's
-// volume fits its close (volume).
+// volume fits its close (volume). Those two may be anything at all: what isn't a number
+// takes the day's volume away and never its close.
 type bar struct {
-	Date          string      `json:"date"`
-	Close         json.Number `json:"close"`
-	AdjustedClose json.Number `json:"adjusted_close"` //nolint:tagliatelle // EODHD's own name
-	Volume        json.Number `json:"volume"`
+	Date          string          `json:"date"`
+	Close         json.Number     `json:"close"`
+	AdjustedClose json.RawMessage `json:"adjusted_close"` //nolint:tagliatelle // EODHD's own name
+	Volume        json.RawMessage `json:"volume"`
 }
 
 // volume returns the units traded on the day with the close closing, or nil when
@@ -213,20 +214,28 @@ type bar struct {
 // two multiplied are twice the day's turnover. EODHD doesn't say here when a
 // split was, but adjusted_close differs from the close by its ratio, and by the
 // dividends since: a day on which the two differ by the ratio of a 5-for-4 split
-// or more has no volume, nor has one without an adjusted_close.
-func (b *bar) volume(closing kernel.Decimal) (*kernel.Quantity, error) {
-	if b.Volume == "" || b.AdjustedClose == "" {
-		return nil, nil //nolint:nilnil // nil is no volume
+// or more has no volume, nor has one without an adjusted_close, or with either of the
+// two unreadable.
+func (b *bar) volume(closing kernel.Decimal) *kernel.Quantity {
+	v, err := kernel.ParseQuantity(number(b.Volume))
+	if err != nil || v.Sign() < 0 {
+		return nil
 	}
-	v, err1 := kernel.ParseQuantity(b.Volume.String())
-	adjusted, err2 := kernel.ParseDecimal(b.AdjustedClose.String())
-	if err := errors.Join(err1, err2); err != nil {
-		return nil, err
+	adjusted, err := kernel.ParseDecimal(number(b.AdjustedClose))
+	if err != nil || splitSince(closing, adjusted) {
+		return nil
 	}
-	if v.Sign() < 0 || splitSince(closing, adjusted) {
-		return nil, nil //nolint:nilnil // nil is no volume
+	return &v
+}
+
+// number is a JSON number's text, also of one written as a string, or "" for null, a
+// missing field or any other JSON value.
+func number(raw json.RawMessage) string {
+	var n json.Number
+	if json.Unmarshal(raw, &n) != nil {
+		return ""
 	}
-	return &v, nil
+	return n.String()
 }
 
 // splitSince reports whether closing and adjusted, the same day's close and
@@ -261,11 +270,7 @@ func parseCloses(body []byte) ([]Close, error) {
 		if closing.Sign() <= 0 {
 			continue
 		}
-		volume, err := b.volume(closing)
-		if err != nil {
-			return nil, fmt.Errorf("%w: volume on %s: %w", ErrMalformedResponse, on, err)
-		}
-		out = append(out, Close{Date: on, Close: closing, Volume: volume})
+		out = append(out, Close{Date: on, Close: closing, Volume: b.volume(closing)})
 	}
 	slices.SortStableFunc(out, func(a, b Close) int { return a.Date.Compare(b.Date) })
 	return out, nil

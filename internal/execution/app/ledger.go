@@ -67,6 +67,8 @@ type step struct {
 	// decision is the decision on the fief's mode or settings it is, if it is
 	// one (decide).
 	decision *fiefsapp.Decision
+	// rules says that it gave the fief another rule set besides.
+	rules bool
 	// value is the fief's value around the cash flow the step is, if it is one
 	// and not a fill's.
 	value *fiefsapp.FlowValue
@@ -320,12 +322,26 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 	for _, b := range s.next.Breaches[len(s.was.Fief.Breaches):] {
 		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: fill})
 	}
-	if s.event != "" {
-		add(fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval, Session: s.session, Voiding: s.voiding})
+	told := s.told()
+	for i := range told {
+		add(told[i])
 	}
 	suspend := string(fiefs.EventSuspend)
 	if s.next.State == fiefs.StateSuspended && s.was.Fief.State != fiefs.StateSuspended && s.event != suspend {
 		add(fiefsapp.Event{Kind: "fief." + suspend, Fill: fill})
+	}
+	return out
+}
+
+// told returns what the step says of the fief itself: its own event, and that it brought
+// another rule set.
+func (s *step) told() []fiefsapp.Event {
+	var out []fiefsapp.Event
+	if s.event != "" {
+		out = append(out, fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval, Session: s.session, Voiding: s.voiding})
+	}
+	if s.rules {
+		out = append(out, fiefsapp.Event{Kind: "fief." + string(fiefsapp.EventChangeRules), Approval: s.approval})
 	}
 	return out
 }

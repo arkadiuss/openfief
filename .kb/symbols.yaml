@@ -313174,3 +313174,71 @@ symbols:
         target: TEST-core-fief-rules-guards
       - type: implements
         target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-valuation-eodhd-client-number
+    title: number
+    status: active
+    sourceFile: internal/valuation/eodhd/client.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T02:20:16.538Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-eodhd-volume
+      - type: implements
+        target: REQ-ingest-price-volume
+  - id: SYM-m1-plugins-eodhd-connector-test-without
+    title: without
+    status: active
+    sourceFile: plugins/eodhd/connector_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T02:20:33.070Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-connector
+  - id: SYM-m1-execution-app-fiefrules-ancient
+    title: ancient
+    status: active
+    sourceFile: internal/execution/app/fiefrules.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T02:20:48.249Z
+    relationships:
+      - type: covered_by
+        target: TEST-execution-market-data
+      - type: implements
+        target: REQ-execution-latest-price
+  - id: SYM-m1-plugins-eodhd-connector-instrument-prices
+    title: instrument.prices
+    status: active
+    sourceFile: plugins/eodhd/connector.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T02:41:17.447Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-connector
+      - type: implements
+        target: REQ-ingest-price-volume
+  - id: SYM-m1-execution-app-ledger-step-told
+    title: step.told
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
+      recorded_at: 2026-12-25T02:41:25.284Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules-guards
+      - type: implements
+        target: REQ-fiefs-rule-set-approved
