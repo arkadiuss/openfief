@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -20,7 +21,7 @@ type BudgetLedger struct {
 	store   Store
 	sources Sources
 	money   Money
-	// requests are what waits for the owner, which a kill ends.
+	// requests are what waits for the owner, which ends with what it is about.
 	requests Requests
 	outbox   fiefsapp.Outbox
 	// runs are the kills this process is at work on.
@@ -80,6 +81,12 @@ type step struct {
 	// whose rows didn't let it.
 	sweeps     bool
 	unreleased []execution.IntentID
+	// placed are intents that wait on, and that no approval is asked for any more: the owner
+	// places their orders by hand now.
+	placed []execution.IntentID
+	// taking is the intent whose approval is being taken, if any. What becomes of its request
+	// is the approvals' part, also when a rule denies the order and releases the intent.
+	taking execution.IntentID
 	// same says it changed nothing, so nothing is stored or published.
 	same bool
 }
@@ -270,7 +277,9 @@ func (p *Placed) with(order *execution.Order) Placed {
 	return out
 }
 
-// commit stores the step and its events.
+// commit stores the step and its events, and ends the requests of the orders that wait for
+// no approval any more, last, since their locks come after the fief's. So none of them takes
+// up room among those the owner is asked, and none releases an intent the owner has placed.
 func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error {
 	at, err := l.now(ctx)
 	if err != nil {
@@ -289,7 +298,24 @@ func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error 
 			out.Released = append(out.Released, p.Intent.ID)
 		}
 	}
-	return l.publish(ctx, s.events(at))
+	if err := l.publish(ctx, s.events(at)); err != nil {
+		return err
+	}
+	return l.endOrderRequests(ctx, s, out.Released)
+}
+
+// endOrderRequests ends the requests to approve an order of the intents released by s, and
+// of those the owner places by hand now.
+func (l *BudgetLedger) endOrderRequests(ctx context.Context, s *step, released []execution.IntentID) error {
+	ids := slices.Concat(released, s.placed)
+	ids = slices.DeleteFunc(ids, func(id execution.IntentID) bool { return id == s.taking })
+	if len(ids) == 0 {
+		return nil
+	}
+	if err := l.requests.VoidOrders(ctx, ids); err != nil {
+		return fmt.Errorf("ending the requests to approve an order: %w", err)
+	}
+	return nil
 }
 
 // publish puts events in the outbox.

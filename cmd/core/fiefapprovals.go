@@ -67,13 +67,20 @@ func (f *fiefApprovals) HoldSigner(ctx context.Context, by fiefs.Approval) error
 	return err //nolint:wrapcheck // the approvals say what failed
 }
 
-// VoidRequests ends every request about the fief, or about an order of the intents released,
-// that waits for the owner (D-275). One to clear a kill is about no fief, and stays.
-func (f *fiefApprovals) VoidRequests(ctx context.Context, fief fiefs.ID, released []execution.IntentID) error {
-	var about []identity.ApprovalSubject
-	for _, id := range released {
+// VoidOrders ends every request to approve an order of the intents that waits for the owner.
+func (f *fiefApprovals) VoidOrders(ctx context.Context, intents []execution.IntentID) error {
+	about := make([]identity.ApprovalSubject, 0, len(intents))
+	for _, id := range intents {
 		about = append(about, identity.ApprovalSubject{Kind: approvals.KindOrder, ID: approvals.OrderSubject(string(id))})
 	}
+	_, err := f.approvals.Void(ctx, about...)
+	return err //nolint:wrapcheck // the approvals say what failed
+}
+
+// VoidRequests ends every request about the fief itself that waits for the owner (D-275).
+// One to clear a kill is about no fief, and stays.
+func (f *fiefApprovals) VoidRequests(ctx context.Context, fief fiefs.ID) error {
+	var about []identity.ApprovalSubject
 	for kind := range f.kinds() {
 		if kind != approvals.KindKillClear {
 			about = append(about, identity.ApprovalSubject{Kind: kind, ID: string(fief)})

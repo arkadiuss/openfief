@@ -133,11 +133,18 @@ func (s *ledgerSources) LatestVersion(context.Context, string) (int, error) {
 	return s.latest, s.check("theses")
 }
 
-func (s *ledgerSources) VoidRequests(ctx context.Context, fief fiefs.ID, released []execution.IntentID) error {
+func (s *ledgerSources) VoidRequests(ctx context.Context, fief fiefs.ID) error {
 	if s.requests == nil {
 		return nil
 	}
-	return s.requests.VoidRequests(ctx, fief, released) //nolint:wrapcheck // the test reads the port's own error
+	return s.requests.VoidRequests(ctx, fief) //nolint:wrapcheck // the test reads the port's own error
+}
+
+func (s *ledgerSources) VoidOrders(ctx context.Context, intents []execution.IntentID) error {
+	if s.requests == nil {
+		return nil
+	}
+	return s.requests.VoidOrders(ctx, intents) //nolint:wrapcheck // the test reads the port's own error
 }
 
 func (s *ledgerSources) HoldSigner(ctx context.Context, by fiefs.Approval) error {

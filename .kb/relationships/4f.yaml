@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-389a15a9ae95
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testowneristoldofordersnotasked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:28:16.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51b1a941b4c1

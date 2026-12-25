@@ -9,6 +9,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -24,6 +25,9 @@ type AskedOrder struct {
 	Sleeve  fiefsapp.SleeveID
 	Thesis  string
 	Account ledger.AccountID
+	// Fee is what is reserved for the broker's fee (fiefs.Reservation.OrderFee). The agent
+	// has a say in it, and the broker may charge another.
+	Fee kernel.Money
 	// ExpiresAt is the intent's own expiry, zero for none.
 	ExpiresAt time.Time
 }
@@ -35,6 +39,8 @@ type OrderRequests interface {
 	// carries, and what the core still owes for an earlier request of the same intent is
 	// done in it first (OrderAsking.EndOrder).
 	RequestOrder(ctx context.Context, o *AskedOrder, until time.Time) error
+	// OrdersAsked tells of an intent whether the owner is asked to approve its order now.
+	OrdersAsked(ctx context.Context) (func(execution.IntentID) bool, error)
 }
 
 // Closes tells when the markets of instruments close.
@@ -61,7 +67,9 @@ func NewOrderAsking(l *BudgetLedger, closes Closes, requests OrderRequests) *Ord
 }
 
 // AskWaiting asks for the approval of every intent that waits for the owner's. One that
-// can't be asked for now doesn't keep the others from it, and is asked for the next time.
+// can't be asked for now doesn't keep the others from it, and is asked for the next time:
+// NotAsked says of which fiefs there are any. One that only has to wait its turn
+// (ErrTooManyAsked) is no failure.
 // Asking again changes nothing for what was asked before, and one past its expiry is left to
 // whoever ends those (BudgetLedger.Waiting).
 func (a *OrderAsking) AskWaiting(ctx context.Context) error {
@@ -74,7 +82,9 @@ func (a *OrderAsking) AskWaiting(ctx context.Context) error {
 		if all[i].State != execution.StateAwaitingApproval {
 			continue
 		}
-		if err := a.AskOrder(ctx, all[i].Intent); err != nil && !errors.Is(err, ErrNotAsked) && !errors.Is(err, ErrExpired) {
+		switch err := a.AskOrder(ctx, all[i].Intent); {
+		case err == nil, errors.Is(err, ErrNotAsked), errors.Is(err, ErrExpired), errors.Is(err, ErrTooManyAsked):
+		default:
 			failed = append(failed, err)
 		}
 	}
@@ -84,7 +94,8 @@ func (a *OrderAsking) AskWaiting(ctx context.Context) error {
 // AskOrder asks for the approval of the order of the intent id. The request lives until the
 // session the order would trade in closes, or until the intent's own expiry if that comes
 // first (D-276). Without knowing when that is, nothing is asked. It fails with ErrNotAsked
-// for an intent that no approval is asked for, and with ErrExpired for one past its expiry.
+// for an intent that no approval is asked for, with ErrExpired for one past its expiry, and
+// with ErrTooManyAsked while MaxAsked older ones of its fief wait.
 func (a *OrderAsking) AskOrder(ctx context.Context, id execution.IntentID) error {
 	if err := a.askOrder(ctx, id); err != nil {
 		return fmt.Errorf("asking for the approval of an order: %w", err)
@@ -93,10 +104,16 @@ func (a *OrderAsking) AskOrder(ctx context.Context, id execution.IntentID) error
 }
 
 // askedOrder is the order of p's intent, of the fief of rec.
-func askedOrder(rec *fiefsapp.Record, p *Placed) *AskedOrder {
-	return &AskedOrder{
-		Request: p.Intent.Request, Agent: rec.Agent, Sleeve: rec.Sleeve, Thesis: rec.Thesis, Account: rec.Fief.Account, ExpiresAt: p.ExpiresAt,
+// It fails with ErrCorrupt when nothing is reserved for it.
+func askedOrder(rec *fiefsapp.Record, p *Placed) (*AskedOrder, error) {
+	held, ok := rec.Fief.Budget.Reservation(p.Intent.Decision.Reservation)
+	if !ok {
+		return nil, fmt.Errorf("%w: an intent that waits has no reservation", ErrCorrupt)
 	}
+	return &AskedOrder{
+		Request: p.Intent.Request, Agent: rec.Agent, Sleeve: rec.Sleeve, Thesis: rec.Thesis, Account: rec.Fief.Account,
+		Fee: held.OrderFee(), ExpiresAt: p.ExpiresAt,
+	}, nil
 }
 
 // takeMarketWait is how long taking an approval waits for the rules and the market data
@@ -132,11 +149,14 @@ func (a *OrderAsking) TakeOrder(ctx context.Context, by fiefs.Approval, id execu
 			made *AskedOrder
 			bad  error
 		)
-		out, bad = l.approveWith(ctx, id, by, book, func(rec *fiefsapp.Record, p *Placed) error {
-			if made = askedOrder(rec, p); p.Intent.State != execution.StateAwaitingApproval {
+		out, bad = l.approveWith(ctx, id, by, book, func(s *step, p *Placed) error {
+			if !waitsForApproval(&s.was.Fief, &p.Intent) {
 				return ErrNotAsked
 			}
-			return nil
+			s.taking = id
+			var unreserved error
+			made, unreserved = askedOrder(s.was, p)
+			return unreserved
 		})
 		switch {
 		case bad != nil:
@@ -154,16 +174,27 @@ func (a *OrderAsking) TakeOrder(ctx context.Context, by fiefs.Approval, id execu
 	return out.Result, nil
 }
 
+// Unsent returns the approvals of orders that may not have been sent yet: the only ones there
+// is anything of to take back (Gateway.VoidApproval).
+func (a *OrderAsking) Unsent(ctx context.Context) ([]fiefs.Approval, error) {
+	out, err := a.ledger.store.Unsent(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("listing the approved orders not sent yet: %w", err)
+	}
+	return out, nil
+}
+
 // EndOrder releases the intent id, whose request ended without an approval: on EventDeny as
 // the owner denied it, and on EventExpire as it expired (D-249). One that waits no more
-// stays as it is.
+// stays as it is, and so does one of a fief in manual mode: its request was from before that,
+// and the owner may have placed the order by hand since (D-269).
 func (a *OrderAsking) EndOrder(ctx context.Context, id execution.IntentID, on execution.Event) error {
 	to := (*execution.Intent).Expire
 	if on == execution.EventDeny {
 		to = (*execution.Intent).Deny
 	}
 	_, err := a.ledger.onIntent(ctx, id, a.ledger.change, func(_ context.Context, s *step, p *Placed) error {
-		if p.Intent.State != execution.StateAwaitingApproval {
+		if p.Intent.State != execution.StateAwaitingApproval || s.was.Fief.Mode == fiefs.ModeManual {
 			s.same = true
 			return nil
 		}
@@ -204,13 +235,35 @@ func (a *OrderAsking) askOrder(ctx context.Context, id execution.IntentID) error
 		if !at.Before(until) {
 			return ErrExpired
 		}
-		if err = a.requests.RequestOrder(ctx, askedOrder(&rec, &p), until); err != nil {
-			return fmt.Errorf("putting it before the owner: %w", err)
+		err = a.putBeforeOwner(ctx, &rec, &p, until)
+		if err != nil {
+			return err
 		}
 		// An earlier request that ended may have released the intent only now.
 		_, err = a.waiting(ctx, &rec, id)
 		return err
 	})
+}
+
+// putBeforeOwner asks the owner about p, of the fief of rec, until until, if there is room for
+// another of its orders (checkRoom).
+func (a *OrderAsking) putBeforeOwner(ctx context.Context, rec *fiefsapp.Record, p *Placed, until time.Time) error {
+	open, err := a.ledger.store.Open(ctx, rec.Fief.ID)
+	if err != nil {
+		return fmt.Errorf("reading the fief's open intents: %w", err)
+	}
+	err = checkRoom(open, p.Intent.ID)
+	if err != nil {
+		return err
+	}
+	order, err := askedOrder(rec, p)
+	if err != nil {
+		return err
+	}
+	if err = a.requests.RequestOrder(ctx, order, until); err != nil {
+		return fmt.Errorf("putting it before the owner: %w", err)
+	}
+	return nil
 }
 
 // waiting returns the intent id of the fief of rec, or fails with ErrNotAsked unless it
@@ -220,11 +273,16 @@ func (a *OrderAsking) waiting(ctx context.Context, rec *fiefsapp.Record, id exec
 	if err != nil {
 		return Placed{}, fmt.Errorf("reading the intent: %w", err)
 	}
-	if p.Intent.State != execution.StateAwaitingApproval || p.Intent.Origin != execution.OriginAgent ||
-		rec.Fief.State != fiefs.StateActive || rec.Fief.Mode == fiefs.ModeManual {
+	if rec.Fief.State != fiefs.StateActive || !waitsForApproval(&rec.Fief, &p.Intent) {
 		return Placed{}, ErrNotAsked
 	}
 	return p, nil
+}
+
+// waitsForApproval says whether the agent's intent i of the fief f waits for the owner to
+// approve it, and not to place it by hand.
+func waitsForApproval(f *fiefs.Fief, i *execution.Intent) bool {
+	return i.State == execution.StateAwaitingApproval && i.Origin == execution.OriginAgent && f.Mode != fiefs.ModeManual
 }
 
 // readMarket reads what the intent is checked with, and gives up in time.

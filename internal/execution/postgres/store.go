@@ -517,6 +517,24 @@ func (s *Store) Unrouted(ctx context.Context, fief fiefs.ID) ([]execution.Intent
 	return out, nil
 }
 
+// Unsent reads names only, and locks nothing. The routed intents are found by an index of
+// their own, however many others there are.
+func (s *Store) Unsent(ctx context.Context) ([]fiefs.Approval, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT d.approval_ref FROM execution.intent i JOIN execution.routing_decision d USING (intent_id)
+		WHERE i.state = 'routed' AND d.approval_ref IS NOT NULL
+			AND NOT EXISTS (SELECT FROM execution.broker_order o WHERE o.intent_id = i.intent_id)
+		ORDER BY i.submitted_at, i.intent_id`)
+	if err != nil {
+		return nil, fmt.Errorf("listing the approved intents without an order: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, pgx.RowTo[fiefs.Approval])
+	if err != nil {
+		return nil, fmt.Errorf("listing the approved intents without an order: %w", err)
+	}
+	return out, nil
+}
+
 // readIntents reads intents with their decision, order and fills. Numbers are
 // read as text: they are exact, and JSON's aren't. An intent whose decision is
 // gone isn't left out: it is read as damaged.

@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c076acefd8c
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-orderworld-notasked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:27:26.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9952a5372a38

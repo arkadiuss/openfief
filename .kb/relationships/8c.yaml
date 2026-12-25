@@ -1623,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a9253ff6f51c
+  - type: executable_for
+    from: SYM-approval-fiefs-helpers-test-flatfee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T17:30:09.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d95b8b7c47e6

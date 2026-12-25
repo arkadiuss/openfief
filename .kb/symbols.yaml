@@ -289555,9 +289555,15 @@ symbols:
     granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
+        target: TEST-core-order-requests
+      - type: covered_by
         target: TEST-identity-approval-ending-app
+      - type: covered_by
+        target: TEST-identity-approval-voiding-app
       - type: implements
         target: REQ-identity-approval-end-told
+      - type: implements
+        target: REQ-identity-removal-owes-unacted
   - id: SYM-approval-identity-app-approvalkinds-approvalender
     title: ApprovalEnder
     status: active
@@ -332085,8 +332091,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-order-approval
+      - type: covered_by
+        target: TEST-core-order-requests
       - type: implements
         target: REQ-execution-order-asked
+      - type: implements
+        target: REQ-execution-order-request-ends
   - id: SYM-approval-execution-app-askingorders-orderasking-waiting
     title: OrderAsking.waiting
     status: active
@@ -332968,6 +332978,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-kill-requests
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-execution-order-request-ends
       - type: implements
         target: REQ-fiefs-kill-ends-requests
   - id: SYM-approval-fiefs-postgres-store-store-proposed
@@ -333252,3 +333266,606 @@ symbols:
         target: TEST-core-budget-ledger
       - type: implements
         target: REQ-execution-kill-recorded-first
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidorders
+    title: fiefApprovals.VoidOrders
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:16:29.190Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-execution-order-request-ends
+  - id: SYM-approval-execution-app-ledger-budgetledger-endorderrequests
+    title: BudgetLedger.endOrderRequests
+    status: active
+    sourceFile: internal/execution/app/ledger.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:21:36.320Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-execution-order-request-ends
+  - id: SYM-approval-execution-app-control-asked
+    title: asked
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:21:50.675Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-execution-order-request-ends
+  - id: SYM-approval-execution-app-askingorders-waitsforapproval
+    title: waitsForApproval
+    status: active
+    sourceFile: internal/execution/app/askingorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:22:03.530Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-execution-order-request-ends
+  - id: SYM-approval-execution-app-unasked-checkroom
+    title: checkRoom
+    status: active
+    sourceFile: internal/execution/app/unasked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:22:48.683Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-execution-orders-asked-bounded
+  - id: SYM-approval-identity-app-approvals-approvals-pendingsubjects
+    title: Approvals.PendingSubjects
+    status: active
+    sourceFile: internal/identity/app/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:23:06.150Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+      - type: implements
+        target: REQ-execution-orders-asked-bounded
+  - id: SYM-approval-cmd-core-orderapproval-orderapprovals-ordersasked
+    title: orderApprovals.OrdersAsked
+    status: active
+    sourceFile: cmd/core/orderapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:23:23.546Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+      - type: implements
+        target: REQ-execution-orders-asked-bounded
+  - id: SYM-approval-execution-app-unasked-orderasking-notasked
+    title: OrderAsking.NotAsked
+    status: active
+    sourceFile: internal/execution/app/unasked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:23:39.162Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-execution-app-unasked-waiting-overdue
+    title: Waiting.overdue
+    status: active
+    sourceFile: internal/execution/app/unasked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:23:58.991Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-execution-app-unasked-orderasking-asks
+    title: OrderAsking.asks
+    status: active
+    sourceFile: internal/execution/app/unasked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:24:12.253Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-cmd-core-orderapproval-orderapprovals-fiefsnotasked
+    title: orderApprovals.FiefsNotAsked
+    status: active
+    sourceFile: cmd/core/orderapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:24:28.765Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-attention-app-unaskedorders-unaskedorders
+    title: UnaskedOrders
+    status: active
+    sourceFile: internal/attention/app/unaskedorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:24:44.185Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-order-not-asked
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-attention-app-unaskedorders-ordersnotasked
+    title: OrdersNotAsked
+    status: active
+    sourceFile: internal/attention/app/unaskedorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:25:00.968Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-order-not-asked
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-attention-order-not-asked
+  - id: SYM-approval-fiefs-app-asking-asking-holdunkilled
+    title: Asking.holdUnkilled
+    status: active
+    sourceFile: internal/fiefs/app/asking.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:25:12.784Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-fiefs-kill-holds-changes
+  - id: SYM-approval-fiefs-lease-reservation-orderfee
+    title: Reservation.OrderFee
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:25:24.228Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: implements
+        target: REQ-execution-order-fee-signed
+  - id: SYM-approval-cmd-core-orderapproval-orderapprovals-unsent
+    title: orderApprovals.unsent
+    status: active
+    sourceFile: cmd/core/orderapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:25:37.499Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-identity-removal-owes-unacted
+  - id: SYM-approval-execution-app-askingorders-orderasking-unsent
+    title: OrderAsking.Unsent
+    status: active
+    sourceFile: internal/execution/app/askingorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:25:48.784Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-identity-removal-owes-unacted
+  - id: SYM-approval-execution-postgres-store-store-unsent
+    title: Store.Unsent
+    status: active
+    sourceFile: internal/execution/postgres/store.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:26:01.432Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-identity-removal-owes-unacted
+  - id: SYM-approval-identity-app-approvalends-auth-actedon
+    title: Auth.actedOn
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:26:14.549Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: covered_by
+        target: TEST-identity-approval-voiding-app
+      - type: implements
+        target: REQ-identity-removal-owes-unacted
+  - id: SYM-approval-identity-postgres-approvals-joinedunacted
+    title: joinedUnacted
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:26:49.955Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-identity-removal-owes-unacted
+  - id: SYM-approval-cmd-core-orderrequests-test-orderworld-waiting
+    title: orderWorld.waiting
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:27:06.100Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-orderworld-notasked
+    title: orderWorld.notAsked
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:27:19.973Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testmanualmodeendstherequest
+    title: TestManualModeEndsTheRequest
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:27:30.379Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testdenialbeforemanualmodeleavestheorder
+    title: TestDenialBeforeManualModeLeavesTheOrder
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:27:40.245Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testreleasedorderendsitsrequest
+    title: TestReleasedOrderEndsItsRequest
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:27:49.681Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testonefiefleavesroomfortheothers
+    title: TestOneFiefLeavesRoomForTheOthers
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:27:59.870Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testowneristoldofordersnotasked
+    title: TestOwnerIsToldOfOrdersNotAsked
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:28:09.725Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testrecordedkillkeepseverychangeback
+    title: TestRecordedKillKeepsEveryChangeBack
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:28:22.400Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testownersignsthefeesetaside
+    title: TestOwnerSignsTheFeeSetAside
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:28:35.032Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testremovalleavessentordersalone
+    title: TestRemovalLeavesSentOrdersAlone
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:28:46.608Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-attention-app-unaskedorders-test-unaskedorders
+    title: unaskedOrders
+    status: active
+    sourceFile: internal/attention/app/unaskedorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:28:57.206Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-attention-order-not-asked
+  - id: SYM-approval-attention-app-unaskedorders-test-unaskedorders-fiefsnotasked
+    title: unaskedOrders.FiefsNotAsked
+    status: active
+    sourceFile: internal/attention/app/unaskedorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:29:07.670Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-order-not-asked
+  - id: SYM-approval-attention-app-unaskedorders-test-testordersnotaskedaretold
+    title: TestOrdersNotAskedAreTold
+    status: active
+    sourceFile: internal/attention/app/unaskedorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:29:15.847Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-order-not-asked
+  - id: SYM-approval-cmd-core-orderapproval-test-orderworld-becomesmanual
+    title: orderWorld.becomesManual
+    status: active
+    sourceFile: cmd/core/orderapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:29:24.326Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-approval
+  - id: SYM-approval-cmd-core-orderapproval-test-orderworld-withdraws
+    title: orderWorld.withdraws
+    status: active
+    sourceFile: cmd/core/orderapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:29:32.982Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-approval
+  - id: SYM-approval-cmd-core-orderapproval-test-orderworld-settles
+    title: orderWorld.settles
+    status: active
+    sourceFile: cmd/core/orderapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:29:41.798Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-approval
+  - id: SYM-approval-cmd-core-budgetledger-test-ledgersources-voidorders
+    title: ledgerSources.VoidOrders
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:29:51.799Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-fiefs-helpers-test-flatfee
+    title: flatFee
+    status: active
+    sourceFile: internal/fiefs/helpers_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:30:02.932Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-approval-fiefs-lease-test-testorderfeeiswhatisreservedforit
+    title: TestOrderFeeIsWhatIsReservedForIt
+    status: active
+    sourceFile: internal/fiefs/lease_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:30:14.370Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget
+  - id: SYM-approval-identity-app-approvalvoiding-test-testremovalowesonlywhatwasntactedon
+    title: TestRemovalOwesOnlyWhatWasntActedOn
+    status: active
+    sourceFile: internal/identity/app/approvalvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:30:26.941Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-voiding-app
+  - id: SYM-approval-execution-app-control-placedbyhand
+    title: placedByHand
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:40:26.673Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-execution-order-request-ends
+  - id: SYM-approval-execution-app-askingorders-orderasking-putbeforeowner
+    title: OrderAsking.putBeforeOwner
+    status: active
+    sourceFile: internal/execution/app/askingorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:40:39.359Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-requests
+      - type: implements
+        target: REQ-execution-orders-asked-bounded
+  - id: SYM-approval-views-app-answer-approvals-order-order-checknames
+    title: Order.checkNames
+    status: active
+    sourceFile: internal/views/app/answer/approvals/order.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:40:56.351Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-order-format
+      - type: implements
+        target: REQ-execution-order-fee-signed
+  - id: SYM-approval-views-app-answer-approvals-order-order-checkterms
+    title: Order.checkTerms
+    status: active
+    sourceFile: internal/views/app/answer/approvals/order.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:41:11.999Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-order-format
+      - type: implements
+        target: REQ-execution-order-fee-signed
+  - id: SYM-approval-cmd-core-orderrequests-test-testwithdrawnordersleavenorequest
+    title: TestWithdrawnOrdersLeaveNoRequest
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:41:27.391Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-cmd-core-orderrequests-test-testownerisaskedabouttenordersatmost
+    title: TestOwnerIsAskedAboutTenOrdersAtMost
+    status: active
+    sourceFile: cmd/core/orderrequests_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:41:42.472Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-requests
+  - id: SYM-approval-attention-app-unaskedorders-test-testordernotaskedisfortheowner
+    title: TestOrderNotAskedIsForTheOwner
+    status: active
+    sourceFile: internal/attention/app/unaskedorders_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the review of the approvals of fiefs and orders, 2026-12-25
+      recorded_at: 2026-12-25T17:41:55.637Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-order-not-asked

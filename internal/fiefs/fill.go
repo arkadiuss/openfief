@@ -46,11 +46,11 @@ const (
 	// holds. The fief gives up only what it held; it never holds fewer than
 	// none (no shorts, D-242).
 	BreachPastHoldings Breach = "past_holdings"
-	// BreachPastFeeSchedule: a fill, a buy's or a sale's, took more than its
-	// reservation held for it by a part of its fee beyond the fee schedule's
-	// fee for the fill, its units at its price (feeBreaches): the broker
-	// charged past the table the reserves were estimated from, so the table
-	// is stale and the agent did not overspend.
+	// BreachPastFeeSchedule: a fill's fee, a buy's or a sale's, is beyond the
+	// fee schedule's fee for the fill, its units at its price (feeBreaches),
+	// whether or not its reservation covered it: the agent names the fee it
+	// expects, so a large estimate must not hide what the broker charged.
+	// The table is stale, or the charge is wrong.
 	BreachPastFeeSchedule Breach = "past_fee_schedule"
 	// BreachFeeNotChecked: a fill took more than its reservation held for it,
 	// and the fee schedule, which would say whose that is, could not be read.
@@ -292,28 +292,29 @@ func (b *Budget) unreservedExit(r *Reservation, p *Purchase, fees FeeSchedule) (
 }
 
 // feeBreaches is the one rule every fee breach follows, a buy's and a sale's
-// (D-241). overrun is what a fill took past what its reservation
-// held for it, judged on the fill's net effect; fee is its fee, and the fee
-// schedule charges the fill, its units at its price, the schedule's fee. The
-// part of the overrun its fee has beyond the schedule's fee is
-// BreachPastFeeSchedule, a reconciliation mismatch: the broker charged past a
-// stale table. The rest, within the schedule but beyond the reservation, is
-// BreachPastReservation, a lease breach and a bug signal (BreachPastReservation
-// says why). Each is raised once at most, and none without an overrun; the
-// schedule is asked only then. When it fails, the part the fee could account
-// for is BreachFeeNotChecked instead, whoever's it is, since a fill is always
-// booked (D-247).
+// (D-241). fee is a fill's fee, and the fee schedule charges the fill, its units at
+// its price, the schedule's fee. A fee beyond that is BreachPastFeeSchedule, a
+// reconciliation mismatch, whatever was reserved for the order: what the agent
+// expected to pay is no measure of what the broker may charge. overrun is what the
+// fill took past what its reservation held for it, judged on the fill's net effect.
+// The part of it that isn't beyond the schedule is BreachPastReservation, a lease
+// breach and a bug signal (BreachPastReservation says why). Each is raised once at
+// most.
+//
+// When the schedule fails, there is nothing to judge the fee by. A fill within its
+// reservation then raises nothing, and of an overrun the part the fee could account
+// for is BreachFeeNotChecked, whoever's it is, since a fill is always booked (D-247).
 func (b *Budget) feeBreaches(overrun, fee kernel.Money, fees FeeSchedule, units kernel.Quantity, price kernel.Money) []Breach {
-	if overrun.Sign() <= 0 {
-		return nil
-	}
 	kind := BreachPastFeeSchedule
 	table, err := b.scheduled(fees, units, price)
 	if err != nil {
+		if overrun.Sign() <= 0 {
+			return nil
+		}
 		kind, table = BreachFeeNotChecked, b.zero()
 	}
 	var out []Breach
-	beyond := smaller(overrun, difference(fee, table))
+	beyond := difference(fee, table)
 	if beyond.Sign() > 0 || err != nil {
 		out = append(out, kind)
 	}

@@ -1651,3 +1651,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4b218e2a64e
+  - type: verified_by
+    from: SCEN-execution-orders-asked-bounded
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:15:34.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac7029ec995e
+  - type: verified_by
+    from: SCEN-execution-orders-asked-bounded
+    to: TEST-attention-order-not-asked
+    created_at: 2026-12-25T17:15:35.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6134e2084c26

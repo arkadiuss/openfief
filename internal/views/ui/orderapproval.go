@@ -21,6 +21,10 @@ func orderWords(subject string, o *approvals.Order) (ApprovalWords, error) {
 	if subject != approvals.OrderSubject(intent) {
 		return ApprovalWords{}, errOtherOrder
 	}
+	symbol, err := approvals.Unquote(o.Symbol)
+	if err != nil {
+		return ApprovalWords{}, fmt.Errorf("%w: %w", errUnreadableApproval, err)
+	}
 	total, err := orderTotal(o)
 	if err != nil {
 		return ApprovalWords{}, err
@@ -41,15 +45,16 @@ func orderWords(subject string, o *approvals.Order) (ApprovalWords, error) {
 		}
 		until = at.Format("2006-01-02 15:04:05.000000") + " UTC"
 	}
-	listed := approvals.Listed{ISIN: o.ISIN, Symbol: o.Symbol}
+	listed := approvals.Listed{ISIN: o.ISIN, Symbol: symbol}
 	return ApprovalWords{
 		Asks: "Send an agent's order to the broker", About: side + " " + o.Units + " of " + o.Symbol + ", for " + o.Fief,
 		Facts: []ApprovalFact{
 			{"Side", side},
-			{"Instrument", o.Symbol + ", ISIN " + o.ISIN},
+			{"Instrument", instrumentWords(o.ISIN, o.Symbol)},
 			{"Units", o.Units},
 			{"Limit price", amountWords(o.Limit)},
 			{"Money it is about", worth},
+			{"Set aside for the fee", amountWords(o.Fee) + ", from the fief's lease. The broker may charge another fee"},
 			{"Order expires", until},
 			{"The fief", o.Fief},
 			{"Agent", o.Agent},

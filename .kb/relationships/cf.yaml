@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db95a19b0cef
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testonefiefleavesroomfortheothers
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:28:05.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-372c333de429

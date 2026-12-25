@@ -19,7 +19,7 @@ func orderPage(t *testing.T, version, versions int, fails connect.Code, state id
 	h := newHarnessWith(t, nil, func(c *Config) { c.ApprovalViews, c.Now = FiefApprovalViews(), approvalsNow })
 	o := approvals.Order{
 		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: "00000000000000a1", Account: "account-1", Intent: `"buy-1"`, ThesisVersion: version,
-		Side: "buy", ISIN: "XX0000000001", Symbol: "AAA", Units: "3", Limit: approvals.Amount{Amount: "101.5", Currency: "PLN"},
+		Side: "buy", ISIN: "XX0000000001", Symbol: `"AAA"`, Units: "3", Limit: approvals.Amount{Amount: "101.5", Currency: "PLN"}, Fee: approvals.Amount{Amount: "5", Currency: "PLN"},
 	}
 	content, err := approvals.Encode(o)
 	if err != nil {

@@ -28,17 +28,18 @@ func TestOrderSaysAllThatIsSigned(t *testing.T) {
 	t.Parallel()
 	whole := approvals.Order{
 		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: "thesis-1", Account: "account-1", Intent: `"buy-1"`, ThesisVersion: 2,
-		Side: "buy", ISIN: "XX0000000001", Symbol: "AAA", Units: "3", Limit: approvals.Amount{Amount: "101.5", Currency: "PLN"}, ExpiresAt: "2026-12-01T08:30:00.000120Z",
+		Side: "buy", ISIN: "XX0000000001", Symbol: `"AAA"`, Units: "3", Limit: approvals.Amount{Amount: "101.5", Currency: "PLN"}, Fee: approvals.Amount{Amount: "5", Currency: "PLN"}, ExpiresAt: "2026-12-01T08:30:00.000120Z",
 	}
 	said, ok := orderSaid(t, &whole)
-	if !ok || said.About != "Buy 3 of AAA, for fief-1" ||
+	if !ok || said.About != `Buy 3 of "AAA", for fief-1` ||
 		!reflect.DeepEqual(said.Instruments, []approvals.Listed{{ISIN: "XX0000000001", Symbol: "AAA"}}) ||
 		!reflect.DeepEqual(said.Facts, []ApprovalFact{
 			{"Side", "Buy"},
-			{"Instrument", "AAA, ISIN XX0000000001"},
+			{"Instrument", `XX0000000001 ("AAA")`},
 			{"Units", "3"},
 			{"Limit price", "101.5 PLN"},
 			{"Money it is about", "At most 304.5 PLN, and the broker's fee besides"},
+			{"Set aside for the fee", "5 PLN, from the fief's lease. The broker may charge another fee"},
 			{"Order expires", "2026-12-01 08:30:00.000120 UTC"},
 			{"The fief", "fief-1"},
 			{"Agent", "agent-1"},
@@ -58,10 +59,11 @@ func TestOrderSaysAllThatIsSigned(t *testing.T) {
 		"account":  func(o *approvals.Order) { o.Account = "account-2" },
 		"side":     func(o *approvals.Order) { o.Side = "sell" },
 		"ISIN":     func(o *approvals.Order) { o.ISIN = "XX0000000002" },
-		"symbol":   func(o *approvals.Order) { o.Symbol = "BBB" },
+		"symbol":   func(o *approvals.Order) { o.Symbol = `"BBB"` },
 		"units":    func(o *approvals.Order) { o.Units = "4" },
 		"limit":    func(o *approvals.Order) { o.Limit.Amount = "101.51" },
-		"currency": func(o *approvals.Order) { o.Limit.Currency = "EUR" },
+		"currency": func(o *approvals.Order) { o.Limit.Currency, o.Fee.Currency = "EUR", "EUR" },
+		"fee":      func(o *approvals.Order) { o.Fee.Amount = "500" },
 		"expiry":   func(o *approvals.Order) { o.ExpiresAt = "" },
 	} {
 		other := whole

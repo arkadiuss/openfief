@@ -1616,3 +1616,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17ae207dc076
+  - type: specified_by
+    from: REQ-fiefs-kill-holds-changes
+    to: SCEN-fiefs-kill-holds-changes
+    created_at: 2026-12-25T17:16:04.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-555ea1291ae5

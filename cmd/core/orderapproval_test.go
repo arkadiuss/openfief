@@ -80,7 +80,7 @@ func TestApprovedOrderIsSent(t *testing.T) {
 	noErr(t, "reading the content", err)
 	want := approvals.Order{
 		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: w.get(t, "fief-1").Thesis, Account: "account-1", Intent: `"buy-1"`, ThesisVersion: 1,
-		Side: "buy", ISIN: w.in.ISIN.String(), Symbol: w.in.Symbol, Units: "2", Limit: approvals.Amount{Amount: "100", Currency: "PLN"}, ExpiresAt: content.ExpiresAt,
+		Side: "buy", ISIN: w.in.ISIN.String(), Symbol: approvals.Quote(w.in.Symbol), Units: "2", Limit: approvals.Amount{Amount: "100", Currency: "PLN"}, Fee: approvals.Amount{Amount: "1", Currency: "PLN"}, ExpiresAt: content.ExpiresAt,
 	}
 	if content != want {
 		t.Errorf("the owner is shown %+v, want %+v", content, want)
@@ -141,23 +141,33 @@ func checkedOrders() map[string]checkedOrder {
 				w.exec(t, "UPDATE fiefs.fief SET state = 'suspended', suspension = '"+string(fiefs.SuspensionReconciliation)+"'")
 			},
 		},
-		"manual mode since": {
-			rule: "order_state", state: waits,
-			breaks: func(t *testing.T, w *orderWorld) {
-				t.Helper()
-				w.sources.accounts[0].Connection = fiefs.ConnectionNone
-				_, err := w.replica.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeManual, "")
-				noErr(t, "lowering the mode", err)
-			},
-		},
-		"the agent withdrew it": {
-			rule: "order_state", state: "released",
-			breaks: func(t *testing.T, w *orderWorld) {
-				t.Helper()
-				_, err := w.replica.ledger.Withdraw(t.Context(), "buy-1")
-				noErr(t, "withdrawing", err)
-			},
-		},
+	}
+}
+
+// becomesManual has the owner lower fief-1 to manual mode.
+func (w *orderWorld) becomesManual(t *testing.T) {
+	t.Helper()
+	w.sources.accounts[0].Connection = fiefs.ConnectionNone
+	_, err := w.replica.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeManual, "")
+	noErr(t, "lowering the mode", err)
+}
+
+// withdraws has the agent withdraw its intent.
+func (w *orderWorld) withdraws(t *testing.T, id execution.IntentID) {
+	t.Helper()
+	_, err := w.replica.ledger.Withdraw(t.Context(), id)
+	noErr(t, "withdrawing", err)
+}
+
+// settles has the core end the requests whose time is up, and do what is owed for those that
+// ended.
+func (w *orderWorld) settles(t *testing.T) {
+	t.Helper()
+	_, err := w.orders.approvals.ExpireDue(t.Context())
+	noErr(t, "expiring", err)
+	failed, err := w.orders.approvals.SettleEnds(t.Context())
+	if err != nil || len(failed) > 0 {
+		t.Fatalf("settling left %d, %v", len(failed), err)
 	}
 }
 
@@ -204,15 +214,6 @@ func TestMarketIsReadBeforeAnythingIsHeld(t *testing.T) {
 // session closes, or at the intent's own expiry when that comes first.
 func TestOrderNotApprovedIsReleased(t *testing.T) {
 	t.Parallel()
-	settle := func(t *testing.T, w *orderWorld) {
-		t.Helper()
-		_, err := w.orders.approvals.ExpireDue(t.Context())
-		noErr(t, "expiring", err)
-		failed, err := w.orders.approvals.SettleEnds(t.Context())
-		if err != nil || len(failed) > 0 {
-			t.Fatalf("settling left %d, %v", len(failed), err)
-		}
-	}
 	for name, tt := range map[string]struct {
 		own time.Duration
 		end func(t *testing.T, w *orderWorld, id identity.ApprovalID)
@@ -225,15 +226,15 @@ func TestOrderNotApprovedIsReleased(t *testing.T) {
 		"not answered": {end: func(t *testing.T, w *orderWorld, _ identity.ApprovalID) {
 			t.Helper()
 			w.passes(14*time.Hour - time.Second)
-			settle(t, w)
+			w.settles(t)
 			w.want(t, "buy-1", "awaiting_approval")
 			w.passes(time.Second)
-			settle(t, w)
+			w.settles(t)
 		}},
 		"past its own expiry": {own: time.Hour, end: func(t *testing.T, w *orderWorld, _ identity.ApprovalID) {
 			t.Helper()
 			w.passes(time.Hour)
-			settle(t, w)
+			w.settles(t)
 		}},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -263,8 +264,8 @@ func TestOrderIsAskedOnlyWhenItWaits(t *testing.T) {
 		breaks func(t *testing.T, w *orderWorld)
 		want   error
 	}{
-		"manual mode": {want: executionapp.ErrNotAsked, breaks: checkedOrders()["manual mode since"].breaks},
-		"withdrawn":   {want: executionapp.ErrNotAsked, breaks: checkedOrders()["the agent withdrew it"].breaks},
+		"manual mode": {want: executionapp.ErrNotAsked, breaks: func(t *testing.T, w *orderWorld) { t.Helper(); w.becomesManual(t) }},
+		"withdrawn":   {want: executionapp.ErrNotAsked, breaks: func(t *testing.T, w *orderWorld) { t.Helper(); w.withdraws(t, "buy-1") }},
 		"expired": {want: executionapp.ErrExpired, breaks: func(t *testing.T, w *orderWorld) {
 			t.Helper()
 			w.exec(t, "UPDATE execution.intent SET expires_at = submitted_at")

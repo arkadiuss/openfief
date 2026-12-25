@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"time"
 
+	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -23,7 +24,10 @@ type orderApprovals struct {
 	gateway   *executionapp.Gateway
 }
 
-var _ executionapp.OrderRequests = (*orderApprovals)(nil)
+var (
+	_ executionapp.OrderRequests = (*orderApprovals)(nil)
+	_ attentionapp.UnaskedOrders = (*orderApprovals)(nil)
+)
 
 // RequestOrder puts an order before the owner until the time until.
 func (o *orderApprovals) RequestOrder(ctx context.Context, a *executionapp.AskedOrder, until time.Time) error {
@@ -36,6 +40,29 @@ func (o *orderApprovals) RequestOrder(ctx context.Context, a *executionapp.Asked
 		return fmt.Errorf("putting it before the owner: %w", err)
 	}
 	return nil
+}
+
+// OrdersAsked tells of an intent whether a request about its order waits for the owner.
+func (o *orderApprovals) OrdersAsked(ctx context.Context) (func(execution.IntentID) bool, error) {
+	subjects, err := o.approvals.PendingSubjects(ctx, approvals.KindOrder)
+	if err != nil {
+		return nil, err //nolint:wrapcheck // the approvals say what failed
+	}
+	return func(id execution.IntentID) bool { return subjects[approvals.OrderSubject(string(id))] }, nil
+}
+
+// FiefsNotAsked returns the fiefs with an order that waits and that the owner isn't asked
+// about, for the attention item that says so.
+func (o *orderApprovals) FiefsNotAsked(ctx context.Context) ([]string, error) {
+	found, err := o.asking.NotAsked(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("looking for orders the owner isn't asked about: %w", err)
+	}
+	out := make([]string, 0, len(found))
+	for _, id := range found {
+		out = append(out, string(id))
+	}
+	return out, nil
 }
 
 // kinds returns the kind of approval of an order. How long a request lives the core says for
@@ -51,7 +78,22 @@ func (o *orderApprovals) kinds() identityapp.ApprovalKinds {
 			}
 			return o.gateway.VoidApproval(ctx, id, fiefs.Approval(used.Request.ID))
 		}),
+		Unacted: o.unsent,
 	}}
+}
+
+// unsent returns the approvals of orders not sent yet. An owner approves orders without end, so
+// the removal of a passkey must not go through all it ever signed.
+func (o *orderApprovals) unsent(ctx context.Context) ([]identity.ApprovalID, error) {
+	found, err := o.asking.Unsent(ctx)
+	if err != nil {
+		return nil, err //nolint:wrapcheck // the use case says what failed
+	}
+	out := make([]identity.ApprovalID, 0, len(found))
+	for _, id := range found {
+		out = append(out, identity.ApprovalID(id))
+	}
+	return out, nil
 }
 
 // orderTaker routes an order as the owner approves it.
@@ -137,7 +179,7 @@ func signedOrder(o *executionapp.AskedOrder) approvals.Order {
 	out := approvals.Order{
 		Fief: string(r.Fief), Agent: string(o.Agent), Sleeve: string(o.Sleeve), Thesis: o.Thesis, Account: string(o.Account),
 		Intent: approvals.Quote(string(r.ID)), ThesisVersion: r.ThesisVersion, Side: string(r.Side),
-		ISIN: r.Instrument.ISIN.String(), Symbol: r.Instrument.Symbol, Units: r.Quantity.String(), Limit: signedAmount(r.Limit),
+		ISIN: r.Instrument.ISIN.String(), Symbol: approvals.Quote(r.Instrument.Symbol), Units: r.Quantity.String(), Limit: signedAmount(r.Limit), Fee: signedAmount(o.Fee),
 	}
 	if !o.ExpiresAt.IsZero() {
 		out.ExpiresAt = approvals.WriteMoment(o.ExpiresAt)

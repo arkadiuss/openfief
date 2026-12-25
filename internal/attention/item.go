@@ -120,8 +120,9 @@ func OwnerResolves(k Kind) bool {
 
 // OwnerOnly reports whether an item of kind k is for the owner's own signed-in
 // sessions alone, not for viewers, demo sessions, tokens or view plugins: a new
-// passkey, whose notice says on which hosts the owner signs in (D-183).
-func OwnerOnly(k Kind) bool { return k == KindPasskeyAdded }
+// passkey, whose notice says on which hosts the owner signs in (D-183), and
+// an agent's orders that wait for the owner.
+func OwnerOnly(k Kind) bool { return k == KindPasskeyAdded || k == KindOrderNotAsked }
 
 // ReadSubject returns the subject of an item of kind k as read access may
 // see it (D-137): an unmapped broker account's item names only the

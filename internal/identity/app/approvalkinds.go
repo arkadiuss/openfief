@@ -90,6 +90,12 @@ type ApprovalRules struct {
 	// with the approval used: after the removal, which waits for nobody, in a transaction
 	// of its own, and again until it returns nil.
 	Voider ApprovalEnder
+	// Unacted returns the used approvals of the kind that may not have been acted on yet, for
+	// a kind that uses many: the removal of a passkey then has the Voider called for those
+	// alone. It only reads, in the transaction of the removal, and waits for no lock, since
+	// the removal waits for it. When it fails, and without one, the Voider is called for every
+	// used approval of the kind that the passkey signed.
+	Unacted func(ctx context.Context) ([]identity.ApprovalID, error)
 	// EnderTimeout is how long Ender and Voider may take; zero is DefaultEnderTimeout, and
 	// more than half a minute counts as that.
 	EnderTimeout time.Duration
@@ -149,8 +155,8 @@ func WithContextStore(store ApprovalStore) AuthOption {
 
 // Validate returns nil when every kind has what its rules need.
 func (k ApprovalKinds) Validate() error {
-	for kind, rules := range k {
-		if rules.RecheckAtApproval && rules.Taker == nil {
+	for kind := range k {
+		if rules := k[kind]; rules.RecheckAtApproval && rules.Taker == nil {
 			return fmt.Errorf("%w: %s", ErrKindWithoutTaker, kind)
 		}
 	}
@@ -160,8 +166,8 @@ func (k ApprovalKinds) Validate() error {
 // lifetimes returns how long a request of each kind lives.
 func (k ApprovalKinds) lifetimes() identity.ApprovalLifetimes {
 	out := make(identity.ApprovalLifetimes, len(k))
-	for kind, rules := range k {
-		out[kind] = rules.Lifetime
+	for kind := range k {
+		out[kind] = k[kind].Lifetime
 	}
 	return out
 }

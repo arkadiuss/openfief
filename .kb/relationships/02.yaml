@@ -1721,3 +1721,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c1ae7ac8a95d
+  - type: verified_by
+    from: SCEN-fiefs-kill-holds-changes
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:15:36.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c44f9d071783

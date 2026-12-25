@@ -267,7 +267,10 @@ func (a *Asking) leaseChange(id fiefs.ID, to kernel.Money) *asked[LeaseChange] {
 			if err != nil {
 				return Record{}, err
 			}
-			return a.hold(ctx, id, r.Sleeve, r.Fief.Account, fiefs.EventChangeLease)
+			if err := a.fiefs.lockCash(ctx, id, r.Sleeve, r.Fief.Account); err != nil {
+				return Record{}, err
+			}
+			return a.holdUnkilled(ctx, id)
 		},
 		content: func(_ context.Context, r *Record) (*LeaseChange, error) {
 			from := r.Fief.Budget.Lease().Amount()
@@ -291,8 +294,8 @@ func (a *Asking) leaseChange(id fiefs.ID, to kernel.Money) *asked[LeaseChange] {
 // modeChange is the move of the fief id to the mode to.
 func (a *Asking) modeChange(id fiefs.ID, to fiefs.Mode) *asked[ModeChange] {
 	return &asked[ModeChange]{
-		// It takes no cash, so it holds the fief alone, as every change of a mode does.
-		hold: func(ctx context.Context) (Record, error) { return a.fiefs.store.Lock(ctx, id) },
+		// It takes no cash, so it holds none.
+		hold: func(ctx context.Context) (Record, error) { return a.holdUnkilled(ctx, id) },
 		content: func(_ context.Context, r *Record) (*ModeChange, error) {
 			if !r.Fief.Mode.Raises(to) {
 				return nil, fmt.Errorf("%w: the mode is no more autonomous", ErrNoApprovalNeeded)
@@ -318,6 +321,25 @@ func (a *Asking) hold(ctx context.Context, id fiefs.ID, sleeve SleeveID, account
 	}
 	if _, err := a.fiefs.kills(ctx, id, "fief."+string(event)); err != nil {
 		return Record{}, err
+	}
+	r, err := a.fiefs.store.Lock(ctx, id)
+	if err != nil {
+		return Record{}, fmt.Errorf("locking the fief: %w", err)
+	}
+	return r, nil
+}
+
+// holdUnkilled holds the kills over the fief and then the fief, and fails with ErrKilled
+// while one stands. A kill ends what waits for the owner about each fief as it reaches it
+// (D-275). Until then its record alone keeps a change from being asked for or taken, also one
+// that isn't authority by itself, such as a larger lease.
+func (a *Asking) holdUnkilled(ctx context.Context, id fiefs.ID) (Record, error) {
+	kills, err := a.fiefs.store.KillsOver(ctx, id)
+	if err != nil {
+		return Record{}, fmt.Errorf("reading the kills: %w", err)
+	}
+	if standing := kills.Check(); standing != nil {
+		return Record{}, fmt.Errorf("changing a fief: %w", standing)
 	}
 	r, err := a.fiefs.store.Lock(ctx, id)
 	if err != nil {

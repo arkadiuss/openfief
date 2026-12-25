@@ -19,6 +19,7 @@ import (
 // fails with fiefs.ErrModeConnection, and any other one fails while that can't be read.
 // Only for draft_only it isn't asked for, since every account allows that: lowering a
 // fief to it waits for no account.
+// In manual the owner places by hand what waits, so the requests to approve those orders end.
 // Moving out of manual fails with execution.ErrIntentWaits while an intent
 // awaits the owner; the fief's lock keeps one from being reserved meanwhile.
 //
@@ -51,8 +52,30 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 			// Only an intent not yet routed moves, so it has no order.
 			s.changed = append(s.changed, Placed{Intent: moved[i]})
 		}
+		s.placed = placedByHand(to, open)
 		return nil
 	})
+}
+
+// placedByHand returns the intents of open that wait and that the owner places by hand once
+// the fief is in mode to: none but in manual.
+func placedByHand(to fiefs.Mode, open []Placed) []execution.IntentID {
+	if to != fiefs.ModeManual {
+		return nil
+	}
+	return asked(open)
+}
+
+// asked returns those of the intents that wait for the owner's approval, the agent's alone,
+// in their order.
+func asked(open []Placed) []execution.IntentID {
+	var out []execution.IntentID
+	for i := range open {
+		if in := &open[i].Intent; in.State == execution.StateAwaitingApproval && in.Origin == execution.OriginAgent {
+			out = append(out, in.ID)
+		}
+	}
+	return out
 }
 
 // ChangeSettings changes a fief's gains setting, ceiling and drawdown limit, on

@@ -202,6 +202,31 @@ func (a *Approvals) Void(ctx context.Context, subjects ...identity.ApprovalSubje
 	return voided, nil
 }
 
+// PendingSubjects returns what the owner can still do something about a request of kind for:
+// one that is open, or approved and not used.
+func (a *Approvals) PendingSubjects(ctx context.Context, kind identity.ApprovalKind) (map[string]bool, error) {
+	var (
+		now   = a.now().UTC()
+		after identity.ApprovalCursor
+		out   = map[string]bool{}
+	)
+	for {
+		page, err := a.store.PendingApprovals(ctx, now, after, pendingPage)
+		if err != nil {
+			return nil, fmt.Errorf("listing the pending approvals: %w", err)
+		}
+		for i := range page {
+			if page[i].Kind == kind {
+				out[page[i].Subject] = true
+			}
+		}
+		if len(page) < pendingPage {
+			return out, nil
+		}
+		after = page[len(page)-1].Cursor()
+	}
+}
+
 // Approval returns the approval id with its evidence, or an error wrapping
 // ErrUnknownApproval. It says nothing of whether the approval may be used: only
 // Use does.
@@ -213,8 +238,12 @@ func (a *Approvals) Approval(ctx context.Context, id identity.ApprovalID) (ident
 	return stored, nil
 }
 
-// expirePage is how many expired approvals ExpireDue reads at a time.
-const expirePage = 100
+// expirePage is how many expired approvals ExpireDue reads at a time, and pendingPage how
+// many pending ones PendingSubjects does.
+const (
+	expirePage  = 100
+	pendingPage = 100
+)
 
 // ExpireDue ends every pending approval whose expiry has come as expired, one by
 // one, each in a transaction of its own with its audit entry and the note that

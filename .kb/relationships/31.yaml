@@ -1420,3 +1420,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7a7dd01fc26
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalrules
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-25T17:26:43.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eca6eaffa7bb
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalkinds-approvalrules
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:26:43.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c4ed83efba6
+  - type: implements
+    from: SYM-approval-identity-app-approvalkinds-approvalrules
+    to: REQ-identity-removal-owes-unacted
+    created_at: 2026-12-25T17:26:43.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ce3b5778de7

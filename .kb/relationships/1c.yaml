@@ -1595,3 +1595,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c822615d0b43
+  - type: verified_by
+    from: SCEN-execution-order-fee-signed
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:15:38.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f62a24dfe18c
+  - type: verified_by
+    from: SCEN-execution-order-fee-signed
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T17:15:39.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38016947b3ef
+  - type: verified_by
+    from: SCEN-execution-order-fee-signed
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T17:15:39.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-862a66278388
+  - type: verified_by
+    from: SCEN-execution-order-fee-signed
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T17:15:39.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb7a03e7f2bd
+  - type: verified_by
+    from: SCEN-execution-order-fee-signed
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T17:15:39.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec583ad7f1af

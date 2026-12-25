@@ -124,6 +124,18 @@ type Reservation struct {
 // reserve, in full. Nothing is offset by what a sale is expected to bring.
 func (r *Reservation) Uses() kernel.Money { return sum(r.Notional, r.Exit) }
 
+// OrderFee returns the fee r reserved for its order, before any fill of it: for a buy, what
+// it holds beyond its units at the limit price, and for a sale, the exit-fee reserve it
+// claimed and what it reserved besides. It is the larger of what the agent expects and the
+// fee schedule's fee, but for a sale that claimed more than that, or that exits a whole
+// holding with less available (Budget.ReserveSale). The broker may charge another.
+func (r *Reservation) OrderFee() kernel.Money {
+	if r.Sale {
+		return r.Uses()
+	}
+	return difference(r.Notional, r.Limit.Mul(r.Units.Decimal()))
+}
+
 // BuyReservation is what a buy asks the lease for: the units of one
 // instrument it buys, the limit price each costs at most, and the fee the
 // agent expects its fills to charge. The lease reserves the larger of that

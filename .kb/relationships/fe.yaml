@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c2ec99930f3
+  - type: executable_for
+    from: SYM-approval-cmd-core-budgetledger-test-ledgersources-voidorders
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:29:57.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bdb1daa74b4

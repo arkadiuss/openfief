@@ -220,6 +220,9 @@ type Listings interface {
 	Unrouted(ctx context.Context, fief fiefs.ID) ([]execution.IntentID, error)
 	// OpenOrders returns the fief's orders that may still be filled.
 	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
+	// Unsent returns the owner's approvals of the intents that are routed and have no order
+	// at the broker yet, as far as the ledger knows: also of one just sent.
+	Unsent(ctx context.Context) ([]fiefs.Approval, error)
 	// Owners returns the fiefs that have the order o, by its broker ID and account, in no
 	// certain order: more than one when o names no account, and none when it has no
 	// broker ID.
@@ -286,10 +289,12 @@ type Stopping interface {
 
 // Requests are the approvals that wait for the owner, kept by who serves them.
 type Requests interface {
-	// VoidRequests ends every one about the fief, of whatever kind, and those to approve an
-	// order of the intents released, so that none can be approved any more (D-275). It runs in the transaction ctx carries and takes the
+	// VoidRequests ends every one about the fief itself, of whatever kind, so that none can be
+	// approved any more (D-275). It runs in the transaction ctx carries and takes the
 	// requests' locks, which come after the fief's, so it is called last.
-	VoidRequests(ctx context.Context, fief fiefs.ID, released []execution.IntentID) error
+	VoidRequests(ctx context.Context, fief fiefs.ID) error
+	// VoidOrders does the same to those to approve an order of the intents.
+	VoidOrders(ctx context.Context, intents []execution.IntentID) error
 }
 
 // Money is what the use cases ask about a fief's money of the fiefs' own

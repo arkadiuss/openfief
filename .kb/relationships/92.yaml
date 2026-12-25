@@ -1595,3 +1595,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7811300479ac
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidorders
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:16:36.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-422cd82bc6c9
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidorders
+    to: REQ-execution-order-request-ends
+    created_at: 2026-12-25T17:16:36.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e108eca6551

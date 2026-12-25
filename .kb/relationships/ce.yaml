@@ -1917,3 +1917,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-720e2db6ad3d
+  - type: executable_for
+    from: SYM-approval-fiefs-lease-test-testorderfeeiswhatisreservedforit
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T17:30:21.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04e4d5b7db53

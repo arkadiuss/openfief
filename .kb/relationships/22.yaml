@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b544d01dccaa
+  - type: specified_by
+    from: REQ-execution-orders-asked-bounded
+    to: SCEN-execution-orders-asked-bounded
+    created_at: 2026-12-25T17:15:52.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1378d3ae44f6

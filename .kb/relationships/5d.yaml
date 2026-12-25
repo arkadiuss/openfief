@@ -1196,3 +1196,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44151224626f
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testdenialbeforemanualmodeleavestheorder
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:27:45.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51cdb248e6f1
+  - type: covered_by
+    from: SYM-approval-execution-app-control-placedbyhand
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:40:33.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bf6637f066d
+  - type: implements
+    from: SYM-approval-execution-app-control-placedbyhand
+    to: REQ-execution-order-request-ends
+    created_at: 2026-12-25T17:40:33.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-897afeefba17

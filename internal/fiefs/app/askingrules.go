@@ -31,8 +31,8 @@ func (a *Asking) TakeRuleChange(ctx context.Context, by fiefs.Approval, signed *
 // ruleChange is the change c of the rule set of the fief id.
 func (a *Asking) ruleChange(id fiefs.ID, c *fiefs.RuleChange) *asked[RuleChange] {
 	return &asked[RuleChange]{
-		// It takes no cash, so it holds the fief alone, as Fiefs.ChangeRules does.
-		hold: func(ctx context.Context) (Record, error) { return a.fiefs.store.Lock(ctx, id) },
+		// It takes no cash, so it holds none.
+		hold: func(ctx context.Context) (Record, error) { return a.holdUnkilled(ctx, id) },
 		content: func(ctx context.Context, r *Record) (*RuleChange, error) {
 			now, err := RulesNow(ctx, a.fiefs.store, id)
 			if err != nil {

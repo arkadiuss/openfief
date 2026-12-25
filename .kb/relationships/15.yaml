@@ -1560,3 +1560,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ef16021201d
+  - type: covered_by
+    from: SYM-approval-attention-app-unaskedorders-ordersnotasked
+    to: TEST-attention-order-not-asked
+    created_at: 2026-12-25T17:25:07.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48b84bb970f2
+  - type: covered_by
+    from: SYM-approval-attention-app-unaskedorders-ordersnotasked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:25:07.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28129f711b88
+  - type: implements
+    from: SYM-approval-attention-app-unaskedorders-ordersnotasked
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T17:25:07.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2217d580de5c

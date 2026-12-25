@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2e418becf557
+  - type: executable_for
+    from: SYM-approval-attention-app-unaskedorders-test-testordernotaskedisfortheowner
+    to: TEST-attention-order-not-asked
+    created_at: 2026-12-25T17:42:05.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-215513f55ea0

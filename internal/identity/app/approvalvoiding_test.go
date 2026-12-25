@@ -1,6 +1,8 @@
 package app_test
 
 import (
+	"context"
+	"slices"
 	"testing"
 	"time"
 
@@ -51,4 +53,51 @@ func TestRemovedPasskeyTakesBackWhatItsUsedApprovalsDid(t *testing.T) {
 	}
 	f.wantTold(t)
 	f.wantState(t, used, identity.ApprovalUsed)
+}
+
+// TestRemovalOwesOnlyWhatWasntActedOn checks that the removal of a passkey asks a kind once
+// which of its used approvals may not have been acted on, and has those alone taken back, and
+// that one which can't tell has all of them taken back.
+func TestRemovalOwesOnlyWhatWasntActedOn(t *testing.T) {
+	t.Parallel()
+	for name, fails := range map[string]error{"told": nil, "not told": errDown} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f, voided := newApprovalFixture(t), &enders{}
+			var (
+				unacted []identity.ApprovalID
+				asked   int
+			)
+			f.serve(app.ApprovalKinds{kindChange: {Lifetime: lifetime, Ender: f.ended, Voider: voided, Unacted: func(context.Context) ([]identity.ApprovalID, error) {
+				asked++
+				return unacted, fails
+			}}})
+			subjects := []string{"subject-1", "subject-2", "subject-3"}
+			used := make([]string, 0, len(subjects))
+			for _, subject := range subjects {
+				item := changeItem(subject, "b")
+				id := f.request(t, item)
+				f.approve(t, id)
+				f.wantUse(t, "it", id, item, nil)
+				used = append(used, string(id)+" used")
+				if subject == "subject-2" {
+					unacted = append(unacted, id)
+				}
+			}
+			removed := (&identity.Passkey{CredentialID: f.dev.CredentialID()}).ID()
+			second, _, err := f.addPasskey(t, f.token)
+			must(t, "adding a passkey", err)
+			session, err := f.login(t, second, local)
+			must(t, "signing in with it", err)
+			_, err = f.auth.RemovePasskey(t.Context(), local, session.Token, removed)
+			must(t, "removing the first", err)
+			want := used
+			if fails == nil {
+				want = used[1:2]
+			}
+			if got := slices.Sorted(slices.Values(voided.told)); asked != 1 || !slices.Equal(got, slices.Sorted(slices.Values(want))) {
+				t.Errorf("asked %d times, and took back %q, want %q", asked, got, want)
+			}
+		})
+	}
 }

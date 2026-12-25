@@ -1322,3 +1322,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1399876e56ee
+  - type: covered_by
+    from: SYM-approval-execution-app-unasked-orderasking-notasked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:23:50.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e843cfcc5dd9
+  - type: implements
+    from: SYM-approval-execution-app-unasked-orderasking-notasked
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T17:23:50.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f338c2b1eb7a
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-orderworld-withdraws
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T17:29:37.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8bb98bdd49a

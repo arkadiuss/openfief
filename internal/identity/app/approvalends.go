@@ -142,8 +142,9 @@ func (a *Auth) oweVoids(ctx context.Context, credentialID []byte) ([]identity.Ap
 		return nil, fmt.Errorf("listing the used approvals of a passkey: %w", err)
 	}
 	var owed []identity.ApprovalID
+	acted := a.actedOn(ctx, used)
 	for i := range used {
-		if !a.kinds.voids(used[i].Kind) {
+		if !a.kinds.voids(used[i].Kind) || acted(&used[i]) {
 			continue
 		}
 		if err := a.store.OweEnd(ctx, used[i].ID, a.now().UTC()); err != nil {
@@ -152,6 +153,37 @@ func (a *Auth) oweVoids(ctx context.Context, credentialID []byte) ([]identity.Ap
 		owed = append(owed, used[i].ID)
 	}
 	return owed, nil
+}
+
+// actedOn returns which of used the contexts say were acted on already, as far as the kind
+// says it (ApprovalRules.Unacted), asking each kind once. The passkey is gone from the
+// transaction ctx carries by then, so nothing is acted on any more that isn't already. A
+// context that can't tell keeps no passkey from being removed: none of its kind counts as
+// acted on then.
+func (a *Auth) actedOn(ctx context.Context, used []identity.ApprovalSummary) func(*identity.ApprovalSummary) bool {
+	open := map[identity.ApprovalKind]map[identity.ApprovalID]bool{}
+	for i := range used {
+		kind := used[i].Kind
+		unacted := a.kinds[kind].Unacted
+		if _, asked := open[kind]; asked || unacted == nil {
+			continue
+		}
+		open[kind] = nil
+		var ids []identity.ApprovalID
+		err := within(ctx, a.store, func(ctx context.Context) error {
+			var err error
+			ids, err = unacted(ctx)
+			return err
+		})
+		if err != nil {
+			continue
+		}
+		open[kind] = make(map[identity.ApprovalID]bool, len(ids))
+		for _, id := range ids {
+			open[kind][id] = true
+		}
+	}
+	return func(s *identity.ApprovalSummary) bool { return open[s.Kind] != nil && !open[s.Kind][s.ID] }
 }
 
 // letGoSoon has the contexts let go of ids, which the owner's call just ended

@@ -1847,3 +1847,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef8a5020f139
+  - type: covered_by
+    from: SYM-approval-execution-app-control-asked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:21:57.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09261cd356f4
+  - type: implements
+    from: SYM-approval-execution-app-control-asked
+    to: REQ-execution-order-request-ends
+    created_at: 2026-12-25T17:21:57.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1022f15562b0

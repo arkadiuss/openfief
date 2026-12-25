@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b73ae298f823
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-order-order-checkterms
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T17:41:20.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-073c6d0ab8ba
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-order-order-checkterms
+    to: REQ-execution-order-fee-signed
+    created_at: 2026-12-25T17:41:20.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0753787acc63

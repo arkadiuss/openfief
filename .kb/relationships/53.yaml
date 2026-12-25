@@ -1525,3 +1525,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-128c4980aec7
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-asking-holdunkilled
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:25:19.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-914e4c8081f3
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-asking-holdunkilled
+    to: REQ-fiefs-kill-holds-changes
+    created_at: 2026-12-25T17:25:19.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc289ed5ef83
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testownersignsthefeesetaside
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:28:41.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63d484777349

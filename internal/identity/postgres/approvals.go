@@ -87,12 +87,13 @@ func NewJoinedTaker(db DB, taker app.ApprovalTaker) *JoinedTaker {
 }
 
 // JoinedKinds returns kinds for the owner's side (app.WithApprovalKinds over this
-// package's Store): each taker, ender and voider with the Store's transaction joined on
-// db. The consumers' side (NewApprovals over db) is given kinds as they are,
+// package's Store): each taker, ender and voider, and Unacted, with the Store's transaction
+// joined on db. The consumers' side (NewApprovals over db) is given kinds as they are,
 // since its transactions are on db already.
 func JoinedKinds(db DB, kinds app.ApprovalKinds) app.ApprovalKinds {
 	out := make(app.ApprovalKinds, len(kinds))
-	for kind, rules := range kinds {
+	for kind := range kinds {
+		rules := kinds[kind]
 		if rules.Taker != nil {
 			rules.Taker = NewJoinedTaker(db, rules.Taker)
 		}
@@ -101,6 +102,9 @@ func JoinedKinds(db DB, kinds app.ApprovalKinds) app.ApprovalKinds {
 		}
 		if rules.Voider != nil {
 			rules.Voider = &joinedEnder{db: db, next: rules.Voider}
+		}
+		if rules.Unacted != nil {
+			rules.Unacted = joinedUnacted(db, rules.Unacted)
 		}
 		out[kind] = rules
 	}
@@ -123,6 +127,17 @@ func (j *joinedEnder) ApprovalEnded(ctx context.Context, ended *identity.Approva
 		return fmt.Errorf("in the transaction that ends the approval: %w", err)
 	}
 	return nil
+}
+
+// joinedUnacted has unacted read in the transaction ctx carries.
+func joinedUnacted(db DB, unacted func(context.Context) ([]identity.ApprovalID, error)) func(context.Context) ([]identity.ApprovalID, error) {
+	return func(ctx context.Context) ([]identity.ApprovalID, error) {
+		c, ok := ctx.Value(txKey{}).(*change)
+		if !ok {
+			return nil, errNoTransaction
+		}
+		return unacted(db.Join(ctx, c))
+	}
 }
 
 // errNoTransaction reports a taker or an ender called outside the store's transaction.

@@ -328,7 +328,7 @@ func (l *BudgetLedger) voidProposed(ctx context.Context, scope fiefsapp.Scope, s
 	var failed []error
 	for _, id := range ids {
 		err := l.within(ctx, barrierWait, func(ctx context.Context) error {
-			if err := l.requests.VoidRequests(ctx, id, nil); err != nil || stands == nil {
+			if err := l.requests.VoidRequests(ctx, id); err != nil || stands == nil {
 				return err //nolint:wrapcheck // wrapped below
 			}
 			// Last, so that a request made since the kill was cleared is left alone.
@@ -401,7 +401,7 @@ func (l *BudgetLedger) stopOne(ctx context.Context, fief fiefs.ID, wait time.Dur
 		if err != nil {
 			return err
 		}
-		return l.requests.VoidRequests(ctx, fief, out.Released)
+		return l.requests.VoidRequests(ctx, fief)
 	})
 	if err == nil || errors.Is(err, errCleared) {
 		return out, err
