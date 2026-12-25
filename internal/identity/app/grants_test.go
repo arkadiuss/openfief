@@ -152,6 +152,13 @@ func (d *fakeDirectory) AccessViewPlugins(ctx context.Context) ([]string, error)
 	return slices.DeleteFunc(names, func(name string) bool { return name == pluginUI }), nil
 }
 
+// addSleeve makes the sleeve id again.
+func (d *fakeDirectory) addSleeve(id string) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	d.sleeves[id] = true
+}
+
 // remove takes the account, the sleeve or the plugin away.
 func (d *fakeDirectory) remove(id string) {
 	d.mu.Lock()

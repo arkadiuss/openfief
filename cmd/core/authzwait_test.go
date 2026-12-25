@@ -11,6 +11,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -18,6 +19,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/identity/spicedb"
 )
 
@@ -373,8 +375,38 @@ func TestDemoTriesAForcedReconcileAgain(t *testing.T) {
 	d.set()
 	look("an empty ledger", 3)
 	d.set("demo-xtb")
-	look("the same accounts back", 4)
+	look("the same accounts back, maybe not all of them", 3)
+	look("the same accounts twice", 4)
 	look("once that is done", 4)
+}
+
+// TestDemoSweepsOnlyWhatStaysPut checks that a demo core sweeps no grant while the loader
+// still saves its accounts, one at a time: the account a grant names may be the next one.
+func TestDemoSweepsOnlyWhatStaysPut(t *testing.T) {
+	t.Parallel()
+	az := authorization{start: &startState{behind: make(chan struct{}, 1)}}
+	d := newDemoLedger()
+	var sweptWith []int
+	r := repair{start: az.start, reconcile: func(context.Context) error { return nil }, sweep: func(ctx context.Context) error {
+		have, err := d.load(ctx)
+		sweptWith = append(sweptWith, len(have.Accounts))
+		return err
+	}}
+	f := demoFollower{repair: r, load: d.load, log: quiet()}
+	az.fellBehind()
+	accounts := []string{"demo-xtb", "demo-bossa", "demo-bonds"}
+	for i := range accounts {
+		d.set(accounts[:i+1]...)
+		f.step(t.Context())
+	}
+	if len(sweptWith) != 0 {
+		t.Fatalf("swept with %v accounts, want none before all are there", sweptWith)
+	}
+	f.step(t.Context())
+	f.step(t.Context())
+	if !slices.Equal(sweptWith, []int{len(accounts)}) {
+		t.Errorf("swept with %v accounts, want once with all", sweptWith)
+	}
 }
 
 // TestRepairSweepsForAMarkOnly checks that the repair sweeps before it reconciles once
@@ -394,6 +426,7 @@ func TestRepairSweepsForAMarkOnly(t *testing.T) {
 	run := func(what string, wantErr error, want ...string) {
 		t.Helper()
 		did = nil
+		r.due()
 		if err := r.run(t.Context()); !errors.Is(err, wantErr) || !slices.Equal(did, want) {
 			t.Errorf("%s: %v after %v, want %v after %v", what, err, did, wantErr, want)
 		}
@@ -405,6 +438,10 @@ func TestRepairSweepsForAMarkOnly(t *testing.T) {
 	run("again", errNoDatabase, "sweep")
 	sweepErr, reconcileErr = nil, errSyncerDown
 	run("a sweep that succeeds", errSyncerDown, "sweep", "reconcile")
+	az.fellBehind()
+	sweepErr = identityapp.ErrGrantNotProjected
+	run("a sweep that failed in SpiceDB alone", errSyncerDown, "sweep", "reconcile")
+	sweepErr = nil
 	run("after a reconcile that failed", errSyncerDown, "reconcile")
 	reconcileErr = nil
 	run("nothing marked since", nil, "reconcile")
@@ -474,6 +511,68 @@ func TestCoreFollowsItsTables(t *testing.T) {
 	case <-done:
 	case <-time.After(waitDeadline):
 		t.Fatal("followTables did not stop with its context")
+	}
+}
+
+// TestChangesInARowDoNotPutTheRepairOff checks that a repair follows the first change that
+// may not have reached SpiceDB although others keep coming, and once more after the last.
+func TestChangesInARowDoNotPutTheRepairOff(t *testing.T) {
+	t.Parallel()
+	synctest.Test(t, func(t *testing.T) {
+		az := authorization{start: &startState{behind: make(chan struct{}, 1)}}
+		az.markStarted()
+		began := time.Now()
+		at := make(chan time.Duration)
+		r := repair{start: az.start, sweep: func(context.Context) error { at <- time.Since(began); return nil }, reconcile: func(context.Context) error { return nil }}
+		go az.followTables(t.Context(), r, time.Hour, 15*time.Second, quiet())
+		for _, after := range []time.Duration{0, 10 * time.Second, 20 * time.Second} {
+			time.AfterFunc(after, az.fellBehind)
+		}
+		if got, want := within(90*time.Second, at), []time.Duration{15 * time.Second, 30 * time.Second, 45 * time.Second}; !slices.Equal(got, want) {
+			t.Errorf("repaired after %v, want %v", got, want)
+		}
+	})
+}
+
+// TestAMarkThatComesWithTheTickIsSwept checks that no reconcile runs without its sweep
+// because the tick was read before the mark that was there already. Which of the two is
+// read first is up to the runtime, so it tries often.
+func TestAMarkThatComesWithTheTickIsSwept(t *testing.T) {
+	t.Parallel()
+	for range 20 {
+		synctest.Test(t, func(t *testing.T) {
+			az := authorization{start: &startState{behind: make(chan struct{}, 1)}}
+			az.markStarted()
+			did, nextTick := make(chan string), make(chan struct{})
+			time.AfterFunc(125*time.Second, func() { close(nextTick) }) // the ticks come at 60 and 120
+			first := true
+			r := repair{start: az.start, sweep: func(context.Context) error { did <- "sweep"; return nil }, reconcile: func(context.Context) error {
+				did <- "reconcile"
+				if first {
+					first = false
+					az.fellBehind()
+					<-nextTick // so the mark and a tick both wait when this one ends
+				}
+				return nil
+			}}
+			go az.followTables(t.Context(), r, time.Minute, 15*time.Second, quiet())
+			if got, want := within(150*time.Second, did), []string{"reconcile", "sweep", "reconcile"}; !slices.Equal(got, want) {
+				t.Errorf("the core did %v, want %v", got, want)
+			}
+		})
+	}
+}
+
+// within returns what events brings until d has passed on the test's fake clock.
+func within[T any](d time.Duration, events <-chan T) []T {
+	var got []T
+	for deadline := time.After(d); ; {
+		select {
+		case e := <-events:
+			got = append(got, e)
+		case <-deadline:
+			return got
+		}
 	}
 }
 

@@ -226,23 +226,26 @@ func (g *Grants) Revoke(ctx context.Context, actor identity.Actor, holder identi
 
 // RevokeHolder ends every grant in force of holder, each with its own audit
 // entry by actor, and returns how many it ended: the grants of a script
-// token that was revoked, or of a view plugin that was uninstalled (D-209).
+// token that was revoked, or of a view plugin that was uninstalled (D-209). The holder
+// must be gone: its grants end in the table first, whether or not the authorization model
+// answers, and an error wrapping ErrGrantNotProjected says that only the model may still
+// hold them.
 func (g *Grants) RevokeHolder(ctx context.Context, actor identity.Actor, holder identity.GrantHolder) (int, error) {
 	if err := holder.Validate(); err != nil {
 		return 0, fmt.Errorf("%w: %w", ErrInvalidRequest, err)
 	}
-	return g.revoke(ctx, actor, identity.GrantMatch{Holder: holder})
+	return g.end(ctx, actor, identity.GrantMatch{Holder: holder})
 }
 
 // RevokeTarget ends every grant in force of target, each with its own audit
 // entry by actor, and returns how many it ended: the grants of a sleeve that
 // was deleted (D-120), so a sleeve created later under the same ID doesn't
-// inherit them.
+// inherit them. The target must be gone, as RevokeHolder's holder.
 func (g *Grants) RevokeTarget(ctx context.Context, actor identity.Actor, target identity.GrantTarget) (int, error) {
 	if err := target.Validate(); err != nil {
 		return 0, fmt.Errorf("%w: %w", ErrInvalidRequest, err)
 	}
-	return g.revoke(ctx, actor, identity.GrantMatch{Target: target})
+	return g.end(ctx, actor, identity.GrantMatch{Target: target})
 }
 
 // List returns the grants m selects, oldest first: those in force only, or
@@ -451,30 +454,39 @@ func (g *Grants) Cutover(ctx context.Context, actor identity.Actor) (int, error)
 // Sweep ends, on behalf of actor, the grants in force that outlived the
 // holder or the target they name: a script token that is unknown or was
 // revoked, a view plugin that is no longer installed, a viewer who was revoked, an
-// account or a sleeve
-// that is no longer stored. The core removes them with the record as it goes,
-// and this repairs what a crash or an outage in between left (D-209): an
+// account or a sleeve that is no longer stored. The core ends them with the record as
+// it goes, and this repairs what a crash or an outage in between left (D-209): an
 // account or a sleeve created later under the same ID would otherwise inherit
 // them. What the core can't tell is there now (ErrDirectoryUnknown) is left
-// alone. It returns how many grants it ended.
+// alone.
+//
+// It returns how many grants it ended. One that can't be ended keeps no other: the
+// sweep goes on and returns every such failure. An error wrapping ErrGrantNotProjected
+// says that none was left in force in the table, and that only the authorization model
+// may still hold some, which a reconcile takes from it.
 func (g *Grants) Sweep(ctx context.Context, actor identity.Actor) (int, error) {
 	inForce, err := g.InForce(ctx)
 	if err != nil {
 		return 0, err
 	}
-	gone, err := g.goneSides(ctx, inForce)
-	if err != nil {
-		return 0, err
-	}
-	total := 0
-	for _, side := range gone {
-		n, err := g.revoke(ctx, actor, side)
-		if err != nil {
-			return total, err
+	var ended []identity.Grant
+	var left error
+	seen := map[identity.GrantMatch]bool{}
+	for i := range inForce {
+		for _, side := range []identity.GrantMatch{{Holder: inForce[i].Holder}, {Target: inForce[i].Target}} {
+			if seen[side] {
+				continue
+			}
+			seen[side] = true
+			of, endErr := g.endIfGone(ctx, actor, side)
+			ended, left = append(ended, of...), errors.Join(left, endErr)
 		}
-		total += n
 	}
-	return total, nil
+	settleErr := g.settle(ctx, ended)
+	if left != nil {
+		return len(ended), left // the repair was told of what settle left, and the caller must not take that for all
+	}
+	return len(ended), settleErr
 }
 
 // afterRevocation follows the revocation of holder, once it is committed with the end of
@@ -485,7 +497,7 @@ func (g *Grants) afterRevocation(ctx context.Context, actor identity.Actor, hold
 	settleErr := g.settle(ctx, ended)
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), revokeTimeout)
 	defer cancel()
-	n, err := g.revoke(ctx, actor, identity.GrantMatch{Holder: holder})
+	n, err := g.end(ctx, actor, identity.GrantMatch{Holder: holder})
 	if err != nil && !errors.Is(err, ErrGrantNotProjected) {
 		err = fmt.Errorf("%w: ending what %s was given meanwhile: %w", ErrGrantNotProjected, holder.Kind, err)
 	}
@@ -499,36 +511,51 @@ func (g *Grants) fellBehind() {
 	}
 }
 
-// goneSides returns, in the order grants name them, each holder and each
-// target of grants that is certainly gone, as a match that selects its
-// grants.
-func (g *Grants) goneSides(ctx context.Context, grants []identity.Grant) ([]identity.GrantMatch, error) {
-	var gone []identity.GrantMatch
-	seen := map[identity.GrantMatch]bool{}
-	for i := range grants {
-		for _, side := range []identity.GrantMatch{{Holder: grants[i].Holder}, {Target: grants[i].Target}} {
-			if seen[side] {
-				continue
-			}
-			seen[side] = true
-			missing, err := g.missing(ctx, side)
-			if err != nil {
-				return nil, err
-			}
-			if missing {
-				gone = append(gone, side)
-			}
-		}
+// endIfGone ends, in the table, the grants in force of the one holder or target side names
+// when that is certainly gone, and returns them. It asks right before it ends them: a
+// sleeve made again since the sweep began keeps what it was given.
+func (g *Grants) endIfGone(ctx context.Context, actor identity.Actor, side identity.GrantMatch) ([]identity.Grant, error) {
+	missing, err := g.missing(ctx, side)
+	if err != nil || !missing {
+		return nil, err
 	}
-	return gone, nil
+	return g.endStored(ctx, actor, side)
+}
+
+// end ends the grants in force that m selects, whose holder or target is gone: first in
+// the table, and then in the authorization model. The other order (revoke) would leave
+// them in the table while the model doesn't answer, for whatever gets the same name later.
+// It returns how many it ended, also when the model couldn't be told.
+func (g *Grants) end(ctx context.Context, actor identity.Actor, m identity.GrantMatch) (int, error) {
+	ended, err := g.endStored(ctx, actor, m)
+	if err != nil {
+		return 0, err
+	}
+	return len(ended), g.settle(ctx, ended)
+}
+
+// endStored ends the grants in force that m selects in the table, with an audit entry
+// each, in one transaction, and returns them. When that fails, the repair is told.
+func (g *Grants) endStored(ctx context.Context, actor identity.Actor, m identity.GrantMatch) ([]identity.Grant, error) {
+	var ended []identity.Grant
+	err := within(ctx, g.store, func(ctx context.Context) error {
+		var endErr error
+		ended, endErr = g.revokeStored(ctx, actor, m)
+		return endErr
+	})
+	if err != nil {
+		g.fellBehind()
+		return nil, fmt.Errorf("ending the grants of what is gone: %w", err)
+	}
+	return ended, nil
 }
 
 // revoke ends the grants in force that m selects: first in the authorization
 // model, then, in one transaction, in the table with an audit entry each, and
 // then in the model again, since a Create may have written one in between. When the
 // table's change fails, the model gets back what it lost. Whatever fails, the repair is
-// told: what is revoked here may be gone already, and its grants must not outlive it. It
-// returns how many it ended, also when that last step fails.
+// told. It returns how many it ended, also when that last step fails. It is for a holder and
+// a target that are still there; end is for those that are gone.
 func (g *Grants) revoke(ctx context.Context, actor identity.Actor, m identity.GrantMatch) (int, error) {
 	inForce, err := g.store.Grants(ctx, m, true)
 	if err != nil {
@@ -662,7 +689,7 @@ func (g *Grants) pass(ctx context.Context, grants []identity.Grant) (int, error)
 			failed = errors.Join(failed, missing)
 			continue
 		}
-		n, endErr := g.revoke(ctx, core, identity.GrantMatch{Holder: grants[i].Holder, Target: grants[i].Target})
+		n, endErr := g.end(ctx, core, identity.GrantMatch{Holder: grants[i].Holder, Target: grants[i].Target})
 		ended += n
 		failed = errors.Join(failed, endErr)
 	}

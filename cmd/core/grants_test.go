@@ -554,6 +554,9 @@ func TestADeletedSleevesGrantStaysEnded(t *testing.T) {
 		t.Fatalf("SleeveRemoved = %v, want SpiceDB's error", err)
 	}
 	f.spicedb.timeout = false
+	if left, listErr := f.grants.InForce(ctx); listErr != nil || len(left) != 0 {
+		t.Errorf("grants in force during the outage = %v, %v; want none for a sleeve made again", left, listErr)
+	}
 	f.spicedb.writes = nil
 	load := func(ctx context.Context) (spicedb.Desired, error) {
 		inForce, loadErr := f.grants.InForce(ctx)
@@ -562,6 +565,7 @@ func TestADeletedSleevesGrantStaysEnded(t *testing.T) {
 	r := repair{start: az.start, sweep: sweepGone(f.grants, quiet()), reconcile: func(ctx context.Context) error {
 		return reconcileOnce(ctx, az.syncer, load)
 	}}
+	r.due()
 	if err = r.run(ctx); err != nil {
 		t.Fatalf("the repair: %v", err)
 	}

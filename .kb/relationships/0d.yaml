@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0314c2600e03
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-testasweepasksagainbeforeitends
+    to: TEST-identity-gone-grants
+    created_at: 2026-12-25T05:11:52.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b49defde8541

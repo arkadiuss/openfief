@@ -15,6 +15,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"github.com/arkadiuss/openfief/internal/identity"
+	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/identity/spicedb"
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
@@ -148,6 +149,8 @@ func spicedbDiagnosis(q rowQuerier, endpoint string) func(context.Context, error
 // The sweep runs for such a mark alone, never because time passed or a reconcile failed: it
 // ends grants for good, so over a database that is being restored it would end those whose
 // holders and targets are still to come.
+//
+// run repairs what was marked before it; due, or whoever reads the marks, says that.
 type repair struct {
 	start            *startState
 	sweep, reconcile func(context.Context) error
@@ -165,11 +168,14 @@ func (r *repair) due() bool {
 	return r.marked
 }
 
-// run repairs once. A sweep that failed keeps the reconcile from running, which could give
-// back what the sweep has yet to end; the next run sweeps again.
+// run repairs once. A grant that the sweep couldn't end in the table keeps the reconcile
+// from running, which could give it back; the next run sweeps again. A sweep that failed
+// in SpiceDB alone (ErrGrantNotProjected) keeps nothing from running: the reconcile takes
+// from SpiceDB what the table has ended, and it alone writes the schema a SpiceDB that was
+// replaced lacks.
 func (r *repair) run(ctx context.Context) error {
-	if r.due() {
-		if err := r.sweep(ctx); err != nil {
+	if r.marked {
+		if err := r.sweep(ctx); err != nil && !errors.Is(err, identityapp.ErrGrantNotProjected) {
 			return err
 		}
 		r.marked = false
@@ -188,7 +194,9 @@ func (r *repair) run(ctx context.Context) error {
 // between the loader's drop and its accounts; and it reconciles every sweep,
 // and at the poll after a change that may not have reached SpiceDB (repair),
 // whatever it read. One that failed, or that an empty ledger put off, follows at the next
-// poll. A failure is logged as a warning without
+// poll. The loader saves its accounts one at a time, so a repair, whose sweep would end the
+// grants of those still to come, waits until two looks in a row read the same placements.
+// A failure is logged as a warning without
 // any credential; it stops when ctx ends.
 func (az authorization) followDemo(ctx context.Context, load func(context.Context) (spicedb.Desired, error),
 	r repair, poll, sweep time.Duration, log *slog.Logger,
@@ -219,36 +227,73 @@ func (az authorization) followDemo(ctx context.Context, load func(context.Contex
 // and writes nothing. The first failure is logged as a warning without any credential,
 // then one every so often with how many there were, and the success after them. It
 // stops when ctx ends.
+//
+// after counts from the first such change, so that changes in a row don't put the repair
+// off. One that is marked while it counts is repaired once more, after as long again: its
+// call to SpiceDB, when it timed out, may land after the first repair.
 func (az authorization) followTables(ctx context.Context, r repair, every, after time.Duration, log *slog.Logger) {
 	t := time.NewTicker(every)
 	defer t.Stop()
 	logged := repeated{log: log, every: every}
-	var again <-chan time.Time // set while something is still to repair
+	next := repairTimer{after: after}
 	for {
 		select {
 		case <-ctx.Done():
 			return
 		case <-t.C:
-		case <-again:
+			if next.takes(r.due) {
+				continue
+			}
+		case <-next.c:
 		case <-az.start.behind:
 			r.marked = true
-			again = time.After(after)
+			next.mark()
 			continue
 		}
 		if !az.start.done.Load() { // until then the start's reconcile is retrying on its own
-			if again = nil; r.due() {
-				again = time.After(after)
-			}
+			next.restart(r.due())
 			continue
 		}
 		err := r.run(ctx)
-		if ctx.Err() != nil {
-			return
-		}
-		if again = nil; err != nil {
-			again = time.After(after)
-		}
-		logged.report(err)
+		r.marked = r.marked || next.more
+		next.restart(err != nil || next.more)
+		logged.report(ctx, err)
+	}
+}
+
+// repairTimer says when followTables repairs next.
+type repairTimer struct {
+	after time.Duration
+	// c is set while something is still to repair.
+	c <-chan time.Time
+	// more is whether something was marked while c was set.
+	more bool
+}
+
+// mark notes a change that may not have reached SpiceDB, without putting off what is due.
+func (t *repairTimer) mark() {
+	if t.c != nil {
+		t.more = true
+		return
+	}
+	t.c = time.After(t.after)
+}
+
+// takes reports whether the repair that is due takes the place of a reconcile because time
+// passed. A change that was marked by then, though nobody has read the mark yet, makes one
+// due: a reconcile alone wouldn't sweep.
+func (t *repairTimer) takes(due func() bool) bool {
+	if t.c == nil && due() {
+		t.mark()
+	}
+	return t.c != nil
+}
+
+// restart sets the timer anew when something is due, and stops it otherwise.
+func (t *repairTimer) restart(due bool) {
+	t.c, t.more = nil, false
+	if due {
+		t.c = time.After(t.after)
 	}
 }
 
@@ -262,8 +307,12 @@ type repeated struct {
 }
 
 // report logs err, how a reconcile failed: the first in a row, and then one each r.every,
-// with how many there were. It logs the success after them, and no other.
-func (r *repeated) report(err error) {
+// with how many there were. It logs the success after them, and no other, and nothing once
+// ctx has ended.
+func (r *repeated) report(ctx context.Context, err error) {
+	if ctx.Err() != nil {
+		return
+	}
 	if err == nil {
 		if r.failures > 0 {
 			r.log.Info("SpiceDB is reconciled with the core's tables again", "failures", r.failures)
@@ -286,8 +335,8 @@ type demoFollower struct {
 
 	load func(context.Context) (spicedb.Desired, error)
 	log  *slog.Logger
-	// last are the placements last reconciled.
-	last string
+	// last are the placements last reconciled, and seen those of the look before.
+	last, seen string
 	// force is set until a reconcile succeeded that is due whatever was read.
 	force bool
 }
@@ -300,10 +349,13 @@ func (f *demoFollower) step(ctx context.Context) {
 	defer cancel()
 	d, err := f.load(lctx)
 	if err != nil || len(d.Accounts) == 0 {
+		f.seen = ""
 		return // the loader is between its drop and its accounts; the next poll sees them
 	}
 	placed := placements(&d)
-	if placed == f.last && !due {
+	still := placed == f.seen
+	f.seen = placed
+	if (f.marked && !still) || (placed == f.last && !due) {
 		return
 	}
 	if err := f.run(ctx); err != nil {

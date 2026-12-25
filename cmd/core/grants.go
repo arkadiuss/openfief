@@ -270,7 +270,9 @@ func grantsStep(ctx context.Context, grants *identityapp.Grants, reconcile func(
 	if n > 0 {
 		log.Info("gave the household grant to every script token and view plugin that held read access", "grants", n)
 	}
-	if err := sweepGone(grants, log)(ctx); err != nil {
+	if err := sweepGone(grants, log)(ctx); errors.Is(err, identityapp.ErrGrantNotProjected) {
+		*reconcileNeeded = true
+	} else if err != nil {
 		return err
 	}
 	if *reconcileNeeded && reconcile != nil {
@@ -283,7 +285,8 @@ func grantsStep(ctx context.Context, grants *identityapp.Grants, reconcile func(
 }
 
 // sweepGone returns the sweep of the grants whose holder or target is gone, as the core,
-// within reconcileTimeout. It logs how many it ended.
+// within reconcileTimeout. It logs how many it ended. An error wrapping
+// ErrGrantNotProjected is one that a reconcile repairs.
 func sweepGone(grants *identityapp.Grants, log *slog.Logger) func(context.Context) error {
 	return func(ctx context.Context) error {
 		ctx, cancel := context.WithTimeout(ctx, reconcileTimeout)

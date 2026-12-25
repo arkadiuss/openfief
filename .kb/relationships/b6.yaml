@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ab9eb1c8b1c
+  - type: verified_by
+    from: SCEN-identity-failed-grant-end
+    to: TEST-identity-gone-grants
+    created_at: 2026-12-25T05:10:20.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ba5655466b2
+  - type: verified_by
+    from: SCEN-identity-failed-grant-end
+    to: TEST-identity-sweep-without-schema
+    created_at: 2026-12-25T05:10:20.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57e9613a3acf

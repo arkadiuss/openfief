@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a61a51ead3fd
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-testchangesinarowdonotputtherepairoff
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T05:11:33.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbfed81988c6

@@ -112,7 +112,7 @@ func TestThesisGrantsAreRecordedAsTheirOwn(t *testing.T) {
 	if got := f.grantTrail(); len(got) != 0 {
 		t.Errorf("the accounts' trail = %q, want nothing", got)
 	}
-	if got := f.passed.lines(); len(got) != 6 {
-		t.Errorf("passed on = %q, want two given and two ended, each before and after its row", got)
+	if got := f.passed.lines(); len(got) != 4 {
+		t.Errorf("passed on = %q, want two given and two ended, each after its row: what is gone ends in the table first", got)
 	}
 }
