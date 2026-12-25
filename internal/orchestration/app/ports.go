@@ -92,6 +92,9 @@ type Followed struct {
 	// Owed is when a scheduled wake was due that waited while the owner changed the
 	// schedule, zero when none does.
 	Owed time.Time
+	// Planned is when the next scheduled wake is due, or was due that no agent was reached
+	// for since (orchestration.Reached), zero while that isn't known.
+	Planned time.Time
 }
 
 // End is how a wake ends.
@@ -138,6 +141,10 @@ type FiefStore interface {
 	SetSchedule(ctx context.Context, fief fiefs.ID, s orchestration.Schedule, owed time.Time) error
 	SetEventWakes(ctx context.Context, fief fiefs.ID, eventWakes int) error
 	PassDue(ctx context.Context, fief fiefs.ID, through time.Time) error
+	// Plan stores when the next scheduled wake is due, and Reached that one planned until then
+	// is done with, or skipped for something known.
+	Plan(ctx context.Context, fief fiefs.ID, at time.Time) error
+	Reached(ctx context.Context, fief fiefs.ID, until time.Time) error
 }
 
 // EventStore keeps what happened to the fiefs.
@@ -197,6 +204,8 @@ type FailureStore interface {
 type FiefView struct {
 	Agent fiefsapp.AgentID
 	State fiefs.State
+	// ActiveSince is when an active fief last became so.
+	ActiveSince time.Time
 	// Horizon is that of the thesis the fief follows.
 	Horizon thesis.Horizon
 }

@@ -1182,3 +1182,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-91eb5f60c840
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-saymorereports
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:17:26.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11823240d76b
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-saymorereports
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:17:26.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69ccc3265f41

@@ -74,7 +74,7 @@ func (s *Store) SetSchedule(ctx context.Context, fief fiefs.ID, schedule orchest
 	if !owed.IsZero() {
 		at = &owed
 	}
-	return s.exec(ctx, "storing a schedule", "UPDATE orchestration.fief SET cadence = $2, weekday = $3, owed_at = $4 WHERE fief_id = $1",
+	return s.exec(ctx, "storing a schedule", "UPDATE orchestration.fief SET cadence = $2, weekday = $3, owed_at = $4, planned_at = $4 WHERE fief_id = $1",
 		string(fief), string(schedule.Cadence), weekday, at)
 }
 
@@ -90,17 +90,29 @@ func (s *Store) PassDue(ctx context.Context, fief fiefs.ID, through time.Time) e
 		"UPDATE orchestration.fief SET due_through = greatest(due_through, $2), owed_at = CASE WHEN owed_at > $2 THEN owed_at END WHERE fief_id = $1 AND due_through IS NOT NULL", string(fief), through)
 }
 
+// Plan stores when the fief's next scheduled wake is due.
+func (s *Store) Plan(ctx context.Context, fief fiefs.ID, at time.Time) error {
+	return s.exec(ctx, "storing which wake is planned", "UPDATE orchestration.fief SET planned_at = $2 WHERE fief_id = $1", string(fief), at)
+}
+
+// Reached stores that a wake planned until then is done with.
+func (s *Store) Reached(ctx context.Context, fief fiefs.ID, until time.Time) error {
+	return s.exec(ctx, "storing that a planned wake is done with",
+		"UPDATE orchestration.fief SET planned_at = NULL WHERE fief_id = $1 AND planned_at <= $2", string(fief), until)
+}
+
 // readFief reads the fief's row, with lock as the query's locking clause.
 func (s *Store) readFief(ctx context.Context, fief fiefs.ID, lock string) (app.Followed, error) {
-	const read = "SELECT cadence, weekday, event_wakes, began_at, due_through, owed_at FROM orchestration.fief WHERE fief_id = $1"
+	const read = "SELECT cadence, weekday, event_wakes, began_at, due_through, owed_at, planned_at FROM orchestration.fief WHERE fief_id = $1"
 	out := app.Followed{Fief: fief}
 	var (
 		cadence              *string
 		weekday              *int
 		began, through, owed *time.Time
+		planned              *time.Time
 	)
 	scan := func() error {
-		return s.db.QueryRow(ctx, read+lock, string(fief)).Scan(&cadence, &weekday, &out.EventWakes, &began, &through, &owed)
+		return s.db.QueryRow(ctx, read+lock, string(fief)).Scan(&cadence, &weekday, &out.EventWakes, &began, &through, &owed, &planned)
 	}
 	err := scan()
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -117,7 +129,7 @@ func (s *Store) readFief(ctx context.Context, fief fiefs.ID, lock string) (app.F
 			out.Schedule.Weekday = time.Weekday(*weekday)
 		}
 	}
-	out.Began, out.Through, out.Owed = utc(began), utc(through), utc(owed)
+	out.Began, out.Through, out.Owed, out.Planned = utc(began), utc(through), utc(owed), utc(planned)
 	return out, nil
 }
 

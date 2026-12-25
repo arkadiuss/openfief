@@ -1322,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23ed00e93a4d
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-stays-test-testowneristoldofafiefwithnovalue
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:23:00.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53cd305c4c40

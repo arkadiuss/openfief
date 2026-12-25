@@ -1364,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2dd73da94988
+  - type: verified_by
+    from: SCEN-attention-agent-trading-few-items
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:16:04.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f3212257a22
+  - type: verified_by
+    from: SCEN-attention-agent-trading-few-items
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:16:04.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99dd58f0756d

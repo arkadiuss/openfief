@@ -27,6 +27,7 @@ type wakeTroubles interface {
 	Unstopped(ctx context.Context) ([]orchestrationapp.Unstopped, error)
 	SetAside(ctx context.Context) ([]orchestrationapp.SetAside, error)
 	Failing(ctx context.Context) ([]orchestrationapp.Failing, error)
+	Unwoken(ctx context.Context) ([]orchestrationapp.Unwoken, error)
 }
 
 // fiefAttention has the attention checks of agent trading read the fiefs' and the
@@ -166,7 +167,7 @@ func (f *fiefAttention) LateComparisons(ctx context.Context) ([]attentionapp.Lat
 			continue
 		}
 		out = append(out, attentionapp.LateComparison{
-			Account: c.Account, Last: c.Complete, NoBroker: c.Failed == executionapp.FailedBroker, NoBooks: c.Failed == executionapp.FailedLedger,
+			Account: c.Account, Last: c.Complete,
 		})
 	}
 	return out, nil
@@ -215,6 +216,38 @@ func (f *fiefAttention) StandingKills(ctx context.Context) ([]attentionapp.Stand
 	return out, nil
 }
 
+// unvaluedAfter is how long a flow may be without a value before the owner is told: valuing it
+// takes a moment.
+const unvaluedAfter = 15 * time.Minute
+
+// UnvaluedFiefs returns the fiefs whose value around a flow isn't known for longer than that
+// takes.
+func (f *fiefAttention) UnvaluedFiefs(ctx context.Context) ([]attentionapp.UnvaluedFief, error) {
+	found, err := f.fiefs.UnvaluedFiefs(ctx, f.now().Add(-unvaluedAfter))
+	if err != nil {
+		return nil, fmt.Errorf("reading the fiefs with no value: %w", err)
+	}
+	out := make([]attentionapp.UnvaluedFief, 0, len(found))
+	for i := range found {
+		u := &found[i]
+		out = append(out, attentionapp.UnvaluedFief{Account: u.Account, Fief: string(u.Fief), Since: u.Since})
+	}
+	return out, nil
+}
+
+// UnwokenAgents returns the agents whose planned wake is long overdue.
+func (f *fiefAttention) UnwokenAgents(ctx context.Context) ([]attentionapp.UnwokenAgent, error) {
+	found, err := f.wakes.Unwoken(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the agents that weren't woken: %w", err)
+	}
+	out := make([]attentionapp.UnwokenAgent, 0, len(found))
+	for _, u := range found {
+		out = append(out, attentionapp.UnwokenAgent{Fief: string(u.Fief), Planned: u.Planned, Since: u.Since})
+	}
+	return out, nil
+}
+
 // UnstoppedAgents returns the agents told to stop longer ago than a stop may take.
 func (f *fiefAttention) UnstoppedAgents(ctx context.Context) ([]attentionapp.UnstoppedAgent, error) {
 	found, err := f.wakes.Unstopped(ctx)
@@ -224,7 +257,11 @@ func (f *fiefAttention) UnstoppedAgents(ctx context.Context) ([]attentionapp.Uns
 	out := make([]attentionapp.UnstoppedAgent, 0, len(found))
 	for i := range found {
 		u := &found[i]
-		out = append(out, attentionapp.UnstoppedAgent{Fief: string(u.Fief), Agent: string(u.Agent), Since: u.Since, Why: string(u.For)})
+		why := string(u.For.Block)
+		if why == "" {
+			why = string(u.For.Failure)
+		}
+		out = append(out, attentionapp.UnstoppedAgent{Fief: string(u.Fief), Agent: string(u.Agent), Since: u.Since, Why: why})
 	}
 	return out, nil
 }
@@ -263,7 +300,7 @@ func (f *fiefAttention) EventsSetAside(ctx context.Context) ([]attentionapp.Even
 	return out, nil
 }
 
-// accounts returns the accounts that agents trade on, or only those that have to be
+// accounts returns the accounts that agents trade or traded on, or only those that have to be
 // compared with the broker now.
 func (f *fiefAttention) accounts(ctx context.Context, compared bool) ([]ledger.AccountID, error) {
 	used, err := f.fiefs.AccountsInUse(ctx)

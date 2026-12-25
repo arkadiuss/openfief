@@ -314420,3 +314420,547 @@ symbols:
         target: TEST-orchestration-decide
       - type: implements
         target: REQ-orchestration-asleep
+  - id: SYM-tradeatt-internal-attention-app-tradingdays-outsidetrade-when
+    title: OutsideTrade.when
+    status: active
+    sourceFile: internal/attention/app/tradingdays.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:16:14.712Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-tradingdays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-tradingdays-unbookedreport-when
+    title: UnbookedReport.when
+    status: active
+    sourceFile: internal/attention/app/tradingdays.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:16:22.711Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-tradingdays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-tradingdays-dated
+    title: dated
+    status: active
+    sourceFile: internal/attention/app/tradingdays.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:16:30.390Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-tradingdays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-tradingdays-therest
+    title: theRest
+    status: active
+    sourceFile: internal/attention/app/tradingdays.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:16:37.900Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-tradingdays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-tradingdays-fewofaday
+    title: fewOfADay
+    status: active
+    sourceFile: internal/attention/app/tradingdays.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:16:45.075Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-tradingdays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-tradingdays-itself
+    title: itself
+    status: active
+    sourceFile: internal/attention/app/tradingdays.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:16:53.149Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-tradingdays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-tradingdays-therest-subject
+    title: theRest.subject
+    status: active
+    sourceFile: internal/attention/app/tradingdays.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:17:03.780Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-tradingdays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-tradingdays-saymoredirect
+    title: sayMoreDirect
+    status: active
+    sourceFile: internal/attention/app/tradingdays.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:17:12.831Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-tradingdays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-tradingdays-saymorereports
+    title: sayMoreReports
+    status: active
+    sourceFile: internal/attention/app/tradingdays.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:17:21.539Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-tradingdays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-unwokenagent
+    title: UnwokenAgent
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:17:38.922Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-attention-app-trading-unvaluedfief
+    title: UnvaluedFief
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:17:47.513Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-sayunwoken
+    title: sayUnwoken
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:17:58.772Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-attention-app-trading-sayunvalued
+    title: sayUnvalued
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:18:11.292Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unwokenagents
+    title: fiefAttention.UnwokenAgents
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:18:24.161Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unvaluedfiefs
+    title: fiefAttention.UnvaluedFiefs
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:18:36.415Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-fiefs-app-needsowner-unvaluedfief
+    title: UnvaluedFief
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:19:23.737Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-unvaluedfiefs
+    title: Store.UnvaluedFiefs
+    status: active
+    sourceFile: internal/fiefs/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:19:33.341Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-tradeatt-internal-orchestration-app-needsowner-unwoken
+    title: Unwoken
+    status: active
+    sourceFile: internal/orchestration/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:19:45.020Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-unwoken
+    title: Wakes.Unwoken
+    status: active
+    sourceFile: internal/orchestration/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:19:55.868Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-asleep
+    title: Wakes.asleep
+    status: active
+    sourceFile: internal/orchestration/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:20:07.288Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-waits
+    title: Wakes.waits
+    status: active
+    sourceFile: internal/orchestration/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:20:17.874Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-app-wakes-wakes-planned
+    title: Wakes.planned
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:20:28.275Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-app-wakes-wakes-next
+    title: Wakes.next
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:20:38.355Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-app-wakes-wakes-keepplanned
+    title: Wakes.keepPlanned
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:20:48.467Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-app-wakes-wakes-keepreached
+    title: Wakes.keepReached
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:20:59.206Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-wake-reached
+    title: Reached
+    status: active
+    sourceFile: internal/orchestration/wake.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:21:11.380Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-wake-limits-late
+    title: Limits.Late
+    status: active
+    sourceFile: internal/orchestration/wake.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:21:23.277Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-postgres-store-store-plan
+    title: Store.Plan
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:21:35.924Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-internal-orchestration-postgres-store-store-reached
+    title: Store.Reached
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:21:50.793Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-attention-unwoken
+      - type: implements
+        target: REQ-attention-agent-wakes
+  - id: SYM-tradeatt-cmd-core-fiefattention-test-notroubles-unwoken
+    title: noTroubles.Unwoken
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:22:00.830Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unwokenagents
+    title: fakeTrading.UnwokenAgents
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:22:11.359Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unvaluedfiefs
+    title: fakeTrading.UnvaluedFiefs
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:22:25.745Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-tradeatt-cmd-core-fiefattention-stays-test-testanoutageistoldofoncewhicheversidefails
+    title: TestAnOutageIsToldOfOnceWhicheverSideFails
+    status: active
+    sourceFile: cmd/core/fiefattention_stays_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:22:35.433Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention-stays
+  - id: SYM-tradeatt-cmd-core-fiefattention-stays-test-testreportswithoutareferencearetoldofapart
+    title: TestReportsWithoutAReferenceAreToldOfApart
+    status: active
+    sourceFile: cmd/core/fiefattention_stays_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:22:43.615Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention-stays
+  - id: SYM-tradeatt-cmd-core-fiefattention-stays-test-testwhatdiffersoutlivesitsfief
+    title: TestWhatDiffersOutlivesItsFief
+    status: active
+    sourceFile: cmd/core/fiefattention_stays_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:22:50.149Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention-stays
+  - id: SYM-tradeatt-cmd-core-fiefattention-stays-test-testowneristoldofafiefwithnovalue
+    title: TestOwnerIsToldOfAFiefWithNoValue
+    status: active
+    sourceFile: cmd/core/fiefattention_stays_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:22:56.605Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention-stays
+  - id: SYM-tradeatt-cmd-core-wakeattention-unwoken-test-testowneristoldofanagentthatisneverwoken
+    title: TestOwnerIsToldOfAnAgentThatIsNeverWoken
+    status: active
+    sourceFile: cmd/core/wakeattention_unwoken_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:23:03.074Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-attention-unwoken
+  - id: SYM-tradeatt-cmd-core-wakeattention-unwoken-test-wokenagain
+    title: wokenAgain
+    status: active
+    sourceFile: cmd/core/wakeattention_unwoken_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:23:09.829Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-attention-unwoken
+  - id: SYM-tradeatt-cmd-core-wakeattention-unwoken-test-testowneristoldofafiefnobodylooksat
+    title: TestOwnerIsToldOfAFiefNobodyLooksAt
+    status: active
+    sourceFile: cmd/core/wakeattention_unwoken_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:23:16.330Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-attention-unwoken
+  - id: SYM-tradeatt-cmd-core-wakeattention-unwoken-test-testnobodyistoldofanagentthatshouldsleep
+    title: TestNobodyIsToldOfAnAgentThatShouldSleep
+    status: active
+    sourceFile: cmd/core/wakeattention_unwoken_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:23:22.713Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-attention-unwoken
+  - id: SYM-tradeatt-internal-attention-app-tradingdays-test-testafloodisfewitems
+    title: TestAFloodIsFewItems
+    status: active
+    sourceFile: internal/attention/app/tradingdays_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-260, D-272 and D-281 in section 4 of docs/DESIGN.md, with the coordinator session's findings of the second review of agent trading's attention items, 2026-12-25
+      recorded_at: 2026-12-25T03:23:29.677Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-tradingdays

@@ -34,6 +34,8 @@ type Trading interface {
 	BrokerDifferences(ctx context.Context) ([]BrokerDifference, error)
 	// StandingKills returns the kills the owner hasn't cleared, one for each scope.
 	StandingKills(ctx context.Context) ([]StandingKill, error)
+	// UnvaluedFiefs returns the fiefs whose value around a flow of cash isn't known (D-272).
+	UnvaluedFiefs(ctx context.Context) ([]UnvaluedFief, error)
 }
 
 // TradingAgents reads what is wrong with the agents' wakes (D-260).
@@ -45,6 +47,8 @@ type TradingAgents interface {
 	EventsSetAside(ctx context.Context) ([]EventsSetAside, error)
 	// FailingAgents returns the agents that failed too many times in a row.
 	FailingAgents(ctx context.Context) ([]FailingAgent, error)
+	// UnwokenAgents returns the active fiefs whose planned wake is long overdue.
+	UnwokenAgents(ctx context.Context) ([]UnwokenAgent, error)
 }
 
 // TradingReports reads what the broker reported that is no fief's. All of it stays.
@@ -105,13 +109,10 @@ type UnbookedReport struct {
 }
 
 // LateComparison is an account that wasn't compared lately. Last is when the last
-// completed comparison began, zero for never; NoBroker and NoBooks say which of the two
-// sides the latest try couldn't read.
+// completed comparison began, zero for never.
 type LateComparison struct {
-	Account  ledger.AccountID
-	Last     time.Time
-	NoBroker bool
-	NoBooks  bool
+	Account ledger.AccountID
+	Last    time.Time
 }
 
 // BrokerDifference is what differs between the broker and OpenFief's books in an account:
@@ -155,13 +156,28 @@ type FailingAgent struct {
 	Since time.Time
 }
 
+// UnwokenAgent is an agent that should have woken at Planned and wasn't reached, or, when
+// Planned is zero, whose wakes couldn't be planned since Since.
+type UnwokenAgent struct {
+	Fief           string
+	Planned, Since time.Time
+}
+
+// UnvaluedFief is a fief whose value isn't known around a flow of cash at Since, the first
+// of them.
+type UnvaluedFief struct {
+	Account ledger.AccountID
+	Fief    string
+	Since   time.Time
+}
+
 // TradingChecks are the checks of what agent trading needs the owner for: that nothing
 // of it stops, or trades past the agents, without the owner being told.
 func TradingChecks(t Trading) []Check {
 	return []Check{
-		tradingCheck(attention.KindDirectTrade, t.DirectTrades, sayDirect),
+		tradingCheck(attention.KindDirectTrade, fewOfADay(t.DirectTrades, sayDirect, sayMoreDirect), itself),
 		tradingCheck(attention.KindOutsideFiefFill, t.OutsideFiefFills, sayOutside),
-		tradingCheck(attention.KindBrokerReportUnbooked, t.UnbookedReports, sayReport),
+		tradingCheck(attention.KindBrokerReportUnbooked, fewOfADay(t.UnbookedReports, sayReport, sayMoreReports), itself),
 		tradingCheck(attention.KindFiefSuspended, t.SuspendedFiefs, saySuspended),
 		tradingCheck(attention.KindOrderUnaccounted, t.UnaccountedOrders, sayUnaccounted),
 		tradingCheck(attention.KindFillKept, t.KeptFills, sayKept),
@@ -171,6 +187,8 @@ func TradingChecks(t Trading) []Check {
 		tradingCheck(attention.KindAgentNotStopped, t.UnstoppedAgents, sayUnstopped),
 		tradingCheck(attention.KindAgentEventsSetAside, t.EventsSetAside, saySetAside),
 		tradingCheck(attention.KindAgentFailing, t.FailingAgents, sayFailing),
+		tradingCheck(attention.KindAgentNotWoken, t.UnwokenAgents, sayUnwoken),
+		tradingCheck(attention.KindFiefUnvalued, t.UnvaluedFiefs, sayUnvalued),
 	}
 }
 
@@ -334,19 +352,13 @@ func sayKept(f *KeptFill) saying {
 }
 
 func sayLate(c *LateComparison) saying {
+	// It doesn't say which side failed last: when both do in turn, that would open the item again.
 	since := "has never compared this account with the broker"
 	if !c.Last.IsZero() {
 		since = "last compared this account with the broker " + atText(c.Last)
 	}
-	why := "Check that OpenFief is running and the trading connection is up."
-	switch {
-	case c.NoBroker:
-		why = "The broker's figures can't be read: check that the trading connection is up and signed in."
-	case c.NoBooks:
-		why = "OpenFief can't read its own books: check the database's health."
-	}
 	return saying{string(c.Account), "OpenFief " + since + ". Until it can, no agent's order is sent from it, and a trade somebody else makes there may go unseen." +
-		" Orders already at the broker stay there. " + why}
+		" Orders already at the broker stay there. Check that the trading connection is up and signed in, and the database's health."}
 }
 
 func sayDifference(d *BrokerDifference) saying {
@@ -426,6 +438,12 @@ func sayUnstopped(u *UnstoppedAgent) saying {
 		why = " because permissions aren't enforced as agents need them"
 	case "kill":
 		why = " because it was killed"
+	case "fief_over":
+		why = " because its fief is revoked or closed"
+	case "core_lost", "core_stopped":
+		why = " because the OpenFief process it worked for ended"
+	case "agent", "not_started":
+		why = " because it failed"
 	}
 	return saying{hashedIfLong(u.Fief), fmt.Sprintf("The agent of fief %q was told to stop at %s%s, and still runs. OpenFief refuses every call it makes, so it can't trade, and tries to stop it again every minute. "+
 		"Check the cluster it runs in and end it there. Until then no agent is woken for this fief.",
@@ -434,7 +452,7 @@ func sayUnstopped(u *UnstoppedAgent) saying {
 
 func sayFailing(f *FailingAgent) saying {
 	return saying{hashedIfLong(f.Fief), fmt.Sprintf("The agent of fief %q has failed each time it was woken since %s. The fief keeps what it holds, and its orders stay as they are, "+
-		"but nobody looks after it. The agent is woken again as planned, and this closes once it works. Find out why it fails, or revoke the fief.",
+		"but nobody looks after it. While the fief is active and no kill stands over it, the agent is woken again as planned, and this closes once it works. Find out why it fails, or revoke the fief.",
 		cut(f.Fief, maxNameInText), atText(f.Since))}
 }
 
@@ -446,4 +464,22 @@ func saySetAside(e *EventsSetAside) saying {
 	return saying{hashedIfLong(e.Fief), fmt.Sprintf("The agent of fief %q isn't told any more of %s %s: several of its wakes failed with it. "+
 		"The books have all of it, but the agent may decide without knowing. Find out why its wakes failed, and revoke the fief if you don't trust it to go on. Then resolve this.",
 		cut(e.Fief, maxNameInText), what, atText(e.Latest))}
+}
+
+// sayUnwoken doesn't know what kept the agent asleep, so it names what may have.
+func sayUnwoken(u *UnwokenAgent) saying {
+	what := "should have woken at " + atText(u.Planned) + ", and hasn't been reached since"
+	if u.Planned.IsZero() {
+		what = "hasn't been woken or had its next wake planned since " + atText(u.Since)
+	}
+	return saying{hashedIfLong(u.Fief), fmt.Sprintf("The agent of fief %q %s. The fief keeps what it holds, and its orders stay as they are, "+
+		"but nobody looks after it. Check that OpenFief's workers run, that it can start agents, and that it can read the trading calendar and its switches. This closes once the agent has woken.",
+		cut(u.Fief, maxNameInText), what)}
+}
+
+func sayUnvalued(f *UnvaluedFief) saying {
+	return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("Cash left fief %q at %s, and OpenFief doesn't know what the fief was worth then. "+
+		"So its highest value isn't known either: its drawdown limit can't be measured, and nothing suspends it for falling too far. "+
+		"Check that prices arrive for everything it holds, and suspend it yourself if you don't want to wait. This closes once its value is known.",
+		cut(f.Fief, maxNameInText), atText(f.Since))}
 }

@@ -39,6 +39,8 @@ func (noTroubles) SetAside(context.Context) ([]orchestrationapp.SetAside, error)
 
 func (noTroubles) Failing(context.Context) ([]orchestrationapp.Failing, error) { return nil, nil }
 
+func (noTroubles) Unwoken(context.Context) ([]orchestrationapp.Unwoken, error) { return nil, nil }
+
 // notices is attention over what is stored of agent trading.
 type notices struct{ items *attentionapp.Items }
 
@@ -202,7 +204,7 @@ func TestOwnerIsToldThatNothingIsCompared(t *testing.T) {
 	f.wantOpen(t)
 	f.tryOnce(t, f.params.Stale)
 	items := f.wantOpen(t, "broker-comparison-late account-1")
-	says(t, items, "broker-comparison-late account-1", "The broker's figures can't be read")
+	says(t, items, "broker-comparison-late account-1", "Check that the trading connection is up")
 	f.tryOnce(t, f.params.Stale)
 	f.wantOpen(t, "broker-comparison-late account-1")
 	if n := len(f.sweep(t)["broker-comparison-late account-1"].Changes); n != 1 {

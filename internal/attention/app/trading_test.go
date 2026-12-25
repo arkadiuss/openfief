@@ -25,7 +25,17 @@ type fakeTrading struct {
 	unstopped       []app.UnstoppedAgent
 	aside           []app.EventsSetAside
 	failing         []app.FailingAgent
+	unwoken         []app.UnwokenAgent
+	unvalued        []app.UnvaluedFief
 	err             error
+}
+
+func (f *fakeTrading) UnwokenAgents(context.Context) ([]app.UnwokenAgent, error) {
+	return f.unwoken, f.err
+}
+
+func (f *fakeTrading) UnvaluedFiefs(context.Context) ([]app.UnvaluedFief, error) {
+	return f.unvalued, f.err
 }
 
 func (f *fakeTrading) DirectTrades(context.Context) ([]app.OutsideTrade, error) {
@@ -109,13 +119,15 @@ func everything(name string) *fakeTrading {
 		reports: []app.UnbookedReport{{Account: "a", Name: name, Reports: 1, First: at}, {Account: "a", Name: name + "1", Reports: 12, First: at}},
 		orders:  []app.UnaccountedOrder{{Account: "a", Order: name, Fief: name}, {Account: "a", Order: name + "1", Fief: name, MissingFills: true}},
 		kept:    []app.KeptFill{{Account: "a", Fill: name}, {Account: "a", Fill: name + "1", Damaged: true}},
-		late:    []app.LateComparison{{Account: "a"}, {Account: "b", Last: at, NoBroker: true}, {Account: "c", Last: at, NoBooks: true}},
+		late:    []app.LateComparison{{Account: "a"}, {Account: "b", Last: at}},
 		kills:   []app.StandingKill{{Since: at, Finished: true}, {Agent: name, Since: at}, {Sleeve: name, Since: at, Finished: true}},
 	}
-	for _, why := range []string{"", "agents_off", "no_permissions", "kill", "unheard_of"} {
+	for _, why := range []string{"", "agents_off", "no_permissions", "kill", "fief_over", "core_lost", "agent", "unheard_of"} {
 		f.unstopped = append(f.unstopped, app.UnstoppedAgent{Fief: name + why, Agent: name, Since: at, Why: why})
 	}
 	f.failing = []app.FailingAgent{{Fief: name, Since: at}}
+	f.unwoken = []app.UnwokenAgent{{Fief: name, Planned: at}, {Fief: name + "1", Since: at}}
+	f.unvalued = []app.UnvaluedFief{{Account: "a", Fief: name, Since: at}}
 	f.aside = []app.EventsSetAside{{Fief: name, Events: 1, Latest: at}, {Fief: name + "1", Events: 1200, Latest: at}}
 	for _, why := range []string{"kill", "lease_breach", "drawdown_limit", "reconciliation_mismatch", "unheard_of"} {
 		f.suspended = append(f.suspended, app.SuspendedFief{Account: "a", Fief: name + why, Why: why, Reapproved: at})
@@ -142,7 +154,7 @@ func TestTradingItemsFit(t *testing.T) {
 	for _, name := range []string{"fief-of-tech", longest()} {
 		f := everything(name)
 		items := told(t, f)
-		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing)
+		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued)
 		if len(items) != want {
 			t.Errorf("%d items, want %d", len(items), want)
 		}

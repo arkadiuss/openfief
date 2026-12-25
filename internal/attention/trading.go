@@ -12,7 +12,8 @@ import (
 const (
 	// KindDirectTrade is a trade or an open order on an account kept for agents
 	// that OpenFief didn't send: the owner's or an intruder's (D-281). It stands
-	// for good. Subject: the account and the broker's order.
+	// for good. Subject: the account and the broker's order, or the day for those over
+	// what one day has items for.
 	KindDirectTrade = "direct-trade"
 	// KindOutsideFiefFill is an order that filled after its fief was closed or
 	// handed over, so the fill is the account's, outside any fief (D-247). It
@@ -54,6 +55,14 @@ const (
 	// KindAgentFailing is an agent that failed in its last wakes, three in a row unless
 	// the install says otherwise. It clears once a wake is done. Subject: the fief.
 	KindAgentFailing = "agent-wakes-failing"
+	// KindAgentNotWoken is an active fief whose planned wake is long overdue: no agent of
+	// it was reached, whatever kept it. It clears once one is, or agents are switched
+	// off. Subject: the fief.
+	KindAgentNotWoken = "agent-not-woken"
+	// KindFiefUnvalued is a fief whose value around a flow of cash isn't known, so its
+	// peak isn't and its drawdown limit can't be measured (D-272). It clears once the
+	// flow has its value. Subject: the account and the fief.
+	KindFiefUnvalued = "fief-value-unknown"
 )
 
 // TradingKinds returns every kind of what agent trading needs the owner for.
@@ -62,6 +71,7 @@ func TradingKinds() []Kind {
 		KindDirectTrade, KindOutsideFiefFill, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
 		KindBrokerReportUnbooked, KindComparisonLate, KindBrokerDifference, KindKillStands,
 		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
+		KindAgentNotWoken, KindFiefUnvalued,
 	}
 }
 
@@ -75,7 +85,7 @@ func tradingEvent(k Kind) bool {
 // a kill, for what an agent's wakes need, whose subject is the fief, and for any other
 // kind.
 func tradingAccount(k Kind, subject string) string {
-	noAccount := []Kind{KindKillStands, KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing}
+	noAccount := []Kind{KindKillStands, KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing, KindAgentNotWoken}
 	if slices.Contains(noAccount, k) || !slices.Contains(TradingKinds(), k) {
 		return ""
 	}

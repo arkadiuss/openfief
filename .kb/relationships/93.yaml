@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f8afe78c758
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-unwokenagent
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:17:43.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7266bfd6ab47
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unwokenagent
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:17:44.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85a0e8121a98

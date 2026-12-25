@@ -1497,3 +1497,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da28f9a3843d
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-unbookedreport-when
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:16:27.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1af8ef995d8e
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-unbookedreport-when
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:16:27.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bbde2a802b4
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-sayunvalued
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:18:18.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83edeb89fdb5
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayunvalued
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:18:18.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eed17eaf00b3

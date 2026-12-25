@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ff3192cd03c
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unwokenagents
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:18:30.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52b908430495
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unwokenagents
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:18:31.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26945affb901

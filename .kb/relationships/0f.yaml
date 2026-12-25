@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-156463688861
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-postgres-store-store-plan
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:21:44.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc2630b7c97c
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-postgres-store-store-plan
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:21:44.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-106c351b4d25

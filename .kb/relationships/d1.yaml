@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba32063aabe7
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-notroubles-unwoken
+    to: TEST-core-fief-attention
+    created_at: 2026-12-25T03:22:05.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fccb1d8e34fe

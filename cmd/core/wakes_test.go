@@ -44,6 +44,8 @@ func wakeLimits() orchestration.Limits {
 type wakeSources struct {
 	fiefs   *fiefsapp.Fiefs
 	horizon thesis.Horizon
+	// activeSince is when the fiefs last became active.
+	activeSince time.Time
 	// off, noSpiceDB and down are the switches: down has them unknown.
 	off, noSpiceDB, down bool
 	// noCalendar has the calendar unknown, and closed are the days the market is.
@@ -87,7 +89,7 @@ func (s *wakeSources) View(ctx context.Context, id fiefs.ID) (orchestrationapp.F
 	if err != nil {
 		return orchestrationapp.FiefView{}, err //nolint:wrapcheck // the test reads the fiefs' own error
 	}
-	return orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State, Horizon: s.horizon}, nil
+	return orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State, ActiveSince: s.activeSince, Horizon: s.horizon}, nil
 }
 
 func (s *wakeSources) Followable(context.Context) ([]fiefs.ID, error) {
@@ -154,7 +156,7 @@ func newWakesFixture(t *testing.T) *wakesFixture {
 	f := newLedgerFixture(t)
 	noErr(t, "migrating", errors.Join(orchestrationpg.Migrate(t.Context(), f.pool), orchestrationpg.Migrate(t.Context(), f.pool)))
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
-	w := &wakesFixture{ledgerFixture: f, sources: &wakeSources{fiefs: f.fiefs, horizon: thesis.HorizonShortTerm}, runner: &runnertest.Runner{}}
+	w := &wakesFixture{ledgerFixture: f, sources: &wakeSources{fiefs: f.fiefs, horizon: thesis.HorizonShortTerm, activeSince: f.at}, runner: &runnertest.Runner{}}
 	w.wakes = w.service(t, jobs.Queued{Client: f.outbox.insert, Tx: func(ctx context.Context) (pgx.Tx, bool) {
 		tx, ok := txOf(ctx)
 		return tx.Tx, ok

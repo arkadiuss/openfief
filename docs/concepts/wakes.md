@@ -70,6 +70,8 @@ stateDiagram-v2
 - The events of a wake that didn't end as done are held for the next one, so an agent may be told of an event twice. A failed wake isn't tried again. An event that three wakes failed or timed out with is set aside: it stays stored, and no wake takes it any more, since it may be what breaks the agent. The owner's feedback never is: it goes with every wake until one is done.
 - A new schedule wakes nobody for a time that has passed. A wake that was due under the last one and still waits is kept, so the change fails with `ErrNoCalendar` while the trading calendar can't be read.
 
+**What was planned.** Each look stores when the fief's next scheduled wake is due. That time stands until an agent was reached or the wake was skipped for something known, a kill or a switch that is off, so a wake that nothing deals with shows, whatever the reason is: no worker, a switch or a calendar that can't be read, or no agent that starts.
+
 **Several replicas and crashes.** Every decision on a fief is made holding its row, and a unique index allows one open wake per fief. Only the caller that moves a wake from recorded to running runs it. Each open wake has a time by which it should have gone on. After it, any replica asks again for a wake that never started. One that was running is taken for crashed: the runner first makes sure that nothing of it runs any more (`Runner.Stop`), and only then is it ended and the fief free. While that fails, the fief gets no second wake.
 
 **What the runner promises.** All of this rests on the port's contract, which `app.Runner` spells out and `runnertest` can break point by point: a stopped wake never starts, `Stop` stops the wake it is given and no other of the fief, `Run` returns when its context ends, and the core's grace period is longer than the time to stop an agent and store the end.
@@ -114,7 +116,7 @@ Whether a fief that becomes active wakes at once is open. Until the author decid
 ## Not built yet
 
 - What really wakes an agent: the pods, the API an agent calls, and its model access and spend.
-- The [attention items](attention.md#agent-trading) in the running core. Their checks exist for an agent that keeps failing, one that still runs five minutes after it was told to stop (`Wakes.Unstopped`), and events that were set aside (`Wakes.SetAside`).
+- The [attention items](attention.md#agent-trading) in the running core. Their checks exist for an agent that no wake reaches (`Wakes.Unwoken`), one that keeps failing, one that still runs five minutes after it was told to stop (`Wakes.Unstopped`), and events that were set aside (`Wakes.SetAside`).
 - What serves an agent's calls, and so passes them through `Wakes.Call`. Only the gateway's own check of intents exists.
 - An owner's action that brings an event back that was set aside. It is built with the page that shows such events.
 - The sources of the events. The gateway, the kills, the approvals and the rules don't send any yet, so a kill is only seen by the next look, and there are no price triggers, reader or feedback.

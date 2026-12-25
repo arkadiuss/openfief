@@ -35,12 +35,16 @@ func (s *Store) FailingFiefs(ctx context.Context, inARow int) ([]app.Failing, er
 // UnstoppedWakes reads the running wakes whose stop was first asked for by then.
 func (s *Store) UnstoppedWakes(ctx context.Context, before time.Time) ([]app.Unstopped, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT fief_id, agent_id, stop_since, stop_block FROM orchestration.wake
+		SELECT fief_id, agent_id, stop_since, stop_state, stop_failure, stop_block FROM orchestration.wake
 		WHERE ended_at IS NULL AND stop_since <= $1 ORDER BY fief_id`, before)
 	if err != nil {
 		return nil, fmt.Errorf("listing the agents that weren't stopped: %w", err)
 	}
-	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[app.Unstopped])
+	out, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (app.Unstopped, error) {
+		var u app.Unstopped
+		scanErr := row.Scan(&u.Fief, &u.Agent, &u.Since, &u.For.State, &u.For.Failure, &u.For.Block)
+		return u, scanErr //nolint:wrapcheck // wrapped below
+	})
 	if err != nil {
 		return nil, fmt.Errorf("listing the agents that weren't stopped: %w", err)
 	}

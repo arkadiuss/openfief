@@ -41,12 +41,8 @@ func (s *Wakes) Plan(ctx context.Context, fief fiefs.ID) (Plan, error) {
 	if p.Schedule, err = s.scheduleOf(&f, view, now); err != nil {
 		return Plan{}, fmt.Errorf("planning a fief's wakes: %w", err)
 	}
-	cal, err := s.Calendar.Sessions(ctx, fief, now, now.Add(lookAhead))
-	if err != nil {
-		return Plan{}, fmt.Errorf("planning a fief's wakes: %w: %w", ErrNoCalendar, err)
-	}
-	if p.Next, err = p.Schedule.Next(now, cal); err != nil {
-		return Plan{}, fmt.Errorf("planning a fief's wakes: %w", err)
+	if p.Next, err = s.next(ctx, fief, p.Schedule, now); err != nil {
+		return Plan{}, err
 	}
 	return p, nil
 }

@@ -44,13 +44,34 @@ func (s *Store) SuspendedFiefs(ctx context.Context) ([]app.SuspendedFief, error)
 func (s *Store) AccountsInUse(ctx context.Context) ([]app.AccountInUse, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT account_id, bool_or(state = 'active' AND mode IN ('approve_each', 'autotrade'))
-		FROM fiefs.fief WHERE account_id <> '' AND `+leaseIsOut+` GROUP BY account_id ORDER BY account_id`)
+		FROM fiefs.fief WHERE account_id <> '' GROUP BY account_id ORDER BY account_id`)
 	if err != nil {
 		return nil, fmt.Errorf("listing the fiefs' accounts: %w", err)
 	}
 	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[app.AccountInUse])
 	if err != nil {
 		return nil, fmt.Errorf("listing the fiefs' accounts: %w", err)
+	}
+	return out, nil
+}
+
+// UnvaluedFiefs reads the fiefs with a flow that UnvaluedFlows returns.
+func (s *Store) UnvaluedFiefs(ctx context.Context, before time.Time) ([]app.UnvaluedFief, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT f.account_id, f.fief_id, min(c.at) FROM fiefs.cash_flow c JOIN fiefs.fief f USING (fief_id)
+		WHERE c.moves_value AND c.at <= $1 AND f.state IN ('active', 'suspended')
+			AND NOT EXISTS (SELECT FROM fiefs.flow_value v WHERE v.flow_id = c.flow_id)
+		GROUP BY f.account_id, f.fief_id ORDER BY f.fief_id`, before)
+	if err != nil {
+		return nil, fmt.Errorf("listing the fiefs with no value: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (app.UnvaluedFief, error) {
+		f, scanErr := pgx.RowToStructByPos[app.UnvaluedFief](row)
+		f.Since = f.Since.UTC()
+		return f, scanErr
+	})
+	if err != nil {
+		return nil, fmt.Errorf("listing the fiefs with no value: %w", err)
 	}
 	return out, nil
 }

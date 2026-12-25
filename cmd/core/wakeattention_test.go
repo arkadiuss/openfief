@@ -21,7 +21,7 @@ func newToldWakes(t *testing.T) (*wakesFixture, notices) {
 	t.Helper()
 	f := newWakesFixture(t)
 	return f, noticesOf(t, f.ledgerFixture, func() []ledger.AccountID { return nil }, f.wakes, func() time.Time { return f.at },
-		attentiondomain.KindAgentNotStopped, attentiondomain.KindAgentEventsSetAside, attentiondomain.KindAgentFailing)
+		attentiondomain.KindAgentNotStopped, attentiondomain.KindAgentEventsSetAside, attentiondomain.KindAgentFailing, attentiondomain.KindAgentNotWoken)
 }
 
 // TestOwnerIsToldOfAnAgentThatIsNotStopped switches agents off while one runs that can't be

@@ -1553,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fad4494f864c
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-unvaluedfief
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:17:54.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e157f4016288
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unvaluedfief
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:17:54.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ad1e1592ba5

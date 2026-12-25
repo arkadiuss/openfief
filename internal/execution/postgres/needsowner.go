@@ -105,11 +105,12 @@ func (s *Store) HeldFills(ctx context.Context) ([]app.HeldFill, error) {
 		GROUP BY h.account_id, h.execution_id ORDER BY h.account_id, h.execution_id`, pgx.RowToStructByPos[app.HeldFill])
 }
 
-// LostReports reads the events that can't be read by the order they named, and each kept
+// LostReports reads the events that can't be read by the order they named, or each by itself
+// when it named none, and each kept
 // fill of an unknown intent that names no order of ours and isn't booked since.
 func (s *Store) LostReports(ctx context.Context) ([]app.LostReport, error) {
 	return listed(ctx, s, "the reports that can't be booked", `
-		SELECT account_id, 'event ' || client_ref, count(*), min(received_at) FROM execution.unreadable_event GROUP BY 1, 2
+		SELECT account_id, 'event ' || COALESCE(NULLIF(client_ref, ''), event_hash), count(*), min(received_at) FROM execution.unreadable_event GROUP BY 1, 2
 		UNION ALL
 		SELECT u.account_id, 'fill ' || u.execution_id, count(*), min(u.kept_at) FROM execution.unbooked_fill u
 		WHERE u.why = 'unknown_intent'

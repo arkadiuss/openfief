@@ -121,13 +121,19 @@ func (s *Wakes) Consider(ctx context.Context, fief fiefs.ID) error {
 		return fmt.Errorf("considering a fief: %w", err)
 	}
 	situation := orchestration.Situation{Authority: authority, Cap: capOf(&seen)}
-	var scheduleErr error
+	var (
+		scheduleErr error
+		planned     time.Time
+	)
 	if authority.Readiness() == orchestration.BlockNone && !seen.Began.IsZero() {
 		// Events still wake the agent while the calendar or the prices can't be read.
 		scheduleErr = s.scheduled(ctx, &seen, view, now, &situation)
+		var planErr error
+		planned, planErr = s.planned(ctx, &seen, view, now, situation.Due)
+		scheduleErr = errors.Join(scheduleErr, planErr)
 	}
 	err = s.inTx(ctx, "considering a fief", func(ctx context.Context) error {
-		return s.decide(ctx, &look{seen: &seen, before: before, agent: view.Agent, situation: &situation, now: now})
+		return s.decide(ctx, &look{seen: &seen, before: before, agent: view.Agent, situation: &situation, planned: planned, now: now})
 	})
 	return errors.Join(err, scheduleErr)
 }
@@ -227,7 +233,9 @@ type look struct {
 	before    []StoredEvent
 	agent     fiefsapp.AgentID
 	situation *orchestration.Situation
-	now       time.Time
+	// planned is what is planned next, zero while that isn't known.
+	planned time.Time
+	now     time.Time
 }
 
 // decide decides on the situation, completed with what the store holds of the fief,
@@ -251,7 +259,7 @@ func (s *Wakes) decide(ctx context.Context, l *look) error {
 	if err != nil {
 		return err //nolint:wrapcheck // as above
 	}
-	if err := s.keepDue(ctx, &held, l.situation, d, l.now); err != nil {
+	if err := s.keepDue(ctx, &held, l, d); err != nil {
 		return err
 	}
 	if d.Stop != orchestration.BlockNone && open.State == orchestration.WakeRunning {
@@ -321,17 +329,32 @@ func takenBy(events []StoredEvent) ([]EventID, []EventID) { //nolint:gocritic //
 
 // keepDue stores until when the fief's scheduled wakes are dealt with: from now on for one
 // whose agent can be woken for the first time.
-func (s *Wakes) keepDue(ctx context.Context, held *Followed, situation *orchestration.Situation, d orchestration.Decision, now time.Time) error {
-	if situation.Authority.Readiness() == orchestration.BlockNone && held.Began.IsZero() {
-		return s.Store.Begin(ctx, held.Fief, now) //nolint:wrapcheck // inTx says what was being done
+func (s *Wakes) keepDue(ctx context.Context, held *Followed, l *look, d orchestration.Decision) error {
+	blocked := l.situation.Authority.Readiness() != orchestration.BlockNone
+	if !blocked && held.Began.IsZero() {
+		return s.Store.Begin(ctx, held.Fief, l.now) //nolint:wrapcheck // inTx says what was being done
 	}
-	switch {
-	case d.PassDue:
-		return s.Store.PassDue(ctx, held.Fief, now) //nolint:wrapcheck // as above
-	case d.PassLate:
-		return s.Store.PassDue(ctx, held.Fief, now.Add(-s.Limits.Prices)) //nolint:wrapcheck // as above
+	if err := s.keepPlanned(ctx, held, l); err != nil {
+		return err
 	}
-	return nil
+	through := l.now
+	if d.PassLate {
+		through = l.now.Add(-s.Limits.Prices)
+	} else if !d.PassDue {
+		return nil
+	}
+	if err := s.Store.PassDue(ctx, held.Fief, through); err != nil || !blocked {
+		return err //nolint:wrapcheck // as above
+	}
+	return s.Store.Reached(ctx, held.Fief, through) //nolint:wrapcheck // as above
+}
+
+// keepPlanned stores what is planned next, unless that changed since the look read it.
+func (s *Wakes) keepPlanned(ctx context.Context, held *Followed, l *look) error {
+	if l.planned.IsZero() || l.planned.Equal(held.Planned) || !held.Planned.Equal(l.seen.Planned) {
+		return nil
+	}
+	return s.Store.Plan(ctx, held.Fief, l.planned) //nolint:wrapcheck // the caller's inTx says what was being done
 }
 
 // complete adds what the store holds of the fief to the situation, and returns the
@@ -508,8 +531,19 @@ func (s *Wakes) end(ctx context.Context, w *Wake, how End) error {
 		if err := s.audit(ctx, w, how, now); err != nil {
 			return err
 		}
+		if err := s.keepReached(ctx, w, how); err != nil {
+			return err
+		}
 		return s.Queue.Consider(ctx, w.Fief)
 	})
+}
+
+// keepReached stores that what was planned until the wake is done with, if the wake was.
+func (s *Wakes) keepReached(ctx context.Context, w *Wake, how End) error {
+	if !orchestration.Reached(how.State, how.Failure, how.Block) {
+		return nil
+	}
+	return s.Store.Reached(ctx, w.Fief, w.Recorded) //nolint:wrapcheck // the caller's inTx says what was being done
 }
 
 // reread returns the wake as it is stored now, or err.
@@ -581,6 +615,35 @@ func (s *Wakes) due(ctx context.Context, f *Followed, view FiefView, now time.Ti
 	}
 	if !found {
 		return f.Owed, nil
+	}
+	return at, nil
+}
+
+// planned returns when the fief's next scheduled wake is due, or the one that is due now, but
+// for the one planned before that no agent was reached for yet: that one stands.
+func (s *Wakes) planned(ctx context.Context, f *Followed, view FiefView, now, due time.Time) (time.Time, error) {
+	switch {
+	case !f.Planned.IsZero() && !f.Planned.After(now):
+		return f.Planned, nil
+	case !due.IsZero():
+		return due, nil
+	}
+	schedule, err := s.scheduleOf(f, view, now)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("planning a fief's next wake: %w", err)
+	}
+	return s.next(ctx, f.Fief, schedule, now)
+}
+
+// next returns when the schedule next has a wake due after now.
+func (s *Wakes) next(ctx context.Context, fief fiefs.ID, schedule orchestration.Schedule, now time.Time) (time.Time, error) {
+	cal, err := s.Calendar.Sessions(ctx, fief, now, now.Add(lookAhead))
+	if err != nil {
+		return time.Time{}, fmt.Errorf("planning a fief's next wake: %w: %w", ErrNoCalendar, err)
+	}
+	at, err := schedule.Next(now, cal)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("planning a fief's next wake: %w", err)
 	}
 	return at, nil
 }

@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da687165a9be
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unwokenagents
+    to: TEST-attention-app-trading
+    created_at: 2026-12-25T03:22:19.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-806ec2340d1b

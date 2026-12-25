@@ -1392,3 +1392,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e966e0cc1bc
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-itself
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:16:58.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-038620b6754a
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-itself
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:16:58.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae3a79170a12
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-wakeattention-unwoken-test-wokenagain
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:23:13.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-094be569db70

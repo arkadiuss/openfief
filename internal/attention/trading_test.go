@@ -13,7 +13,7 @@ import (
 func TestTradingKinds(t *testing.T) {
 	t.Parallel()
 	byHand := map[attention.Kind]bool{attention.KindDirectTrade: true, attention.KindOutsideFiefFill: true, attention.KindBrokerReportUnbooked: true, attention.KindAgentEventsSetAside: true}
-	noAccount := []attention.Kind{attention.KindKillStands, attention.KindAgentNotStopped, attention.KindAgentEventsSetAside, attention.KindAgentFailing}
+	noAccount := []attention.Kind{attention.KindKillStands, attention.KindAgentNotStopped, attention.KindAgentEventsSetAside, attention.KindAgentFailing, attention.KindAgentNotWoken}
 	seen := map[attention.Kind]bool{}
 	for _, k := range attention.TradingKinds() {
 		if seen[k] {
@@ -35,7 +35,7 @@ func TestTradingKinds(t *testing.T) {
 			t.Errorf("%s is tied to account %q, and part of it to %q, want %q", k, whole.Account, part.Account, want)
 		}
 	}
-	if len(seen) != 12 {
-		t.Errorf("%d kinds are listed, want 12", len(seen))
+	if len(seen) != 14 {
+		t.Errorf("%d kinds are listed, want 14", len(seen))
 	}
 }
