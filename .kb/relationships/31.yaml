@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-561d41b940c2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-wordy
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:24:28.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8c667737b92

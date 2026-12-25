@@ -251,7 +251,7 @@ func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 	f.replica = f.newReplica(t)
 	f.ledgerFixture.ledger = f.replica.ledger
 	f.trading(t, "fief-1")
-	f.routed(t, "fief-1", "in time", execution.SideBuy, 1)
+	f.routed(t, "fief-1", "in-time", execution.SideBuy, 1)
 	for _, id := range []execution.IntentID{"late-1", "late-2"} {
 		f.routedUntil(t, id, time.Minute)
 	}
@@ -262,7 +262,7 @@ func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 	}
 	f.want(t, "late-1", "released cancelled 0")
 	f.want(t, "late-2", "released cancelled 0")
-	f.want(t, "in time", "routed")
+	f.want(t, "in-time", "routed")
 	f.wantBroker(t, 0, 0)
 }
 

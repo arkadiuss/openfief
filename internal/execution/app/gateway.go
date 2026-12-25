@@ -116,7 +116,7 @@ type GatewayDeps struct {
 func NewGateway(d *GatewayDeps, params GatewayParams) *Gateway {
 	fitting, conflicts := params.Fit()
 	return &Gateway{
-		ledger: d.Ledger, fiefs: d.Fiefs, intents: d.Intents, store: d.Store, broker: d.Broker, accounts: d.Accounts, besides: d.Books,
+		ledger: d.Ledger, fiefs: d.Fiefs, intents: d.Intents, store: d.Store, broker: shortIDs{d.Broker}, accounts: d.Accounts, besides: d.Books,
 		outbox: d.Outbox, params: fitting, conflicts: conflicts, now: d.Now, stops: map[fiefsapp.Scope]time.Time{}, wishes: map[ending]bool{},
 	}
 }

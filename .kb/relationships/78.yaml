@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8c21bce910c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-long
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:24:45.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef8538f09baa
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-wordy-openorders
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:25:26.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c85be0771bbd

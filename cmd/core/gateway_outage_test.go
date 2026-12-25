@@ -433,7 +433,6 @@ func TestFillThatCannotBeBookedIsKept(t *testing.T) {
 		"no time":               {executionapp.WhyNoTime, func(e *executionapp.BrokerEvent) { e.Fill.At = time.Time{} }},
 		"no units":              {"", func(e *executionapp.BrokerEvent) { e.Fill.Quantity = quantity(0) }},
 		"no currency":           {"", func(e *executionapp.BrokerEvent) { e.Fill.Price, e.Fill.Fee = kernel.Money{}, kernel.Money{} }},
-		"a very long ID":        {"", func(e *executionapp.BrokerEvent) { e.Fill.ID = fiefs.FillID(unpackable(9000)) }},
 		"an ID that is no text": {"", func(e *executionapp.BrokerEvent) { e.Fill.ID = "a\xffb\x00c" }},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -734,12 +733,14 @@ func TestTakenReferenceReleasesItsIntent(t *testing.T) {
 	}
 }
 
-// TestErrorsQuoteWhatTheAgentWrote has an intent's ID hold a line of its own.
+// TestErrorsQuoteWhatTheAgentWrote has an intent's ID hold a line of its own, stored before such
+// an ID was refused.
 func TestErrorsQuoteWhatTheAgentWrote(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
 	f.trading(t, "fief-1")
-	id := f.routed(t, "fief-1", "buy\nlevel=info msg=fine", execution.SideBuy, 1)
+	const id execution.IntentID = "buy\nlevel=info msg=fine"
+	f.rename(t, f.routed(t, "fief-1", "buy-1", execution.SideBuy, 1), id)
 	f.gatewayStore.fail("Begin")
 	placing := f.gateway.PlaceOrders(t.Context())
 	stopping := f.gateway.Cancel(t.Context(), "fief-1", id, execution.EventExpire)

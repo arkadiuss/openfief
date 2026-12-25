@@ -91,9 +91,13 @@ func (l *BudgetLedger) Submit(ctx context.Context, s *Submission) (execution.Int
 	return out, nil
 }
 
-// check refuses an intent whose numbers are too long, or whose fee is none in the
+// check refuses an intent whose ID or symbol no agent may choose
+// (execution.Request.CheckSent), whose numbers are too long, or whose fee is none in the
 // currency of its limit price.
 func (s *Submission) check() error {
+	if err := s.Request.CheckSent(); err != nil {
+		return err //nolint:wrapcheck // the caller says what failed
+	}
 	for _, d := range []kernel.Decimal{s.Request.Quantity.Decimal(), s.Request.Limit.Amount(), s.MaxFee.Amount()} {
 		if len(d.String()) > maxDigits {
 			return fmt.Errorf("%w: a number of more than %d digits", execution.ErrInvalidIntent, maxDigits)

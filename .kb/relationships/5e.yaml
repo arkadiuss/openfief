@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5c7ff07c5dd
+  - type: covered_by
+    from: SYM-gateway-execution-app-brokerids-shortids-openorders
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:27:14.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e52730c9ca
+  - type: implements
+    from: SYM-gateway-execution-app-brokerids-shortids-openorders
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:27:15.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-445e8895aa2f

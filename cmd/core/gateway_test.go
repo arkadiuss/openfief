@@ -223,6 +223,8 @@ type gatewayFixture struct {
 	// brokers has conn for account-1, and another for each account a test adds
 	// (secondAccount), whose fiefs accounts names.
 	brokers brokertest.Connections
+	// through is the connection a new replica uses in place of brokers, if any.
+	through executionapp.Broker
 	params  executionapp.GatewayParams
 }
 
@@ -265,8 +267,12 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	fresh := executionapp.NewFreshness(accounts, store, f.params, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
 	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.outbox), f.outbox)
+	var broker executionapp.Broker = f.brokers
+	if f.through != nil {
+		broker = f.through
+	}
 	g := executionapp.NewGateway(&executionapp.GatewayDeps{
-		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: accounts, Books: f.sources,
+		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: broker, Accounts: accounts, Books: f.sources,
 		Outbox: f.outbox, Now: now,
 	}, f.params)
 	return replica{gateway: g, ledger: l, fiefStore: fiefStore, gatewayStore: store}

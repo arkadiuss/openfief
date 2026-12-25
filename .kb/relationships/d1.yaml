@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba32063aabe7
+  - type: covered_by
+    from: SYM-gateway-execution-intent-request-checksent
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T13:23:23.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dff35418733
+  - type: implements
+    from: SYM-gateway-execution-intent-request-checksent
+    to: REQ-execution-agent-intent-plain-text
+    created_at: 2026-12-25T13:23:23.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5457b320dc94

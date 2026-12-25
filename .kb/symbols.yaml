@@ -255719,6 +255719,8 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-agent-intent-text
+      - type: covered_by
         target: TEST-execution-intent
       - type: covered_by
         target: TEST-execution-mode
@@ -255728,6 +255730,8 @@ symbols:
         target: REQ-decision-d239-4-only-active-accepts-intents
       - type: implements
         target: REQ-decision-d249-7-draft-only-submits-no-intent
+      - type: implements
+        target: REQ-execution-agent-intent-plain-text
       - type: implements
         target: REQ-execution-lifecycle
       - type: implements
@@ -265014,7 +265018,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-agent-intent-text
+      - type: covered_by
         target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-agent-intent-plain-text
       - type: implements
         target: REQ-execution-ledger-fails-closed
   - id: SYM-m1-execution-app-submit-judge
@@ -275826,9 +275834,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-long-ids
+      - type: covered_by
         target: TEST-core-gateway-settings
       - type: covered_by
         target: TEST-core-order-gateway
+      - type: implements
+        target: REQ-execution-broker-ids-bounded
       - type: implements
         target: REQ-execution-order-placed-once
       - type: implements
@@ -312302,3 +312314,238 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-gateway-shortages
+  - id: SYM-gateway-execution-intent-request-checksent
+    title: Request.CheckSent
+    status: active
+    sourceFile: internal/execution/intent.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:23:15.370Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-intent-text
+      - type: implements
+        target: REQ-execution-agent-intent-plain-text
+  - id: SYM-gateway-cmd-core-budgetledger-intentid-test-testagentcantwritetotheownerinanintent
+    title: TestAgentCantWriteToTheOwnerInAnIntent
+    status: active
+    sourceFile: cmd/core/budgetledger_intentid_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:23:30.301Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-intent-text
+  - id: SYM-gateway-cmd-core-budgetledger-intentid-test-ledgerfixture-wantoddtext
+    title: ledgerFixture.wantOddText
+    status: active
+    sourceFile: cmd/core/budgetledger_intentid_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:23:47.663Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-intent-text
+  - id: SYM-gateway-cmd-core-budgetledger-intentid-test-ledgerfixture-rename
+    title: ledgerFixture.rename
+    status: active
+    sourceFile: cmd/core/budgetledger_intentid_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:24:04.773Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-intent-text
+  - id: SYM-gateway-cmd-core-gateway-longids-test-wordy
+    title: wordy
+    status: active
+    sourceFile: cmd/core/gateway_longids_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:24:20.377Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-long-ids
+  - id: SYM-gateway-cmd-core-gateway-longids-test-long
+    title: long
+    status: active
+    sourceFile: cmd/core/gateway_longids_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:24:36.075Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-long-ids
+  - id: SYM-gateway-cmd-core-gateway-longids-test-wordy-place
+    title: wordy.Place
+    status: active
+    sourceFile: cmd/core/gateway_longids_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:24:52.029Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-long-ids
+  - id: SYM-gateway-cmd-core-gateway-longids-test-wordy-orders
+    title: wordy.Orders
+    status: active
+    sourceFile: cmd/core/gateway_longids_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:25:09.891Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-long-ids
+  - id: SYM-gateway-cmd-core-gateway-longids-test-wordy-openorders
+    title: wordy.OpenOrders
+    status: active
+    sourceFile: cmd/core/gateway_longids_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:25:21.319Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-long-ids
+  - id: SYM-gateway-cmd-core-gateway-longids-test-longorders
+    title: longOrders
+    status: active
+    sourceFile: cmd/core/gateway_longids_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:25:31.547Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-long-ids
+  - id: SYM-gateway-cmd-core-gateway-longids-test-wordy-events
+    title: wordy.Events
+    status: active
+    sourceFile: cmd/core/gateway_longids_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:25:42.620Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-long-ids
+  - id: SYM-gateway-cmd-core-gateway-longids-test-testlongidsofabrokerstayapart
+    title: TestLongIDsOfABrokerStayApart
+    status: active
+    sourceFile: cmd/core/gateway_longids_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:25:53.930Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-long-ids
+  - id: SYM-gateway-execution-app-brokerids-shortids
+    title: shortIDs
+    status: active
+    sourceFile: internal/execution/app/brokerids.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:26:04.836Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-long-ids
+      - type: implements
+        target: REQ-execution-broker-ids-bounded
+  - id: SYM-gateway-execution-app-brokerids-shortid
+    title: shortID
+    status: active
+    sourceFile: internal/execution/app/brokerids.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:26:18.831Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-long-ids
+      - type: implements
+        target: REQ-execution-broker-ids-bounded
+  - id: SYM-gateway-execution-app-brokerids-shortids-place
+    title: shortIDs.Place
+    status: active
+    sourceFile: internal/execution/app/brokerids.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:26:34.872Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-long-ids
+      - type: implements
+        target: REQ-execution-broker-ids-bounded
+  - id: SYM-gateway-execution-app-brokerids-shortids-orders
+    title: shortIDs.Orders
+    status: active
+    sourceFile: internal/execution/app/brokerids.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:26:48.239Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-long-ids
+      - type: implements
+        target: REQ-execution-broker-ids-bounded
+  - id: SYM-gateway-execution-app-brokerids-shortids-openorders
+    title: shortIDs.OpenOrders
+    status: active
+    sourceFile: internal/execution/app/brokerids.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:27:06.183Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-long-ids
+      - type: implements
+        target: REQ-execution-broker-ids-bounded
+  - id: SYM-gateway-execution-app-brokerids-shortorders
+    title: shortOrders
+    status: active
+    sourceFile: internal/execution/app/brokerids.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:27:20.540Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-long-ids
+      - type: implements
+        target: REQ-execution-broker-ids-bounded
+  - id: SYM-gateway-execution-app-brokerids-shortids-events
+    title: shortIDs.Events
+    status: active
+    sourceFile: internal/execution/app/brokerids.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T13:27:31.476Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-long-ids
+      - type: implements
+        target: REQ-execution-broker-ids-bounded

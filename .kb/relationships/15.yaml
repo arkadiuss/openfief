@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db26dda8de63
+  - type: covered_by
+    from: SYM-m1-execution-intent-submit
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T13:28:03.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e292ed36724
+  - type: implements
+    from: SYM-m1-execution-intent-submit
+    to: REQ-execution-agent-intent-plain-text
+    created_at: 2026-12-25T13:28:03.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d68881bfc554

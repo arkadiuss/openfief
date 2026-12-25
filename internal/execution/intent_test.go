@@ -905,6 +905,8 @@ func TestSubmitRefusesInvalidRequests(t *testing.T) {
 		change func(*execution.Request)
 	}{
 		{"no ID", func(r *execution.Request) { r.ID = "" }},
+		{"no plain ID", func(r *execution.Request) { r.ID = "buy 1" }},
+		{"no plain symbol", func(r *execution.Request) { r.Instrument.Symbol = "A\nB" }},
 		{"no fief", func(r *execution.Request) { r.Fief = "" }},
 		{"no instrument", func(r *execution.Request) { r.Instrument = ledger.Instrument{} }},
 		{"no side", func(r *execution.Request) { r.Side = "" }},

@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3dcdc87ea9de
+  - type: covered_by
+    from: SYM-gateway-execution-app-brokerids-shortorders
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:27:26.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e51c0a3bbee
+  - type: implements
+    from: SYM-gateway-execution-app-brokerids-shortorders
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:27:26.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fa933beba53

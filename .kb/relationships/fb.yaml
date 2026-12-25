@@ -1539,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9df30602c1e9
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-intentid-test-ledgerfixture-wantoddtext
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T13:23:56.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-411737303f1f

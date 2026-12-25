@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -17,6 +18,10 @@ var (
 	// with a side that is neither buy nor sell, or with a quantity or limit
 	// price that is not positive.
 	ErrInvalidIntent = errors.New("invalid intent")
+	// ErrIntentText reports an intent of an agent's whose ID or symbol is no short plain
+	// text (Request.CheckSent).
+	ErrIntentText = errors.New("an intent's ID is 1 to 128 letters, digits, '.', '_' and '-', and starts with a letter or a digit, " +
+		"and its symbol is 1 to 64 plain characters")
 	// ErrDecisionMismatch reports a decision that does not fit the event: a
 	// reservation without an allow naming it, or a rejection without a deny.
 	ErrDecisionMismatch = errors.New("the policy decision does not allow this")
@@ -70,6 +75,23 @@ type Request struct {
 	Quantity      kernel.Quantity
 	Limit         kernel.Money
 	ThesisVersion int
+}
+
+// maxSymbol is how many bytes the symbol of an agent's intent may have.
+const maxSymbol = 64
+
+// CheckSent fails with ErrIntentText, and ErrInvalidIntent, unless the texts an agent chose
+// are short and plain: the ID is one of a record (kernel.IsRecordID), and the symbol has at
+// most maxSymbol printable ASCII characters, with no space at either end. The owner reads
+// them on pages, in the audit log and in what they sign, so an agent can write them no
+// message there, and make nothing too long. An intent stored with others before stays as it is.
+func (r *Request) CheckSent() error {
+	s := r.Instrument.Symbol
+	odd := s == "" || len(s) > maxSymbol || strings.TrimSpace(s) != s || strings.ContainsFunc(s, func(c rune) bool { return c < ' ' || c > '~' })
+	if odd || !kernel.IsRecordID(string(r.ID)) {
+		return fmt.Errorf("%w: %w", ErrInvalidIntent, ErrIntentText)
+	}
+	return nil
 }
 
 // Origin says who an intent comes from.
@@ -146,6 +168,9 @@ type ApprovalResult struct {
 // submits no intent (D-249): its agent writes up what it would do, outside
 // this machine, and Submit fails with fiefs.ErrDraftOnly.
 func Submit(r *Request, f *fiefs.Fief) (Intent, error) {
+	if err := r.CheckSent(); err != nil {
+		return Intent{}, err
+	}
 	i, err := newIntent(r, OriginAgent)
 	if err != nil {
 		return Intent{}, err
