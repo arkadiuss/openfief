@@ -65,6 +65,9 @@ const (
 	RefAgent RefKind = "agent"
 	// RefIntent is an intent, by its ID, and the order it became.
 	RefIntent RefKind = "intent"
+	// RefOrder is an order whose intent isn't known, by OpenFief's own reference of it at the
+	// broker, which is made of hashes.
+	RefOrder RefKind = "order"
 	// RefFill is a fill, by its execution ID at the broker.
 	RefFill RefKind = "fill"
 	// RefKill is a kill, by its number.
@@ -98,7 +101,7 @@ func tradingActionKinds() map[AuditAction][]RefKind {
 	return map[AuditAction][]RefKind{
 		ActionIntentSubmitted:   decided,
 		ActionIntentChanged:     decided,
-		ActionOrderChanged:      of(RefIntent, RefChange, RefCause, RefApproval),
+		ActionOrderChanged:      of(RefIntent, RefAccount, RefOrder, RefChange, RefCause, RefApproval),
 		ActionFillBooked:        of(RefIntent, RefFill),
 		ActionFillKept:          of(RefIntent, RefFill, RefCause),
 		ActionDirectTradeBooked: {RefAccount, RefFill, RefCause},
@@ -195,6 +198,9 @@ func validateTradingEntry(e *AuditEntry) error {
 			return fmt.Errorf("%w: a %s entry names its %s", ErrInvalidAuditEntry, e.Action, need)
 		}
 	}
+	if e.Action == ActionOrderChanged && count[RefIntent] == 0 && (count[RefAccount] == 0 || count[RefOrder] == 0) {
+		return fmt.Errorf("%w: a %s entry names its intent, or the order and its account", ErrInvalidAuditEntry, e.Action)
+	}
 	return validateTradingOutcome(e, count[RefRule] > 0)
 }
 
@@ -222,7 +228,7 @@ func (r Ref) validateTradingRef() error {
 // shape.
 func validTradingRef(r Ref) bool {
 	switch r.Kind { //nolint:exhaustive // the kinds of the trading entries; any other has no such ID
-	case RefFief, RefAgent, RefIntent, RefFill, RefPolicyVersion:
+	case RefFief, RefAgent, RefIntent, RefOrder, RefFill, RefPolicyVersion:
 		return isPlainRecordID(r.ID)
 	case RefKill:
 		return isPositiveDecimal(r.ID, maxReconciliationDigits)

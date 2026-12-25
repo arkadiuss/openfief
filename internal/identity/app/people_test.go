@@ -58,7 +58,7 @@ func (f *grantFixture) trail(skip int) []string {
 				identity.RefInstrument, identity.RefSleeveKind, identity.RefAttentionItem, identity.RefBondLot, identity.RefPlugin,
 				identity.RefPluginGeneration, identity.RefSetting, identity.RefImportBatch, identity.RefSyncCount, identity.RefMCPTool,
 				identity.RefThesis, identity.RefThesisVersion, identity.RefApproval,
-				identity.RefFief, identity.RefAgent, identity.RefIntent, identity.RefFill, identity.RefKill, identity.RefPolicyVersion,
+				identity.RefFief, identity.RefAgent, identity.RefIntent, identity.RefOrder, identity.RefFill, identity.RefKill, identity.RefPolicyVersion,
 				identity.RefRule, identity.RefReconciliation, identity.RefChange, identity.RefCause:
 				words = append(words, string(ref.Kind)+":"+ref.ID)
 			}

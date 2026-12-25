@@ -113,6 +113,23 @@ func TestOwnerCancelsASaleOnlyTheBrokerLists(t *testing.T) {
 	f.wantSaleEnded(t, f.saleID(t), 0, "released cancelled 0")
 }
 
+// TestCancelOfASaleNobodyStoredNamesTheOrder has the owner cancel a sale that only the broker
+// knows of, as after a restore of an older database: the entry names the order by its
+// reference, and its account.
+func TestCancelOfASaleNobodyStoredNamesTheOrder(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	lost := execution.NewSaleRef("agent-9", "sleeve-9", "fief-9", "sale-9")
+	s := &executionapp.OpenSale{OpenOrder: executionapp.OpenOrder{Account: gatewayAccount}, Ref: lost}
+	noErr(t, "cancelling the sale", f.gateway.CancelSale(t.Context(), s, ownerSessionID))
+	got := one[string](t, f.ledgerFixture, `
+		SELECT string_agg(r->>'kind' || '=' || (r->>'id'), ' ' ORDER BY r->>'kind')
+		FROM river.river_job, jsonb_array_elements(args->'refs') r WHERE args->>'action' = 'order_changed'`)
+	if want := "account=" + string(gatewayAccount) + " cause=cancel change=cancel_requested order=" + string(lost); got != want {
+		t.Errorf("the entry names %q, want %q", got, want)
+	}
+}
+
 // TestOwnerCancelsNoAgentsOrderAsASale refuses an agent's order named as a sale, by its
 // intent and by its reference, and leaves it open.
 func TestOwnerCancelsNoAgentsOrderAsASale(t *testing.T) {

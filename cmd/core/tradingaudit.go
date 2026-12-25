@@ -200,7 +200,8 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 	number(identity.RefKill, int64(e.Kill))
 	named(identity.RefSleeve, string(e.Scope.Sleeve))
 	named(identity.RefIntent, e.Intent)
-	if tradingNamesAccount(did.action) {
+	named(identity.RefOrder, e.Order)
+	if tradingNamesAccount(did.action) || e.Order != "" {
 		named(identity.RefAccount, string(e.Account))
 	}
 	named(identity.RefFill, string(e.Fill))
@@ -216,7 +217,8 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 }
 
 // tradingNamesAccount says whether the entries of action name an account: those of what the
-// broker reported of no order the core knows. The account of any other is its fief's.
+// broker reported of no order the core knows. The account of any other is its fief's, but for
+// an order that is named itself, whose fief isn't known.
 func tradingNamesAccount(action identity.AuditAction) bool {
 	return action == identity.ActionDirectTradeBooked || action == identity.ActionBrokerReportKept
 }

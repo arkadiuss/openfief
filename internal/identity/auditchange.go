@@ -352,7 +352,7 @@ func (r Ref) validateChangeRef() error {
 		ok = validThesisRef(r)
 	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefAccount, RefSleeve,
 		RefHousehold, RefModelRole, RefModel, RefModelCall, RefModelError, RefMaintainerRun, RefModelSetting, RefMCPTool, RefApproval,
-		RefFief, RefAgent, RefIntent, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
+		RefFief, RefAgent, RefIntent, RefOrder, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
 	}
 	if !ok {
 		return fmt.Errorf("%w: a %s reference is the ID of its shape", ErrInvalidAuditEntry, r.Kind)
@@ -427,7 +427,7 @@ func ParseRefKind(s string) (RefKind, error) {
 		RefHousehold, RefModelRole, RefModel, RefModelCall, RefModelError, RefMaintainerRun, RefModelSetting, RefMCPTool,
 		RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
 		RefThesis, RefThesisVersion, RefApproval,
-		RefFief, RefAgent, RefIntent, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
+		RefFief, RefAgent, RefIntent, RefOrder, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
 		return k, nil
 	}
 	return "", fmt.Errorf("%w: unknown reference kind", ErrInvalidAuditEntry)

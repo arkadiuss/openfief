@@ -886,6 +886,8 @@ const (
 	AuditRefKind_AUDIT_REF_KIND_CHANGE AuditRefKind = 53
 	// Why: a word of a closed set, such as "kill".
 	AuditRefKind_AUDIT_REF_KIND_CAUSE AuditRefKind = 54
+	// An order whose intent isn't known, by OpenFief's reference of it at the broker.
+	AuditRefKind_AUDIT_REF_KIND_ORDER AuditRefKind = 55
 )
 
 // Enum value maps for AuditRefKind.
@@ -930,6 +932,7 @@ var (
 		52: "AUDIT_REF_KIND_RECONCILIATION",
 		53: "AUDIT_REF_KIND_CHANGE",
 		54: "AUDIT_REF_KIND_CAUSE",
+		55: "AUDIT_REF_KIND_ORDER",
 	}
 	AuditRefKind_value = map[string]int32{
 		"AUDIT_REF_KIND_UNSPECIFIED":       0,
@@ -971,6 +974,7 @@ var (
 		"AUDIT_REF_KIND_RECONCILIATION":    52,
 		"AUDIT_REF_KIND_CHANGE":            53,
 		"AUDIT_REF_KIND_CAUSE":             54,
+		"AUDIT_REF_KIND_ORDER":             55,
 	}
 )
 
@@ -7081,7 +7085,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +
 	"\x15AUDIT_OUTCOME_REFUSED\x10\x02\x12\x18\n" +
 	"\x14AUDIT_OUTCOME_FAILED\x10\x03\x12\x16\n" +
-	"\x12AUDIT_OUTCOME_SENT\x10\x04*\xa0\t\n" +
+	"\x12AUDIT_OUTCOME_SENT\x10\x04*\xba\t\n" +
 	"\fAuditRefKind\x12\x1e\n" +
 	"\x1aAUDIT_REF_KIND_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16AUDIT_REF_KIND_SESSION\x10\x01\x12\x1a\n" +
@@ -7122,7 +7126,8 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x13AUDIT_REF_KIND_RULE\x103\x12!\n" +
 	"\x1dAUDIT_REF_KIND_RECONCILIATION\x104\x12\x19\n" +
 	"\x15AUDIT_REF_KIND_CHANGE\x105\x12\x18\n" +
-	"\x14AUDIT_REF_KIND_CAUSE\x106*\x99\x01\n" +
+	"\x14AUDIT_REF_KIND_CAUSE\x106\x12\x18\n" +
+	"\x14AUDIT_REF_KIND_ORDER\x107*\x99\x01\n" +
 	"\x0fGrantHolderKind\x12!\n" +
 	"\x1dGRANT_HOLDER_KIND_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18GRANT_HOLDER_KIND_PERSON\x10\x01\x12\"\n" +

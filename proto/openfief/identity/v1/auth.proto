@@ -946,6 +946,8 @@ enum AuditRefKind {
   AUDIT_REF_KIND_CHANGE = 53;
   // Why: a word of a closed set, such as "kill".
   AUDIT_REF_KIND_CAUSE = 54;
+  // An order whose intent isn't known, by OpenFief's reference of it at the broker.
+  AUDIT_REF_KIND_ORDER = 55;
 }
 
 // AuditActor is who made the change.

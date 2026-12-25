@@ -357,7 +357,7 @@ func (r Ref) Validate() error {
 	case RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
 		RefThesis, RefThesisVersion:
 		return r.validateChangeRef()
-	case RefFief, RefAgent, RefIntent, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
+	case RefFief, RefAgent, RefIntent, RefOrder, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
 		return r.validateTradingRef()
 	default:
 		return fmt.Errorf("%w: unknown reference kind", ErrInvalidAuditEntry)
@@ -395,7 +395,7 @@ func (r Ref) validateGrantRef() error {
 	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefModelRole, RefModel, RefModelCall, RefModelError, RefMaintainerRun, RefModelSetting, RefMCPTool,
 		RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
 		RefThesis, RefThesisVersion, RefApproval,
-		RefFief, RefAgent, RefIntent, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
+		RefFief, RefAgent, RefIntent, RefOrder, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
 	}
 	if !ok {
 		return fmt.Errorf("%w: a %s reference is the ID of its shape", ErrInvalidAuditEntry, r.Kind)
@@ -425,7 +425,7 @@ func (r Ref) validateModel() error {
 	case RefSession, RefPasskey, RefEnrollmentCode, RefScriptToken, RefPerson, RefViewPlugin, RefAccount, RefSleeve, RefHousehold, RefMaintainerRun,
 		RefInstrument, RefSleeveKind, RefAttentionItem, RefBondLot, RefPlugin, RefPluginGeneration, RefSetting, RefImportBatch, RefSyncCount,
 		RefThesis, RefThesisVersion, RefApproval,
-		RefFief, RefAgent, RefIntent, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
+		RefFief, RefAgent, RefIntent, RefOrder, RefFill, RefKill, RefPolicyVersion, RefRule, RefReconciliation, RefChange, RefCause:
 	}
 	if !ok {
 		return fmt.Errorf("%w: a %s reference is a role, a provider/model, a call ID, an error class, a tool or a setting of its shape", ErrInvalidAuditEntry, r.Kind)

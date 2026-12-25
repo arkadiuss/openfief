@@ -380,8 +380,12 @@ type Event struct {
 	// Cause is why, in a word of the domain's, where Kind doesn't say it: what suspended
 	// the fief or what an order's cancel is asked for.
 	Cause string
-	// Account is the account of what the broker reported of no order of ours.
+	// Account is the account of what the broker reported of no order of ours, and of an
+	// order.
 	Account ledger.AccountID
+	// Order is our reference of the order at the broker, for the cancel of one whose intent
+	// isn't known.
+	Order string
 	// Reconciliation is the ID of the record that says what differed from the
 	// broker, if the change is one. The numbers are in the record alone.
 	Reconciliation string

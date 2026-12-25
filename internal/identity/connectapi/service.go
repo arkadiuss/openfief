@@ -476,6 +476,7 @@ func pbRefKinds() map[identity.RefKind]identityv1.AuditRefKind {
 		identity.RefReconciliation:   identityv1.AuditRefKind_AUDIT_REF_KIND_RECONCILIATION,
 		identity.RefChange:           identityv1.AuditRefKind_AUDIT_REF_KIND_CHANGE,
 		identity.RefCause:            identityv1.AuditRefKind_AUDIT_REF_KIND_CAUSE,
+		identity.RefOrder:            identityv1.AuditRefKind_AUDIT_REF_KIND_ORDER,
 	}
 }
 

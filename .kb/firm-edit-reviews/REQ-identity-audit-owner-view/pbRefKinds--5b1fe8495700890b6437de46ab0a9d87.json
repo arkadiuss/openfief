@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/connectapi/service.go",
   "symbol": "pbRefKinds",
   "verdict": "keeps",
-  "note": "Adds the ten new kinds of record, so that the log shows them. The author allowed checked reviews on 2026-12-24.",
+  "note": "Maps the new kind order, so the owner's audit page names it; filters and access are unchanged. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:30fa4044defc81449034bfbbfd0c5174601da18c85196f28e942a315aab40ab3",
-  "codeHash": "sha256:91af6bcd653fe97f031fbf5be21cab20014818b1f2063827d01c9ce94cd18d49",
+  "codeHash": "sha256:b1baebf1b14cfa72c08acd042d4413fc1dc52b4b650410f2e86b146de556bfe7",
   "startLine": 439,
-  "endLine": 480,
-  "recordedAt": "2026-12-25T01:03:03.244Z"
+  "endLine": 481,
+  "recordedAt": "2026-12-25T12:55:20.432Z"
 }

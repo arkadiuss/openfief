@@ -255,7 +255,8 @@ func TestAuditLogReadsTheAgentsTrading(t *testing.T) {
 		Outcome: identityv1.AuditOutcome_AUDIT_OUTCOME_OK,
 		Refs:    []*identityv1.AuditRef{ref(identityv1.AuditRefKind_AUDIT_REF_KIND_FILL, "exec-1"), ref(identityv1.AuditRefKind_AUDIT_REF_KIND_CAUSE, "no_time")},
 	}
-	if row := (&auditNames{}).row(kept); row.Who != "The broker" || row.What != "Fill kept aside" || row.Records != "Fill exec-1, because of no time" {
+	kept.Refs = append(kept.Refs, ref(identityv1.AuditRefKind_AUDIT_REF_KIND_ORDER, "of1s2ab"))
+	if row := (&auditNames{}).row(kept); row.Who != "The broker" || row.What != "Fill kept aside" || row.Records != "Fill exec-1, because of no time, Order of1s2ab" {
 		t.Errorf("the broker's fill reads %+v", row)
 	}
 }

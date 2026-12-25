@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/audit.go",
   "symbol": "Ref.validateGrantRef",
   "verdict": "keeps",
-  "note": "The new kinds are listed among those it refuses; nothing it accepts changed. The author allowed checked reviews on 2026-12-24.",
+  "note": "The new kind takes only a plain record ID, so it holds no amount, secret or text; all other kinds are unchanged. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:39c118a32c41e7232a23f8070b847ccf1c5cdfa4dbaa78796663a1efa79c133e",
-  "codeHash": "sha256:fe2ff17e746bd08836d8b1911dc168cce16503d364bac680f0bc708654cde6ae",
+  "codeHash": "sha256:955765cd8d4aabf2b9a2617270606e25f5db6a437d2d68388c35ad88e9fe8021",
   "startLine": 384,
   "endLine": 404,
-  "recordedAt": "2026-12-25T01:03:03.244Z"
+  "recordedAt": "2026-12-25T12:55:20.432Z"
 }

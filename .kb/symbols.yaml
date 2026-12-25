@@ -311051,6 +311051,8 @@ symbols:
       - type: covered_by
         target: TEST-core-trading-audit
       - type: implements
+        target: REQ-core-audit-cancel-names-the-order
+      - type: implements
         target: REQ-core-trading-audit-with-the-change
   - id: SYM-gateway-cmd-core-tradingaudit-auditedof
     title: auditedOf
@@ -311130,6 +311132,8 @@ symbols:
         target: TEST-core-trading-audit
       - type: covered_by
         target: TEST-core-trading-audit-rebuild
+      - type: implements
+        target: REQ-core-audit-cancel-names-the-order
       - type: implements
         target: REQ-core-trading-audit-rebuilds
   - id: SYM-gateway-cmd-core-tradingaudit-entrieswait
@@ -311572,6 +311576,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-trading-audit
+      - type: implements
+        target: REQ-core-audit-cancel-names-the-order
       - type: implements
         target: REQ-core-trading-audit-with-the-change
   - id: SYM-gateway-execution-app-asking-gateway-sending
@@ -312953,3 +312959,14 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-gateway-cancelsale-test-testcancelofasalenobodystorednamestheorder
+    title: TestCancelOfASaleNobodyStoredNamesTheOrder
+    status: active
+    sourceFile: cmd/core/gateway_cancelsale_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief of small corrections after a review of the order gateway, 2026-12-25
+      recorded_at: 2026-12-25T14:52:16.866Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-audit
