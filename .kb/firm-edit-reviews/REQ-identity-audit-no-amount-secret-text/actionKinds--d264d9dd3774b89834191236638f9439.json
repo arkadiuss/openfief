@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/audit.go",
   "symbol": "actionKinds",
   "verdict": "keeps",
-  "note": "What was added is a reference to a passkey by its ID, which is no amount, secret or text. Agent's review, not shown to the author.",
+  "note": "The new actions take only the kinds of reference an account's grant takes, which are IDs, and the agents' toggle adds two fixed words to the closed list of settings. No amount or free text can get in. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:39c118a32c41e7232a23f8070b847ccf1c5cdfa4dbaa78796663a1efa79c133e",
-  "codeHash": "sha256:60aef7ec45bdf4e35f5dc389449911a15513098515270c5f06c48833a4f5ab81",
+  "codeHash": "sha256:8fd8d6bff87f05fb3b9db35a363e1c10410c7ab9199d4144006424afbb5144e0",
   "startLine": 206,
-  "endLine": 235,
-  "recordedAt": "2026-12-24T02:43:05.363Z"
+  "endLine": 237,
+  "recordedAt": "2026-12-24T22:18:24.153Z"
 }

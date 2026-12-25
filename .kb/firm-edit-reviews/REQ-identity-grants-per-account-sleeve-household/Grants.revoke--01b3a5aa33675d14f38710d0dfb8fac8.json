@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-per-account-sleeve-household",
+  "sourceFile": "internal/identity/app/grants.go",
+  "symbol": "Grants.revoke",
+  "verdict": "keeps",
+  "note": "It still ends the grants the match selects, each of an account, a sleeve or the household, and now clears SpiceDB once more after the rows ended. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
+  "codeHash": "sha256:88dcedb3b9b1019df53cf625a6dfe976da308dc1a5b03d08d13a8b4944919297",
+  "startLine": 495,
+  "endLine": 516,
+  "recordedAt": "2026-12-25T00:40:28.490Z"
+}

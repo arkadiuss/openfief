@@ -1406,3 +1406,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93d7283adbd9
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-fiefword
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:34:19.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65e84aa8b7b3
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-fiefword
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:34:19.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9c655805dc1
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-fiefword
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:34:19.162Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48eba1420a91
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-test-testthefiefspageswithacorethatservesnone
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:41:45.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-006435b76a90
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefordersrequest-string
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:52:43.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54f541113316
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefordersrequest-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:52:43.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28852da1a4b9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefordersrequest-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:52:43.357Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a22a12fed640
+  - type: covered_by
+    from: SYM-rights-internal-identity-fief-fieflinks-agentmayact
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:53:55.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ea0823453a5
+  - type: implements
+    from: SYM-rights-internal-identity-fief-fieflinks-agentmayact
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:53:55.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3afa49f344b9
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-state-cancel
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:10:07.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8f72c1f15e6
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-state-cancel
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:10:07.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3ccbbe21f5e
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-state-cancel
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:10:07.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c616bdbadd16

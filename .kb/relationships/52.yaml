@@ -1477,6 +1477,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ce426da50814
   - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrantstore-thesisgrantstore
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:09:15.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c9cf8cab847
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrantstore-thesisgrantstore
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:09:16.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-797f3e5c9cdd
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:11:03.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bccec55e9482
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:11:03.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0698546baeec
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:11:03.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4d52b988595
+  - type: covered_by
     from: SYM-gateway-execution-account-leeway
     to: TEST-execution-compare-account
     created_at: 2026-12-24T12:57:23.206Z

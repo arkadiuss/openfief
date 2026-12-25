@@ -1196,6 +1196,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a88ff463d8e6
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-fiefs-test-fakefiefs-fiefsholding
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:08:28.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a431f26ac551
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-modechangeof
     to: TEST-core-fief-approvals-mapping
@@ -1238,3 +1245,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a28789863e9
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-test-testthehistoryswordsforachangeofstate
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:42:35.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1f033cfd8db
+  - type: implements
+    from: SYM-m1-views-ui-fiefwords-gainsword
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:46:03.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c8112f016c9
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-gainsword
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:46:03.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-404efe199531
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-gainsword
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:46:03.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13a8c71fe4b6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftransition-getsuspension
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:12:55.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69942c0549ff
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftransition-getsuspension
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:12:55.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95723879b999
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftransition-getsuspension
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:12:55.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1399876e56ee

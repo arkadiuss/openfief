@@ -1273,6 +1273,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-971d06c6fa23
+  - type: specified_by
+    from: REQ-views-fiefs-owner-only
+    to: SCEN-views-fiefs-owner-only
+    created_at: 2026-12-24T19:42:25.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-014a34446eea
+  - type: implements
+    from: SYM-m1-views-fief-fieffill
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:38:23.165Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9efc4b3cd5fb
+  - type: covered_by
+    from: SYM-m1-views-fief-fieffill
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:38:23.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68401ff363de
+  - type: covered_by
+    from: SYM-m1-views-fief-fieffill
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:38:23.254Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8b578ac56aa
+  - type: implements
+    from: SYM-m1-views-ui-fiefwords-breachwords
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:47:33.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e78abfe4d55d
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-breachwords
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:47:33.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79c6818d0a36
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-breachwords
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:47:33.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab85cc8e19e8
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore-savethesisgrant
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:25.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfe563ef1ac2
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradesuspendsthefiefsitleavesshort
     to: TEST-core-gateway-direct-trades
@@ -1301,3 +1357,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c68d83e9c5b
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-loader
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:12:52.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e3a15197e24

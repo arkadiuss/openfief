@@ -32,6 +32,10 @@ type TargetCover interface {
 type GrantPolicy struct {
 	grants GrantReader
 	cover  TargetCover
+	// fiefs and theses are what WithFiefs gave: the fiefs, and the grants of
+	// their theses.
+	fiefs  FiefReader
+	theses GrantReader
 }
 
 var (

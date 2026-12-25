@@ -35,11 +35,11 @@ func cardOfThesis(t *modelsv1.AskThesis) *thesisCard {
 		return nil
 	}
 	c := &thesisCard{
-		Statement: t.GetStatement(), HorizonKey: horizonKey(t.GetHorizon()), Horizon: "Long-term", Instruments: t.GetInstruments(),
+		Statement: t.GetStatement(), HorizonKey: horizonKey(t.GetHorizon()), Horizon: longTerm, Instruments: t.GetInstruments(),
 		Invalidation: t.GetInvalidation(), Sources: t.GetSources(),
 	}
 	if c.HorizonKey == horizonShortTerm {
-		c.Horizon, c.ShortTerm = "Short-term", true
+		c.Horizon, c.ShortTerm = shortTerm, true
 	}
 	return c
 }

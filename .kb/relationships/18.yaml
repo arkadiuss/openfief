@@ -1637,6 +1637,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0763d4ef1a59
+  - type: implements
+    from: SYM-m1-views-ui-fiefwords-termswords
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:47:28.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aff5e9ecd511
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-termswords
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:47:28.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-860ee3b9c8b3
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-termswords
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:47:28.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e55abee1caa3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-string
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:59:19.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13f57bab910b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:59:19.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70566835ffab
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:59:19.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bb095c3dd8a
   - type: covered_by
     from: SYM-approval-views-ui-approvalview-fieldsreadwhole
     to: TEST-ui-approvals

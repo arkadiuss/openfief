@@ -1175,6 +1175,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cadecdd70f5a
+  - type: covered_by
+    from: SYM-rights-internal-views-ui-afterlogin-returnpages
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:07:47.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b40fe309976
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-returnpages
+    to: REQ-ui-return-after-login
+    created_at: 2026-12-24T16:07:47.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0e3c0462ab8
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-testcontractagentactsonitsownfief
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T17:01:03.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9eba35a795b
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-tradeddirectly
     to: TEST-core-gateway-direct-trades
@@ -1196,13 +1217,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8f5633d767ef
-  - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-marketat
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:31:50.026Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-245a1b8edea9
   - type: covered_by
     from: SYM-m1-execution-latestprice-calendar
     to: TEST-execution-latest-price
@@ -1217,3 +1231,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b6e8222f596a
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fieflist
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:43:30.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a30cb2df658
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fieflist
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:43:30.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d26bb06d5d9a
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fieflist
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:43:30.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-449e20a91a5c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefordersresponse
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:53:34.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a707c7bca95c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefordersresponse
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:53:34.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b116fc11b33
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefordersresponse
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:53:34.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7170baa9ab1c
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-new
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:04:16.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01c4ad45ba9d
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-new
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:04:16.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97d46e1a0f89
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-new
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:04:16.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d12fd8cc170
+  - type: implements
+    from: SYM-m1-execution-brokertest-memory-memory
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:11:59.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5055fe22bf64
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-memory-memory
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:11:59.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad9465bc7384
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-decode
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:15:29.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c473a169941
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-decode
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:15:29.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03bc1939a7c3

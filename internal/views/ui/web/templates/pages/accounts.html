@@ -1,3 +1,4 @@
 {{define "content"}}
+{{if .Data.HasFiefs}}{{template "accounts-views" "accounts"}}{{end}}
 {{template "account-forms" .Data}}
 {{end}}

@@ -31,6 +31,10 @@ func shownText(text string) [][]textPart {
 	return out
 }
 
+// shownID splits an ID, or another text of one line, into parts that show all it
+// holds, as shownText does: a line break in it gets a sign too.
+func shownID(id string) []textPart { return shownLine([]rune(id)) }
+
 // maxMarks is how many combining marks in a row show by themselves, as many as the
 // core lets a content have. Those after them would pile up over the lines around.
 const maxMarks = 4

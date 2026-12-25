@@ -1357,6 +1357,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-68d4690f7aaf
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-checkdeniedandfilled
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:24:42.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d45503fff42
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-list
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:25:31.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9b2ba45c2ad
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-list
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:25:31.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb1848a9e6f8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-string
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:53:49.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-783aac809fe6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:53:49.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe5254d3a049
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:53:49.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f7dac242b60
   - type: covered_by
     from: SYM-approval-views-ui-fiefapprovals-fiefview
     to: TEST-ui-fief-approvals
@@ -1371,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e8ecdf5b062
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-write
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-24T23:44:04.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8e6016046a6
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-write
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-24T23:44:04.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c95fb8951573

@@ -1651,6 +1651,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddaa96918f7d
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-fiefpermission
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:11:02.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87f4350ecb6f
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-fiefpermission
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:11:02.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25752eec5a5a
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-reported
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:07:19.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa71544c845f
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-reported
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:07:19.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72c8f6c095e5
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-reported
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:07:19.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-670c55b6253f
   - type: executable_for
     from: SYM-gateway-execution-account-test-testfiefwithnothingintheaccountlacksnothing
     to: TEST-execution-compare-account

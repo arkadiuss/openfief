@@ -1561,6 +1561,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f93312d66ca5
   - type: covered_by
+    from: SYM-rights-internal-identity-fief-fiefsight
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:07:15.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-475dbd0b400f
+  - type: implements
+    from: SYM-rights-internal-identity-fief-fiefsight
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:07:15.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0d582dce2ae
+  - type: covered_by
     from: SYM-m1-execution-app-settling-budgetledger-settleatbooked
     to: TEST-core-gateway-settling
     created_at: 2026-12-24T13:44:18.699Z

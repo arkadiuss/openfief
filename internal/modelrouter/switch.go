@@ -22,11 +22,14 @@ const (
 	FeatureMaintainer Feature = "maintainer"
 	// FeatureMCP is the MCP server for external agents (D-213).
 	FeatureMCP Feature = "mcp"
+	// FeatureAgents is the agents that manage a fief (D-261). Off, no agent is
+	// woken, no fief is activated and no agent's key opens the model router.
+	FeatureAgents Feature = "agents"
 )
 
 // Features returns every feature, in the order Settings lists them.
 func Features() []Feature {
-	return []Feature{FeatureAsk, FeatureMaintainer, FeatureMCP}
+	return []Feature{FeatureAsk, FeatureMaintainer, FeatureMCP, FeatureAgents}
 }
 
 // ParseFeature parses a feature as its constant spells it.

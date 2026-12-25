@@ -1287,6 +1287,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46b87d1171ef
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-fiefvaluer
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:24:59.383Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d84feb5cf9aa
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-fiefvaluer
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:24:59.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6c56764a309
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-server-fieforders
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:44:30.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-472b1b4ae57f
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-server-fieforders
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:44:30.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e895d29aa317
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-server-fieforders
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:44:30.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33b4ae89f58a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-protomessage
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:09:38.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a349122fb2f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-protomessage
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:09:38.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0da404cd6d7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-protomessage
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:09:38.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afb7da5b85c1
   - type: covered_by
     from: SYM-approval-views-ui-approvalview-approvalview-readsafely
     to: TEST-ui-approvals

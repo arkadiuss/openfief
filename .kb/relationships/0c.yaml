@@ -1175,6 +1175,111 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e5fb29f9211e
+  - type: implements
+    from: SYM-m1-views-app-fiefview-fiefview-views-checkowner
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T20:31:26.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef0438932607
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views-checkowner
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:31:26.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-932d4f89b1fa
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views-checkowner
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:31:26.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cca1865f9c7
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-fakes-test-fakefiefs-hasfiefs
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:39:31.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60e0fe5dbaf7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse-protoreflect
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:19:27.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc7148c86d35
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:19:27.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6b23fb0f77c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:19:27.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd345e5775ad
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-fiefserviceclient
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:57:18.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ced772504830
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-fiefserviceclient
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:57:18.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-225dcad15c26
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-fiefserviceclient
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:57:18.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97340194d2e3
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-readfief
+    to: REQ-views-fief-damaged-hides-none
+    created_at: 2026-12-25T01:05:48.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1bf4bfa5013
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-readfief
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-25T01:05:48.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb1690a0f525
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-fiefpages-readfief
+    to: TEST-core-fief-pages
+    created_at: 2026-12-25T01:05:48.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2b46d8f83f2
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore-revokethesisgrants
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:31.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-453e27dcf2a5
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-rig
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T16:57:57.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89e2f90a18ed
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-testrulesarecheckedagainwhentaken
     to: TEST-core-fief-approvals

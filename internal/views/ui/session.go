@@ -32,6 +32,8 @@ const (
 	hxRequest  = "Hx-Request"
 	hxRedirect = "Hx-Redirect"
 	hxTrigger  = "Hx-Trigger"
+	// hxCurrentURL is the page the browser is on.
+	hxCurrentURL = "Hx-Current-Url"
 )
 
 // session is the owner's session as one request sees it: the token from
@@ -222,15 +224,16 @@ func (s *server) withOwner(h sessionHandler) http.HandlerFunc {
 	})
 }
 
-// toLogin sends the browser to the login page: a redirect, or for an htmx
-// request the HX-Redirect header, which makes htmx load the whole page.
+// toLogin sends the browser to the login page, which leads back to the page it
+// was on (loginAddress): a redirect, or for an htmx request the HX-Redirect
+// header, which makes htmx load the whole page.
 func toLogin(w http.ResponseWriter, r *http.Request) {
 	if isHTMX(r) {
-		w.Header().Set(hxRedirect, "/login")
+		w.Header().Set(hxRedirect, loginAddress(r))
 		w.WriteHeader(http.StatusUnauthorized)
 		return
 	}
-	http.Redirect(w, r, "/login", http.StatusSeeOther)
+	http.Redirect(w, r, loginAddress(r), http.StatusSeeOther)
 }
 
 // refusalStatus returns the status a page gets when the core refused a

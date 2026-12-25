@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-cutover-keeps-access",
+  "sourceFile": "internal/identity/app/grants.go",
+  "symbol": "Grants.Cutover",
+  "verdict": "keeps",
+  "note": "Every token and plugin that held read access still gets the household grant, once. Only one uninstalled during the cutover loses it again. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:8091d9f1a5789ff3ac2e56d077567e2b32f5ab9bbdfd9a8868101d1ea20517f6",
+  "codeHash": "sha256:a077633aaeec551032ba098ae60726e9ff3ddcf2b34ca27fe80869194a1cc331",
+  "startLine": 403,
+  "endLine": 437,
+  "recordedAt": "2026-12-25T00:40:28.490Z"
+}

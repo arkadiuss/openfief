@@ -1252,6 +1252,97 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89267cb7cf53
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:51:36.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-687cfc164163
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:51:36.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-211e94bbf69d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-tradeside
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:51:36.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cea1cd947b60
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getreservedpercentoflease
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:57:23.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66fe9a02600e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getreservedpercentoflease
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:57:23.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f62e60bee33
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getreservedpercentoflease
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:57:23.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02956c85de64
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-fiefrights
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:55:38.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1be3f8de2278
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-fiefrights
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:55:38.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41e92831f183
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-sightaccounts
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:11:19.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-004c91118187
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-create
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:15:14.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f798f89411f8
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-create
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:15:14.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f81219e97476
+  - type: implements
+    from: SYM-m1-execution-brokertest-lossy-lossy-faultnext
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:11:25.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c51ba55557e
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-lossy-lossy-faultnext
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:11:25.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da5afad7467d
   - type: executable_for
     from: SYM-approval-views-app-answer-approvals-content-test-newfief
     to: TEST-approval-formats

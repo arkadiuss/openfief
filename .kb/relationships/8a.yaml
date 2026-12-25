@@ -1476,6 +1476,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35d963c735c3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getstate
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:04:51.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b85fc61f7d14
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getstate
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:04:51.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb339ad3c3b5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getstate
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:04:51.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-182a8809380b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-protoreflect
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:16:39.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02f6f495b18f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:16:39.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8eaa680cd4b2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:16:39.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bb9275fe4d6
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-sightreaders
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:11:39.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-883d9f530082
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-cancelunheard
     to: TEST-core-gateway-settling
