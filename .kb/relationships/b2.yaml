@@ -1427,6 +1427,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8e5a819fa76
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:07.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-712f10b92462
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:07.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af7ca29f9c42
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:07.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e16ae85734e3
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-break
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:06:01.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f2afc5045b5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-break
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:06:01.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ccfcaca8d80
   - type: specified_by
     from: REQ-ui-fief-approval-words
     to: SCEN-ui-fief-approval-words

@@ -1525,6 +1525,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b8986353607
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-reread
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:55:25.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b474212cc3f9
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-reread
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:55:25.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a15cfdf3a183
   - type: specified_by
     from: REQ-execution-account-compared-exactly
     to: SCEN-execution-account-compared-exactly
@@ -1609,6 +1623,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2422ba75198d
+  - type: implements
+    from: SYM-m1-orchestration-postgres-wakes-store-giveup
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:39:21.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed9f67fa676d
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-wakes-store-giveup
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:39:21.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5649ebbe4ee
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-testsimulatedbrokerinmemory
     to: TEST-execution-simulated-broker-contract

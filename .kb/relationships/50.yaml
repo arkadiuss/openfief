@@ -1246,6 +1246,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-98ff7cc7e568
   - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-testdefaultschedulefollowsthehorizon
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:09:03.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a96fcfd9cdb5
+  - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-contractweekend
     to: TEST-execution-simulated-broker-contract
     created_at: 2026-12-24T17:00:09.757Z
@@ -1441,3 +1448,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78f635fb35d1
+  - type: specified_by
+    from: REQ-demo-reset-empties-agent-trading
+    to: SCEN-demo-reset-empties-agent-trading
+    created_at: 2026-12-25T00:58:42.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f447a0efdf6

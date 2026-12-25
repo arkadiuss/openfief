@@ -1553,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-421a04f9bb0d
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakes-dayin
+    to: REQ-core-fief-market-days
+    created_at: 2026-12-25T10:57:11.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-305eec2252de
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakes-dayin
+    to: TEST-core-fief-markets
+    created_at: 2026-12-25T10:57:11.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a184dca4979d

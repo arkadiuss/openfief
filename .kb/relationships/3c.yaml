@@ -1330,6 +1330,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-aedcab361b68
   - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-askstop
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:05:31.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89a9834478ec
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-askstop
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:05:31.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97367a1f1ee9
+  - type: implements
     from: SYM-m1-execution-simbroker-postgres-store-decoder-money
     to: REQ-execution-simulated-broker-stored
     created_at: 2026-12-24T17:15:41.550Z

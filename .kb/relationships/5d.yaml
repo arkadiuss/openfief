@@ -1147,6 +1147,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-644ba5aaa021
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-decide-test-ready
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T16:10:20.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30550ebbf202
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-forgetworker-work
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:14:01.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22ff2965f6bf
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-forgetworker-work
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-25T01:14:01.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a25a692e134
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-stateblock
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-25T02:08:20.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf45f0491577
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-stateblock
+    to: TEST-orchestration-decide
+    created_at: 2026-12-25T02:08:20.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84b0f0f53a41
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-test-clockedwakes
+    to: TEST-core-wakes
+    created_at: 2026-12-25T06:36:14.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-125d69c70272
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-test-clockedwakes
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T07:37:17.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-931b2bbad1ec
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-gainsof
     to: TEST-core-fief-approvals

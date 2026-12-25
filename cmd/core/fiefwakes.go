@@ -1,0 +1,135 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"slices"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+	"github.com/arkadiuss/openfief/internal/orchestration"
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
+)
+
+// errNoInstruments reports a fief that holds nothing and whose rules allow nothing, so that
+// no market is its own.
+var errNoInstruments = errors.New("the fief holds nothing and may trade nothing")
+
+// fiefScope reads what a fief holds and may trade: *fiefspg.Store.
+type fiefScope interface {
+	Read(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
+	RuleSet(ctx context.Context, id fiefs.ID) (fiefsapp.StoredRuleSet, error)
+}
+
+// fiefMarkets tell the agents' wakes when a fief's market closes and whether that day's
+// prices are there (D-260). The simulated venue is the only one with a calendar, so a fief
+// with any other instrument has none, and its agent isn't woken on a schedule. Nothing in
+// serve makes one yet (docs/concepts/wakes.md, "Not built yet").
+type fiefMarkets struct {
+	fiefs  fiefScope
+	prices pricesBetween
+	venue  *simulatedVenue
+}
+
+var (
+	_ orchestrationapp.TradingCalendar = (*fiefMarkets)(nil)
+	_ orchestrationapp.Prices          = (*fiefMarkets)(nil)
+)
+
+// Sessions returns the simulated venue's sessions from the last one that closed at or before
+// from to the last that closes until `until`. It fails with errNoCalendar when the fief holds or may
+// trade anything the venue doesn't.
+func (m *fiefMarkets) Sessions(ctx context.Context, fief fiefs.ID, from, until time.Time) (orchestration.Calendar, error) {
+	if _, err := m.instruments(ctx, fief); err != nil {
+		return orchestration.Calendar{}, err
+	}
+	const longestBreak = 5 // days: more than a weekend
+	day, err := dayIn(from, m.venue.loc)
+	if err != nil {
+		return orchestration.Calendar{}, err
+	}
+	sessions, err := execution.SimulatedSessions(day.AddDays(-longestBreak), until, m.venue.loc)
+	if err != nil {
+		return orchestration.Calendar{}, fmt.Errorf("the simulated venue's sessions: %w", err)
+	}
+	out := orchestration.Calendar{Through: until}
+	for i, s := range sessions {
+		before := i+1 < len(sessions) && !sessions[i+1].Closes.After(from)
+		if before || s.Closes.After(until) {
+			continue
+		}
+		out.Sessions = append(out.Sessions, orchestration.TradingSession{Date: s.Date, Close: s.Closes})
+	}
+	return out, nil
+}
+
+// Arrived says whether a close of the day whose session closed then is stored of every
+// instrument the fief holds or may trade.
+func (m *fiefMarkets) Arrived(ctx context.Context, fief fiefs.ID, closed time.Time) (bool, error) {
+	of, err := m.instruments(ctx, fief)
+	if err != nil {
+		return false, err
+	}
+	// A session ends with its day, so the moment of its close is the next day's already.
+	day, err := dayIn(closed.Add(-time.Nanosecond), m.venue.loc)
+	if err != nil {
+		return false, err
+	}
+	for _, in := range of {
+		prices, err := m.prices.PricesBetween(ctx, in.String(), day, day)
+		if err != nil {
+			return false, fmt.Errorf("the stored prices: %w", err)
+		}
+		if len(prices) == 0 {
+			return false, nil
+		}
+	}
+	return true, nil
+}
+
+// instruments returns what the fief holds or may trade, each once, or fails with
+// errNoCalendar when the venue doesn't trade one of them.
+func (m *fiefMarkets) instruments(ctx context.Context, fief fiefs.ID) ([]ledger.Instrument, error) {
+	r, err := m.fiefs.Read(ctx, fief)
+	if err != nil {
+		return nil, fmt.Errorf("reading the fief: %w", err)
+	}
+	rules, err := m.fiefs.RuleSet(ctx, fief)
+	if err != nil {
+		return nil, fmt.Errorf("reading the fief's rules: %w", err)
+	}
+	if inForce := rules.InForce(); inForce != nil {
+		return nil, fmt.Errorf("reading the fief's rules: %w", inForce)
+	}
+	spec := rules.Rules.Spec()
+	out := slices.Clone(spec.Instruments)
+	for i := range r.Lots {
+		if in := r.Lots[i].Instrument; !slices.Contains(out, in) {
+			out = append(out, in)
+		}
+	}
+	if len(out) == 0 {
+		return nil, errNoInstruments
+	}
+	for _, in := range out {
+		if !slices.Contains(m.venue.trades, in) {
+			return nil, fmt.Errorf("%w: %s", errNoCalendar, in)
+		}
+	}
+	return out, nil
+}
+
+// dayIn returns the day it is in loc at the time at.
+func dayIn(at time.Time, loc *time.Location) (kernel.Date, error) {
+	year, month, day := at.In(loc).Date()
+	d, err := kernel.NewDate(year, month, day)
+	if err != nil {
+		return kernel.Date{}, fmt.Errorf("the day it is: %w", err)
+	}
+	return d, nil
+}

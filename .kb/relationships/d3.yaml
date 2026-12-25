@@ -1686,6 +1686,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32769741fc36
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-weekly
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:08:51.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d05e974ff929
   - type: verified_by
     from: SCEN-execution-simulated-broker-demo-only
     to: TEST-core-simulated-broker
@@ -1791,6 +1798,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-737482b7be46
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T19:20:23.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3c0504900b4
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T19:20:23.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2a4a611d85d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: TEST-core-wakes
+    created_at: 2026-12-24T19:20:23.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c51eb1ee68e5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:20:23.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-219ccdc9eef1
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-leasechange
     to: TEST-core-fief-approvals
@@ -1805,3 +1840,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ed612ba97b0
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-demo-only
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T00:58:15.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3926a42c98d2
+  - type: specified_by
+    from: REQ-execution-simulated-broker-cash
+    to: SCEN-execution-simulated-broker-cash
+    created_at: 2026-12-25T00:58:24.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e371ea79c316

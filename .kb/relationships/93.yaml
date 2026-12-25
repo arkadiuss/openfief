@@ -1721,6 +1721,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8823e9d72bab
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testreplicaswakeanagentonceatatime
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:18:32.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aaf9c819077
   - type: specified_by
     from: REQ-execution-answered-fill-outside
     to: SCEN-execution-answered-fill-outside

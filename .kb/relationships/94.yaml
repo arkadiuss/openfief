@@ -1532,6 +1532,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c822ee682c79
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-setschedule
+    to: REQ-orchestration-owner-settings
+    created_at: 2026-12-24T15:57:51.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd5e7f03cd73
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-setschedule
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:57:51.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af87a574679b
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-scanwake
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:59:32.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-351d302f17f6
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-scanwake
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:59:32.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-269c12ffb340
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testcaponeventwakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:17:38.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0b19c7dd8af
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-settling-test-testordersaresettledallornone
     to: TEST-core-gateway-settling
@@ -1609,3 +1644,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2b895a50485
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-forgetworker
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:13:06.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-018ff7b83ad5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-forgetworker
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-25T01:13:06.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f8ac8b0a9ac
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-blockedby
+    to: REQ-orchestration-stopping
+    created_at: 2026-12-25T01:29:44.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98b769b439c0
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-blockedby
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:29:44.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-607da6357ac4
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-book-test-smallprice
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T01:15:25.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-703ca9f85a9c

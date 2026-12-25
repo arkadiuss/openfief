@@ -1763,6 +1763,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-809b6622eaee
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-storedevent
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:51:40.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-227e6ebfb63d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-storedevent
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:51:40.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac841ae8cb69
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testcalendardownkeepseventswaking
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:18:19.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96d40f222527
   - type: covered_by
     from: SYM-gateway-execution-account-allowance
     to: TEST-execution-compare-account

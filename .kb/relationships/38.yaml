@@ -1630,3 +1630,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07e18c201df0
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-wakesfixture-events
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:07:13.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf79488c9e0f
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-failstart
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-25T01:30:18.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b02379e0673d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-failstart
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:30:18.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8649fce24fb

@@ -1378,6 +1378,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5594ee2dcf1f
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testcrashmidwakeleavesnofiefstuck
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:19:28.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80316991e11a
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-ended
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:06:21.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9d59fb092a6
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-ended
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:06:21.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-551ad300fe07
   - type: covered_by
     from: SYM-approval-views-app-answer-approvals-content-checkthesis
     to: TEST-approval-formats
@@ -1406,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20303cf8b88f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefwakes-test-marketfixture-maytrade
+    to: TEST-core-fief-markets
+    created_at: 2026-12-25T10:57:58.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6881d7e7e7a8

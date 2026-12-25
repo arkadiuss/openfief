@@ -1700,3 +1700,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-543e823b5194
+  - type: specified_by
+    from: REQ-orchestration-event-wakes
+    to: SCEN-orchestration-event-wakes
+    created_at: 2026-12-24T15:45:02.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ef54bbae8c2
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:05:48.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a4899d6ddb6
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:05:48.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d83d0868514
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:05:48.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4c2469d7d87
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-consider
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:11:58.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c55f890286e
+  - type: specified_by
+    from: REQ-orchestration-event-wakes
+    to: SCEN-orchestration-blame
+    created_at: 2026-12-25T01:27:33.288Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b35737fa0c32

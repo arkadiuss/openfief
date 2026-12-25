@@ -1448,3 +1448,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-718801432fca
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-beginload
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T06:21:13.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b9b8fb3f337

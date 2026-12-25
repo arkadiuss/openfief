@@ -1231,3 +1231,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11b4990d5535
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-blame-test-testfeedbackisneversetaside
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:31:14.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad5d7a1ba915

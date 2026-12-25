@@ -1532,6 +1532,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2dc1fd136f14
+  - type: specified_by
+    from: REQ-orchestration-one-wake
+    to: SCEN-orchestration-one-wake
+    created_at: 2026-12-24T15:45:11.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d84a22c0c17
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-lock
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:57:36.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffabd00e0a51
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-lock
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:57:36.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d95ef1ed513
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-cappedwakes
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T16:00:11.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a98b1a874588
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-cappedwakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:00:11.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69089f0791df
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-fiefterms
     to: TEST-core-fief-approvals
@@ -1616,3 +1651,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-27ce844ee545
+  - type: specified_by
+    from: REQ-orchestration-one-wake
+    to: SCEN-orchestration-cleared-kill
+    created_at: 2026-12-25T01:27:50.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-156463688861
+  - type: specified_by
+    from: REQ-orchestration-repeat
+    to: SCEN-orchestration-repeat
+    created_at: 2026-12-25T06:32:21.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56b54090ab8f

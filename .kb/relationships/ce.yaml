@@ -1868,6 +1868,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cafad57be714
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-due
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:55:38.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61b6d93240d2
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-due
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:55:38.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87a8142f3076
   - type: covered_by
     from: SYM-gateway-execution-app-byhand-byhand
     to: TEST-core-gateway-settling

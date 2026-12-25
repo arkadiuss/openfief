@@ -1154,6 +1154,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54003e7d236c
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-authority
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:55:32.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-397acf2a9a75
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-authority
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:55:32.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc6613058baf
   - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-instate
     to: TEST-ui-approvals

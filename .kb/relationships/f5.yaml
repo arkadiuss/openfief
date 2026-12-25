@@ -1518,6 +1518,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d079781550b
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-keepdue
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:54:35.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0661535bcbad
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-keepdue
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:54:35.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f7eec0dab88
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-keepdue
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:54:35.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5044a5448527
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-cash-test-history-buydirectly
     to: TEST-core-gateway-random-faults

@@ -1469,6 +1469,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ea0a64d9486
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesources-agentson
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:14:04.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2579e2e81b83
   - type: implements
     from: SYM-m1-execution-simbroker-postgres-migrate-migrations
     to: REQ-execution-simulated-broker-stored
@@ -1560,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-399327e2a6f6
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakes-fiefscope
+    to: REQ-core-fief-market-days
+    created_at: 2026-12-25T10:56:09.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bcd8dbd5033
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakes-fiefscope
+    to: TEST-core-fief-markets
+    created_at: 2026-12-25T10:56:10.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf9d52053968

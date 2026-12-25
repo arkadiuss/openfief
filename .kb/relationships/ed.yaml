@@ -1589,6 +1589,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ef73f40ea5e3
   - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-askstop
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T19:03:19.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e70007345c31
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-askstop
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:03:19.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfa20d97e00c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-askstop
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:03:20.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ea55a8e5fe6
+  - type: implements
     from: SYM-m1-execution-simbroker-postgres-store-holdings
     to: REQ-execution-simulated-broker-stored
     created_at: 2026-12-24T17:14:22.991Z

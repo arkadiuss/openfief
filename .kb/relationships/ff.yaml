@@ -1791,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4478d1b846d1
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakes-fiefmarkets-sessions
+    to: REQ-core-fief-market-days
+    created_at: 2026-12-25T10:56:35.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcd0f38440e2
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakes-fiefmarkets-sessions
+    to: TEST-core-fief-markets
+    created_at: 2026-12-25T10:56:36.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7de3b9b4fb85

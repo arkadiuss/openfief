@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3e4a718761a7
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-new
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:13:33.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad50d81e9687
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-new
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:13:33.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32ac3643578f

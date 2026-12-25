@@ -1518,6 +1518,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-81b4b689e42d
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-fiefstore
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:52:13.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a058e35fe315
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-fiefstore
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:52:13.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01c983215c2a
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-together
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:07:56.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d70a7dc69cf6
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-together
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:07:56.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d36aa71f3b95
   - type: executable_for
     from: SYM-approval-views-ui-approvals-test-testdecidedapprovalsoffernothing
     to: TEST-ui-approvals
@@ -1602,6 +1630,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01f766300da7
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-situation-wake
+    to: REQ-orchestration-wake-prices
+    created_at: 2026-12-24T21:30:54.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46a39346366b
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-situation-wake
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T21:30:54.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fe9e0c23fed
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-situation-wake
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T21:30:54.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f89547a17c7a
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-situation-wake
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T21:30:54.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57b9f983a5c1
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-situation-wake
+    to: TEST-core-wakes-prices
+    created_at: 2026-12-24T21:30:54.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b75ef0ee2235
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-limits-test-gatewayfixture-wantonword
     to: TEST-core-gateway-limits

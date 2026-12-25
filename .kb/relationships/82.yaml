@@ -1588,3 +1588,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a5e4cf024fc
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefwakes-test-testsessionsofafiefsmarket
+    to: TEST-core-fief-markets
+    created_at: 2026-12-25T10:58:15.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9600b33e170

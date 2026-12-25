@@ -1651,6 +1651,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c06f4e64092f
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-job
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:15:52.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90cca4d48d3d
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-receive
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:16:31.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3561311cc8e1
   - type: covered_by
     from: SYM-gateway-execution-postgres-byhand-store-hasanswer
     to: TEST-core-kept-fill-answers
@@ -1735,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a1df76788e93
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-testadayistrieduntilitisover
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T01:07:46.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f91a16dde4e6
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractlongnumbers
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:11:10.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ac3bdce01fa

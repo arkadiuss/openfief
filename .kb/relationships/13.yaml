@@ -1616,6 +1616,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3327e3e3fe9a
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-wakestate-ended
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:49:00.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d935dc0e3fac
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-wakestate-ended
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:49:00.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e86113bd7d2
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-register
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:02:23.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fef6794c2f7
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-register
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:02:23.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7e496c3b414
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-register
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:02:23.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3eb7e82eaab1
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-happen
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:16:38.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-747df0330306
   - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-simulated-restart
     to: TEST-core-simulated-broker
@@ -1651,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0df982cb2a5
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-testeveryschemaisresetorkept
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T07:42:47.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34f97d2d8dc8

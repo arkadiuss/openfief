@@ -1840,6 +1840,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9383be8930dd
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-runopen
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:19:14.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69e3ba7f72a7
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testcorekilledwhileitstopsanagent
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:12:48.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c06a1b19517c
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testwakeisgivenupforwhatisknown
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:35:06.782Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9c93642aacf
   - type: covered_by
     from: SYM-gateway-execution-app-receiving-sorted
     to: TEST-core-gateway-direct-trades

@@ -1497,6 +1497,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9a2659b6827
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-authority
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:50:37.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34b0482821cd
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-authority
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:50:37.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3f960620d61
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-same
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:56:08.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c99b251bb02
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-same
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:56:08.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92327b162432
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-owner-wakes-setschedule
+    to: REQ-orchestration-owner-settings
+    created_at: 2026-12-24T15:56:40.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd2752e2b810
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-owner-wakes-setschedule
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:56:40.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6e41e08a777
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-record
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:59:04.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3ef8d6d8663
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-record
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:59:04.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f08be7cbef78
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-forget
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-25T01:14:15.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c25525ecb7f4
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-contractdirect
     to: TEST-execution-simulated-broker-contract

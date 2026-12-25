@@ -1490,6 +1490,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-578ed75122bd
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-decide
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:54:28.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d92c3999d08
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-decide
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:54:28.753Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa6aebf00233
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-decide
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:54:28.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02aaa0f2c9a1
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-follow
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:57:29.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6135fd6aea1b
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-follow
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:57:29.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b0c15c158e4
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-follow
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T17:09:13.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e031678e639
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-settling-test-testunaccountedordersuspendsitsfiefatonce
     to: TEST-core-gateway-settling

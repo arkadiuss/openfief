@@ -1679,6 +1679,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3bb095c3dd8a
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-wakesfixture-recorded
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:07:29.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14c511e30f20
   - type: covered_by
     from: SYM-approval-views-ui-approvalview-fieldsreadwhole
     to: TEST-ui-approvals

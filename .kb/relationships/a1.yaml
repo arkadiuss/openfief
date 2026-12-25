@@ -1511,6 +1511,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fccfa34e9af1
+  - type: verified_by
+    from: SCEN-orchestration-asleep
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:44:53.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f88377ea49c
+  - type: verified_by
+    from: SCEN-orchestration-asleep
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:44:53.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b285fe680088
+  - type: verified_by
+    from: SCEN-orchestration-asleep
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:01:38.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b14969ba9df7
   - type: covered_by
     from: SYM-gateway-execution-unbooked-maybetraded-paidfor
     to: TEST-execution-compare-account

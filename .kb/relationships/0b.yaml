@@ -1406,6 +1406,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9cc489b89d30
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-once
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:13:50.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4de98644bdb
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-blame-test-testagentthatendswhileitisstopped
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:32:31.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce3e799ec90d
+  - type: implements
+    from: SYM-m1-orchestration-postgres-needsowner-store-unreachedfiefs
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:38:52.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e1c484d908e
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-needsowner-store-unreachedfiefs
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:38:52.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0b215b97701
   - type: implements
     from: SYM-m1-execution-app-simbroker-broker-dayof
     to: REQ-execution-simulated-market
