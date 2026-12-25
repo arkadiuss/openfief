@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69e864361918
+  - type: specified_by
+    from: REQ-identity-audit-log-catches-up
+    to: SCEN-identity-audit-log-catches-up
+    created_at: 2026-12-25T14:28:02.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91f986b4f0e0
+  - type: specified_by
+    from: REQ-identity-audit-log-catches-up
+    to: SCEN-identity-audit-dead-core
+    created_at: 2026-12-25T14:28:02.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-694cae46f053

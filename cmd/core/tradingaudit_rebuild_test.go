@@ -2,9 +2,9 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 	"testing"
@@ -206,7 +206,9 @@ func (f *ledgerFixture) checkLater(t *testing.T, dsn string) {
 }
 
 // auditLogOf writes the entries that wait, as the core's worker does, verifies the chain,
-// and returns what the log alone says happened.
+// and returns what the log alone says happened. It takes the entries in the order of their
+// jobs' IDs, which is the order in which the changes of any one record were made
+// (auditWriter.drain), also of an entry the log refused at first.
 func (f *auditCheck) auditLogOf(ctx context.Context, t *testing.T) *rebuilt {
 	t.Helper()
 	log := identitypg.New(f.pool)
@@ -215,34 +217,24 @@ func (f *auditCheck) auditLogOf(ctx context.Context, t *testing.T) *rebuilt {
 		t.Errorf("the chain of the audit log: %v", err)
 	}
 	out := &rebuilt{unread: string(f.unread), intents: map[string]*rebuiltIntent{}, fiefs: map[string]*rebuiltFief{}}
+	byJob := map[int64]identity.AuditEntry{}
 	noErr(t, "reading the audit log", log.AuditChain(ctx, func(e *identity.ChainedAuditEntry) error {
-		return errors.Join(out.versioned(&e.AuditEntry), out.add(&e.AuditEntry))
+		if e.OutboxJob != nil {
+			byJob[*e.OutboxJob] = e.AuditEntry
+		}
+		return nil
 	}))
+	for _, job := range slices.Sorted(maps.Keys(byJob)) {
+		e := byJob[job]
+		noErr(t, "rebuilding", errors.Join(out.versioned(&e), out.add(&e)))
+	}
 	return out
 }
 
-// writeEntries writes every entry the outbox holds to the log, in the order they were made.
+// writeEntries writes every entry the outbox holds to the log, as the core does.
 func (f *auditCheck) writeEntries(ctx context.Context, t *testing.T, log *identitypg.Store) {
 	t.Helper()
-	rows, err := f.pool.Query(ctx, "SELECT id, args FROM river.river_job WHERE kind = $1 AND finalized_at IS NULL ORDER BY id", auditEntryArgs{}.Kind())
-	noErr(t, "reading the entries that wait", err)
-	defer rows.Close()
-	w := &auditWorker{log: log}
-	var ids []int64
-	for rows.Next() {
-		var (
-			id   int64
-			raw  []byte
-			args auditEntryArgs
-		)
-		noErr(t, "reading an entry", rows.Scan(&id, &raw))
-		noErr(t, "decoding an entry", json.Unmarshal(raw, &args))
-		noErr(t, "writing an entry", w.write(ctx, id, &args))
-		ids = append(ids, id)
-	}
-	noErr(t, "reading the entries", rows.Err())
-	_, err = f.pool.Exec(ctx, "UPDATE river.river_job SET state = 'completed', finalized_at = now() WHERE id = ANY($1)", ids)
-	noErr(t, "finishing the entries' jobs", err)
+	noErr(t, "writing the entries that wait", auditWriterOver(t, f.pool, log).drain(ctx, 0))
 }
 
 // linesOf returns the rows of a query as the log would say them: the columns, all text, with

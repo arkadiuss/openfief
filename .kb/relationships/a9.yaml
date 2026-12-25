@@ -1343,3 +1343,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e36551ae9097
+  - type: specified_by
+    from: REQ-attention-audit-entry-aged
+    to: SCEN-attention-audit-entry-aged
+    created_at: 2026-12-25T14:28:10.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-750caf87af97
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testrefusedentryholdsupnoother
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:36:00.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f5ebcf0bff1

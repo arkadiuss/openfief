@@ -1693,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05844de6c8de
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testagedentryisstuck
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:36:18.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b43e1f26f817

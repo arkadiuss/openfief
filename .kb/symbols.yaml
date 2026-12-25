@@ -212833,18 +212833,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-owner-changes-audited
-  - id: SYM-s9-cmd-core-auditdrain-test-job
-    title: job
-    status: active
-    sourceFile: cmd/core/auditdrain_test.go
-    origin:
-      kind: agent
-      ref: the S9 brief, from D-211, D-198 and D-67, 2026-11-14
-      recorded_at: 2026-11-14T04:23:23.570Z
-    granularity_reason: test-suite
-    relationships:
-      - type: executable_for
-        target: TEST-core-owner-changes-audited
   - id: SYM-s9-cmd-core-auditoutbox-txkey
     title: txKey
     status: active
@@ -213062,7 +213050,7 @@ symbols:
   - id: SYM-s9-cmd-core-auditoutbox-auditlog
     title: auditLog
     status: active
-    sourceFile: cmd/core/auditoutbox.go
+    sourceFile: cmd/core/auditwriter.go
     origin:
       kind: agent
       ref: the S9 brief, from D-211, D-198 and D-67, 2026-11-14
@@ -213077,7 +213065,7 @@ symbols:
   - id: SYM-s9-cmd-core-auditoutbox-auditworker
     title: auditWorker
     status: active
-    sourceFile: cmd/core/auditoutbox.go
+    sourceFile: cmd/core/auditwriter.go
     origin:
       kind: agent
       ref: the S9 brief, from D-211, D-198 and D-67, 2026-11-14
@@ -213092,7 +213080,7 @@ symbols:
   - id: SYM-s9-cmd-core-auditoutbox-auditworker-work
     title: auditWorker.Work
     status: active
-    sourceFile: cmd/core/auditoutbox.go
+    sourceFile: cmd/core/auditwriter.go
     origin:
       kind: agent
       ref: the S9 brief, from D-211, D-198 and D-67, 2026-11-14
@@ -213101,26 +213089,16 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-audit-outbox
-      - type: implements
-        target: REQ-identity-audit-outbox
-  - id: SYM-s9-cmd-core-auditoutbox-auditworker-write
-    title: auditWorker.write
-    status: active
-    sourceFile: cmd/core/auditoutbox.go
-    origin:
-      kind: agent
-      ref: the S9 brief, from D-211, D-198 and D-67, 2026-11-14
-      recorded_at: 2026-11-14T04:25:10.423Z
-    symbol_role: behavioral
-    relationships:
       - type: covered_by
-        target: TEST-core-audit-outbox
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-catches-up
       - type: implements
         target: REQ-identity-audit-outbox
   - id: SYM-s9-cmd-core-auditoutbox-auditjob
     title: auditJob
     status: active
-    sourceFile: cmd/core/auditoutbox.go
+    sourceFile: cmd/core/auditwriter.go
     origin:
       kind: agent
       ref: the S9 brief, from D-211, D-198 and D-67, 2026-11-14
@@ -215494,18 +215472,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-valuation-postgres-market-data-changed
-  - id: SYM-s9b-changed-test-test-jobs-failed-at-least-counts-the-jobs-that-keep-failing
-    title: TestJobsFailedAtLeastCountsTheJobsThatKeepFailing
-    status: active
-    sourceFile: internal/valuation/postgres/changed_test.go
-    origin:
-      kind: agent
-      ref: the S9b brief, author decisions of 2026-11-14 on D-211, D-198, D-196 and D-18
-      recorded_at: 2026-11-14T06:56:38.861Z
-    granularity_reason: test-suite
-    relationships:
-      - type: executable_for
-        target: TEST-valuation-postgres-jobs-failed
   - id: SYM-s9b-queue-store-save-index-levels-changed
     title: Store.SaveIndexLevelsChanged
     status: active
@@ -215534,20 +215500,6 @@ symbols:
         target: TEST-valuation-postgres-market-data-changed
       - type: implements
         target: REQ-ingest-sync-counts-all-market-data
-  - id: SYM-s9b-status-store-jobs-failed-at-least
-    title: Store.JobsFailedAtLeast
-    status: active
-    sourceFile: internal/valuation/postgres/status.go
-    origin:
-      kind: agent
-      ref: the S9b brief, author decisions of 2026-11-14 on D-211, D-198, D-196 and D-18
-      recorded_at: 2026-11-14T06:56:54.910Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-valuation-postgres-jobs-failed
-      - type: implements
-        target: REQ-attention-audit-log-behind
   - id: SYM-s9b-audit-server-audit-behind
     title: server.auditBehind
     status: active
@@ -310967,6 +310919,8 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-audit-writer
+      - type: covered_by
         target: TEST-core-trading-audit
       - type: implements
         target: REQ-core-audit-log-stopped
@@ -312549,3 +312503,453 @@ symbols:
         target: TEST-core-gateway-long-ids
       - type: implements
         target: REQ-execution-broker-ids-bounded
+  - id: SYM-gateway-cmd-core-auditupgrade-test-prechainlog-appendauditbatch
+    title: preChainLog.AppendAuditBatch
+    status: active
+    sourceFile: cmd/core/auditupgrade_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:30:37.553Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-outbox
+  - id: SYM-gateway-cmd-core-auditverify-test-auditwriterover
+    title: auditWriterOver
+    status: active
+    sourceFile: cmd/core/auditverify_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:30:46.775Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-identity-postgres-audit-outboxentry
+    title: OutboxEntry
+    status: active
+    sourceFile: internal/identity/postgres/audit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:30:55.401Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-identity-postgres-audit-store-appendauditbatch
+    title: Store.AppendAuditBatch
+    status: active
+    sourceFile: internal/identity/postgres/audit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:31:04.290Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-valuation-postgres-changed-test-testjobsstuckcountsthejobsthatdontgetthrough
+    title: TestJobsStuckCountsTheJobsThatDontGetThrough
+    status: active
+    sourceFile: internal/valuation/postgres/changed_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:31:13.832Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-postgres-jobs-failed
+  - id: SYM-gateway-valuation-postgres-changed-test-testjobthatwaitslongisstuck
+    title: TestJobThatWaitsLongIsStuck
+    status: active
+    sourceFile: internal/valuation/postgres/changed_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:31:23.516Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-postgres-jobs-failed
+  - id: SYM-gateway-valuation-postgres-status-store-jobsstuck
+    title: Store.JobsStuck
+    status: active
+    sourceFile: internal/valuation/postgres/status.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:31:32.715Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: covered_by
+        target: TEST-valuation-postgres-jobs-failed
+      - type: implements
+        target: REQ-attention-audit-entry-aged
+      - type: implements
+        target: REQ-attention-audit-log-behind
+  - id: SYM-gateway-valuation-postgres-status-waitingjob
+    title: WaitingJob
+    status: active
+    sourceFile: internal/valuation/postgres/status.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:31:41.878Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-valuation-postgres-status-store-waitingjobs
+    title: Store.WaitingJobs
+    status: active
+    sourceFile: internal/valuation/postgres/status.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:31:50.788Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-valuation-postgres-status-store-finishjobs
+    title: Store.FinishJobs
+    status: active
+    sourceFile: internal/valuation/postgres/status.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:31:59.475Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-cmd-core-auditwriter-waitingentries
+    title: waitingEntries
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:32:07.860Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-cmd-core-auditwriter-auditwriter
+    title: auditWriter
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:32:16.815Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-cmd-core-auditwriter-newauditwriter
+    title: newAuditWriter
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:32:25.814Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-cmd-core-auditwriter-auditwriter-drain
+    title: auditWriter.drain
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:32:36.492Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-catches-up
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+      - type: implements
+        target: REQ-identity-audit-refused-entry
+  - id: SYM-gateway-cmd-core-auditwriter-auditwriter-write
+    title: auditWriter.write
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:32:47.740Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+      - type: implements
+        target: REQ-identity-audit-refused-entry
+  - id: SYM-gateway-cmd-core-auditwriter-auditwriter-finish
+    title: auditWriter.finish
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:32:57.996Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-cmd-core-auditwriter-waitingentry
+    title: waitingEntry
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:33:09.682Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-cmd-core-auditwriter-refusedforgood
+    title: refusedForGood
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:33:20.234Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+      - type: implements
+        target: REQ-identity-audit-refused-entry
+  - id: SYM-gateway-cmd-core-auditwriter-auditwriter-run
+    title: auditWriter.run
+    status: active
+    sourceFile: cmd/core/auditwriter.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:33:30.251Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-audit-writer
+      - type: implements
+        target: REQ-identity-audit-log-catches-up
+      - type: implements
+        target: REQ-identity-audit-log-in-order
+  - id: SYM-gateway-cmd-core-auditwriter-test-loggedjobs
+    title: loggedJobs
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:33:40.760Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-waitingjobs
+    title: waitingJobs
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:33:51.136Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-soon
+    title: soon
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:34:01.578Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-testauditlogcatchesupafteranoutage
+    title: TestAuditLogCatchesUpAfterAnOutage
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:34:12.125Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-stucklog
+    title: stuckLog
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:34:23.896Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-stucklog-appendauditonce
+    title: stuckLog.AppendAuditOnce
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:34:34.777Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-stucklog-appendauditbatch
+    title: stuckLog.AppendAuditBatch
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:34:46.291Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-testentryofadeadcoreiswrittenbythenext
+    title: TestEntryOfADeadCoreIsWrittenByTheNext
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:34:58.732Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-testmanyentriesarewrittenatonce
+    title: TestManyEntriesAreWrittenAtOnce
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:35:09.624Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-failinglog
+    title: failingLog
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:35:19.764Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-failinglog-appendauditonce
+    title: failingLog.AppendAuditOnce
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:35:28.718Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-failinglog-appendauditbatch
+    title: failingLog.AppendAuditBatch
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:35:38.297Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-testnoentryovertakesonethatfails
+    title: TestNoEntryOvertakesOneThatFails
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:35:47.286Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-testrefusedentryholdsupnoother
+    title: TestRefusedEntryHoldsUpNoOther
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:35:55.811Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-testchangesthatcommittheotherwayround
+    title: TestChangesThatCommitTheOtherWayRound
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:36:04.421Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer
+  - id: SYM-gateway-cmd-core-auditwriter-test-testagedentryisstuck
+    title: TestAgedEntryIsStuck
+    status: active
+    sourceFile: cmd/core/auditwriter_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the audit log's writer, after a review of the agents' trading in the audit log, 2026-12-25
+      recorded_at: 2026-12-25T14:36:13.343Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-audit-writer

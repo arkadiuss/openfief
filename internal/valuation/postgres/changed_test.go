@@ -2,6 +2,7 @@ package postgres_test
 
 import (
 	"testing"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	"github.com/arkadiuss/openfief/internal/valuation"
@@ -134,11 +135,11 @@ func TestSaveIndexReadingsReportsOnlyWhatWasNewOrDifferent(t *testing.T) {
 	}
 }
 
-// TestJobsFailedAtLeastCountsTheJobsThatKeepFailing checks the count the audit
+// TestJobsStuckCountsTheJobsThatDontGetThrough checks the count the audit
 // outbox's attention item reads (D-211, D-196): jobs of a kind that have failed
-// at least some attempts and are still waiting count, a job that has not
-// failed that often, one of another kind and one that finished count for none.
-func TestJobsFailedAtLeastCountsTheJobsThatKeepFailing(t *testing.T) {
+// at least some attempts, or have waited for some time, and are still waiting count, a job that
+// has not failed that often, one of another kind and one that finished count for none.
+func TestJobsStuckCountsTheJobsThatDontGetThrough(t *testing.T) {
 	t.Parallel()
 	store, pool := newStore(t)
 	ctx := t.Context()
@@ -162,10 +163,35 @@ func TestJobsFailedAtLeastCountsTheJobsThatKeepFailing(t *testing.T) {
 	insert(kind, "discarded", 7)
 	insert("valuation.revalue_account", "retryable", 8)
 	for failures, want := range map[int]int{1: 4, 5: 3, 6: 1, 9: 1, 10: 0} {
-		got, err := store.JobsFailedAtLeast(ctx, kind, failures)
+		got, err := store.JobsStuck(ctx, kind, failures, time.Hour)
 		if err != nil || got != want {
-			t.Errorf("JobsFailedAtLeast(%d) = %d, %v; want %d", failures, got, err, want)
+			t.Errorf("JobsStuck(%d) = %d, %v; want %d", failures, got, err, want)
 		}
+	}
+}
+
+// TestJobThatWaitsLongIsStuck has a job that never failed wait for two hours by the
+// database's clock, besides one that just came and an older one that is finished.
+func TestJobThatWaitsLongIsStuck(t *testing.T) {
+	t.Parallel()
+	store, pool := newStore(t)
+	ctx := t.Context()
+	const kind = "identity.audit_entry"
+	if got, err := store.OldestJob(ctx, kind); err != nil || got != 0 {
+		t.Errorf("with no job the oldest has waited for %s, %v; want 0", got, err)
+	}
+	if _, err := pool.Exec(ctx, `
+		INSERT INTO river.river_job (state, kind, args, queue, max_attempts, created_at, finalized_at) VALUES
+			('available', $1, '{}', 'audit', 1, now(), NULL),
+			('running', $1, '{}', 'audit', 1, now() - interval '2 hours', NULL),
+			('completed', $1, '{}', 'audit', 1, now() - interval '9 hours', now())`, kind); err != nil {
+		t.Fatalf("inserting the jobs: %v", err)
+	}
+	if got, err := store.JobsStuck(ctx, kind, 1, time.Hour); err != nil || got != 1 {
+		t.Errorf("JobsStuck = %d, %v; want the one that has waited for two hours", got, err)
+	}
+	if got, err := store.OldestJob(ctx, kind); err != nil || got < 2*time.Hour || got > 3*time.Hour {
+		t.Errorf("the oldest job has waited for %s, %v; want two hours", got, err)
 	}
 }
 

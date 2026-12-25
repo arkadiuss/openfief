@@ -1840,3 +1840,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e91c5223ca2
+  - type: verified_by
+    from: SCEN-attention-audit-entry-aged
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:27:53.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fc9ac123720
+  - type: verified_by
+    from: SCEN-attention-audit-entry-aged
+    to: TEST-valuation-postgres-jobs-failed
+    created_at: 2026-12-25T14:27:53.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dd28f54bc0a
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-drain
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:32:42.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ebcbf7b28ee
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-drain
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:32:43.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76b7b69aca7f
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-drain
+    to: REQ-identity-audit-refused-entry
+    created_at: 2026-12-25T14:32:43.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1cbb78d44d9
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-drain
+    to: REQ-identity-audit-log-catches-up
+    created_at: 2026-12-25T14:32:43.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86d0735162cc

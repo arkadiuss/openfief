@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-220490c06542
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-stucklog-appendauditbatch
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:34:53.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eba05f89b846

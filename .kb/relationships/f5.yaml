@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76586afbf6c1
+  - type: executable_for
+    from: SYM-gateway-valuation-postgres-changed-test-testjobsstuckcountsthejobsthatdontgetthrough
+    to: TEST-valuation-postgres-jobs-failed
+    created_at: 2026-12-25T14:31:19.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d789e93693fb

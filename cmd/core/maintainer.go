@@ -268,11 +268,12 @@ func (s maintainerSessions) viewsEvery(ctx context.Context, accounts []ledger.Ac
 	return true
 }
 
-// revaluation is the core's River client with the maintainer's job on it, and
-// the late-bound maintainer that job calls.
+// revaluation is the core's River client with the maintainer's job on it, the
+// late-bound maintainer that job calls, and the writer of the audit entries.
 type revaluation struct {
 	client *river.Client[pgx.Tx]
 	late   *jobs.Late
+	audit  *auditWriter
 }
 
 // newRevaluation builds the River client of the revaluation workers (D-36)
@@ -292,13 +293,14 @@ func newRevaluation(pool *pgxpool.Pool, vstore *valuationpg.Store, cfg *serveCon
 		return revaluation{}, err
 	}
 	// The audit entries the changes enqueued are written to the log by a
-	// worker on this client too (D-211).
-	all := append([]valuationpg.Job{job, auditJob(identitypg.New(pool)), expiries}, demoPricesJobs(pool, vstore, cfg, now, log)...)
+	// worker on this client too (D-211), and by the writer's own run.
+	audit := newAuditWriter(identitypg.New(pool), vstore)
+	all := append([]valuationpg.Job{job, auditJob(audit), expiries}, demoPricesJobs(pool, vstore, cfg, now, log)...)
 	client, err := revaluationClient(pool, vstore, cfg, attn, now, log, all...)
 	if err != nil {
 		return revaluation{}, err
 	}
-	return revaluation{client: client, late: late}, nil
+	return revaluation{client: client, late: late, audit: audit}, nil
 }
 
 // newMaintainer wires the model-portfolio maintainer (D-204) over its ports and

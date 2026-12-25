@@ -1560,3 +1560,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a3ce617bf60
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-newauditwriter
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:32:31.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3519e2e90a23
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-newauditwriter
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:32:31.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97107743526e

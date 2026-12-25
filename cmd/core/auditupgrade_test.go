@@ -90,8 +90,6 @@ func beforeTheChain(t *testing.T) *outboxFixture {
 // outbox's worker.
 type preChainLog struct{ pool *pgxpool.Pool }
 
-var _ auditLog = preChainLog{}
-
 // execer runs a statement: a pool or a transaction.
 type execer interface {
 	Exec(ctx context.Context, sql string, args ...any) (pgconn.CommandTag, error)
@@ -111,6 +109,16 @@ func (l preChainLog) AppendAuditOnce(ctx context.Context, key int64, e *identity
 		return false, fmt.Errorf("an old core's outbox entry: %w", err)
 	}
 	return tag.RowsAffected() == 1, nil
+}
+
+// AppendAuditBatch writes the entries one by one, as an old core did.
+func (l preChainLog) AppendAuditBatch(ctx context.Context, entries []identitypg.OutboxEntry) error {
+	for i := range entries {
+		if _, err := l.AppendAuditOnce(ctx, entries[i].Job, &entries[i].Entry); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // append writes e directly, through db.

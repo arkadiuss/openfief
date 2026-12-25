@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Only the owner's side is now given the core's log, for errors about approvals. The river job queue that runs the revaluations is wired as before. Agent's review, not shown to the author.",
+  "note": "It only keeps the audit writer that newRiver makes; revaluations still run as River jobs. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:1fbb60d5b30006d2bcd52f4c045b78249c02723e8a2ee76a3008535870bb9352",
-  "startLine": 208,
-  "endLine": 270,
-  "recordedAt": "2026-12-24T06:14:09.395Z"
+  "codeHash": "sha256:7089281ca6fc4a2d9c4a827f29d239af9b9d8ac743eb238307a0cd8aebe0f8b0",
+  "startLine": 210,
+  "endLine": 272,
+  "recordedAt": "2026-12-25T12:55:20.432Z"
 }

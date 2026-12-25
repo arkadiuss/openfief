@@ -35,19 +35,30 @@ func auditVerify(t *testing.T, pool *pgxpool.Pool, args ...string) (string, erro
 // headLine is the line of audit verify that names the head.
 var headLine = regexp.MustCompile(`(?m)^head (\d+:[0-9a-f]{64})$`)
 
+// auditWriterOver returns the writer that writes the entries of pool's outbox to log.
+func auditWriterOver(t *testing.T, pool *pgxpool.Pool, log auditLog) *auditWriter {
+	t.Helper()
+	jobs, err := valuationpg.NewStore(pool)
+	if err != nil {
+		t.Fatalf("the job queue: %v", err)
+	}
+	return newAuditWriter(log, jobs)
+}
+
 // startAuditWorkers starts a River client over pool that works the audit queue
-// into log, as a replica of the core does, until the function it returns is called or
-// the test ends.
+// into log, and the writer's own run, as a replica of the core does, until the function it
+// returns is called or the test ends.
 func startAuditWorkers(t *testing.T, pool *pgxpool.Pool, log auditLog) func() {
 	t.Helper()
 	workers := river.NewWorkers()
-	job := auditJob(log)
+	writer := auditWriterOver(t, pool, log)
+	job := auditJob(writer)
 	if err := job.Register(workers); err != nil {
 		t.Fatalf("registering the audit worker: %v", err)
 	}
 	c, err := river.NewClient(riverpgxv5.New(pool), &river.Config{
 		Schema: valuationpg.RiverSchema, Workers: workers, Logger: quiet(),
-		Queues: map[string]river.QueueConfig{job.Queue: {MaxWorkers: 4}},
+		Queues: map[string]river.QueueConfig{job.Queue: {MaxWorkers: job.MaxWorkers}},
 	})
 	if err != nil {
 		t.Fatalf("river.NewClient: %v", err)
@@ -55,7 +66,12 @@ func startAuditWorkers(t *testing.T, pool *pgxpool.Pool, log auditLog) func() {
 	if err := c.Start(t.Context()); err != nil {
 		t.Fatalf("starting the audit workers: %v", err)
 	}
+	ctx, cancel := context.WithCancel(t.Context())
+	var running sync.WaitGroup
+	running.Go(func() { writer.run(ctx, quiet()) })
 	stop := sync.OnceFunc(func() {
+		cancel()
+		running.Wait()
 		if err := c.Stop(context.WithoutCancel(t.Context())); err != nil {
 			t.Errorf("stopping the audit workers: %v", err)
 		}

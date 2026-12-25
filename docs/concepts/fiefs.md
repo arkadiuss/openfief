@@ -295,7 +295,7 @@ The core joins these to the approvals in [fiefapprovals.go](../../cmd/core/fiefa
 - *A kill* is entered in the transaction that records it (`kill_recorded`), as the core's when what it was asked for in is no session of the owner's. One whose entry can't be queued doesn't stand: it fails with `ErrKillUnrecorded`, and its orders are cancelled at the broker all the same.
 - *The model* behind an intent isn't named, as nothing tells the core which one it was.
 
-**The audit log stopped (D-248).** `auditStopped` answers the gateway's question. The log counts as stopped when an entry can't be written to it now, or when the oldest waiting one has waited for more than a minute, so an agent doesn't trade on while nobody can read what it does. New intents are refused then, and orders not yet sent wait. Fills, cancels and their confirmations go on, and their entries wait in the queue.
+**The audit log stopped (D-248).** `auditStopped` answers the gateway's question. The log counts as stopped when an entry can't be written to it now, or when the oldest waiting one has waited for more than a minute, so an agent doesn't trade on while nobody can read what it does. New intents are refused then, and orders not yet sent wait. Fills, cancels and their confirmations go on, and their entries wait in the queue. Trading goes on within seconds after the log is back ([the outbox](identity.md#the-outbox)). An entry that the log refuses for what it says keeps it stopped until the log takes it.
 
 **How much an agent can write.** The rate limit counts intents and doesn't keep one over the limit from being stored, denied, with its entry. So it bounds the orders, and not the entries: an agent that goes on sending intents writes an entry for each.
 

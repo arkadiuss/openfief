@@ -1476,3 +1476,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-494763d9a720
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-waitingjob
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:31:46.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1ce7ad5da10
+  - type: implements
+    from: SYM-gateway-valuation-postgres-status-waitingjob
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:31:46.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5897f8a21af5
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-refusedforgood
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:33:25.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d20d6ead3dd
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-refusedforgood
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:33:26.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0dd4331895e
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-refusedforgood
+    to: REQ-identity-audit-refused-entry
+    created_at: 2026-12-25T14:33:26.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dc021876770

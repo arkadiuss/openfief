@@ -1525,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14ebcb74c02e
+  - type: verified_by
+    from: SCEN-identity-audit-log-catches-up
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:27:48.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dbc14d450b1

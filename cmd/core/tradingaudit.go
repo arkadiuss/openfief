@@ -222,17 +222,17 @@ func tradingNamesAccount(action identity.AuditAction) bool {
 }
 
 // auditLate is how long an entry may wait to be written before the audit log counts as
-// stopped: its worker writes one within a second or so, and tries one that failed again
-// after a second, then sixteen, then a minute and a half.
+// stopped: its writer writes one within a second or so, and goes on within auditSweepEvery
+// once the log is back.
 const auditLate = time.Minute
 
 // auditAnswers is how long the audit log may take to say that it takes entries.
 const auditAnswers = 2 * time.Second
 
-// entriesWait says since when the oldest entry not written yet waits; *valuationpg.Store,
-// which owns River's tables, implements it.
+// entriesWait says for how long the oldest entry not written yet has waited, by the
+// database's clock; *valuationpg.Store, which owns River's tables, implements it.
 type entriesWait interface {
-	OldestJob(ctx context.Context, kind string) (time.Time, bool, error)
+	OldestJob(ctx context.Context, kind string) (time.Duration, error)
 }
 
 // logReady says whether the audit log can be written to now; *identitypg.Store implements it.
@@ -247,7 +247,6 @@ type logReady interface {
 type auditStopped struct {
 	jobs entriesWait
 	log  logReady
-	now  func() time.Time
 }
 
 // errAuditLate reports entries that wait for longer than auditLate.
@@ -261,11 +260,11 @@ func (a *auditStopped) AuditLog(ctx context.Context) error {
 	if err := a.log.AuditReady(ctx); err != nil {
 		return fmt.Errorf("the audit log: %w", err)
 	}
-	since, waits, err := a.jobs.OldestJob(ctx, auditEntryArgs{}.Kind())
+	waited, err := a.jobs.OldestJob(ctx, auditEntryArgs{}.Kind())
 	if err != nil {
 		return fmt.Errorf("the audit entries that wait: %w", err)
 	}
-	if waits && a.now().Sub(since) > auditLate {
+	if waited > auditLate {
 		return errAuditLate
 	}
 	return nil

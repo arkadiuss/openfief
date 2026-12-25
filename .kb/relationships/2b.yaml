@@ -1420,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26b9cec74c04
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditupgrade-test-prechainlog-appendauditbatch
+    to: TEST-core-audit-outbox
+    created_at: 2026-12-25T14:30:42.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef65d49aa3c0

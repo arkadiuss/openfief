@@ -346,12 +346,12 @@ func TestNoOrderGoesOutWithoutItsEntry(t *testing.T) {
 	f.wantBroker(t, 2, 1)
 }
 
-// realLog has the fixture ask the core's own check of the audit log, at the time of now.
-func (f *gatewayFixture) realLog(t *testing.T, now func() time.Time) {
+// realLog has the fixture ask the core's own check of the audit log.
+func (f *gatewayFixture) realLog(t *testing.T) {
 	t.Helper()
 	jobs, err := valuationpg.NewStore(f.pool)
 	noErr(t, "the job queue", err)
-	f.sources.log = &auditStopped{jobs: jobs, log: identitypg.New(f.pool), now: now}
+	f.sources.log = &auditStopped{jobs: jobs, log: identitypg.New(f.pool)}
 }
 
 // TestStoppedAuditLogStopsNewOrdersAlone stops the audit log in every way there is: a new
@@ -363,7 +363,7 @@ func TestStoppedAuditLogStopsNewOrdersAlone(t *testing.T) {
 	for name, stop := range map[string]func(*testing.T, *gatewayFixture) func(){
 		"its worker is stopped": func(t *testing.T, f *gatewayFixture) func() {
 			t.Helper()
-			f.realLog(t, func() time.Time { return time.Now().Add(2 * auditLate) })
+			f.sql(t, "UPDATE river.river_job SET created_at = created_at - interval '2 minutes' WHERE queue = 'audit'")
 			return func() { (&auditCheck{pool: f.pool}).writeEntries(t.Context(), t, identitypg.New(f.pool)) }
 		},
 		"it is gone": func(t *testing.T, f *gatewayFixture) func() {
@@ -384,7 +384,7 @@ func TestStoppedAuditLogStopsNewOrdersAlone(t *testing.T) {
 			t.Parallel()
 			f := newGatewayFixture(t)
 			f.trading(t, "fief-1")
-			f.realLog(t, time.Now)
+			f.realLog(t)
 			f.placed(t, "open", execution.SideBuy, 1)
 			f.run(t)
 			f.routed(t, "fief-1", "held", execution.SideBuy, 1)
@@ -402,7 +402,7 @@ func TestStoppedAuditLogStopsNewOrdersAlone(t *testing.T) {
 			f.wantBroker(t, 1, 0)
 			f.want(t, "held", "routed")
 			restore()
-			f.realLog(t, time.Now)
+			f.realLog(t)
 			f.tryFor(t, 10*time.Second)
 			f.want(t, "held", "routed working 0")
 			f.submit(t, "fief-1", "new", execution.SideBuy, 1)
