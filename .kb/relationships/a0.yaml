@@ -1476,6 +1476,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7dc29a1376f6
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-budgetledger-keepword
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:52.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-029dd6e89d68
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-budgetledger-keepword
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:40:52.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b76b4c75d6b8
+  - type: implements
+    from: SYM-gateway-execution-app-byhand-budgetledger-keepword
+    to: REQ-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T13:40:52.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8f8b80f2919
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-outsidefill-same
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:49:07.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5ad5183319b
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-outsidefill-same
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T14:49:08.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0add28b1db3
+  - type: implements
+    from: SYM-gateway-execution-app-answering-outsidefill-same
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:49:08.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e6e719e18bf
   - type: executable_for
     from: SYM-m1-cmd-core-demoprices-test-testdemopricesworker
     to: TEST-core-demo-prices
@@ -1525,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da8163b07ca0
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-maybetraded-take
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:16:08.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be0b8498c674
+  - type: implements
+    from: SYM-gateway-execution-unbooked-maybetraded-take
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:16:09.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f54372cc286c

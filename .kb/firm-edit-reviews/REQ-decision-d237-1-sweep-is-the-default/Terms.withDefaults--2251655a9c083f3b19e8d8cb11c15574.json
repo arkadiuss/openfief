@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms.withDefaults",
   "verdict": "keeps",
-  "note": "An empty gains setting still becomes sweep and only the owner's terms can say compound; the change renames the field with the account's connection. The author allowed checked reviews on 2026-12-24.",
+  "note": "One check is added after all the existing ones: the terms must name a thesis version. It can only refuse more. Empty gains still become sweep. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:54a375f3561e0767db49d318827c8bb59cecf754b86aede4ada3511c8b4ce7e9",
-  "codeHash": "sha256:8f56cc8d8c8a0a079c3ed601281bd77e8be458e9300265976e7150632fd65516",
-  "startLine": 212,
-  "endLine": 225,
-  "recordedAt": "2026-12-24T09:42:06.119Z"
+  "codeHash": "sha256:17ee21fa3f12cc9e35c5d72c52f999b8435d869890578eb155909065f6919617",
+  "startLine": 215,
+  "endLine": 231,
+  "recordedAt": "2026-12-24T16:23:01.054Z"
 }

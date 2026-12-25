@@ -1021,3 +1021,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-185695ff56c4
+  - type: covered_by
+    from: SYM-gateway-execution-account-figures-ours
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:57:11.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4ce61de8cb1
+  - type: implements
+    from: SYM-gateway-execution-account-figures-ours
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:57:11.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-136baf70d00f
+  - type: covered_by
+    from: SYM-gateway-execution-account-allowance-fororder
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:58:05.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e5ee716b589
+  - type: implements
+    from: SYM-gateway-execution-account-allowance-fororder
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:58:05.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f5a05082c08
+  - type: covered_by
+    from: SYM-gateway-execution-settlement-books-sent
+    to: TEST-execution-settlement
+    created_at: 2026-12-24T13:43:17.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c2baaa62e7c
+  - type: covered_by
+    from: SYM-gateway-execution-settlement-books-sent
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:43:17.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e41a44793611
+  - type: implements
+    from: SYM-gateway-execution-settlement-books-sent
+    to: REQ-execution-settling-needs-proof
+    created_at: 2026-12-24T13:43:17.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0909ae76111a
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-asking-try
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:40:29.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57a0b984e4f4
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-asking-try
+    to: REQ-fiefs-asked-change-possible
+    created_at: 2026-12-24T14:40:29.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c90c34acb9d7
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-terms
+    to: REQ-execution-simulated-broker-cash
+    created_at: 2026-12-25T01:14:53.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b0bcbce1ac2
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-terms
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:14:53.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5902230a7d13

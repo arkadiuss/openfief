@@ -1224,31 +1224,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-de8c5ea54f94
-  - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-week-closes
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:31:14.554Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3b82846b0c50
   - type: implements
-    from: SYM-m1-execution-brokertest-market-market-openorders
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:35:35.024Z
+    from: SYM-m1-execution-simbroker-postgres-store-store-events
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:14:00.405Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-63cc5b591c94
+    id: rel-1ad126169532
   - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-openorders
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:35:35.046Z
+    from: SYM-m1-execution-simbroker-postgres-store-store-events
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:14:00.424Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-616ac6688db4
+    id: rel-defe44af6ea5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-testanswerthatisnottaken
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:46:33.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60a5be369883
   - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-openorders
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:35:35.070Z
+    from: SYM-m1-execution-postgres-store-store-keepunbooked
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:51:21.051Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-916784fc7586
+    id: rel-5f8339881609
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-keepunbooked
+    to: REQ-execution-kept-fill-answered
+    created_at: 2026-12-24T14:51:21.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8b9d601139e
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-fiefapprovalviews
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:45:53.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1412ef1ba138
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-fiefapprovalviews
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-24T14:45:54.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2f1dc24b097
+  - type: executable_for
+    from: SYM-approval-identity-recordid-test-testrecordidisthekernels
+    to: TEST-identity-record-id
+    created_at: 2026-12-24T17:08:08.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5e9515bcf1d
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokerdatabase-test-failswith
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:05:04.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b247abaff32

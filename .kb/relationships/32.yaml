@@ -1427,6 +1427,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa83935404a6
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-settling-test-testunaccountedordersaresettledtogether
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:12.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18eed1acb26d
+  - type: covered_by
+    from: SYM-gateway-execution-brokertest-brokertest-broker-movecash
+    to: TEST-execution-brokertest
+    created_at: 2026-12-24T17:11:44.477Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-453c327cc52b
+  - type: implements
+    from: SYM-gateway-execution-brokertest-brokertest-broker-movecash
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-24T17:11:44.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65d7d9d1d097
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-reads
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:08:35.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b1ce36f797a
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-unreadapproval
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T17:10:24.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e8796946b61
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-unreadapproval
+    to: REQ-ui-approvals-in-inbox
+    created_at: 2026-12-24T17:10:24.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30d8f59eb732
   - type: specified_by
     from: REQ-demo-price-each-trading-day
     to: SCEN-demo-price-each-trading-day
@@ -1455,3 +1497,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1e9e328e21c
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-connection
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T16:21:30.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c78bc0b95cb
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-connection
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:21:30.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f44f4c090d57
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-testfirstreached
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:08:10.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e2bb415dae7

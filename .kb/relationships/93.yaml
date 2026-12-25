@@ -1728,6 +1728,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0aaf9c819077
+  - type: specified_by
+    from: REQ-execution-answered-fill-outside
+    to: SCEN-execution-answered-fill-outside
+    created_at: 2026-12-24T14:45:12.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acbaa2407075
   - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-beginapproval
     to: TEST-ui-approvals

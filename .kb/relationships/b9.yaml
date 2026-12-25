@@ -1658,3 +1658,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33d449cf2e8f
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-modechange
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:43:44.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0428041108e4
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-modechange
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:43:44.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e901e87ccafa

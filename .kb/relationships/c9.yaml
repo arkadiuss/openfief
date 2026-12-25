@@ -1616,10 +1616,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3561311cc8e1
-  - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-marketat-fills
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:32:24.179Z
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-hasanswer
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:50:28.865Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-7a485c206716
+    id: rel-05891d08f710
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-byhand-store-hasanswer
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T14:50:28.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c42b716c56fd
+  - type: implements
+    from: SYM-gateway-execution-postgres-byhand-store-hasanswer
+    to: REQ-execution-kept-fill-answered
+    created_at: 2026-12-24T14:50:28.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce6f15d39ff4
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-newfiefof
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:49:16.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81bd96a76aa8
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-newfiefof
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:49:16.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70b27127b65e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-askedchange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:53:41.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62ef99482841
+  - type: executable_for
+    from: SYM-approval-kernel-id-test-testisrecordid
+    to: TEST-kernel-record-id
+    created_at: 2026-12-24T17:08:45.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f9c5d61c69b
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-testadayistrieduntilitisover
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T01:07:46.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f91a16dde4e6
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractlongnumbers
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:11:10.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ac3bdce01fa

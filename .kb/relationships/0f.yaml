@@ -1539,6 +1539,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69089f0791df
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-fiefterms
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:53:34.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2040e1f101ba
   - type: implements
     from: SYM-m1-cmd-core-demoprices-adddemoprices-kind
     to: REQ-demo-price-each-trading-day

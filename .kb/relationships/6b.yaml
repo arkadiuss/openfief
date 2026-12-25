@@ -1610,6 +1610,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b424cbed1f12
   - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-misreported-test-testfillofanotherorderisnotthewithdrawnones
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T14:47:18.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12c409897054
+  - type: covered_by
+    from: SYM-approval-kernel-id-isalnum
+    to: TEST-kernel-record-id
+    created_at: 2026-12-24T17:08:34.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa80cc87ac15
+  - type: implements
+    from: SYM-approval-kernel-id-isalnum
+    to: REQ-fiefs-plain-ids
+    created_at: 2026-12-24T17:08:35.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3715690257e
+  - type: executable_for
     from: SYM-m1-demo-crosscheck-test-flaggedmarks
     to: TEST-demo-cross-checks
     created_at: 2026-12-24T14:28:57.492Z
@@ -1630,3 +1651,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba018fb4726c
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzenforced-test-testwrapperspassonthatgrantsareenforced
+    to: TEST-core-mcp
+    created_at: 2026-12-24T16:30:21.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eb8142b9c8d

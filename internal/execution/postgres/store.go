@@ -268,7 +268,9 @@ func (b *band) quote(d *decoder) fiefs.Quote {
 // of a fief that is over or of an intent never routed isn't added either when the
 // fill is kept for its intent with another reason, but for one kept as unreadable that
 // has a better reason now, or booked already: to whatever order, but for one whose ID
-// is taken or whose intent is unknown, to the order it names or its intent's.
+// is taken or whose intent is unknown, to the order it names or its intent's. Once a fill
+// is booked outside any fief, another report of it that an order of ours could take is
+// added as one whose ID is taken.
 func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.Time) (bool, error) {
 	i, f := &u.Intent, &u.Fill
 	n, err := nums(f.Quantity.Decimal(), f.Price.Amount(), f.Fee.Amount())
@@ -285,20 +287,23 @@ func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.T
 		code := i.Instrument.ISIN.String()
 		isin, symbol = &code, &i.Instrument.Symbol
 	}
+	trade := said(u.Order.Side, u.Order.Instrument)
 	tag, err := s.db.Exec(ctx, `
 		INSERT INTO execution.unbooked_fill (
 			account_id, execution_id, intent_id, why, fief_id, broker_order_id, side, isin, symbol,
-			units, price, fee, order_units, order_limit, currency, filled_at, kept_at, fee_currency)
+			units, price, fee, order_units, order_limit, currency, filled_at, kept_at, fee_currency, said_side, said_isin, said_symbol)
 		SELECT $1, $2, $3, $4, NULLIF($5, ''), $6, NULLIF($7, ''), $8, $9,
-			$10::numeric, $11::numeric, $12::numeric, $13::numeric, $14::numeric, $15, $16::timestamptz, $17::timestamptz, NULLIF($18, '')
+			$10::numeric, $11::numeric, $12::numeric, $13::numeric, $14::numeric, $15, $16::timestamptz, $17::timestamptz, NULLIF($18, ''), $19, $20, $21
 		WHERE $4 IN ('outside_fief', 'unexplained') OR NOT EXISTS (
 			SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.account_id = $1 AND f.execution_id = $2
 				AND ($4 NOT IN ('execution_id_taken', 'unknown_intent') OR f.intent_id = $3 OR o.broker_order_id = $6)
 			UNION ALL SELECT FROM execution.unbooked_fill
-				WHERE account_id = $1 AND execution_id = $2 AND intent_id = $3 AND ($4 = 'unreadable' OR why <> 'unreadable'))
+				WHERE account_id = $1 AND execution_id = $2 AND intent_id = $3 AND ($4 = 'unreadable' OR why <> 'unreadable')
+					AND ($4 <> 'execution_id_taken' OR NOT EXISTS (SELECT FROM execution.outside_fill WHERE account_id = $1 AND execution_id = $2)))
 		ON CONFLICT DO NOTHING`,
 		string(u.Order.Account), string(f.ID), string(i.ID), string(u.Why), string(i.Fief), string(u.Order.BrokerID), string(i.Side),
-		isin, symbol, n[0], n[1], n[2], order[0], order[1], f.Price.Currency().String(), storable(f.At), at, f.Fee.Currency().String())
+		isin, symbol, n[0], n[1], n[2], order[0], order[1], f.Price.Currency().String(), storable(f.At), at, f.Fee.Currency().String(),
+		trade[0], trade[1], trade[2])
 	if err != nil {
 		return false, fmt.Errorf("writing the fill: %w", err)
 	}
@@ -319,6 +324,21 @@ func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.T
 		return false, fiefsapp.ErrFillElsewhere
 	}
 	return false, nil
+}
+
+// said returns the side, the ISIN and the symbol that a report names, each nil when it
+// names none.
+func said(side execution.Side, in ledger.Instrument) [3]*string {
+	var out [3]*string
+	if side == execution.SideBuy || side == execution.SideSell {
+		text := string(side)
+		out[0] = &text
+	}
+	if in.Validate() == nil {
+		code := in.ISIN.String()
+		out[1], out[2] = &code, &in.Symbol
+	}
+	return out
 }
 
 // lastYear is the last one a report's time is stored of: the four digits a date has.
@@ -354,7 +374,8 @@ func orderNums(u *app.UnbookedFill) ([2]*string, error) {
 func (s *Store) Unreadable(ctx context.Context, fief fiefs.ID) ([]app.UnbookedFill, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT u.intent_id, u.account_id, u.broker_order_id, u.order_units::text, u.order_limit::text, u.currency,
-			u.execution_id, u.units::text, u.price::text, u.fee::text, u.filled_at
+			u.execution_id, u.units::text, u.price::text, u.fee::text, u.filled_at,
+			COALESCE(u.said_side, ''), COALESCE(u.said_isin, ''), COALESCE(u.said_symbol, '')
 		FROM execution.unbooked_fill u
 		WHERE u.fief_id = $1 AND u.why = 'unreadable'
 			AND NOT EXISTS (SELECT FROM execution.fill f
@@ -392,20 +413,23 @@ func (s *Store) Owners(ctx context.Context, o *execution.Order) ([]fiefs.ID, err
 
 // unresolvedOf selects the names of the kept fills that may be of fief, an SQL
 // expression: those kept under it, and those kept elsewhere whose report named an order
-// of its, on its account or on none. A report is done once its execution ID is booked
+// of its, on its account or on none, but for those of which the owner said that they aren't
+// the fief's. A report is done once its execution ID is booked
 // for its intent or to the broker's order it named, whatever else of it was wrong; one
 // booked to any other order may be another fill. So may one booked to an order of the ID
 // it named when it named no account and several have one: only its intent tells then.
 func unresolvedOf(fief string) string {
 	return `
-		SELECT u.execution_id, u.intent_id, u.broker_order_id, u.account_id
+		SELECT DISTINCT u.execution_id, u.intent_id, u.broker_order_id, u.account_id
 		FROM (
-			SELECT execution_id, intent_id, broker_order_id, account_id FROM execution.unbooked_fill WHERE fief_id = ` + fief + ` AND why <> 'outside_fief'
+			SELECT execution_id, intent_id, broker_order_id, account_id, why FROM execution.unbooked_fill WHERE fief_id = ` + fief + ` AND why <> 'outside_fief'
 			UNION
-			SELECT k.execution_id, k.intent_id, k.broker_order_id, k.account_id
+			SELECT k.execution_id, k.intent_id, k.broker_order_id, k.account_id, k.why
 			FROM execution.intent i JOIN execution.broker_order o USING (intent_id) JOIN execution.unbooked_fill k USING (broker_order_id)
 			WHERE i.fief_id = ` + fief + ` AND o.broker_order_id <> '' AND k.account_id IN ('', o.account_id) AND k.fief_id IS DISTINCT FROM ` + fief + `) u
-		WHERE NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.execution_id = u.execution_id
+		WHERE NOT EXISTS (SELECT FROM execution.kept_fill_answer a WHERE a.account_id = u.account_id AND a.execution_id = u.execution_id
+				AND a.intent_id = u.intent_id AND a.why = u.why AND a.fief_id = ` + fief + `)
+			AND NOT EXISTS (SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.execution_id = u.execution_id
 			AND (f.intent_id = u.intent_id
 				OR (o.broker_order_id = u.broker_order_id AND o.broker_order_id <> '' AND (u.account_id = f.account_id
 					OR (u.account_id = '' AND 1 = (SELECT count(*) FROM execution.broker_order n WHERE n.broker_order_id = u.broker_order_id))))))`
@@ -440,11 +464,13 @@ func (s *Store) KeptFills(ctx context.Context, fief fiefs.ID) ([]fiefs.FillID, e
 // scanUnbooked reads one kept fill, all but its fief.
 func scanUnbooked(row pgx.CollectableRow) (app.UnbookedFill, error) {
 	var (
-		intent, currency string
-		o                orderRow
-		f                fillRow
+		intent, currency   string
+		side, isin, symbol string
+		o                  orderRow
+		f                  fillRow
 	)
-	if err := row.Scan(&intent, &o.Account, &o.Broker, &o.Units, &o.Limit, &currency, &f.ID, &f.Units, &f.Price, &f.Fee, &f.At); err != nil {
+	if err := row.Scan(&intent, &o.Account, &o.Broker, &o.Units, &o.Limit, &currency, &f.ID, &f.Units, &f.Price, &f.Fee, &f.At,
+		&side, &isin, &symbol); err != nil {
 		return app.UnbookedFill{}, fmt.Errorf("scanning a kept fill: %w", err)
 	}
 	d := &decoder{}
@@ -454,6 +480,7 @@ func scanUnbooked(row pgx.CollectableRow) (app.UnbookedFill, error) {
 		Order: execution.Order{
 			BrokerID: execution.BrokerOrderID(o.Broker), Account: ledger.AccountID(o.Account),
 			Quantity: decode(d, o.Units, kernel.ParseQuantity), Limit: d.money(o.Limit),
+			Side: execution.Side(side), Instrument: d.instrument(isin, symbol),
 		},
 		Fill: f.fill(d),
 	}

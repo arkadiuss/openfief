@@ -1392,3 +1392,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f432f8363787
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-wholepln
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:02:05.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8571ea10f7f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-wantnofalseshortage
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:13:53.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eacc22336d4f
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzenforced-monitored-enforcestokengrants
+    to: TEST-core-mcp
+    created_at: 2026-12-24T16:29:57.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68647a84988f
+  - type: implements
+    from: SYM-rights-cmd-core-authzenforced-monitored-enforcestokengrants
+    to: REQ-views-mcp-needs-grant-enforcement
+    created_at: 2026-12-24T16:29:57.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7646f70e8953

@@ -1469,3 +1469,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-08975f9e32e6
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractcancel
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:00:21.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e6be96ced06
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-migrate-migrate
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:12:54.077Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7fd3d5a523c
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-migrate-migrate
+    to: TEST-execution-simulated-broker-migrations
+    created_at: 2026-12-24T17:12:54.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c3ff4642289
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-migrate-migrate
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:12:54.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63583f208f74
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-requests
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:39:40.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58c58538c7e1
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-requests
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:39:40.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f148a7d0d414
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-gainswords
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:46:52.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2de40823270
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-gainswords
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-24T14:46:52.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f53b8f621c85

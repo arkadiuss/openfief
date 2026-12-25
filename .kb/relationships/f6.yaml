@@ -1434,27 +1434,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-774cb363584f
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-newmarket
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:34:26.223Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1fd4d778ad2d
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-newmarket
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:34:26.258Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-54892ee6ddd8
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-newmarket
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:34:26.298Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-55814b0c6fd3
   - type: executable_for
     from: SYM-orch-cmd-core-wakes-stop-test-wakesfixture-queued
     to: TEST-core-wakes-stop
@@ -1462,3 +1441,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f66ad1c517b
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractdays
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T16:59:59.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-040cbbafcee6
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-tosettle
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:41:58.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6eca71755695
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-gateway-tosettle
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:41:58.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8e6ac886ee7
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-gateway-tosettle
+    to: REQ-execution-unaccounted-orders-together
+    created_at: 2026-12-24T13:41:58.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0968cff4a97
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-openin
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:06.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64a666f192c5
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-book-test-owesnothing
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T01:04:44.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19fef240fce7

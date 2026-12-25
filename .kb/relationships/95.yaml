@@ -1259,6 +1259,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6a9e9aaa8de
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-namesof
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:41:08.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68333be3e6a1
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-namesof
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:41:08.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-645d7f139f52
+  - type: implements
+    from: SYM-gateway-execution-app-byhand-namesof
+    to: REQ-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T13:41:08.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-816834fc0e3a
   - type: verified_by
     from: SCEN-ui-approval-content-reencoded
     to: TEST-ui-approvals
@@ -1294,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b847d9b51dd6
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testrefusedtakebackisnotofferedagain
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:07:27.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4f7bfd569ca

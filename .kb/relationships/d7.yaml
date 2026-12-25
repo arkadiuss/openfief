@@ -1210,6 +1210,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-08a75a36915c
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-migrate-migration
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:12:47.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-013d19952634
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-migrate-migration
+    to: TEST-execution-simulated-broker-migrations
+    created_at: 2026-12-24T17:12:47.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59834bcacda3
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-migrate-migration
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:12:47.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db708bccb3bf
   - type: verified_by
     from: SCEN-ui-approval-page-shows-what-is-signed
     to: TEST-ui-approvals
@@ -1259,3 +1280,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0f5ec704b651
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-amountwords
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:46:39.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2da00b6f07d7
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-amountwords
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-24T14:46:39.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41cd481b105b
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-thesisversions-thesisversion
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:51:32.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1310c70593f9
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-thesisversions-thesisversion
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:51:32.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bfa31a6d902

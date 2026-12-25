@@ -1511,3 +1511,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-015c062558bb
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:11:03.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bccec55e9482
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:11:03.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0698546baeec
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:11:03.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4d52b988595
+  - type: covered_by
+    from: SYM-gateway-execution-account-leeway
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:57:23.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd880f7df9f3
+  - type: implements
+    from: SYM-gateway-execution-account-leeway
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:57:23.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-717e1b0ba73c
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-budgetledger-answer
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:48:24.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07272d041b39
+  - type: implements
+    from: SYM-gateway-execution-app-answering-budgetledger-answer
+    to: REQ-execution-kept-fill-answered
+    created_at: 2026-12-24T14:48:24.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52d35e8c0350
+  - type: covered_by
+    from: SYM-gateway-execution-account-sent-pastlimit
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:10:07.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-575878514d0d
+  - type: implements
+    from: SYM-gateway-execution-account-sent-pastlimit
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:10:07.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a161b75dd088
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-check
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:44:37.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac79e31793e1
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-check
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:44:37.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a22a5444ed09
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-check
+    to: REQ-fiefs-plain-ids
+    created_at: 2026-12-24T17:09:11.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1124df51c6e1
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: REQ-execution-simulated-broker-cash
+    created_at: 2026-12-25T01:12:30.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aea3cacffa02

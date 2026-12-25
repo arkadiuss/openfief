@@ -1294,3 +1294,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7969d670303
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-days
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T00:58:08.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77e0822673ea
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-days
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T00:58:08.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ef1d6f4f0ec
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-days
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-25T00:58:08.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bade9a435b85
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-days
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T00:58:09.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c90f599ebba
