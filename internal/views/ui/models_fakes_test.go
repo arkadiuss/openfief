@@ -80,7 +80,7 @@ func (f *fakeModelSettings) GetModelSettings(_ context.Context, r *connect.Reque
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	out := &modelsv1.GetModelSettingsResponse{AgentsEnabled: f.enabled, Broken: f.broken, OpinionsEnabled: f.opinions, Demo: f.demo}
-	for _, feature := range []string{"ask", "maintainer", "mcp"} {
+	for _, feature := range []string{"ask", "maintainer", "mcp", "agents"} {
 		out.Features = append(out.Features, &modelsv1.FeatureToggle{Feature: feature, Enabled: f.toggles[feature]})
 	}
 	for _, role := range []string{"ask", "maintainer"} {

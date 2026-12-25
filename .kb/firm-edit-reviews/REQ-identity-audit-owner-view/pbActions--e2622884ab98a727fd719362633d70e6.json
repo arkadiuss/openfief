@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/connectapi/service.go",
   "symbol": "pbActions",
   "verdict": "keeps",
-  "note": "Returns the same map with the approvals' seven actions added, so the owner's page can show and filter them; the test over every action still passes. Agent's review, not shown to the author.",
+  "note": "The grants' actions moved to a function of their own that is copied in, with the two for thesis grants. The owner still sees and filters every action. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:30fa4044defc81449034bfbbfd0c5174601da18c85196f28e942a315aab40ab3",
-  "codeHash": "sha256:35ee2cfea5b191f8cda329ba59d0f3678aa3babfab9f7fc31915bd98dcea7bca",
-  "startLine": 330,
-  "endLine": 391,
-  "recordedAt": "2026-12-23T17:59:55.201Z"
+  "codeHash": "sha256:e7e3ef750a2a249120fe8e97a385d58388668185bdeb94083d7bb8f5cb48e64c",
+  "startLine": 328,
+  "endLine": 388,
+  "recordedAt": "2026-12-24T22:18:24.153Z"
 }

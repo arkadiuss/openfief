@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d276-6-removed-passkey-voids-unused-approvals",
+  "sourceFile": "internal/identity/app/people.go",
+  "symbol": "Auth.revokeStored",
+  "verdict": "keeps",
+  "note": "The viewer's passkeys are disabled by the same call in the same transaction, which voids their unused approvals. It only also returns the grants it ended. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:919f347a2ca38cae741843bc46261f636389d1b1fe37277fe8c0907fe90f8ebe",
+  "codeHash": "sha256:ad03fbe78cfe1948f1627e2958d8b5810fdc7a3d43838dc86e472a599b52dff3",
+  "startLine": 196,
+  "endLine": 220,
+  "recordedAt": "2026-12-25T00:40:28.490Z"
+}

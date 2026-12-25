@@ -1463,6 +1463,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-854fc4d8e939
   - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-check
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:58:00.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63559c5f0513
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-check
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:58:00.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82e7fb01ea09
+  - type: covered_by
     from: SYM-gateway-execution-account-allowance-fortrade
     to: TEST-execution-compare-account
     created_at: 2026-12-24T12:57:53.803Z
@@ -1518,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d969d14c0115
+  - type: specified_by
+    from: REQ-identity-grants-at-once
+    to: SCEN-identity-grants-at-once
+    created_at: 2026-12-24T23:41:18.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b7162f37e6f
+  - type: specified_by
+    from: REQ-identity-grants-at-once
+    to: SCEN-identity-grants-ended-twice
+    created_at: 2026-12-25T01:45:49.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-173233dfd861

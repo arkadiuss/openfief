@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-models-switch-default-off",
+  "sourceFile": "internal/modelrouter/switch.go",
+  "symbol": "Features",
+  "verdict": "keeps",
+  "note": "The agents' toggle, which D-212 asks for too, joins the three under the same switch. Without a stored row it is off, and the three features stay as they were. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:156cb511a8b54be30f050c918dc3de7f9fc0c184a44572232fb0c192652e0143",
+  "codeHash": "sha256:123c4e9a9ae17114bea7b333ec0d116aa13ace9f955b2cb99b6fd5406c688408",
+  "startLine": 31,
+  "endLine": 33,
+  "recordedAt": "2026-12-24T22:18:24.153Z"
+}

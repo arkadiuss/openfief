@@ -8,6 +8,7 @@
 // network is gone, and empties its cache on sign-out; an action the fake core refuses for want of a recent passkey
 // check (D-183) asks to confirm with a passkey, runs the check with Chromium's virtual authenticator, and goes ahead;
 // adding a passkey takes two buttons and two prompts, and an enrollment link is shown only once a passkey signed it (D-183);
+// signing in opens the page that was asked for, and a link from another site opens its page without a new sign-in;
 // at 360 px the overview's Ask box (D-194) takes "/", answers a suggestion chip, a typed command and one it doesn't
 // understand, its chart card switches to the performance, and the Inbox shows its side column of Ask suggestions; with a
 // model (D-203) it says where a question goes, shows the model's text with the card it read, a refusal with the box's commands as chips, a clarifying answer with its choices, and refuses a question no model may receive;
@@ -1088,6 +1089,43 @@ async function passkeyCheck(browser) {
   await ctx.close();
 }
 
+// returnAfterLogin opens a page without a session, signs in with a passkey and must land on that page; then it follows a link to a
+// page from another site, as from a mail: the browser holds back the SameSite=Strict cookie, and the page opens all the same, with
+// no new sign-in, while a browser without a session ends on the login page and stays there. The first round runs without the
+// service worker, the second with it, since it sends a page's request on itself.
+async function returnAfterLogin(browser) {
+  const asked = base + '/inbox/approvals/00112233445566aa';
+  for (const serviceWorkers of ['block', 'allow']) {
+    const ctx = await browser.newContext({ serviceWorkers });
+    const page = await ctx.newPage();
+    await ownersAuthenticator(ctx, page);
+    await page.route('http://mail.example/', (r) => r.fulfill({ contentType: 'text/html', body: `<a href="${asked}">the approval</a>` }));
+    const fromMail = async () => {
+      await page.goto('http://mail.example/');
+      await page.click('a');
+    };
+    await fromMail();
+    await page.waitForSelector('[data-webauthn="login"]', { timeout: 10_000 });
+    await page.waitForLoadState('networkidle');
+    check(new URL(page.url()).pathname === '/login', `${serviceWorkers}: a link from a mail without a session opened ${page.url()}`);
+    await Promise.all([page.waitForURL(asked, { timeout: 30_000 }), page.click('[data-webauthn="login"]')]);
+    await page.waitForLoadState('networkidle');
+    const session = (await ctx.cookies()).find((c) => c.name === '__Host-openfief_session');
+    check(session?.sameSite === 'Strict', `${serviceWorkers}: the session cookie is SameSite=${session?.sameSite}, want Strict`);
+    if (serviceWorkers === 'allow') {
+      await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 10_000 });
+    }
+    const sent = [];
+    page.on('request', (r) => { if (r.isNavigationRequest()) { sent.push(r.url()); } });
+    await fromMail();
+    await page.waitForSelector('.top nav', { timeout: 10_000 }).catch(() => {});
+    await page.waitForLoadState('networkidle');
+    check(page.url() === asked && await page.locator('[data-webauthn="login"]').count() === 0,
+      `${serviceWorkers}: a link from a mail while signed in ended on ${page.url()} after ${sent.join(' ')}`);
+    await ctx.close();
+  }
+}
+
 // people checks the Access page's People section (D-210): the invitation form first shows who, what and until when, with no
 // link, and shows the one-time link once the owner's passkey signs it (D-183), and Revoke asks for a confirmation first; the section
 // does not scroll sideways at 360 px.
@@ -1493,6 +1531,7 @@ try {
   await addPasskey(browser);
   await approvals(browser);
   await fiefs(browser);
+  await returnAfterLogin(browser);
   await people(browser);
   await auditLog(browser);
   await viewerEmpty(browser);

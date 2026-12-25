@@ -1441,6 +1441,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9aaf394c5ec
+  - type: verified_by
+    from: SCEN-ui-link-from-another-site
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:07:38.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d9ca025cdfc
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-householdgrants
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T17:00:22.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-730d6c041b88
+  - type: covered_by
+    from: SYM-rights-cmd-core-agents-agentgate-agentson
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:02:04.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40c6ad064cbc
+  - type: implements
+    from: SYM-rights-cmd-core-agents-agentgate-agentson
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:02:04.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcae5d8c801d
   - type: implements
     from: SYM-m1-execution-app-simbroker-market-firstreached
     to: REQ-execution-simulated-market
@@ -1490,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-340e495d5ca9
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fake-test-fake-writerelationships
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:46:37.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34e419a7901c

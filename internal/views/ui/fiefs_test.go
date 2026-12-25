@@ -67,6 +67,21 @@ func TestTheFiefsPagesAreTheOwnersAlone(t *testing.T) {
 	wantStatus(t, rec, http.StatusSeeOther)
 }
 
+// TestAFiefsPageOpensAfterSigningIn asks for the fiefs' pages without a session: the
+// sign-in keeps the page and where each of its parts stood.
+func TestAFiefsPageOpensAfterSigningIn(t *testing.T) {
+	t.Parallel()
+	for asked, want := range map[string]string{
+		fiefsPath + "?after=abc":                                 fiefsPath + "?after=abc",
+		fiefsPath + "/fief-1?waiting=a&orders=b&history=c&ask=d": fiefsPath + "/fief-1?history=c&orders=b&waiting=a",
+		fiefsPath + "/fief-1/kill":                               "",
+	} {
+		if got := returnPage(asked); got != want {
+			t.Errorf("%s: %q, want %q", asked, got, want)
+		}
+	}
+}
+
 func TestTheFiefsPagesWithACoreThatServesNone(t *testing.T) {
 	t.Parallel()
 	for name, h := range map[string]*harness{

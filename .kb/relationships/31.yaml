@@ -1330,6 +1330,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1edea48a3ab5
   - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-fiefprojector
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:56:33.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1923bb63a09b
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-fiefprojector
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:56:33.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00e1a61f9034
+  - type: covered_by
+    from: SYM-rights-cmd-core-agents-agentstoggled
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:01:55.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d47058f86c12
+  - type: implements
+    from: SYM-rights-cmd-core-agents-agentstoggled
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:01:55.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c049b6d3ae1e
+  - type: covered_by
+    from: SYM-rights-cmd-core-agents-gatedauthorizer-rights
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:03:04.901Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c7e29626115
+  - type: implements
+    from: SYM-rights-cmd-core-agents-gatedauthorizer-rights
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:03:04.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5594ee2dcf1f
+  - type: covered_by
     from: SYM-approval-views-app-answer-approvals-content-checkthesis
     to: TEST-approval-formats
     created_at: 2026-12-24T14:44:46.600Z

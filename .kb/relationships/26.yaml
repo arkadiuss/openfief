@@ -1505,6 +1505,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-2c676a38cc36
   - type: executable_for
+    from: SYM-rights-internal-identity-postgres-thesisgrantsaudit-test-testthesisgrantaudittrailoverpostgres
+    to: TEST-identity-thesis-grants-postgres
+    created_at: 2026-12-24T20:17:22.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b3454f27f92
+  - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-rig-broker
     to: TEST-execution-simulated-broker-contract
     created_at: 2026-12-24T16:58:27.940Z

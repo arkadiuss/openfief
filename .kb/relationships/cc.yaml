@@ -1224,3 +1224,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54f01b385164
+  - type: executable_for
+    from: SYM-rights-internal-views-ui-afterlogin-test-testloginleadsback
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:10:15.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11b4990d5535

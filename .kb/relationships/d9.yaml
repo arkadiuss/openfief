@@ -1434,6 +1434,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2c1c2ac0f9d
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contractreaders
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T17:00:11.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33bc2ceaad93
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-signedamount
     to: TEST-core-fief-approvals-mapping
@@ -1448,3 +1455,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9606e131dbc
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-interrupted-revokegrants
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:42:14.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffb1df044383
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-heldgrants
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:43:08.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79526c75427f
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-tuple-resourceid
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-24T23:43:28.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8960a6d3a0dc
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-tuple-resourceid
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-24T23:43:28.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6aa3e1ff040b

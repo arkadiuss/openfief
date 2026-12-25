@@ -1630,3 +1630,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6049c065413
+  - type: covered_by
+    from: SYM-rights-internal-views-ui-audit-isgrant
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:17:33.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1211c42aa472
+  - type: implements
+    from: SYM-rights-internal-views-ui-audit-isgrant
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:17:33.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7146f9e9e054
+  - type: verified_by
+    from: SCEN-identity-grants-ended-twice
+    to: TEST-identity-grants-contract
+    created_at: 2026-12-25T01:45:47.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acdc0c69aece
+  - type: verified_by
+    from: SCEN-identity-grants-ended-twice
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T01:45:47.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdb2ac4769a3

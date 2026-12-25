@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db3daf1495f5
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-gonemeanwhile
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T00:20:04.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aacdbfe218a0
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-gonemeanwhile
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-25T00:20:04.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ae55919869b

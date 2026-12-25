@@ -1560,3 +1560,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ec02aa3c369
+  - type: covered_by
+    from: SYM-rights-internal-views-ui-afterlogin-iscontrol
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:08:42.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ca57a64e45d
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-iscontrol
+    to: REQ-ui-return-after-login
+    created_at: 2026-12-24T16:08:42.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fa6ee2d242d
+  - type: covered_by
+    from: SYM-rights-internal-identity-fief-fiefaction-needsthesisgrant
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:07:03.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8207dc15fb1b
+  - type: implements
+    from: SYM-rights-internal-identity-fief-fiefaction-needsthesisgrant
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:07:03.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9253ff6f51c

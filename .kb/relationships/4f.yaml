@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6dc69b3081f7
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-pass
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:41:24.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8bd38467f9b
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-pass
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-24T23:41:24.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-389a15a9ae95

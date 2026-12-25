@@ -1547,6 +1547,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-43217fd312a1
   - type: executable_for
+    from: SYM-rights-internal-identity-fief-test-fiefrecord
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:54:57.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2e435ce04b2
+  - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-newsimulated
     to: TEST-core-simulated-broker
     created_at: 2026-12-24T16:56:37.743Z

@@ -34,6 +34,9 @@ type loginData struct {
 	// after signing out everywhere (signOutEverywhere): who each is for and when it
 	// ends.
 	InvitesLeft []inviteRow
+	// Next is the page that was asked for, which signing in opens, already checked
+	// (returnPage); empty for the overview.
+	Next string
 }
 
 // loginPage shows the ways in the core offers at this origin: the passkey
@@ -46,7 +49,7 @@ func (s *server) loginPage(w http.ResponseWriter, r *http.Request) { s.showLogin
 // everywhere, if any.
 func (s *server) showLogin(w http.ResponseWriter, r *http.Request, left []*identityv1.Invite) {
 	origin := requestOrigin(r)
-	data := loginData{NeedsHTTPS: strings.HasPrefix(origin, "http://") && !localHTTP(origin), InvitesLeft: inviteRows(left, nil, nil)}
+	data := loginData{NeedsHTTPS: strings.HasPrefix(origin, "http://") && !localHTTP(origin), InvitesLeft: inviteRows(left, nil, nil), Next: returnPage(r.URL.Query().Get(nextParam))}
 	methods, err := s.auth.GetLoginMethods(r.Context(), connect.NewRequest(&identityv1.GetLoginMethodsRequest{Origin: origin}))
 	if err != nil {
 		s.log.WarnContext(r.Context(), "call to the core failed", "method", "GetLoginMethods", "code", connect.CodeOf(err).String())
@@ -109,7 +112,7 @@ func (s *server) loginFinish(w http.ResponseWriter, r *http.Request) {
 }
 
 // demoLogin starts a read-only demo session (CreateDemoSession) and opens
-// the overview.
+// the page that was asked for.
 func (s *server) demoLogin(w http.ResponseWriter, r *http.Request) {
 	resp, err := s.auth.CreateDemoSession(r.Context(), connect.NewRequest(&identityv1.CreateDemoSessionRequest{Origin: requestOrigin(r)}))
 	if err != nil {
@@ -117,7 +120,7 @@ func (s *server) demoLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	setSession(w, resp.Msg.GetSessionToken(), resp.Msg.GetSession())
-	http.Redirect(w, r, "/", http.StatusSeeOther)
+	http.Redirect(w, r, afterLogin(r.PostFormValue(nextParam)), http.StatusSeeOther) //nolint:gosec // returnPage lets through nothing but a listed page of this UI
 }
 
 // enrollPage serves the page that creates a passkey from an enrollment

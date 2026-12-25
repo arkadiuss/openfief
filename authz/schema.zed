@@ -9,7 +9,8 @@
 // name (D-209); and demo sessions hold the household grant (D-163). The contract
 // test (internal/identity/spicedb) checks that SpiceDB answers as identity.MayAct
 // does when every holder of read access has the household grant; GrantPolicy's
-// tests check narrower grants.
+// tests check narrower grants. Agents and the fiefs they hold are SpiceDB's
+// alone (D-261): the policy knows no agent and refuses each.
 
 // person is someone with their own passkey: the owner, and from the second
 // alpha the viewers the owner enrolls (D-65).
@@ -24,6 +25,11 @@ definition view_plugin {}
 // demo_session is a read-scoped session from the demo authenticator.
 definition demo_session {}
 
+// agent is an agent, by its instance's name (D-27). It is a principal of its own
+// and stands in no relation but fief#agent: it views and changes no account, and
+// no grant can name it (D-163, D-261).
+definition agent {}
+
 // sleeve is one of the household's sleeves (D-71). A grant of a sleeve
 // covers every account in it, those placed there later too (D-209).
 definition sleeve {
@@ -31,8 +37,15 @@ definition sleeve {
 	// view (D-209). A grant only ever lets its holder view.
 	relation viewer: person | script_token | view_plugin
 
+	// thesis_viewer is granted the theses of every fief in the sleeve's accounts,
+	// apart from what a viewer sees: neither grant gives the other.
+	relation thesis_viewer: person | script_token | view_plugin
+
 	// view is viewing every account in the sleeve.
 	permission view = viewer
+
+	// view_theses is reading those theses.
+	permission view_theses = thesis_viewer
 }
 
 // household is the one household an installation serves, with no tenants
@@ -50,8 +63,15 @@ definition household {
 	// change_accounts is changing every account of the household.
 	permission change_accounts = owner
 
+	// thesis_reader is granted the theses of every fief of the household,
+	// apart from what a reader sees. Every demo session has it.
+	relation thesis_reader: person | script_token | view_plugin | demo_session:*
+
 	// view_accounts is viewing every account of the household.
 	permission view_accounts = change_accounts + reader
+
+	// view_theses is reading the thesis of every fief of the household.
+	permission view_theses = change_accounts + thesis_reader
 }
 
 // account is one of the household's accounts.
@@ -65,10 +85,63 @@ definition account {
 	// alone to view (D-65, D-164, D-209).
 	relation viewer: person | script_token | view_plugin
 
+	// thesis_viewer is granted the theses of this account's fiefs, apart from
+	// what a viewer sees.
+	relation thesis_viewer: person | script_token | view_plugin
+
 	// change is changing the account or anything recorded in it.
 	permission change = household->change_accounts
 
 	// view is reading the account and everything recorded in it: the
 	// owner's, a grant of the account, of its sleeve or of the household.
 	permission view = change + viewer + sleeve->view + household->view_accounts
+
+	// view_theses is reading the thesis, the reviews and the owner's feedback of
+	// the account's fiefs. It gives nothing of the account itself, and viewing
+	// the account gives none of it.
+	permission view_theses = change + thesis_viewer + sleeve->view_theses + household->view_theses
+}
+
+// fief is an agent's mandate over a part of an account (D-228).
+definition fief {
+	relation household: household
+
+	// agent is the one agent the fief is leased to; a fief that is over has none.
+	relation agent: agent
+
+	// account is the account the fief is in (D-285); without one only the owner
+	// sees the fief.
+	relation account: account
+
+	// act is what the fief's agent may ask of the gateway for it, and nobody
+	// else, the owner included. What it then may do is the gateway's to say
+	// (D-240).
+	permission act = agent
+
+	// change is deciding anything about the fief, the owner's alone (D-163).
+	permission change = household->change_accounts
+
+	// view is reading its lease, usage, mode and state, its intents with each
+	// policy decision, its orders and fills: they follow its account's grant.
+	permission view = change + account->view
+
+	// view_thesis is reading its thesis, its reviews and the owner's feedback,
+	// which follow a grant of their own.
+	permission view_thesis = change + account->view_theses
+}
+
+// thesis is what a fief is for (D-229). A thesis with no fief has no
+// relationships, so nobody does anything with it through this model.
+definition thesis {
+	// fief is a fief that is for the thesis.
+	relation fief: fief
+
+	// act is what the agent of a fief for the thesis may do with it.
+	permission act = fief->act
+
+	// change is deciding anything about the thesis, the owner's alone.
+	permission change = fief->change
+
+	// view is reading the thesis, which follows the theses' own grant.
+	permission view = fief->view_thesis
 }

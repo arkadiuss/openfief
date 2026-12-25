@@ -1301,6 +1301,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-079a10ac0b78
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-nofiefs
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:56:41.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-483ee2c365b9
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-nofiefs
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:56:41.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6024656aac3f
+  - type: executable_for
+    from: SYM-rights-cmd-core-agents-test-fiefknower-mayonfief
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:04:48.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01f8e7ab61f1
+  - type: verified_by
+    from: SCEN-identity-grants-at-once
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:41:16.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ad05e823bb0
+  - type: verified_by
+    from: SCEN-identity-grants-at-once
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-24T23:41:16.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d79fd8b8558e
   - type: implements
     from: SYM-m1-execution-app-simbroker-market-state-fill
     to: REQ-execution-simulated-market

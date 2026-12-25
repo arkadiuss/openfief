@@ -821,6 +821,12 @@ enum AuditAction {
   // The owner approved a request with the passkey named, and it was not taken,
   // because a rule could not be checked. The request stays open.
   AUDIT_ACTION_APPROVAL_NOT_TAKEN = 76;
+  // A grant of the theses, the reviews and the owner's feedback of the fiefs in
+  // an account, a sleeve or the household was given; the entry names its holder,
+  // then its target.
+  AUDIT_ACTION_THESIS_GRANT_CREATED = 77;
+  // Such a grant ended; the entry names its holder, then its target.
+  AUDIT_ACTION_THESIS_GRANT_REVOKED = 78;
 }
 
 // AuditOutcome is how the recorded change ended.
