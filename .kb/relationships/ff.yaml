@@ -1714,3 +1714,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4478d1b846d1
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzsync-test-writelog-writerelationships
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T04:21:09.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87feaae925a2

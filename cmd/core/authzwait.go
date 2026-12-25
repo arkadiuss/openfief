@@ -138,6 +138,45 @@ func spicedbDiagnosis(q rowQuerier, endpoint string) func(context.Context, error
 	}
 }
 
+// repair is how a core brings SpiceDB back in step with its tables after the start: a
+// reconcile, and before it a sweep of the grants whose holder or target is gone, once
+// something may not have reached SpiceDB (fellBehind). The end of a deleted sleeve's
+// grants is such a change: when it failed, the table still holds them, a reconcile alone
+// would write them to SpiceDB again, and a sleeve made later under the same name would
+// inherit them.
+//
+// The sweep runs for such a mark alone, never because time passed or a reconcile failed: it
+// ends grants for good, so over a database that is being restored it would end those whose
+// holders and targets are still to come.
+type repair struct {
+	start            *startState
+	sweep, reconcile func(context.Context) error
+	// marked is set from a mark until a sweep succeeded.
+	marked bool
+}
+
+// due reports whether something was marked and is not repaired yet.
+func (r *repair) due() bool {
+	select {
+	case <-r.start.behind:
+		r.marked = true
+	default:
+	}
+	return r.marked
+}
+
+// run repairs once. A sweep that failed keeps the reconcile from running, which could give
+// back what the sweep has yet to end; the next run sweeps again.
+func (r *repair) run(ctx context.Context) error {
+	if r.due() {
+		if err := r.sweep(ctx); err != nil {
+			return err
+		}
+		r.marked = false
+	}
+	return r.reconcile(ctx)
+}
+
 // followDemo keeps a demo core's SpiceDB in step with the accounts the
 // demo's loader (cmd/demo-seed) writes. The loader drops and loads the ledger
 // and the portfolio again next to a running core, which learns of no account
@@ -147,69 +186,69 @@ func spicedbDiagnosis(q rowQuerier, endpoint string) func(context.Context, error
 // reconciles when the accounts or their sleeves differ from those it last
 // reconciled, skipping an empty ledger, which on a demo is only the moment
 // between the loader's drop and its accounts; and it reconciles every sweep,
-// and at the poll after a change that may not have reached SpiceDB (fellBehind),
-// whatever it read. A failure is logged as a warning without
+// and at the poll after a change that may not have reached SpiceDB (repair),
+// whatever it read. One that failed, or that an empty ledger put off, follows at the next
+// poll. A failure is logged as a warning without
 // any credential; it stops when ctx ends.
 func (az authorization) followDemo(ctx context.Context, load func(context.Context) (spicedb.Desired, error),
-	reconcile func(context.Context) error, poll, sweep time.Duration, log *slog.Logger,
+	r repair, poll, sweep time.Duration, log *slog.Logger,
 ) {
 	pollT, sweepT := time.NewTicker(poll), time.NewTicker(sweep)
 	defer pollT.Stop()
 	defer sweepT.Stop()
-	var last string
+	d := demoFollower{repair: r, load: load, log: log}
 	for {
-		force := false
 		select {
 		case <-ctx.Done():
 			return
 		case <-pollT.C:
-			select {
-			case <-az.start.behind:
-				force = true
-			default:
-			}
 		case <-sweepT.C:
-			force = true
+			d.force = true
 		}
-		last = az.demoStep(ctx, load, reconcile, last, force, log)
+		if az.start.done.Load() { // until then the start's reconcile is retrying on its own
+			d.step(ctx)
+		}
 	}
 }
 
 // followTables keeps SpiceDB in step with the core's tables once the start's
-// reconcile has succeeded, as any core but a demo's needs: it reconciles every
+// reconcile has succeeded, as any core but a demo's needs: it repairs (repair) every
 // so often, for what another process wrote or a crash lost, and shortly after a
 // change that may not have reached SpiceDB (fellBehind), again until that
 // succeeds. A reconcile that finds nothing to do reads the tables and SpiceDB once
 // and writes nothing. The first failure is logged as a warning without any credential,
 // then one every so often with how many there were, and the success after them. It
 // stops when ctx ends.
-func (az authorization) followTables(ctx context.Context, reconcile func(context.Context) error, every, after time.Duration, log *slog.Logger) {
+func (az authorization) followTables(ctx context.Context, r repair, every, after time.Duration, log *slog.Logger) {
 	t := time.NewTicker(every)
 	defer t.Stop()
-	r := repeated{log: log, every: every}
+	logged := repeated{log: log, every: every}
+	var again <-chan time.Time // set while something is still to repair
 	for {
 		select {
 		case <-ctx.Done():
 			return
 		case <-t.C:
+		case <-again:
 		case <-az.start.behind:
-			select {
-			case <-ctx.Done():
-				return
-			case <-time.After(after):
+			r.marked = true
+			again = time.After(after)
+			continue
+		}
+		if !az.start.done.Load() { // until then the start's reconcile is retrying on its own
+			if again = nil; r.due() {
+				again = time.After(after)
 			}
+			continue
 		}
-		if !az.start.done.Load() {
-			continue // the start's reconcile is still retrying on its own
-		}
-		err := reconcile(ctx)
+		err := r.run(ctx)
 		if ctx.Err() != nil {
 			return
 		}
-		if err != nil {
-			az.fellBehind()
+		if again = nil; err != nil {
+			again = time.After(after)
 		}
-		r.report(err)
+		logged.report(err)
 	}
 }
 
@@ -241,28 +280,40 @@ func (r *repeated) report(err error) {
 		"error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, spicedb.ErrInvalidID, spicedb.ErrUnsettled))
 }
 
-// demoStep is one look of followDemo: it returns the placements last
-// reconciled, which are what it read when it reconciled now.
-func (az authorization) demoStep(ctx context.Context, load func(context.Context) (spicedb.Desired, error),
-	reconcile func(context.Context) error, last string, force bool, log *slog.Logger,
-) string {
-	if az.start != nil && !az.start.done.Load() {
-		return last // the start's reconcile is still retrying on its own
-	}
-	d, err := load(ctx)
+// demoFollower is what followDemo keeps between its looks.
+type demoFollower struct {
+	repair
+
+	load func(context.Context) (spicedb.Desired, error)
+	log  *slog.Logger
+	// last are the placements last reconciled.
+	last string
+	// force is set until a reconcile succeeded that is due whatever was read.
+	force bool
+}
+
+// step is one look: it reconciles when what it read differs from what it last reconciled,
+// or when one is due anyway.
+func (f *demoFollower) step(ctx context.Context) {
+	due := f.due() || f.force
+	lctx, cancel := context.WithTimeout(ctx, reconcileTimeout)
+	defer cancel()
+	d, err := f.load(lctx)
 	if err != nil || len(d.Accounts) == 0 {
-		return last // the loader is between its drop and its accounts; the next poll sees them
+		return // the loader is between its drop and its accounts; the next poll sees them
 	}
 	placed := placements(&d)
-	if placed == last && !force {
-		return last
+	if placed == f.last && !due {
+		return
 	}
-	if err := reconcile(ctx); err != nil {
-		log.Warn("SpiceDB's reconcile of the demo's accounts failed; retrying at the next poll",
-			"error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, spicedb.ErrInvalidID))
-		return last
+	if err := f.run(ctx); err != nil {
+		f.log.Warn("SpiceDB's reconcile of the demo's accounts failed; retrying at the next poll",
+			"error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, spicedb.ErrInvalidID, spicedb.ErrUnsettled))
+		// What is due stays so, also when the sweep before the reconcile did succeed.
+		f.force = f.force || due
+		return
 	}
-	return placed
+	f.last, f.force = placed, false
 }
 
 // placements returns d's accounts and the sleeve each is in, in one string

@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8c97833e098
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-repair-due
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:34.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb409754d67c
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-repair-due
+    to: REQ-identity-failed-grant-end
+    created_at: 2026-12-25T04:21:34.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77997188c192

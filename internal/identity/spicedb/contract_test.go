@@ -44,7 +44,8 @@ type contract struct {
 	syncer *spicedb.Syncer
 }
 
-func newContract(t *testing.T) *contract {
+// contractClient connects to a datastore of the test's own, without a schema.
+func contractClient(t *testing.T) *authzed.Client {
 	t.Helper()
 	endpoint := os.Getenv(contractEnv)
 	if endpoint == "" {
@@ -61,6 +62,12 @@ func newContract(t *testing.T) *contract {
 			t.Errorf("Close: %v", closeErr)
 		}
 	})
+	return client
+}
+
+func newContract(t *testing.T) *contract {
+	t.Helper()
+	client := contractClient(t)
 	schema, err := os.ReadFile(authzSchemaPath)
 	if err != nil {
 		t.Fatalf("reading the schema: %v", err)

@@ -7,7 +7,6 @@ import (
 	"io"
 	"slices"
 	"strings"
-	"sync"
 	"time"
 
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
@@ -86,18 +85,16 @@ type Syncer struct {
 	// without WithSchema.
 	schemas Schemas
 	schema  string
-	// schemaHeld is the schema as SpiceDB gave it back once this Syncer had written
-	// it, "" before; mu guards it.
-	schemaHeld string
-	// mu serializes the Syncer's read-then-write sequences, so a placement
-	// can't land between Reconcile's read and its write and be undone.
-	mu sync.Mutex
+	// turn serializes the Syncer's read-then-write sequences, so a placement
+	// can't land between Reconcile's read and its write and be undone. It holds
+	// a value while one runs (lock).
+	turn chan struct{}
 }
 
 // NewSyncer returns the Syncer over perms.
 func NewSyncer(perms Permissions, opts ...Option) *Syncer {
 	o := newOptions(opts)
-	return &Syncer{perms: perms, timeout: o.timeout, schemas: o.schemas, schema: o.schema}
+	return &Syncer{perms: perms, timeout: o.timeout, schemas: o.schemas, schema: o.schema, turn: make(chan struct{}, 1)}
 }
 
 // accountTuples returns the relationships account has: its household, and
@@ -258,8 +255,10 @@ func (s *Syncer) ProjectGrants(ctx context.Context, grants []identity.Grant) err
 	if err != nil {
 		return fmt.Errorf("writing grants to SpiceDB: %w", err)
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	if err := s.lock(ctx); err != nil {
+		return fmt.Errorf("writing grants to SpiceDB: %w", err)
+	}
+	defer s.unlock()
 	if err := s.write(ctx, tuples, nil); err != nil {
 		return fmt.Errorf("writing grants to SpiceDB: %w", err)
 	}
@@ -273,8 +272,10 @@ func (s *Syncer) UnprojectGrants(ctx context.Context, grants []identity.Grant) e
 	if err != nil {
 		return fmt.Errorf("removing grants from SpiceDB: %w", err)
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	if err := s.lock(ctx); err != nil {
+		return fmt.Errorf("removing grants from SpiceDB: %w", err)
+	}
+	defer s.unlock()
 	if err := s.write(ctx, nil, tuples); err != nil {
 		return fmt.Errorf("removing grants from SpiceDB: %w", err)
 	}
@@ -302,8 +303,10 @@ func grantTuples(grants []identity.Grant) ([]Tuple, error) {
 // another process changed meanwhile. Reconcile is idempotent, and run at start it
 // repairs what a failed write after a commit left.
 func (s *Syncer) Reconcile(ctx context.Context, load func(context.Context) (Desired, error)) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	if err := s.lock(ctx); err != nil {
+		return fmt.Errorf("reconciling SpiceDB: %w", err)
+	}
+	defer s.unlock()
 	if err := s.writeSchema(ctx); err != nil {
 		return fmt.Errorf("reconciling SpiceDB: %w", err)
 	}
@@ -320,6 +323,21 @@ func (s *Syncer) Reconcile(ctx context.Context, load func(context.Context) (Desi
 	return nil
 }
 
+// lock waits for the Syncer's turn, or fails once ctx ends: a reconcile holds it while it
+// reads the core's tables, and a revocation must not wait longer than its caller does. The
+// caller calls unlock after it succeeded.
+func (s *Syncer) lock(ctx context.Context) error {
+	select {
+	case s.turn <- struct{}{}:
+		return nil
+	case <-ctx.Done():
+		return fmt.Errorf("waiting for another write to SpiceDB: %w", ctx.Err())
+	}
+}
+
+// unlock lets the next one have its turn.
+func (s *Syncer) unlock() { <-s.turn }
+
 // place writes the relationships of account in the sleeve that sleeve reads. For one in
 // no sleeve it writes no household either: Reconcile gives every account the ledger holds
 // its household, and takes it from one that is deleted.
@@ -328,8 +346,10 @@ func (s *Syncer) place(ctx context.Context, account string, sleeve func(context.
 	if err != nil {
 		return fmt.Errorf("account: %w", err)
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	if err := s.lock(ctx); err != nil {
+		return err
+	}
+	defer s.unlock()
 	return s.converge(ctx, func(ctx context.Context) ([]Tuple, error) {
 		in, sleeveErr := sleeve(ctx)
 		if sleeveErr != nil {
@@ -415,48 +435,29 @@ func (s *Syncer) readAll(ctx context.Context, filters []*v1.RelationshipFilter) 
 // writeSchema has SpiceDB hold the schema WithSchema gave, if any, before anything is
 // read or written against it. The caller holds the lock.
 //
-// SpiceDB answers with a text of its own making, not the one written, so what it holds
-// is compared with what it answered right after this Syncer's own write. It is written
-// again when that differs, as when SpiceDB's database was restored or replaced: an older
-// schema can take every relationship and still decide otherwise.
+// It is written only when SpiceDB says that what it holds differs, as when SpiceDB's
+// database was restored or replaced: an older schema can take every relationship and still
+// decide otherwise. SpiceDB compares the two, since it gives a schema back in a text of its
+// own making; a comment that differs counts too.
 func (s *Syncer) writeSchema(ctx context.Context) error {
 	if s.schemas == nil {
 		return nil
 	}
-	if s.schemaHeld != "" {
-		held, err := s.readSchema(ctx)
-		if err != nil {
-			return err
-		}
-		if held == s.schemaHeld {
-			return nil
-		}
+	dctx, cancelDiff := context.WithTimeout(ctx, s.timeout)
+	defer cancelDiff()
+	d, err := s.schemas.DiffSchema(dctx, &v1.DiffSchemaRequest{Consistency: fullyConsistent(), ComparisonSchema: s.schema})
+	switch {
+	case err == nil && len(d.GetDiffs()) == 0:
+		return nil
+	case err != nil && status.Code(err) != codes.NotFound: // NotFound: it holds none
+		return fmt.Errorf("comparing the schema: %w", err)
 	}
-	wctx, cancel := context.WithTimeout(ctx, s.timeout)
-	defer cancel()
+	wctx, cancelWrite := context.WithTimeout(ctx, s.timeout)
+	defer cancelWrite()
 	if _, err := s.schemas.WriteSchema(wctx, &v1.WriteSchemaRequest{Schema: s.schema}); err != nil {
 		return fmt.Errorf("writing the schema: %w", err)
 	}
-	held, err := s.readSchema(ctx)
-	if err != nil {
-		return err
-	}
-	s.schemaHeld = held
 	return nil
-}
-
-// readSchema returns the schema SpiceDB holds, "" for none.
-func (s *Syncer) readSchema(ctx context.Context) (string, error) {
-	ctx, cancel := context.WithTimeout(ctx, s.timeout)
-	defer cancel()
-	r, err := s.schemas.ReadSchema(ctx, &v1.ReadSchemaRequest{})
-	if status.Code(err) == codes.NotFound {
-		return "", nil
-	}
-	if err != nil {
-		return "", fmt.Errorf("reading the schema: %w", err)
-	}
-	return r.GetSchemaText(), nil
 }
 
 // ownedFilters are the relationships Reconcile reads: every one of a kind

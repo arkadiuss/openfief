@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newAccess",
   "verdict": "keeps",
-  "note": "Viewers, tokens and plugins are granted as before. New are the reconcile every five minutes and the sleeves read from the same store. The author allowed checked reviews on 2026-12-24.",
+  "note": "Viewers, tokens and plugins are granted as before. New is a sweep of grants whose holder or target is gone, after a change that failed. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:7515fa85702ece86bfd4fcc2dd8f365b3c706471c8d67d8b336daf1ebf1acc30",
+  "codeHash": "sha256:4d16f79763fdfbe225614e79708be49f94cb608c526fa19fda8871029f82426d",
   "startLine": 323,
-  "endLine": 366,
-  "recordedAt": "2026-12-25T03:29:52.005Z"
+  "endLine": 367,
+  "recordedAt": "2026-12-25T04:44:34.818Z"
 }

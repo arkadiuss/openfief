@@ -495,8 +495,8 @@ func TestACallerWhoLeavesStillGetsTheChecks(t *testing.T) {
 }
 
 // TestARevocationThatFailsGivesTheAccessBack checks that when the table can't end a grant,
-// the model has its relationship again, and that a model which doesn't answer has whoever
-// repairs it told.
+// the model has its relationship again, and that either one failing has whoever repairs them
+// told.
 func TestARevocationThatFailsGivesTheAccessBack(t *testing.T) {
 	t.Parallel()
 	f := newGrantFixture(t, demoConfig{})
@@ -504,13 +504,15 @@ func TestARevocationThatFailsGivesTheAccessBack(t *testing.T) {
 	_, err := r.one.Create(t.Context(), testSystem(), plugin(pluginGhost), account(accountMain))
 	must(t, "Create", err)
 	r.first.endErr = errStore
-	if err = r.one.Revoke(t.Context(), testSystem(), plugin(pluginGhost), account(accountMain)); !errors.Is(err, errStore) {
-		t.Errorf("Revoke = %v, want the store's error", err)
+	told := 0
+	r.one.WithRepair(func() { told++ })
+	if err = r.one.Revoke(t.Context(), testSystem(), plugin(pluginGhost), account(accountMain)); !errors.Is(err, errStore) || told == 0 {
+		t.Errorf("Revoke = %v with the repair asked for %d times, want the store's error and once", err, told)
 	}
 	if got := r.model.relationships(); len(got) != 1 || len(mustInForce(t, f)) != 1 {
 		t.Errorf("the model holds %v, want the grant that is still in force", got)
 	}
-	told := 0
+	told = 0
 	f.grants.WithRepair(func() { told++ })
 	f.model.failWith(errModelDown)
 	if err = f.grants.Revoke(t.Context(), testSystem(), plugin(pluginGhost), account(accountMain)); !errors.Is(err, errModelDown) || told == 0 {

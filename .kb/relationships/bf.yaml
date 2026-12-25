@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76a5dd1f4f01
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzsync-test-writelog
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T04:21:03.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0d7ba0227a6

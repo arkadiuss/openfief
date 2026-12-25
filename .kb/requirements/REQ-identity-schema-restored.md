@@ -7,11 +7,11 @@ tags:
   - core
   - decision:D-164
 semantic_text: Each reconcile of the authorization model must write the core's schema again when SpiceDB holds another or none, and must not write it otherwise.
-rationale: An older schema can take every relationship and still decide otherwise, so no failure would show it. SpiceDB gives the schema back in a text of its own, so what it holds is compared with what it gave back right after the core's own write.
+rationale: An older schema can take every relationship and still decide otherwise, so no failure would show it. SpiceDB gives the schema back in a text of its own, so it is asked to compare the two itself.
 origin:
   kind: agent
-  ref: The security review's findings G-2 to G-5 and the race of placements, 2026-12-25
-  recorded_at: '2026-12-25T02:53:24.141Z'
+  ref: The security review's findings H-1 to H-4, 2026-12-25
+  recorded_at: '2026-12-25T04:20:49.707Z'
 semantic_inventory:
   - claim_key: CLAIM-6817DBE9B1C4FB4B
     claim_text: Each reconcile of the authorization model must write the core's schema again when SpiceDB holds another or none, and must not write it otherwise
@@ -34,8 +34,8 @@ Each reconcile of the authorization model must write the core's schema again whe
 
 ## Context
 
-An older schema can take every relationship and still decide otherwise, so no failure would show it. SpiceDB gives the schema back in a text of its own, so what it holds is compared with what it gave back right after the core's own write.
+An older schema can take every relationship and still decide otherwise, so no failure would show it. SpiceDB gives the schema back in a text of its own, so it is asked to compare the two itself.
 
 ## Source
 
-The security review of the grants' fix and its author's own check of the writers, relayed by the coordinator session, 2026-12-25, on D-164 and D-209, docs/DESIGN.md.
+The security review of the placements' fix (30398b29), findings H-1 to H-4, relayed by the coordinator session, 2026-12-25, on D-164 and D-209, docs/DESIGN.md.

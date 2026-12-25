@@ -1336,3 +1336,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7e16e41786c
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-demofollower-step
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:21.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-955488e99f1d
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-demofollower-step
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T04:21:21.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1136270174a
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-repair
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:27.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1397f2747196
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-repair
+    to: REQ-identity-failed-grant-end
+    created_at: 2026-12-25T04:21:27.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-253d436f1270

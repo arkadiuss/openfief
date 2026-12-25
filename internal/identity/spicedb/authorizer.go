@@ -34,7 +34,7 @@ type Permissions interface {
 // Schemas is the part of SpiceDB's schema service the Syncer needs; authzed-go's
 // SchemaServiceClient implements it.
 type Schemas interface {
-	ReadSchema(ctx context.Context, in *v1.ReadSchemaRequest, opts ...grpc.CallOption) (*v1.ReadSchemaResponse, error)
+	DiffSchema(ctx context.Context, in *v1.DiffSchemaRequest, opts ...grpc.CallOption) (*v1.DiffSchemaResponse, error)
 	WriteSchema(ctx context.Context, in *v1.WriteSchemaRequest, opts ...grpc.CallOption) (*v1.WriteSchemaResponse, error)
 }
 

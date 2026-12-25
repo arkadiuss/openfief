@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/grants.go",
   "symbol": "Grants.revoke",
   "verdict": "keeps",
-  "note": "The owner still grants accounts, sleeves or the household and nothing else. When the table's change fails, SpiceDB gets back what it lost. The author allowed checked reviews on 2026-12-24.",
+  "note": "The owner still grants accounts, sleeves or the household and nothing else. When ending a grant fails in the table, the core now tries again. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
-  "codeHash": "sha256:37b671b964e9ff8a2710e1def9ff4604cf09ba1a7895cd4626f55d0f646183e3",
-  "startLine": 531,
-  "endLine": 552,
-  "recordedAt": "2026-12-25T03:29:52.005Z"
+  "codeHash": "sha256:e670c20fbc3c32ebb449396732620774d005e1d419f39397b2927eb495bd3620",
+  "startLine": 532,
+  "endLine": 555,
+  "recordedAt": "2026-12-25T04:44:34.818Z"
 }

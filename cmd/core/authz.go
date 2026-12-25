@@ -232,8 +232,8 @@ type authorization struct {
 	start *startState
 }
 
-// fellBehind marks that a change may not have reached SpiceDB, for the reconcile
-// that follows (followTables, followDemo). It never blocks.
+// fellBehind marks that a change may not have reached SpiceDB, for the sweep and the
+// reconcile that follow (repair). It never blocks.
 func (az authorization) fellBehind() {
 	if az.start == nil {
 		return
@@ -469,12 +469,22 @@ func (az authorization) startReconcile(ctx context.Context, load func(context.Co
 			}
 		}()
 	}
-	return func(ctx context.Context) error {
-		if err := az.syncer.Reconcile(ctx, load); err != nil {
-			return fmt.Errorf("reconciling: %w", err)
-		}
-		return nil
+	return func(ctx context.Context) error { return reconcileOnce(ctx, az.syncer, load) }
+}
+
+// reconcileTimeout is how long one reconcile of SpiceDB, or one sweep before it, may take.
+// A reconcile keeps every other write to SpiceDB waiting, a revocation's too, so one that
+// reads a table that is locked, or a database that vanished, must end.
+const reconcileTimeout = time.Minute
+
+// reconcileOnce reconciles SpiceDB with what load says, within reconcileTimeout.
+func reconcileOnce(ctx context.Context, syncer accessSyncer, load func(context.Context) (spicedb.Desired, error)) error {
+	ctx, cancel := context.WithTimeout(ctx, reconcileTimeout)
+	defer cancel()
+	if err := syncer.Reconcile(ctx, load); err != nil {
+		return fmt.Errorf("reconciling: %w", err)
 	}
+	return nil
 }
 
 // markStarted records that the start's reconcile succeeded.
@@ -530,7 +540,7 @@ func reconcileAccess(ctx context.Context, syncer accessSyncer, load func(context
 	if failed == nil {
 		failed = func(context.Context, error) string { return "" }
 	}
-	err := syncer.Reconcile(ctx, load)
+	err := reconcileOnce(ctx, syncer, load)
 	if err == nil {
 		done()
 		log.Info("authorization reconciled with SpiceDB")
@@ -547,7 +557,7 @@ func reconcileAccess(ctx context.Context, syncer accessSyncer, load func(context
 				return
 			case <-t.C:
 			}
-			if err := syncer.Reconcile(ctx, load); err != nil {
+			if err := reconcileOnce(ctx, syncer, load); err != nil {
 				log.Warn("SpiceDB is not reconciled yet; every authorization check is refused and the core is not ready until it is, retrying",
 					"reason", failed(ctx, err), "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, spicedb.ErrInvalidID))
 				continue

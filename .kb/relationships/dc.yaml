@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e3a15197e24
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-testawritewaitsnolongerthanitscaller
+    to: TEST-identity-model-write-wait
+    created_at: 2026-12-25T04:22:44.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e4b16aa61c6

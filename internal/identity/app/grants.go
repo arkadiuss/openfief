@@ -526,11 +526,13 @@ func (g *Grants) goneSides(ctx context.Context, grants []identity.Grant) ([]iden
 // revoke ends the grants in force that m selects: first in the authorization
 // model, then, in one transaction, in the table with an audit entry each, and
 // then in the model again, since a Create may have written one in between. When the
-// table's change fails, the model gets back what it lost. It returns how many it ended,
-// also when that last step fails.
+// table's change fails, the model gets back what it lost. Whatever fails, the repair is
+// told: what is revoked here may be gone already, and its grants must not outlive it. It
+// returns how many it ended, also when that last step fails.
 func (g *Grants) revoke(ctx context.Context, actor identity.Actor, m identity.GrantMatch) (int, error) {
 	inForce, err := g.store.Grants(ctx, m, true)
 	if err != nil {
+		g.fellBehind()
 		return 0, fmt.Errorf("loading the grants to revoke: %w", err)
 	}
 	if len(inForce) == 0 {
@@ -546,6 +548,7 @@ func (g *Grants) revoke(ctx context.Context, actor identity.Actor, m identity.Gr
 		return revokeErr
 	})
 	if err != nil {
+		g.fellBehind()
 		return 0, errors.Join(fmt.Errorf("revoking: %w", err), g.settle(ctx, inForce))
 	}
 	return len(ended), g.settle(ctx, ended)

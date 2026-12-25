@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strconv"
 	"testing"
+	"time"
 
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
 	"google.golang.org/grpc"
@@ -317,5 +318,51 @@ func TestATableThatNeverStopsChanging(t *testing.T) {
 	}
 	if err := spicedb.NewSyncer(&fake{}).Reconcile(t.Context(), load); !errors.Is(err, spicedb.ErrUnsettled) {
 		t.Errorf("Reconcile = %v, want ErrUnsettled", err)
+	}
+}
+
+// TestAWriteWaitsNoLongerThanItsCaller checks that a revocation, and any other write, whose
+// caller has a deadline ends with it while a reconcile holds the Syncer's turn, as one that
+// reads a locked table does, and that writes go on once that reconcile has ended.
+func TestAWriteWaitsNoLongerThanItsCaller(t *testing.T) {
+	t.Parallel()
+	s := spicedb.NewSyncer(&fake{})
+	reading, hung := make(chan struct{}), make(chan error)
+	ctx, end := context.WithCancel(t.Context())
+	defer end()
+	go func() {
+		hung <- s.Reconcile(ctx, func(ctx context.Context) (spicedb.Desired, error) {
+			close(reading)
+			<-ctx.Done()
+			return spicedb.Desired{}, ctx.Err()
+		})
+	}()
+	<-reading
+	grants := []identity.Grant{{Holder: identity.GrantHolder{Kind: identity.GrantHolderScriptToken, ID: "00000000000000aa"}, Target: identity.Household()}}
+	for name, write := range map[string]func(context.Context) error{
+		"a revocation": func(ctx context.Context) error { return s.UnprojectGrants(ctx, grants) },
+		"a grant":      func(ctx context.Context) error { return s.ProjectGrants(ctx, grants) },
+		"a placement":  func(ctx context.Context) error { return s.AccountPlaced(ctx, "bonds", in("core")) },
+		"a reconcile":  func(ctx context.Context) error { return s.Reconcile(ctx, fixed(spicedb.Desired{})) },
+	} {
+		short, cancel := context.WithTimeout(t.Context(), 10*time.Millisecond)
+		done := make(chan error, 1)
+		go func() { done <- write(short) }()
+		select {
+		case err := <-done:
+			if !errors.Is(err, context.DeadlineExceeded) {
+				t.Errorf("%s = %v, want its deadline", name, err)
+			}
+		case <-time.After(5 * time.Second):
+			t.Fatalf("%s waited on after its deadline", name)
+		}
+		cancel()
+	}
+	end()
+	if err := <-hung; !errors.Is(err, context.Canceled) {
+		t.Errorf("the reconcile = %v, want its context's end", err)
+	}
+	if err := s.UnprojectGrants(t.Context(), grants); err != nil {
+		t.Errorf("a revocation after it: %v", err)
 	}
 }

@@ -21,6 +21,8 @@ import (
 type writeLog struct {
 	mu     sync.Mutex
 	writes []string
+	// timeout has a write land and its caller not learn of it.
+	timeout bool
 }
 
 var _ spicedb.Permissions = (*writeLog)(nil)
@@ -44,6 +46,9 @@ func (w *writeLog) WriteRelationships(_ context.Context, in *v1.WriteRelationshi
 		r := u.GetRelationship()
 		w.writes = append(w.writes, u.GetOperation().String()+" "+r.GetResource().GetObjectType()+":"+r.GetResource().GetObjectId()+
 			"#"+r.GetRelation()+"@"+r.GetSubject().GetObject().GetObjectType()+":"+r.GetSubject().GetObject().GetObjectId())
+	}
+	if w.timeout {
+		return nil, errSyncerDown
 	}
 	return &v1.WriteRelationshipsResponse{}, nil
 }

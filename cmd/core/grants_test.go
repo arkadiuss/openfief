@@ -530,3 +530,45 @@ func checkRestartsChangeNoGrant(t *testing.T, f *grantsFixture) {
 		t.Fatalf("grants in force after restarts = %v, %v, want the two as before: %v", after, err, before)
 	}
 }
+
+// TestADeletedSleevesGrantStaysEnded checks that the grant of a sleeve that was deleted
+// while SpiceDB didn't answer is ended by the repair that follows, and not given back by
+// it: a sleeve made later under the same name inherits nothing.
+func TestADeletedSleevesGrantStaysEnded(t *testing.T) {
+	t.Parallel()
+	f := newGrantsFixture(t)
+	ctx := t.Context()
+	az := authorization{syncer: spicedb.NewSyncer(f.spicedb), start: &startState{behind: make(chan struct{}, 1)}}
+	f.grants.WithRepair(az.fellBehind)
+	tok, _, err := f.tokens.Issue(ctx, "nightly", time.Hour, false)
+	if err != nil {
+		t.Fatalf("Issue: %v", err)
+	}
+	holder := identity.GrantHolder{Kind: identity.GrantHolderScriptToken, ID: string(tok.ID)}
+	if _, err = f.grants.Create(ctx, systemActor(), holder, identity.GrantTarget{Kind: identity.GrantTargetSleeve, ID: "core"}); err != nil {
+		t.Fatalf("Create: %v", err)
+	}
+	f.dir.sleeves = fakeSleeves{} // the owner deletes the sleeve
+	f.spicedb.timeout = true
+	if err = (grantCleanup{f.grants}).SleeveRemoved(ctx, "core"); !errors.Is(err, errSyncerDown) {
+		t.Fatalf("SleeveRemoved = %v, want SpiceDB's error", err)
+	}
+	f.spicedb.timeout = false
+	f.spicedb.writes = nil
+	load := func(ctx context.Context) (spicedb.Desired, error) {
+		inForce, loadErr := f.grants.InForce(ctx)
+		return spicedb.Desired{Grants: inForce}, loadErr //nolint:wrapcheck // the test reads it as it is
+	}
+	r := repair{start: az.start, sweep: sweepGone(f.grants, quiet()), reconcile: func(ctx context.Context) error {
+		return reconcileOnce(ctx, az.syncer, load)
+	}}
+	if err = r.run(ctx); err != nil {
+		t.Fatalf("the repair: %v", err)
+	}
+	if left, err := f.grants.InForce(ctx); err != nil || len(left) != 0 {
+		t.Errorf("grants in force = %v, %v; want none", left, err)
+	}
+	if slices.ContainsFunc(f.spicedb.writes, func(w string) bool { return strings.HasPrefix(w, "OPERATION_TOUCH sleeve:core") }) {
+		t.Errorf("the repair wrote %v, want the deleted sleeve's grant not given back", f.spicedb.writes)
+	}
+}

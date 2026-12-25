@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-cutover-keeps-access",
+  "sourceFile": "cmd/core/grants.go",
+  "symbol": "grantsStep",
+  "verdict": "keeps",
+  "note": "The cutover is untouched. The sweep after it moved to a function of its own and ends within a minute. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:8091d9f1a5789ff3ac2e56d077567e2b32f5ab9bbdfd9a8868101d1ea20517f6",
+  "codeHash": "sha256:1a6f2e4ffd8fb9cdbfa70bb55b99d991409854179f4a98fc66dc96c6846d6f30",
+  "startLine": 261,
+  "endLine": 283,
+  "recordedAt": "2026-12-25T04:44:34.818Z"
+}

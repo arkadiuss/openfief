@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-per-account-sleeve-household",
+  "sourceFile": "internal/identity/spicedb/syncer.go",
+  "symbol": "Syncer.ProjectGrants",
+  "verdict": "keeps",
+  "note": "The same relationships are written and removed; only a wait for another write now ends with the caller's context. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
+  "codeHash": "sha256:c5311e0167d42e22a9438f7702b3e2f60357165460a7e5d56fe705e4b6d53b24",
+  "startLine": 253,
+  "endLine": 266,
+  "recordedAt": "2026-12-25T04:44:34.818Z"
+}

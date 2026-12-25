@@ -1343,3 +1343,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-37aa9dd5c211
+  - type: covered_by
+    from: SYM-rights-cmd-core-authz-reconcileonce
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:20:57.155Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ece1aa6a1301
+  - type: implements
+    from: SYM-rights-cmd-core-authz-reconcileonce
+    to: REQ-identity-model-write-wait
+    created_at: 2026-12-25T04:20:57.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4faf947350e1

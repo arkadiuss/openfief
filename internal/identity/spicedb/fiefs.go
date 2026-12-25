@@ -161,8 +161,10 @@ func (s *Syncer) PlaceFief(ctx context.Context, l identity.FiefLinks) error {
 	if err != nil {
 		return fmt.Errorf("placing a fief in SpiceDB: %w", err)
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	if err = s.lock(ctx); err != nil {
+		return fmt.Errorf("placing a fief in SpiceDB: %w", err)
+	}
+	defer s.unlock()
 	id := want[0].resourceID()
 	err = s.replace(ctx, want,
 		&v1.RelationshipFilter{ResourceType: typeFief, OptionalResourceId: id},
@@ -177,8 +179,10 @@ func (s *Syncer) PlaceFief(ctx context.Context, l identity.FiefLinks) error {
 // place, which Reconcile writes, so it runs after that. load runs under the
 // Syncer's lock, as Reconcile's does.
 func (s *Syncer) ReconcileFiefs(ctx context.Context, load func(context.Context) ([]identity.FiefLinks, error)) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	if err := s.lock(ctx); err != nil {
+		return fmt.Errorf("reconciling the fiefs in SpiceDB: %w", err)
+	}
+	defer s.unlock()
 	fiefs, err := load(ctx)
 	if err != nil {
 		return fmt.Errorf("reconciling the fiefs in SpiceDB: loading them: %w", err)

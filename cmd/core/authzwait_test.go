@@ -252,6 +252,11 @@ func (d *demoLedger) reconcile(ctx context.Context) error {
 	}
 }
 
+// repairing returns the repair with d's reconcile, after a sweep that finds nothing.
+func (az authorization) repairing(d *demoLedger) repair {
+	return repair{start: az.start, sweep: func(context.Context) error { return nil }, reconcile: d.reconcile}
+}
+
 // answer waits for the next reconcile and has it return err.
 func (d *demoLedger) answer(t *testing.T, err error) {
 	t.Helper()
@@ -284,7 +289,7 @@ func TestDemoFollowsTheLoader(t *testing.T) {
 	ctx, stop := context.WithCancel(t.Context())
 	done := make(chan struct{})
 	go func() {
-		az.followDemo(ctx, d.load, d.reconcile, time.Millisecond, time.Hour, slog.New(slog.NewTextHandler(&logged, nil)))
+		az.followDemo(ctx, d.load, az.repairing(d), time.Millisecond, time.Hour, slog.New(slog.NewTextHandler(&logged, nil)))
 		close(done)
 	}()
 	quietFor(t, d.calls, "before the start's reconcile succeeded")
@@ -315,7 +320,7 @@ func TestDemoSweepsWhateverItReads(t *testing.T) {
 	az := authorization{start: new(startState)}
 	az.markStarted()
 	d := newDemoLedger("demo-xtb")
-	go az.followDemo(t.Context(), d.load, d.reconcile, time.Hour, time.Millisecond, slog.New(slog.DiscardHandler))
+	go az.followDemo(t.Context(), d.load, az.repairing(d), time.Hour, time.Millisecond, slog.New(slog.DiscardHandler))
 	for range 3 {
 		d.answer(t, nil)
 	}
@@ -328,12 +333,108 @@ func TestDemoReconcilesWhatDidNotReachSpiceDB(t *testing.T) {
 	az := authorization{start: &startState{behind: make(chan struct{}, 1)}}
 	az.markStarted()
 	d := newDemoLedger("demo-xtb")
-	go az.followDemo(t.Context(), d.load, d.reconcile, time.Millisecond, time.Hour, slog.New(slog.DiscardHandler))
+	go az.followDemo(t.Context(), d.load, az.repairing(d), time.Millisecond, time.Hour, slog.New(slog.DiscardHandler))
 	d.answer(t, nil)
 	quietFor(t, d.calls, "again with the same accounts")
 	az.fellBehind()
 	d.answer(t, nil)
 	quietFor(t, d.calls, "again once it was repaired")
+}
+
+// TestDemoTriesAForcedReconcileAgain checks that a demo core whose reconcile after such a
+// change failed, or was put off by an empty ledger, makes it at a later poll, with the same
+// accounts as before.
+func TestDemoTriesAForcedReconcileAgain(t *testing.T) {
+	t.Parallel()
+	az := authorization{start: &startState{behind: make(chan struct{}, 1)}}
+	d := newDemoLedger("demo-xtb")
+	reconciles, err := 0, error(nil)
+	r := repair{start: az.start, sweep: func(context.Context) error { return nil }, reconcile: func(context.Context) error {
+		reconciles++
+		return err
+	}}
+	f := demoFollower{repair: r, load: d.load, log: slog.New(slog.DiscardHandler)}
+	look := func(what string, want int) {
+		t.Helper()
+		f.step(t.Context())
+		if reconciles != want {
+			t.Fatalf("%s: %d reconciles, want %d", what, reconciles, want)
+		}
+	}
+	look("the first look", 1)
+	look("the same accounts", 1)
+	az.fellBehind()
+	err = errNoDatabase
+	look("a change that may not have reached SpiceDB", 2)
+	err = nil
+	look("the look after it failed", 3)
+	look("once it succeeded", 3)
+	az.fellBehind()
+	d.set()
+	look("an empty ledger", 3)
+	d.set("demo-xtb")
+	look("the same accounts back", 4)
+	look("once that is done", 4)
+}
+
+// TestRepairSweepsForAMarkOnly checks that the repair sweeps before it reconciles once
+// something may not have reached SpiceDB, and only then: not because time passed, and not
+// because the reconcile failed. While the sweep fails, nothing is reconciled, which could
+// give back what the sweep has yet to end.
+func TestRepairSweepsForAMarkOnly(t *testing.T) {
+	t.Parallel()
+	az := authorization{start: &startState{behind: make(chan struct{}, 1)}}
+	var did []string
+	var sweepErr, reconcileErr error
+	r := repair{
+		start:     az.start,
+		sweep:     func(context.Context) error { did = append(did, "sweep"); return sweepErr },
+		reconcile: func(context.Context) error { did = append(did, "reconcile"); return reconcileErr },
+	}
+	run := func(what string, wantErr error, want ...string) {
+		t.Helper()
+		did = nil
+		if err := r.run(t.Context()); !errors.Is(err, wantErr) || !slices.Equal(did, want) {
+			t.Errorf("%s: %v after %v, want %v after %v", what, err, did, wantErr, want)
+		}
+	}
+	run("nothing marked", nil, "reconcile")
+	az.fellBehind()
+	sweepErr = errNoDatabase
+	run("a sweep that fails", errNoDatabase, "sweep")
+	run("again", errNoDatabase, "sweep")
+	sweepErr, reconcileErr = nil, errSyncerDown
+	run("a sweep that succeeds", errSyncerDown, "sweep", "reconcile")
+	run("after a reconcile that failed", errSyncerDown, "reconcile")
+	reconcileErr = nil
+	run("nothing marked since", nil, "reconcile")
+}
+
+// TestNoReconcileWaitsForever checks that a reconcile, the start's, a later one and a
+// demo's look at its accounts, reads the tables with a deadline: it holds up every other
+// write to SpiceDB, so a table that is locked must not hold it for good.
+func TestNoReconcileWaitsForever(t *testing.T) {
+	t.Parallel()
+	reads := 0
+	load := func(ctx context.Context) (spicedb.Desired, error) {
+		reads++
+		if by, ok := ctx.Deadline(); !ok || time.Until(by) > reconcileTimeout {
+			t.Errorf("read %d of the tables has no deadline within %v", reads, reconcileTimeout)
+		}
+		return spicedb.Desired{}, errNoDatabase
+	}
+	ctx, stop := context.WithCancel(t.Context())
+	defer stop()
+	log := slog.New(slog.DiscardHandler)
+	az := authorization{syncer: spicedb.NewSyncer(&writeLog{}), start: new(startState)}
+	again := az.startReconcile(ctx, load, log)
+	if err := again(ctx); !errors.Is(err, errNoDatabase) {
+		t.Errorf("a later reconcile = %v, want the load's error", err)
+	}
+	(&demoFollower{repair: repair{start: az.start}, load: load, log: log}).step(ctx)
+	if reads != 3 {
+		t.Errorf("the tables were read %d times, want 3", reads)
+	}
 }
 
 // TestCoreFollowsItsTables checks that a core reconciles SpiceDB after a change that may
@@ -347,12 +448,13 @@ func TestCoreFollowsItsTables(t *testing.T) {
 	ctx, stop := context.WithCancel(t.Context())
 	done := make(chan struct{})
 	go func() {
-		az.followTables(ctx, d.reconcile, time.Hour, time.Millisecond, slog.New(slog.NewTextHandler(&logged, nil)))
+		az.followTables(ctx, az.repairing(d), time.Hour, time.Millisecond, slog.New(slog.NewTextHandler(&logged, nil)))
 		close(done)
 	}()
 	az.fellBehind()
 	quietFor(t, d.calls, "before the start's reconcile succeeded")
 	az.markStarted()
+	d.answer(t, nil) // the change before the start's reconcile isn't forgotten
 	quietFor(t, d.calls, "although nothing failed")
 	az.fellBehind()
 	az.fellBehind() // two changes that failed at once need one reconcile
@@ -383,7 +485,7 @@ func TestCoreReconcilesNowAndThen(t *testing.T) {
 	az.markStarted()
 	d := newDemoLedger()
 	var logged lockedBuffer
-	go az.followTables(t.Context(), d.reconcile, time.Millisecond, 2*time.Millisecond, slog.New(slog.NewTextHandler(&logged, nil)))
+	go az.followTables(t.Context(), az.repairing(d), time.Millisecond, 2*time.Millisecond, slog.New(slog.NewTextHandler(&logged, nil)))
 	for range 3 {
 		d.answer(t, nil)
 	}

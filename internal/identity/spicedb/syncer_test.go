@@ -371,18 +371,23 @@ func TestSyncerReportsAFailedLoad(t *testing.T) {
 }
 
 // schemaLog is a spicedb.Schemas that records the schemas written, and fails
-// them all with err. As SpiceDB does, it gives the one it holds back in a form of its own.
+// them all with err. As SpiceDB does, it says whether the one it holds is another.
 type schemaLog struct {
+	// other, when set, is what another core writes right after the next write.
+	other   string
 	written []string
 	held    string
 	err     error
 }
 
-func (l *schemaLog) ReadSchema(context.Context, *v1.ReadSchemaRequest, ...grpc.CallOption) (*v1.ReadSchemaResponse, error) {
-	if l.held == "" {
+func (l *schemaLog) DiffSchema(_ context.Context, in *v1.DiffSchemaRequest, _ ...grpc.CallOption) (*v1.DiffSchemaResponse, error) {
+	switch l.held {
+	case "":
 		return nil, fmt.Errorf("fake SpiceDB: %w", status.Error(codes.NotFound, "no schema has been defined"))
+	case in.GetComparisonSchema():
+		return &v1.DiffSchemaResponse{}, nil
 	}
-	return &v1.ReadSchemaResponse{SchemaText: "/* as SpiceDB has it */ " + l.held}, nil
+	return &v1.DiffSchemaResponse{Diffs: []*v1.ReflectionSchemaDiff{{}}}, nil
 }
 
 func (l *schemaLog) WriteSchema(_ context.Context, in *v1.WriteSchemaRequest, _ ...grpc.CallOption) (*v1.WriteSchemaResponse, error) {
@@ -391,21 +396,25 @@ func (l *schemaLog) WriteSchema(_ context.Context, in *v1.WriteSchemaRequest, _ 
 	}
 	l.held = in.GetSchema()
 	l.written = append(l.written, l.held)
+	if l.other != "" {
+		l.held, l.other = l.other, ""
+	}
 	return &v1.WriteSchemaResponse{}, nil
 }
 
 // TestSyncerWritesAReplacedSchemaAgain checks that a Reconcile which finds another schema
-// than the one written, or none, writes it again: SpiceDB's database was restored, or
-// replaced by an empty one.
+// than its own, or none, writes it again: another core wrote its own right after this one's
+// write, or SpiceDB's database was restored or replaced by an empty one.
 func TestSyncerWritesAReplacedSchemaAgain(t *testing.T) {
 	t.Parallel()
 	l := &schemaLog{}
 	s := spicedb.NewSyncer(&fake{}, spicedb.WithSchema(l, "definition person {}"))
 	d := fixed(spicedb.Desired{Accounts: []string{"a"}})
-	if err := s.Reconcile(t.Context(), d); err != nil {
-		t.Fatalf("Reconcile: %v", err)
+	l.other = "definition meanwhile {}"
+	if err := s.Reconcile(t.Context(), d); err != nil || l.held != "definition meanwhile {}" {
+		t.Fatalf("Reconcile = %v with %q held, want the schema another core wrote meanwhile", err, l.held)
 	}
-	for i, other := range []string{"definition older {}", ""} {
+	for i, other := range []string{l.held, "definition older {}", ""} {
 		l.held = other
 		if err := s.Reconcile(t.Context(), d); err != nil || len(l.written) != i+2 || l.held != "definition person {}" {
 			t.Errorf("Reconcile with %q held = %v, now %q after %d writes, want the given schema written again", other, err, l.held, len(l.written))

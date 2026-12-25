@@ -350,11 +350,12 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if az.syncer != nil {
 		load := desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions)
 		acc.reconcile = az.startReconcile(ctx, load, log)
+		r := repair{start: az.start, sweep: sweepGone(grants, log), reconcile: acc.reconcile}
 		if cfg.Auth.DemoSessions {
 			// The demo's loader reseeds the ledger next to a running core, past the start's reconcile.
-			go az.followDemo(ctx, load, acc.reconcile, demoPollEvery, reconcileEvery, log)
+			go az.followDemo(ctx, load, r, demoPollEvery, reconcileEvery, log)
 		} else {
-			go az.followTables(ctx, acc.reconcile, reconcileEvery, reconcileAfter, log)
+			go az.followTables(ctx, r, reconcileEvery, reconcileAfter, log)
 		}
 	}
 	if installed != nil {

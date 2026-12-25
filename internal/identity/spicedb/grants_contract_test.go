@@ -82,9 +82,9 @@ func (s *countedSchemas) WriteSchema(ctx context.Context, in *v1.WriteSchemaRequ
 }
 
 // TestContractAReplacedSchemaIsWrittenAgain checks that a reconcile leaves the schema it
-// finds as it wrote it alone, though SpiceDB answers with a text of its own making, and
+// finds as the model has it alone, though SpiceDB holds it in a form of its own, and
 // writes it again when an older one took its place that still takes every relationship and
-// lets a holder view what the model doesn't.
+// denies the owner what the model allows.
 func TestContractAReplacedSchemaIsWrittenAgain(t *testing.T) {
 	t.Parallel()
 	c := newContract(t)
@@ -100,8 +100,7 @@ func TestContractAReplacedSchemaIsWrittenAgain(t *testing.T) {
 			t.Fatalf("Reconcile = %v with the schema written %d times, want %d", err, schemas.written, want)
 		}
 	}
-	reconcile(1)
-	reconcile(1)
+	reconcile(0) // the contract's own write of it
 	owner := identity.Caller{Holder: identity.HolderOwner, ID: "s"}
 	older := strings.ReplaceAll(string(model), "permission change = household->change_accounts", "permission change = nil")
 	if older == string(model) {
@@ -113,9 +112,24 @@ func TestContractAReplacedSchemaIsWrittenAgain(t *testing.T) {
 	if c.may(owner, identity.ActionChange, "bonds") {
 		t.Fatal("the older schema decides as the model does")
 	}
-	reconcile(2)
+	reconcile(1)
 	if !c.may(owner, identity.ActionChange, "bonds") {
 		t.Error("the older schema still decides")
 	}
-	reconcile(2)
+	reconcile(1)
+}
+
+// TestContractAnEmptySpiceDBGetsTheSchema checks that a reconcile against a SpiceDB that
+// holds no schema, as after an install, writes it.
+func TestContractAnEmptySpiceDBGetsTheSchema(t *testing.T) {
+	t.Parallel()
+	client := contractClient(t)
+	model, err := os.ReadFile(authzSchemaPath)
+	if err != nil {
+		t.Fatalf("reading the schema: %v", err)
+	}
+	syncer := spicedb.NewSyncer(client.PermissionsServiceClient, spicedb.WithSchema(client.SchemaServiceClient, string(model)))
+	if err := syncer.Reconcile(t.Context(), fixed(spicedb.Desired{Accounts: []string{"bonds"}})); err != nil {
+		t.Errorf("Reconcile: %v", err)
+	}
 }

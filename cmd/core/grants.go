@@ -205,8 +205,8 @@ func (c grantCleanup) SleeveRemoved(ctx context.Context, sleeve portfolio.Sleeve
 
 // grantsOnUninstall returns what the core does when a plugin instance is
 // uninstalled (D-209): end its grants, as the core, each with an audit entry.
-// A failure is logged without anything but the instance's name; the next
-// start's sweep ends what is left.
+// A failure is logged without anything but the instance's name; the sweep that follows
+// it (repair), or the next start's, ends what is left.
 func grantsOnUninstall(ctx context.Context, grants *identityapp.Grants, log *slog.Logger) func(instance string) {
 	return func(instance string) {
 		holder := identity.GrantHolder{Kind: identity.GrantHolderViewPlugin, ID: instance}
@@ -217,7 +217,7 @@ func grantsOnUninstall(ctx context.Context, grants *identityapp.Grants, log *slo
 		defer cancel()
 		n, err := grants.RevokeHolder(call, systemActor(), holder)
 		if err != nil {
-			log.Warn("the grants of an uninstalled plugin could not be ended; the next start sweeps them",
+			log.Warn("the grants of an uninstalled plugin could not be ended; the core tries again",
 				"plugin", instance, "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))
 			return
 		}
@@ -270,12 +270,8 @@ func grantsStep(ctx context.Context, grants *identityapp.Grants, reconcile func(
 	if n > 0 {
 		log.Info("gave the household grant to every script token and view plugin that held read access", "grants", n)
 	}
-	swept, err := grants.Sweep(ctx, systemActor())
-	if err != nil {
-		return fmt.Errorf("the sweep: %w", err)
-	}
-	if swept > 0 {
-		log.Info("ended the grants of holders and targets that are gone", "grants", swept)
+	if err := sweepGone(grants, log)(ctx); err != nil {
+		return err
 	}
 	if *reconcileNeeded && reconcile != nil {
 		if err := reconcile(ctx); err != nil {
@@ -284,6 +280,23 @@ func grantsStep(ctx context.Context, grants *identityapp.Grants, reconcile func(
 		*reconcileNeeded = false
 	}
 	return nil
+}
+
+// sweepGone returns the sweep of the grants whose holder or target is gone, as the core,
+// within reconcileTimeout. It logs how many it ended.
+func sweepGone(grants *identityapp.Grants, log *slog.Logger) func(context.Context) error {
+	return func(ctx context.Context) error {
+		ctx, cancel := context.WithTimeout(ctx, reconcileTimeout)
+		defer cancel()
+		n, err := grants.Sweep(ctx, systemActor())
+		if n > 0 {
+			log.Info("ended the grants of holders and targets that are gone", "grants", n)
+		}
+		if err != nil {
+			return fmt.Errorf("the sweep: %w", err)
+		}
+		return nil
+	}
 }
 
 // newGrants returns the grant use cases over store, passing each change to
