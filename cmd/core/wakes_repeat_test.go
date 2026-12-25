@@ -66,24 +66,24 @@ func TestWakeNobodyHeardIsTriedAgain(t *testing.T) {
 	f.tick(t, "2026-03-02 11:01")
 	f.setTime(t, "2026-03-02 17:00")
 	f.shutDown(t)
-	f.happen(t, orchestration.EventOwnerFeedback, "words")
+	f.happen(t, orchestration.EventActivated, "approval-2")
 	f.tick(t, "2026-03-02 17:04")
-	const deploy, unstarted = "schedule failed core_stopped breach-1", "schedule failed not_started breach-1 words"
+	const deploy, unstarted = "schedule failed core_stopped breach-1", "schedule failed not_started breach-1 approval-2"
 	f.want(t, deploy)
 	f.notStarted(t, "2026-03-02 17:05")
 	f.tick(t, "2026-03-02 17:19")
 	f.want(t, deploy, unstarted)
 	f.tick(t, "2026-03-02 17:20")
 	f.tick(t, "2026-03-02 18:20")
-	f.want(t, deploy, unstarted, "schedule done breach-1 words")
+	f.want(t, deploy, unstarted, "schedule done breach-1 approval-2")
 	ran := f.runner.Ran()
 	if len(ran) != 1 || ran[0].Try != 3 || !ran[0].Due.Equal(time.Date(2026, 3, 2, 17, 0, 0, 0, time.UTC)) {
 		t.Errorf("the agent woke %d times, in try %d of a wake due %s; want it once, in the third of the close's", len(ran), ran[0].Try, ran[0].Due)
 	}
 }
 
-// TestWakeIsTriedThreeTimes has no agent start for the owner's words: after three tries nobody
-// is woken for them again, the owner is to be told, and they go with the next wake.
+// TestWakeIsTriedThreeTimes has no agent start for a fief become active: after three tries nobody
+// is woken for it again, the owner is to be told, and it goes with the next wake.
 func TestWakeIsTriedThreeTimes(t *testing.T) {
 	t.Parallel()
 	f := newWakesFixture(t)
@@ -101,8 +101,8 @@ func TestWakeIsTriedThreeTimes(t *testing.T) {
 			t.Errorf("the agents that couldn't be woken: %v, want %v", got, want)
 		}
 	}
-	f.receive(t, orchestration.EventOwnerFeedback, "words")
-	const tried = "owner_feedback failed not_started words"
+	f.receive(t, orchestration.EventActivated, "approval-2")
+	const tried = "activation failed not_started approval-2"
 	f.notStarted(t, "2026-03-03 11:01")
 	f.notStarted(t, "2026-03-03 11:06")
 	unreached()
@@ -113,7 +113,7 @@ func TestWakeIsTriedThreeTimes(t *testing.T) {
 	f.runner.FailStart(nil)
 	f.want(t, tried, tried, tried)
 	f.tick(t, "2026-03-10 17:00")
-	f.want(t, tried, tried, tried, "schedule done words")
+	f.want(t, tried, tried, tried, "schedule done approval-2")
 	unreached()
 	f.notStartedThrice(t)
 	unreached("fief-1 2026-03-11 11:00")
@@ -244,28 +244,6 @@ func TestSlowStopAtTheLimitIsNoCrash(t *testing.T) {
 		t.Errorf("running it: %v, want its time to be up", err)
 	}
 	f.want(t, "event timed_out exec-1")
-}
-
-// TestPileOfFeedbackLeavesPlaces has more of the owner's words wait than one wake takes, with
-// some fills: the first wake tells the agent of the fills too.
-func TestPileOfFeedbackLeavesPlaces(t *testing.T) {
-	t.Parallel()
-	f := newWakesFixture(t)
-	const words, fills = 60, 4
-	for i := range words {
-		f.receive(t, orchestration.EventOwnerFeedback, fmt.Sprintf("words-%d", i))
-	}
-	for i := range fills {
-		f.receive(t, orchestration.EventFill, fmt.Sprintf("exec-%d", i))
-	}
-	noErr(t, "working the queue", f.drain(t))
-	told := f.told()
-	if n := told["exec-0"] + told["exec-3"]; n != 2 || len(told) != words+fills {
-		t.Errorf("told of %d things, of the first and last fill %d times; want all %d, each once", len(told), n, words+fills)
-	}
-	if ran := f.runner.Ran(); len(ran) != 2 || len(ran[0].Events) != orchestration.MaxEventsPerWake || len(ran[1].Events) != words+fills-orchestration.MaxEventsPerWake {
-		t.Errorf("%d wakes, want a full one and one with the rest", len(ran))
-	}
 }
 
 // TestWakeBetweenAKillAndItsEvent has an agent start just as a kill is recorded, whose event

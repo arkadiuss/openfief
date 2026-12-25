@@ -77,7 +77,7 @@ func TestDecide(t *testing.T) {
 	revoked := ready()
 	revoked.State = fiefs.StateRevoked
 	due := time.Date(2026, 11, 9, 16, 0, 0, 0, time.UTC)
-	fill, feedback, breach := orchestration.EventFill, orchestration.EventOwnerFeedback, orchestration.EventLeaseBreach
+	fill, active, breach := orchestration.EventFill, orchestration.EventActivated, orchestration.EventLeaseBreach
 	type (
 		situation = orchestration.Situation
 		decision  = orchestration.Decision
@@ -99,10 +99,11 @@ func TestDecide(t *testing.T) {
 		{"several events are one wake", situation{Authority: ready(), Cap: 1, Waiting: kinds{fill, fill, breach}}, decision{Wake: orchestration.CauseEvent}},
 		{"an event over the cap", situation{Authority: ready(), Cap: 3, EventWakes: 3, Waiting: kinds{fill}}, decision{Hold: true}},
 		{"a cap of none", situation{Authority: ready(), Waiting: kinds{fill}}, decision{Hold: true}},
-		{"the owner's feedback over the cap", situation{Authority: ready(), Cap: 3, EventWakes: 3, Waiting: kinds{fill, feedback}}, decision{Wake: orchestration.CauseFeedback}},
+		{"the fief became active, over the cap", situation{Authority: ready(), Cap: 3, EventWakes: 3, Waiting: kinds{fill, active}}, decision{Wake: orchestration.CauseActivation}},
+		{"the fief became active and is suspended", situation{Authority: suspended, Cap: 3, Waiting: kinds{active, breach}}, decision{Hold: true, PassDue: true}},
 		{"an event that wakes nobody", situation{Authority: ready(), Cap: 3, Waiting: kinds{breach}}, decision{Hold: true}},
-		{"while the agent runs", situation{Authority: ready(), Cap: 3, Running: true, Due: due, Waiting: kinds{fill, feedback}}, decision{}},
-		{"under a kill", situation{Authority: killed, Cap: 3, Waiting: kinds{fill, feedback}}, decision{Hold: true, PassDue: true}},
+		{"while the agent runs", situation{Authority: ready(), Cap: 3, Running: true, Due: due, Waiting: kinds{fill, active}}, decision{}},
+		{"under a kill", situation{Authority: killed, Cap: 3, Waiting: kinds{fill, active}}, decision{Hold: true, PassDue: true}},
 		{"under a kill while the agent runs", situation{Authority: killed, Cap: 3, Running: true, Waiting: kinds{fill}}, decision{Hold: true, PassDue: true, Stop: orchestration.BlockKill}},
 		{"suspended while the agent runs", situation{Authority: suspended, Cap: 3, Running: true, Waiting: kinds{breach}}, decision{Hold: true, PassDue: true}},
 		{"killed and cleared while the agent runs", situation{Authority: suspended, Cap: 3, Running: true, Waiting: kinds{kill}}, decision{Hold: true, PassDue: true, Stop: orchestration.BlockKill}},
@@ -113,18 +114,18 @@ func TestDecide(t *testing.T) {
 		{"switched off while no agent runs", situation{Authority: off, Cap: 3}, decision{PassLate: true}},
 		{"revoked while the agent runs", situation{Authority: revoked, Cap: 3, Running: true}, decision{PassDue: true, Stop: orchestration.BlockFiefOver}},
 		{"while the switch isn't known and the agent runs", situation{Authority: unknown, Cap: 3, Running: true}, decision{}},
-		{"a repeat is due", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Waiting: kinds{fill, feedback}}, decision{Wake: orchestration.CauseSchedule, Repeat: true}},
-		{"events in the pause before a repeat", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseEvent, Paused: true, Waiting: kinds{fill, feedback}}, decision{}},
+		{"a repeat is due", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Waiting: kinds{fill, active}}, decision{Wake: orchestration.CauseSchedule, Repeat: true}},
+		{"events in the pause before a repeat", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseEvent, Paused: true, Waiting: kinds{fill, active}}, decision{}},
 		{"a close in the pause before a repeat", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseEvent, Paused: true, Due: due, Prices: orchestration.Yes}, decision{Wake: orchestration.CauseSchedule, PassDue: true}},
 		{"a repeat while the next close's prices are waited for", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Due: due, Prices: orchestration.No}, decision{Wake: orchestration.CauseSchedule, Repeat: true}},
 		{"a repeat of events over the cap", situation{Authority: ready(), Cap: 0, Repeat: orchestration.CauseEvent, Waiting: kinds{fill}}, decision{Hold: true, GiveUp: true}},
 		{"a repeat of the schedule over the cap", situation{Authority: ready(), Cap: 0, Repeat: orchestration.CauseSchedule}, decision{Wake: orchestration.CauseSchedule, Repeat: true}},
 		{"a repeat after a kill long over", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Paused: true, Waiting: kinds{kill}}, decision{Hold: true, GiveUp: true}},
-		{"a repeat after a breach, and new feedback", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Waiting: kinds{breach, feedback}}, decision{Wake: orchestration.CauseFeedback, GiveUp: true}},
+		{"a repeat after a breach, and active again", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Waiting: kinds{breach, active}}, decision{Wake: orchestration.CauseActivation, GiveUp: true}},
 		{"a repeat under a kill", situation{Authority: killed, Cap: 3, Repeat: orchestration.CauseSchedule}, decision{PassDue: true, GiveUp: true}},
 		{"a repeat while agents are off", situation{Authority: off, Cap: 3, Repeat: orchestration.CauseSchedule}, decision{PassLate: true, GiveUp: true}},
 		{"a repeat while the switch isn't known", situation{Authority: unknown, Cap: 3, Repeat: orchestration.CauseSchedule}, decision{}},
-		{"while the switch isn't known", situation{Authority: unknown, Cap: 3, Due: due, Waiting: kinds{feedback}}, decision{}},
+		{"while the switch isn't known", situation{Authority: unknown, Cap: 3, Due: due, Waiting: kinds{active}}, decision{}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

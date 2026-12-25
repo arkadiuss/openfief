@@ -71,14 +71,3 @@ func TestAgain(t *testing.T) {
 		}
 	}
 }
-
-// TestFeedbackRoom checks how a full wake's places are shared between the owner's feedback and other
-// events.
-func TestFeedbackRoom(t *testing.T) {
-	t.Parallel()
-	for _, tt := range [][3]int{{0, 0, 0}, {3, 4, 3}, {60, 0, 50}, {60, 4, 46}, {60, 200, 40}, {1, 200, 1}, {45, 30, 40}, {0, 80, 0}} {
-		if fed := orchestration.FeedbackRoom(tt[0], tt[1]); fed != tt[2] {
-			t.Errorf("of %d feedbacks beside %d other events %d are told, want %d", tt[0], tt[1], fed, tt[2])
-		}
-	}
-}

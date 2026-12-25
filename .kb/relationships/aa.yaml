@@ -1351,13 +1351,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b0b9a319865c
   - type: executable_for
-    from: SYM-m1-cmd-core-wakes-repeat-test-testpileoffeedbackleavesplaces
-    to: TEST-core-wakes-repeat
-    created_at: 2026-12-25T06:35:46.150Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1761bcb93930
-  - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-rig-fills
     to: TEST-execution-simulated-broker-contract
     created_at: 2026-12-24T16:59:17.980Z
@@ -1448,3 +1441,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23636f6f505e
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-activation-test-testkillbeforethefirstwake
+    to: TEST-core-wakes-activation
+    created_at: 2026-12-25T11:56:21.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79dc36af4b63

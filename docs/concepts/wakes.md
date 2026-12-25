@@ -15,9 +15,9 @@ An [agent](../glossary.md) doesn't run all the time. It is woken, works through 
 
 **The day's prices.** A scheduled wake that is due starts once that day's prices have arrived, so the agent doesn't decide on yesterday's. It waits four hours after the close at most: a source that is down makes a wake late and never cancels it. After that the agent wakes without the prices and is told so (`Wake.NoPrices`). Events wake it as ever meanwhile.
 
-**Events.** A fill, a decided approval, a denied intent, a price the agent registered, a note of the reader's and the owner's feedback wake the agent. A lease breach and a kill don't, since both suspend the fief: the agent learns of them at its next wake. An event is known by its fief, its kind and the ID of what happened, so one delivered again is no new one. It carries that ID and nothing else, never an amount or a text (GR-12). The ID is plain ASCII of at most 256 bytes; `orchestration.RefOf` gives one from outside, such as a broker's, a reference that always is.
+**Events.** A fill, a decided approval, a denied intent, a price the agent registered and a note of the reader's wake the agent, and so does its fief when it becomes active (`orchestration.EventActivated`), for the first time or again after a kill or a suspension. A lease breach and a kill don't, since both suspend the fief: the agent learns of them at its next wake. An event is known by its fief, its kind and the ID of what happened, so one delivered again is no new one. It carries that ID and nothing else, never an amount or a text (GR-12). The ID is plain ASCII of at most 256 bytes; `orchestration.RefOf` gives one from outside, such as a broker's, a reference that always is.
 
-**The cap.** Events may cause three wakes a day, by the owner's calendar, unless the owner sets another number. Scheduled wakes and the owner's feedback are outside it. Only a wake its agent heard of counts, and the days go by the database's clock, which is one for all replicas. One wake takes the events there are, up to 50, so ten fills that arrive together count once. In a flood the owner's feedback goes first, but leaves ten places to the others, then the oldest, and the rest is held for the next wake.
+**The cap.** Events may cause three wakes a day, by the owner's calendar, unless the owner sets another number. Scheduled wakes and the wake of a fief that became active are outside it. Only a wake its agent heard of counts, and the days go by the database's clock, which is one for all replicas. One wake takes the events there are, up to 50, so ten fills that arrive together count once. In a flood the oldest go first, and the rest is held for the next wake.
 
 **What keeps an agent asleep.** No agent is woken while agents are switched off (D-212), the core doesn't enforce agents' permissions with SpiceDB (D-261), a kill stands over it (D-275) or its fief isn't active (D-239). While any of these can't be read, no agent is woken either.
 
@@ -44,7 +44,7 @@ A failure counts, against the agent and the events it was told, only once the ru
 | Situation | Scheduled wake that is due | Events |
 |---|---|---|
 | The agent may be woken | Starts, and takes the events | Start one wake, within the cap |
-| Over the cap | Starts, and takes the events | Held; the owner's feedback still wakes |
+| Over the cap | Starts, and takes the events | Held; a fief that became active still wakes its agent |
 | A wake is running | Starts once it ended | Wait, and cause one wake once it ended |
 | The last wake reached nobody and is to be tried again | Starts, and takes its place | Wait, and go with the next try |
 | Killed, or the fief isn't active | Skipped | Held, if they came before that was asked |
@@ -70,7 +70,7 @@ stateDiagram-v2
 - `Wakes.Tick` asks for a look at every fief each minute, which also makes up for anything lost. A fief has one look waiting at a time, however many events arrive. `Wakes.Consider`, the look, reads what decides, then holds the fief's row, decides and records the wake with its cause and its events. The job that runs it is inserted in the same transaction.
 - `Wakes.Run` asks again whether the agent may be woken, since a kill may have begun meanwhile, moves the wake to running, asks once more, and calls the runner. The last question is for a core that was paused in between. It starts no wake that is overdue. A wake refused before it ran doesn't count against the cap.
 - `Wakes.Stop` has the runner stop a wake and ends it. It is a job of its own, so an agent that can't be stopped keeps no other fief waiting, and each look asks for it again until it worked. How the wake ends is stored with the first time it is asked for, and it ends so even if the agent ends it first.
-- The events of a wake that didn't end as done are held for the next one, so an agent may be told of an event twice. An event that three wakes failed or timed out with is set aside: it stays stored, and no wake takes it any more, since it may be what breaks the agent. The owner's feedback never is: it goes with every wake until one is done.
+- The events of a wake that didn't end as done are held for the next one, so an agent may be told of an event twice. An event that three wakes failed or timed out with is set aside: it stays stored, and no wake takes it any more, since it may be what breaks the agent.
 - A new schedule wakes nobody for a time that has passed. A wake that was due under the last one and still waits is kept, so the change fails with `ErrNoCalendar` while the trading calendar can't be read.
 
 **Several replicas and crashes.** Every decision on a fief is made holding its row, and a unique index allows one open wake per fief. Only the caller that moves a wake from recorded to running runs it. Each open wake has a time by which it should have gone on. After it, any replica asks again for a wake that never started. One that was running is taken for crashed: the runner first makes sure that nothing of it runs any more (`Runner.Stop`), and only then is it ended and the fief free. While that fails, the fief gets no second wake.
@@ -101,9 +101,7 @@ These are settings of the install, `orchestration.Limits`. `Limits.Check` refuse
 
 D-260 (schedule, events, cap), D-212 (the Agents toggle), D-275 (kills), D-261 (permissions) and D-239 (a fief's states) in [DESIGN.md](../DESIGN.md).
 
-Some of this is how the design reads D-260 and D-212, and not the author's words: a scheduled wake waits for the day's prices, up to a limit; a kill, the switch and a fief that is revoked or closed stop a running agent and refuse its calls, while a suspension doesn't; a scheduled wake that agents were switched off for still starts within the time one waits for prices; a wake lasts 30 minutes; the weekday of a weekly wake; wakes skipped while an agent can't be woken aren't made up for; an event over the cap goes with the next wake; the last close of several markets counts; a wake its agent heard of isn't repeated, and one nobody heard of is, three times within a day; and only wakes an agent heard of count against the cap.
-
-Whether a fief that becomes active wakes at once is open. Until the author decides, it waits for its first close.
+Some of this is how the design reads D-260 and D-212, and not the author's words: a scheduled wake waits for the day's prices, up to a limit; a kill, the switch and a fief that is revoked or closed stop a running agent and refuse its calls, while a suspension doesn't; a scheduled wake that agents were switched off for still starts within the time one waits for prices; a wake lasts 30 minutes; the weekday of a weekly wake; wakes skipped while an agent can't be woken aren't made up for; an event over the cap goes with the next wake; the last close of several markets counts; a wake its agent heard of isn't repeated, and one nobody heard of is, three times within a day; only wakes an agent heard of count against the cap; and a fief that becomes active while agents are switched off wakes nobody at once, but goes with its first scheduled wake.
 
 ## Verification
 
@@ -111,7 +109,8 @@ Whether a fief that becomes active wakes at once is open. Until the author decid
 - [wakes_test.go](../../cmd/core/wakes_test.go) runs the whole flow over PostgreSQL and the job queue, with real fiefs and kills and a scripted runner: repeated events, several replicas at once, a crash mid-wake, a lost job, and a kill between a wake's record and its start.
 - [wakes_kill_test.go](../../cmd/core/wakes_kill_test.go) has a kill come just as an agent is started, while the core restarts, and during a call; [wakes_prices_test.go](../../cmd/core/wakes_prices_test.go) has prices come late or never, and an agent fail wake after wake.
 - [wakes_blame_test.go](../../cmd/core/wakes_blame_test.go) covers what a failed wake is held against, a kill that was cleared before anybody looked, and a fief that is over.
-- [wakes_repeat_test.go](../../cmd/core/wakes_repeat_test.go) has a wake reach nobody: its next tries, what ends them, what the cap counts, a stop that takes all its time, a pile of feedback, and a wake that starts between a kill and its event.
+- [wakes_activation_test.go](../../cmd/core/wakes_activation_test.go) has a fief become active, for the first time and again after a kill, over the cap, and with a kill that comes first.
+- [wakes_repeat_test.go](../../cmd/core/wakes_repeat_test.go) has a wake reach nobody: its next tries, what ends them, what the cap counts, a stop that takes all its time, and a wake that starts between a kill and its event.
 - [wakes_forget_test.go](../../cmd/core/wakes_forget_test.go) has events and wakes grow old, one of them still open, set aside or waiting.
 - [wakes_stop_test.go](../../cmd/core/wakes_stop_test.go) covers what goes wrong beside that: agents switched off while one runs, a paused core, a stop that fails, a flood of events, an event that breaks the agent, a schedule changed while a wake waits, and each promise of the runner's, kept and broken.
 
@@ -121,6 +120,6 @@ Whether a fief that becomes active wakes at once is open. Until the author decid
 - Telling the owner that an agent keeps failing, can't be woken or can't be stopped, or that an event was set aside. All of it is stored.
 - What serves an agent's calls, and so passes them through `Wakes.Call`. Only the gateway's own check of intents exists.
 - An owner's action that brings an event back that was set aside. It is built with the page that shows such events.
-- The sources of the events. The gateway, the kills, the approvals and the rules don't send any yet, so a kill is only seen by the next look, and there are no price triggers, reader or feedback.
+- The sources of the events. The gateway, the kills, the approvals and the rules don't send any yet, so a kill is only seen by the next look, and no fief that becomes active wakes its agent yet, and there are no price triggers and no reader. Whoever sends the event of a fief that became active does so in the transaction that activates it, with the ID of the approval as its reference.
 - A trading calendar, and whether a day's prices have arrived (`app.Prices`), which nothing in the core answers yet.
 - The wiring into the core, and the pages where the owner sees and sets a schedule.

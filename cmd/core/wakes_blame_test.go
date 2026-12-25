@@ -48,7 +48,7 @@ func TestNothingIsBlamedForAWakeNoAgentHeard(t *testing.T) {
 			f := newWakesFixture(t)
 			f.tick(t, "2026-03-02 10:59")
 			f.receive(t, orchestration.EventFill, "exec-1")
-			f.receive(t, orchestration.EventOwnerFeedback, "words")
+			f.receive(t, orchestration.EventActivated, "approval-2")
 			for _, at := range times {
 				f.setTime(t, at)
 				tt.fail(t, f)
@@ -59,32 +59,8 @@ func TestNothingIsBlamedForAWakeNoAgentHeard(t *testing.T) {
 				t.Errorf("%v is said to fail, though it never ran", failing)
 			}
 			f.tick(t, "2026-03-04 17:00")
-			f.want(t, "owner_feedback "+tt.want+" exec-1 words", "schedule "+tt.want+" exec-1 words", "schedule "+tt.want+" exec-1 words", "schedule done exec-1 words")
+			f.want(t, "activation "+tt.want+" exec-1 approval-2", "schedule "+tt.want+" exec-1 approval-2", "schedule "+tt.want+" exec-1 approval-2", "schedule done exec-1 approval-2")
 		})
-	}
-}
-
-// TestFeedbackIsNeverSetAside has an agent fail with the owner's words and a fill in wake
-// after wake: the fill is set aside, and the words go with each wake until one is done.
-func TestFeedbackIsNeverSetAside(t *testing.T) {
-	t.Parallel()
-	f := newWakesFixture(t)
-	f.tick(t, "2026-03-02 10:59")
-	f.runner.OnRun(func(context.Context, *orchestrationapp.Wake) error { return errAgent })
-	f.receive(t, orchestration.EventFill, "exec-1")
-	f.receive(t, orchestration.EventOwnerFeedback, "words")
-	for _, at := range []string{"2026-03-02 11:00", "2026-03-02 17:00", "2026-03-03 17:00", "2026-03-04 17:00"} {
-		f.setTime(t, at)
-		if err := f.look(t); !errors.Is(err, errAgent) {
-			t.Errorf("at %s: %v, want the agent's error", at, err)
-		}
-	}
-	f.runner.OnRun(nil)
-	f.tick(t, "2026-03-05 17:00")
-	f.want(t, "owner_feedback failed agent exec-1 words", "schedule failed agent exec-1 words", "schedule failed agent exec-1 words",
-		"schedule failed agent words", "schedule done words")
-	if n := f.events(t, "set_aside"); n != 1 {
-		t.Errorf("%d events are set aside, want the fill alone", n)
 	}
 }
 
@@ -92,9 +68,16 @@ func TestFeedbackIsNeverSetAside(t *testing.T) {
 // event as whoever wires it sends it.
 func (f *wakesFixture) clearedKill(t *testing.T, ref string) {
 	t.Helper()
-	scope := fiefsapp.Scope{Agent: "agent-1"}
 	f.kill(t)
 	f.receive(t, orchestration.EventKill, ref)
+	f.approveAgain(t)
+}
+
+// approveAgain clears the kill of the fief's agent and approves the fief again, with no event
+// of either.
+func (f *wakesFixture) approveAgain(t *testing.T) {
+	t.Helper()
+	scope := fiefsapp.Scope{Agent: "agent-1"}
 	noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, newApproval()))
 	_, err := f.pool.Exec(t.Context(), "UPDATE fiefs.fief SET state = 'active', suspension = '' WHERE fief_id = 'fief-1'")
 	noErr(t, "approving again", err)
