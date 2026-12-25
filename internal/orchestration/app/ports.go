@@ -27,6 +27,9 @@ var (
 	ErrNotKnown = errors.New("whether the agent may be woken isn't known")
 	// ErrWakeStopped is how a runner refuses to start a wake that was stopped.
 	ErrWakeStopped = errors.New("the wake was stopped")
+	// ErrNoCalendar reports a trading calendar that can't be read, so that when an agent
+	// wakes isn't known.
+	ErrNoCalendar = errors.New("the trading calendar can't be read")
 	// ErrInvalidSetup reports a service built without what it needs.
 	ErrInvalidSetup = errors.New("orchestration lacks what it needs")
 )
@@ -58,10 +61,10 @@ type Wake struct {
 	// Recorded, Started and Ended are when it got to each state, zero for one it
 	// hasn't been in.
 	Recorded, Started, Ended time.Time
-	// StopSince is since when a running wake is to be stopped, zero for one that isn't,
-	// and StopFor the block it is stopped for, empty for one whose time was up.
+	// StopSince is since when a running wake is to be stopped, zero for one that isn't, and
+	// StopFor how it ends then, whatever the agent does meanwhile.
 	StopSince time.Time
-	StopFor   orchestration.Block
+	StopFor   End
 	// Events are what the agent is told of in it, oldest first, MaxEventsPerWake at most.
 	Events []orchestration.Event
 }
@@ -104,9 +107,19 @@ type Store interface {
 	EventStore
 	WakeStore
 	FailureStore
+	OldStore
 	// InTx runs fn in one transaction, which every store and port on the same database
 	// joins through the context it hands on.
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
+}
+
+// OldStore forgets what was kept long enough, most at once, and returns how many it was.
+type OldStore interface {
+	// ForgetEvents deletes the events whose last wake ended before the time as done. One
+	// that is still to be told, or was set aside, stays.
+	ForgetEvents(ctx context.Context, before time.Time, most int) (int, error)
+	// ForgetWakes deletes the wakes that ended before the time.
+	ForgetWakes(ctx context.Context, before time.Time, most int) (int, error)
 }
 
 // FiefStore keeps when each fief's agent wakes.
@@ -120,8 +133,8 @@ type FiefStore interface {
 	// Begin stores that the fief's agent can be woken since at, with nothing due before.
 	Begin(ctx context.Context, fief fiefs.ID, at time.Time) error
 	// SetSchedule and SetEventWakes store what the owner set, and PassDue until when
-	// scheduled wakes are dealt with, an owed one too, which changes nothing of a fief that
-	// hasn't begun. Owed is the wake still owed under the last schedule, zero for none.
+	// scheduled wakes are dealt with, an owed one from before too, which changes nothing of a
+	// fief that hasn't begun. Owed is the wake still owed under the last schedule, zero for none.
 	SetSchedule(ctx context.Context, fief fiefs.ID, s orchestration.Schedule, owed time.Time) error
 	SetEventWakes(ctx context.Context, fief fiefs.ID, eventWakes int) error
 	PassDue(ctx context.Context, fief fiefs.ID, through time.Time) error
@@ -148,12 +161,13 @@ type WakeStore interface {
 	// Postpone moves when a recorded wake is overdue, and says whether it did: false
 	// for one that has started or ended.
 	Postpone(ctx context.Context, id WakeID, overdue time.Time) (bool, error)
-	// AskStop stores that a running wake is to be stopped, and what for the first time, and
-	// says whether to ask for it: not when that was done after before.
-	AskStop(ctx context.Context, id WakeID, block orchestration.Block, at, before time.Time) (bool, error)
+	// AskStop stores that a running wake is to be stopped, and how it ends as the first
+	// caller says, and says whether to ask for it: not when that was done after before.
+	AskStop(ctx context.Context, id WakeID, how End, at, before time.Time) (bool, error)
 	// EndWake ends a wake that is in state was, and says whether it did. The events of
 	// one that isn't done are held, for the next wake, or set aside once
-	// orchestration.MaxFailedTellings wakes failed with them (orchestration.BlamesEvents).
+	// orchestration.MaxFailedTellings wakes failed with them (orchestration.BlamesEvents),
+	// but for the owner's feedback, which is always held.
 	EndWake(ctx context.Context, id WakeID, was orchestration.WakeState, end End, at time.Time) (bool, error)
 	// Wake returns a wake, or ErrUnknownWake.
 	Wake(ctx context.Context, id WakeID) (Wake, error)
@@ -194,7 +208,10 @@ type Fiefs interface {
 	View(ctx context.Context, fief fiefs.ID) (FiefView, error)
 }
 
-// Kills says whether a kill stands over an agent: *fiefsapp.Fiefs.
+// Kills says whether a kill stands over an agent: *fiefsapp.Fiefs. That says nothing of a
+// kill that was raised and cleared between two questions. So whoever raises a kill also
+// sends an orchestration.EventKill to every fief it reaches (Wakes.Receive), in the kill's
+// own transaction: the event tells the agent's wake of it when the kill stands no more.
 type Kills interface {
 	// CheckWake fails with fiefsapp.ErrKilled while one does (D-275), and with
 	// anything else when that isn't known.
@@ -243,8 +260,10 @@ type Prices interface {
 type Runner interface {
 	// Run wakes the agent with what w says and returns once the agent has ended the
 	// wake, with nil only if it did so itself. Else, as when it was stopped or once ctx
-	// ends, it returns an error.
-	Run(ctx context.Context, w *Wake) error
+	// ends, it returns an error. It calls awake once the agent has started and has what w
+	// says, and not before: a wake that fails without it couldn't start, and is held neither
+	// against the agent nor against its events. awake doesn't block and may be called again.
+	Run(ctx context.Context, w *Wake, awake func()) error
 	// Stop returns once nothing of the wake runs any more, also on another replica or
 	// left by one that crashed, and nothing of it can start. For a wake that doesn't
 	// run it just succeeds. When it can't make sure of that it fails, and is asked again.

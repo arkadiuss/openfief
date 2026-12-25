@@ -1574,3 +1574,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-157051db246e
+  - type: specified_by
+    from: REQ-orchestration-one-wake
+    to: SCEN-orchestration-cleared-kill
+    created_at: 2026-12-25T01:27:50.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-156463688861

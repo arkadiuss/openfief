@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edd889b1fb08
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-forget-forget
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:11:36.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df0c6afc9681
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-forget-forget
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:11:37.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-478833853a90

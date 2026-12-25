@@ -81,15 +81,18 @@ func (s *Store) Postpone(ctx context.Context, id app.WakeID, overdue time.Time) 
 }
 
 // AskStop stores that a running wake is to be stopped, for the first caller since before
-// only. What for stays as it was first asked.
-func (s *Store) AskStop(ctx context.Context, id app.WakeID, block orchestration.Block, at, before time.Time) (bool, error) {
+// only. How it is to end stays as it was first asked. A decision that holds the fief sees it,
+// and so does one that ends the wake, since both wait for the fief's row.
+func (s *Store) AskStop(ctx context.Context, id app.WakeID, how app.End, at, before time.Time) (bool, error) {
 	return s.changed(ctx, "asking for a wake to be stopped", `UPDATE orchestration.wake
-		SET stop_block = CASE WHEN stop_since IS NULL THEN $2 ELSE stop_block END, stop_since = coalesce(stop_since, $3), stop_asked_at = $3
-		WHERE wake_id = $1 AND state = 'running' AND (stop_asked_at IS NULL OR stop_asked_at <= $4)`, id, string(block), at, before)
+		SET stop_state = CASE WHEN stop_since IS NULL THEN $2 ELSE stop_state END, stop_failure = CASE WHEN stop_since IS NULL THEN $5 ELSE stop_failure END,
+			stop_block = CASE WHEN stop_since IS NULL THEN $6 ELSE stop_block END, stop_since = coalesce(stop_since, $3), stop_asked_at = $3
+		WHERE wake_id = $1 AND state = 'running' AND (stop_asked_at IS NULL OR stop_asked_at <= $4)`, id, string(how.State), at, before, string(how.Failure), string(how.Block))
 }
 
 // EndWake ends a wake that is still in state was, for the first caller only, and holds
-// its events unless it is done, or sets aside those that failed too often.
+// its events unless it is done, or sets aside those that failed too often, but for the owner's
+// feedback.
 func (s *Store) EndWake(ctx context.Context, id app.WakeID, was orchestration.WakeState, end app.End, at time.Time) (bool, error) {
 	ended, err := s.changed(ctx, "ending a wake",
 		"UPDATE orchestration.wake SET state = $3, failure = $4, block = $5, ended_at = $6 WHERE wake_id = $1 AND state = $2 AND ended_at IS NULL",
@@ -102,12 +105,12 @@ func (s *Store) EndWake(ctx context.Context, id app.WakeID, was orchestration.Wa
 		failed = 1
 	}
 	return true, s.exec(ctx, "holding a wake's events", `UPDATE orchestration.event SET failed_tellings = failed_tellings + $2,
-		state = CASE WHEN failed_tellings + $2 >= $3 THEN 'set_aside' ELSE 'held' END
-		WHERE event_id IN (SELECT event_id FROM orchestration.wake_event WHERE wake_id = $1)`, id, failed, orchestration.MaxFailedTellings)
+		state = CASE WHEN failed_tellings + $2 >= $3 AND kind <> $4 THEN 'set_aside' ELSE 'held' END
+		WHERE event_id IN (SELECT event_id FROM orchestration.wake_event WHERE wake_id = $1)`, id, failed, orchestration.MaxFailedTellings, string(orchestration.EventOwnerFeedback))
 }
 
 // wakeColumns are what scanWake reads.
-const wakeColumns = `SELECT wake_id, fief_id, agent_id, cause, due_at, no_prices, state, failure, block, overdue_at, recorded_at, started_at, ended_at, stop_since, stop_block,
+const wakeColumns = `SELECT wake_id, fief_id, agent_id, cause, due_at, no_prices, state, failure, block, overdue_at, recorded_at, started_at, ended_at, stop_since, stop_state, stop_failure, stop_block,
 	(SELECT coalesce(array_agg(e.kind ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id),
 	(SELECT coalesce(array_agg(e.ref ORDER BY e.event_id), '{}') FROM orchestration.wake_event t JOIN orchestration.event e USING (event_id) WHERE t.wake_id = w.wake_id)
 	FROM orchestration.wake w `
@@ -119,7 +122,7 @@ func scanWake(row pgx.Row) (app.Wake, error) {
 		due, started, ended, stopping *time.Time
 		kinds, refs                   []string
 	)
-	err := row.Scan(&w.ID, &fief, &agent, &w.Cause, &due, &w.NoPrices, &w.State, &w.Failure, &w.Block, &w.Overdue, &w.Recorded, &started, &ended, &stopping, &w.StopFor, &kinds, &refs)
+	err := row.Scan(&w.ID, &fief, &agent, &w.Cause, &due, &w.NoPrices, &w.State, &w.Failure, &w.Block, &w.Overdue, &w.Recorded, &started, &ended, &stopping, &w.StopFor.State, &w.StopFor.Failure, &w.StopFor.Block, &kinds, &refs)
 	if err != nil {
 		return app.Wake{}, err //nolint:wrapcheck // the callers say what they were reading
 	}

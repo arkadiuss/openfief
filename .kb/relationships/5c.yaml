@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b5c8082d6924
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-blame-test-testkillclearedsincestillrefusescalls
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:31:48.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38a325c5f71e

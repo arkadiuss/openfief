@@ -17,6 +17,14 @@ func ready() orchestration.Authority {
 	return orchestration.Authority{AgentsOn: orchestration.Yes, Permitted: orchestration.Yes, Killed: orchestration.No, State: fiefs.StateActive}
 }
 
+// blockOf is why the agent of a fief that isn't active can't be woken.
+func blockOf(s fiefs.State) orchestration.Block {
+	if s == fiefs.StateRevoked || s == fiefs.StateClosed {
+		return orchestration.BlockFiefOver
+	}
+	return orchestration.BlockFiefNotActive
+}
+
 func TestReadiness(t *testing.T) {
 	t.Parallel()
 	with := func(set func(*orchestration.Authority)) orchestration.Authority {
@@ -46,7 +54,7 @@ func TestReadiness(t *testing.T) {
 				name string
 				a    orchestration.Authority
 				want orchestration.Block
-			}{"a " + string(s) + " fief", with(func(a *orchestration.Authority) { a.State = s }), orchestration.BlockFiefNotActive})
+			}{"a " + string(s) + " fief", with(func(a *orchestration.Authority) { a.State = s }), blockOf(s)})
 		}
 	}
 	for _, tt := range tests {
@@ -66,6 +74,8 @@ func TestDecide(t *testing.T) {
 	killed.Killed, unknown.AgentsOn = orchestration.Yes, orchestration.Unknown
 	suspended, kill := ready(), orchestration.EventKill
 	suspended.State = fiefs.StateSuspended
+	revoked := ready()
+	revoked.State = fiefs.StateRevoked
 	due := time.Date(2026, 11, 9, 16, 0, 0, 0, time.UTC)
 	fill, feedback, breach := orchestration.EventFill, orchestration.EventOwnerFeedback, orchestration.EventLeaseBreach
 	type (
@@ -98,9 +108,10 @@ func TestDecide(t *testing.T) {
 		{"killed and cleared while the agent runs", situation{Authority: suspended, Cap: 3, Running: true, Waiting: kinds{kill}}, decision{Hold: true, PassDue: true, Stop: orchestration.BlockKill}},
 		{"killed, cleared and approved again while the agent runs", situation{Authority: ready(), Cap: 3, Running: true, Waiting: kinds{kill}}, decision{Stop: orchestration.BlockKill}},
 		{"a kill long over", situation{Authority: ready(), Cap: 3, Waiting: kinds{kill}}, decision{Hold: true}},
-		{"switched off while the agent runs", situation{Authority: off, Cap: 3, Running: true, Waiting: kinds{fill}}, decision{Hold: true, PassDue: true, Stop: orchestration.BlockAgentsOff}},
-		{"without SpiceDB while the agent runs", situation{Authority: grants, Cap: 3, Running: true}, decision{PassDue: true, Stop: orchestration.BlockNoPermissions}},
-		{"switched off while no agent runs", situation{Authority: off, Cap: 3}, decision{PassDue: true}},
+		{"switched off while the agent runs", situation{Authority: off, Cap: 3, Running: true, Waiting: kinds{fill}}, decision{Hold: true, PassLate: true, Stop: orchestration.BlockAgentsOff}},
+		{"without SpiceDB while the agent runs", situation{Authority: grants, Cap: 3, Running: true}, decision{PassLate: true, Stop: orchestration.BlockNoPermissions}},
+		{"switched off while no agent runs", situation{Authority: off, Cap: 3}, decision{PassLate: true}},
+		{"revoked while the agent runs", situation{Authority: revoked, Cap: 3, Running: true}, decision{PassDue: true, Stop: orchestration.BlockFiefOver}},
 		{"while the switch isn't known and the agent runs", situation{Authority: unknown, Cap: 3, Running: true}, decision{}},
 		{"while the switch isn't known", situation{Authority: unknown, Cap: 3, Due: due, Waiting: kinds{feedback}}, decision{}},
 	}
@@ -175,6 +186,8 @@ func TestBlamesEvents(t *testing.T) {
 		{orchestration.WakeTimedOut, "", true},
 		{orchestration.WakeFailed, orchestration.FailureBlocked, false},
 		{orchestration.WakeFailed, orchestration.FailureCoreStopped, false},
+		{orchestration.WakeFailed, orchestration.FailureCoreLost, false},
+		{orchestration.WakeFailed, orchestration.FailureNotStarted, false},
 		{orchestration.WakeDone, "", false},
 	} {
 		if got := orchestration.BlamesEvents(tt.state, tt.failure); got != tt.want {
@@ -223,6 +236,8 @@ func TestLimits(t *testing.T) {
 		"no time for the prices":            func(l *orchestration.Limits) { l.Prices = 0 },
 		"prices waited for until the close": func(l *orchestration.Limits) { l.Prices = 24 * time.Hour },
 		"no number of failures":             func(l *orchestration.Limits) { l.Failures = 0 },
+		"events not kept":                   func(l *orchestration.Limits) { l.KeepEvents = 0 },
+		"wakes kept shorter than events":    func(l *orchestration.Limits) { l.KeepWakes = l.KeepEvents - time.Hour },
 	} {
 		bad := orchestration.DefaultLimits()
 		spoil(&bad)

@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2c0752572fe9
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-oldstore
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:11:50.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-353d079f8334
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-oldstore
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:11:50.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3325884718ae

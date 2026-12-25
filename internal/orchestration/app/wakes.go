@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"sync/atomic"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -149,8 +150,8 @@ func (s *Wakes) Run(ctx context.Context, id WakeID) (Wake, error) {
 	case orchestration.BlockUnknown:
 		return w, fmt.Errorf("running a wake: %w", errors.Join(ErrNotKnown, unknown))
 	case orchestration.BlockNone:
-	case orchestration.BlockAgentsOff, orchestration.BlockNoPermissions, orchestration.BlockKill, orchestration.BlockFiefNotActive:
-		return s.reread(ctx, id, s.end(ctx, &w, End{State: orchestration.WakeFailed, Failure: orchestration.FailureBlocked, Block: block}))
+	case orchestration.BlockAgentsOff, orchestration.BlockNoPermissions, orchestration.BlockKill, orchestration.BlockFiefNotActive, orchestration.BlockFiefOver:
+		return s.reread(ctx, id, s.end(ctx, &w, blockedBy(block)))
 	}
 	// The agent's time counts from before the wake is running, so that it is over by
 	// the time another replica takes the wake for lost.
@@ -165,8 +166,13 @@ func (s *Wakes) Run(ctx context.Context, id WakeID) (Wake, error) {
 	if _, authority, unknown = s.authority(ctx, w.Fief); authority.Readiness() != orchestration.BlockNone {
 		return s.refuse(ctx, &w, authority.Readiness(), unknown)
 	}
-	ranErr := s.Runner.Run(running, &w)
-	return s.finish(ctx, running, &w, ranErr)
+	var awake atomic.Bool
+	ranErr := s.Runner.Run(running, &w, func() { awake.Store(true) })
+	if ranErr == nil {
+		after := context.WithoutCancel(ctx)
+		return s.reread(after, w.ID, s.end(after, &w, End{State: orchestration.WakeDone}))
+	}
+	return s.finish(ctx, &w, howFailed(ctx, running, awake.Load()), ranErr)
 }
 
 // Stop stops a running wake that is to be stopped (Wake.StopSince), and ends it. One that
@@ -176,10 +182,10 @@ func (s *Wakes) Stop(ctx context.Context, id WakeID) error {
 	if err != nil {
 		return fmt.Errorf("stopping a wake: %w", err)
 	}
-	if w.State != orchestration.WakeRunning {
+	if w.State != orchestration.WakeRunning || w.StopSince.IsZero() {
 		return nil
 	}
-	return s.halt(ctx, &w, howStopped(&w, End{State: orchestration.WakeTimedOut}))
+	return s.halt(ctx, &w, w.StopFor)
 }
 
 // scheduled adds to the situation the scheduled wake that is due and whether its day's
@@ -205,7 +211,7 @@ func (s *Wakes) scheduled(ctx context.Context, f *Followed, view FiefView, now t
 // refuse ends a wake that is running and whose agent wasn't woken yet, for the block, or
 // because the core shuts down, which is why the block isn't known then.
 func (s *Wakes) refuse(ctx context.Context, w *Wake, block orchestration.Block, unknown error) (Wake, error) {
-	how := End{State: orchestration.WakeFailed, Failure: orchestration.FailureBlocked, Block: block}
+	how := blockedBy(block)
 	if ctx.Err() != nil {
 		how = End{State: orchestration.WakeFailed, Failure: orchestration.FailureCoreStopped}
 	}
@@ -249,7 +255,7 @@ func (s *Wakes) decide(ctx context.Context, l *look) error {
 		return err
 	}
 	if d.Stop != orchestration.BlockNone && open.State == orchestration.WakeRunning {
-		if err := s.askStop(ctx, open, d.Stop); err != nil {
+		if err := s.askStop(ctx, open, blockedBy(d.Stop)); err != nil {
 			return err
 		}
 	}
@@ -319,8 +325,11 @@ func (s *Wakes) keepDue(ctx context.Context, held *Followed, situation *orchestr
 	if situation.Authority.Readiness() == orchestration.BlockNone && held.Began.IsZero() {
 		return s.Store.Begin(ctx, held.Fief, now) //nolint:wrapcheck // inTx says what was being done
 	}
-	if d.PassDue {
+	switch {
+	case d.PassDue:
 		return s.Store.PassDue(ctx, held.Fief, now) //nolint:wrapcheck // as above
+	case d.PassLate:
+		return s.Store.PassDue(ctx, held.Fief, now.Add(-s.Limits.Prices)) //nolint:wrapcheck // as above
 	}
 	return nil
 }
@@ -383,30 +392,44 @@ func (s *Wakes) recover(ctx context.Context, fief fiefs.ID) error {
 			return s.Queue.Run(ctx, w.ID)
 		})
 	}
-	return s.inTx(ctx, "having a wake stopped", func(ctx context.Context) error { return s.askStop(ctx, w, orchestration.BlockNone) })
+	return s.inTx(ctx, "having a wake stopped", func(ctx context.Context) error {
+		return s.askStop(ctx, w, End{State: orchestration.WakeFailed, Failure: orchestration.FailureCoreLost})
+	})
 }
 
-// askStop has the running wake stopped for the block, or for its time with BlockNone, in a
+// askStop has the running wake stopped, to end as how unless it was asked for before, in a
 // job of its own: one that hangs keeps no other fief waiting. A stop that was asked for
 // lately is left to finish.
-func (s *Wakes) askStop(ctx context.Context, w *Wake, block orchestration.Block) error {
+func (s *Wakes) askStop(ctx context.Context, w *Wake, how End) error {
 	now := s.Now()
-	asked, err := s.Store.AskStop(ctx, w.ID, block, now, now.Add(-s.Limits.Stop))
+	asked, err := s.Store.AskStop(ctx, w.ID, how, now, now.Add(-s.Limits.Stop))
 	if err != nil || !asked {
 		return err //nolint:wrapcheck // the caller's inTx says what was being done
 	}
 	return s.Queue.Stop(ctx, w.ID) //nolint:wrapcheck // as above
 }
 
-// howStopped returns how the wake ends that was stopped for a block, how for another.
-func howStopped(w *Wake, how End) End {
-	if w.StopFor == orchestration.BlockNone {
-		return how
-	}
-	return End{State: orchestration.WakeFailed, Failure: orchestration.FailureBlocked, Block: w.StopFor}
+// blockedBy returns how a wake ends that the block was in the way of.
+func blockedBy(block orchestration.Block) End {
+	return End{State: orchestration.WakeFailed, Failure: orchestration.FailureBlocked, Block: block}
 }
 
-// start moves the wake to running, unless another caller did or it is overdue.
+// howFailed returns how a wake ends whose runner returned an error: running is the context it
+// ran under within ctx, and awake says that the agent had started.
+func howFailed(ctx, running context.Context, awake bool) End {
+	switch {
+	case ctx.Err() != nil:
+		return End{State: orchestration.WakeFailed, Failure: orchestration.FailureCoreStopped}
+	case !awake:
+		return End{State: orchestration.WakeFailed, Failure: orchestration.FailureNotStarted}
+	case running.Err() != nil:
+		return End{State: orchestration.WakeTimedOut}
+	}
+	return End{State: orchestration.WakeFailed, Failure: orchestration.FailureAgent}
+}
+
+// start moves the wake to running, unless another caller did or it is overdue. It holds the
+// kills there are, in the same transaction, so one that waits after it came later.
 func (s *Wakes) start(ctx context.Context, w *Wake) (bool, error) {
 	now, started := s.Now(), false
 	overdue := s.Limits.Overdue(orchestration.WakeRunning, now)
@@ -414,6 +437,13 @@ func (s *Wakes) start(ctx context.Context, w *Wake) (bool, error) {
 		var err error
 		if started, err = s.Store.Start(ctx, w.ID, now, overdue); err != nil || !started {
 			return err //nolint:wrapcheck // inTx says what was being done
+		}
+		events, err := s.Store.Untaken(ctx, w.Fief)
+		if err != nil {
+			return err //nolint:wrapcheck // as above
+		}
+		if err := s.Store.Hold(ctx, idsOf(events, func(e *StoredEvent) bool { return waitingKill(*e) })); err != nil {
+			return err //nolint:wrapcheck // as above
 		}
 		return s.audit(ctx, w, End{State: orchestration.WakeRunning}, now)
 	})
@@ -424,26 +454,17 @@ func (s *Wakes) start(ctx context.Context, w *Wake) (bool, error) {
 	return true, nil
 }
 
-// finish ends a wake whose runner returned, also while the core shuts down.
-func (s *Wakes) finish(ctx, running context.Context, w *Wake, ranErr error) (Wake, error) {
+// finish ends a wake whose runner failed, also while the core shuts down.
+func (s *Wakes) finish(ctx context.Context, w *Wake, how End, ranErr error) (Wake, error) {
 	after := context.WithoutCancel(ctx)
-	if ranErr == nil {
-		return s.reread(after, w.ID, s.end(after, w, End{State: orchestration.WakeDone}))
-	}
 	// Another replica may have had it stopped, and even ended it.
 	now, readErr := s.Store.Wake(after, w.ID)
 	if readErr != nil || now.State.Ended() {
 		return now, errors.Join(readErr, fmt.Errorf("the agent's wake: %w", ranErr))
 	}
-	how := End{State: orchestration.WakeFailed, Failure: orchestration.FailureAgent}
-	switch {
-	case ctx.Err() != nil:
-		how.Failure = orchestration.FailureCoreStopped
-	case running.Err() != nil:
-		how = End{State: orchestration.WakeTimedOut}
-	}
-	if err := s.halt(after, w, howStopped(&now, how)); err != nil {
-		return *w, err
+	if err := s.halt(after, w, how); err != nil {
+		// It is asked for again at each look, and ends as this one would have.
+		return *w, errors.Join(err, s.inTx(after, "having a wake stopped", func(ctx context.Context) error { return s.askStop(ctx, w, how) }))
 	}
 	ended, err := s.Store.Wake(after, w.ID)
 	return ended, errors.Join(err, fmt.Errorf("the agent's wake: %w", ranErr))
@@ -462,7 +483,8 @@ func (s *Wakes) halt(ctx context.Context, w *Wake, how End) error {
 }
 
 // end ends the wake, unless it isn't in w's state any more, and has the fief looked at
-// again for what happened meanwhile.
+// again for what happened meanwhile. One that was to be stopped ends as that says, also if
+// the agent ended it first: what it was stopped for reached it.
 func (s *Wakes) end(ctx context.Context, w *Wake, how End) error {
 	if err := orchestration.CheckTransition(w.State, how.State); err != nil {
 		return fmt.Errorf("ending a wake: %w", err)
@@ -471,6 +493,13 @@ func (s *Wakes) end(ctx context.Context, w *Wake, how End) error {
 	return s.inTx(ctx, "ending a wake", func(ctx context.Context) error {
 		if _, err := s.Store.Lock(ctx, w.Fief); err != nil {
 			return err //nolint:wrapcheck // inTx says what was being done
+		}
+		stored, err := s.Store.Wake(ctx, w.ID)
+		if err != nil {
+			return err //nolint:wrapcheck // as above
+		}
+		if !stored.StopSince.IsZero() {
+			how = stored.StopFor
 		}
 		ended, err := s.Store.EndWake(ctx, w.ID, w.State, how, now)
 		if err != nil || !ended {
@@ -544,7 +573,7 @@ func (s *Wakes) due(ctx context.Context, f *Followed, view FiefView, now time.Ti
 	}
 	cal, err := s.Calendar.Sessions(ctx, f.Fief, f.Through, now)
 	if err != nil {
-		return time.Time{}, fmt.Errorf("whether a scheduled wake is due: %w", err)
+		return time.Time{}, fmt.Errorf("whether a scheduled wake is due: %w: %w", ErrNoCalendar, err)
 	}
 	at, found, err := schedule.LastDue(f.Through, now, cal)
 	if err != nil {

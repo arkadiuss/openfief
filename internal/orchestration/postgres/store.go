@@ -87,7 +87,7 @@ func (s *Store) SetEventWakes(ctx context.Context, fief fiefs.ID, eventWakes int
 // back, as with a replica whose clock is behind. Nothing is owed from before any more.
 func (s *Store) PassDue(ctx context.Context, fief fiefs.ID, through time.Time) error {
 	return s.exec(ctx, "storing which scheduled wakes are dealt with",
-		"UPDATE orchestration.fief SET due_through = greatest(due_through, $2), owed_at = NULL WHERE fief_id = $1 AND due_through IS NOT NULL", string(fief), through)
+		"UPDATE orchestration.fief SET due_through = greatest(due_through, $2), owed_at = CASE WHEN owed_at > $2 THEN owed_at END WHERE fief_id = $1 AND due_through IS NOT NULL", string(fief), through)
 }
 
 // readFief reads the fief's row, with lock as the query's locking clause.

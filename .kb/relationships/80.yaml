@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96083b336e1b
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-forget
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:12:56.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7da9696c04ed
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-forget
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-25T01:12:56.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c41be270aa35

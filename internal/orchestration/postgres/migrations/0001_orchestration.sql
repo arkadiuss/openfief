@@ -48,18 +48,21 @@ CREATE TABLE orchestration.wake (
     no_prices boolean NOT NULL DEFAULT false,
     state    text NOT NULL CHECK (state IN ('recorded', 'running', 'done', 'failed', 'timed_out')),
     -- Why it failed, and what was in the way of one that never started, or was stopped, for it.
-    failure  text NOT NULL DEFAULT '' CHECK (failure IN ('', 'blocked', 'agent', 'core_stopped')),
-    block    text NOT NULL DEFAULT '' CHECK (block IN ('', 'unknown', 'agents_off', 'no_permissions', 'kill', 'fief_not_active')),
+    failure  text NOT NULL DEFAULT '' CHECK (failure IN ('', 'blocked', 'agent', 'not_started', 'core_lost', 'core_stopped')),
+    block    text NOT NULL DEFAULT '' CHECK (block IN ('', 'unknown', 'agents_off', 'no_permissions', 'kill', 'fief_not_active', 'fief_over')),
     recorded_at timestamptz NOT NULL,
     started_at  timestamptz,
     ended_at    timestamptz,
     -- When an open wake should have gone on: after that any replica starts it again or takes it for lost.
     overdue_at  timestamptz NOT NULL,
-    -- Since when a running one is to be stopped, when that was last asked for, and what for if not its time.
+    -- Since when a running one is to be stopped, when that was last asked for, and how it ends then.
     stop_since    timestamptz,
     stop_asked_at timestamptz,
-    stop_block    text NOT NULL DEFAULT '' CHECK (stop_block IN ('', 'agents_off', 'no_permissions', 'kill', 'fief_not_active')),
-    CONSTRAINT wake_stop_whole CHECK ((stop_since IS NULL) = (stop_asked_at IS NULL) AND (stop_since IS NOT NULL OR stop_block = '')
+    stop_state    text NOT NULL DEFAULT '' CHECK (stop_state IN ('', 'failed', 'timed_out')),
+    stop_failure  text NOT NULL DEFAULT '' CHECK (stop_failure IN ('', 'blocked', 'agent', 'not_started', 'core_lost', 'core_stopped')),
+    stop_block    text NOT NULL DEFAULT '' CHECK (stop_block IN ('', 'agents_off', 'no_permissions', 'kill', 'fief_not_active', 'fief_over')),
+    CONSTRAINT wake_stop_whole CHECK ((stop_since IS NULL) = (stop_asked_at IS NULL) AND (stop_since IS NULL) = (stop_state = '')
+        AND (stop_state = 'failed') = (stop_failure <> '') AND (stop_failure = 'blocked') = (stop_block <> '')
         AND (stop_since IS NULL OR started_at IS NOT NULL)),
     CONSTRAINT wake_only_scheduled_waits CHECK (cause = 'schedule' OR NOT no_prices),
     CONSTRAINT wake_scheduled_was_due CHECK ((cause = 'schedule') = (due_at IS NOT NULL)),
@@ -72,6 +75,7 @@ CREATE TABLE orchestration.wake (
 -- One wake at a time per fief, over any number of replicas.
 CREATE UNIQUE INDEX wake_one_open ON orchestration.wake (fief_id) WHERE ended_at IS NULL;
 CREATE INDEX wake_history ON orchestration.wake (fief_id, wake_id DESC);
+CREATE INDEX wake_ended ON orchestration.wake (ended_at);
 
 -- The events each wake took. One whose wake didn't end as done is taken by a later one too.
 CREATE TABLE orchestration.wake_event (
@@ -79,3 +83,4 @@ CREATE TABLE orchestration.wake_event (
     event_id bigint NOT NULL REFERENCES orchestration.event (event_id),
     PRIMARY KEY (wake_id, event_id)
 );
+CREATE INDEX wake_event_event ON orchestration.wake_event (event_id);

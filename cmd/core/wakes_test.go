@@ -36,7 +36,7 @@ var errAgent = errors.New("the agent failed")
 // wakeLimits are the tests' limits, over the fixture's clock but for Run, which is real
 // time.
 func wakeLimits() orchestration.Limits {
-	return orchestration.Limits{Start: 10 * time.Minute, Run: 30 * time.Minute, Stop: time.Minute, Prices: 2 * time.Hour, Failures: 3}
+	return orchestration.Limits{Start: 10 * time.Minute, Run: 30 * time.Minute, Stop: time.Minute, Prices: 2 * time.Hour, Failures: 3, KeepEvents: 90 * 24 * time.Hour, KeepWakes: 365 * 24 * time.Hour}
 }
 
 // wakeSources are what orchestration reads: real fiefs and kills, and switches, a horizon,
@@ -381,8 +381,10 @@ func TestCapOnEventWakes(t *testing.T) {
 	f.want(t, "event done a", "event done b", "event done c", "owner_feedback done d words", "schedule done e", "event done f g")
 }
 
-// TestNobodyIsWokenWhileItMayNotBe checks each thing in the way, with events and a due
-// schedule: they are given up as causes, and go with the next wake.
+// TestNobodyIsWokenWhileItMayNotBe checks each switch that is in the way for a while, with
+// events and a due schedule: nobody is woken meanwhile. The events are given up as causes and
+// go with the next wake. The schedule's still starts within the time one waits for prices,
+// and is given up after it.
 func TestNobodyIsWokenWhileItMayNotBe(t *testing.T) {
 	t.Parallel()
 	for name, set := range map[string]func(s *wakeSources, on bool){
@@ -399,10 +401,17 @@ func TestNobodyIsWokenWhileItMayNotBe(t *testing.T) {
 			f.happen(t, orchestration.EventOwnerFeedback, "words")
 			f.tick(t, "2026-03-02 17:00")
 			set(f.sources, false)
-			f.tick(t, "2026-03-02 17:01")
 			f.want(t)
-			f.tick(t, "2026-03-03 17:00")
+			f.tick(t, "2026-03-02 17:01")
 			f.want(t, "schedule done exec-1 words")
+			set(f.sources, true)
+			f.tick(t, "2026-03-03 17:00")
+			f.tick(t, "2026-03-03 19:00")
+			set(f.sources, false)
+			f.tick(t, "2026-03-03 19:01")
+			f.want(t, "schedule done exec-1 words")
+			f.tick(t, "2026-03-04 17:00")
+			f.want(t, "schedule done exec-1 words", "schedule done")
 		})
 	}
 }
@@ -575,12 +584,12 @@ func TestCrashMidWakeLeavesNoFiefStuck(t *testing.T) {
 	f.want(t, "event running exec-1") // no second wake beside one that may still run
 	f.runner.FailStop(nil)
 	f.tick(t, "2026-03-02 11:33") // asked again
-	f.want(t, "event timed_out exec-1")
+	f.want(t, "event failed core_lost exec-1")
 	if n := len(f.runner.Stopped()); n != 1 {
 		t.Errorf("%d wakes were stopped, want the one that crashed", n)
 	}
 	f.tick(t, "2026-03-02 17:00")
-	f.want(t, "event timed_out exec-1", "schedule done exec-1")
+	f.want(t, "event failed core_lost exec-1", "schedule done exec-1")
 }
 
 // TestLostJobIsAskedForAgain drops the job of a recorded wake.
@@ -693,7 +702,8 @@ func TestOwnerSetsWhenAnAgentWakes(t *testing.T) {
 	}
 }
 
-// TestWakesOnRiver runs an event's wake over a River client that works the jobs.
+// TestWakesOnRiver runs an event's wake over a River client that works the jobs, and has
+// it forget an old event.
 func TestWakesOnRiver(t *testing.T) {
 	t.Parallel()
 	f := newWakesFixture(t)
@@ -702,12 +712,14 @@ func TestWakesOnRiver(t *testing.T) {
 	workers := river.NewWorkers()
 	noErr(t, "registering", jobs.Register(workers, f.wakes, wakeLimits(), slog.New(slog.DiscardHandler)))
 	client, err := river.NewClient(riverpgxv5.New(f.pool), &river.Config{
-		Schema: valuationpg.RiverSchema, Workers: workers, PeriodicJobs: []*river.PeriodicJob{jobs.Periodic()}, Logger: slog.New(slog.DiscardHandler),
+		Schema: valuationpg.RiverSchema, Workers: workers, PeriodicJobs: jobs.Periodic(), Logger: slog.New(slog.DiscardHandler),
 		Queues: map[string]river.QueueConfig{jobs.Queue: {MaxWorkers: 2}, jobs.WakeQueue: {MaxWorkers: 1}, jobs.StopQueue: {MaxWorkers: 1}},
 	})
 	noErr(t, "river", err)
-	noErr(t, "starting", client.Start(t.Context()))
 	f.receive(t, orchestration.EventFill, "exec-1")
+	_, err = f.pool.Exec(t.Context(), "INSERT INTO orchestration.event (fief_id, kind, ref, state, received_at) VALUES ('fief-1', 'fill', 'old', 'taken', '2025-01-01')")
+	noErr(t, "an old event", err)
+	noErr(t, "starting", client.Start(t.Context()))
 	select {
 	case w := <-ran:
 		if w.Cause != orchestration.CauseEvent || len(w.Events) != 1 {
@@ -716,6 +728,7 @@ func TestWakesOnRiver(t *testing.T) {
 	case <-time.After(30 * time.Second):
 		t.Error("no wake ran")
 	}
+	f.until(t, "SELECT NOT EXISTS (SELECT FROM orchestration.event WHERE ref = 'old')")
 	noErr(t, "stopping", client.Stop(context.WithoutCancel(t.Context())))
 	f.want(t, "event done exec-1")
 }

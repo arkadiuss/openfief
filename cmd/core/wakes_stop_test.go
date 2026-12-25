@@ -142,7 +142,7 @@ func TestStopHasAJobOfItsOwn(t *testing.T) {
 	}
 	f.runner.OnStop(nil)
 	noErr(t, "working the queue", f.drain(t))
-	f.want(t, "event timed_out exec-1")
+	f.want(t, "event failed core_lost exec-1")
 }
 
 // TestPausedCoreStartsNoAgent pauses a core at each point between a wake's record and its
@@ -289,8 +289,8 @@ func TestNewScheduleKeepsTheWakeThatWaits(t *testing.T) {
 	}
 	f.sources.noCalendar = true
 	daily := orchestration.Schedule{Cadence: orchestration.CadenceTradingDay}
-	if err := f.wakes.SetSchedule(t.Context(), ownerSessionID, "fief-1", daily); !errors.Is(err, errSourceDown) {
-		t.Errorf("while it isn't known what is due: %v, want it refused", err)
+	if err := f.wakes.SetSchedule(t.Context(), ownerSessionID, "fief-1", daily); !errors.Is(err, errSourceDown) || !errors.Is(err, orchestrationapp.ErrNoCalendar) {
+		t.Errorf("while it isn't known what is due: %v, want it refused, saying that the calendar can't be read", err)
 	}
 }
 
@@ -303,7 +303,7 @@ func TestWhatTheRunnerPromises(t *testing.T) {
 		r := &runnertest.Runner{}
 		r.Break(broken)
 		noErr(t, "stopping the first wake", r.Stop(t.Context(), first))
-		if err := r.Run(t.Context(), first); errors.Is(err, orchestrationapp.ErrWakeStopped) == (broken == runnertest.StoppedNeverStarts) {
+		if err := r.Run(t.Context(), first, func() {}); errors.Is(err, orchestrationapp.ErrWakeStopped) == (broken == runnertest.StoppedNeverStarts) {
 			t.Errorf("with %q broken, starting a stopped wake: %v", broken, err)
 		}
 		var ended error
@@ -311,7 +311,7 @@ func TestWhatTheRunnerPromises(t *testing.T) {
 			ended = errors.Join(r.Stop(context.WithoutCancel(ctx), first), ctx.Err())
 			return nil
 		})
-		if err := r.Run(t.Context(), second); err != nil && broken != runnertest.StopsTheWakeOnly {
+		if err := r.Run(t.Context(), second, func() {}); err != nil && broken != runnertest.StopsTheWakeOnly {
 			t.Errorf("with %q broken, the second wake: %v", broken, err)
 		} else if err == nil && (ended != nil) != (broken == runnertest.StopsTheWakeOnly) {
 			t.Errorf("with %q broken, stopping the first wake while the second runs: %v", broken, ended)
@@ -333,8 +333,8 @@ func TestStoppedWakeNeverStarts(t *testing.T) {
 			f.sources.onSwitch = func() { f.tick(t, "2026-03-02 11:00") }
 		}
 		ended, err := f.wakes.Run(t.Context(), w.ID)
-		if ended.State != orchestration.WakeTimedOut {
-			t.Errorf("the wake is %s, %v; want it timed out", ended.State, err)
+		if ended.Failure != orchestration.FailureCoreLost {
+			t.Errorf("the wake is %s %s, %v; want its core lost", ended.State, ended.Failure, err)
 		}
 		if got, want := len(f.runner.Ran()), len(broken); (got == 0) != (want == 0) {
 			t.Errorf("with %q broken %d agents ran for a wake that had ended", broken, got)
@@ -414,5 +414,5 @@ func TestCoreKilledWhileItStopsAnAgent(t *testing.T) {
 	f.tick(t, "2026-03-02 10:31")
 	f.want(t, "event running exec-1") // the fief waits for the wake's whole time
 	f.tick(t, "2026-03-02 10:32")
-	f.want(t, "event timed_out exec-1")
+	f.want(t, "event failed core_lost exec-1")
 }

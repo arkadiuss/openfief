@@ -1315,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-922c069464af
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-howfailed
+    to: REQ-orchestration-failing
+    created_at: 2026-12-25T01:30:01.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d15437f382de
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-howfailed
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:30:02.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7302ce46be8

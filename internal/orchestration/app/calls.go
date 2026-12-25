@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 
 	"github.com/arkadiuss/openfief/internal/orchestration"
 )
@@ -14,10 +15,10 @@ var ErrCallRefused = errors.New("the agent's call is refused")
 // Call makes a call for the agent that runs in the wake, to a model, to a tool or with an
 // intent: whatever serves an agent's calls makes each one through it. It refuses the call
 // with ErrCallRefused once the wake is over, its time is up or it is being stopped, and
-// from the moment a kill stands over the agent (D-275) or agents are switched off (D-212),
-// however long stopping the agent takes. That is asked before the call and again after, so
+// from the moment a kill stands over the agent (D-275), agents are switched off (D-212) or
+// the fief is over, however long stopping the agent takes. That is asked before the call and again after, so
 // one that was on its way when the kill came gives the agent nothing. What the call did
-// outside by then is done; an intent that was stored is released by the kill itself.
+// outside by then is done, and a kill the owner has cleared since still refuses it; an intent that was stored is released by the kill itself.
 //
 // While that isn't known the call fails with ErrNotKnown. A suspended fief's agent may
 // call: the gateway refuses its intents.
@@ -49,5 +50,21 @@ func (s *Wakes) mayCall(ctx context.Context, id WakeID) error {
 	if block.StopsRunning() {
 		return fmt.Errorf("%w: %s", ErrCallRefused, block)
 	}
+	return s.killedSince(ctx, &w)
+}
+
+// killedSince fails with ErrCallRefused when a kill came after the wake started, though it
+// may stand no more: its event waits until a look has the wake stopped for it.
+func (s *Wakes) killedSince(ctx context.Context, w *Wake) error {
+	events, err := s.Store.Untaken(ctx, w.Fief)
+	if err != nil {
+		return fmt.Errorf("an agent's call: %w", err)
+	}
+	if slices.ContainsFunc(events, waitingKill) {
+		return fmt.Errorf("%w: %s", ErrCallRefused, orchestration.BlockKill)
+	}
 	return nil
 }
+
+// waitingKill says whether the event is a kill that no look has dealt with.
+func waitingKill(e StoredEvent) bool { return e.Event.Kind == orchestration.EventKill && !e.Held }

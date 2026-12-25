@@ -1133,3 +1133,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28bc719871b4
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-blame-test-wakesfixture-clearedkill
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:31:30.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7410b7f05fa

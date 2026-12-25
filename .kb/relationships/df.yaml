@@ -1490,3 +1490,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b0e34515359
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-forget-store-forgetevents
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:12:06.126Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-432dc3eaba7c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-forget-store-forgetevents
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:12:06.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-431ad3bc10a6
