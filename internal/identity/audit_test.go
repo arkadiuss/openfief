@@ -268,6 +268,10 @@ func TestNewAuditEntry(t *testing.T) {
 			refs: []identity.Ref{{Kind: identity.RefModelSetting, ID: "feature:ask:on"}},
 		},
 		{
+			name: "a models setting changed: feature:agents:on", actor: owner, action: identity.ActionModelSettingsChanged, outcome: identity.OutcomeOK,
+			refs: []identity.Ref{{Kind: identity.RefModelSetting, ID: "feature:agents:on"}},
+		},
+		{
 			name: "a models setting changed: feature:mcp:off", actor: owner, action: identity.ActionModelSettingsChanged, outcome: identity.OutcomeOK,
 			refs: []identity.Ref{{Kind: identity.RefModelSetting, ID: "feature:mcp:off"}},
 		},

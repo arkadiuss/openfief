@@ -22,8 +22,50 @@ relationships: |-
   account:later#sleeve@sleeve:core
   account:moved#household@household:home
   account:unplaced#household@household:home
+  fief:one#household@household:home
+  fief:one#agent@agent:agent-one
+  fief:two#household@household:home
+  fief:two#agent@agent:agent-two
+  fief:over#household@household:home
+  fief:one#account@account:brokerage
+  fief:two#account@account:bonds
+  household:home#thesis_reader@demo_session:*
+  household:home#thesis_reader@person:adviser
+  account:brokerage#thesis_viewer@person:reviewer
+  sleeve:core#thesis_viewer@script_token:notes
+  thesis:one#fief@fief:one
+  thesis:one#fief@fief:over
+  thesis:two#fief@fief:two
+  thesis:over#fief@fief:over
 assertions:
   assertTrue:
+    # An agent acts on its own fief and the thesis it is for (D-261); the owner changes both.
+    - fief:one#act@agent:agent-one
+    - thesis:one#act@agent:agent-one
+    - fief:two#act@agent:agent-two
+    - thesis:two#act@agent:agent-two
+    - fief:one#change@person:owner
+    - fief:over#change@person:owner
+    - thesis:one#change@person:owner
+    - thesis:over#change@person:owner
+    # A fief's numbers follow its account's grant, of the account, its sleeve or the household.
+    - fief:one#view@person:owner
+    - fief:one#view@script_token:nightly
+    - fief:one#view@view_plugin:ui
+    - fief:one#view@person:sleeve_viewer
+    - fief:one#view@demo_session:demo
+    - fief:two#view@person:viewer
+    # Its thesis, reviews and feedback follow a grant of their own; a demo's sessions hold it.
+    - fief:one#view_thesis@person:owner
+    - thesis:one#view@person:owner
+    - thesis:over#view@person:owner
+    - fief:one#view_thesis@person:adviser
+    - fief:two#view_thesis@person:adviser
+    - thesis:two#view@person:adviser
+    - fief:one#view_thesis@person:reviewer
+    - thesis:one#view@person:reviewer
+    - fief:one#view_thesis@script_token:notes
+    - thesis:two#view@demo_session:demo
     # The owner views and changes every account, whatever its sleeve.
     - account:brokerage#view@person:owner
     - account:brokerage#change@person:owner
@@ -55,6 +97,59 @@ assertions:
     - account:brokerage#view@person:sleeve_viewer
     - account:later#view@person:sleeve_viewer
   assertFalse:
+    # An agent acts on no other agent's fief or thesis, on none that is over and on none the model
+    # doesn't know, such as a draft thesis; and it changes nothing the owner decides.
+    - fief:two#act@agent:agent-one
+    - thesis:two#act@agent:agent-one
+    - fief:over#act@agent:agent-one
+    - thesis:over#act@agent:agent-one
+    - thesis:draft#act@agent:agent-one
+    - fief:one#change@agent:agent-one
+    - thesis:one#change@agent:agent-one
+    # An agent holds nothing of the accounts, its fief's included.
+    - account:brokerage#view@agent:agent-one
+    - account:brokerage#change@agent:agent-one
+    - household:home#view_accounts@agent:agent-one
+    - household:home#change_accounts@agent:agent-one
+    # Nobody but the agent acts as it, not even the owner, and nobody but the owner changes a fief,
+    # whatever grant they hold.
+    - fief:one#act@person:owner
+    - fief:one#act@script_token:nightly
+    - fief:one#act@view_plugin:ui
+    - fief:one#act@demo_session:demo
+    - fief:one#change@person:family
+    - fief:one#change@script_token:nightly
+    - fief:one#change@view_plugin:ui
+    - fief:one#change@demo_session:demo
+    - thesis:one#change@person:family
+    - thesis:one#change@script_token:nightly
+    - thesis:draft#change@person:owner
+    # An account's grant, the household's included, gives no thesis.
+    - fief:one#view_thesis@person:family
+    - thesis:one#view@script_token:nightly
+    - thesis:one#view@view_plugin:ui
+    - fief:one#view_thesis@person:sleeve_viewer
+    - fief:two#view_thesis@person:viewer
+    # A thesis's grant gives no numbers and nothing of the account, and stops at its own account or
+    # sleeve.
+    - fief:one#view@person:reviewer
+    - fief:one#view@person:adviser
+    - fief:one#view@script_token:notes
+    - account:brokerage#view@person:reviewer
+    - account:brokerage#view@person:adviser
+    - sleeve:core#view@script_token:notes
+    - fief:one#change@person:reviewer
+    - fief:two#view_thesis@person:reviewer
+    - thesis:two#view@script_token:notes
+    # A fief in no account, and a thesis with none, is the owner's alone, a demo's sessions included.
+    - fief:over#view@person:family
+    - fief:over#view_thesis@person:adviser
+    - thesis:over#view@demo_session:demo
+    - thesis:draft#view@person:adviser
+    - thesis:draft#view@demo_session:demo
+    # An agent sees through no grant.
+    - fief:two#view@agent:agent-one
+    - thesis:two#view@agent:agent-one
     # No holder of read access changes anything, whatever grant it holds: a viewer grant only ever
     # gives view.
     - account:brokerage#change@script_token:nightly

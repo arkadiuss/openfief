@@ -337,8 +337,6 @@ func pbActions() map[identity.AuditAction]identityv1.AuditAction {
 		identity.ActionEnrollmentLinkCancelled: identityv1.AuditAction_AUDIT_ACTION_ENROLLMENT_LINK_CANCELLED,
 		identity.ActionScriptTokenCreated:      identityv1.AuditAction_AUDIT_ACTION_SCRIPT_TOKEN_CREATED,
 		identity.ActionScriptTokenRevoked:      identityv1.AuditAction_AUDIT_ACTION_SCRIPT_TOKEN_REVOKED,
-		identity.ActionGrantCreated:            identityv1.AuditAction_AUDIT_ACTION_GRANT_CREATED,
-		identity.ActionGrantRevoked:            identityv1.AuditAction_AUDIT_ACTION_GRANT_REVOKED,
 		identity.ActionModelCall:               identityv1.AuditAction_AUDIT_ACTION_MODEL_CALL,
 		identity.ActionModelCallResult:         identityv1.AuditAction_AUDIT_ACTION_MODEL_CALL_RESULT,
 		identity.ActionPersonCreated:           identityv1.AuditAction_AUDIT_ACTION_PERSON_CREATED,
@@ -384,8 +382,20 @@ func pbActions() map[identity.AuditAction]identityv1.AuditAction {
 		identity.ActionThesisSaved:            identityv1.AuditAction_AUDIT_ACTION_THESIS_SAVED,
 		identity.ActionThesisEdited:           identityv1.AuditAction_AUDIT_ACTION_THESIS_EDITED,
 	}
+	maps.Copy(out, pbGrantActions())
 	maps.Copy(out, pbApprovalActions())
 	return out
+}
+
+// pbGrantActions is the contract value of each audit action of a grant, for
+// pbActions.
+func pbGrantActions() map[identity.AuditAction]identityv1.AuditAction {
+	return map[identity.AuditAction]identityv1.AuditAction{
+		identity.ActionGrantCreated:       identityv1.AuditAction_AUDIT_ACTION_GRANT_CREATED,
+		identity.ActionGrantRevoked:       identityv1.AuditAction_AUDIT_ACTION_GRANT_REVOKED,
+		identity.ActionThesisGrantCreated: identityv1.AuditAction_AUDIT_ACTION_THESIS_GRANT_CREATED,
+		identity.ActionThesisGrantRevoked: identityv1.AuditAction_AUDIT_ACTION_THESIS_GRANT_REVOKED,
+	}
 }
 
 // pbApprovalActions is the contract value of each audit action of an approval,

@@ -523,6 +523,12 @@ const (
 	// The owner approved a request with the passkey named, and it was not taken,
 	// because a rule could not be checked. The request stays open.
 	AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN AuditAction = 76
+	// A grant of the theses, the reviews and the owner's feedback of the fiefs in
+	// an account, a sleeve or the household was given; the entry names its holder,
+	// then its target.
+	AuditAction_AUDIT_ACTION_THESIS_GRANT_CREATED AuditAction = 77
+	// Such a grant ended; the entry names its holder, then its target.
+	AuditAction_AUDIT_ACTION_THESIS_GRANT_REVOKED AuditAction = 78
 )
 
 // Enum value maps for AuditAction.
@@ -592,6 +598,8 @@ var (
 		74: "AUDIT_ACTION_APPROVAL_WITHDRAWN",
 		75: "AUDIT_ACTION_APPROVAL_REFUSED",
 		76: "AUDIT_ACTION_APPROVAL_NOT_TAKEN",
+		77: "AUDIT_ACTION_THESIS_GRANT_CREATED",
+		78: "AUDIT_ACTION_THESIS_GRANT_REVOKED",
 	}
 	AuditAction_value = map[string]int32{
 		"AUDIT_ACTION_UNSPECIFIED":                   0,
@@ -658,6 +666,8 @@ var (
 		"AUDIT_ACTION_APPROVAL_WITHDRAWN":            74,
 		"AUDIT_ACTION_APPROVAL_REFUSED":              75,
 		"AUDIT_ACTION_APPROVAL_NOT_TAKEN":            76,
+		"AUDIT_ACTION_THESIS_GRANT_CREATED":          77,
+		"AUDIT_ACTION_THESIS_GRANT_REVOKED":          78,
 	}
 )
 
@@ -6901,7 +6911,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x17AUDIT_ACTOR_KIND_VIEWER\x10\x05\x12\x1d\n" +
 	"\x19AUDIT_ACTOR_KIND_OPERATOR\x10\x06\x12\x1a\n" +
 	"\x16AUDIT_ACTOR_KIND_ADMIN\x10\a\x12!\n" +
-	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b*\xfc\x11\n" +
+	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b*\xca\x12\n" +
 	"\vAuditAction\x12\x1c\n" +
 	"\x18AUDIT_ACTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14AUDIT_ACTION_SIGN_IN\x10\x01\x12\x19\n" +
@@ -6967,7 +6977,9 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	" AUDIT_ACTION_APPROVAL_SUPERSEDED\x10I\x12#\n" +
 	"\x1fAUDIT_ACTION_APPROVAL_WITHDRAWN\x10J\x12!\n" +
 	"\x1dAUDIT_ACTION_APPROVAL_REFUSED\x10K\x12#\n" +
-	"\x1fAUDIT_ACTION_APPROVAL_NOT_TAKEN\x10L*\x90\x01\n" +
+	"\x1fAUDIT_ACTION_APPROVAL_NOT_TAKEN\x10L\x12%\n" +
+	"!AUDIT_ACTION_THESIS_GRANT_CREATED\x10M\x12%\n" +
+	"!AUDIT_ACTION_THESIS_GRANT_REVOKED\x10N*\x90\x01\n" +
 	"\fAuditOutcome\x12\x1d\n" +
 	"\x19AUDIT_OUTCOME_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +

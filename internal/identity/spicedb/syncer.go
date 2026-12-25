@@ -191,6 +191,9 @@ type Changes struct {
 	Touch, Delete []Tuple
 }
 
+// none reports whether there is nothing to change.
+func (c Changes) none() bool { return len(c.Touch)+len(c.Delete) == 0 }
+
 // Plan returns what to write so that have, the relationships the Syncer owns
 // that SpiceDB holds, become want: every wanted one not held is touched,
 // every held one not wanted deleted. Duplicates in either count once.
@@ -313,7 +316,8 @@ func grantTuples(grants []identity.Grant) ([]Tuple, error) {
 // the missing ones and removes the ones load no longer wants, such as those
 // of a deleted account or of a grant that ended. load runs under the
 // Syncer's lock, so a placement committed after it ran is written after
-// Reconcile, not undone by it. Reconcile is idempotent, and run at start it
+// Reconcile, not undone by it, and once more after a write, which finds what
+// another process changed meanwhile. Reconcile is idempotent, and run at start it
 // repairs what a failed write after a commit left.
 func (s *Syncer) Reconcile(ctx context.Context, load func(context.Context) (Desired, error)) error {
 	s.mu.Lock()
@@ -321,27 +325,82 @@ func (s *Syncer) Reconcile(ctx context.Context, load func(context.Context) (Desi
 	if err := s.writeSchema(ctx); err != nil {
 		return fmt.Errorf("reconciling SpiceDB: %w", err)
 	}
-	d, err := load(ctx)
-	if err != nil {
-		return fmt.Errorf("reconciling SpiceDB: loading what the core holds: %w", err)
-	}
-	want, err := wanted(d)
-	if err != nil {
-		return fmt.Errorf("reconciling SpiceDB: %w", err)
-	}
-	var have []Tuple
-	for _, f := range ownedFilters() {
-		ts, err := s.read(ctx, f)
+	err := s.converge(ctx, func(ctx context.Context) ([]Tuple, error) {
+		d, err := load(ctx)
 		if err != nil {
-			return fmt.Errorf("reconciling SpiceDB: %w", err)
+			return nil, fmt.Errorf("loading what the core holds: %w", err)
 		}
-		have = append(have, ts...)
-	}
-	c := Plan(have, want)
-	if err := s.write(ctx, c.Touch, c.Delete); err != nil {
+		return wanted(d)
+	}, ownedFilters())
+	if err != nil {
 		return fmt.Errorf("reconciling SpiceDB: %w", err)
 	}
 	return nil
+}
+
+// convergeRounds is how often converge writes before it leaves the rest to the
+// next reconcile, which only changes that never stop meanwhile take.
+const convergeRounds = 5
+
+// converge makes the relationships that filters select be what want returns, however
+// many processes change them at once: the Syncer's lock holds off no other one. The
+// caller holds that lock.
+//
+// It reads SpiceDB first and asks want, the table, after it. That rests on one rule:
+// whoever gives access commits its row before writing the relationship. Every
+// relationship read here then has its row by the time the table is read, and one whose
+// row is missing there is really left over: access given meanwhile is never removed.
+//
+// What the table says can still change before the write lands. So once converge wrote,
+// it asks want again and starts over when that differs from what it last wrote, which
+// want returned before that write: of two whose writes cross, the one that wrote older
+// data sees the newer and writes again, whichever write landed last. A write that failed
+// is an error and counts for nothing.
+//
+// Until that second write, for as long as one read of the table and one write take, a
+// check can see the older data in two cases: access that ended since want ran is still
+// allowed, and access that had ended, its relationship still there, and was given again
+// since is refused. When the process ends in between, or the second write fails, that
+// lasts until the next reconcile.
+func (s *Syncer) converge(ctx context.Context, want func(context.Context) ([]Tuple, error), filters []*v1.RelationshipFilter) error {
+	for range convergeRounds {
+		have, err := s.readAll(ctx, filters)
+		if err != nil {
+			return err
+		}
+		wanted, err := want(ctx)
+		if err != nil {
+			return err
+		}
+		c := Plan(have, wanted)
+		if c.none() {
+			return nil
+		}
+		if writeErr := s.write(ctx, c.Touch, c.Delete); writeErr != nil {
+			return writeErr
+		}
+		since, err := want(ctx)
+		if err != nil {
+			return err
+		}
+		if Plan(wanted, since).none() {
+			return nil
+		}
+	}
+	return nil
+}
+
+// readAll returns the relationships that any of filters selects.
+func (s *Syncer) readAll(ctx context.Context, filters []*v1.RelationshipFilter) ([]Tuple, error) {
+	var have []Tuple
+	for _, f := range filters {
+		ts, err := s.read(ctx, f)
+		if err != nil {
+			return nil, err
+		}
+		have = append(have, ts...)
+	}
+	return have, nil
 }
 
 // writeSchema writes the schema WithSchema gave, if any, before anything is

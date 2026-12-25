@@ -51,6 +51,7 @@ const (
 func historyActions() []identityv1.AuditAction {
 	return []identityv1.AuditAction{
 		identityv1.AuditAction_AUDIT_ACTION_GRANT_CREATED, identityv1.AuditAction_AUDIT_ACTION_GRANT_REVOKED,
+		identityv1.AuditAction_AUDIT_ACTION_THESIS_GRANT_CREATED, identityv1.AuditAction_AUDIT_ACTION_THESIS_GRANT_REVOKED,
 		identityv1.AuditAction_AUDIT_ACTION_PERSON_CREATED, identityv1.AuditAction_AUDIT_ACTION_PERSON_REVOKED,
 		identityv1.AuditAction_AUDIT_ACTION_SCRIPT_TOKEN_CREATED, identityv1.AuditAction_AUDIT_ACTION_SCRIPT_TOKEN_REVOKED,
 		identityv1.AuditAction_AUDIT_ACTION_ENROLLMENT_LINK_ISSUED, identityv1.AuditAction_AUDIT_ACTION_ENROLLMENT_LINK_USED,
@@ -73,6 +74,8 @@ func actionWords(a identityv1.AuditAction) string {
 		identityv1.AuditAction_AUDIT_ACTION_SCRIPT_TOKEN_REVOKED:          "Script token revoked",
 		identityv1.AuditAction_AUDIT_ACTION_GRANT_CREATED:                 "Access granted",
 		identityv1.AuditAction_AUDIT_ACTION_GRANT_REVOKED:                 "Access ended",
+		identityv1.AuditAction_AUDIT_ACTION_THESIS_GRANT_CREATED:          "Access to theses granted",
+		identityv1.AuditAction_AUDIT_ACTION_THESIS_GRANT_REVOKED:          "Access to theses ended",
 		identityv1.AuditAction_AUDIT_ACTION_MODEL_CALL:                    "Model called",
 		identityv1.AuditAction_AUDIT_ACTION_MODEL_CALL_RESULT:             "Model call ended",
 		identityv1.AuditAction_AUDIT_ACTION_PERSON_CREATED:                "Viewer created",
@@ -408,8 +411,7 @@ func (n *auditNames) row(e *identityv1.AuditEntry) auditRow {
 		words = append(words, n.ref(r))
 	}
 	records := strings.Join(words, ", ")
-	isGrant := e.GetAction() == identityv1.AuditAction_AUDIT_ACTION_GRANT_CREATED || e.GetAction() == identityv1.AuditAction_AUDIT_ACTION_GRANT_REVOKED
-	if isGrant && len(words) == 2 {
+	if isGrant(e.GetAction()) && len(words) == 2 {
 		records = words[0] + " → " + words[1]
 	}
 
@@ -417,6 +419,14 @@ func (n *auditNames) row(e *identityv1.AuditEntry) auditRow {
 		When: e.GetAt().AsTime().UTC().Format(whenFormat), Who: n.actor(e.GetActor()), What: actionWords(e.GetAction()),
 		Records: records, Outcome: outcomeWord(e.GetOutcome()), Tone: outcomeTone(e.GetOutcome()),
 	}
+}
+
+// isGrant reports whether a gives or ends a grant, of an account or of the theses.
+func isGrant(a identityv1.AuditAction) bool {
+	return slices.Contains([]identityv1.AuditAction{
+		identityv1.AuditAction_AUDIT_ACTION_GRANT_CREATED, identityv1.AuditAction_AUDIT_ACTION_GRANT_REVOKED,
+		identityv1.AuditAction_AUDIT_ACTION_THESIS_GRANT_CREATED, identityv1.AuditAction_AUDIT_ACTION_THESIS_GRANT_REVOKED,
+	}, a)
 }
 
 // auditOption is one choice of a filter's select.

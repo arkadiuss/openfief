@@ -1350,6 +1350,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-908f8c80c238
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-number
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:49:53.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-044e6d5f3d9a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-number
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:49:53.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d63b10f13594
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-number
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:49:53.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-915c841dd6b2
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-flatcloses
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:55:35.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08622985d5b1
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-pass
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:06:58.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de7c94d1eaf9
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-pass
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:06:58.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40e60f076b4b
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-pass
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:06:58.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23f8d1a90c12
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradethatcannotbebookediskept
     to: TEST-core-gateway-direct-trades
@@ -1371,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e445926c389
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fake-test-fake-readrelationships
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:46:32.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5337676eee6e

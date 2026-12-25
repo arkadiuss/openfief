@@ -99,7 +99,7 @@ func (x *GetModelSettingsRequest) GetSessionToken() string {
 // FeatureToggle is one feature's toggle.
 type FeatureToggle struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// "ask", "maintainer" or "mcp".
+	// "ask", "maintainer", "mcp" or "agents".
 	Feature       string `protobuf:"bytes,1,opt,name=feature,proto3" json:"feature,omitempty"`
 	Enabled       bool   `protobuf:"varint,2,opt,name=enabled,proto3" json:"enabled,omitempty"`
 	unknownFields protoimpl.UnknownFields

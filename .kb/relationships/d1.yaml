@@ -1238,6 +1238,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-36788e62cf33
+  - type: implements
+    from: SYM-m1-views-app-fiefview-fiefview-views-fief
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T20:31:06.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc710bcdbf5f
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views-fief
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:31:06.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4dbd51b1d73e
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views-fief
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:31:06.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af9d5becf438
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsrequest-getpagesize
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:20:43.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f891269bbd1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsrequest-getpagesize
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:20:43.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-686d4f3bd92e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsrequest-getpagesize
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:20:43.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39d630b4edb7
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-settling-test-testsettlingendsalistedorderbythelist
     to: TEST-core-gateway-settling
@@ -1245,24 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a219f9119e4b
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-market-holdings
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:35:45.691Z
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fake-test-fake-held
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:47:06.566Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-00c7cb837448
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-holdings
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:35:45.734Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8a7517288ab4
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-holdings
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:35:45.784Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ba32063aabe7
+    id: rel-e090d54e34ef

@@ -94,8 +94,8 @@ type Activity struct {
 	// out by its ID. Those older than the rate limit's
 	// window may be left out, and the owner's sell-all isn't the agent's (D-271).
 	Submitted []Submission
-	// Repeats are when the agent sent an intent under the ID of the one under
-	// evaluation before, which couldn't be checked then. Each counts as any other does.
+	// Repeats are other times the agent sent an intent before, told without its ID, such as
+	// under the ID of the one under evaluation. Each counts, whatever became of it.
 	Repeats []time.Time
 }
 

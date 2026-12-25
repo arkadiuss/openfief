@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-access-history",
+  "sourceFile": "internal/views/ui/audit.go",
+  "symbol": "historyActions",
+  "verdict": "keeps",
+  "note": "The history still lists every grant and revocation, and now those of thesis grants as well. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:cc72fbe8abc8abafa4064dfcd6fab6b6e46876533d49f56b6b646f2d2050efc4",
+  "codeHash": "sha256:a1922a6319149ccb73f2e98a245483563d4c661fd4697077fa1c8bb787639097",
+  "startLine": 51,
+  "endLine": 60,
+  "recordedAt": "2026-12-24T22:18:24.153Z"
+}

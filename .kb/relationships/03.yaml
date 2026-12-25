@@ -1441,6 +1441,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e35353c0458a
+  - type: implements
+    from: SYM-m1-views-app-fiefview-fiefview-entry
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:30:14.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-daa096e7b37c
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-entry
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:30:14.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11f8c2f68f19
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-entry
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:30:14.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25107d7b6799
+  - type: covered_by
+    from: SYM-rights-internal-identity-postgres-thesisgrants-store-thesisgrants
+    to: TEST-identity-thesis-grants-postgres
+    created_at: 2026-12-24T19:10:01.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f8b28e7c31d
+  - type: implements
+    from: SYM-rights-internal-identity-postgres-thesisgrants-store-thesisgrants
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:10:01.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cd78635445b
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-requestnewfief
     to: TEST-core-fief-approvals
@@ -1469,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8319ff40e2e
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractagrantthatendedtwiceisrevokedagain
+    to: TEST-identity-grants-contract
+    created_at: 2026-12-25T01:47:37.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad648d440c39

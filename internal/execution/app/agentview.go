@@ -26,8 +26,12 @@ const (
 	// AgentNotActive: the fief isn't active.
 	AgentNotActive AgentCode = "not_active"
 	// AgentUnavailable: the intent can't be checked now. It counts for the rate limit all
-	// the same.
+	// the same, unless the rules themselves can't be read.
 	AgentUnavailable AgentCode = "unavailable"
+	// AgentRateLimited: the agent sent as many intents as its rules allow. It speaks of this
+	// submission alone, which wasn't taken and isn't counted, so the intent may be sent again
+	// under the same ID once the window has room. It says nothing of another submission.
+	AgentRateLimited AgentCode = "rate_limited"
 	// AgentFailed: anything else, which is the owner's to look into.
 	AgentFailed AgentCode = "failed"
 )
@@ -70,6 +74,7 @@ func agentCode(err error) AgentCode {
 		{fiefs.ErrDraftOnly, AgentDraftOnly},
 		{fiefs.ErrNotActive, AgentNotActive},
 		{ErrIntentExists, AgentIDTaken},
+		{ErrRateLimited, AgentRateLimited},
 		{ErrUnavailable, AgentUnavailable},
 		{execution.ErrInvalidIntent, AgentInvalid},
 	} {

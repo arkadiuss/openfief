@@ -7,6 +7,8 @@ spec:
   # The major version of deploy/database, which is the default of the operator pinned in ../cnpg.
   imageName: ghcr.io/cloudnative-pg/postgresql:18-system-trixie
   instances: 1
+  # As in deploy/database: open connections never close by themselves, so a restart doesn't wait long for them.
+  smartShutdownTimeout: 10
   storage:
     storageClass: local-path
     size: 2Gi
