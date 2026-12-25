@@ -96,9 +96,9 @@ definition account {
 	// owner's, a grant of the account, of its sleeve or of the household.
 	permission view = change + viewer + sleeve->view + household->view_accounts
 
-	// view_theses is reading the thesis, the reviews and the owner's feedback of
-	// the account's fiefs. It gives nothing of the account itself, and viewing
-	// the account gives none of it.
+	// view_theses is reading the thesis, the reviews and the owner's
+	// conversations with the agents of the account's fiefs. It gives nothing of the
+	// account itself, and viewing the account gives none of it.
 	permission view_theses = change + thesis_viewer + sleeve->view_theses + household->view_theses
 }
 
@@ -126,7 +126,7 @@ definition fief {
 	permission view = change + account->view
 
 	// view_thesis is reading its thesis in the versions it has followed, its reviews
-	// and the owner's feedback, which follow a grant of their own.
+	// and the owner's conversations with its agent, which follow a grant of their own.
 	permission view_thesis = change + account->view_theses
 }
 

@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-52c000c5aeaa
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefdeletion-test-testanaccountanapprovedfiefnamedstays
+    to: TEST-core-fief-account-stays
+    created_at: 2026-12-25T17:44:20.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1608a4fe908

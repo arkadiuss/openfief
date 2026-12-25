@@ -24,6 +24,7 @@ import (
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/identity/spicedb"
 	"github.com/arkadiuss/openfief/internal/views"
+	viewsapp "github.com/arkadiuss/openfief/internal/views/app"
 )
 
 // heldModel is a spicedb.Permissions that holds what is written to it, as
@@ -384,6 +385,67 @@ func TestFiefPlacementIsAJobOfItsOwn(t *testing.T) {
 		t.Errorf("Work without the key = %v, want errSpiceDBKeyPending", err)
 	}
 	f.run(t.Context(), authorization{}) // returns: a step would read a store that isn't there
+}
+
+// TestWhatEndedIsOverWhileThePluginsAreUnknown checks that a fief that ended while the core
+// can't read the installed plugins loses its agent in SpiceDB, by its job and by the
+// repair, that a leased one keeps what SpiceDB has and a new one gets no agent, and that
+// only the repair after the plugins are known says that all is in step.
+func TestWhatEndedIsOverWhileThePluginsAreUnknown(t *testing.T) {
+	t.Parallel()
+	f := newPlacedFixture(t)
+	approve := func(id fiefs.ID) {
+		t.Helper()
+		f.proposeOf(t, id, "agent-1", "sleeve-1")
+		noErr(t, "approving", f.fiefs.Approve(t.Context(), id, terms(fiefs.ModeApproveEach)))
+	}
+	s, err := f.az.spicedbSyncer()
+	noErr(t, "the syncer", err)
+	place := func(id fiefs.ID, want error) {
+		t.Helper()
+		if got := f.access.place(t.Context(), s, id); !errors.Is(got, want) {
+			t.Errorf("placing %s = %v, want %v", id, got, want)
+		}
+	}
+	const account, agent, followed, follows = "account@account:account-1", "agent@agent:agent-1", "1 fief", "1 follower"
+	for _, id := range []fiefs.ID{"ended", "missed", "leased"} {
+		approve(id)
+		place(id, nil)
+	}
+	f.agents.unsynced = true
+	_, err = f.fiefs.VoidApprovals(t.Context(), []fiefs.ID{"ended"})
+	noErr(t, "voiding", err)
+	place("ended", nil)
+	f.wantHeld(t, "ended, by its job", "ended", account, followed)
+	_, err = f.fiefs.VoidApprovals(t.Context(), []fiefs.ID{"missed"})
+	noErr(t, "voiding", err)
+	approve("new")
+	place("new", viewsapp.ErrPluginsUnknown)
+	if err := f.access.repair(t.Context(), f.az); !errors.Is(err, viewsapp.ErrPluginsUnknown) {
+		t.Errorf("the repair with the plugins unknown = %v, want it to say so", err)
+	}
+	f.wantHeld(t, "ended, by the repair", "missed", account, followed)
+	f.wantHeld(t, "leased", "leased", account, agent, followed, follows)
+	f.wantHeld(t, "approved meanwhile", "new", account, followed, follows)
+	f.agents.unsynced = false
+	noErr(t, "repairing", f.access.repair(t.Context(), f.az))
+	f.wantHeld(t, "the plugins known", "new", account, agent, followed, follows)
+}
+
+// TestAProposedFiefFollowsNoVersion checks that a version left on a proposed fief's row, as
+// a kill by an older core leaves it, is read as none.
+func TestAProposedFiefFollowsNoVersion(t *testing.T) {
+	t.Parallel()
+	f := newPlacedFixture(t)
+	f.proposeOnAccount(t)
+	_, err := f.pool.Exec(t.Context(), "UPDATE fiefs.fief SET thesis_version = 3, thesis_sha256 = repeat('0a', 32) WHERE fief_id = 'f1'")
+	noErr(t, "leaving a version", err)
+	got, err := f.store.AccessOf(t.Context(), "f1")
+	if err != nil || got.Version != 0 || len(got.Followed) != 0 {
+		t.Errorf("AccessOf = %+v, %v; want no version", got, err)
+	}
+	f.work(t)
+	f.wantHeld(t, "proposed", "f1")
 }
 
 // TestAReinstalledAgentInheritsNoFief checks that an agent whose plugin is uninstalled

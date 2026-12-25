@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
@@ -181,6 +182,34 @@ func fiefTuples(l *identity.FiefLinks) ([]Tuple, error) {
 	return append(out, Tuple{Resource: fief, Relation: relAccount, Subject: ref(typeAccount, account)}), nil
 }
 
+// keepAgents settles the agents that weren't read (identity.FiefLinks.AgentUnread) by
+// what SpiceDB holds: one that has its fief keeps it, and one that hasn't gets nothing.
+// The caller holds the lock.
+func (s *Syncer) keepAgents(ctx context.Context, of []*identity.FiefLinks) error {
+	var held []Tuple
+	read := false
+	for _, l := range of {
+		if !l.AgentUnread || l.Agent == "" {
+			continue
+		}
+		if !read {
+			var err error
+			if held, err = s.read(ctx, &v1.RelationshipFilter{ResourceType: typeFief, OptionalRelation: relAgent}); err != nil {
+				return err
+			}
+			read = true
+		}
+		id, err := ObjectID(l.ID)
+		if err != nil {
+			return err
+		}
+		if !slices.Contains(held, Tuple{Resource: ref(typeFief, id), Relation: relAgent, Subject: ref(typeAgent, string(l.Agent))}) {
+			l.Agent = ""
+		}
+	}
+	return nil
+}
+
 // PlaceFief implements identityapp.FiefProjector, in one atomic write: the agent
 // a fief had before loses it with the write that gives it to another. The household
 // of a thesis the fief was for stays until the reconcile: it says only that the
@@ -203,6 +232,9 @@ func (s *Syncer) PlaceFief(ctx context.Context, id string, load func(context.Con
 		}
 		if l.ID != id {
 			return nil, fmt.Errorf("%w: another one was loaded", identity.ErrInvalidFief)
+		}
+		if keepErr := s.keepAgents(ctx, []*identity.FiefLinks{&l}); keepErr != nil {
+			return nil, keepErr
 		}
 		return fiefTuples(&l) // its thesis's household is written each time: which thesis to read isn't known before
 	}, []*v1.RelationshipFilter{
@@ -227,6 +259,13 @@ func (s *Syncer) ReconcileFiefs(ctx context.Context, load func(context.Context) 
 		fiefs, err := load(ctx)
 		if err != nil {
 			return nil, fmt.Errorf("loading them: %w", err)
+		}
+		of := make([]*identity.FiefLinks, len(fiefs))
+		for i := range fiefs {
+			of[i] = &fiefs[i]
+		}
+		if keepErr := s.keepAgents(ctx, of); keepErr != nil {
+			return nil, keepErr
 		}
 		want := make([]Tuple, 0, len(fiefs)*fiefRelations)
 		for i := range fiefs {

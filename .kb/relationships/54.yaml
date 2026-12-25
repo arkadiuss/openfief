@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75a6fae2e6b1
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefdeletion-unlessfiefs
+    to: TEST-core-fief-account-stays
+    created_at: 2026-12-25T17:44:03.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9434236ca4cd
+  - type: implements
+    from: SYM-rights-cmd-core-fiefdeletion-unlessfiefs
+    to: REQ-ingest-fiefs-account-stays
+    created_at: 2026-12-25T17:44:03.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a83e23cbaac

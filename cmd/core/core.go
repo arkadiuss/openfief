@@ -82,8 +82,9 @@ func newTokens(pool *pgxpool.Pool, authz *authzConfig, wait time.Duration, now f
 	if closer == nil {
 		closer = nothingToClose{}
 	}
+	grants := newGrants(store, tokens, householdOnly{}, az, now).WithTheses(newThesisGrants(store, householdOnly{}, az, now))
 	return tokenAdmin{
-		store: store, tokens: tokens, grants: newGrants(store, tokens, householdOnly{}, az, now),
+		store: store, tokens: tokens, grants: grants,
 		ping: az.ping, wait: wait, pollEvery: spicedbPollEvery,
 	}, closer, nil
 }

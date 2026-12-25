@@ -1434,3 +1434,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f5ea9517260
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-access-access-leased
+    to: TEST-core-fief-ends-without-plugins
+    created_at: 2026-12-25T17:45:06.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-895c37e8bd85
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-access-access-leased
+    to: REQ-identity-fief-ends-without-plugins
+    created_at: 2026-12-25T17:45:06.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4f3c7eb5b4a

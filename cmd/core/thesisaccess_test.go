@@ -213,6 +213,24 @@ func TestThesisGrantsAreRepaired(t *testing.T) {
 	}
 }
 
+// TestATokenRevokedOnTheCommandLineEndsItsThesisGrants checks the core's own command, which
+// knows no plugins, accounts or sleeves.
+func TestATokenRevokedOnTheCommandLineEndsItsThesisGrants(t *testing.T) {
+	t.Parallel()
+	f := newThesesFixture(t)
+	tokens, closer, err := newTokens(f.pool, &authzConfig{Mode: authzPolicy}, time.Second, func() time.Time { return f.now })
+	noErr(t, "wiring", err)
+	defer closer.Close() //nolint:errcheck // there is nothing to close
+	noErr(t, "revoking", tokens.grants.RevokeToken(t.Context(), systemActor(), identity.ScriptTokenID(f.token)))
+	holder := identity.GrantHolder{Kind: identity.GrantHolderScriptToken, ID: f.token}
+	if got, err := f.access.theses.List(t.Context(), identity.GrantMatch{Holder: holder}, true); err != nil || len(got) != 0 {
+		t.Errorf("the token's thesis grants in force = %v, %v; want none", got, err)
+	}
+	if got, err := f.access.theses.List(t.Context(), identity.GrantMatch{}, true); err != nil || len(got) != 3 {
+		t.Errorf("%d thesis grants in force, %v; want the three others", len(got), err)
+	}
+}
+
 // TestAThesisGrantWaitsForTheKey checks that a thesis grant is not taken for passed on
 // before SpiceDB's key is there.
 func TestAThesisGrantWaitsForTheKey(t *testing.T) {

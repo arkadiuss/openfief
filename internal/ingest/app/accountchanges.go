@@ -16,12 +16,18 @@ import (
 // (D-120).
 var ErrBrokerAccountHasTransactions = errors.New("the account holds transactions from the broker account")
 
+// ErrAccountHadFief reports an account an approved fief named, which stays: what is
+// recorded of the fief, its thesis among it, would show under an account made later with
+// the same ID, to those who may see that one.
+var ErrAccountHadFief = errors.New("a fief was approved for this account, so it can't be deleted: the fief's orders and its thesis stay on record under the account")
+
 // AccountDeletions deletes an account that holds no transactions and tells
 // where an account's transactions come from (D-120); ledger/app.Ledger
 // implements it.
 type AccountDeletions interface {
 	// DeleteAccount deletes account id unless it holds transactions, which
-	// fails with an error wrapping ledger.ErrAccountHasTransactions.
+	// fails with an error wrapping ledger.ErrAccountHasTransactions, or was named by an
+	// approved fief, which fails with one wrapping ErrAccountHadFief.
 	DeleteAccount(ctx context.Context, id ledger.AccountID) error
 	// HasTransactionsFrom reports whether account holds a transaction whose
 	// key source starts with prefix.

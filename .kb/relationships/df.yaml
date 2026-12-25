@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-203b5261145b
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-testatokenrevokedonthecommandlineendsitsthesisgrants
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T17:44:57.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d3dc2287db3

@@ -50,15 +50,21 @@ func (a *Access) SharedAccount() ledger.AccountID {
 // installed since, under the name of one that is gone, gets nothing until they approve
 // the fief again.
 func (a *Access) ActingAgent(installed time.Time) AgentID {
-	if installed.IsZero() || !installed.Before(a.ApprovedAt.Truncate(time.Second)) {
+	if !a.Leased() || installed.IsZero() || !installed.Before(a.ApprovedAt.Truncate(time.Second)) {
 		return ""
 	}
+	return a.Agent
+}
+
+// Leased reports whether the fief is leased to its agent, the one installed when the
+// owner approved it: it is approved, active or suspended.
+func (a *Access) Leased() bool {
 	switch a.State {
 	case fiefs.StateApproved, fiefs.StateActive, fiefs.StateSuspended:
-		return a.Agent
+		return true
 	case fiefs.StateProposed, fiefs.StateRevoked, fiefs.StateClosed:
 	}
-	return ""
+	return false
 }
 
 // AccessStore reads who may reach the fiefs' records.
@@ -69,4 +75,6 @@ type AccessStore interface {
 	AccessOfAll(ctx context.Context) ([]Access, error)
 	// AccessByThesis returns that of the thesis's fiefs, none when it has none.
 	AccessByThesis(ctx context.Context, thesis string) ([]Access, error)
+	// EverApprovedOn reports whether the owner ever approved a fief that names the account.
+	EverApprovedOn(ctx context.Context, account ledger.AccountID) (bool, error)
 }

@@ -1259,3 +1259,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb9ff21eb3aa
+  - type: specified_by
+    from: REQ-identity-fief-ends-without-plugins
+    to: SCEN-identity-fief-ends-without-plugins
+    created_at: 2026-12-25T17:43:20.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc164ebe5210
+  - type: depends_on
+    from: REQ-identity-fief-ends-without-plugins
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T17:43:20.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adc34d43f08d

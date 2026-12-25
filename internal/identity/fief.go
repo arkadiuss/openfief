@@ -79,6 +79,9 @@ type FiefLinks struct {
 	// Agent is the one agent that may act on the fief, empty once the fief is
 	// over: then no agent may.
 	Agent AgentID
+	// AgentUnread says that the core can't tell now whether Agent is installed. The
+	// model then keeps Agent on the fief when it has it and doesn't give it otherwise.
+	AgentUnread bool
 	// Thesis is the ID of the thesis the fief is for.
 	Thesis string
 	// Version is the number of the version of it that the fief follows now, zero

@@ -326097,20 +326097,6 @@ symbols:
         target: TEST-core-fief-projection
       - type: implements
         target: REQ-identity-fief-projection
-  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-all
-    title: fiefAccess.all
-    status: active
-    sourceFile: cmd/core/fiefaccess.go
-    origin:
-      kind: agent
-      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
-      recorded_at: 2026-12-25T15:30:13.271Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-projection
-      - type: implements
-        target: REQ-identity-fief-projection
   - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-installed
     title: fiefAccess.installed
     status: active
@@ -327187,3 +327173,169 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-current
+    title: fiefAccess.current
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:43:30.700Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-ends-without-plugins
+      - type: implements
+        target: REQ-identity-fief-ends-without-plugins
+  - id: SYM-rights-cmd-core-fiefdeletion-fiefaccounts
+    title: fiefAccounts
+    status: active
+    sourceFile: cmd/core/fiefdeletion.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:43:43.630Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-account-stays
+      - type: implements
+        target: REQ-ingest-fiefs-account-stays
+  - id: SYM-rights-cmd-core-fiefdeletion-unlessfiefs
+    title: unlessFiefs
+    status: active
+    sourceFile: cmd/core/fiefdeletion.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:43:55.216Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-account-stays
+      - type: implements
+        target: REQ-ingest-fiefs-account-stays
+  - id: SYM-rights-cmd-core-fiefdeletion-unlessfiefs-deleteaccount
+    title: unlessFiefs.DeleteAccount
+    status: active
+    sourceFile: cmd/core/fiefdeletion.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:44:05.796Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-account-stays
+      - type: implements
+        target: REQ-ingest-fiefs-account-stays
+  - id: SYM-rights-cmd-core-fiefdeletion-test-testanaccountanapprovedfiefnamedstays
+    title: TestAnAccountAnApprovedFiefNamedStays
+    status: active
+    sourceFile: cmd/core/fiefdeletion_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:44:14.871Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-account-stays
+  - id: SYM-rights-cmd-core-fiefdeletion-test-testnofiefisapprovedonanaccountbeingdeleted
+    title: TestNoFiefIsApprovedOnAnAccountBeingDeleted
+    status: active
+    sourceFile: cmd/core/fiefdeletion_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:44:23.708Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-account-stays
+  - id: SYM-rights-cmd-core-fiefsync-test-testwhatendedisoverwhilethepluginsareunknown
+    title: TestWhatEndedIsOverWhileThePluginsAreUnknown
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:44:33.344Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-ends-without-plugins
+  - id: SYM-rights-cmd-core-fiefsync-test-testaproposedfieffollowsnoversion
+    title: TestAProposedFiefFollowsNoVersion
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:44:41.504Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-thesisaccess-test-testatokenrevokedonthecommandlineendsitsthesisgrants
+    title: TestATokenRevokedOnTheCommandLineEndsItsThesisGrants
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:44:50.599Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-internal-fiefs-app-access-access-leased
+    title: Access.Leased
+    status: active
+    sourceFile: internal/fiefs/app/access.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:45:00.653Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-ends-without-plugins
+      - type: implements
+        target: REQ-identity-fief-ends-without-plugins
+  - id: SYM-rights-internal-fiefs-postgres-access-store-everapprovedon
+    title: Store.EverApprovedOn
+    status: active
+    sourceFile: internal/fiefs/postgres/access.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:45:09.280Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-account-stays
+      - type: implements
+        target: REQ-ingest-fiefs-account-stays
+  - id: SYM-rights-internal-identity-spicedb-fiefs-syncer-keepagents
+    title: Syncer.keepAgents
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:45:16.710Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-ends-without-plugins
+      - type: implements
+        target: REQ-identity-fief-ends-without-plugins
+  - id: SYM-rights-internal-identity-spicedb-fiefs-test-testanagentthatwasnotreadstaysasitis
+    title: TestAnAgentThatWasNotReadStaysAsItIs
+    status: active
+    sourceFile: internal/identity/spicedb/fiefs_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T17:45:24.934Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-ends-without-plugins

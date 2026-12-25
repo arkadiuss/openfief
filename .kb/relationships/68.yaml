@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1970292b0bcd
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-syncer-keepagents
+    to: TEST-core-fief-ends-without-plugins
+    created_at: 2026-12-25T17:45:21.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1be545297fc
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-syncer-keepagents
+    to: REQ-identity-fief-ends-without-plugins
+    created_at: 2026-12-25T17:45:21.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b9410496d9a

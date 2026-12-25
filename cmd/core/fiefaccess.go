@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
 	"strings"
 	"time"
 
@@ -73,8 +74,7 @@ func (f fiefAccess) FiefsHolding(ctx context.Context, r identity.FiefRecord) ([]
 }
 
 // installed returns when each plugin instance was installed, without those being
-// uninstalled. It fails while the plugins aren't known yet, so no agent loses its fief
-// because the core has just started.
+// uninstalled. It fails while the plugins aren't known yet.
 func (f fiefAccess) installed(ctx context.Context) (map[string]time.Time, error) {
 	if f.agents == nil {
 		return nil, nil //nolint:nilnil // no cluster, no agents
@@ -108,34 +108,50 @@ func (f fiefAccess) links(of []fiefsapp.Access, installed map[string]time.Time) 
 	return out
 }
 
-// all returns the links of every fief.
-func (f fiefAccess) all(ctx context.Context) ([]identity.FiefLinks, error) {
-	of, err := f.store.AccessOfAll(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("reading the fiefs: %w", err)
+// current returns the links of the fiefs the model can hold. The error, with which the
+// links are good all the same, is why the installed plugins couldn't be read when a leased
+// fief needs them. The model then leaves the agents of the leased fiefs as they are, so
+// none loses its fief because the core has just started, and everything else is right:
+// whatever ended is over in it too.
+func (f fiefAccess) current(ctx context.Context, of []fiefsapp.Access) ([]identity.FiefLinks, error) {
+	if !slices.ContainsFunc(of, func(a fiefsapp.Access) bool { return a.Leased() }) {
+		return f.links(of, nil), nil
 	}
-	installed, err := f.installed(ctx)
-	if err != nil {
-		return nil, err
+	installed, unread := f.installed(ctx)
+	links := f.links(of, installed)
+	if unread == nil {
+		return links, nil
 	}
-	return f.links(of, installed), nil
+	leased := make(map[string]identity.AgentID, len(of))
+	for i := range of {
+		if of[i].Leased() {
+			leased[string(of[i].ID)] = identity.AgentID(of[i].Agent)
+		}
+	}
+	for i := range links {
+		agent, ok := leased[links[i].ID]
+		if ok && agent.Validate() == nil {
+			links[i].Agent, links[i].AgentUnread = agent, true
+		}
+	}
+	return links, unread
 }
 
 // place writes the fief id to SpiceDB as it is stored when SpiceDB takes it. One the
-// model can't hold it leaves to repair, which takes away what SpiceDB has of it.
+// model can't hold it leaves to repair, which takes away what SpiceDB has of it. When only
+// the installed plugins can't be read it writes the rest (current) and fails then.
 func (f fiefAccess) place(ctx context.Context, proj identityapp.FiefProjector, id fiefs.ID) error {
+	var unread error
 	err := proj.PlaceFief(ctx, string(id), func(ctx context.Context) (identity.FiefLinks, error) {
 		of, err := f.store.AccessOf(ctx, id)
 		if err != nil {
 			return identity.FiefLinks{}, fmt.Errorf("reading whose the fief is: %w", err)
 		}
-		installed, err := f.installed(ctx)
-		if err != nil {
-			return identity.FiefLinks{}, err
+		var links []identity.FiefLinks
+		if links, unread = f.current(ctx, []fiefsapp.Access{of}); len(links) == 0 {
+			return identity.FiefLinks{}, identity.ErrInvalidFief
 		}
-		l := linksOf(&of, installed)
-		err = l.Validate()
-		return l, err //nolint:wrapcheck // it says what of the fief is wrong
+		return links[0], nil
 	})
 	if errors.Is(err, identity.ErrInvalidFief) {
 		return nil
@@ -143,7 +159,7 @@ func (f fiefAccess) place(ctx context.Context, proj identityapp.FiefProjector, i
 	if err != nil {
 		return fmt.Errorf("passing the fief on: %w", err)
 	}
-	return nil
+	return unread
 }
 
 // onUninstall returns what the core does when a plugin instance is uninstalled: take its
@@ -170,7 +186,8 @@ func (f fiefAccess) run(ctx context.Context, az authorization) {
 	keepInStep(ctx, modelRepairEvery, modelRetryEvery, "SpiceDB's fiefs", func(ctx context.Context) error { return f.repair(ctx, az) }, f.log)
 }
 
-// repair makes SpiceDB hold exactly the fiefs there are.
+// repair makes SpiceDB hold exactly the fiefs there are. When only the installed plugins
+// can't be read it repairs the rest (current) and fails then.
 func (f fiefAccess) repair(ctx context.Context, az authorization) error {
 	if err := az.modelReady(); err != nil {
 		return err
@@ -181,7 +198,20 @@ func (f fiefAccess) repair(ctx context.Context, az authorization) error {
 	}
 	ctx, cancel := context.WithTimeout(ctx, reconcileTimeout)
 	defer cancel()
-	return s.ReconcileFiefs(ctx, f.all) //nolint:wrapcheck // the syncer says what failed
+	var unread error
+	err = s.ReconcileFiefs(ctx, func(ctx context.Context) ([]identity.FiefLinks, error) {
+		of, readErr := f.store.AccessOfAll(ctx)
+		if readErr != nil {
+			return nil, fmt.Errorf("reading the fiefs: %w", readErr)
+		}
+		var links []identity.FiefLinks
+		links, unread = f.current(ctx, of)
+		return links, nil
+	})
+	if err != nil {
+		return err //nolint:wrapcheck // the syncer says what failed
+	}
+	return unread
 }
 
 const (

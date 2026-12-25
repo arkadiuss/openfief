@@ -187,7 +187,7 @@ Around each domain package sit its use cases (`app`) and its store (`postgres`).
 
 **No fief becomes active while agents are off (D-212).** `Fiefs.Activate` and the owner's reactivation, through `Fiefs.CheckReapproval`, both ask the port `fiefs/app.AgentSwitch` inside their transaction and otherwise fail with `ErrAgentsOff`. A `Fiefs` without the port, and a switch that can't be read, count as off. The core answers it with the one switch and the Agents toggle ([agents.go](../../cmd/core/agents.go)). A fief that is active already keeps its state when the toggle is turned off; stopping its agent is another part's work and not here.
 
-`fiefs/app.AccessStore` reads what the authorization model needs of each fief, among it when the owner last approved it, the version of its thesis it follows now and those its approvals signed, which `fiefs.decision` keeps ([migration 0005](../../internal/fiefs/postgres/migrations/0006_decided_version.sql)) ([Identity](identity.md#authorization)).
+`fiefs/app.AccessStore` reads what the authorization model needs of each fief, among it when the owner last approved it, the version of its thesis it follows now and those its approvals signed, which `fiefs.decision` keeps ([migration 0006](../../internal/fiefs/postgres/migrations/0006_decided_version.sql)) ([Identity](identity.md#authorization)).
 
 | Schema | Tables |
 |---|---|

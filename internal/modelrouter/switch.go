@@ -34,8 +34,11 @@ func Features() []Feature {
 
 // Built reports whether something in the core does what f's toggle says. One that
 // nothing does yet can't be turned on: a stored "on" would start it with the release
-// that builds it, without the owner asking for it then. The release that runs agents
-// says so here.
+// that builds it, without the owner asking for it then.
+//
+// The change that has the agents run says so here, and ships with it a migration that
+// deletes the agents' row of modelrouter.feature_toggles: a core that didn't ask this yet could store
+// an "on", and nothing before that change clears it.
 func (f Feature) Built() bool { return f != FeatureAgents }
 
 // ParseFeature parses a feature as its constant spells it.

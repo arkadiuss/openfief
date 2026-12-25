@@ -8,6 +8,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 var _ app.AccessStore = (*Store)(nil)
@@ -43,6 +44,18 @@ func (s *Store) AccessOfAll(ctx context.Context) ([]app.Access, error) {
 // AccessByThesis implements app.AccessStore.
 func (s *Store) AccessByThesis(ctx context.Context, thesis string) ([]app.Access, error) {
 	return s.access(ctx, " WHERE f.thesis_id = $1 ORDER BY f.fief_id", thesis)
+}
+
+// EverApprovedOn implements app.AccessStore.
+func (s *Store) EverApprovedOn(ctx context.Context, account ledger.AccountID) (bool, error) {
+	var ever bool
+	err := s.db.QueryRow(ctx, `
+		SELECT EXISTS (SELECT FROM fiefs.fief f JOIN fiefs.decision d USING (fief_id)
+			WHERE f.account_id = $1 AND f.account_id <> '' AND d.event IN ('approve', 'reapprove'))`, string(account)).Scan(&ever)
+	if err != nil {
+		return false, fmt.Errorf("looking for the account's fiefs: %w", err)
+	}
+	return ever, nil
 }
 
 // access returns the fiefs that which, the rest of the statement, selects.

@@ -3,6 +3,7 @@ package spicedb_test
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 	"time"
 
@@ -223,6 +224,35 @@ func TestALatePlacementEndsNoAgentAnew(t *testing.T) {
 	if err := s.PlaceFief(t.Context(), "f2", stored(&fief)); !errors.Is(err, identity.ErrInvalidFief) {
 		t.Errorf("placing one fief with another's links = %v, want ErrInvalidFief", err)
 	}
+}
+
+// TestAnAgentThatWasNotReadStaysAsItIs checks that a fief whose agent's plugin can't be
+// read keeps the agent SpiceDB has, and gets none it hasn't, when it is placed and when
+// all are reconciled, while everything else is written: a fief that is over loses its
+// agent, and one leased to another loses the old one.
+func TestAnAgentThatWasNotReadStaysAsItIs(t *testing.T) {
+	t.Parallel()
+	spice := &fake{}
+	s := spicedb.NewSyncer(spice)
+	fief := func(id string, agent identity.AgentID, unread bool) identity.FiefLinks {
+		return identity.FiefLinks{ID: id, Agent: agent, AgentUnread: unread, Thesis: "t1"}
+	}
+	reconcile := func(of ...identity.FiefLinks) {
+		t.Helper()
+		if err := s.ReconcileFiefs(t.Context(), func(context.Context) ([]identity.FiefLinks, error) { return slices.Clone(of), nil }); err != nil {
+			t.Fatalf("ReconcileFiefs: %v", err)
+		}
+	}
+	household := []string{"fief:f1#household@household:home", "fief:f2#household@household:home", "fief:f3#household@household:home", "thesis:t1#household@household:home"}
+	reconcile(fief("f1", "agent-one", false), fief("f2", "agent-two", false), fief("f3", "agent-three", false))
+	reconcile(fief("f1", "agent-one", true), fief("f2", "", false), fief("f3", "agent-one", true))
+	wantTuples(t, spice, "reconciled", slices.Insert(slices.Clone(household), 0, "fief:f1#agent@agent:agent-one")...)
+	for _, l := range []identity.FiefLinks{fief("f1", "agent-one", true), fief("f2", "agent-two", true)} {
+		if err := s.PlaceFief(t.Context(), l.ID, stored(&l)); err != nil {
+			t.Fatalf("PlaceFief: %v", err)
+		}
+	}
+	wantTuples(t, spice, "placed", slices.Insert(slices.Clone(household), 0, "fief:f1#agent@agent:agent-one")...)
 }
 
 // wantTuples checks that spice holds exactly want, which is sorted.
