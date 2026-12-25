@@ -1532,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7a13316678ee
+  - type: verified_by
+    from: SCEN-identity-thesis-grant-ends
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:38:02.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d55622830f65

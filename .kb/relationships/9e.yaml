@@ -1651,3 +1651,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-056a94cb50d7
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-testfiefplacementisajobofitsown
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:32:56.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e22de49c409

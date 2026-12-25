@@ -1833,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0cda7d2bafd1
+  - type: specified_by
+    from: REQ-models-unbuilt-feature-off
+    to: SCEN-models-unbuilt-feature
+    created_at: 2026-12-25T15:37:29.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7d93ebc4c61
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-thesesfixture-settle
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:42:06.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a361e66f73da

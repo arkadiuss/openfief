@@ -4,6 +4,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // SignatureTrust is how far an installed plugin's image is trusted, as the
@@ -74,10 +75,13 @@ type PluginRecord struct {
 	// apply of a new spec raises, and which the audit log keeps as the
 	// generation of an install or an upgrade (D-211). Zero when unknown.
 	Generation int64
-	Requested  []string
-	Effective  []string
-	Ready      Condition
-	Signature  Condition
+	// CreatedAt is metadata.creationTimestamp, when the instance was installed, to the
+	// second; it tells an instance from a later one of the same name. Zero when unknown.
+	CreatedAt time.Time
+	Requested []string
+	Effective []string
+	Ready     Condition
+	Signature Condition
 	// BrowserPath is the browser path prefix the grant approves
 	// (status.effective.browserPaths, D-81): set for the view plugin the
 	// core proxies browsers to, which reads with the signed-in person's

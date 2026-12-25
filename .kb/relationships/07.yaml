@@ -1273,3 +1273,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be9a50f74038
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-testfiefjoinsitsaccountsgrantwhenfirstapproved
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:32:48.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd88f53947c2

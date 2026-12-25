@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-acefa98830c3
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-postgres-access-store-access
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:37:20.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee3104a5ccb6
+  - type: implements
+    from: SYM-rights-internal-fiefs-postgres-access-store-access
+    to: REQ-fiefs-shared-from-first-approval
+    created_at: 2026-12-25T15:37:20.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb9ff21eb3aa

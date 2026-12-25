@@ -352,6 +352,7 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 	// The cutover waits for the installed plugins to be read, so it runs in the background: until it has,
 	// a holder that is to be given the household grant views nothing under SpiceDB.
 	go c.settleGrants(ctx, log)
+	go c.access.startTheses(ctx, log)
 	startCluster(ctx, c, cfg, cl, log)
 	startPluginAudit(ctx, pool, installed, now, log)
 	return c, nil

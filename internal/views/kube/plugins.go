@@ -124,6 +124,7 @@ func RecordOf(u *unstructured.Unstructured) views.PluginRecord {
 		Instance:   u.GetName(),
 		Deleting:   u.GetDeletionTimestamp() != nil,
 		Generation: u.GetGeneration(),
+		CreatedAt:  u.GetCreationTimestamp().UTC(),
 		Image:      nestedString(u, "spec", "image"),
 		Requested:  nestedStrings(u, "spec", "manifest", "capabilities"),
 		Effective:  nestedStrings(u, "status", "effective", "capabilities"),

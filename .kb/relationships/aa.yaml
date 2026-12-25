@@ -1469,3 +1469,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-81ddd678d034
+  - type: covered_by
+    from: SYM-rights-cmd-core-thesisaccess-newthesisgrants
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:39:34.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a2ec5ca39a9
+  - type: implements
+    from: SYM-rights-cmd-core-thesisaccess-newthesisgrants
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:39:34.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cd19331fa4c
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-testathesisgrantwaitsforthekey
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:40:35.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e23345e4a76

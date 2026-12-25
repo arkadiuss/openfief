@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7306930c671
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-place
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:30:51.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb6f7f513c81
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-place
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:30:51.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e64d18a43482

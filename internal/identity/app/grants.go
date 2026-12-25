@@ -111,6 +111,8 @@ type Grants struct {
 	// behind is told that the authorization model may not hold what the table does;
 	// nil when nobody repairs it.
 	behind func()
+	// theses are the thesis grants, whose holders are revoked with these; nil for none.
+	theses *ThesisGrants
 }
 
 // NewGrants returns the grant use cases over store, checking script tokens
@@ -147,6 +149,12 @@ func (g *Grants) WithAuthorizer(a Authorizer) *Grants {
 // every holder of read access view every account (Policy), or when none was
 // given (WithAuthorizer).
 func (g *Grants) Enforced() bool { return g.enforced }
+
+// WithTheses returns g ending the thesis grants of a token or a viewer it revokes too.
+func (g *Grants) WithTheses(theses *ThesisGrants) *Grants {
+	g.theses = theses
+	return g
+}
 
 // WithPing returns g asking ping, before it stores a token that is to hold
 // grants, whether the authorization model answers: a model that doesn't makes
@@ -274,19 +282,20 @@ func (g *Grants) InForce(ctx context.Context) ([]identity.Grant, error) {
 // and fails with an error wrapping ErrGrantNotProjected, which the next
 // start's reconcile repairs. It is RevokeToken with grants.
 func (g *Grants) RevokeToken(ctx context.Context, actor identity.Actor, id identity.ScriptTokenID) error {
+	holder := identity.GrantHolder{Kind: identity.GrantHolderScriptToken, ID: string(id)}
 	var ended []identity.Grant
 	err := within(ctx, g.store, func(ctx context.Context) error {
 		if revokeErr := RevokeToken(ctx, g.store, g.tokens, actor, id); revokeErr != nil {
 			return revokeErr
 		}
 		var endErr error
-		ended, endErr = g.revokeStored(ctx, actor, identity.GrantMatch{Holder: identity.GrantHolder{Kind: identity.GrantHolderScriptToken, ID: string(id)}})
+		ended, endErr = g.revokeStored(ctx, actor, identity.GrantMatch{Holder: holder})
 		return endErr
 	})
 	if err != nil {
 		return err
 	}
-	_, err = g.afterRevocation(ctx, actor, identity.GrantHolder{Kind: identity.GrantHolderScriptToken, ID: string(id)}, ended)
+	_, err = g.afterRevocation(ctx, actor, holder, ended)
 	return err
 }
 
@@ -492,7 +501,8 @@ func (g *Grants) Sweep(ctx context.Context, actor identity.Actor) (int, error) {
 // afterRevocation follows the revocation of holder, once it is committed with the end of
 // the grants in ended: it passes that on, and then ends the grants that holder was given
 // while the revocation was still open, which neither side saw. One given later finds
-// the holder gone (pass). It returns how many more it ended.
+// the holder gone (pass). Their thesis grants end here too. It returns how many more it
+// ended of the others.
 func (g *Grants) afterRevocation(ctx context.Context, actor identity.Actor, holder identity.GrantHolder, ended []identity.Grant) (int, error) {
 	settleErr := g.settle(ctx, ended)
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), revokeTimeout)
@@ -501,7 +511,19 @@ func (g *Grants) afterRevocation(ctx context.Context, actor identity.Actor, hold
 	if err != nil && !errors.Is(err, ErrGrantNotProjected) {
 		err = fmt.Errorf("%w: ending what %s was given meanwhile: %w", ErrGrantNotProjected, holder.Kind, err)
 	}
-	return n, errors.Join(settleErr, err)
+	return n, errors.Join(settleErr, err, g.endTheses(ctx, actor, holder))
+}
+
+// endTheses ends the thesis grants of a holder whose revocation is stored. A failure
+// says so and is no failure of the revocation: the sweep ends them.
+func (g *Grants) endTheses(ctx context.Context, actor identity.Actor, holder identity.GrantHolder) error {
+	if g.theses == nil {
+		return nil
+	}
+	if _, err := g.theses.RevokeHolder(ctx, actor, holder); err != nil {
+		return fmt.Errorf("%w: the thesis grants: %w", ErrGrantNotProjected, err)
+	}
+	return nil
 }
 
 // fellBehind tells whoever repairs the authorization model that it may lack something.

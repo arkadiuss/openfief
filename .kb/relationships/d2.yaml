@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df7a639cc965
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-testbothsweepsrunwhateverthefirstdoes
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:40:57.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56f2ea55be9c
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-step
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T16:32:52.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2eea69997275

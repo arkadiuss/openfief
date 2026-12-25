@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newAccess",
   "verdict": "keeps",
-  "note": "Viewers, tokens and plugins are granted as before. New is a sweep of grants whose holder or target is gone, after a change that failed. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the registry collects placement observers in a list and each uninstall callback is a handler of its own, so the thesis grants' observer and callback come beside those that end the grants of accounts and replace none; read in cmd/core/core.go, registry.go and views/kube/plugins.go. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:4d16f79763fdfbe225614e79708be49f94cb608c526fa19fda8871029f82426d",
-  "startLine": 323,
-  "endLine": 367,
-  "recordedAt": "2026-12-25T04:44:34.818Z"
+  "codeHash": "sha256:d86c3e2d06566841b379d6de490de80fcaa3894cae6798746d5f172d5fc3eab9",
+  "startLine": 311,
+  "endLine": 354,
+  "recordedAt": "2026-12-25T17:00:05.628Z"
 }

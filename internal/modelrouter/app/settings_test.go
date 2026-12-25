@@ -175,3 +175,19 @@ func TestSettingsInvalidInput(t *testing.T) {
 		})
 	}
 }
+
+// TestAFeatureNothingRunsStaysOff checks that the Agents toggle can't be turned on before
+// the core runs agents, that the refusal stores nothing, and that turning it off works.
+func TestAFeatureNothingRunsStaysOff(t *testing.T) {
+	t.Parallel()
+	s := app.NewSettings(&fakeStore{}, fakeOwners{token: ownerToken})
+	if err := s.SetFeature(t.Context(), origin, ownerToken, "agents", true); !errors.Is(err, app.ErrFeatureNotBuilt) {
+		t.Errorf("turning agents on = %v, want ErrFeatureNotBuilt", err)
+	}
+	if got, err := s.Switch(t.Context()); err != nil || got.Toggles[modelrouter.FeatureAgents] {
+		t.Errorf("after the refusal the switch is %+v, %v", got, err)
+	}
+	if err := s.SetFeature(t.Context(), origin, ownerToken, "agents", false); err != nil {
+		t.Errorf("turning agents off = %v", err)
+	}
+}

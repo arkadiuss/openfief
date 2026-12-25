@@ -1322,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a2d16fa3a9e
+  - type: covered_by
+    from: SYM-rights-cmd-core-thesisaccess-sweepboth
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:39:42.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7958fde6be9
+  - type: implements
+    from: SYM-rights-cmd-core-thesisaccess-sweepboth
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:39:42.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52c000c5aeaa

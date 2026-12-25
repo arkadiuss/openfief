@@ -308,10 +308,10 @@ func queueDecision(b *pgx.Batch, c *app.Change) error {
 	}
 	b.Queue(`
 		INSERT INTO fiefs.decision (
-			fief_id, event, approval_ref, trading_connection, mode, gains, ceiling, drawdown_limit, lease, decided_at, asked, top_up_rest)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+			fief_id, event, approval_ref, trading_connection, mode, gains, ceiling, drawdown_limit, lease, decided_at, asked, top_up_rest, thesis_version)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, NULLIF($13, 0))`,
 		string(c.Next.ID), string(c.Decision.Event), string(c.Decision.Approval), trading, string(c.Next.Mode), string(c.Next.Budget.Record().Gains),
-		n.ceiling, n.drawdown, n.lease, c.At, c.Decision.Asked, rest)
+		n.ceiling, n.drawdown, n.lease, c.At, c.Decision.Asked, rest, c.Decision.Thesis.Number)
 	return nil
 }
 

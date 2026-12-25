@@ -19,6 +19,7 @@ import (
 	portfolioapp "github.com/arkadiuss/openfief/internal/portfolio/app"
 	"github.com/arkadiuss/openfief/internal/views"
 	viewsapp "github.com/arkadiuss/openfief/internal/views/app"
+	viewskube "github.com/arkadiuss/openfief/internal/views/kube"
 )
 
 const (
@@ -169,7 +170,14 @@ func isViewRecord(r *views.PluginRecord) bool {
 // account or a sleeve that was deleted (D-209), as the core: a sleeve created
 // later under the same ID would otherwise inherit them. The deletion itself
 // is the owner's; its own audit entry comes with the rest of D-211's list.
-type grantCleanup struct{ grants *identityapp.Grants }
+type grantCleanup struct{ grants grantsEnder }
+
+// grantsEnder ends the grants of what is gone: *identityapp.Grants those of accounts and
+// *identityapp.ThesisGrants those of theses.
+type grantsEnder interface {
+	RevokeHolder(ctx context.Context, actor identity.Actor, holder identity.GrantHolder) (int, error)
+	RevokeTarget(ctx context.Context, actor identity.Actor, target identity.GrantTarget) (int, error)
+}
 
 var _ portfolioapp.PlacementObserver = grantCleanup{}
 
@@ -207,7 +215,7 @@ func (c grantCleanup) SleeveRemoved(ctx context.Context, sleeve portfolio.Sleeve
 // uninstalled (D-209): end its grants, as the core, each with an audit entry.
 // A failure is logged without anything but the instance's name; the sweep that follows
 // it (repair), or the next start's, ends what is left.
-func grantsOnUninstall(ctx context.Context, grants *identityapp.Grants, log *slog.Logger) func(instance string) {
+func grantsOnUninstall(ctx context.Context, grants grantsEnder, log *slog.Logger) func(instance string) {
 	return func(instance string) {
 		holder := identity.GrantHolder{Kind: identity.GrantHolderViewPlugin, ID: instance}
 		if holder.Validate() != nil {
@@ -392,4 +400,18 @@ func (householdOnly) ViewPlugins(context.Context) ([]string, error) {
 
 func (householdOnly) AccessViewPlugins(context.Context) ([]string, error) {
 	return nil, fmt.Errorf("%w: a command of the core reads no plugins", identityapp.ErrDirectoryUnknown)
+}
+
+// endOnUninstall has grantsOnUninstall end the grants of each of when the cluster reports
+// an uninstalled plugin; installed is nil outside one.
+func endOnUninstall(ctx context.Context, installed *viewskube.Plugins, log *slog.Logger, of ...grantsEnder) error {
+	if installed == nil {
+		return nil
+	}
+	for _, o := range of {
+		if err := installed.OnRemoved(grantsOnUninstall(ctx, o, log)); err != nil {
+			return fmt.Errorf("watching for uninstalled plugins: %w", err)
+		}
+	}
+	return nil
 }

@@ -1329,3 +1329,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9f78d19f21
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-onuninstall
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:30:42.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18b9ab74be50
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-onuninstall
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:30:42.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3614d310e3fb
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-onuninstall
+    to: REQ-fiefs-reinstalled-agent
+    created_at: 2026-12-25T15:30:42.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-328758c0bddd

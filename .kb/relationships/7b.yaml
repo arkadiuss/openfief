@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79b551c32a59
+  - type: verified_by
+    from: SCEN-fiefs-shared-from-first-approval
+    to: TEST-fiefs-access-condition
+    created_at: 2026-12-25T15:29:42.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3015d0659f91
+  - type: verified_by
+    from: SCEN-fiefs-shared-from-first-approval
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:29:42.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b5ca7b62640

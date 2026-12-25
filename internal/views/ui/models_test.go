@@ -32,8 +32,8 @@ func TestModelsPageShowsTheSwitchTheProvidersTheTiersAndTheRoutes(t *testing.T) 
 		// The features, the MCP server's too, with where it answers.
 		"Ask box model", "Maintainer", "MCP server", "at /mcp on this address", "script token you allowed to use MCP",
 		`action="/settings/models/features/mcp"`,
-		// The agents', stored only until something runs them.
-		`action="/settings/models/features/agents"`, "Not built yet", "none is started whatever this says",
+		// The agents', which can't be turned on until something runs them.
+		"Not built yet", "none is started whatever this says",
 		// The providers with the terms they declare, prices and flags.
 		`id="providers-title"`, "cloud", "Its models run in a third party&#39;s cloud.", "keeps a request and its answer for 30 days",
 		"does not train models on them", "openai/gpt-x", "0.15 USD", "0.6 USD", "128000",
@@ -49,7 +49,10 @@ func TestModelsPageShowsTheSwitchTheProvidersTheTiersAndTheRoutes(t *testing.T) 
 		// The settings navigation names the page.
 		`<a href="/settings/models" aria-current="page">Models</a>`,
 	)
-	wantNoBody(t, rec, `aria-label="Allow cloud/openai/gpt-x to receive T0" checked`)
+	wantNoBody(t, rec, `aria-label="Allow cloud/openai/gpt-x to receive T0" checked`, `action="/settings/models/features/agents"`)
+	h.modelSettings.locked(func() { h.modelSettings.toggles["agents"] = true })
+	rec = h.serve(t, withSession(request(http.MethodGet, "/settings/models", ""), ownerSession))
+	wantBody(t, rec, `aria-label="Turn off Agents"`)
 }
 
 func TestModelsPageShowsABrokenRouteEntryWithAFix(t *testing.T) {
@@ -148,7 +151,7 @@ func TestModelsFormsReachTheCoreWithTheOwnersSession(t *testing.T) {
 			},
 		},
 		{name: "the MCP toggle, stored only", target: "/settings/models/features/mcp", body: "enabled=1", wantCalls: []string{"toggle mcp on"}, wantSaved: "feature"},
-		{name: "the Agents toggle, stored only", target: "/settings/models/features/agents", body: "enabled=1", wantCalls: []string{"toggle agents on"}, wantSaved: "feature"},
+		{name: "the Agents toggle, off again", target: "/settings/models/features/agents", body: "enabled=0", wantCalls: []string{"toggle agents off"}, wantSaved: "feature"},
 		{
 			name: "a model added to a route from the choices", target: "/settings/models/routes/maintainer", body: "op=add&model=cloud%2Fopenai%2Fgpt-x&ref=",
 			wantCalls: []string{"route maintainer home/qwen3:8b,cloud/openai/gpt-x"}, wantSaved: "route",

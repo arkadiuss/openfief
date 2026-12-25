@@ -1588,3 +1588,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8aef59d9a52f
+  - type: executable_for
+    from: SYM-rights-internal-fiefs-app-access-test-testtheagentofareinstalledplugin
+    to: TEST-fiefs-access-condition
+    created_at: 2026-12-25T15:36:47.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc2ec8f8cfaf

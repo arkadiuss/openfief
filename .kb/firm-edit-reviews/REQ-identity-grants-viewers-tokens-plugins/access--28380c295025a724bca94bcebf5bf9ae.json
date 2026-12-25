@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-viewers-tokens-plugins",
+  "sourceFile": "cmd/core/core.go",
+  "symbol": "access",
+  "verdict": "keeps",
+  "note": "Keeps: access gains a field for the thesis grants beside the grants of accounts, which are built, passed on and reconciled as before; read in cmd/core/core.go. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
+  "codeHash": "sha256:d6a14f86c09a2e9d3a73c221f8f65987c23e06826dea186bb6bff6290e0c1e78",
+  "startLine": 292,
+  "endLine": 301,
+  "recordedAt": "2026-12-25T17:00:05.628Z"
+}

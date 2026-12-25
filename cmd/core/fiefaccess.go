@@ -1,0 +1,265 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+	"strings"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/riverqueue/river"
+
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/identity"
+	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
+)
+
+// fiefAccess tells the authorization model whose each fief is. The fiefs' store is the
+// truth and SpiceDB its copy: a job writes a fief once a change of it has committed
+// (fiefPlacing, fiefPlacer), and run repairs what an outage or a crash lost, a fief
+// that is missing and one that is left over. Until SpiceDB holds a fief every question
+// about it is refused.
+//
+// Nothing runs it yet: serve has no fiefs. What starts them there starts this too, with
+// onUninstall called for each plugin that is removed.
+type fiefAccess struct {
+	store fiefsapp.AccessStore
+	// agents are the installed plugins, nil outside a cluster, where no agent runs and
+	// none is linked to a fief.
+	agents installedPlugins
+	log    *slog.Logger
+}
+
+var _ identityapp.FiefReader = fiefAccess{}
+
+// linksOf returns what the authorization model holds of a fief. Who besides the owner
+// may reach its records follows from it alone, and fiefsapp.Access says it. installed is
+// when each plugin instance was installed.
+func linksOf(a *fiefsapp.Access, installed map[string]time.Time) identity.FiefLinks {
+	return identity.FiefLinks{
+		ID: string(a.ID), Agent: identity.AgentID(a.ActingAgent(installed[string(a.Agent)])),
+		Thesis: a.Thesis, Version: a.Version, Followed: a.Followed, Account: string(a.SharedAccount()),
+	}
+}
+
+// FiefsHolding implements identityapp.FiefReader, for the policy: a core over the
+// grants table answers from the same links. It names no agent, which that policy knows
+// nothing of.
+func (f fiefAccess) FiefsHolding(ctx context.Context, r identity.FiefRecord) ([]identity.FiefLinks, error) {
+	var (
+		of  []fiefsapp.Access
+		err error
+	)
+	switch r.Kind {
+	case identity.FiefRecordFief:
+		var one fiefsapp.Access
+		one, err = f.store.AccessOf(ctx, fiefs.ID(r.ID))
+		if errors.Is(err, fiefsapp.ErrUnknownFief) {
+			return nil, nil
+		}
+		of = []fiefsapp.Access{one}
+	case identity.FiefRecordThesis, identity.FiefRecordThesisVersion:
+		of, err = f.store.AccessByThesis(ctx, r.ID)
+	}
+	if err != nil {
+		return nil, fmt.Errorf("reading whose the fief is: %w", err)
+	}
+	return f.links(of, nil), nil
+}
+
+// installed returns when each plugin instance was installed, without those being
+// uninstalled. It fails while the plugins aren't known yet, so no agent loses its fief
+// because the core has just started.
+func (f fiefAccess) installed(ctx context.Context) (map[string]time.Time, error) {
+	if f.agents == nil {
+		return nil, nil //nolint:nilnil // no cluster, no agents
+	}
+	records, err := f.agents.InstalledPlugins(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading which agents are installed: %w", err)
+	}
+	out := make(map[string]time.Time, len(records))
+	for i := range records {
+		if !records[i].Deleting {
+			out[records[i].Instance] = records[i].CreatedAt
+		}
+	}
+	return out, nil
+}
+
+// links returns the links of the fiefs the model can hold. One it can't, such as a fief
+// whose agent isn't named as a plugin instance is, is left out, so everything of it is
+// refused and the others are written all the same.
+func (f fiefAccess) links(of []fiefsapp.Access, installed map[string]time.Time) []identity.FiefLinks {
+	out := make([]identity.FiefLinks, 0, len(of))
+	for i := range of {
+		l := linksOf(&of[i], installed)
+		if err := l.Validate(); err != nil {
+			f.log.Warn("a fief that the authorization model can't hold; everything of it is refused", "fief", l.ID, "error", kernel.LogSafe(err, identity.ErrInvalidFief))
+			continue
+		}
+		out = append(out, l)
+	}
+	return out
+}
+
+// all returns the links of every fief.
+func (f fiefAccess) all(ctx context.Context) ([]identity.FiefLinks, error) {
+	of, err := f.store.AccessOfAll(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the fiefs: %w", err)
+	}
+	installed, err := f.installed(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return f.links(of, installed), nil
+}
+
+// place writes the fief id to SpiceDB as it is stored when SpiceDB takes it. One the
+// model can't hold it leaves to repair, which takes away what SpiceDB has of it.
+func (f fiefAccess) place(ctx context.Context, proj identityapp.FiefProjector, id fiefs.ID) error {
+	err := proj.PlaceFief(ctx, string(id), func(ctx context.Context) (identity.FiefLinks, error) {
+		of, err := f.store.AccessOf(ctx, id)
+		if err != nil {
+			return identity.FiefLinks{}, fmt.Errorf("reading whose the fief is: %w", err)
+		}
+		installed, err := f.installed(ctx)
+		if err != nil {
+			return identity.FiefLinks{}, err
+		}
+		l := linksOf(&of, installed)
+		err = l.Validate()
+		return l, err //nolint:wrapcheck // it says what of the fief is wrong
+	})
+	if errors.Is(err, identity.ErrInvalidFief) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("passing the fief on: %w", err)
+	}
+	return nil
+}
+
+// onUninstall returns what the core does when a plugin instance is uninstalled: take its
+// fiefs away at once, since another may get its name. When that fails, run's next repair
+// does it, and by the time each instance was installed it also finds one that was replaced
+// unseen.
+func (f fiefAccess) onUninstall(ctx context.Context, az authorization) func(instance string) {
+	return func(instance string) {
+		call, cancel := context.WithTimeout(context.WithoutCancel(ctx), grantsCallTimeout)
+		defer cancel()
+		if err := f.repair(call, az); err != nil {
+			f.log.Warn("the fiefs of an uninstalled plugin could not be taken from it; the next repair does", "plugin", instance,
+				"error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, errModelPending))
+		}
+	}
+}
+
+// run keeps SpiceDB in step with every fief until ctx ends. With the policy, which
+// reads the fiefs themselves, there is nothing to do.
+func (f fiefAccess) run(ctx context.Context, az authorization) {
+	if az.syncer == nil {
+		return
+	}
+	keepInStep(ctx, modelRepairEvery, modelRetryEvery, "SpiceDB's fiefs", func(ctx context.Context) error { return f.repair(ctx, az) }, f.log)
+}
+
+// repair makes SpiceDB hold exactly the fiefs there are.
+func (f fiefAccess) repair(ctx context.Context, az authorization) error {
+	if err := az.modelReady(); err != nil {
+		return err
+	}
+	s, err := az.spicedbSyncer()
+	if err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(ctx, reconcileTimeout)
+	defer cancel()
+	return s.ReconcileFiefs(ctx, f.all) //nolint:wrapcheck // the syncer says what failed
+}
+
+const (
+	// fiefAccessQueue is the River queue of the jobs that write a fief to SpiceDB.
+	fiefAccessQueue = "fief_access"
+	// fiefAccessAttempts is how often such a job tries: a minute later fiefAccess.run
+	// has written what it couldn't.
+	fiefAccessAttempts = 3
+)
+
+// placeFiefArgs is the River job that writes one fief to SpiceDB.
+type placeFiefArgs struct {
+	Fief string `json:"fief"`
+}
+
+// Kind names the job kind.
+func (placeFiefArgs) Kind() string { return "identity.place_fief" }
+
+// InsertOpts puts the job on its own queue.
+func (placeFiefArgs) InsertOpts() river.InsertOpts {
+	return river.InsertOpts{Queue: fiefAccessQueue, MaxAttempts: fiefAccessAttempts}
+}
+
+// fiefPlacing is a fiefsapp.Outbox that also has each fief whose lifecycle a change moved
+// written to SpiceDB: the job is enqueued in the change's transaction, so it runs once
+// that has committed and never for one that hasn't, and no change, a kill least of all,
+// waits for SpiceDB.
+type fiefPlacing struct {
+	next   fiefsapp.Outbox
+	insert *river.Client[pgx.Tx]
+}
+
+var _ fiefsapp.Outbox = fiefPlacing{}
+
+// Enqueue passes the events on and enqueues the jobs of theirs.
+func (o fiefPlacing) Enqueue(ctx context.Context, events []fiefsapp.Event) error {
+	if err := o.next.Enqueue(ctx, events); err != nil {
+		return fmt.Errorf("passing the events on: %w", err)
+	}
+	tx, ok := txOf(ctx)
+	if !ok {
+		return ErrNoChangeTx
+	}
+	seen := map[fiefs.ID]bool{}
+	for i := range events {
+		id := events[i].Fief
+		if id == "" || seen[id] || !strings.HasPrefix(events[i].Kind, "fief.") {
+			continue
+		}
+		seen[id] = true
+		if _, err := o.insert.InsertTx(ctx, tx.Tx, placeFiefArgs{Fief: string(id)}, nil); err != nil {
+			return fmt.Errorf("enqueuing the fief for the authorization model: %w", err)
+		}
+	}
+	return nil
+}
+
+// fiefPlacer writes the fiefs of the jobs to SpiceDB.
+type fiefPlacer struct {
+	river.WorkerDefaults[placeFiefArgs]
+
+	access fiefAccess
+	az     authorization
+}
+
+// Work writes the job's fief as it is by now, so jobs may run in any order.
+func (w *fiefPlacer) Work(ctx context.Context, job *river.Job[placeFiefArgs]) error {
+	s, err := w.az.spicedbSyncer()
+	if err != nil {
+		return fmt.Errorf("placing a fief: %w", err)
+	}
+	return w.access.place(ctx, s, fiefs.ID(job.Args.Fief))
+}
+
+// fiefAccessJob is the River job that writes changed fiefs to SpiceDB, one at a time.
+func fiefAccessJob(f fiefAccess, az authorization) valuationpg.Job {
+	return valuationpg.Job{
+		Queue: fiefAccessQueue, MaxWorkers: 1,
+		Register: func(w *river.Workers) error { return river.AddWorkerSafely(w, &fiefPlacer{access: f, az: az}) },
+	}
+}

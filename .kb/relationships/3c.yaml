@@ -1378,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b8eefa1f6a2
+  - type: covered_by
+    from: SYM-rights-cmd-core-grants-grantsender
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:38:24.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f54c59c61661
+  - type: implements
+    from: SYM-rights-cmd-core-grants-grantsender
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:38:24.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43fb01c5666d

@@ -1315,3 +1315,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f82487c6043
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-access-access
+    to: TEST-fiefs-access-condition
+    created_at: 2026-12-25T15:36:07.393Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50ddd83f6da1
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-access-access
+    to: REQ-fiefs-shared-from-first-approval
+    created_at: 2026-12-25T15:36:07.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae4d2a53f29a

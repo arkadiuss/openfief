@@ -1413,3 +1413,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7859c6f6c2b9
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-all
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:30:19.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e61b0ae24dc4
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-all
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:30:19.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-feaf7fe4aa0c
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccessjob
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:31:15.782Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e575a6a34699
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccessjob
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:31:15.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18d23b707e7a

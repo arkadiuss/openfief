@@ -1623,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dcdd9f64f430
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-testthestartsettlesthethesisgrantsonce
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:41:08.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00294a578a61

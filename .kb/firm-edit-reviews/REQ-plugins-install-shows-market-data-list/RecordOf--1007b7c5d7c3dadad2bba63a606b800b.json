@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-install-shows-market-data-list",
+  "sourceFile": "internal/views/kube/plugins.go",
+  "symbol": "RecordOf",
+  "verdict": "keeps",
+  "note": "Keeps: RecordOf also copies the creation time. The capabilities it reads from the manifest and the grant, which the notice rests on, are unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:4254f58525cab9947eefd46de8f80aeb96713ebfb4f40b6e970f564c85ce0d20",
+  "codeHash": "sha256:6ce5d8ed1324ddb19e82fe3cefc5a506f75498597309eff595abdcadd471b17a",
+  "startLine": 122,
+  "endLine": 171,
+  "recordedAt": "2026-12-25T17:00:05.628Z"
+}

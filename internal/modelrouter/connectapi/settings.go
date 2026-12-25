@@ -159,6 +159,8 @@ func (s *settingsService) fail(ctx context.Context, err error) *connect.Error {
 		return connect.NewError(connect.CodeUnavailable, kernel.ErrAuditUnavailable)
 	case errors.Is(err, app.ErrInvalidInput):
 		return connect.NewError(connect.CodeInvalidArgument, err)
+	case errors.Is(err, app.ErrFeatureNotBuilt):
+		return connect.NewError(connect.CodeFailedPrecondition, app.ErrFeatureNotBuilt)
 	case errors.Is(err, app.ErrOpinionsOnDemo):
 		return connect.NewError(connect.CodeFailedPrecondition, app.ErrOpinionsOnDemo)
 	}

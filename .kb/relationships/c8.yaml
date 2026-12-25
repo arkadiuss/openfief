@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cdccd5403d59
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-relationships
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:35:25.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe1c9cf3f054

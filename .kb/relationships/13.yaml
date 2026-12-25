@@ -1637,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3aae7cab3c4f
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-placedfixture-work
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:35:17.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-379d07a7c77b

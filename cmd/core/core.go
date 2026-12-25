@@ -294,6 +294,8 @@ type access struct {
 
 	sleeves *portfolioapp.Registry
 	grants  *identityapp.Grants
+	// theses are the grants of the fiefs' theses, which are repaired with the others (repairTheses).
+	theses *identityapp.ThesisGrants
 	// reconcile makes SpiceDB hold what the core owns; nil with the policy.
 	reconcile func(context.Context) error
 }
@@ -320,9 +322,10 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if installed != nil {
 		dir.plugins = installed
 	}
-	grants := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now)
+	grants, theses := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now), newThesisGrants(store, dir, az, now)
+	grants.WithTheses(theses)
 	placements := portfoliopg.New(joined(pool))
-	opts := append(az.registryOptions(placements.AccountSleeves), portfolioapp.WithPlacementObserver(grantCleanup{grants}))
+	opts := append(az.registryOptions(placements.AccountSleeves), portfolioapp.WithPlacementObserver(grantCleanup{grants}), portfolioapp.WithPlacementObserver(grantCleanup{theses}))
 	sleeves := portfolioapp.NewRegistry(placements, l, opts...)
 	dir.sleeves = sleeves
 	if az.syncer == nil {
@@ -332,11 +335,11 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if defErr := ensureDefaults(ctx, sleeves, cfg); defErr != nil {
 		return access{}, defErr
 	}
-	acc := access{authorization: az, sleeves: sleeves, grants: grants}
+	acc := access{authorization: az, sleeves: sleeves, grants: grants, theses: theses}
 	if az.syncer != nil {
 		load := desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions)
 		acc.reconcile = az.startReconcile(ctx, load, log)
-		r := repair{start: az.start, sweep: sweepGone(grants, log), reconcile: acc.reconcile}
+		r := acc.repairTheses(repair{start: az.start, sweep: sweepGone(grants, log), reconcile: acc.reconcile}, log)
 		if cfg.Auth.DemoSessions {
 			// The demo's loader reseeds the ledger next to a running core, past the start's reconcile.
 			go az.followDemo(ctx, load, r, demoPollEvery, reconcileEvery, log)
@@ -344,10 +347,8 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 			go az.followTables(ctx, r, reconcileEvery, reconcileAfter, log)
 		}
 	}
-	if installed != nil {
-		if err := installed.OnRemoved(grantsOnUninstall(ctx, grants, log)); err != nil {
-			return access{}, fmt.Errorf("watching for uninstalled plugins: %w", err)
-		}
+	if err := endOnUninstall(ctx, installed, log, grants, theses); err != nil {
+		return access{}, err
 	}
 	return acc, nil
 }

@@ -1840,3 +1840,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94596c0a5739
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-repair
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:30:58.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b220af881d4f
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-repair
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:30:58.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f12cbac47fcd

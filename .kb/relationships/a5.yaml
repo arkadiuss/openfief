@@ -1357,3 +1357,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06a7958b0c7d
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-everyaccount-grants
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:33:34.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30c9c39e5606
+  - type: covered_by
+    from: SYM-rights-cmd-core-inmodel-paused
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:38:35.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8b5ebe67d28
+  - type: implements
+    from: SYM-rights-cmd-core-inmodel-paused
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:38:35.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a870a333684

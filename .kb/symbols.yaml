@@ -326068,3 +326068,1122 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-mcp-without-key
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess
+    title: fiefAccess
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:29:56.700Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-fiefsholding
+    title: fiefAccess.FiefsHolding
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:30:05.565Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-all
+    title: fiefAccess.all
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:30:13.271Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-installed
+    title: fiefAccess.installed
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:30:21.757Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-fiefs-reinstalled-agent
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-links
+    title: fiefAccess.links
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:30:29.936Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-onuninstall
+    title: fiefAccess.onUninstall
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:30:37.689Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-fiefs-reinstalled-agent
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-place
+    title: fiefAccess.place
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:30:45.385Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-repair
+    title: fiefAccess.repair
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:30:53.526Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-run
+    title: fiefAccess.run
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:31:01.290Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefaccessjob
+    title: fiefAccessJob
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:31:09.969Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefplacer
+    title: fiefPlacer
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:31:18.357Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefplacer-work
+    title: fiefPlacer.Work
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:31:27.680Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefplacing
+    title: fiefPlacing
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:31:35.960Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-fiefplacing-enqueue
+    title: fiefPlacing.Enqueue
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:31:43.791Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-linksof
+    title: linksOf
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:31:51.893Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-fiefs-shared-from-first-approval
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-placefiefargs
+    title: placeFiefArgs
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:32:00.309Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-placefiefargs-insertopts
+    title: placeFiefArgs.InsertOpts
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:32:09.132Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefaccess-placefiefargs-kind
+    title: placeFiefArgs.Kind
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:32:18.501Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-testafiefisplacedonlywithitschange
+    title: TestAFiefIsPlacedOnlyWithItsChange
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:32:26.141Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-testareinstalledagentinheritsnofief
+    title: TestAReinstalledAgentInheritsNoFief
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:32:34.305Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-testfiefjoinsitsaccountsgrantwhenfirstapproved
+    title: TestFiefJoinsItsAccountsGrantWhenFirstApproved
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:32:42.700Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-testfiefplacementisajobofitsown
+    title: TestFiefPlacementIsAJobOfItsOwn
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:32:50.579Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-testfiefsinthemodelarerepaired
+    title: TestFiefsInTheModelAreRepaired
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:32:59.019Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-testkeepinstep
+    title: TestKeepInStep
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:33:08.029Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-everyaccount
+    title: everyAccount
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:33:18.827Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-everyaccount-grants
+    title: everyAccount.Grants
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:33:28.096Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-everyaccount-targetaccounts
+    title: everyAccount.TargetAccounts
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:33:37.606Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-heldmodel
+    title: heldModel
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:33:46.386Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-heldmodel-readrelationships
+    title: heldModel.ReadRelationships
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:33:54.686Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-heldmodel-writerelationships
+    title: heldModel.WriteRelationships
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:34:03.454Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-newplacedfixture
+    title: newPlacedFixture
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:34:11.839Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-nowhere
+    title: nowhere
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:34:20.185Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-nowhere-enqueue
+    title: nowhere.Enqueue
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:34:28.444Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-placedfixture
+    title: placedFixture
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:34:38.431Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-placedfixture-proposeonaccount
+    title: placedFixture.proposeOnAccount
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:34:46.632Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-placedfixture-wantheld
+    title: placedFixture.wantHeld
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:34:54.797Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-placedfixture-wantviewed
+    title: placedFixture.wantViewed
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:35:03.406Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-placedfixture-work
+    title: placedFixture.work
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:35:12.197Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-relationships
+    title: relationships
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:35:20.267Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-fiefsync-test-relationships-recv
+    title: relationships.Recv
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:35:28.107Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-rights-cmd-core-inmodel-authorization-modelready
+    title: authorization.modelReady
+    status: active
+    sourceFile: cmd/core/inmodel.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:35:36.334Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-inmodel-authorization-spicedbsyncer
+    title: authorization.spicedbSyncer
+    status: active
+    sourceFile: cmd/core/inmodel.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:35:44.437Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-cmd-core-inmodel-keepinstep
+    title: keepInStep
+    status: active
+    sourceFile: cmd/core/inmodel.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:35:53.083Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-rights-internal-fiefs-app-access-access
+    title: Access
+    status: active
+    sourceFile: internal/fiefs/app/access.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:36:01.208Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-access-condition
+      - type: implements
+        target: REQ-fiefs-shared-from-first-approval
+  - id: SYM-rights-internal-fiefs-app-access-access-actingagent
+    title: Access.ActingAgent
+    status: active
+    sourceFile: internal/fiefs/app/access.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:36:09.940Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-access-condition
+      - type: implements
+        target: REQ-fiefs-shared-from-first-approval
+  - id: SYM-rights-internal-fiefs-app-access-access-sharedaccount
+    title: Access.SharedAccount
+    status: active
+    sourceFile: internal/fiefs/app/access.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:36:17.557Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-access-condition
+      - type: implements
+        target: REQ-fiefs-shared-from-first-approval
+  - id: SYM-rights-internal-fiefs-app-access-accessstore
+    title: AccessStore
+    status: active
+    sourceFile: internal/fiefs/app/access.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:36:25.363Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-access-condition
+      - type: implements
+        target: REQ-fiefs-shared-from-first-approval
+  - id: SYM-rights-internal-fiefs-app-access-test-testaccess
+    title: TestAccess
+    status: active
+    sourceFile: internal/fiefs/app/access_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:36:33.325Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-access-condition
+  - id: SYM-rights-internal-fiefs-app-access-test-testtheagentofareinstalledplugin
+    title: TestTheAgentOfAReinstalledPlugin
+    status: active
+    sourceFile: internal/fiefs/app/access_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:36:41.715Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-access-condition
+  - id: SYM-rights-internal-fiefs-postgres-access-store-accessbythesis
+    title: Store.AccessByThesis
+    status: active
+    sourceFile: internal/fiefs/postgres/access.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:36:49.725Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-fiefs-shared-from-first-approval
+  - id: SYM-rights-internal-fiefs-postgres-access-store-accessof
+    title: Store.AccessOf
+    status: active
+    sourceFile: internal/fiefs/postgres/access.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:36:57.782Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-fiefs-shared-from-first-approval
+  - id: SYM-rights-internal-fiefs-postgres-access-store-accessofall
+    title: Store.AccessOfAll
+    status: active
+    sourceFile: internal/fiefs/postgres/access.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:37:06.419Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-fiefs-shared-from-first-approval
+  - id: SYM-rights-internal-fiefs-postgres-access-store-access
+    title: Store.access
+    status: active
+    sourceFile: internal/fiefs/postgres/access.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T15:37:15.239Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-fiefs-shared-from-first-approval
+  - id: SYM-rights-internal-modelrouter-app-settings-test-testafeaturenothingrunsstaysoff
+    title: TestAFeatureNothingRunsStaysOff
+    status: active
+    sourceFile: internal/modelrouter/app/settings_test.go
+    origin:
+      kind: agent
+      ref: The security review's note on the Agents toggle, 2026-12-24
+      recorded_at: 2026-12-25T15:37:33.479Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-unbuilt-feature
+  - id: SYM-rights-internal-modelrouter-connectapi-settings-test-testafeaturenothingrunsisrefused
+    title: TestAFeatureNothingRunsIsRefused
+    status: active
+    sourceFile: internal/modelrouter/connectapi/settings_test.go
+    origin:
+      kind: agent
+      ref: The security review's note on the Agents toggle, 2026-12-24
+      recorded_at: 2026-12-25T15:37:42.430Z
+    relationships:
+      - type: executable_for
+        target: TEST-models-unbuilt-feature
+  - id: SYM-rights-internal-modelrouter-switch-feature-built
+    title: Feature.Built
+    status: active
+    sourceFile: internal/modelrouter/switch.go
+    origin:
+      kind: agent
+      ref: The security review's note on the Agents toggle, 2026-12-24
+      recorded_at: 2026-12-25T15:37:51.509Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-models-unbuilt-feature
+      - type: implements
+        target: REQ-models-unbuilt-feature-off
+  - id: SYM-rights-cmd-core-grants-endonuninstall
+    title: endOnUninstall
+    status: active
+    sourceFile: cmd/core/grants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:38:08.749Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-grants-grantsender
+    title: grantsEnder
+    status: active
+    sourceFile: cmd/core/grants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:38:18.429Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-inmodel-paused
+    title: paused
+    status: active
+    sourceFile: cmd/core/inmodel.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:38:27.739Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-access-reconciletheses
+    title: access.reconcileTheses
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:38:38.916Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-access-repairtheses
+    title: access.repairTheses
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:38:49.668Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-access-starttheses
+    title: access.startTheses
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:38:59.059Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-access-sweeptheses
+    title: access.sweepTheses
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:39:09.536Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-inturn
+    title: inTurn
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:39:19.453Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-newthesisgrants
+    title: newThesisGrants
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:39:29.018Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-sweepboth
+    title: sweepBoth
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:39:37.218Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-thesisprojector
+    title: thesisProjector
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:39:45.215Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-thesisprojector-projectgrants
+    title: thesisProjector.ProjectGrants
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:39:53.315Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-thesisprojector-unprojectgrants
+    title: thesisProjector.UnprojectGrants
+    status: active
+    sourceFile: cmd/core/thesisaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:40:01.640Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-cmd-core-thesisaccess-test-testadeletedsleevetakesitsthesisgrants
+    title: TestADeletedSleeveTakesItsThesisGrants
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:40:09.950Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-testadeletedsleevesthesisgrantstaysended
+    title: TestADeletedSleevesThesisGrantStaysEnded
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:40:18.981Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-testathesisgrantwaitsforthekey
+    title: TestAThesisGrantWaitsForTheKey
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:40:28.526Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-testanuninstalledpluginsthesisgrantends
+    title: TestAnUninstalledPluginsThesisGrantEnds
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:40:38.761Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-testbothsweepsrunwhateverthefirstdoes
+    title: TestBothSweepsRunWhateverTheFirstDoes
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:40:49.835Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-testthestartsettlesthethesisgrantsonce
+    title: TestTheStartSettlesTheThesisGrantsOnce
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:41:02.067Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-testthesisgrantsarerepaired
+    title: TestThesisGrantsAreRepaired
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:41:12.075Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-testthesisgrantsendwithwhattheyname
+    title: TestThesisGrantsEndWithWhatTheyName
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:41:23.694Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-newthesesfixture
+    title: newThesesFixture
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:41:37.718Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-thesesfixture
+    title: thesesFixture
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:41:49.097Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-thesesfixture-settle
+    title: thesesFixture.settle
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:41:58.923Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-thesisaccess-test-thesesfixture-wanttheses
+    title: thesesFixture.wantTheses
+    status: active
+    sourceFile: cmd/core/thesisaccess_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:42:10.246Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-internal-identity-app-grants-grants-withtheses
+    title: Grants.WithTheses
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:42:20.756Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-internal-identity-app-grants-grants-endtheses
+    title: Grants.endTheses
+    status: active
+    sourceFile: internal/identity/app/grants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:42:30.895Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-inforce
+    title: ThesisGrants.InForce
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:42:42.359Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-withrepair
+    title: ThesisGrants.WithRepair
+    status: active
+    sourceFile: internal/identity/app/thesisgrants.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:42:53.086Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-grants-end
+      - type: implements
+        target: REQ-identity-thesis-grant-ends
+  - id: SYM-rights-internal-identity-app-thesisgrants-test-testthesisgrantsendwiththeirholdersaccess
+    title: TestThesisGrantsEndWithTheirHoldersAccess
+    status: active
+    sourceFile: internal/identity/app/thesisgrants_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the thesis grants, 2026-12-24
+      recorded_at: 2026-12-25T15:43:03.514Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-grants-end
+  - id: SYM-rights-cmd-core-fiefsync-test-step
+    title: step
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
+      recorded_at: 2026-12-25T16:32:46.051Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection

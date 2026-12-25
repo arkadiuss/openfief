@@ -1,0 +1,432 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"errors"
+	"log/slog"
+	"slices"
+	"strings"
+	"testing"
+	"time"
+
+	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
+	"github.com/google/go-cmp/cmp"
+	"github.com/jackc/pgx/v5"
+	"github.com/riverqueue/river"
+	"google.golang.org/grpc"
+
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/identity"
+	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
+	"github.com/arkadiuss/openfief/internal/identity/spicedb"
+	"github.com/arkadiuss/openfief/internal/views"
+)
+
+// heldModel is a spicedb.Permissions that holds what is written to it, as
+// "type:id#relation@type:id", and fails with err while it is set.
+type heldModel struct {
+	writeLog
+
+	held []string
+	err  error
+}
+
+func (m *heldModel) ReadRelationships(_ context.Context, in *v1.ReadRelationshipsRequest, _ ...grpc.CallOption) (grpc.ServerStreamingClient[v1.ReadRelationshipsResponse], error) {
+	if m.err != nil {
+		return nil, m.err
+	}
+	var out relationships
+	for _, h := range m.held {
+		on, by, _ := strings.Cut(h, "@")
+		on, relation, _ := strings.Cut(on, "#")
+		typ, id, _ := strings.Cut(on, ":")
+		subjType, subj, _ := strings.Cut(by, ":")
+		f := in.GetRelationshipFilter()
+		if typ != f.GetResourceType() || f.GetOptionalResourceId() != "" && id != f.GetOptionalResourceId() ||
+			f.GetOptionalRelation() != "" && relation != f.GetOptionalRelation() ||
+			f.GetOptionalSubjectFilter() != nil && subj != f.GetOptionalSubjectFilter().GetOptionalSubjectId() {
+			continue
+		}
+		out.of = append(out.of, &v1.Relationship{
+			Resource: &v1.ObjectReference{ObjectType: typ, ObjectId: id}, Relation: relation,
+			Subject: &v1.SubjectReference{Object: &v1.ObjectReference{ObjectType: subjType, ObjectId: subj}},
+		})
+	}
+	return &out, nil
+}
+
+func (m *heldModel) WriteRelationships(ctx context.Context, in *v1.WriteRelationshipsRequest, opts ...grpc.CallOption) (*v1.WriteRelationshipsResponse, error) {
+	if m.err != nil {
+		return nil, m.err
+	}
+	before := len(m.writes)
+	out, err := m.writeLog.WriteRelationships(ctx, in, opts...)
+	for _, w := range m.writes[before:] {
+		op, tuple, _ := strings.Cut(w, " ")
+		m.held = slices.DeleteFunc(m.held, func(h string) bool { return h == tuple })
+		if op == v1.RelationshipUpdate_OPERATION_TOUCH.String() {
+			m.held = append(m.held, tuple)
+		}
+	}
+	slices.Sort(m.held)
+	return out, err
+}
+
+// relationships streams of.
+type relationships struct {
+	emptyStream[v1.ReadRelationshipsResponse]
+
+	of []*v1.Relationship
+}
+
+func (r *relationships) Recv() (*v1.ReadRelationshipsResponse, error) {
+	if len(r.of) == 0 {
+		return r.emptyStream.Recv()
+	}
+	next := r.of[0]
+	r.of = r.of[1:]
+	return &v1.ReadRelationshipsResponse{Relationship: next}, nil
+}
+
+// placedFixture is the fiefs with their changes passed on to a SpiceDB.
+type placedFixture struct {
+	*ledgerFixture
+
+	model  *heldModel
+	access fiefAccess
+	agents *fakePlugins
+	az     authorization
+}
+
+func newPlacedFixture(t *testing.T) *placedFixture {
+	t.Helper()
+	f := &placedFixture{ledgerFixture: newLedgerFixture(t), model: &heldModel{}}
+	placing := fiefPlacing{next: f.outbox, insert: f.outbox.insert}
+	intents := executionpg.New(joined(f.pool))
+	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, placing).WithAgentSwitch(agentsOn{})
+	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, placing)
+	f.agents = &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", CreatedAt: f.at.Add(-time.Hour)}}}
+	f.access = fiefAccess{store: f.store, agents: f.agents, log: quiet()}
+	f.az = authorization{syncer: spicedb.NewSyncer(f.model)}
+	return f
+}
+
+// work runs the jobs enqueued since it last ran and returns whose fiefs they placed.
+func (f *placedFixture) work(t *testing.T) []string {
+	t.Helper()
+	rows, err := f.pool.Query(t.Context(), `DELETE FROM river.river_job WHERE kind = 'identity.place_fief' RETURNING args->>'fief'`)
+	noErr(t, "reading the jobs", err)
+	placed, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	noErr(t, "reading the jobs", err)
+	w := &fiefPlacer{access: f.access, az: f.az}
+	for _, id := range placed {
+		noErr(t, "placing", w.Work(t.Context(), &river.Job[placeFiefArgs]{Args: placeFiefArgs{Fief: id}}))
+	}
+	slices.Sort(placed)
+	return placed
+}
+
+// wantHeld checks what of the fief the model holds besides its household, which every
+// fief has. more is of the fief, or of a version of its thesis, as "2 follower".
+func (f *placedFixture) wantHeld(t *testing.T, step string, id fiefs.ID, more ...string) {
+	t.Helper()
+	want := make([]string, 0, 1+len(more))
+	want = append(want, "fief:"+string(id)+"#household@household:home")
+	for _, m := range more {
+		if version, relation, ok := strings.Cut(m, " "); ok {
+			want = append(want, "thesis_version:"+version+"/thesis-1#"+relation+"@fief:"+string(id))
+			continue
+		}
+		want = append(want, "fief:"+string(id)+"#"+m)
+	}
+	var got []string
+	for _, h := range f.model.held {
+		if strings.HasPrefix(h, "fief:"+string(id)+"#") || strings.HasSuffix(h, "@fief:"+string(id)) {
+			got = append(got, h)
+		}
+	}
+	slices.Sort(want)
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("%s (-want +got):\n%s", step, diff)
+	}
+}
+
+// proposeOnAccount proposes the fief f1, which names account-1 already.
+func (f *placedFixture) proposeOnAccount(t *testing.T) {
+	t.Helper()
+	l, err := fiefs.NewLease(zloty(t, "1000"))
+	noErr(t, "the lease", err)
+	noErr(t, "proposing", f.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: "f1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: "thesis-1", Lease: l, Account: "account-1"}))
+}
+
+// TestFiefJoinsItsAccountsGrantWhenFirstApproved checks what the model holds of a fief
+// along its life: until its first approval it is in no account, though its proposal
+// names one, so it is the owner's alone; from then on it is in it, also when a kill or
+// the removal of the passkey that signed it makes it proposed again. Its agent has it and
+// the version it follows only while it is leased, and every version it followed stays for
+// those the account's thesis grant lets read. The policy over the grants table answers a
+// viewer the same.
+func TestFiefJoinsItsAccountsGrantWhenFirstApproved(t *testing.T) {
+	t.Parallel()
+	const account, agent = "account@account:account-1", "agent@agent:agent-1"
+	const followed, follows = "1 fief", "1 follower"
+	approve := func(version int) func(f *placedFixture, id fiefs.ID) func(context.Context) error {
+		return func(f *placedFixture, id fiefs.ID) func(context.Context) error {
+			on := terms(fiefs.ModeApproveEach)
+			on.Thesis.Number = version
+			return func(ctx context.Context) error { return f.fiefs.Approve(ctx, id, on) }
+		}
+	}
+	type step struct {
+		name string
+		do   func(*placedFixture, fiefs.ID) func(context.Context) error
+		held []string
+	}
+	approved := step{"approved", approve(1), []string{account, agent, followed, follows}}
+	newer := step{"approved with a newer version", approve(2), []string{account, agent, followed, "2 fief", "2 follower"}}
+	over := func(name string, end func(*fiefsapp.Fiefs, context.Context, fiefs.ID) error, held ...string) step {
+		return step{name, func(f *placedFixture, id fiefs.ID) func(context.Context) error {
+			return func(ctx context.Context) error { return end(f.fiefs, ctx, id) }
+		}, held}
+	}
+	removed := func(s *fiefsapp.Fiefs, ctx context.Context, id fiefs.ID) error {
+		_, err := s.VoidApprovals(ctx, []fiefs.ID{id})
+		return err //nolint:wrapcheck // the test wants the error itself
+	}
+	void := over("its passkey removed", removed, account, followed)
+	kill := step{"killed", func(f *placedFixture, _ fiefs.ID) func(context.Context) error {
+		return func(ctx context.Context) error {
+			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"})
+			return err //nolint:wrapcheck // the test wants the error itself
+		}
+	}, []string{account, followed}}
+	for name, steps := range map[string][]step{
+		"rejected":                {over("rejected", (*fiefsapp.Fiefs).Reject)},
+		"withdrawn":               {over("withdrawn", (*fiefsapp.Fiefs).Withdraw)},
+		"expired":                 {approved, over("expired", (*fiefsapp.Fiefs).Expire, account, followed, follows)},
+		"voided by a kill":        {approved, kill},
+		"voided by a removed key": {approved, void, newer, over("its passkey removed", removed, account, followed, "2 fief")},
+		"rejected once voided":    {approved, void, over("rejected", (*fiefsapp.Fiefs).Reject, account, followed)},
+		"active and then revoked": {
+			approved, over("active", (*fiefsapp.Fiefs).Activate, account, agent, followed, follows),
+			{"revoked", func(f *placedFixture, id fiefs.ID) func(context.Context) error {
+				return func(ctx context.Context) error {
+					_, err := f.ledger.Revoke(ctx, id, ownerSessionID)
+					return err //nolint:wrapcheck // the test wants the error itself
+				}
+			}, []string{account, followed, follows}},
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newPlacedFixture(t)
+			f.proposeOnAccount(t)
+			f.work(t)
+			f.wantHeld(t, "proposed", "f1")
+			f.wantViewed(t, "proposed", nil)
+			for _, s := range steps {
+				noErr(t, s.name, s.do(f, "f1")(t.Context()))
+				if placed := f.work(t); !slices.Equal(placed, []string{"f1"}) {
+					t.Errorf("%s: the jobs placed %v, want f1 once", s.name, placed)
+				}
+				f.wantHeld(t, s.name, "f1", s.held...)
+				f.wantViewed(t, s.name, s.held)
+			}
+		})
+	}
+}
+
+// everyAccount is the grant of the tests' viewer: account-1.
+type everyAccount struct{}
+
+func (everyAccount) Grants(context.Context, identity.GrantMatch, bool) ([]identity.Grant, error) {
+	return []identity.Grant{{
+		Holder: identity.GrantHolder{Kind: identity.GrantHolderPerson, ID: "00000000000000cc"},
+		Target: identity.GrantTarget{Kind: identity.GrantTargetAccount, ID: "account-1"},
+	}}, nil
+}
+
+func (everyAccount) TargetAccounts(_ context.Context, t identity.GrantTarget) ([]string, error) {
+	return []string{t.ID}, nil
+}
+
+// wantViewed checks whether a viewer who holds the account's grant and its thesis grant
+// sees under the policy, which reads the fiefs' store, what follows from held: the fief's
+// numbers with its account, the versions the fief followed, and never the whole thesis.
+func (f *placedFixture) wantViewed(t *testing.T, step string, held []string) {
+	t.Helper()
+	p := identityapp.NewGrantPolicy(everyAccount{}, everyAccount{}).WithFiefs(f.access, everyAccount{})
+	viewer := identity.Caller{Holder: identity.HolderViewer, ID: "00000000000000cc"}
+	for r, want := range map[identity.FiefRecord]bool{
+		{Kind: identity.FiefRecordFief, ID: "f1"}:                            slices.Contains(held, "account@account:account-1"),
+		{Kind: identity.FiefRecordThesis, ID: "thesis-1"}:                    false,
+		{Kind: identity.FiefRecordThesisVersion, ID: "thesis-1", Version: 1}: slices.Contains(held, "1 fief"),
+		{Kind: identity.FiefRecordThesisVersion, ID: "thesis-1", Version: 2}: slices.Contains(held, "2 fief"),
+	} {
+		for _, a := range []identity.FiefAction{identity.FiefActionView, identity.FiefActionViewThesis} {
+			if ok, err := p.MayOnFief(t.Context(), viewer, a, r); ok != want || err != nil {
+				t.Errorf("%s: a viewer may %s %v = %v, %v; want %v", step, a, r, ok, err, want)
+			}
+		}
+	}
+	if ok, err := p.MayOnFief(t.Context(), viewer, identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: "none"}); ok || err != nil {
+		t.Errorf("%s: a fief that is none may be viewed = %v, %v", step, ok, err)
+	}
+}
+
+// TestFiefsInTheModelAreRepaired checks that the repair writes what the model lacks and
+// removes what is left over, waits for the model, says when SpiceDB doesn't take it,
+// and leaves out a fief the model can't hold without keeping the others from it.
+func TestFiefsInTheModelAreRepaired(t *testing.T) {
+	t.Parallel()
+	f := newPlacedFixture(t)
+	f.proposeOnAccount(t)
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), "f1", terms(fiefs.ModeApproveEach)))
+	f.proposeOf(t, "f2", "agent-1", "sleeve-1")
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), "f2", terms(fiefs.ModeApproveEach)))
+	_, err := f.pool.Exec(t.Context(), "UPDATE fiefs.fief SET agent_id = 'Not A Name' WHERE fief_id = 'f2'")
+	noErr(t, "making its agent's name none", err)
+	f.agents.records = append(f.agents.records, views.PluginRecord{Instance: "Not A Name", CreatedAt: f.agents.records[0].CreatedAt})
+	f.model.held = []string{"account:a#household@household:home", "fief:gone#agent@agent:agent-1", "thesis_version:1/thesis-9#fief@fief:gone"}
+	f.model.err = errDown
+	if err := f.access.repair(t.Context(), f.az); !errors.Is(err, errDown) {
+		t.Errorf("the repair with SpiceDB down = %v, want its error", err)
+	}
+	pending := f.az
+	pending.start = new(startState)
+	f.model.err = nil
+	if err := f.access.repair(t.Context(), pending); !errors.Is(err, errModelPending) {
+		t.Errorf("the repair before the model is written = %v, want errModelPending", err)
+	}
+	if err := f.access.repair(t.Context(), authorization{}); !errors.Is(err, errNoSyncer) {
+		t.Errorf("the repair with the policy = %v, want errNoSyncer", err)
+	}
+	noErr(t, "repairing", f.access.repair(t.Context(), f.az))
+	want := []string{
+		"account:a#household@household:home", "fief:f1#account@account:account-1", "fief:f1#agent@agent:agent-1",
+		"fief:f1#household@household:home", "thesis:thesis-1#household@household:home",
+		"thesis_version:1/thesis-1#fief@fief:f1", "thesis_version:1/thesis-1#follower@fief:f1",
+	}
+	if diff := cmp.Diff(want, f.model.held); diff != "" {
+		t.Errorf("repaired (-want +got):\n%s", diff)
+	}
+}
+
+// TestAFiefIsPlacedOnlyWithItsChange checks that a change that is undone enqueues no
+// job, and that events outside a transaction are refused.
+func TestAFiefIsPlacedOnlyWithItsChange(t *testing.T) {
+	t.Parallel()
+	f := newPlacedFixture(t)
+	f.proposeOnAccount(t)
+	f.work(t)
+	err := f.store.InTx(t.Context(), func(ctx context.Context) error {
+		noErr(t, "approving", f.fiefs.Approve(ctx, "f1", terms(fiefs.ModeApproveEach)))
+		return errDown
+	})
+	if !errors.Is(err, errDown) {
+		t.Fatalf("the change = %v, want it undone", err)
+	}
+	if placed := f.work(t); len(placed) != 0 {
+		t.Errorf("an undone change placed %v", placed)
+	}
+	o := fiefPlacing{next: nowhere{}, insert: f.outbox.insert}
+	if err := o.Enqueue(t.Context(), []fiefsapp.Event{{Kind: "fief.approve", Fief: "f1"}}); !errors.Is(err, ErrNoChangeTx) {
+		t.Errorf("Enqueue outside a change = %v, want ErrNoChangeTx", err)
+	}
+}
+
+// nowhere is an outbox that drops everything.
+type nowhere struct{}
+
+func (nowhere) Enqueue(context.Context, []fiefsapp.Event) error { return nil }
+
+// TestKeepInStep checks that the step runs again after a failure and logs that it fails
+// and that it works again, once each, and nothing while the model is pending.
+func TestKeepInStep(t *testing.T) {
+	t.Parallel()
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	log := newRecorded()
+	results := []error{errModelPending, errDown, errDown, nil, nil}
+	runs := 0
+	keepInStep(ctx, time.Microsecond, time.Microsecond, "a copy", func(context.Context) error {
+		if runs == len(results) {
+			cancel()
+			return nil
+		}
+		runs++
+		return results[runs-1]
+	}, slog.New(log))
+	if got := log.all(); len(got) != 2 {
+		t.Errorf("log = %q, want one failure and one recovery", got)
+	}
+}
+
+// TestFiefPlacementIsAJobOfItsOwn checks that the job is one River takes, on a queue of
+// its own, that it fails while the core has no SpiceDB's key, and that with the policy
+// there is nothing to keep in step.
+func TestFiefPlacementIsAJobOfItsOwn(t *testing.T) {
+	t.Parallel()
+	var out bytes.Buffer
+	f := fiefAccess{log: quiet()}
+	az := gatedAuthorization(gateFor(t, &out))
+	job := fiefAccessJob(f, az)
+	noErr(t, "registering", job.Register(river.NewWorkers()))
+	if got := (placeFiefArgs{}).InsertOpts().Queue; got != job.Queue {
+		t.Errorf("the job is inserted on %q and worked on %q", got, job.Queue)
+	}
+	w := &fiefPlacer{access: f, az: az}
+	if err := w.Work(t.Context(), &river.Job[placeFiefArgs]{}); !errors.Is(err, errSpiceDBKeyPending) {
+		t.Errorf("Work without the key = %v, want errSpiceDBKeyPending", err)
+	}
+	f.run(t.Context(), authorization{}) // returns: a step would read a store that isn't there
+}
+
+// TestAReinstalledAgentInheritsNoFief checks that an agent whose plugin is uninstalled
+// loses its fief at once, that one installed later under its name doesn't get it, also
+// when nothing saw the first go or SpiceDB was down then, and that the owner's next
+// approval gives it to the new one. While the plugins aren't known nothing is changed.
+func TestAReinstalledAgentInheritsNoFief(t *testing.T) {
+	t.Parallel()
+	f := newPlacedFixture(t)
+	first := f.agents.records
+	f.proposeOnAccount(t)
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), "f1", terms(fiefs.ModeApproveEach)))
+	f.work(t)
+	leased := func(step string, want bool) {
+		t.Helper()
+		if got := slices.Contains(f.model.held, "fief:f1#agent@agent:agent-1"); got != want {
+			t.Errorf("%s: the agent has the fief = %v, want %v", step, got, want)
+		}
+	}
+	leased("approved", true)
+	uninstalled := f.access.onUninstall(t.Context(), f.az)
+	f.agents.unsynced = true
+	uninstalled("agent-1")
+	leased("the plugins unknown", true)
+	f.agents.unsynced, f.agents.records = false, nil
+	f.model.err = errDown
+	uninstalled("agent-1")
+	f.model.err = nil
+	leased("uninstalled while SpiceDB was down", true)
+	f.agents.records = []views.PluginRecord{{Instance: "agent-1", CreatedAt: f.at.Add(time.Minute)}}
+	noErr(t, "repairing", f.access.repair(t.Context(), f.az))
+	leased("another installed under its name", false)
+	f.agents.records = first
+	noErr(t, "repairing", f.access.repair(t.Context(), f.az))
+	leased("the first one still there", true)
+	f.agents.records = []views.PluginRecord{{Instance: "agent-1", CreatedAt: first[0].CreatedAt, Deleting: true}}
+	uninstalled("agent-1")
+	leased("being uninstalled", false)
+	f.agents.records = []views.PluginRecord{{Instance: "agent-1", CreatedAt: f.at.Add(time.Minute)}}
+	_, err := f.fiefs.VoidApprovals(t.Context(), []fiefs.ID{"f1"})
+	noErr(t, "removing the passkey", err)
+	f.at = f.at.Add(time.Hour)
+	noErr(t, "approving again", f.fiefs.Approve(t.Context(), "f1", terms(fiefs.ModeApproveEach)))
+	f.work(t)
+	leased("approved again", true)
+}

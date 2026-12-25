@@ -1602,3 +1602,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-efe3fa41acaa
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-everyaccount-targetaccounts
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:33:43.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10bf4ebd1fc3
