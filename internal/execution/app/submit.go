@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strconv"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -42,8 +43,12 @@ type Submission struct {
 // The rules that need no market data come first (execution.Policy.BeforeMarket): an
 // intent they deny is rejected by them alone, and the market-data provider isn't asked.
 //
+// An agent that keeps sending over its rate limit is stopped before it takes the fief's
+// lock, with ErrRateLimited, and leaves nothing (Attempts.Attempt). An intent sent again
+// under an ID that is taken still fails with ErrIntentExists then.
+//
 // An intent that can't be judged is an error and leaves nothing but the attempt, which
-// the rate limit counts from then on (Store.Attempt): one that is
+// the rate limit counts from then on, unless the rules can't be read: one that is
 // malformed or whose ID is taken, one of a fief that isn't active or is in
 // draft_only mode, or one whose rules, market data or fees can't be read, or whose
 // account wasn't reconciled lately, or while the audit log can take no entry, with
@@ -118,6 +123,8 @@ const maxDataAge = 10 * time.Second
 type rulebook struct {
 	at     time.Time
 	policy execution.Policy
+	// most is how many intents the agent may send in window.
+	most   int
 	window time.Duration
 	// expires is when the rule set expires.
 	expires time.Time
@@ -125,43 +132,58 @@ type rulebook struct {
 	// market is what the market data has, once it was asked for.
 	market Market
 	asked  bool
-	// intent and attempt are the ID an intent is sent under and the attempt that sends it,
-	// none for one about to be routed, whose rate limit isn't judged again.
-	intent  execution.IntentID
-	attempt AttemptID
+	// activity is what the agent sent before the intent, empty for one about to be routed,
+	// whose rate limit isn't judged again.
+	activity execution.Activity
 }
 
-// rulebook reads the fief's rules, or fails with ErrUnavailable, also while the fief's
-// reconciliation is stale or the audit log can take no entry. It asks for no market data
-// (askMarket).
+// rulebook reads the fief's rules (readRules), or fails with ErrUnavailable, also while the
+// gateway takes no intent of the fief (available). It asks for no market data (askMarket).
 func (l *BudgetLedger) rulebook(ctx context.Context, fief fiefs.ID, in ledger.Instrument) (*rulebook, error) {
-	at, err := l.now(ctx)
+	b, err := l.readRules(ctx, fief, in)
 	if err != nil {
 		return nil, err
 	}
-	if err = l.sources.Reconciled(ctx, fief); err != nil {
-		return nil, fmt.Errorf("%w: the reconciliation: %w", ErrUnavailable, err)
+	return b, l.available(ctx, fief)
+}
+
+// available fails with ErrUnavailable while the fief's reconciliation is stale or the
+// audit log can take no entry.
+func (l *BudgetLedger) available(ctx context.Context, fief fiefs.ID) error {
+	if err := l.sources.Reconciled(ctx, fief); err != nil {
+		return fmt.Errorf("%w: the reconciliation: %w", ErrUnavailable, err)
 	}
-	if err = l.sources.AuditLog(ctx); err != nil {
-		return nil, fmt.Errorf("%w: the audit log: %w", ErrUnavailable, err)
+	if err := l.sources.AuditLog(ctx); err != nil {
+		return fmt.Errorf("%w: the audit log: %w", ErrUnavailable, err)
+	}
+	return nil
+}
+
+// readRules reads the fief's rules, or fails with ErrUnavailable.
+func (l *BudgetLedger) readRules(ctx context.Context, fief fiefs.ID, in ledger.Instrument) (*rulebook, error) {
+	at, err := l.now(ctx)
+	if err != nil {
+		return nil, err
 	}
 	set, err := l.sources.Policy(ctx, fief)
 	if err != nil {
 		return nil, fmt.Errorf("%w: reading the rules: %w", ErrUnavailable, err)
 	}
-	policy, err := execution.NewFiefPolicy(set.Version, set.Params)
-	if err != nil {
+	b := &rulebook{at: at, in: in}
+	if b.policy, err = execution.NewFiefPolicy(set.Version, set.Params); err != nil {
 		return nil, fmt.Errorf("%w: reading the rules: %w", ErrUnavailable, err)
 	}
-	window, err := time.ParseDuration(set.Params[execution.RuleRateLimit][execution.ParamWindow])
-	if err != nil {
+	rate := set.Params[execution.RuleRateLimit]
+	if b.window, err = time.ParseDuration(rate[execution.ParamWindow]); err != nil {
 		return nil, fmt.Errorf("%w: reading the rate limit: %w", ErrUnavailable, err)
 	}
-	expires, err := time.Parse(time.RFC3339, set.Params[execution.RuleScopeExpiry][execution.ParamExpires])
-	if err != nil {
+	if b.most, err = strconv.Atoi(rate[execution.ParamMaxIntents]); err != nil {
+		return nil, fmt.Errorf("%w: reading the rate limit: %w", ErrUnavailable, err)
+	}
+	if b.expires, err = time.Parse(time.RFC3339, set.Params[execution.RuleScopeExpiry][execution.ParamExpires]); err != nil {
 		return nil, fmt.Errorf("%w: reading the scope's expiry: %w", ErrUnavailable, err)
 	}
-	return &rulebook{at: at, policy: policy, window: window, expires: expires, in: in}, nil
+	return b, nil
 }
 
 // askMarket reads the instrument's market data into b, or fails with ErrUnavailable.
@@ -211,21 +233,9 @@ func (l *BudgetLedger) stillHolds(ctx context.Context, b *rulebook, fief fiefs.I
 }
 
 // state returns what the rules read of the fief rec at the time at.
-func (l *BudgetLedger) state(ctx context.Context, b *rulebook, rec *fiefsapp.Record, at time.Time) (*execution.RuleState, error) {
-	sent, err := l.store.SubmittedSince(ctx, rec.Fief.ID, at.Add(-b.window), b.attempt)
-	if err != nil {
-		return nil, fmt.Errorf("%w: %w", errStore, err)
-	}
-	activity := &execution.Activity{}
-	for _, was := range sent {
-		if was.Intent == b.intent {
-			activity.Repeats = append(activity.Repeats, was.At)
-			continue
-		}
-		activity.Submitted = append(activity.Submitted, was)
-	}
+func (b *rulebook) state(rec *fiefsapp.Record, at time.Time) *execution.RuleState {
 	s := &execution.RuleState{
-		Fief: &rec.Fief, Now: at, Activity: activity,
+		Fief: &rec.Fief, Now: at, Activity: &b.activity,
 		Quotes: map[ledger.Instrument]fiefs.Quote{}, Turnovers: map[ledger.Instrument]execution.Turnover{},
 	}
 	if b.market.Quote != nil {
@@ -234,7 +244,20 @@ func (l *BudgetLedger) state(ctx context.Context, b *rulebook, rec *fiefsapp.Rec
 	if b.market.Turnover != nil {
 		s.Turnovers[b.in] = *b.market.Turnover
 	}
-	return s, nil
+	return s
+}
+
+// activityOf returns what the agent sent before the intent id, sent as before.
+func activityOf(id execution.IntentID, before []execution.Submission) execution.Activity {
+	var out execution.Activity
+	for _, was := range before {
+		if was.Intent == id {
+			out.Repeats = append(out.Repeats, was.At)
+			continue
+		}
+		out.Submitted = append(out.Submitted, was)
+	}
+	return out
 }
 
 // judge is what an intent submitted is judged with.
@@ -267,25 +290,41 @@ func (l *BudgetLedger) judge(ctx context.Context, s *Submission) (*judge, error)
 	if late := s.expired(at); late != nil {
 		return nil, late
 	}
-	attempt, err := l.store.Attempt(ctx, i.Fief, i.ID, at)
+	b, err := l.readRules(ctx, i.Fief, i.Instrument)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %w", ErrUnavailable, err)
-	}
-	if j.rulebook, err = l.rulebook(ctx, i.Fief, i.Instrument); err != nil {
 		return nil, err
 	}
-	j.intent, j.attempt = i.ID, attempt
+	if b.activity, err = l.attempt(ctx, &i, b, at); err != nil {
+		return nil, err
+	}
+	if bad := l.available(ctx, i.Fief); bad != nil {
+		return nil, bad
+	}
+	j.rulebook = b
 	return j, l.consult(ctx, j, &i, &rec)
+}
+
+// attempt records that the agent sends i at the time at, under the rules of b, and returns
+// what it sent before. It fails with ErrRateLimited for one too many (Attempts), or with
+// ErrIntentExists when that one was taken before: its agent asks once more what came of it.
+func (l *BudgetLedger) attempt(ctx context.Context, i *execution.Intent, b *rulebook, at time.Time) (execution.Activity, error) {
+	before, err := l.store.Attempt(ctx, &Attempt{Fief: i.Fief, Intent: i.ID, At: at, Most: b.most, Window: b.window})
+	switch {
+	case errors.Is(err, ErrRateLimited):
+		if _, unknown := l.store.Fief(ctx, i.ID); unknown == nil {
+			return execution.Activity{}, ErrIntentExists
+		}
+		return execution.Activity{}, ErrRateLimited
+	case err != nil:
+		return execution.Activity{}, fmt.Errorf("%w: %w", ErrUnavailable, err)
+	}
+	return activityOf(i.ID, before), nil
 }
 
 // consult asks for the market data and the fees that the intent i is judged with, unless
 // the rules that need neither deny it already.
 func (l *BudgetLedger) consult(ctx context.Context, j *judge, i *execution.Intent, rec *fiefsapp.Record) error {
-	state, err := l.state(ctx, j.rulebook, rec, j.at)
-	if err != nil {
-		return err
-	}
-	d, err := j.beforeMarket(i, state)
+	d, err := j.beforeMarket(i, j.state(rec, j.at))
 	if err != nil || d.Outcome == execution.OutcomeDeny {
 		return err
 	}
@@ -335,14 +374,15 @@ type ruling struct {
 
 // tryReserve judges the intent on the fief as it is, without holding it, and
 // reserves it if it is allowed and the fief hasn't changed by then. Otherwise
-// it returns nil: nothing is stored and the lock decides.
+// it returns nil: nothing is stored and the lock decides. An intent its fief takes none of
+// (judge) is refused here, since that stores nothing and needs no lock.
 func (l *BudgetLedger) tryReserve(ctx context.Context, j *judge) (*ruling, error) {
 	rec, err := l.fiefs.Read(ctx, j.submission.Request.Fief)
 	if err != nil {
 		return nil, fmt.Errorf("reading the fief: %w", err)
 	}
 	r, err := l.rule(ctx, j, &rec)
-	if errors.Is(err, errStore) {
+	if err != nil && (j.rulebook == nil || errors.Is(err, errStore)) {
 		return nil, err
 	}
 	if err != nil || r.intent.State == execution.StateRejected {
@@ -366,8 +406,7 @@ func (l *BudgetLedger) submitLocked(ctx context.Context, j *judge) (*ruling, err
 		return nil, err
 	}
 	if r.intent.State == execution.StateRejected {
-		// A new version of the fief, though nothing of it changed: the rate limit
-		// counts rejected intents too, so one judged meanwhile is judged again.
+		// A new version of the fief, though nothing of it changed.
 		if err = l.fiefs.Save(ctx, &fiefsapp.Change{Was: &rec, Next: r.fief, Lots: rec.Lots, At: r.at}); err != nil {
 			return nil, fmt.Errorf("storing the fief: %w", err)
 		}
@@ -429,11 +468,7 @@ func (l *BudgetLedger) rule(ctx context.Context, j *judge, rec *fiefsapp.Record)
 		}
 		return ruling{}, fmt.Errorf("%w: the fief changed meanwhile", ErrUnavailable)
 	}
-	state, err := l.state(ctx, j.rulebook, rec, at)
-	if err != nil {
-		return ruling{}, err
-	}
-	r, err := j.rule(state)
+	r, err := j.rule(j.state(rec, at))
 	r.at = at
 	return r, err
 }

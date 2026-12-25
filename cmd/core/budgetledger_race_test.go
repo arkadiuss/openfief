@@ -128,15 +128,15 @@ func TestRateLimitHoldsAcrossConcurrentIntents(t *testing.T) {
 		subs[i] = f.submission(t, "fief-1", fmt.Sprintf("buy-%d", i), execution.SideBuy, 1)
 	}
 	got, errs := f.submitAll(t, subs)
-	noErr(t, "submitting", errors.Join(errs...))
-	accepted := 0
+	states := map[execution.State]int{}
 	for i := range got {
-		if got[i].State == execution.StateReserved {
-			accepted++
+		if errs[i] != nil && !errors.Is(errs[i], executionapp.ErrRateLimited) {
+			t.Errorf("submitting: %v", errs[i])
 		}
+		states[got[i].State]++
 	}
-	if accepted != 4 {
-		t.Errorf("%d intents were accepted at a limit of 4", accepted)
+	if states[execution.StateReserved] != 4 || states[execution.StateRejected] < 1 || states[execution.StateRejected] > executionapp.OverTries {
+		t.Errorf("the intents are %v at a limit of 4, want 4 reserved and 1 to %d rejected", states, executionapp.OverTries)
 	}
 }
 

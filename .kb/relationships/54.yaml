@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee58094e6741
+  - type: covered_by
+    from: SYM-m1-execution-app-ports-attempt
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:35:38.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d9ba7374129
+  - type: implements
+    from: SYM-m1-execution-app-ports-attempt
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T03:35:38.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6d9922b79e2

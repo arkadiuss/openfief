@@ -29,6 +29,7 @@ func TestAgentIsToldCodesAlone(t *testing.T) {
 		"a kill":        {fiefsapp.ErrKilled, app.AgentKilled},
 		"drafts only":   {fiefs.ErrDraftOnly, app.AgentDraftOnly},
 		"not active":    {fiefs.ErrNotActive, app.AgentNotActive},
+		"too many":      {app.ErrRateLimited, app.AgentRateLimited},
 		"no data":       {app.ErrUnavailable, app.AgentUnavailable},
 		"anything else": {errDown, app.AgentFailed},
 	} {

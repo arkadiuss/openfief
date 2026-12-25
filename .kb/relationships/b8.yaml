@@ -1399,27 +1399,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc6af6f6debb
-  - type: implements
-    from: SYM-m1-execution-postgres-store-store-submittedsince
-    to: REQ-fiefs-reservation-atomic
-    created_at: 2026-12-23T11:22:43.100Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e463e17f7ad7
-  - type: covered_by
-    from: SYM-m1-execution-postgres-store-store-submittedsince
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:22:43.137Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7171fd4b5bc5
-  - type: covered_by
-    from: SYM-m1-execution-postgres-store-store-submittedsince
-    to: TEST-core-budget-ledger-races
-    created_at: 2026-12-23T11:22:43.175Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6457cdfca807
   - type: depends_on
     from: REQ-fiefs-unfilled-keeps-whole-fee
     to: REQ-decision-d249-5-cancel-releases-only-the-confirmed-unfilled

@@ -56,6 +56,9 @@ var (
 	// because the ledger wasn't compared with the broker lately (D-248). Nothing
 	// is stored, and it may be sent again.
 	ErrUnavailable = errors.New("the intent can't be checked now")
+	// ErrRateLimited reports an intent that wasn't taken because its agent sent as many as
+	// its rules allow, and an earlier one was rejected for that already (Attempts).
+	ErrRateLimited = errors.New("the agent sent as many intents as its rules allow")
 	// ErrExpired reports an intent past its own expiry, which is neither approved nor
 	// routed any more. It holds its reservation until BudgetLedger.Expire.
 	ErrExpired = errors.New("the intent has expired")
@@ -140,19 +143,32 @@ type UnbookedFill struct {
 	Fill  execution.Fill
 }
 
-// AttemptID numbers the times agents sent an intent.
-type AttemptID int64
+// Attempt is one time an agent sends an intent to a fief whose rules let it send Most in
+// Window.
+type Attempt struct {
+	Fief   fiefs.ID
+	Intent execution.IntentID
+	At     time.Time
+	Most   int
+	Window time.Duration
+}
 
-// Attempts keeps every time an agent sent an intent, which the rate limit counts.
+// OverTries is how many attempts over the limit one window holds at the most. One is
+// enough for the owner to be told. The others are those sent before it was rejected.
+const OverTries = 10
+
+// Attempts keeps the times agents sent an intent, which the rate limit counts.
 type Attempts interface {
-	// Attempt records that the fief's agent sends an intent under the ID id, which stays
-	// whatever comes of it, and returns its number. A fief's attempts are numbered in the
-	// order they are committed, so one sees every one before it.
-	Attempt(ctx context.Context, fief fiefs.ID, id execution.IntentID, at time.Time) (AttemptID, error)
-	// SubmittedSince returns every time the fief's agent sent an intent since from, whatever
-	// became of it: the attempts before the one numbered before, and the intents from
-	// before attempts were recorded. An ID sent more than once is in it as often.
-	SubmittedSince(ctx context.Context, fief fiefs.ID, from time.Time, before AttemptID) ([]execution.Submission, error)
+	// Attempt records a, which stays whatever comes of it for as long as a rate limit
+	// counts it, and returns the times the agent sent an intent in the window before a, the
+	// latest ones and at most Most+1. An ID sent more than once is in it as often. A fief's
+	// attempts are recorded one after another, so each sees every one before it.
+	//
+	// It fails with ErrRateLimited, and records nothing, once the window has Most of them
+	// and either an intent rejected for that or OverTries attempts over the limit. So the
+	// window's first intent over the limit is one like any other, with its decision and its
+	// event, and a flood behind it costs no row and not the fief's lock.
+	Attempt(ctx context.Context, a *Attempt) ([]execution.Submission, error)
 }
 
 // Store keeps the intents, their policy decisions, orders and fills. Its

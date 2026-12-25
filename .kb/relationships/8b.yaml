@@ -1469,3 +1469,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb2d4ef60e1a
+  - type: covered_by
+    from: SYM-m1-cmd-core-intentrefusals-intentrefusals-submit
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:37:07.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f69555599d93
+  - type: implements
+    from: SYM-m1-cmd-core-intentrefusals-intentrefusals-submit
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T03:37:07.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b20edaa21bf0
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-refusedbycode
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:38:54.016Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fff0ad39716

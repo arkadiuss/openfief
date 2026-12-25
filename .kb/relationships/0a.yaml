@@ -1749,3 +1749,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0336694c90ac
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-ledgerfixture-wantrows
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:37:22.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-624705b7c8f5

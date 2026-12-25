@@ -121,7 +121,7 @@ func (l *BudgetLedger) stateToRoute(ctx context.Context, book *rulebook, s *step
 	if err := l.stillHolds(ctx, book, s.was.Fief.ID, at); err != nil {
 		return nil, err
 	}
-	return l.state(ctx, book, s.was, at)
+	return book.state(s.was, at), nil
 }
 
 // approved does what came of the second check of p's intent.
