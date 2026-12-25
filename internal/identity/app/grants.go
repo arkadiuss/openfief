@@ -24,7 +24,8 @@ var (
 	// synced. It refuses a new grant, and never revokes one.
 	ErrDirectoryUnknown = errors.New("can't tell whether it exists yet")
 	// ErrTokenRevoked reports a token that was issued and then revoked
-	// because its household grant could not reach the authorization model:
+	// because its grants could not reach the authorization model, or named
+	// something that was deleted, or it was revoked, meanwhile:
 	// no secret is returned for it, and the token views nothing.
 	ErrTokenRevoked = errors.New("issued and revoked again: its grant could not reach the authorization model")
 )
@@ -177,10 +178,8 @@ func (g *Grants) Create(ctx context.Context, actor identity.Actor, holder identi
 			return identity.Grant{}, err
 		}
 	}
-	if projectErr := g.project(ctx, []identity.Grant{grant}); projectErr != nil {
-		return grant, projectErr
-	}
-	return grant, nil
+	ended, err := g.pass(ctx, []identity.Grant{grant})
+	return grant, errors.Join(goneMeanwhile(ended), err)
 }
 
 // Revoke ends the grant of target to holder on behalf of actor: the
@@ -211,7 +210,7 @@ func (g *Grants) Revoke(ctx context.Context, actor identity.Actor, holder identi
 	if len(ended) == 0 {
 		return fmt.Errorf("%w: no such grant", ErrNotFound)
 	}
-	return g.unproject(ctx, ended)
+	return g.settle(ctx, ended)
 }
 
 // RevokeHolder ends every grant in force of holder, each with its own audit
@@ -273,13 +272,7 @@ func (g *Grants) RevokeToken(ctx context.Context, actor identity.Actor, id ident
 	if err != nil {
 		return err
 	}
-	if len(ended) == 0 || g.proj == nil {
-		return nil
-	}
-	if unprojectErr := g.proj.UnprojectGrants(ctx, ended); unprojectErr != nil {
-		return fmt.Errorf("%w: %w", ErrGrantNotProjected, unprojectErr)
-	}
-	return nil
+	return g.settle(ctx, ended)
 }
 
 // NewToken is what the owner chooses when creating a script token (D-210):
@@ -335,8 +328,8 @@ func (g *Grants) IssueTokenWith(ctx context.Context, actor identity.Actor, spec 
 	if len(grants) == 0 {
 		return tok, secret, nil
 	}
-	projectErr := g.project(ctx, grants)
-	if projectErr == nil {
+	ended, projectErr := g.pass(ctx, grants)
+	if projectErr = errors.Join(goneMeanwhile(ended), projectErr); projectErr == nil {
 		return tok, secret, nil
 	}
 	rctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), revokeTimeout)
@@ -439,10 +432,8 @@ func (g *Grants) Cutover(ctx context.Context, actor identity.Actor) (int, error)
 	if err != nil {
 		return 0, fmt.Errorf("cutover: %w", err)
 	}
-	if projectErr := g.project(ctx, made); projectErr != nil {
-		return len(made), projectErr
-	}
-	return len(made), nil
+	ended, err := g.pass(ctx, made)
+	return len(made) - ended, err
 }
 
 // Sweep ends, on behalf of actor, the grants in force that outlived the
@@ -498,7 +489,9 @@ func (g *Grants) goneSides(ctx context.Context, grants []identity.Grant) ([]iden
 }
 
 // revoke ends the grants in force that m selects: first in the authorization
-// model, then, in one transaction, in the table with an audit entry each.
+// model, then, in one transaction, in the table with an audit entry each, and
+// then in the model again, since a Create may have written one in between. It
+// returns how many it ended, also when that last step fails.
 func (g *Grants) revoke(ctx context.Context, actor identity.Actor, m identity.GrantMatch) (int, error) {
 	inForce, err := g.store.Grants(ctx, m, true)
 	if err != nil {
@@ -519,7 +512,7 @@ func (g *Grants) revoke(ctx context.Context, actor identity.Actor, m identity.Gr
 	if err != nil {
 		return 0, fmt.Errorf("revoking: %w", err)
 	}
-	return len(ended), nil
+	return len(ended), g.settle(ctx, ended)
 }
 
 // revokeStored ends the grants in force that m selects, with an audit entry
@@ -607,6 +600,127 @@ func (g *Grants) record(ctx context.Context, actor identity.Actor, action identi
 		return fmt.Errorf("appending an audit entry: %w", appendErr)
 	}
 	return nil
+}
+
+// pass passes grants that were just stored on to the authorization model. First it checks
+// again that the holder and the target of each exist, and ends, as the core, one whose
+// don't. What deletes a holder or a target ends the grants it finds after that, so of a
+// grant made meanwhile one of the two sees the other, and a name another gets later never
+// comes with a grant. It returns how many ended so.
+func (g *Grants) pass(ctx context.Context, grants []identity.Grant) (int, error) {
+	core := identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID}
+	var failed error
+	ended := 0
+	for i := range grants {
+		missing := g.require(ctx, grants[i].Holder, grants[i].Target)
+		if missing == nil {
+			continue
+		}
+		if !errors.Is(missing, ErrNotFound) {
+			failed = errors.Join(failed, missing)
+			continue
+		}
+		n, endErr := g.revoke(ctx, core, identity.GrantMatch{Holder: grants[i].Holder, Target: grants[i].Target})
+		ended += n
+		failed = errors.Join(failed, endErr)
+	}
+	return ended, errors.Join(failed, g.settle(ctx, grants))
+}
+
+// goneMeanwhile returns an error wrapping ErrNotFound when grants ended because their
+// holder or target was gone once they were stored.
+func goneMeanwhile(ended int) error {
+	if ended == 0 {
+		return nil
+	}
+	return fmt.Errorf("%w: the holder or the target was deleted meanwhile", ErrNotFound)
+}
+
+// settleRounds is how often settle reads the grants again before it gives up,
+// which only a grant that is given and ended over and over meanwhile takes.
+const settleRounds = 5
+
+// settle makes the authorization model, if there is one, agree with the table
+// about the holder and target of each of grants, whether or not it is in
+// force by now: it writes the relationship of those in force and removes the
+// others', then reads the table again, until it finds what it wrote.
+//
+// Every change of the table ends with it, in whichever process, so changes at
+// once leave no relationship behind whatever order their calls to the model
+// land in: the last write there is followed by a read that agrees with it,
+// and a change stored after that read still has its own write to come. No
+// lock is held, which one process couldn't hold for another. It goes on when
+// the caller has gone, for revokeTimeout at most.
+func (g *Grants) settle(ctx context.Context, grants []identity.Grant) error {
+	if g.proj == nil || len(grants) == 0 {
+		return nil
+	}
+	grants = oncePerSide(grants)
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), revokeTimeout)
+	defer cancel()
+	inForce, err := g.areInForce(ctx, grants)
+	for range settleRounds {
+		if err != nil {
+			return err
+		}
+		if writeErr := g.write(ctx, grants, inForce); writeErr != nil {
+			return writeErr
+		}
+		written := inForce
+		if inForce, err = g.areInForce(ctx, grants); err == nil && slices.Equal(inForce, written) {
+			return nil
+		}
+	}
+	if err != nil {
+		return err
+	}
+	return fmt.Errorf("%w: it kept changing meanwhile", ErrGrantNotProjected)
+}
+
+// oncePerSide returns the first of grants for each holder and target, in their order: a
+// grant that ended and was given again is in the history more than once, but SpiceDB holds
+// one relationship for it and refuses a call that names one twice.
+func oncePerSide(grants []identity.Grant) []identity.Grant {
+	seen := make(map[identity.GrantMatch]bool, len(grants))
+	out := make([]identity.Grant, 0, len(grants))
+	for i := range grants {
+		if m := (identity.GrantMatch{Holder: grants[i].Holder, Target: grants[i].Target}); !seen[m] {
+			seen[m] = true
+			out = append(out, grants[i])
+		}
+	}
+	return out
+}
+
+// areInForce reports for each of grants whether its holder holds its target now,
+// by that grant or another.
+func (g *Grants) areInForce(ctx context.Context, grants []identity.Grant) ([]bool, error) {
+	out := make([]bool, len(grants))
+	for i := range grants {
+		found, err := g.store.Grants(ctx, identity.GrantMatch{Holder: grants[i].Holder, Target: grants[i].Target}, true)
+		if err != nil {
+			return nil, fmt.Errorf("%w: reading the grants again: %w", ErrGrantNotProjected, err)
+		}
+		out[i] = len(found) > 0
+	}
+	return out, nil
+}
+
+// write writes those of grants that are in force to the authorization model and
+// removes the others.
+func (g *Grants) write(ctx context.Context, grants []identity.Grant, inForce []bool) error {
+	var held, ended []identity.Grant
+	for i := range grants {
+		if inForce[i] {
+			held = append(held, grants[i])
+		} else {
+			ended = append(ended, grants[i])
+		}
+	}
+	if err := g.unproject(ctx, ended); err != nil {
+		return fmt.Errorf("%w: %w", ErrGrantNotProjected, err)
+	}
+	return g.project(ctx, held)
 }
 
 // project writes grants to the authorization model, if there is one.

@@ -1134,6 +1134,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5facaa5be8ba
   - type: covered_by
+    from: SYM-rights-cmd-core-agents-gatedauthorizer-agentmayact
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:03:24.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f4b8d16ca10
+  - type: implements
+    from: SYM-rights-cmd-core-agents-gatedauthorizer-agentmayact
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:03:25.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-644ba5aaa021
+  - type: covered_by
     from: SYM-approval-fiefs-app-asking-gainsof
     to: TEST-core-fief-approvals
     created_at: 2026-12-24T17:06:33.347Z

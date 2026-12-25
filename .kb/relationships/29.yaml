@@ -1476,6 +1476,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c727bd122c97
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-fiefs-test-testpolicyknowsnoagent
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:56:58.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3fbd4b50853
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-fieftuples
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:58:20.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1012304b40c4
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-fieftuples
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:58:20.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fc413fe9496
   - type: covered_by
     from: SYM-gateway-execution-account-sent-maybefilled
     to: TEST-execution-compare-account

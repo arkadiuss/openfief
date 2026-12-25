@@ -115,8 +115,8 @@ func TestPluginsPageNeedsASession(t *testing.T) {
 	h := newHarness(t)
 	rec := h.serve(t, request(http.MethodGet, "/plugins", ""))
 	wantStatus(t, rec, http.StatusSeeOther)
-	if got := rec.Header().Get("Location"); got != "/login" {
-		t.Errorf("Location = %q, want /login", got)
+	if got := rec.Header().Get("Location"); got != "/login?next=%2Fplugins" {
+		t.Errorf("Location = %q, want /login, leading back", got)
 	}
 	if got := seen(h.read, func() []string { return h.read.bearers }); len(got) != 0 {
 		t.Errorf("read API called without a session: %q", got)

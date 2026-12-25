@@ -1532,3 +1532,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d75ffc09325f
+  - type: covered_by
+    from: SYM-rights-internal-views-ui-afterlogin-server-openagain
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:09:21.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cac44ab438c
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-server-openagain
+    to: REQ-ui-return-after-login
+    created_at: 2026-12-24T16:09:21.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f53066793ae7
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-server-openagain
+    to: REQ-ui-link-from-another-site
+    created_at: 2026-12-24T16:09:21.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-879886088463

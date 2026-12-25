@@ -1379,6 +1379,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ef2e1011e0ca
   - type: covered_by
+    from: SYM-rights-cmd-core-agents-gatedauthorizer-agentsenforced
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:03:14.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b35bdd3720c7
+  - type: implements
+    from: SYM-rights-cmd-core-agents-gatedauthorizer-agentsenforced
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:03:14.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46cf055c261f
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-grants
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:15:53.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d4c7e84789b
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-grants
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:15:53.100Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2301dab22a2b
+  - type: covered_by
     from: SYM-gateway-execution-account-books-compareunits
     to: TEST-execution-compare-account
     created_at: 2026-12-24T12:58:34.126Z

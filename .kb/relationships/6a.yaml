@@ -1155,6 +1155,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-378457481fce
   - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-test-testfiefrightsfailclosed
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:59:10.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0376673831a
+  - type: covered_by
+    from: SYM-rights-cmd-core-agents-agentgate-mayrun
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:01:46.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e12aae9ea42
+  - type: implements
+    from: SYM-rights-cmd-core-agents-agentgate-mayrun
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:01:46.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c9db89275af
+  - type: executable_for
     from: SYM-approval-thesis-hash-test-testhashofadraftstays
     to: TEST-thesis-hash
     created_at: 2026-12-24T14:43:11.073Z

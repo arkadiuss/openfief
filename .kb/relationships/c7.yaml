@@ -1280,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdba2b1fd34a
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fake-test-twice
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:46:43.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb1a2b51a7f5

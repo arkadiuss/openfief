@@ -1574,6 +1574,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e29ba413213
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-thesystem
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:56.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48b327e602da
   - type: specified_by
     from: REQ-decision-d281-6-direct-trade-leaving-all-whole-suspends-none
     to: SCEN-execution-direct-trades

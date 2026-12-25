@@ -1785,6 +1785,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b21be83fbf63
   - type: executable_for
+    from: SYM-rights-internal-identity-postgres-thesisgrants-test-testathesisgrantofnothingisrefused
+    to: TEST-identity-thesis-grants-postgres
+    created_at: 2026-12-24T19:10:29.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10635cbfcbc1
+  - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-mapping-test-checkmapping
     to: TEST-core-fief-approvals-mapping
     created_at: 2026-12-24T14:52:12.386Z

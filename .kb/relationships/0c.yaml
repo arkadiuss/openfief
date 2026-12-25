@@ -1267,6 +1267,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a2b46d8f83f2
   - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore-revokethesisgrants
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:31.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-453e27dcf2a5
+  - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-rig
     to: TEST-execution-simulated-broker-contract
     created_at: 2026-12-24T16:57:57.995Z

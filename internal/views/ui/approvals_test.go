@@ -331,8 +331,8 @@ func TestApprovalsAreTheOwnersAlone(t *testing.T) {
 		t.Errorf("the core was asked %v", got)
 	}
 	rec := h.serve(t, request(http.MethodGet, "/inbox/approvals/"+waitingID, ""))
-	if to := rec.Header().Get("Location"); to != "/login" {
-		t.Errorf("without a session the page leads to %q, want /login", to)
+	if to := locationOf(rec); to != "/login?next=%2Finbox%2Fapprovals%2F"+waitingID {
+		t.Errorf("without a session the page leads to %q, want the login page, which leads back", to)
 	}
 }
 
