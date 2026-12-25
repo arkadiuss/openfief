@@ -43,7 +43,7 @@ func TestOrderSaysAllThatIsSigned(t *testing.T) {
 			{"The fief", "fief-1"},
 			{"Agent", "agent-1"},
 			{"Sleeve", "sleeve-1"},
-			{"Thesis", "thesis-1, version 2"},
+			{"Thesis", "thesis-1, written under version 2"},
 			{"Account", "account-1"},
 			{"The agent's name for it", `"buy-1"`},
 		}) {

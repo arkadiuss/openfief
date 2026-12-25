@@ -23,7 +23,7 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 	if err := errors.Join(causeErr, toErr, standingErr, rulesErr); err != nil {
 		return ApprovalWords{}, err
 	}
-	facts := append(fiefFacts(r.Agent, r.Sleeve, &r.Thesis, r.Account),
+	facts := append(fiefFacts(r.Agent, r.Sleeve, thesisReadLabel, &r.Thesis, r.Account),
 		ApprovalFact{"Suspended because", cause},
 		ApprovalFact{"Which suspension", suspensionWords(&r.Suspension)},
 	)

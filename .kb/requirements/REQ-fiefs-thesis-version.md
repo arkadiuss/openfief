@@ -7,7 +7,7 @@ tags:
   - approvals
   - thesis
 semantic_text: A fief's approval must name the number of its thesis's version and the hash of that version's text, and the fief must keep both until it is proposed again.
-rationale: The owner signs what the agent will act on. A fief that followed a newer version by itself would act on a text the owner didn't approve for it.
+rationale: The approval names what the owner read. The fief itself follows its thesis as it is now (D-301), so the version limits nothing the agent does.
 origin:
   kind: agent
   ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
@@ -34,12 +34,12 @@ A fief's approval must name the number of its thesis's version and the hash of t
 
 ## Context
 
-The owner signs what the agent will act on. A fief that followed a newer version by itself would act on a text the owner didn't approve for it.
+The approval names what the owner read. The fief itself follows its thesis as it is now (D-301), so the version limits nothing the agent does.
 
 ## Source
 
 > the new-fief approval covers the thesis's ID, its version number and the hash of its text, beside the fief's terms
 >
-> The fief stores the version it was approved with. It never follows a newer version by itself
+> the approval of a new fief shows the thesis and names the version the owner read, but no longer pins the fief to it
 
 Coordinator session's brief for the first kinds of approval, 2026-12-24.

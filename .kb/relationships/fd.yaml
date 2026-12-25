@@ -1728,3 +1728,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-173039c76c23
+  - type: specified_by
+    from: REQ-views-fief-thesis-now
+    to: SCEN-views-fief-thesis-now
+    created_at: 2026-12-25T15:40:22.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2a8645ce92d

@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07d7d9b28506
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-followedtheses
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-25T15:41:46.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-002caa2fe359
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-followedtheses
+    to: REQ-fiefs-event-names-thesis
+    created_at: 2026-12-25T15:41:46.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e012c1a603e2

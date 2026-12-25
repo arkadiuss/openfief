@@ -110,6 +110,12 @@ func TestSaveEditAndGetKeepEveryVersion(t *testing.T) {
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("Get (-want +got):\n%s", diff)
 	}
+	if latest, err := store.LatestVersion(ctx, id); err != nil || latest != 2 {
+		t.Errorf("LatestVersion = %d, %v, want 2", latest, err)
+	}
+	if latest, err := store.LatestVersion(ctx, "00000000000000b2"); !errors.Is(err, thesis.ErrNotFound) {
+		t.Errorf("LatestVersion of no thesis = %d, %v, want ErrNotFound", latest, err)
+	}
 }
 
 func TestStaleAndMissingSavesStoreNothing(t *testing.T) {

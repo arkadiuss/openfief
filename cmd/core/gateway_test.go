@@ -266,7 +266,7 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	fresh, err := executionapp.NewFreshness(accounts, store, f.params, now)
 	noErr(t, "the check of the comparisons", err)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
-	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, f.outbox), f.outbox)
+	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, followedTheses{f.sources}, f.outbox), f.outbox)
 	g, err := executionapp.NewGateway(&executionapp.GatewayDeps{
 		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: accounts, Books: f.sources, Signers: f.sources,
 		Outbox: f.outbox, Now: now,

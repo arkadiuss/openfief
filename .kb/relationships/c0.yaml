@@ -1427,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-88c69f287cdc
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalthesisnow-server-thesissince
+    to: TEST-ui-order-thesis-since
+    created_at: 2026-12-25T15:37:33.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba40586b73d7
+  - type: implements
+    from: SYM-approval-views-ui-approvalthesisnow-server-thesissince
+    to: REQ-ui-order-thesis-since
+    created_at: 2026-12-25T15:37:34.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c613d4daa656

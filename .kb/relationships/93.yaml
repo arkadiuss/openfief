@@ -1840,13 +1840,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cbd3aeb05198
-  - type: executable_for
-    from: SYM-m1-cmd-core-fiefpages-test-testafiefshowsonlythethesisitsownerapproved
-    to: TEST-core-fief-pages
-    created_at: 2026-12-25T02:04:13.058Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-db56c4f2640a
   - type: covered_by
     from: SYM-rights-internal-identity-app-fiefs-grantpolicy-agentsenforced
     to: TEST-identity-fief-rights

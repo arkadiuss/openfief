@@ -8,4 +8,4 @@ origin:
 id: SCEN-fiefs-event-names-thesis
 type: scenario
 ---
-Given a proposed fief, when the owner approves it with version 1 of its thesis, then the event of the approval names that thesis and version 1.
+Given a fief approved with version 1 of its thesis, which is at version 3 now, when the owner changes the lease, then the event names that thesis and version 3.

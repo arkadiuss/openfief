@@ -131,6 +131,9 @@ type ApprovalWords struct {
 	// WorthOf is the fief whose worth as it is now the page shows while the request is
 	// open, empty for none (D-246).
 	WorthOf string
+	// written is the version of the thesis that an order was written under, if it is one: the
+	// page says while the request is open whether the text changed since.
+	written *writtenUnder
 	// Instruments are those that an agent may trade once it is approved, if any: the page
 	// says of each whether there is a price of it now (D-244).
 	Instruments []approvals.Listed

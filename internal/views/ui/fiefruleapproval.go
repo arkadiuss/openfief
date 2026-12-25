@@ -23,7 +23,7 @@ func ruleChangeWords(subject string, c *approvals.RuleChange) (ApprovalWords, er
 	}
 	return ApprovalWords{
 		Asks: "Loosen the rules of a fief", About: c.Fief,
-		Facts:       append(append(fiefFacts(c.Agent, c.Sleeve, &c.Thesis, c.Account), ApprovalFact{modeLabel, mode}), rules...),
+		Facts:       append(append(fiefFacts(c.Agent, c.Sleeve, thesisReadLabel, &c.Thesis, c.Account), ApprovalFact{modeLabel, mode}), rules...),
 		Instruments: listed,
 		Does: "The new rules hold at once for every order that is checked from then on, one that already waits included. " +
 			"If the fief's rules or its mode are others by then, nothing changes.",

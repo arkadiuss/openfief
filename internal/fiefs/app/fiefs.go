@@ -24,14 +24,16 @@ type Fiefs struct {
 	valuer   Valuer
 	kept     KeptFills
 	signers  Signers
+	theses   Theses
 	outbox   Outbox
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
 // cash told by cash, their accounts by accounts, what a fief is worth by valuer, the fills its books lack by kept,
-// whether the passkey behind an approval still works by signers, and the events put in outbox.
-func New(store Store, cash SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, signers Signers, outbox Outbox) *Fiefs {
-	return &Fiefs{store: store, cash: cash, accounts: accounts, valuer: valuer, kept: kept, signers: signers, outbox: outbox}
+// whether the passkey behind an approval still works by signers, the version of a thesis that the events name by theses, and the events
+// put in outbox.
+func New(store Store, cash SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, signers Signers, theses Theses, outbox Outbox) *Fiefs {
+	return &Fiefs{store: store, cash: cash, accounts: accounts, valuer: valuer, kept: kept, signers: signers, theses: theses, outbox: outbox}
 }
 
 // Proposal is a new fief as the owner or an agent proposes it: a lease of a
@@ -558,21 +560,19 @@ func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, c
 	if err = s.store.Save(ctx, &Change{Was: &r, Next: next, Lots: r.Lots, Decision: d, Value: value, At: at}); err != nil {
 		return fmt.Errorf("storing the fief: %w", err)
 	}
-	e.Fief, e.At, e.Thesis, e.ThesisVersion = id, at, r.Thesis, approvedVersion(&r, d)
+	e.Fief, e.At, e.Thesis = id, at, r.Thesis
 	return s.publish(ctx, e)
 }
 
-// approvedVersion returns the number of the thesis version the fief of r is approved with
-// once d is made, or 0 when it isn't.
-func approvedVersion(r *Record, d *Decision) int {
-	if d != nil && d.Event == fiefs.EventApprove {
-		return d.Thesis.Number
-	}
-	return r.ThesisVersion.Number
-}
-
-// publish puts e in the outbox.
+// publish puts e in the outbox, with the version of its thesis that the fief follows now.
 func (s *Fiefs) publish(ctx context.Context, e *Event) error {
+	if e.Thesis != "" {
+		latest, err := s.theses.LatestVersion(ctx, e.Thesis)
+		if err != nil {
+			return fmt.Errorf("reading the version of the thesis: %w", err)
+		}
+		e.ThesisVersion = latest
+	}
 	if err := s.outbox.Enqueue(ctx, []Event{*e}); err != nil {
 		return fmt.Errorf("enqueuing the event: %w", err)
 	}

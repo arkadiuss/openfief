@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42bc524bd506
+  - type: verified_by
+    from: SCEN-views-fief-thesis-now
+    to: TEST-core-fief-pages
+    created_at: 2026-12-25T15:40:18.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c6dc05c92c8
+  - type: verified_by
+    from: SCEN-views-fief-thesis-now
+    to: TEST-views-fief
+    created_at: 2026-12-25T15:40:18.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5533203e6cff

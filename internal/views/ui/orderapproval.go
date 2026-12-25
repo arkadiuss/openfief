@@ -54,10 +54,11 @@ func orderWords(subject string, o *approvals.Order) (ApprovalWords, error) {
 			{"The fief", o.Fief},
 			{"Agent", o.Agent},
 			{"Sleeve", o.Sleeve},
-			{"Thesis", o.Thesis + ", version " + strconv.Itoa(o.ThesisVersion)},
+			{"Thesis", o.Thesis + ", written under version " + strconv.Itoa(o.ThesisVersion)},
 			{"Account", o.Account},
 			{"The agent's name for it", o.Intent},
 		},
+		written:     &writtenUnder{o.Thesis, o.ThesisVersion},
 		Instruments: []approvals.Listed{listed},
 		Does: "The fief's rules check the order once more. If they allow it, it goes to the broker at once. " +
 			"If one denies it, the order ends. If a rule can't be checked, nothing happens and the request keeps waiting. If you deny it, the order ends.",

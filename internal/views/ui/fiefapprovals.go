@@ -67,7 +67,7 @@ func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
 	}
 	return ApprovalWords{
 		Asks: "Approve a new fief: lease part of a sleeve to an agent", About: f.Fief,
-		Facts: append(append(fiefFacts(f.Agent, f.Sleeve, &f.Thesis, f.Account),
+		Facts: append(append(fiefFacts(f.Agent, f.Sleeve, "Thesis", &f.Thesis, f.Account),
 			ApprovalFact{"Lease", amountWords(f.Lease)},
 			ApprovalFact{modeLabel, mode},
 			ApprovalFact{gainsLabel, gains},
@@ -90,7 +90,7 @@ func leaseChangeWords(subject string, c *approvals.LeaseChange) (ApprovalWords, 
 	}
 	return ApprovalWords{
 		Asks: "Change the lease of a fief", About: c.Fief,
-		Facts: append(fiefFacts(c.Agent, c.Sleeve, &c.Thesis, c.Account),
+		Facts: append(fiefFacts(c.Agent, c.Sleeve, thesisReadLabel, &c.Thesis, c.Account),
 			ApprovalFact{"Lease now", amountWords(c.From)},
 			ApprovalFact{"New lease", amountWords(c.To)},
 			ApprovalFact{modeLabel, mode},
@@ -114,7 +114,7 @@ func modeChangeWords(subject string, c *approvals.ModeChange) (ApprovalWords, er
 	}
 	return ApprovalWords{
 		Asks: "Let an agent act more on its own", About: c.Fief,
-		Facts: append(fiefFacts(c.Agent, c.Sleeve, &c.Thesis, c.Account),
+		Facts: append(fiefFacts(c.Agent, c.Sleeve, thesisReadLabel, &c.Thesis, c.Account),
 			ApprovalFact{"Mode now", from},
 			ApprovalFact{"New mode", to},
 			ApprovalFact{"Money it is about", money},
@@ -137,12 +137,16 @@ func atStakeWords(lease, ceiling *approvals.Amount) (string, error) {
 	return "", fmt.Errorf("%w: neither a lease nor a ceiling alone", errUnreadableApproval)
 }
 
-// fiefFacts say whose a fief is, for what and where it trades.
-func fiefFacts(agent, sleeve string, t *approvals.Thesis, account string) []ApprovalFact {
+// thesisReadLabel is the label of the thesis of a fief that is approved already. The fief
+// follows the text as it is now, so this version says only what the owner read then.
+const thesisReadLabel = "Thesis as you approved the fief"
+
+// fiefFacts say whose a fief is, for what and where it trades, with its thesis named label.
+func fiefFacts(agent, sleeve, label string, t *approvals.Thesis, account string) []ApprovalFact {
 	return []ApprovalFact{
 		{"Agent", agent},
 		{"Sleeve", sleeve},
-		{"Thesis", t.ID + ", version " + strconv.Itoa(t.Version)},
+		{label, t.ID + ", version " + strconv.Itoa(t.Version)},
 		{"Thesis text (SHA-256)", t.SHA256},
 		{"Account", account},
 	}

@@ -99,7 +99,7 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 			Reserved: zloty(t, "502"), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1"), Shortfall: zloty(t, "1"), Total: zloty(t, "1504"), Left: zloty(t, "3496"),
 		},
 		Value:        got.Value,
-		Thesis:       views.FiefThesis{ID: "thesis-1", Text: views.FiefThesisVersion{Version: 1, Statement: "It grows."}, Approved: 1, Latest: 2},
+		Thesis:       views.FiefThesis{ID: "thesis-1", Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Approved: 1, Latest: 2},
 		Holdings:     []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
 		Reservations: []views.FiefReservation{{ID: "buy-2", Instrument: f.in, Quantity: quantity(5), Limit: zloty(t, "100"), Held: zloty(t, "502")}},
 	}
@@ -122,16 +122,16 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 	}
 }
 
-// TestAFiefShowsOnlyTheThesisItsOwnerApproved reads a proposed fief, which has no
-// approved version, and an active one whose version no longer has the text the owner
-// signed: the page names that version and shows no other text in its place.
-func TestAFiefShowsOnlyTheThesisItsOwnerApproved(t *testing.T) {
+// TestAFiefShowsItsThesisAsItIsNow reads a proposed fief, which has no approved version
+// and shows the latest text, and an active one whose approved version no longer has the
+// text the owner signed: the page then names that version and shows no text.
+func TestAFiefShowsItsThesisAsItIsNow(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade) // the fixture's hash is of no text
 	f.propose(t, "fief-2", "5000")
 	for id, want := range map[string]views.FiefThesis{
-		"fief-1": {ID: "thesis-1", Approved: 1, Latest: 2},
+		"fief-1": {ID: "thesis-1", Approved: 1},
 		"fief-2": {ID: "thesis-1", Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Latest: 2},
 	} {
 		got, err := f.pages().Fief(t.Context(), id)

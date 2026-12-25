@@ -190,7 +190,7 @@ func madeUpThesis(statement string) *viewsv1.FiefThesis {
 // can't be read.
 func (f *fakeFiefs) useFiefs() {
 	thesis := madeUpThesis("Synthetic Fund keeps compounding, and its fees stay low.")
-	thesis.ApprovedVersion, thesis.LatestVersion = 1, 2
+	thesis.ApprovedVersion, thesis.Version, thesis.LatestVersion = 1, 2, 2
 	f.fiefs = []*viewsv1.Fief{
 		{
 			Id: activeFiefID, State: viewsv1.FiefState_FIEF_STATE_ACTIVE, StateSince: fiefTime(30), AgentId: "agent-forest",

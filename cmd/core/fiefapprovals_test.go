@@ -659,19 +659,27 @@ func TestThesisVersionMigration(t *testing.T) {
 	}
 }
 
-// TestEventsNameTheThesisVersion checks that the events of an approval and of a later lease
-// change name the thesis and its version by number, and never the text's hash (D-250).
+// TestEventsNameTheThesisVersion checks that the event of a change names the thesis and the
+// number of the version that is its latest as the change is made, also when the fief was
+// approved with an earlier one, and none when there is no such thesis; and never the text's
+// hash (D-250). A thesis that can't be read undoes the change.
 func TestEventsNameTheThesisVersion(t *testing.T) {
 	t.Parallel()
 	w := newFiefApprovalWorld(t)
+	w.sources.latest = 0
 	w.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
+	w.sources.latest = 3
 	noErr(t, "changing the lease", leaseTo("6000")(t.Context(), t, w.ledgerFixture, "fief-1", newApproval()))
 	r := w.get(t, "fief-1")
-	for kind, version := range map[string]int{"fief.propose": 0, "fief.approve": r.ThesisVersion.Number, "fief.change_lease": r.ThesisVersion.Number} {
+	for kind, version := range map[string]int{"fief.propose": 0, "fief.approve": 0, "fief.change_lease": 3} {
 		const named = `SELECT count(*) FROM river.river_job WHERE args->'event'->>'Kind' = $1 AND args->'event'->>'Thesis' = $2 AND (args->'event'->>'ThesisVersion')::int = $3`
 		if n := one[int](t, w.ledgerFixture, named, kind, r.Thesis, version); n != 1 {
 			t.Errorf("%d events %s name version %d of the thesis, want 1", n, kind, version)
 		}
+	}
+	w.sources.down = "theses"
+	if err := leaseTo("7000")(t.Context(), t, w.ledgerFixture, "fief-1", newApproval()); !errors.Is(err, errSourceDown) || one[int](t, w.ledgerFixture, "SELECT count(*)::int FROM fiefs.fief WHERE lease = 7000") != 0 {
+		t.Errorf("a change whose thesis can't be read: %v, want it undone", err)
 	}
 	if n := one[int](t, w.ledgerFixture, `SELECT count(*) FROM river.river_job WHERE args::text LIKE '%' || $1 || '%'`, r.ThesisVersion.SHA256); n != 0 {
 		t.Errorf("%d events hold the text's hash", n)

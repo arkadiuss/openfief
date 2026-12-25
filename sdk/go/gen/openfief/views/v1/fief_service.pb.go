@@ -917,8 +917,8 @@ func (x *FiefValue) GetFallPercentOfPeak() string {
 type FiefThesis struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// The version whose text this is, 0 when the thesis can't be read: only its ID
-	// is known then.
+	// The version whose text this is, which is the latest: the fief follows it.
+	// 0 when the thesis can't be read: only its ID is known then.
 	Version   int32  `protobuf:"varint,2,opt,name=version,proto3" json:"version,omitempty"`
 	Statement string `protobuf:"bytes,3,opt,name=statement,proto3" json:"statement,omitempty"`
 	// "long_term" or "short_term".
@@ -926,7 +926,8 @@ type FiefThesis struct {
 	Instruments  []string `protobuf:"bytes,5,rep,name=instruments,proto3" json:"instruments,omitempty"`
 	Invalidation []string `protobuf:"bytes,6,rep,name=invalidation,proto3" json:"invalidation,omitempty"`
 	Sources      []string `protobuf:"bytes,7,rep,name=sources,proto3" json:"sources,omitempty"`
-	// The version the owner approved the fief on, 0 when it isn't recorded.
+	// The version the owner read as they approved the fief, 0 when it isn't
+	// recorded.
 	ApprovedVersion int32 `protobuf:"varint,8,opt,name=approved_version,json=approvedVersion,proto3" json:"approved_version,omitempty"`
 	// The thesis's latest version.
 	LatestVersion int32 `protobuf:"varint,9,opt,name=latest_version,json=latestVersion,proto3" json:"latest_version,omitempty"`

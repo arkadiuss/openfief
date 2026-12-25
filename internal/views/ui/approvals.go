@@ -144,6 +144,10 @@ type approvalData struct {
 	// is over.
 	Worth   *approvalWorth
 	worthOf string
+	// ThesisSince says whether the thesis of the order it is about changed since, empty for a
+	// request that is about no order or is over, and written is the version the order names.
+	ThesisSince string
+	written     *writtenUnder
 	// Prices say of each instrument it names whether there is a close and a volume now, nil
 	// for a request that names none or is over, and listed are those instruments.
 	Prices *approvalPrices
@@ -326,8 +330,8 @@ func (s *server) getApproval(ctx context.Context, sess session, id string) (*ide
 
 // readBeside reads what stands on the page of a request beside its content: the text of the
 // thesis it names, without which it can't be approved there, and while it is open what the
-// fief is worth now and what prices there are of its instruments. Neither of these two holds
-// the owner up for longer than a page's reads may take together.
+// fief is worth now, whether the thesis of an order changed since and what prices there are of
+// its instruments. None of these three holds the owner up for longer than a page's reads may take together.
 func (s *server) readBeside(ctx context.Context, sess session, data *approvalData) {
 	if data.named != nil {
 		data.Thesis = s.thesisSigned(ctx, sess, data.named)
@@ -342,6 +346,9 @@ func (s *server) readBeside(ctx context.Context, sess session, data *approvalDat
 	defer cancel()
 	if data.worthOf != "" {
 		data.Worth = s.worthNow(ctx, sess, data.worthOf)
+	}
+	if data.written != nil {
+		data.ThesisSince = s.thesisSince(ctx, sess, data.written)
 	}
 	if len(data.listed) > 0 {
 		data.Prices = s.pricesOf(ctx, sess, data.listed)
@@ -372,7 +379,7 @@ func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approval
 		return d
 	}
 	d.Known, d.Asks, d.About, d.Does = true, words.Asks, shownText(words.About), words.Does
-	d.named, d.worthOf, d.listed = words.Thesis, words.WorthOf, words.Instruments
+	d.named, d.worthOf, d.written, d.listed = words.Thesis, words.WorthOf, words.written, words.Instruments
 	for _, f := range words.Facts {
 		d.Facts = append(d.Facts, approvalFact{Label: f.Label, Value: shownText(f.Value)})
 	}

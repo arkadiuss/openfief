@@ -1434,3 +1434,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8e8a5e40ec9
+  - type: covered_by
+    from: SYM-approval-thesis-postgres-store-store-latestversion
+    to: TEST-thesis-store
+    created_at: 2026-12-25T15:42:24.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e332e268c50
+  - type: covered_by
+    from: SYM-approval-thesis-postgres-store-store-latestversion
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-25T15:42:24.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c9542000d2a
+  - type: implements
+    from: SYM-approval-thesis-postgres-store-store-latestversion
+    to: REQ-fiefs-event-names-thesis
+    created_at: 2026-12-25T15:42:25.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4125231cbfcc

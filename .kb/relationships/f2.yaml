@@ -1301,3 +1301,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35bbf5ad133d
+  - type: specified_by
+    from: REQ-ui-order-thesis-since
+    to: SCEN-ui-order-thesis-since
+    created_at: 2026-12-25T15:37:01.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-989c292c1de3

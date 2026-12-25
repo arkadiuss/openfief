@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63e355b8fbd8
+  - type: implements
+    from: SYM-m1-views-fief-newfiefthesis
+    to: REQ-views-fief-thesis-now
+    created_at: 2026-12-25T15:40:48.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60e246e717ed

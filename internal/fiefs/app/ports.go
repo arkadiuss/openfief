@@ -94,7 +94,8 @@ type Record struct {
 	Sleeve SleeveID
 	// Thesis is the ID of the fief's thesis, and ThesisVersion the version it was
 	// approved with (fiefs.Terms.Thesis), zero until then and again once a kill or a
-	// removed passkey voids the approval. It never follows a newer version by itself.
+	// removed passkey voids the approval. It is what the owner read, and no more: the fief
+	// follows the thesis as it is now.
 	Thesis        string
 	ThesisVersion fiefs.ThesisVersion
 	// Lots are the fief's own, each opened by one of its buys' fills. How a
@@ -365,8 +366,9 @@ type Event struct {
 	// intent.
 	Kind string
 	Fief fiefs.ID
-	// Thesis is the ID of the fief's thesis and ThesisVersion the number of the version it
-	// is approved with (D-250), 0 before an approval: for the changes that Fiefs makes.
+	// Thesis is the ID of the fief's thesis and ThesisVersion the number of the version the
+	// fief followed as the change was made, its latest (D-250), 0 when it has none:
+	// for the changes that Fiefs makes.
 	Thesis        string
 	ThesisVersion int
 	// Voiding is why the fief's approval was voided, for "fief.void_approval". The
@@ -390,6 +392,15 @@ type Event struct {
 	// broker, if the change is one. The numbers are in the record alone.
 	Reconciliation string
 	At             time.Time
+}
+
+// Theses says which version of a thesis the fiefs on it follow, which the thesis context
+// knows.
+type Theses interface {
+	// LatestVersion returns the number of the latest version of the thesis id, or 0 when
+	// there is no such thesis: whoever proposed the fief named it, and an event is made all
+	// the same. It is asked in the transaction of a change, so it makes no network call.
+	LatestVersion(ctx context.Context, id string) (int, error)
 }
 
 // Outbox takes a change's events into the core's outbox (D-241), in the

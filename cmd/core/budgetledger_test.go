@@ -26,6 +26,7 @@ import (
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	"github.com/arkadiuss/openfief/internal/thesis"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
 
@@ -119,6 +120,15 @@ type ledgerSources struct {
 	// signers tell whether the passkey behind an approval still works. Without them each
 	// does, since these tests' approvals are nobody's.
 	signers fiefsapp.Signers
+	// latest is the latest version of every thesis, 0 when there is none.
+	latest int
+}
+
+func (s *ledgerSources) LatestVersion(context.Context, string) (int, error) {
+	if s.latest == 0 {
+		return 0, thesis.ErrNotFound
+	}
+	return s.latest, s.check("theses")
 }
 
 func (s *ledgerSources) HoldSigner(ctx context.Context, by fiefs.Approval) error {
@@ -352,7 +362,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	store := &clockedStore{Store: fiefspg.New(joined(pool), fiefspg.WithKillPools(joined(kills.recording), joined(kills.stopping))), now: func() time.Time { return f.at }}
 	f.store = store
 	intents := executionpg.New(joined(pool))
-	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.sources, f.outbox)
+	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.sources, followedTheses{f.sources}, f.outbox)
 	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.outbox)
 	return f
 }

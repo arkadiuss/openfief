@@ -267289,8 +267289,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-fief-approvals
       - type: implements
         target: REQ-execution-ledger-fails-closed
+      - type: implements
+        target: REQ-fiefs-event-names-thesis
   - id: SYM-m1-fiefs-app-lots-openlot
     title: OpenLot
     status: active
@@ -309593,6 +309597,8 @@ symbols:
         target: TEST-core-fief-pages
       - type: implements
         target: REQ-views-fief-page-whole-budget
+      - type: implements
+        target: REQ-views-fief-thesis-now
   - id: SYM-m1-cmd-core-fiefpages-fiefpages-value
     title: fiefPages.value
     status: active
@@ -311090,6 +311096,8 @@ symbols:
         target: TEST-views-fief
       - type: implements
         target: REQ-views-fief-page-whole-budget
+      - type: implements
+        target: REQ-views-fief-thesis-now
   - id: SYM-m1-views-fief-fiefholding
     title: FiefHolding
     status: active
@@ -324453,20 +324461,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-approvals
-  - id: SYM-approval-fiefs-app-fiefs-approvedversion
-    title: approvedVersion
-    status: active
-    sourceFile: internal/fiefs/app/fiefs.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief after the security review of the fief approvals, 2026-12-24
-      recorded_at: 2026-12-24T18:54:29.576Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-approvals
-      - type: implements
-        target: REQ-fiefs-event-names-thesis
   - id: SYM-approval-kernel-id-startsassecret
     title: startsAsSecret
     status: active
@@ -327941,17 +327935,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-mcp
-  - id: SYM-m1-cmd-core-fiefpages-test-testafiefshowsonlythethesisitsownerapproved
-    title: TestAFiefShowsOnlyTheThesisItsOwnerApproved
-    status: active
-    sourceFile: cmd/core/fiefpages_test.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief to merge main into the fiefs' pages, 2026-12-25
-      recorded_at: 2026-12-25T02:04:08.792Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-fief-pages
   - id: SYM-m1-views-ui-fiefs-test-testwhatthisuidoesntknowofafiefreadsasunknown
     title: TestWhatThisUIDoesntKnowOfAFiefReadsAsUnknown
     status: active
@@ -332810,3 +332793,151 @@ symbols:
         target: TEST-core-order-approval
       - type: implements
         target: REQ-execution-order-asked
+  - id: SYM-approval-views-ui-approvalthesisnow-writtenunder
+    title: writtenUnder
+    status: active
+    sourceFile: internal/views/ui/approvalthesisnow.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:37:13.110Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-order-thesis-since
+      - type: implements
+        target: REQ-ui-order-thesis-since
+  - id: SYM-approval-views-ui-approvalthesisnow-server-thesissince
+    title: server.thesisSince
+    status: active
+    sourceFile: internal/views/ui/approvalthesisnow.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:37:27.092Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-order-thesis-since
+      - type: implements
+        target: REQ-ui-order-thesis-since
+  - id: SYM-approval-views-ui-approvalthesisnow-test-orderpage
+    title: orderPage
+    status: active
+    sourceFile: internal/views/ui/approvalthesisnow_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:37:41.312Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-order-thesis-since
+  - id: SYM-approval-views-ui-approvalthesisnow-test-testordersayswhetheritsthesischanged
+    title: TestOrderSaysWhetherItsThesisChanged
+    status: active
+    sourceFile: internal/views/ui/approvalthesisnow_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:37:54.254Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-order-thesis-since
+  - id: SYM-approval-cmd-core-fiefapprovals-latestreader
+    title: latestReader
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:41:21.810Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-event-names-thesis
+  - id: SYM-approval-cmd-core-fiefapprovals-followedtheses
+    title: followedTheses
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:41:37.266Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-event-names-thesis
+  - id: SYM-approval-cmd-core-fiefapprovals-followedtheses-latestversion
+    title: followedTheses.LatestVersion
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:41:51.597Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-event-names-thesis
+  - id: SYM-approval-fiefs-app-ports-theses
+    title: Theses
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:42:03.868Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-event-names-thesis
+  - id: SYM-approval-thesis-postgres-store-store-latestversion
+    title: Store.LatestVersion
+    status: active
+    sourceFile: internal/thesis/postgres/store.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:42:17.607Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: covered_by
+        target: TEST-thesis-store
+      - type: implements
+        target: REQ-fiefs-event-names-thesis
+  - id: SYM-approval-cmd-core-budgetledger-test-ledgersources-latestversion
+    title: ledgerSources.LatestVersion
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:42:30.109Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefpages-test-testafiefshowsitsthesisasitisnow
+    title: TestAFiefShowsItsThesisAsItIsNow
+    status: active
+    sourceFile: cmd/core/fiefpages_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on the thesis a fief follows, 2026-12-25
+      recorded_at: 2026-12-25T15:42:44.023Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-pages

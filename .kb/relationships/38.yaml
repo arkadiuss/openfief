@@ -1679,3 +1679,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-92da06e74696
+  - type: executable_for
+    from: SYM-approval-views-ui-approvalthesisnow-test-orderpage
+    to: TEST-ui-order-thesis-since
+    created_at: 2026-12-25T15:37:47.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef13d9562ca2
+  - type: covered_by
+    from: SYM-approval-fiefs-app-ports-theses
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-25T15:42:11.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e996d2975aab
+  - type: implements
+    from: SYM-approval-fiefs-app-ports-theses
+    to: REQ-fiefs-event-names-thesis
+    created_at: 2026-12-25T15:42:11.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b37466edfea6
