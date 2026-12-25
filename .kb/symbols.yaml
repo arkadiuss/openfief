@@ -308520,17 +308520,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-rules-guards
-  - id: SYM-m1-cmd-core-fiefrulesguards-test-testintentneveroutlivesitsruleset
-    title: TestIntentNeverOutlivesItsRuleSet
-    status: active
-    sourceFile: cmd/core/fiefrulesguards_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
-      recorded_at: 2026-12-24T19:49:56.643Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-fief-rules-guards
   - id: SYM-m1-cmd-core-fiefrulesguards-test-testintentsfrombeforeattemptscount
     title: TestIntentsFromBeforeAttemptsCount
     status: active
@@ -308768,20 +308757,6 @@ symbols:
       kind: agent
       ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
       recorded_at: 2026-12-24T19:54:04.566Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-rules-guards
-      - type: implements
-        target: REQ-execution-fief-scope-rules
-  - id: SYM-m1-execution-app-submit-judge-expiresat
-    title: judge.expiresAt
-    status: active
-    sourceFile: internal/execution/app/submit.go
-    origin:
-      kind: agent
-      ref: Author decisions D-240, D-242 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
-      recorded_at: 2026-12-24T19:54:16.454Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -329301,3 +329276,27 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-scope
+  - id: SYM-m1-cmd-core-fiefrulesguards-test-testanintentkeepsitsownexpiry
+    title: TestAnIntentKeepsItsOwnExpiry
+    status: active
+    sourceFile: cmd/core/fiefrulesguards_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T09:58:44.584Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules-guards
+  - id: SYM-m1-cmd-core-fiefsales-test-testthescopesexpirystopsnoroutedorder
+    title: TestTheScopesExpiryStopsNoRoutedOrder
+    status: active
+    sourceFile: cmd/core/fiefsales_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T09:59:16.319Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-sales

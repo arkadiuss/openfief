@@ -67,26 +67,20 @@ func TestNoChangeUndoesATighteningUnseen(t *testing.T) {
 	}
 }
 
-// TestIntentNeverOutlivesItsRuleSet checks the expiry stored with an intent, which the
-// gateway sends no order after: its own, unless the rule set's comes first.
-func TestIntentNeverOutlivesItsRuleSet(t *testing.T) {
+// TestAnIntentKeepsItsOwnExpiry checks the expiry stored with an intent, which the gateway
+// sends no order after: its own and none else, however soon the rule set expires.
+func TestAnIntentKeepsItsOwnExpiry(t *testing.T) {
 	t.Parallel()
 	f := newRuledFixture(t)
 	expires := f.at.Add(time.Hour)
 	f.openWith(t, func(s *fiefs.RuleSpec) { s.Expires = expires })
-	for id, tt := range map[string]struct{ own, want time.Time }{
-		"none":    {time.Time{}, expires},
-		"later":   {expires.Add(time.Second), expires},
-		"earlier": {expires.Add(-time.Second), expires.Add(-time.Second)},
-	} {
+	for id, own := range map[string]time.Time{"none": {}, "later": expires.Add(time.Second), "earlier": expires.Add(-time.Second)} {
 		s := f.submission(t, "fief-1", id, execution.SideBuy, 1)
-		s.ExpiresAt = tt.own
+		s.ExpiresAt = own
 		_, err := f.ledger.Submit(t.Context(), s)
 		noErr(t, "submitting", err)
-		_, err = f.ledger.Route(t.Context(), s.Request.ID)
-		noErr(t, "routing", err)
-		if got := one[time.Time](t, f, "SELECT expires_at FROM execution.intent WHERE intent_id = '"+id+"'"); !got.Equal(tt.want) {
-			t.Errorf("an intent with %s expiry of its own expires at %s, want %s", id, got, tt.want)
+		if got := one[*time.Time](t, f, "SELECT expires_at FROM execution.intent WHERE intent_id = '"+id+"'"); own.IsZero() != (got == nil) || got != nil && !got.Equal(own) {
+			t.Errorf("an intent whose own expiry is %s (%s) is stored with %v", id, own, got)
 		}
 	}
 }

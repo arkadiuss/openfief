@@ -78,9 +78,8 @@ type Placed struct {
 // NewIntent is an intent to store for the first time.
 type NewIntent struct {
 	Intent execution.Intent
-	// ExpiresAt is its own expiry, or its rule set's when that is earlier, and zero for
-	// none, and MaxFee the fee its agent expects,
-	// zero for the owner's own.
+	// ExpiresAt is its own expiry, zero for none and never its rule set's, and MaxFee the
+	// fee its agent expects, zero for the owner's own.
 	ExpiresAt time.Time
 	MaxFee    kernel.Money
 }

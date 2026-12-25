@@ -111,24 +111,49 @@ func TestLooseningNeedsAnApprovalUsedOnce(t *testing.T) {
 }
 
 // TestScopeExpires has the clock reach the rule set's expiry: from then on no intent is
-// taken, to sell neither, and one that waits isn't sent.
+// taken, to sell neither, and one that waits is released when it is about to be routed or
+// the owner approves it.
 func TestScopeExpires(t *testing.T) {
 	t.Parallel()
-	f := newRuledFixture(t)
-	f.propose(t, "fief-1", "5000")
-	brief := f.rules(t, func(s *fiefs.RuleSpec) { s.Expires = f.at.Add(time.Minute) })
-	noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), "fief-1", terms(fiefs.ModeAutotrade), brief))
-	noErr(t, "activating", f.fiefs.Activate(t.Context(), "fief-1"))
-	waits := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
-	f.at = f.at.Add(time.Minute)
-	f.wantRejected(t, "buy-2", execution.RuleScopeExpiry, 1)
-	if _, err := f.ledger.Route(t.Context(), waits.ID); !errors.Is(err, executionapp.ErrExpired) {
-		t.Errorf("routing the intent that waited: %v, want ErrExpired", err)
-	}
-	_, err := f.ledger.Expire(t.Context(), waits.ID)
-	noErr(t, "expiring", err)
-	if state := f.intentState(t, "buy-1"); state != string(execution.StateReleased) {
-		t.Errorf("the intent that waited is %s after the expiry, want it released", state)
+	for name, route := range map[fiefs.Mode]func(*testing.T, *ledgerFixture, execution.IntentID) error{
+		fiefs.ModeAutotrade: func(t *testing.T, f *ledgerFixture, id execution.IntentID) error {
+			t.Helper()
+			_, err := f.ledger.Route(t.Context(), id)
+			return err //nolint:wrapcheck // the test reads the ledger's own error
+		},
+		fiefs.ModeApproveEach: func(t *testing.T, f *ledgerFixture, id execution.IntentID) error {
+			t.Helper()
+			got, err := f.ledger.Approve(t.Context(), id, newApproval())
+			if got.Result.Outcome != execution.ApprovalDenied {
+				t.Errorf("the approval came out as %s, want it denied", got.Result.Outcome)
+			}
+			return err //nolint:wrapcheck // the test reads the ledger's own error
+		},
+	} {
+		t.Run(string(name), func(t *testing.T) {
+			t.Parallel()
+			f := newRuledFixture(t)
+			f.openWith(t, func(s *fiefs.RuleSpec) { s.Expires = f.at.Add(time.Minute) })
+			f.buy(t, "fief-1", "held", 2)
+			_, err := f.ledger.ChangeMode(t.Context(), "fief-1", name, "")
+			noErr(t, "changing the mode", err)
+			waits := []execution.IntentID{
+				f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1).ID, f.submit(t, "fief-1", "sell-1", execution.SideSell, 1).ID,
+			}
+			f.at = f.at.Add(time.Minute)
+			f.wantRejected(t, "buy-2", execution.RuleScopeExpiry, 1)
+			sale, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "sell-2", execution.SideSell, 1))
+			noErr(t, "submitting a sale", err)
+			if sale.State != execution.StateRejected || !slices.Equal(sale.Decision.Rules, []execution.RuleID{execution.RuleScopeExpiry}) {
+				t.Errorf("the sale is %s by %v, want the scope's expiry to reject it", sale.State, sale.Decision.Rules)
+			}
+			for _, id := range waits {
+				noErr(t, "routing "+string(id), route(t, f, id))
+				if state := f.intentState(t, string(id)); state != string(execution.StateReleased) {
+					t.Errorf("%s, which waited, is %s after the expiry, want it released", id, state)
+				}
+			}
+		})
 	}
 }
 

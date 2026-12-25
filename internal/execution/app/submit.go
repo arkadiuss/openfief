@@ -29,8 +29,9 @@ const maxDigits = 40
 type Submission struct {
 	Request execution.Request
 	MaxFee  kernel.Money
-	// ExpiresAt is when the intent is too late to be routed, zero for the expiry of the
-	// fief's rule set, which it never outlives.
+	// ExpiresAt is when the intent is too late to be routed, or to be sent once it is, zero
+	// for never. The expiry of the fief's scope is a rule's (execution.RuleScopeExpiry), which
+	// is checked when the intent is sent and when it is routed, and not after that.
 	ExpiresAt time.Time
 }
 
@@ -148,9 +149,7 @@ type rulebook struct {
 	// most is how many intents the agent may send in window.
 	most   int
 	window time.Duration
-	// expires is when the rule set expires.
-	expires time.Time
-	in      ledger.Instrument
+	in     ledger.Instrument
 	// market is what the market data has, once it was asked for.
 	market Market
 	asked  bool
@@ -201,9 +200,6 @@ func (l *BudgetLedger) readRules(ctx context.Context, fief fiefs.ID, in ledger.I
 	}
 	if b.most, err = strconv.Atoi(rate[execution.ParamMaxIntents]); err != nil {
 		return nil, fmt.Errorf("%w: reading the rate limit: %w", ErrUnavailable, err)
-	}
-	if b.expires, err = time.Parse(time.RFC3339, set.Params[execution.RuleScopeExpiry][execution.ParamExpires]); err != nil {
-		return nil, fmt.Errorf("%w: reading the scope's expiry: %w", ErrUnavailable, err)
 	}
 	return b, nil
 }
@@ -365,15 +361,6 @@ func (s *Submission) expired(at time.Time) error {
 	return nil
 }
 
-// expiresAt returns when the intent is too late to be routed, or to be sent once it is:
-// its own expiry, or the rule set's when that comes first.
-func (j *judge) expiresAt() time.Time {
-	if own := j.submission.ExpiresAt; !own.IsZero() && own.Before(j.expires) {
-		return own
-	}
-	return j.expires
-}
-
 // ruling is a judged intent, and the fief with its reservation, or as it was
 // when the intent is rejected.
 type ruling struct {
@@ -450,7 +437,7 @@ func (l *BudgetLedger) insert(ctx context.Context, j *judge, r *ruling) error {
 	if err := l.stillHolds(ctx, j.rulebook, r.intent.Fief, at); err != nil {
 		return err
 	}
-	n := &NewIntent{Intent: r.intent, ExpiresAt: j.expiresAt(), MaxFee: j.submission.MaxFee}
+	n := &NewIntent{Intent: r.intent, ExpiresAt: j.submission.ExpiresAt, MaxFee: j.submission.MaxFee}
 	if err := l.store.Insert(ctx, n, r.at); err != nil {
 		return fmt.Errorf("storing the intent: %w", err)
 	}

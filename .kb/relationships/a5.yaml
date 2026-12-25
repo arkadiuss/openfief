@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-046b90a85c1d
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsales-test-testthescopesexpirystopsnoroutedorder
+    to: TEST-core-fief-sales
+    created_at: 2026-12-25T09:59:35.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e90149e02267

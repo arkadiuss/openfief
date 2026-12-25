@@ -18,7 +18,8 @@ const (
 	RuleScopeSide RuleID = "scope.side"
 	// RuleScopeNotional allows a buy worth at most ParamMaxNotional at its limit.
 	RuleScopeNotional RuleID = "scope.max-notional"
-	// RuleScopeExpiry allows an intent only before ParamExpires.
+	// RuleScopeExpiry allows an intent only before ParamExpires, as it is sent and as it is
+	// routed. An order that is routed by then still goes out.
 	RuleScopeExpiry RuleID = "scope.expiry"
 )
 

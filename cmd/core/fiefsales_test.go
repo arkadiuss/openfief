@@ -3,8 +3,10 @@ package main
 import (
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
+	"github.com/arkadiuss/openfief/internal/execution/brokertest"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
@@ -69,4 +71,26 @@ func TestAnApprovedSaleIgnoresAShorterList(t *testing.T) {
 	if got.Result.Outcome != execution.ApprovalRouted {
 		t.Errorf("the approval came out as %s by %v, want the sale routed", got.Result.Outcome, got.Result.Intent.RoutingDecision.Rules)
 	}
+}
+
+// TestTheScopesExpiryStopsNoRoutedOrder has the scope expire with one order routed and
+// never tried, and one whose first attempt the broker never got: both are placed later. The
+// scope is asked about intents, so it takes no new one.
+func TestTheScopesExpiryStopsNoRoutedOrder(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.sources.params[execution.RuleScopeExpiry][execution.ParamExpires] = f.clock.now().Add(time.Minute).UTC().Format(time.RFC3339)
+	f.placingFails(t, f.routed(t, "fief-1", "tried", execution.SideBuy, 1), brokertest.LoseRequest)
+	f.routed(t, "fief-1", "waits", execution.SideBuy, 1)
+	f.clock.pass(2 * time.Minute)
+	i, err := f.replica.ledger.Submit(t.Context(), f.submission(t, "fief-1", "late", execution.SideBuy, 1))
+	noErr(t, "submitting", err)
+	if !slices.Equal(i.Decision.Rules, []execution.RuleID{execution.RuleScopeExpiry}) {
+		t.Errorf("a new intent is %s by %v, want the scope's expiry to reject it", i.State, i.Decision.Rules)
+	}
+	noErr(t, "placing", f.gateway.PlaceOrders(t.Context()))
+	f.wantBroker(t, 2, 2)
+	f.want(t, "tried", "routed working 0")
+	f.want(t, "waits", "routed working 0")
 }
