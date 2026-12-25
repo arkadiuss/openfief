@@ -38,9 +38,13 @@ const (
 	// demoPollEvery is how often a demo core reads its accounts to see
 	// whether the demo's loader changed them (followDemo).
 	demoPollEvery = 15 * time.Second
-	// demoReconcileEvery is how often a demo core reconciles SpiceDB again
-	// whatever it read, as a backstop (followDemo).
-	demoReconcileEvery = 5 * time.Minute
+	// reconcileEvery is how often a core reconciles SpiceDB again although
+	// nothing failed, as a backstop (followTables, followDemo).
+	reconcileEvery = 5 * time.Minute
+	// reconcileAfter is how long after a change that may not have reached
+	// SpiceDB the reconcile follows, and how often it is tried again: longer
+	// than a call to SpiceDB takes, so one that timed out has landed by then.
+	reconcileAfter = 15 * time.Second
 )
 
 // keyPendingReason says that the core waits for SpiceDB's preshared key, in
@@ -142,8 +146,9 @@ func spicedbDiagnosis(q rowQuerier, endpoint string) func(context.Context, error
 // succeeded, followDemo reads what SpiceDB must hold every poll and
 // reconciles when the accounts or their sleeves differ from those it last
 // reconciled, skipping an empty ledger, which on a demo is only the moment
-// between the loader's drop and its accounts; and it reconciles every sweep
-// whatever it read, as a backstop. A failure is logged as a warning without
+// between the loader's drop and its accounts; and it reconciles every sweep,
+// and at the poll after a change that may not have reached SpiceDB (fellBehind),
+// whatever it read. A failure is logged as a warning without
 // any credential; it stops when ctx ends.
 func (az authorization) followDemo(ctx context.Context, load func(context.Context) (spicedb.Desired, error),
 	reconcile func(context.Context) error, poll, sweep time.Duration, log *slog.Logger,
@@ -158,11 +163,82 @@ func (az authorization) followDemo(ctx context.Context, load func(context.Contex
 		case <-ctx.Done():
 			return
 		case <-pollT.C:
+			select {
+			case <-az.start.behind:
+				force = true
+			default:
+			}
 		case <-sweepT.C:
 			force = true
 		}
 		last = az.demoStep(ctx, load, reconcile, last, force, log)
 	}
+}
+
+// followTables keeps SpiceDB in step with the core's tables once the start's
+// reconcile has succeeded, as any core but a demo's needs: it reconciles every
+// so often, for what another process wrote or a crash lost, and shortly after a
+// change that may not have reached SpiceDB (fellBehind), again until that
+// succeeds. A reconcile that finds nothing to do reads the tables and SpiceDB once
+// and writes nothing. The first failure is logged as a warning without any credential,
+// then one every so often with how many there were, and the success after them. It
+// stops when ctx ends.
+func (az authorization) followTables(ctx context.Context, reconcile func(context.Context) error, every, after time.Duration, log *slog.Logger) {
+	t := time.NewTicker(every)
+	defer t.Stop()
+	r := repeated{log: log, every: every}
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-t.C:
+		case <-az.start.behind:
+			select {
+			case <-ctx.Done():
+				return
+			case <-time.After(after):
+			}
+		}
+		if !az.start.done.Load() {
+			continue // the start's reconcile is still retrying on its own
+		}
+		err := reconcile(ctx)
+		if ctx.Err() != nil {
+			return
+		}
+		if err != nil {
+			az.fellBehind()
+		}
+		r.report(err)
+	}
+}
+
+// repeated logs how the reconciles of followTables end.
+type repeated struct {
+	log   *slog.Logger
+	every time.Duration // at most how often failures in a row are logged
+
+	failures int
+	warned   time.Time
+}
+
+// report logs err, how a reconcile failed: the first in a row, and then one each r.every,
+// with how many there were. It logs the success after them, and no other.
+func (r *repeated) report(err error) {
+	if err == nil {
+		if r.failures > 0 {
+			r.log.Info("SpiceDB is reconciled with the core's tables again", "failures", r.failures)
+		}
+		r.failures = 0
+		return
+	}
+	r.failures++
+	if r.failures > 1 && time.Since(r.warned) < r.every {
+		return
+	}
+	r.warned = time.Now()
+	r.log.Warn("SpiceDB could not be reconciled with the core's tables; retrying", "failures", r.failures,
+		"error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, spicedb.ErrInvalidID, spicedb.ErrUnsettled))
 }
 
 // demoStep is one look of followDemo: it returns the placements last

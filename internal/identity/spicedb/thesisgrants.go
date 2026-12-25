@@ -61,21 +61,21 @@ func (t ThesisSyncer) UnprojectGrants(ctx context.Context, grants []identity.Gra
 func (s *Syncer) ReconcileThesisGrants(ctx context.Context, demo bool, load func(context.Context) ([]identity.Grant, error)) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	grants, err := load(ctx)
-	if err != nil {
-		return fmt.Errorf("reconciling the thesis grants in SpiceDB: loading them: %w", err)
-	}
-	want, err := thesisTuples(grants)
-	if err != nil {
-		return fmt.Errorf("reconciling the thesis grants in SpiceDB: %w", err)
-	}
-	if demo {
-		want = append(want, Tuple{Resource: ref(typeHousehold, householdID), Relation: relThesisReader, Subject: ref(typeDemoSession, wildcardID)})
-	}
-	err = s.replace(ctx, want,
-		&v1.RelationshipFilter{ResourceType: typeAccount, OptionalRelation: relThesisViewer},
-		&v1.RelationshipFilter{ResourceType: typeSleeve, OptionalRelation: relThesisViewer},
-		&v1.RelationshipFilter{ResourceType: typeHousehold, OptionalRelation: relThesisReader})
+	err := s.converge(ctx, func(ctx context.Context) ([]Tuple, error) {
+		grants, err := load(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("loading them: %w", err)
+		}
+		want, err := thesisTuples(grants)
+		if err != nil || !demo {
+			return want, err
+		}
+		return append(want, Tuple{Resource: ref(typeHousehold, householdID), Relation: relThesisReader, Subject: ref(typeDemoSession, wildcardID)}), nil
+	}, []*v1.RelationshipFilter{
+		{ResourceType: typeAccount, OptionalRelation: relThesisViewer},
+		{ResourceType: typeSleeve, OptionalRelation: relThesisViewer},
+		{ResourceType: typeHousehold, OptionalRelation: relThesisReader},
+	})
 	if err != nil {
 		return fmt.Errorf("reconciling the thesis grants in SpiceDB: %w", err)
 	}

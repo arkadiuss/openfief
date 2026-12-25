@@ -1448,3 +1448,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-72f256f995ca
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-grantfixture-grantbeforecommit
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T02:55:24.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5cbb12b4cd5
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-fellbehind
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T02:55:51.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-396776d8e4f4
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-fellbehind
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T02:55:51.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84d799c01705

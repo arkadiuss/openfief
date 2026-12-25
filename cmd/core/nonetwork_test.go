@@ -168,13 +168,14 @@ type recordingSyncer struct {
 	err              error
 }
 
-func (s *recordingSyncer) AccountPlaced(ctx context.Context, account, sleeve string) error {
+func (s *recordingSyncer) AccountPlaced(ctx context.Context, account string, sleeve func(context.Context) (string, error)) error {
 	s.insideChange = s.insideChange || refuseInChange(ctx) != nil
-	s.placed = append(s.placed, account+" in "+sleeve)
-	return s.err
+	in, err := sleeve(ctx)
+	s.placed = append(s.placed, account+" in "+in)
+	return errors.Join(s.err, err)
 }
 
-func (s *recordingSyncer) AccountUnplaced(ctx context.Context, account string) error {
+func (s *recordingSyncer) AccountUnplaced(ctx context.Context, account string, _ func(context.Context) (string, error)) error {
 	s.insideChange = s.insideChange || refuseInChange(ctx) != nil
 	s.unplaced = append(s.unplaced, account)
 	return s.err
@@ -188,7 +189,8 @@ func TestPlacementsReachSpiceDBAfterTheChangeCommits(t *testing.T) {
 	t.Parallel()
 	ctx, after := changeContext(t)
 	syncer := &recordingSyncer{}
-	observer := placementSync{syncer: syncer}
+	stored := inSleeves{"acc-1": "core"}
+	observer := placementSync{syncer: syncer, sleeves: stored.read, behind: func() {}}
 	if err := observer.AccountPlaced(ctx, ledger.AccountID("acc-1"), portfolio.SleeveID("core")); err != nil {
 		t.Fatalf("AccountPlaced: %v", err)
 	}
@@ -212,7 +214,8 @@ func TestPlacementsReachSpiceDBAfterTheChangeCommits(t *testing.T) {
 func TestPlacementsOutsideAChangeReachSpiceDBAtOnce(t *testing.T) {
 	t.Parallel()
 	syncer := &recordingSyncer{}
-	if err := (placementSync{syncer: syncer}).AccountPlaced(t.Context(), "acc-3", "growth"); err != nil || len(syncer.placed) != 1 {
+	stored := inSleeves{"acc-3": "growth"}
+	if err := (placementSync{syncer: syncer, sleeves: stored.read, behind: func() {}}).AccountPlaced(t.Context(), "acc-3", "growth"); err != nil || len(syncer.placed) != 1 {
 		t.Errorf("AccountPlaced outside a change = %v with %v told, want it told at once", err, syncer.placed)
 	}
 }
@@ -223,14 +226,17 @@ func TestPlacementsOutsideAChangeReachSpiceDBAtOnce(t *testing.T) {
 // stored, and the observer's reconcile repairs the rest.
 func TestPlacementsThatSpiceDBRefusesAreTheObserversToRepair(t *testing.T) {
 	t.Parallel()
-	down := &recordingSyncer{err: errSyncerDown}
+	down, told := &recordingSyncer{err: errSyncerDown}, 0
 	ctx, after := changeContext(t)
-	if err := (placementSync{syncer: down}).AccountPlaced(ctx, "acc-4", "core"); err != nil {
+	if err := (placementSync{syncer: down, sleeves: inSleeves{}.read, behind: func() { told++ }}).AccountPlaced(ctx, "acc-4", "core"); err != nil {
 		t.Fatalf("AccountPlaced with SpiceDB down, held: %v", err)
 	}
 	err := after.run(outsideChange(ctx))
 	if !errors.Is(err, portfolioapp.ErrPlacementNotObserved) || !errors.Is(err, errSyncerDown) {
 		t.Errorf("what followed the change with SpiceDB down = %v, want ErrPlacementNotObserved wrapping the syncer's error", err)
+	}
+	if told != 1 {
+		t.Errorf("a reconcile was asked for %d times, want once", told)
 	}
 }
 

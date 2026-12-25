@@ -78,6 +78,8 @@ type interrupted struct {
 	*memAuthStore
 
 	saving, ending func()
+	// endErr fails the end of any grant.
+	endErr error
 }
 
 func (i *interrupted) SaveGrant(ctx context.Context, g *identity.Grant) (bool, error) {
@@ -89,6 +91,9 @@ func (i *interrupted) SaveGrant(ctx context.Context, g *identity.Grant) (bool, e
 }
 
 func (i *interrupted) RevokeGrants(ctx context.Context, m identity.GrantMatch, at time.Time) ([]identity.Grant, error) {
+	if i.endErr != nil {
+		return nil, i.endErr
+	}
 	if before := i.ending; before != nil {
 		i.ending = nil
 		before()
@@ -393,4 +398,122 @@ func TestAGrantThatEndedTwice(t *testing.T) {
 			t.Errorf("the model holds %v, want the grant given meanwhile", got)
 		}
 	})
+}
+
+// grantBeforeCommit has f's store give holder a grant, and the model its relationship, just
+// before the outermost change commits, which holds nested others inside it: as a Create in another process that still sees the
+// holder active, since what revokes them isn't committed yet.
+func (f *grantFixture) grantBeforeCommit(t *testing.T, model app.GrantProjector, holder identity.GrantHolder, nested int) {
+	t.Helper()
+	f.store.beforeCommit = func() {
+		nested--
+		if nested >= 0 {
+			return
+		}
+		f.store.beforeCommit = nil
+		g, err := identity.NewGrant(holder, account(accountMain), f.clock.now())
+		must(t, "NewGrant", err)
+		_, err = f.store.SaveGrant(t.Context(), &g)
+		must(t, "SaveGrant", err)
+		must(t, "ProjectGrants", model.ProjectGrants(t.Context(), []identity.Grant{g}))
+	}
+}
+
+// TestARevocationEndsWhatWasGivenWhileItWasOpen checks a token and a viewer revoked while
+// another process, which doesn't see that yet, gives them a grant: it ends too.
+func TestARevocationEndsWhatWasGivenWhileItWasOpen(t *testing.T) {
+	t.Parallel()
+	t.Run("a token", func(t *testing.T) {
+		t.Parallel()
+		f := newGrantFixture(t, demoConfig{})
+		r, holder := f.racing(), f.token(t)
+		f.grantBeforeCommit(t, r.model, holder, 1)
+		must(t, "RevokeToken", r.one.RevokeToken(t.Context(), testSystem(), identity.ScriptTokenID(holder.ID)))
+		if inForce := mustInForce(t, f); len(inForce) != 0 || len(r.model.relationships()) != 0 {
+			t.Errorf("in force %v, the model holds %v; want neither", inForce, r.model.relationships())
+		}
+	})
+	t.Run("a viewer", func(t *testing.T) {
+		t.Parallel()
+		f := newGrantFixture(t, demoConfig{})
+		_, owner := f.enroll(t)
+		viewer := f.viewer(t)
+		f.grantBeforeCommit(t, f.model, viewer.GrantHolder(), 0)
+		out, err := f.auth.RevokePerson(t.Context(), local, owner.Token, viewer.ID)
+		must(t, "RevokePerson", err)
+		got := f.model.lines()
+		if inForce := mustInForce(t, f); len(inForce) != 0 || out.Grants != 1 || !strings.HasPrefix(got[len(got)-1], "unproject person:"+viewer.ID) {
+			t.Errorf("in force %v, %d ended, told the model %v; want the one grant ended and removed", inForce, out.Grants, got)
+		}
+	})
+}
+
+// viewer stores an active viewer.
+func (f *grantFixture) viewer(t *testing.T) identity.Person {
+	t.Helper()
+	p := identity.Person{ID: "00000000000000cc", Kind: identity.PersonViewer, Name: "A viewer", Handle: make([]byte, 32), CreatedAt: f.clock.now()}
+	must(t, "SavePerson", f.store.SavePerson(t.Context(), &p))
+	return p
+}
+
+// TestTheSweepEndsARevokedViewersGrants checks what a core that stopped between a viewer's
+// revocation and the end of a late grant left: the next start ends it, and leaves an
+// active viewer's.
+func TestTheSweepEndsARevokedViewersGrants(t *testing.T) {
+	t.Parallel()
+	f := newGrantFixture(t, demoConfig{})
+	r, viewer := f.racing(), f.viewer(t)
+	_, err := r.one.Create(t.Context(), testSystem(), viewer.GrantHolder(), account(accountMain))
+	must(t, "Create", err)
+	if n, sweepErr := r.one.Sweep(t.Context(), testSystem()); n != 0 || sweepErr != nil {
+		t.Fatalf("Sweep ended %d grants of an active viewer, %v", n, sweepErr)
+	}
+	_, _, err = f.store.RevokePerson(t.Context(), viewer.ID, f.clock.now())
+	must(t, "RevokePerson", err)
+	if n, sweepErr := r.one.Sweep(t.Context(), testSystem()); n != 1 || sweepErr != nil || len(r.model.relationships()) != 0 {
+		t.Errorf("Sweep ended %d grants, %v, and the model holds %v; want the one ended", n, sweepErr, r.model.relationships())
+	}
+}
+
+// TestACallerWhoLeavesStillGetsTheChecks checks that a grant whose target is deleted while
+// it is stored ends although the caller has gone by then.
+func TestACallerWhoLeavesStillGetsTheChecks(t *testing.T) {
+	t.Parallel()
+	f := newGrantFixture(t, demoConfig{})
+	r := f.racing()
+	ctx, leave := context.WithCancel(t.Context())
+	r.first.saving = func() {
+		f.dir.remove(accountMain)
+		leave()
+	}
+	if _, err := r.one.Create(ctx, testSystem(), plugin(pluginGhost), account(accountMain)); !errors.Is(err, app.ErrNotFound) {
+		t.Errorf("Create = %v, want ErrNotFound", err)
+	}
+	if inForce := mustInForce(t, f); len(inForce) != 0 || len(r.model.relationships()) != 0 {
+		t.Errorf("in force %v, the model holds %v; want neither", inForce, r.model.relationships())
+	}
+}
+
+// TestARevocationThatFailsGivesTheAccessBack checks that when the table can't end a grant,
+// the model has its relationship again, and that a model which doesn't answer has whoever
+// repairs it told.
+func TestARevocationThatFailsGivesTheAccessBack(t *testing.T) {
+	t.Parallel()
+	f := newGrantFixture(t, demoConfig{})
+	r := f.racing()
+	_, err := r.one.Create(t.Context(), testSystem(), plugin(pluginGhost), account(accountMain))
+	must(t, "Create", err)
+	r.first.endErr = errStore
+	if err = r.one.Revoke(t.Context(), testSystem(), plugin(pluginGhost), account(accountMain)); !errors.Is(err, errStore) {
+		t.Errorf("Revoke = %v, want the store's error", err)
+	}
+	if got := r.model.relationships(); len(got) != 1 || len(mustInForce(t, f)) != 1 {
+		t.Errorf("the model holds %v, want the grant that is still in force", got)
+	}
+	told := 0
+	f.grants.WithRepair(func() { told++ })
+	f.model.failWith(errModelDown)
+	if err = f.grants.Revoke(t.Context(), testSystem(), plugin(pluginGhost), account(accountMain)); !errors.Is(err, errModelDown) || told == 0 {
+		t.Errorf("Revoke = %v with the repair asked for %d times, want the model's error and once", err, told)
+	}
 }

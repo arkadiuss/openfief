@@ -11,6 +11,8 @@ import (
 	"time"
 
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 )
@@ -84,6 +86,9 @@ type Syncer struct {
 	// without WithSchema.
 	schemas Schemas
 	schema  string
+	// schemaHeld is the schema as SpiceDB gave it back once this Syncer had written
+	// it, "" before; mu guards it.
+	schemaHeld string
 	// mu serializes the Syncer's read-then-write sequences, so a placement
 	// can't land between Reconcile's read and its write and be undone.
 	mu sync.Mutex
@@ -220,49 +225,26 @@ func Plan(have, want []Tuple) Changes {
 	return c
 }
 
-// AccountPlaced writes account's household and puts it in sleeve, in one
-// atomic write that also removes the sleeve it was in; an empty sleeve only
-// takes it out of one, as AccountUnplaced does. It is idempotent.
-func (s *Syncer) AccountPlaced(ctx context.Context, account, sleeve string) error {
-	want, err := accountTuples(account, sleeve)
-	if err != nil {
-		return fmt.Errorf("placing an account in SpiceDB: %w", err)
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	have, err := s.read(ctx, &v1.RelationshipFilter{ResourceType: typeAccount, OptionalResourceId: want[0].resourceID(), OptionalRelation: relSleeve})
-	if err != nil {
-		return fmt.Errorf("placing an account in SpiceDB: %w", err)
-	}
-	// The account's household is only touched, never removed, by a move.
-	var stale []Tuple
-	for _, t := range have {
-		if !slices.Contains(want, t) {
-			stale = append(stale, t)
-		}
-	}
-	if err := s.write(ctx, want, stale); err != nil {
+// AccountPlaced makes SpiceDB hold the sleeve that account is in, which sleeve reads
+// from the portfolio, "" for none: its household and that sleeve, in one atomic write
+// that also removes the sleeve it was in. An account in no sleeve loses only that: its
+// household stays until Reconcile finds the account deleted, so that the owner never
+// loses one the ledger still holds. It is idempotent.
+//
+// sleeve is read as Reconcile's load is (converge), so a placement whose write is slow
+// doesn't put back a sleeve that a later one, in this process or another, took the
+// account out of.
+func (s *Syncer) AccountPlaced(ctx context.Context, account string, sleeve func(context.Context) (string, error)) error {
+	if err := s.place(ctx, account, sleeve); err != nil {
 		return fmt.Errorf("placing an account in SpiceDB: %w", err)
 	}
 	return nil
 }
 
-// AccountUnplaced takes account out of its sleeve, which is all that
-// removing an account from its sleeve does: the account keeps its household
-// until Reconcile finds it deleted. Its household stays so that the owner
-// never loses an account the ledger still holds. It is idempotent.
-func (s *Syncer) AccountUnplaced(ctx context.Context, account string) error {
-	id, err := ObjectID(account)
-	if err != nil {
-		return fmt.Errorf("unplacing an account in SpiceDB: %w", err)
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	have, err := s.read(ctx, &v1.RelationshipFilter{ResourceType: typeAccount, OptionalResourceId: id, OptionalRelation: relSleeve})
-	if err != nil {
-		return fmt.Errorf("unplacing an account in SpiceDB: %w", err)
-	}
-	if err := s.write(ctx, nil, have); err != nil {
+// AccountUnplaced does as AccountPlaced once account was taken out of its sleeve: when
+// it is in one again by then, that one stays.
+func (s *Syncer) AccountUnplaced(ctx context.Context, account string, sleeve func(context.Context) (string, error)) error {
+	if err := s.place(ctx, account, sleeve); err != nil {
 		return fmt.Errorf("unplacing an account in SpiceDB: %w", err)
 	}
 	return nil
@@ -338,8 +320,34 @@ func (s *Syncer) Reconcile(ctx context.Context, load func(context.Context) (Desi
 	return nil
 }
 
-// convergeRounds is how often converge writes before it leaves the rest to the
-// next reconcile, which only changes that never stop meanwhile take.
+// place writes the relationships of account in the sleeve that sleeve reads. For one in
+// no sleeve it writes no household either: Reconcile gives every account the ledger holds
+// its household, and takes it from one that is deleted.
+func (s *Syncer) place(ctx context.Context, account string, sleeve func(context.Context) (string, error)) error {
+	id, err := ObjectID(account)
+	if err != nil {
+		return fmt.Errorf("account: %w", err)
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.converge(ctx, func(ctx context.Context) ([]Tuple, error) {
+		in, sleeveErr := sleeve(ctx)
+		if sleeveErr != nil {
+			return nil, fmt.Errorf("loading its sleeve: %w", sleeveErr)
+		}
+		if in == "" {
+			return nil, nil
+		}
+		return accountTuples(account, in)
+	}, []*v1.RelationshipFilter{{ResourceType: typeAccount, OptionalResourceId: id, OptionalRelation: relSleeve}})
+}
+
+// ErrUnsettled reports that what the core holds changed during every one of
+// convergeRounds writes, so SpiceDB may hold something older until it is written again.
+var ErrUnsettled = errors.New("what the core holds kept changing while SpiceDB was written")
+
+// convergeRounds is how often converge writes before it gives up, which only
+// changes that never stop meanwhile take.
 const convergeRounds = 5
 
 // converge makes the relationships that filters select be what want returns, however
@@ -355,7 +363,8 @@ const convergeRounds = 5
 // it asks want again and starts over when that differs from what it last wrote, which
 // want returned before that write: of two whose writes cross, the one that wrote older
 // data sees the newer and writes again, whichever write landed last. A write that failed
-// is an error and counts for nothing.
+// is an error and counts for nothing, and so is a table that still differs after
+// convergeRounds writes (ErrUnsettled), whose last write may be older than it.
 //
 // Until that second write, for as long as one read of the table and one write take, a
 // check can see the older data in two cases: access that ended since want ran is still
@@ -387,7 +396,7 @@ func (s *Syncer) converge(ctx context.Context, want func(context.Context) ([]Tup
 			return nil
 		}
 	}
-	return nil
+	return ErrUnsettled
 }
 
 // readAll returns the relationships that any of filters selects.
@@ -403,18 +412,51 @@ func (s *Syncer) readAll(ctx context.Context, filters []*v1.RelationshipFilter) 
 	return have, nil
 }
 
-// writeSchema writes the schema WithSchema gave, if any, before anything is
-// read or written against it.
+// writeSchema has SpiceDB hold the schema WithSchema gave, if any, before anything is
+// read or written against it. The caller holds the lock.
+//
+// SpiceDB answers with a text of its own making, not the one written, so what it holds
+// is compared with what it answered right after this Syncer's own write. It is written
+// again when that differs, as when SpiceDB's database was restored or replaced: an older
+// schema can take every relationship and still decide otherwise.
 func (s *Syncer) writeSchema(ctx context.Context) error {
 	if s.schemas == nil {
 		return nil
 	}
-	ctx, cancel := context.WithTimeout(ctx, s.timeout)
+	if s.schemaHeld != "" {
+		held, err := s.readSchema(ctx)
+		if err != nil {
+			return err
+		}
+		if held == s.schemaHeld {
+			return nil
+		}
+	}
+	wctx, cancel := context.WithTimeout(ctx, s.timeout)
 	defer cancel()
-	if _, err := s.schemas.WriteSchema(ctx, &v1.WriteSchemaRequest{Schema: s.schema}); err != nil {
+	if _, err := s.schemas.WriteSchema(wctx, &v1.WriteSchemaRequest{Schema: s.schema}); err != nil {
 		return fmt.Errorf("writing the schema: %w", err)
 	}
+	held, err := s.readSchema(ctx)
+	if err != nil {
+		return err
+	}
+	s.schemaHeld = held
 	return nil
+}
+
+// readSchema returns the schema SpiceDB holds, "" for none.
+func (s *Syncer) readSchema(ctx context.Context) (string, error) {
+	ctx, cancel := context.WithTimeout(ctx, s.timeout)
+	defer cancel()
+	r, err := s.schemas.ReadSchema(ctx, &v1.ReadSchemaRequest{})
+	if status.Code(err) == codes.NotFound {
+		return "", nil
+	}
+	if err != nil {
+		return "", fmt.Errorf("reading the schema: %w", err)
+	}
+	return r.GetSchemaText(), nil
 }
 
 // ownedFilters are the relationships Reconcile reads: every one of a kind

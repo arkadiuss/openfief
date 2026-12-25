@@ -1602,3 +1602,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0782d4aa5b1
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-syncer-test-testsyncerfails
+    to: TEST-identity-spicedb-syncer
+    created_at: 2026-12-25T02:57:23.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8c97833e098

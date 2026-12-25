@@ -293,7 +293,7 @@ func newGrants(store identityapp.GrantStore, tokens *identityapp.Tokens, dir ide
 	if az.syncer == nil {
 		g = identityapp.NewGrants(store, tokens, dir, nil, now)
 	} else {
-		g = identityapp.NewGrants(store, tokens, dir, az.syncer, now).WithPing(az.ping)
+		g = identityapp.NewGrants(store, tokens, dir, az.syncer, now).WithPing(az.ping).WithRepair(az.fellBehind)
 	}
 	// A grant names a viewer only while they are active (D-65): the store that keeps the grants keeps the people.
 	if people, ok := store.(identityapp.PersonReader); ok {

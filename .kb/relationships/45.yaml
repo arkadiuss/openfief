@@ -1560,3 +1560,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5fb49958f613
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-moved
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:56:36.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-998bd8a9a6d0

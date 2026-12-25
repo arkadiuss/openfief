@@ -4,8 +4,12 @@ package spicedb_test
 
 import (
 	"context"
+	"os"
+	"strings"
 	"testing"
 
+	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
@@ -63,4 +67,55 @@ func TestContractAGrantThatEndedTwiceIsRevokedAgain(t *testing.T) {
 	if c.may(caller, identity.ActionView, "bonds") {
 		t.Error("the holder still views the account")
 	}
+}
+
+// countedSchemas counts the schemas written.
+type countedSchemas struct {
+	spicedb.Schemas
+
+	written int
+}
+
+func (s *countedSchemas) WriteSchema(ctx context.Context, in *v1.WriteSchemaRequest, opts ...grpc.CallOption) (*v1.WriteSchemaResponse, error) {
+	s.written++
+	return s.Schemas.WriteSchema(ctx, in, opts...) //nolint:wrapcheck // it only counts
+}
+
+// TestContractAReplacedSchemaIsWrittenAgain checks that a reconcile leaves the schema it
+// finds as it wrote it alone, though SpiceDB answers with a text of its own making, and
+// writes it again when an older one took its place that still takes every relationship and
+// lets a holder view what the model doesn't.
+func TestContractAReplacedSchemaIsWrittenAgain(t *testing.T) {
+	t.Parallel()
+	c := newContract(t)
+	schemas := &countedSchemas{Schemas: c.client.SchemaServiceClient}
+	model, err := os.ReadFile(authzSchemaPath)
+	if err != nil {
+		t.Fatalf("reading the schema: %v", err)
+	}
+	syncer := spicedb.NewSyncer(c.client.PermissionsServiceClient, spicedb.WithSchema(schemas, string(model)))
+	reconcile := func(want int) {
+		t.Helper()
+		if err := syncer.Reconcile(t.Context(), fixed(spicedb.Desired{Accounts: []string{"bonds"}})); err != nil || schemas.written != want {
+			t.Fatalf("Reconcile = %v with the schema written %d times, want %d", err, schemas.written, want)
+		}
+	}
+	reconcile(1)
+	reconcile(1)
+	owner := identity.Caller{Holder: identity.HolderOwner, ID: "s"}
+	older := strings.ReplaceAll(string(model), "permission change = household->change_accounts", "permission change = nil")
+	if older == string(model) {
+		t.Fatal("the model has no such permission to take away; choose another")
+	}
+	if _, err := c.client.WriteSchema(t.Context(), &v1.WriteSchemaRequest{Schema: older}); err != nil {
+		t.Fatalf("WriteSchema: %v", err)
+	}
+	if c.may(owner, identity.ActionChange, "bonds") {
+		t.Fatal("the older schema decides as the model does")
+	}
+	reconcile(2)
+	if !c.may(owner, identity.ActionChange, "bonds") {
+		t.Error("the older schema still decides")
+	}
+	reconcile(2)
 }

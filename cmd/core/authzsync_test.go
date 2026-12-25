@@ -12,6 +12,8 @@ import (
 	"google.golang.org/grpc"
 
 	"github.com/arkadiuss/openfief/internal/identity/spicedb"
+	"github.com/arkadiuss/openfief/internal/ledger"
+	"github.com/arkadiuss/openfief/internal/portfolio"
 )
 
 // writeLog is a spicedb.Permissions that holds nothing and records the
@@ -51,13 +53,21 @@ type emptyStream[T any] struct{ grpc.ClientStream }
 
 func (emptyStream[T]) Recv() (*T, error) { return nil, io.EOF }
 
+// inSleeves is what the portfolio stores: the sleeve of each account in one.
+type inSleeves map[ledger.AccountID]portfolio.SleeveID
+
+func (m inSleeves) read(context.Context) (map[ledger.AccountID]portfolio.SleeveID, error) {
+	return m, nil
+}
+
 // TestPlacementSyncPassesIDsOn checks that the registry's placements reach
 // the syncer as the account's household and sleeve, and a removal as the
 // end of the sleeve relationship alone.
 func TestPlacementSyncPassesIDsOn(t *testing.T) {
 	t.Parallel()
 	w := &writeLog{}
-	p := placementSync{spicedb.NewSyncer(w)}
+	stored := inSleeves{"brokerage": "core"}
+	p := placementSync{syncer: spicedb.NewSyncer(w), sleeves: stored.read, behind: func() {}}
 	if err := p.AccountPlaced(t.Context(), "brokerage", "core"); err != nil {
 		t.Fatalf("AccountPlaced: %v", err)
 	}
@@ -68,6 +78,7 @@ func TestPlacementSyncPassesIDsOn(t *testing.T) {
 	if !slices.Equal(w.writes, want) {
 		t.Errorf("writes = %v, want %v", w.writes, want)
 	}
+	delete(stored, "brokerage")
 	if err := p.AccountRemoved(t.Context(), "brokerage"); err != nil {
 		t.Fatalf("AccountRemoved: %v", err)
 	}

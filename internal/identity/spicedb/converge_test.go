@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"slices"
+	"strconv"
 	"testing"
 
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
@@ -221,4 +222,100 @@ func deleted(f *fake, id string) bool {
 			return u.GetOperation() == v1.RelationshipUpdate_OPERATION_DELETE && u.GetRelationship().GetSubject().GetObject().GetObjectId() == id
 		})
 	})
+}
+
+// in reads that an account is in sleeve, "" for none.
+func in(sleeve string) func(context.Context) (string, error) {
+	return func(context.Context) (string, error) { return sleeve, nil }
+}
+
+// move is a placement or a removal of an account as the Syncer is told of it.
+type move func(*spicedb.Syncer, context.Context, string, func(context.Context) (string, error)) error
+
+// crossMoves has two processes write to f the moves outer and inner of one account, the
+// second between what the first reads and its first write, each with what it reads.
+func crossMoves(t *testing.T, f *fake, outer, inner move, outerSleeve, innerSleeve func(context.Context) (string, error)) {
+	t.Helper()
+	c := &crossing{fake: f}
+	c.before = func() {
+		if err := inner(spicedb.NewSyncer(f), t.Context(), "brokerage", innerSleeve); err != nil {
+			t.Errorf("the other process's change: %v", err)
+		}
+	}
+	if err := outer(spicedb.NewSyncer(c), t.Context(), "brokerage", outerSleeve); err != nil {
+		t.Fatalf("the change: %v", err)
+	}
+	if c.before != nil {
+		t.Fatal("the writes didn't cross")
+	}
+}
+
+// moved reads older once, as before a later change was stored, and newer after.
+func moved(older, newer string) func(context.Context) (string, error) {
+	reads := 0
+	return func(context.Context) (string, error) {
+		reads++
+		if reads == 1 {
+			return older, nil
+		}
+		return newer, nil
+	}
+}
+
+// TestTwoMovesThatCross checks that of two moves of one account in two processes whose
+// writes cross, the later one stays, whichever write lands last, and that the same holds
+// for a placement and a removal: SpiceDB holds the sleeve the portfolio says, or none.
+func TestTwoMovesThatCross(t *testing.T) {
+	t.Parallel()
+	place, remove := move((*spicedb.Syncer).AccountPlaced), move((*spicedb.Syncer).AccountUnplaced)
+	for name, tt := range map[string]struct {
+		first, second move
+		older, newer  string
+	}{
+		"moved twice":             {place, place, "core", "play"},
+		"placed and then removed": {place, remove, "core", ""},
+		"removed and then placed": {remove, place, "", "play"},
+	} {
+		t.Run(name+", the first write last", func(t *testing.T) {
+			t.Parallel()
+			f := &fake{tuples: []spicedb.Tuple{sleeveOf("bonds")}}
+			crossMoves(t, f, tt.first, tt.second, moved(tt.older, tt.newer), in(tt.newer))
+			wantSleeve(t, f, tt.newer)
+		})
+		t.Run(name+", the second write last", func(t *testing.T) {
+			t.Parallel()
+			f := &fake{tuples: []spicedb.Tuple{sleeveOf("bonds")}}
+			crossMoves(t, f, tt.second, tt.first, in(tt.newer), moved(tt.older, tt.newer))
+			wantSleeve(t, f, tt.newer)
+		})
+	}
+}
+
+// sleeveOf is the relationship of the account brokerage to sleeve.
+func sleeveOf(sleeve string) spicedb.Tuple {
+	return spicedb.Tuple{Resource: "account:brokerage", Relation: "sleeve", Subject: "sleeve:" + sleeve}
+}
+
+// wantSleeve checks that f holds brokerage in sleeve and in no other, or in none for "".
+func wantSleeve(t *testing.T, f *fake, sleeve string) {
+	t.Helper()
+	for _, s := range []string{"bonds", "core", "play"} {
+		if got := f.has(sleeveOf(s)); got != (s == sleeve) {
+			t.Errorf("SpiceDB holds the account in %s = %v, want it in %q only", s, got, sleeve)
+		}
+	}
+}
+
+// TestATableThatNeverStopsChanging checks that a reconcile whose every write is older
+// than the table by the time it lands says so, and doesn't report success.
+func TestATableThatNeverStopsChanging(t *testing.T) {
+	t.Parallel()
+	loads := 0
+	load := func(context.Context) (spicedb.Desired, error) {
+		loads++
+		return spicedb.Desired{Accounts: []string{"account-" + strconv.Itoa(loads)}}, nil
+	}
+	if err := spicedb.NewSyncer(&fake{}).Reconcile(t.Context(), load); !errors.Is(err, spicedb.ErrUnsettled) {
+		t.Errorf("Reconcile = %v, want ErrUnsettled", err)
+	}
 }

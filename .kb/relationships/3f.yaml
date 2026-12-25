@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94c6813f7785
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-readschema
+    to: TEST-identity-schema-restored
+    created_at: 2026-12-25T02:57:17.803Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09214adbfa78
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-readschema
+    to: REQ-identity-schema-restored
+    created_at: 2026-12-25T02:57:17.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-126a86d746bc

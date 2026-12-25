@@ -108,6 +108,9 @@ type Grants struct {
 	ping func(context.Context) error
 	// enforced is whether the authorizer in use limits holders to their grants.
 	enforced bool
+	// behind is told that the authorization model may not hold what the table does;
+	// nil when nobody repairs it.
+	behind func()
 }
 
 // NewGrants returns the grant use cases over store, checking script tokens
@@ -151,6 +154,14 @@ func (g *Grants) Enforced() bool { return g.enforced }
 // store nothing. ping is nil with the policy.
 func (g *Grants) WithPing(ping func(context.Context) error) *Grants {
 	g.ping = ping
+	return g
+}
+
+// WithRepair returns g telling behind, which must not block, each time a grant couldn't
+// be passed on to the authorization model (ErrGrantNotProjected), or may not have been:
+// whoever listens reconciles the two.
+func (g *Grants) WithRepair(behind func()) *Grants {
+	g.behind = behind
 	return g
 }
 
@@ -272,7 +283,8 @@ func (g *Grants) RevokeToken(ctx context.Context, actor identity.Actor, id ident
 	if err != nil {
 		return err
 	}
-	return g.settle(ctx, ended)
+	_, err = g.afterRevocation(ctx, actor, identity.GrantHolder{Kind: identity.GrantHolderScriptToken, ID: string(id)}, ended)
+	return err
 }
 
 // NewToken is what the owner chooses when creating a script token (D-210):
@@ -438,7 +450,8 @@ func (g *Grants) Cutover(ctx context.Context, actor identity.Actor) (int, error)
 
 // Sweep ends, on behalf of actor, the grants in force that outlived the
 // holder or the target they name: a script token that is unknown or was
-// revoked, a view plugin that is no longer installed, an account or a sleeve
+// revoked, a view plugin that is no longer installed, a viewer who was revoked, an
+// account or a sleeve
 // that is no longer stored. The core removes them with the record as it goes,
 // and this repairs what a crash or an outage in between left (D-209): an
 // account or a sleeve created later under the same ID would otherwise inherit
@@ -462,6 +475,28 @@ func (g *Grants) Sweep(ctx context.Context, actor identity.Actor) (int, error) {
 		total += n
 	}
 	return total, nil
+}
+
+// afterRevocation follows the revocation of holder, once it is committed with the end of
+// the grants in ended: it passes that on, and then ends the grants that holder was given
+// while the revocation was still open, which neither side saw. One given later finds
+// the holder gone (pass). It returns how many more it ended.
+func (g *Grants) afterRevocation(ctx context.Context, actor identity.Actor, holder identity.GrantHolder, ended []identity.Grant) (int, error) {
+	settleErr := g.settle(ctx, ended)
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), revokeTimeout)
+	defer cancel()
+	n, err := g.revoke(ctx, actor, identity.GrantMatch{Holder: holder})
+	if err != nil && !errors.Is(err, ErrGrantNotProjected) {
+		err = fmt.Errorf("%w: ending what %s was given meanwhile: %w", ErrGrantNotProjected, holder.Kind, err)
+	}
+	return n, errors.Join(settleErr, err)
+}
+
+// fellBehind tells whoever repairs the authorization model that it may lack something.
+func (g *Grants) fellBehind() {
+	if g.behind != nil {
+		g.behind()
+	}
 }
 
 // goneSides returns, in the order grants name them, each holder and each
@@ -490,8 +525,9 @@ func (g *Grants) goneSides(ctx context.Context, grants []identity.Grant) ([]iden
 
 // revoke ends the grants in force that m selects: first in the authorization
 // model, then, in one transaction, in the table with an audit entry each, and
-// then in the model again, since a Create may have written one in between. It
-// returns how many it ended, also when that last step fails.
+// then in the model again, since a Create may have written one in between. When the
+// table's change fails, the model gets back what it lost. It returns how many it ended,
+// also when that last step fails.
 func (g *Grants) revoke(ctx context.Context, actor identity.Actor, m identity.GrantMatch) (int, error) {
 	inForce, err := g.store.Grants(ctx, m, true)
 	if err != nil {
@@ -510,7 +546,7 @@ func (g *Grants) revoke(ctx context.Context, actor identity.Actor, m identity.Gr
 		return revokeErr
 	})
 	if err != nil {
-		return 0, fmt.Errorf("revoking: %w", err)
+		return 0, errors.Join(fmt.Errorf("revoking: %w", err), g.settle(ctx, inForce))
 	}
 	return len(ended), g.settle(ctx, ended)
 }
@@ -604,10 +640,13 @@ func (g *Grants) record(ctx context.Context, actor identity.Actor, action identi
 
 // pass passes grants that were just stored on to the authorization model. First it checks
 // again that the holder and the target of each exist, and ends, as the core, one whose
-// don't. What deletes a holder or a target ends the grants it finds after that, so of a
-// grant made meanwhile one of the two sees the other, and a name another gets later never
-// comes with a grant. It returns how many ended so.
+// don't. What deletes or revokes a holder or a target ends the grants it finds once that
+// is committed (afterRevocation), so of a grant made meanwhile one of the two sees the
+// other, and a name another gets later never comes with a grant. It goes on when the
+// caller has gone, for revokeTimeout at most. It returns how many ended so.
 func (g *Grants) pass(ctx context.Context, grants []identity.Grant) (int, error) {
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), revokeTimeout)
+	defer cancel()
 	core := identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID}
 	var failed error
 	ended := 0
@@ -674,6 +713,7 @@ func (g *Grants) settle(ctx context.Context, grants []identity.Grant) error {
 	if err != nil {
 		return err
 	}
+	g.fellBehind()
 	return fmt.Errorf("%w: it kept changing meanwhile", ErrGrantNotProjected)
 }
 
@@ -699,6 +739,7 @@ func (g *Grants) areInForce(ctx context.Context, grants []identity.Grant) ([]boo
 	for i := range grants {
 		found, err := g.store.Grants(ctx, identity.GrantMatch{Holder: grants[i].Holder, Target: grants[i].Target}, true)
 		if err != nil {
+			g.fellBehind()
 			return nil, fmt.Errorf("%w: reading the grants again: %w", ErrGrantNotProjected, err)
 		}
 		out[i] = len(found) > 0
@@ -729,6 +770,7 @@ func (g *Grants) project(ctx context.Context, grants []identity.Grant) error {
 		return nil
 	}
 	if err := g.proj.ProjectGrants(ctx, grants); err != nil {
+		g.fellBehind()
 		return fmt.Errorf("%w: %w", ErrGrantNotProjected, err)
 	}
 	return nil
@@ -740,6 +782,7 @@ func (g *Grants) unproject(ctx context.Context, grants []identity.Grant) error {
 		return nil
 	}
 	if err := g.proj.UnprojectGrants(ctx, grants); err != nil {
+		g.fellBehind()
 		return fmt.Errorf("removing from the authorization model: %w", err)
 	}
 	return nil
@@ -811,7 +854,7 @@ func (g *Grants) missing(ctx context.Context, m identity.GrantMatch) (bool, erro
 
 // holderGone reports whether a holder is certainly gone: a script token
 // unknown or revoked (an expired one is left, as it is no event), a view
-// plugin not installed.
+// plugin not installed, a viewer unknown or revoked.
 func (g *Grants) holderGone(ctx context.Context, h identity.GrantHolder) (bool, error) {
 	switch h.Kind {
 	case identity.GrantHolderScriptToken:
@@ -833,8 +876,24 @@ func (g *Grants) holderGone(ctx context.Context, h identity.GrantHolder) (bool, 
 		}
 		return !ok, nil
 	case identity.GrantHolderPerson:
+		return g.viewerGone(ctx, h.ID)
 	}
 	return false, nil
+}
+
+// viewerGone reports whether the viewer id is certainly gone: unknown, or revoked.
+func (g *Grants) viewerGone(ctx context.Context, id string) (bool, error) {
+	if g.people == nil {
+		return false, nil // nobody to ask
+	}
+	p, err := g.people.Person(ctx, id)
+	if errors.Is(err, ErrUnknownPerson) {
+		return true, nil
+	}
+	if err != nil {
+		return false, fmt.Errorf("looking for the person: %w", err)
+	}
+	return !p.Active(), nil
 }
 
 // saveGrant stores grant and, when it is new, the audit entry that actor made

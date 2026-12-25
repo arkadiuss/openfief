@@ -321,6 +321,80 @@ func TestDemoSweepsWhateverItReads(t *testing.T) {
 	}
 }
 
+// TestDemoReconcilesWhatDidNotReachSpiceDB checks that a demo core reconciles at its
+// next poll after a change that may not have reached SpiceDB, with the same accounts.
+func TestDemoReconcilesWhatDidNotReachSpiceDB(t *testing.T) {
+	t.Parallel()
+	az := authorization{start: &startState{behind: make(chan struct{}, 1)}}
+	az.markStarted()
+	d := newDemoLedger("demo-xtb")
+	go az.followDemo(t.Context(), d.load, d.reconcile, time.Millisecond, time.Hour, slog.New(slog.DiscardHandler))
+	d.answer(t, nil)
+	quietFor(t, d.calls, "again with the same accounts")
+	az.fellBehind()
+	d.answer(t, nil)
+	quietFor(t, d.calls, "again once it was repaired")
+}
+
+// TestCoreFollowsItsTables checks that a core reconciles SpiceDB after a change that may
+// not have reached it, again until that succeeds and not after, never before the start's
+// reconcile succeeded, and that it stops with its context.
+func TestCoreFollowsItsTables(t *testing.T) {
+	t.Parallel()
+	az := authorization{start: &startState{behind: make(chan struct{}, 1)}}
+	d := newDemoLedger()
+	var logged lockedBuffer
+	ctx, stop := context.WithCancel(t.Context())
+	done := make(chan struct{})
+	go func() {
+		az.followTables(ctx, d.reconcile, time.Hour, time.Millisecond, slog.New(slog.NewTextHandler(&logged, nil)))
+		close(done)
+	}()
+	az.fellBehind()
+	quietFor(t, d.calls, "before the start's reconcile succeeded")
+	az.markStarted()
+	quietFor(t, d.calls, "although nothing failed")
+	az.fellBehind()
+	az.fellBehind() // two changes that failed at once need one reconcile
+	for range 3 {
+		d.answer(t, errNoDatabase)
+	}
+	d.answer(t, nil)
+	quietFor(t, d.calls, "again once it succeeded")
+	if out := logged.String(); strings.Count(out, "level=WARN") != 1 || strings.Contains(out, errNoDatabase.Error()) {
+		t.Errorf("three failures in a row were not logged as one warning without their text:\n%s", out)
+	}
+	if out := logged.String(); strings.Count(out, "level=INFO") != 1 || !strings.Contains(out, "failures=3") {
+		t.Errorf("the success after three failures was not logged once with their number:\n%s", out)
+	}
+	stop()
+	select {
+	case <-done:
+	case <-time.After(waitDeadline):
+		t.Fatal("followTables did not stop with its context")
+	}
+}
+
+// TestCoreReconcilesNowAndThen checks the backstop: a core reconciles every so often
+// although no change of its own failed, and warns as often of a SpiceDB that stays down.
+func TestCoreReconcilesNowAndThen(t *testing.T) {
+	t.Parallel()
+	az := authorization{start: &startState{behind: make(chan struct{}, 1)}}
+	az.markStarted()
+	d := newDemoLedger()
+	var logged lockedBuffer
+	go az.followTables(t.Context(), d.reconcile, time.Millisecond, 2*time.Millisecond, slog.New(slog.NewTextHandler(&logged, nil)))
+	for range 3 {
+		d.answer(t, nil)
+	}
+	for n := 0; strings.Count(logged.String(), "level=WARN") < 2; n++ {
+		if n == 1000 {
+			t.Fatalf("a SpiceDB that stays down was logged once in %d failures:\n%s", n, logged.String())
+		}
+		d.answer(t, errNoDatabase)
+	}
+}
+
 // TestPlacementsIgnoreOrder checks that the same accounts and sleeves in
 // another order read as the same, and a moved account as a change.
 func TestPlacementsIgnoreOrder(t *testing.T) {

@@ -13,6 +13,8 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/identity/spicedb"
@@ -89,14 +91,14 @@ func TestSyncerPlacesAnAccount(t *testing.T) {
 	s := spicedb.NewSyncer(f)
 	ctx := t.Context()
 
-	if err := s.AccountPlaced(ctx, "brokerage", "core"); err != nil {
+	if err := s.AccountPlaced(ctx, "brokerage", in("core")); err != nil {
 		t.Fatalf("AccountPlaced: %v", err)
 	}
-	if err := s.AccountPlaced(ctx, "brokerage", "core"); err != nil {
+	if err := s.AccountPlaced(ctx, "brokerage", in("core")); err != nil {
 		t.Fatalf("AccountPlaced again: %v", err)
 	}
 	writes := len(f.writes)
-	if err := s.AccountPlaced(ctx, "brokerage", "play"); err != nil {
+	if err := s.AccountPlaced(ctx, "brokerage", in("play")); err != nil {
 		t.Fatalf("AccountPlaced move: %v", err)
 	}
 	if got := len(f.writes) - writes; got != 1 {
@@ -125,11 +127,11 @@ func TestSyncerUnplacesAnAccount(t *testing.T) {
 	f := &fake{tuples: grantTuples()}
 	s := spicedb.NewSyncer(f)
 	ctx := t.Context()
-	if err := s.AccountPlaced(ctx, "brokerage", "core"); err != nil {
+	if err := s.AccountPlaced(ctx, "brokerage", in("core")); err != nil {
 		t.Fatalf("AccountPlaced: %v", err)
 	}
 	for range 2 { // idempotent
-		if err := s.AccountUnplaced(ctx, "brokerage"); err != nil {
+		if err := s.AccountUnplaced(ctx, "brokerage", in("")); err != nil {
 			t.Fatalf("AccountUnplaced: %v", err)
 		}
 	}
@@ -307,8 +309,8 @@ func TestSyncerFails(t *testing.T) {
 	t.Parallel()
 	ctx := t.Context()
 	calls := map[string]func(s *spicedb.Syncer) error{
-		"AccountPlaced":   func(s *spicedb.Syncer) error { return s.AccountPlaced(ctx, "a", "core") },
-		"AccountUnplaced": func(s *spicedb.Syncer) error { return s.AccountUnplaced(ctx, "a") },
+		"AccountPlaced":   func(s *spicedb.Syncer) error { return s.AccountPlaced(ctx, "a", in("core")) },
+		"AccountUnplaced": func(s *spicedb.Syncer) error { return s.AccountUnplaced(ctx, "a", in("")) },
 		"Reconcile": func(s *spicedb.Syncer) error {
 			return s.Reconcile(ctx, fixed(spicedb.Desired{Accounts: []string{"a"}}))
 		},
@@ -335,7 +337,7 @@ func TestSyncerRefusesAnIDItCantTake(t *testing.T) {
 	ctx := t.Context()
 	f := &fake{}
 	s := spicedb.NewSyncer(f)
-	if err := s.AccountPlaced(ctx, "", "core"); !errors.Is(err, spicedb.ErrInvalidID) {
+	if err := s.AccountPlaced(ctx, "", in("core")); !errors.Is(err, spicedb.ErrInvalidID) {
 		t.Errorf("AccountPlaced of no ID = %v, want ErrInvalidID", err)
 	}
 	if err := s.Reconcile(ctx, fixed(spicedb.Desired{Accounts: []string{"a", ""}})); !errors.Is(err, spicedb.ErrInvalidID) {
@@ -349,7 +351,7 @@ func TestSyncerRefusesAnIDItCantTake(t *testing.T) {
 // TestSyncerReportsAFailedWrite checks a write that fails after a good read.
 func TestSyncerReportsAFailedWrite(t *testing.T) {
 	t.Parallel()
-	err := spicedb.NewSyncer(&writeFails{}).AccountPlaced(t.Context(), "a", "core")
+	err := spicedb.NewSyncer(&writeFails{}).AccountPlaced(t.Context(), "a", in("core"))
 	if !errors.Is(err, errSpiceDB) {
 		t.Errorf("AccountPlaced = %v, want the write's error", err)
 	}
@@ -369,27 +371,55 @@ func TestSyncerReportsAFailedLoad(t *testing.T) {
 }
 
 // schemaLog is a spicedb.Schemas that records the schemas written, and fails
-// them all with err.
+// them all with err. As SpiceDB does, it gives the one it holds back in a form of its own.
 type schemaLog struct {
 	written []string
+	held    string
 	err     error
+}
+
+func (l *schemaLog) ReadSchema(context.Context, *v1.ReadSchemaRequest, ...grpc.CallOption) (*v1.ReadSchemaResponse, error) {
+	if l.held == "" {
+		return nil, fmt.Errorf("fake SpiceDB: %w", status.Error(codes.NotFound, "no schema has been defined"))
+	}
+	return &v1.ReadSchemaResponse{SchemaText: "/* as SpiceDB has it */ " + l.held}, nil
 }
 
 func (l *schemaLog) WriteSchema(_ context.Context, in *v1.WriteSchemaRequest, _ ...grpc.CallOption) (*v1.WriteSchemaResponse, error) {
 	if l.err != nil {
 		return nil, l.err
 	}
-	l.written = append(l.written, in.GetSchema())
+	l.held = in.GetSchema()
+	l.written = append(l.written, l.held)
 	return &v1.WriteSchemaResponse{}, nil
 }
 
-// TestSyncerWritesTheSchemaFirst checks that every Reconcile writes the
-// schema it was given before it reads or writes a relationship, and that a
-// schema SpiceDB refuses stops it with nothing written.
+// TestSyncerWritesAReplacedSchemaAgain checks that a Reconcile which finds another schema
+// than the one written, or none, writes it again: SpiceDB's database was restored, or
+// replaced by an empty one.
+func TestSyncerWritesAReplacedSchemaAgain(t *testing.T) {
+	t.Parallel()
+	l := &schemaLog{}
+	s := spicedb.NewSyncer(&fake{}, spicedb.WithSchema(l, "definition person {}"))
+	d := fixed(spicedb.Desired{Accounts: []string{"a"}})
+	if err := s.Reconcile(t.Context(), d); err != nil {
+		t.Fatalf("Reconcile: %v", err)
+	}
+	for i, other := range []string{"definition older {}", ""} {
+		l.held = other
+		if err := s.Reconcile(t.Context(), d); err != nil || len(l.written) != i+2 || l.held != "definition person {}" {
+			t.Errorf("Reconcile with %q held = %v, now %q after %d writes, want the given schema written again", other, err, l.held, len(l.written))
+		}
+	}
+}
+
+// TestSyncerWritesTheSchemaFirst checks that the first Reconcile writes the
+// schema it was given before it reads or writes a relationship, a later one not, and
+// that a schema SpiceDB refuses stops it with nothing written.
 func TestSyncerWritesTheSchemaFirst(t *testing.T) {
 	t.Parallel()
 	d := spicedb.Desired{Accounts: []string{"a"}}
-	t.Run("written once per reconcile", func(t *testing.T) {
+	t.Run("written once", func(t *testing.T) {
 		t.Parallel()
 		f, l := &fake{}, &schemaLog{}
 		s := spicedb.NewSyncer(f, spicedb.WithSchema(l, "definition person {}"))
@@ -398,8 +428,8 @@ func TestSyncerWritesTheSchemaFirst(t *testing.T) {
 				t.Fatalf("Reconcile: %v", err)
 			}
 		}
-		if len(l.written) != 2 || l.written[0] != "definition person {}" {
-			t.Errorf("schemas written = %q, want the given schema twice", l.written)
+		if len(l.written) != 1 || l.written[0] != "definition person {}" {
+			t.Errorf("schemas written = %q, want the given schema once", l.written)
 		}
 		if len(f.writes) != 1 {
 			t.Errorf("relationship writes = %d, want 1: the second reconcile changes nothing", len(f.writes))

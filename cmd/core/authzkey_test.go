@@ -46,7 +46,7 @@ func requireRefused(t *testing.T, g *keyGate, az authorization, when string) {
 	if err := az.syncer.ProjectGrants(t.Context(), nil); !errors.Is(err, errSpiceDBKeyPending) {
 		t.Errorf("%s: ProjectGrants = %v, want errSpiceDBKeyPending", when, err)
 	}
-	if err := az.syncer.AccountPlaced(t.Context(), "brokerage", "core"); !errors.Is(err, errSpiceDBKeyPending) {
+	if err := az.syncer.AccountPlaced(t.Context(), "brokerage", nil); !errors.Is(err, errSpiceDBKeyPending) {
 		t.Errorf("%s: AccountPlaced = %v, want errSpiceDBKeyPending", when, err)
 	}
 	if g.isConnected() {

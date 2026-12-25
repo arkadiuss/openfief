@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-authz-spicedb-schema",
+  "sourceFile": "internal/identity/spicedb/syncer.go",
+  "symbol": "Syncer.writeSchema",
+  "verdict": "keeps",
+  "note": "The same embedded schema is written, first and whenever SpiceDB holds another. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:be099bfcfdcc554b482c96097cd8c11dd2c19209b16867168c61190bd8ee1b6b",
+  "codeHash": "sha256:be1e06d9c9e7f34c337372429c75a70f28586977d2abfd63331a6e3a1ca28dc6",
+  "startLine": 422,
+  "endLine": 446,
+  "recordedAt": "2026-12-25T03:29:52.005Z"
+}

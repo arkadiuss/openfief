@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-per-account-sleeve-household",
+  "sourceFile": "internal/identity/app/grants.go",
+  "symbol": "Grants.project",
+  "verdict": "keeps",
+  "note": "The owner still grants accounts, sleeves or the household and nothing else. A failed call now also asks for a reconcile. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
+  "codeHash": "sha256:866c2f0b46013ec08ae4913571bd7f514b2def778d5ae2aec9659a68e84882e7",
+  "startLine": 768,
+  "endLine": 777,
+  "recordedAt": "2026-12-25T03:29:52.005Z"
+}

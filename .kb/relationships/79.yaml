@@ -1693,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75df4c0b2251
+  - type: executable_for
+    from: SYM-rights-cmd-core-authz-test-testnewauthorizationspicedb
+    to: TEST-core-authz-flags
+    created_at: 2026-12-25T02:54:01.089Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d14daaceb934

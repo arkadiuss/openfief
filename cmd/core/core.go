@@ -335,8 +335,9 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 		dir.plugins = installed
 	}
 	grants := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now)
-	opts := append(az.registryOptions(), portfolioapp.WithPlacementObserver(grantCleanup{grants}))
-	sleeves := portfolioapp.NewRegistry(portfoliopg.New(joined(pool)), l, opts...)
+	placements := portfoliopg.New(joined(pool))
+	opts := append(az.registryOptions(placements.AccountSleeves), portfolioapp.WithPlacementObserver(grantCleanup{grants}))
+	sleeves := portfolioapp.NewRegistry(placements, l, opts...)
 	dir.sleeves = sleeves
 	if az.syncer == nil {
 		// Under the policy a viewer views what their grants cover (D-65, D-209); SpiceDB decides that when it answers.
@@ -351,7 +352,9 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 		acc.reconcile = az.startReconcile(ctx, load, log)
 		if cfg.Auth.DemoSessions {
 			// The demo's loader reseeds the ledger next to a running core, past the start's reconcile.
-			go az.followDemo(ctx, load, acc.reconcile, demoPollEvery, demoReconcileEvery, log)
+			go az.followDemo(ctx, load, acc.reconcile, demoPollEvery, reconcileEvery, log)
+		} else {
+			go az.followTables(ctx, acc.reconcile, reconcileEvery, reconcileAfter, log)
 		}
 	}
 	if installed != nil {

@@ -257,11 +257,14 @@ func TestContractGrantsFollowTheSchema(t *testing.T) {
 
 	// An account added later: placed in the sleeve through the syncer, as the
 	// registry does, and one that is in none.
-	if err := c.syncer.AccountPlaced(t.Context(), "later", "core"); err != nil {
+	if err := c.syncer.AccountPlaced(t.Context(), "later", in("core")); err != nil {
 		t.Fatalf("AccountPlaced: %v", err)
 	}
-	if err := c.syncer.AccountPlaced(t.Context(), "unplaced", ""); err != nil {
-		t.Fatalf("AccountPlaced without a sleeve: %v", err)
+	if err := c.syncer.AccountPlaced(t.Context(), "unplaced", in("core")); err != nil {
+		t.Fatalf("AccountPlaced: %v", err)
+	}
+	if err := c.syncer.AccountUnplaced(t.Context(), "unplaced", in("")); err != nil {
+		t.Fatalf("AccountUnplaced: %v", err)
 	}
 	check("sleeve grant covers a later account", sleeveToken, view, "later", true)
 	check("sleeve grant skips an account in no sleeve", sleeveToken, view, "unplaced", false)
@@ -273,7 +276,7 @@ func TestContractGrantsFollowTheSchema(t *testing.T) {
 
 	// Taken out of its sleeve, an account is the sleeve grant's no more, and
 	// the owner keeps it.
-	if err := c.syncer.AccountUnplaced(t.Context(), "later"); err != nil {
+	if err := c.syncer.AccountUnplaced(t.Context(), "later", in("")); err != nil {
 		t.Fatalf("AccountUnplaced: %v", err)
 	}
 	check("a removed sleeve tuple removes access", sleeveToken, view, "later", false)
@@ -283,7 +286,7 @@ func TestContractGrantsFollowTheSchema(t *testing.T) {
 	// Moved to another sleeve, the first sleeve's grant ends with it.
 	playGrant := viewerGrant(identity.GrantHolderViewPlugin, "one-account", sleeveTarget("play"))
 	c.project(playGrant)
-	if err := c.syncer.AccountPlaced(t.Context(), "brokerage", "play"); err != nil {
+	if err := c.syncer.AccountPlaced(t.Context(), "brokerage", in("play")); err != nil {
 		t.Fatalf("AccountPlaced move: %v", err)
 	}
 	check("a move ends the old sleeve's grant", sleeveToken, view, "brokerage", false)

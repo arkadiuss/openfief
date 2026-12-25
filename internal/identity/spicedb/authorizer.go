@@ -34,6 +34,7 @@ type Permissions interface {
 // Schemas is the part of SpiceDB's schema service the Syncer needs; authzed-go's
 // SchemaServiceClient implements it.
 type Schemas interface {
+	ReadSchema(ctx context.Context, in *v1.ReadSchemaRequest, opts ...grpc.CallOption) (*v1.ReadSchemaResponse, error)
 	WriteSchema(ctx context.Context, in *v1.WriteSchemaRequest, opts ...grpc.CallOption) (*v1.WriteSchemaResponse, error)
 }
 
@@ -60,10 +61,10 @@ func WithTimeout(d time.Duration) Option {
 	return func(o *options) { o.timeout = d }
 }
 
-// WithSchema makes a Syncer write schema through schemas at the start of every
-// Reconcile, so SpiceDB always holds the model this build of the core was
-// written against (D-164). Writing the schema it already holds changes
-// nothing.
+// WithSchema makes a Syncer write schema through schemas before anything else its
+// first Reconcile does, and again in any later one that finds another schema, so SpiceDB
+// holds the model this build of the core was written against (D-164), also when its
+// database was replaced. Writing the schema it already holds changes nothing.
 func WithSchema(schemas Schemas, schema string) Option {
 	return func(o *options) { o.schemas, o.schema = schemas, schema }
 }
