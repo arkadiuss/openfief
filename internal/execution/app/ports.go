@@ -59,6 +59,10 @@ var (
 	// ErrRateLimited reports an intent that wasn't taken because its agent sent as many as
 	// its rules allow, and an earlier one was rejected for that already (Attempts).
 	ErrRateLimited = errors.New("the agent sent as many intents as its rules allow")
+	// ErrOverLimit reports an attempt over the limit that isn't recorded before it is known
+	// whether the gateway takes an intent now (Attempt.Open). No caller of BudgetLedger
+	// sees it.
+	ErrOverLimit = errors.New("the attempt is over the rate limit")
 	// ErrExpired reports an intent past its own expiry, which is neither approved nor
 	// routed any more. It holds its reservation until BudgetLedger.Expire.
 	ErrExpired = errors.New("the intent has expired")
@@ -150,6 +154,9 @@ type Attempt struct {
 	At     time.Time
 	Most   int
 	Window time.Duration
+	// Open says that the gateway takes an intent of the fief now, as it was asked just
+	// before. Only an attempt over the limit needs it.
+	Open bool
 }
 
 // Attempted is an attempt that was recorded.
@@ -179,13 +186,20 @@ type Attempts interface {
 	//   - ErrRateLimited when an intent was rejected for the limit in the window, or OverTries
 	//     attempts over the limit are there,
 	//   - ErrUnavailable in place of that when the ID was sent before and no intent has it:
-	//     that attempt may still become one.
+	//     that attempt may still become one,
+	//   - ErrOverLimit when none of these holds and a isn't Open: nothing would come of it, and
+	//     its place is for one the owner is told of.
 	//
 	// So the window's first intent over the limit is one like any other, with its decision
 	// and its event.
 	Attempt(ctx context.Context, a *Attempt) (Attempted, error)
+	// Hold keeps an attempt from being given back until the transaction that ctx carries ends,
+	// which is how GiveBack knows whether an intent came of it.
+	Hold(ctx context.Context, number int64) error
 	// GiveBack takes back an attempt over the limit that no intent came of, so that it doesn't
-	// keep out the one the owner is to be told of. It does nothing for any other.
+	// keep out the one the owner is to be told of. It waits for a transaction that holds the
+	// attempt (Hold), which may commit though whoever began it was told that it failed. It does
+	// nothing for any other attempt.
 	GiveBack(ctx context.Context, number int64) error
 }
 

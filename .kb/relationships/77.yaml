@@ -1553,3 +1553,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f87d41ca8e74
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-losingstore-intx
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T10:12:15.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba2793d352cb

@@ -82,6 +82,9 @@ func (l *BudgetLedger) submit(ctx context.Context, j *judge) (execution.Intent, 
 	}
 	var out execution.Intent
 	err := l.fiefs.InTx(ctx, func(ctx context.Context) error {
+		if bad := l.holdAttempt(ctx, j); bad != nil {
+			return bad
+		}
 		kills, bad := l.fiefs.KillsOver(ctx, j.submission.Request.Fief)
 		if bad != nil {
 			return fmt.Errorf("reading the kills: %w", bad)
@@ -106,11 +109,24 @@ func (l *BudgetLedger) submit(ctx context.Context, j *judge) (execution.Intent, 
 	return out, err //nolint:wrapcheck // Submit wraps it
 }
 
+// holdAttempt keeps j's attempt, if it is over the limit, from being given back before the
+// transaction that ctx carries has ended.
+func (l *BudgetLedger) holdAttempt(ctx context.Context, j *judge) error {
+	if !j.over {
+		return nil
+	}
+	if err := l.store.Hold(ctx, j.attempt); err != nil {
+		return fmt.Errorf("%w: holding the attempt: %w", ErrUnavailable, err)
+	}
+	return nil
+}
+
 // giveBackWithin is how long an attempt's place may take to be given back.
 const giveBackWithin = 5 * time.Second
 
 // giveBack gives back the place that j's attempt has among those over the limit, since no
-// intent came of it (Attempts.GiveBack), also when whoever sent it is gone.
+// intent came of it (Attempts.GiveBack), also when whoever sent it is gone. If it can't be
+// known in time whether one did, the attempt stays and counts.
 func (l *BudgetLedger) giveBack(ctx context.Context, j *judge) error {
 	if !j.over {
 		return nil
@@ -305,17 +321,23 @@ func (l *BudgetLedger) prepare(ctx context.Context, j *judge) error {
 	if bad := l.record(ctx, j, b, &Attempt{Fief: i.Fief, Intent: i.ID, At: at, Most: b.most, Window: b.window}); bad != nil {
 		return bad
 	}
-	if bad := l.available(ctx, i.Fief); bad != nil {
-		return bad
-	}
 	j.rulebook = b
 	return l.consult(ctx, j, &i, &rec)
 }
 
 // record records the attempt a to send j's intent, and tells b what the agent sent before.
-// It fails with ErrRateLimited or ErrIntentExists for one too many (Attempts).
+// It fails with ErrRateLimited or ErrIntentExists for one too many (Attempts), and while the
+// gateway takes no intent of the fief (available). That is asked after the attempt is
+// recorded, which counts whatever comes of it, but before it for one over the limit.
 func (l *BudgetLedger) record(ctx context.Context, j *judge, b *rulebook, a *Attempt) error {
 	did, err := l.store.Attempt(ctx, a)
+	if errors.Is(err, ErrOverLimit) {
+		if bad := l.available(ctx, a.Fief); bad != nil {
+			return bad
+		}
+		a.Open = true
+		did, err = l.store.Attempt(ctx, a)
+	}
 	if errors.Is(err, ErrRateLimited) || errors.Is(err, ErrIntentExists) {
 		return err //nolint:wrapcheck // Submit wraps it
 	}
@@ -324,7 +346,10 @@ func (l *BudgetLedger) record(ctx context.Context, j *judge, b *rulebook, a *Att
 	}
 	j.attempt, j.over = did.Number, did.Over
 	b.activity = execution.Activity{Repeats: did.Before}
-	return nil
+	if a.Open {
+		return nil
+	}
+	return l.available(ctx, a.Fief)
 }
 
 // consult asks for the market data and the fees that the intent i is judged with, unless

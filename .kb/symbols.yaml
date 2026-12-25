@@ -329300,3 +329300,68 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-sales
+  - id: SYM-m1-execution-app-submit-budgetledger-holdattempt
+    title: BudgetLedger.holdAttempt
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T10:11:26.603Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rate-flood
+      - type: implements
+        target: REQ-execution-rate-limit-stops-a-flood
+  - id: SYM-m1-execution-postgres-attempts-store-hold
+    title: Store.Hold
+    status: active
+    sourceFile: internal/execution/postgres/attempts.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T10:11:38.382Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rate-flood
+      - type: implements
+        target: REQ-execution-rate-limit-stops-a-flood
+  - id: SYM-m1-cmd-core-fiefrateflood-test-losingstore-intx
+    title: losingStore.InTx
+    status: active
+    sourceFile: cmd/core/fiefrateflood_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T10:12:04.711Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rate-flood
+  - id: SYM-m1-cmd-core-fiefrateflood-test-testanintentthatlandslatekeepsitsattempt
+    title: TestAnIntentThatLandsLateKeepsItsAttempt
+    status: active
+    sourceFile: cmd/core/fiefrateflood_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T10:12:22.416Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rate-flood
+  - id: SYM-m1-cmd-core-fiefrateflood-test-losingstore
+    title: losingStore
+    status: active
+    sourceFile: cmd/core/fiefrateflood_test.go
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the coordinator session's brief on sales, the scope's expiry and the rate limit, 2026-12-25
+      recorded_at: 2026-12-25T12:20:31.597Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rate-flood
