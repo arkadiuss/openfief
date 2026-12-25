@@ -114,6 +114,16 @@ type ledgerSources struct {
 	// onMarket is called when the market data is read, if set, and onCash when the
 	// sleeve's cash is, and onAccountCash when an account's is.
 	onMarket, onCash, onAccountCash func()
+	// signers tell whether the passkey behind an approval still works. Without them each
+	// does, since these tests' approvals are nobody's.
+	signers fiefsapp.Signers
+}
+
+func (s *ledgerSources) HoldSigner(ctx context.Context, by fiefs.Approval) error {
+	if s.signers == nil {
+		return nil
+	}
+	return s.signers.HoldSigner(ctx, by) //nolint:wrapcheck // the test reads the port's own error
 }
 
 func (s *ledgerSources) Policy(context.Context, fiefs.ID) (executionapp.Policy, error) {
@@ -336,7 +346,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	store := &clockedStore{Store: fiefspg.New(joined(pool), fiefspg.WithKillPools(joined(kills.recording), joined(kills.stopping))), now: func() time.Time { return f.at }}
 	f.store = store
 	intents := executionpg.New(joined(pool))
-	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.outbox)
+	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.sources, f.outbox)
 	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.outbox)
 	return f
 }

@@ -154,11 +154,20 @@ func (s *Fiefs) addRuleSet(ctx context.Context, id fiefs.ID, r *StoredRuleSet) e
 	return nil
 }
 
-// hasApprovedRules fails with ErrNoRuleSet unless the fief id has a rule set in force
-// (StoredRuleSet.InForce).
-func (s *Fiefs) hasApprovedRules(ctx context.Context, id fiefs.ID) error {
-	_, err := s.RuleSet(ctx, id)
-	return err
+// standsApproved fails with ErrNoRuleSet unless the approved fief id has a rule set in
+// force (StoredRuleSet.InForce), and with ErrSignerGone unless the passkey that signed it
+// still works, which it then does until the transaction ends. An approved fief's rule set
+// is of the approval that approved it, since only a fief activated since gets another. The
+// caller holds the fief.
+func (s *Fiefs) standsApproved(ctx context.Context, id fiefs.ID) error {
+	r, err := s.RuleSet(ctx, id)
+	if err != nil {
+		return err
+	}
+	if err := s.signers.HoldSigner(ctx, r.Approval); err != nil {
+		return fmt.Errorf("the approval's passkey: %w", err)
+	}
+	return nil
 }
 
 // ChangeRules replaces the rule set of an active or suspended fief with c.To, whole, on

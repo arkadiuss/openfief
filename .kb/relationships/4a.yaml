@@ -1448,3 +1448,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56cd8799fda9
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-holdsigner
+    to: TEST-core-fief-signer
+    created_at: 2026-12-25T10:24:05.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d7845f76aaf
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-holdsigner
+    to: TEST-identity-approval-signer
+    created_at: 2026-12-25T10:24:05.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbaa64d6a274
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-holdsigner
+    to: REQ-fiefs-activation-signer
+    created_at: 2026-12-25T10:24:05.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d953fd49709f

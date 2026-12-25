@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c95fb8951573
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefsigner-test-testremovalcrossestheactivation
+    to: TEST-core-fief-signer
+    created_at: 2026-12-25T10:24:36.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6e1d93556b0

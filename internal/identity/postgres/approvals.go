@@ -301,6 +301,21 @@ func (t approvalTable) UsedApprovals(ctx context.Context, credentialID []byte) (
 		ORDER BY kind, subject, decided_at`, credentialID)
 }
 
+// HoldSigner locks the row of the passkey that signed the used approval id against its
+// removal until the transaction ends, or fails with an error wrapping app.ErrUnknownPasskey
+// when it is gone or disabled, or there is no such approval.
+func (t approvalTable) HoldSigner(ctx context.Context, id identity.ApprovalID) error {
+	tag, err := t.on(ctx).Exec(ctx, `SELECT FROM identity.passkeys WHERE disabled_at IS NULL
+		AND credential_id = (SELECT credential_id FROM identity.approvals WHERE id = $1 AND state = 'used') FOR SHARE`, string(id))
+	if err != nil {
+		return fmt.Errorf("holding a passkey: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return app.ErrUnknownPasskey
+	}
+	return nil
+}
+
 // DueApprovals returns up to limit pending approvals whose expiry has come by
 // at, in the order of their cursors, from the one that follows after.
 func (t approvalTable) DueApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error) {

@@ -307385,17 +307385,20 @@ symbols:
       - type: implements
         target: REQ-fiefs-rule-set-approved
   - id: SYM-m1-fiefs-app-rulesets-fiefs-hasapprovedrules
-    title: Fiefs.hasApprovedRules
+    title: Fiefs.standsApproved
     status: active
     sourceFile: internal/fiefs/app/rulesets.go
     origin:
       kind: agent
-      ref: Author decisions D-240 and D-242 to D-244 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the fiefs' rule parameters, 2026-12-24
-      recorded_at: 2026-12-24T15:58:24.781Z
+      recorded_at: 2026-12-25T10:22:50.111Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-core-fief-rules
+      - type: covered_by
+        target: TEST-core-fief-signer
+      - type: implements
+        target: REQ-fiefs-activation-signer
       - type: implements
         target: REQ-fiefs-rule-set-approved
   - id: SYM-m1-fiefs-app-rulesets-fiefs-changerules
@@ -331221,3 +331224,181 @@ symbols:
         target: TEST-views-connectapi-uiv2
       - type: implements
         target: REQ-views-price-volume
+  - id: SYM-approval-fiefs-app-ports-signers
+    title: Signers
+    status: active
+    sourceFile: internal/fiefs/app/ports.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:23:25.885Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-signer
+      - type: implements
+        target: REQ-fiefs-activation-signer
+  - id: SYM-approval-identity-app-approvalsigner-approvals-holdsigner
+    title: Approvals.HoldSigner
+    status: active
+    sourceFile: internal/identity/app/approvalsigner.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:23:41.296Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-signer
+      - type: covered_by
+        target: TEST-identity-approval-signer
+      - type: implements
+        target: REQ-fiefs-activation-signer
+  - id: SYM-approval-identity-postgres-approvals-approvaltable-holdsigner
+    title: approvalTable.HoldSigner
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:23:56.420Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-signer
+      - type: covered_by
+        target: TEST-identity-approval-signer
+      - type: implements
+        target: REQ-fiefs-activation-signer
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-holdsigner
+    title: fiefApprovals.HoldSigner
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:24:12.277Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-signer
+      - type: implements
+        target: REQ-fiefs-activation-signer
+  - id: SYM-approval-cmd-core-fiefsigner-test-testremovalcrossestheactivation
+    title: TestRemovalCrossesTheActivation
+    status: active
+    sourceFile: cmd/core/fiefsigner_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:24:26.627Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-signer
+  - id: SYM-approval-cmd-core-fiefsigner-test-fiefapprovalworld-wantactivated
+    title: fiefApprovalWorld.wantActivated
+    status: active
+    sourceFile: cmd/core/fiefsigner_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:24:45.166Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-signer
+  - id: SYM-approval-cmd-core-fiefsigner-test-testnoactivationwhilethevoidingfails
+    title: TestNoActivationWhileTheVoidingFails
+    status: active
+    sourceFile: cmd/core/fiefsigner_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:25:02.823Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-signer
+  - id: SYM-approval-cmd-core-fiefsigner-test-testactivationneedsthesignerspasskey
+    title: TestActivationNeedsTheSignersPasskey
+    status: active
+    sourceFile: cmd/core/fiefsigner_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:25:21.918Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-signer
+  - id: SYM-approval-identity-postgres-approvalsigner-test-testholdsigner
+    title: TestHoldSigner
+    status: active
+    sourceFile: internal/identity/postgres/approvalsigner_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:25:41.007Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-signer
+  - id: SYM-approval-identity-postgres-approvalsigner-test-approvalworld-removespasskeys
+    title: approvalWorld.removesPasskeys
+    status: active
+    sourceFile: internal/identity/postgres/approvalsigner_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:25:58.413Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-signer
+  - id: SYM-approval-identity-postgres-approvalsigner-test-approvalworld-holdsupanother
+    title: approvalWorld.holdsUpAnother
+    status: active
+    sourceFile: internal/identity/postgres/approvalsigner_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:26:13.570Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-signer
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-holdsigner
+    title: memAuthStore.HoldSigner
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:26:31.624Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-voiding-app
+  - id: SYM-approval-cmd-core-budgetledger-test-ledgersources-holdsigner
+    title: ledgerSources.HoldSigner
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:26:48.428Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-signer
+  - id: SYM-approval-fiefs-app-fiefs-fiefs-lockcash
+    title: Fiefs.LockCash
+    status: active
+    sourceFile: internal/fiefs/app/fiefs.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T10:28:52.821Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-fief-accounts
+      - type: implements
+        target: REQ-fiefs-account-cash
+      - type: implements
+        target: REQ-fiefs-sleeve-cash

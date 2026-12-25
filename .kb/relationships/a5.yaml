@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-760cfc66ac94
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalsigner-test-approvalworld-removespasskeys
+    to: TEST-identity-approval-signer
+    created_at: 2026-12-25T10:26:06.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fa13863678c

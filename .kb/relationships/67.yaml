@@ -1714,3 +1714,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-543e823b5194
+  - type: covered_by
+    from: SYM-approval-fiefs-app-fiefs-fiefs-lockcash
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-25T10:29:02.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e8c564a0451
+  - type: covered_by
+    from: SYM-approval-fiefs-app-fiefs-fiefs-lockcash
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-25T10:29:02.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27707d67597d
+  - type: implements
+    from: SYM-approval-fiefs-app-fiefs-fiefs-lockcash
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-25T10:29:02.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24c893ce2cf8
+  - type: implements
+    from: SYM-approval-fiefs-app-fiefs-fiefs-lockcash
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-25T10:29:02.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a5e70b1a80a

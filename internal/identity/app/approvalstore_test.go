@@ -93,6 +93,14 @@ func (m *memAuthStore) ApprovalStands(ctx context.Context, id identity.ApprovalI
 	return err == nil && m.stands(&a), err
 }
 
+func (m *memAuthStore) HoldSigner(ctx context.Context, id identity.ApprovalID) error {
+	a, err := m.Approval(ctx, id)
+	if err != nil || a.State != identity.ApprovalUsed {
+		return app.ErrUnknownPasskey
+	}
+	return m.HoldPasskey(ctx, a.Signature.CredentialID)
+}
+
 func (m *memAuthStore) VoidApprovals(context.Context) ([]identity.Approval, error) {
 	approved := m.approvalsWhere(func(a *identity.Approval) bool {
 		return a.State == identity.ApprovalApproved && !m.held[a.Request.ID]

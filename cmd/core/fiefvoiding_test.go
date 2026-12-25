@@ -13,9 +13,11 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity"
 )
 
-// approvesNew has the owner approve fief-1 with the passkey they hold now.
+// approvesNew has the owner approve fief-1 with the passkey they hold now. From then on a
+// fief is activated only on an approval signed with a passkey that works.
 func (w *fiefApprovalWorld) approvesNew(t *testing.T) {
 	t.Helper()
+	w.sources.signers = w.served
 	id, err := askNew(fiefTerms(1))(t, w)
 	noErr(t, "asking", err)
 	done, err := w.approve(t, id)

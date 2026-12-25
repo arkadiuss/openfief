@@ -81,6 +81,10 @@ type ApprovalLists interface {
 	// UsedApprovals returns every used approval that the passkey credentialID signed and
 	// whose end isn't owed, by kind and subject. It has nothing wait.
 	UsedApprovals(ctx context.Context, credentialID []byte) ([]identity.ApprovalSummary, error)
+	// HoldSigner has a removal of the passkey that signed the used approval id wait until
+	// the transaction ctx carries ends, or fails with an error wrapping ErrUnknownPasskey
+	// when it is removed or disabled already, or when no used approval has that ID.
+	HoldSigner(ctx context.Context, id identity.ApprovalID) error
 	// DueApprovals returns up to limit pending approvals whose expiry has come
 	// by at, in the order of their cursors, from the one that follows after.
 	DueApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error)

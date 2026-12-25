@@ -34,7 +34,10 @@ type fiefApprovals struct {
 	fiefs     *fiefsapp.Fiefs
 }
 
-var _ fiefsapp.Requests = (*fiefApprovals)(nil)
+var (
+	_ fiefsapp.Requests = (*fiefApprovals)(nil)
+	_ fiefsapp.Signers  = (*fiefApprovals)(nil)
+)
 
 // RequestNewFief puts a new fief before the owner.
 func (f *fiefApprovals) RequestNewFief(ctx context.Context, owner fiefsapp.OwnerSessionID, c *fiefsapp.NewFief) (fiefsapp.RequestID, error) {
@@ -50,6 +53,16 @@ func (f *fiefApprovals) RequestLeaseChange(ctx context.Context, owner fiefsapp.O
 // RequestModeChange puts a mode change before the owner.
 func (f *fiefApprovals) RequestModeChange(ctx context.Context, owner fiefsapp.OwnerSessionID, c *fiefsapp.ModeChange) (fiefsapp.RequestID, error) {
 	return requestFief(ctx, f.approvals, owner, modeChangeFormat(), c)
+}
+
+// HoldSigner has a removal of the passkey that signed the approval by wait until the
+// transaction ctx carries ends, or fails when that passkey is gone.
+func (f *fiefApprovals) HoldSigner(ctx context.Context, by fiefs.Approval) error {
+	err := f.approvals.HoldSigner(ctx, identity.ApprovalID(by))
+	if errors.Is(err, identityapp.ErrUnknownPasskey) {
+		return fmt.Errorf("%w: %w", fiefsapp.ErrSignerGone, err)
+	}
+	return err //nolint:wrapcheck // the approvals say what failed
 }
 
 // kinds returns the kinds of approval of a fief. identity.approvals calls their takers

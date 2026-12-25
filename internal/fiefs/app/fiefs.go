@@ -23,14 +23,15 @@ type Fiefs struct {
 	accounts Accounts
 	valuer   Valuer
 	kept     KeptFills
+	signers  Signers
 	outbox   Outbox
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
-// cash told by cash, their accounts by accounts, what a fief is worth by valuer, the fills its books lack by kept
-// and the events put in outbox.
-func New(store Store, cash SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, outbox Outbox) *Fiefs {
-	return &Fiefs{store: store, cash: cash, accounts: accounts, valuer: valuer, kept: kept, outbox: outbox}
+// cash told by cash, their accounts by accounts, what a fief is worth by valuer, the fills its books lack by kept,
+// whether the passkey behind an approval still works by signers, and the events put in outbox.
+func New(store Store, cash SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, signers Signers, outbox Outbox) *Fiefs {
+	return &Fiefs{store: store, cash: cash, accounts: accounts, valuer: valuer, kept: kept, signers: signers, outbox: outbox}
 }
 
 // Proposal is a new fief as the owner or an agent proposes it: a lease of a
@@ -184,6 +185,10 @@ func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID) error {
 // Activate opens an approved fief's lease. It fails with ErrNoRuleSet unless the
 // fief's approval gave it a rule set (ApproveWithRules), since its scope is set by then
 // (D-239), and with ErrKilled while a kill stands over the fief.
+//
+// It fails with ErrSignerGone once the passkey that signed the approval is removed, also
+// while the approval isn't voided yet (D-276). A removal that comes meanwhile waits until
+// the fief is active or isn't, so a fief never becomes active on a passkey already gone.
 func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
 	e := &Event{Kind: "fief." + string(fiefs.EventActivate)}
 	return s.inTx(ctx, fiefs.EventActivate, func(ctx context.Context) error {
@@ -192,7 +197,7 @@ func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
 			if err != nil {
 				return fiefs.Fief{}, nil, err //nolint:wrapcheck // the caller says which change failed
 			}
-			return next, nil, s.hasApprovedRules(ctx, id)
+			return next, nil, s.standsApproved(ctx, id)
 		})
 	})
 }

@@ -36,8 +36,15 @@ var (
 )
 
 // ApprovalKinds are the kinds of approval the core serves (D-244), each with
-// the rules of the context that asks for it. The owner's side
-// (WithApprovalKinds) and the consumers' (NewApprovals) are given the same
+// the rules of the context that asks for it.
+//
+// Whoever adds a kind says what becomes of its approval when the passkey that signed it is
+// removed before anything acted on it (D-276). A kind whose approval is used first and acted
+// on later, as a new fief is approved and then activated, or as an order would be that is
+// approved and not sent yet, needs a Voider of its own, and has to ask Approvals.HoldSigner
+// in the transaction that acts on it. Nothing can check that for it.
+//
+// The owner's side (WithApprovalKinds) and the consumers' (NewApprovals) are given the same
 // ones, so no end of a request misses the context that asked.
 type ApprovalKinds map[identity.ApprovalKind]ApprovalRules
 

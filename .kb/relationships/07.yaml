@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2bd4ae00c03f
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalsigner-test-approvalworld-holdsupanother
+    to: TEST-identity-approval-signer
+    created_at: 2026-12-25T10:26:22.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f745f2c1d152
