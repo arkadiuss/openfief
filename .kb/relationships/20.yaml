@@ -1280,3 +1280,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35f2b48f9380
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-signedautonomy
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:09:35.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-948c7e6750e4
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-signedautonomy
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:09:35.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ed9b6189155
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-signedautonomy
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:09:35.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1b7828d6d74

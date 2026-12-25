@@ -1266,3 +1266,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a2d16fa3a9e
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefreapproval-test-testreapprovalonitspage
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:20:56.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecaaf30440cb

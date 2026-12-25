@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51118afbd768
+  - type: verified_by
+    from: SCEN-fiefs-reapproval-suspension-seen
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:07:49.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed80e8d1780e

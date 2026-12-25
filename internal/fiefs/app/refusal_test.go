@@ -27,6 +27,10 @@ func TestRefusalOf(t *testing.T) {
 		{fiefs.ErrNoValue, app.Refusal{Rule: "fief_value"}, true},
 		{fmt.Errorf("lowering: %w", fiefs.ErrAboveValue), app.Refusal{Rule: "fief_value"}, true},
 		{app.ErrIntentsWait, app.Refusal{Rule: "waiting_intents", Reason: "undecided"}, true},
+		{fmt.Errorf("again: %w", app.ErrFillKept), app.Refusal{Rule: "kept_fill"}, true},
+		{fiefs.ErrNotSettled, app.Refusal{Rule: "open_orders"}, true},
+		{fiefs.ErrLimitNotWider, app.Refusal{Rule: "drawdown_limit"}, true},
+		{fiefs.ErrExitUncovered, app.Refusal{Rule: "exit_reserve"}, true},
 		{app.ErrFlowUnvalued, app.Refusal{Rule: "fief_value", Reason: "unvalued"}, true},
 		{&fiefs.TransitionError{}, app.Refusal{Rule: "fief_state"}, true},
 		// Waiting for a lock too long is no denial, whatever the change would have said.

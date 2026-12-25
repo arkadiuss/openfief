@@ -2,6 +2,7 @@ package ui
 
 import (
 	"context"
+	"slices"
 
 	"connectrpc.com/connect"
 
@@ -14,6 +15,7 @@ import (
 const (
 	thesisNotGiven = "OpenFief doesn't give the text of the thesis version this request names now, so you can't read what you would sign. Reload the page in a minute."
 	thesisIsOther  = "OpenFief has no version of this thesis with the text this request names: it is missing, or its SHA-256 is another. So the text isn't shown."
+	thesisNotWhole = "The text of the thesis version this request names lacks a part that every thesis has, or has a horizon this UI doesn't know. So the text isn't shown."
 )
 
 // approvalThesis is the text of the thesis version that a request names, as its page
@@ -47,6 +49,9 @@ func (s *server) thesisSigned(ctx context.Context, sess session, named *approval
 			continue
 		}
 		if text := thesisTextOf(v.GetDraft()); text.SHA256() == named.SHA256 {
+			if !wholeThesis(text) {
+				return &approvalThesis{Missing: thesisNotWhole}
+			}
 			return shownThesis(named.Version, text)
 		}
 	}
@@ -67,6 +72,14 @@ func thesisTextOf(d *thesisv1.ThesisDraft) *approvals.ThesisText {
 	case thesisv1.Horizon_HORIZON_UNSPECIFIED:
 	}
 	return t
+}
+
+// wholeThesis says whether t has every part of a thesis, so that none shows as a blank or as
+// something it isn't.
+func wholeThesis(t *approvals.ThesisText) bool {
+	listed := func(items []string) bool { return len(items) > 0 && !slices.Contains(items, "") }
+	return t.Statement != "" && (t.Horizon == horizonLongTerm || t.Horizon == horizonShortTerm) &&
+		listed(t.Instruments) && listed(t.Invalidation) && listed(t.Sources)
 }
 
 // shownThesis is t in parts that show all it holds, hidden characters too.

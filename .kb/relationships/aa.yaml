@@ -1364,3 +1364,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63bcd719bcc2
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-strays
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:10:56.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff19d184d4b6

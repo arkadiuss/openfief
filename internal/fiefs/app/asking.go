@@ -34,8 +34,9 @@ var errRehearsed = errors.New("tried")
 const rehearsal fiefs.Approval = "rehearsal"
 
 // Asking is how the owner asks for the changes of a fief that need their approval, a
-// new fief, a lease change and a move to a more autonomous mode (D-244), and how the
-// approval, once they give it, changes the fief.
+// new fief, a lease change, a move to a more autonomous mode (D-244) and making a
+// suspended fief active again (D-270), and how the approval, once they give it, changes
+// the fief.
 //
 // Only the owner asks: each needs the ID of the session they act in, and nothing an agent
 // reaches may call these. Nothing here can tell whose session an ID is, so the caller has
@@ -47,14 +48,15 @@ const rehearsal fiefs.Approval = "rehearsal"
 type Asking struct {
 	fiefs    *Fiefs
 	theses   ThesisVersions
-	modes    ModeChanger
+	ledger   Ledger
 	requests Requests
 }
 
 // NewAsking returns the use cases over fiefs, with the versions of theses told by
-// theses, a mode changed by modes, and each request put before the owner by requests.
-func NewAsking(changes *Fiefs, theses ThesisVersions, modes ModeChanger, requests Requests) *Asking {
-	return &Asking{fiefs: changes, theses: theses, modes: modes, requests: requests}
+// theses, what touches a fief's intents as well changed by budgets, and each request put before
+// the owner by requests.
+func NewAsking(changes *Fiefs, theses ThesisVersions, budgets Ledger, requests Requests) *Asking {
+	return &Asking{fiefs: changes, theses: theses, ledger: budgets, requests: requests}
 }
 
 // FiefTerms are the owner's terms of a new fief, before they sign them.
@@ -293,7 +295,7 @@ func (a *Asking) modeChange(id fiefs.ID, to fiefs.Mode) *asked[ModeChange] {
 			return out, nil
 		},
 		apply: func(ctx context.Context, c *ModeChange, by fiefs.Approval) error {
-			return a.modes.ChangeMode(ctx, id, c.To, by)
+			return a.ledger.ChangeMode(ctx, id, c.To, by)
 		},
 		same: (*ModeChange).Same,
 	}

@@ -99,6 +99,7 @@ type Requests interface {
 	RequestNewFief(ctx context.Context, owner OwnerSessionID, f *NewFief) (RequestID, error)
 	RequestLeaseChange(ctx context.Context, owner OwnerSessionID, c *LeaseChange) (RequestID, error)
 	RequestModeChange(ctx context.Context, owner OwnerSessionID, c *ModeChange) (RequestID, error)
+	RequestReapproval(ctx context.Context, owner OwnerSessionID, r *Reapproval) (RequestID, error)
 }
 
 // ThesisVersions reads the versions of theses, which the thesis context keeps.
@@ -107,6 +108,13 @@ type ThesisVersions interface {
 	// from the text as it is stored, or fails with ErrNoThesisVersion when there is none.
 	// It is asked inside a transaction, so it makes no network call.
 	ThesisVersion(ctx context.Context, id string, number int) (fiefs.ThesisVersion, error)
+}
+
+// Ledger makes the changes that touch a fief's intents as well, which the execution
+// context does.
+type Ledger interface {
+	ModeChanger
+	Reactivator
 }
 
 // ModeChanger changes a fief's mode with what that does to its intents, which the

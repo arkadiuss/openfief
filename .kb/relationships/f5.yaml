@@ -1553,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47cbf304a703
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-unquote
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:18:30.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54dc0f12a717
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-unquote
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:18:30.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c069e83e32d

@@ -1371,3 +1371,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48bbb5b01fd3
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-answeredfill
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:16:50.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7e7df52a696
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-answeredfill
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:16:50.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb886d8ba6e8

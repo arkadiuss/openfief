@@ -1525,3 +1525,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-157051db246e
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-parts-money
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:10:02.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60db552e728e
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-parts-money
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:10:02.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-864ed35454d9
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-parts-money
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:10:02.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7b5129d6fa7
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-reapprovalterms
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:13:49.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bbfaac53b66
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-reapprovalterms
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:13:49.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-699ee085d4d7
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-reapprovalterms
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:13:49.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d3d0be772c5

@@ -1490,3 +1490,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75cf18c647ea
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-suspended
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:10:36.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-340f9c825c7b
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-autonomy
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:13:13.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5801ef40e3f
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-autonomy
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:13:13.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bef5ed0d1c1
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-autonomy
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:13:13.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26afb6ad8cda

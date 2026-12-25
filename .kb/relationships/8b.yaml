@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb2d4ef60e1a
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-latefill1
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:11:48.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a5b494aa878
+  - type: verified_by
+    from: SCEN-approval-formats-one-text
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:50:09.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-167037b0172f

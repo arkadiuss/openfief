@@ -1434,3 +1434,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6dc69b3081f7
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-worth
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:14:30.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d3eda9e6a71
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-worth
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:14:30.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33b51357cc61
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-asking-worth
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:14:30.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbbeb89e1cd1

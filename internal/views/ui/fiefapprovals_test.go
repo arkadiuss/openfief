@@ -95,9 +95,7 @@ func checkEveryPartSaid[T approvals.Content](t *testing.T, kind string, whole T,
 		seen[path] = true
 		changed := changedAt(whole, strings.Split(path, "."), reflect.ValueOf(other))
 		words, read := wordsOf(t, kind, changed)
-		// Another fief is another request's, and another gains setting goes with no such
-		// ceiling: neither can be approved.
-		if path == "Fief" || path == "Gains" {
+		if neverRead(path) {
 			if read {
 				t.Errorf("%s: the view reads a content with another %s", kind, path)
 			}
@@ -112,9 +110,15 @@ func checkEveryPartSaid[T approvals.Content](t *testing.T, kind string, whole T,
 	}
 }
 
+// neverRead says whether no content with another part at path alone can be approved: another
+// fief is another request's, and another gains setting goes with no such ceiling.
+func neverRead(path string) bool {
+	return path == "Fief" || path == "Gains" || strings.HasSuffix(path, ".Gains")
+}
+
 // partsOf returns the paths of the parts of a content of type t.
 func partsOf(t reflect.Type, prefix string) []string {
-	if t.Kind() == reflect.Pointer {
+	if t.Kind() == reflect.Pointer || t.Kind() == reflect.Slice {
 		t = t.Elem()
 	}
 	if t.Kind() != reflect.Struct {
@@ -136,6 +140,13 @@ func changedAt[T any](whole T, path []string, other reflect.Value) T { //nolint:
 			alone.Elem().Set(at.Elem())
 			at.Set(alone)
 			at = alone.Elem()
+		}
+		if at.Kind() == reflect.Slice {
+			// The first of several is as good as any.
+			alone := reflect.MakeSlice(at.Type(), at.Len(), at.Len())
+			reflect.Copy(alone, at)
+			at.Set(alone)
+			at = alone.Index(0)
 		}
 		at = at.FieldByName(name)
 	}

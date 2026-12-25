@@ -1021,3 +1021,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7d4ed5af2e2
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-fiefledger-judged
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:09:14.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de273a2699f3
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-fiefledger-judged
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-24T23:09:14.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6fd57e27941
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-fiefledger-judged
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:09:14.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bffb01f51e8

@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"maps"
 	"reflect"
 	"slices"
 	"testing"
@@ -58,7 +59,7 @@ func newFiefApprovalWorld(t *testing.T) *fiefApprovalWorld {
 	w.served.approvals, err = newApprovals(w.pool, cfg.ApprovalKinds, cfg.ApprovalCallbacks, now)
 	noErr(t, "the approvals", err)
 	w.theses = thesispg.New(joined(w.pool))
-	w.served.asking = fiefsapp.NewAsking(w.fiefs, thesisVersions{w.theses}, fiefModes{w.ledger}, w.served)
+	w.served.asking = fiefsapp.NewAsking(w.fiefs, thesisVersions{w.theses}, fiefLedger{w.ledger}, w.served)
 	for i, says := range []string{"Demand for chips lasts.", "Demand for chips grows."} {
 		noErr(t, "saving the thesis", w.theses.Save(t.Context(), testThesis, i, w.at, draftSaying(t, says), nil))
 	}
@@ -201,6 +202,17 @@ func askedChanges() map[string]askedChange {
 		"mode change": {
 			before: openIn(fiefs.ModeDraftOnly), ask: askMode(fiefs.ModeApproveEach), other: askMode(fiefs.ModeAutotrade), event: "fief.change_mode",
 			fits: func(_ *testing.T, r *fiefsapp.Record) bool { return r.Fief.Mode == fiefs.ModeAutotrade },
+		},
+		"reapproval": {
+			before: suspended, event: "fief.reapprove",
+			ask: func(t *testing.T, w *fiefApprovalWorld) (fiefsapp.RequestID, error) {
+				t.Helper()
+				return askAgain(&fiefsapp.ReapprovalTerms{TopUp: zloty(t, "10")})(t, w)
+			},
+			other: askAgain(&fiefsapp.ReapprovalTerms{Mode: fiefs.ModeApproveEach, DrawdownLimit: kernel.NewDecimal(30, 0)}),
+			fits: func(_ *testing.T, r *fiefsapp.Record) bool {
+				return r.Fief.State == fiefs.StateActive && r.Fief.Mode == fiefs.ModeApproveEach && r.Fief.DrawdownLimit.Equal(kernel.NewDecimal(30, 0))
+			},
 		},
 	}
 }
@@ -367,8 +379,9 @@ func refusedChanges() map[string]refusedChange {
 // neither changes the fief (D-277, D-238, D-285).
 func TestRulesAreCheckedAgainWhenTaken(t *testing.T) {
 	t.Parallel()
-	kinds := askedChanges()
-	for name, tt := range refusedChanges() {
+	kinds, all := askedChanges(), refusedChanges()
+	maps.Copy(all, reapprovalRules())
+	for name, tt := range all {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			w := newFiefApprovalWorld(t)

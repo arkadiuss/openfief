@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ecd04f76997
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-checknumbers
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:17:22.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d2c206260ea
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-checknumbers
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:17:22.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d15d207986eb

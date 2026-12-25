@@ -1462,3 +1462,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54d44f49f407
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-reapprovalformat
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:09:08.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19a6bd17ec92
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-reapprovalformat
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:09:08.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d092931de868

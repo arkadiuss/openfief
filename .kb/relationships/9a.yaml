@@ -1623,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c775e4ce958
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalsignedbeforethesettling
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:12:00.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffae47dfe946

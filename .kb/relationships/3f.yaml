@@ -1609,3 +1609,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94c6813f7785
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-worth
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:16:35.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05ec304703fb
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-worth
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:16:35.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c782036e0b91
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefreapproval-test-testreapprovalrefuseswhatitdoesntknow
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:20:49.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0ff667e9405

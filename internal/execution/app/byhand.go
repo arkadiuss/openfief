@@ -41,6 +41,7 @@ type SettledByHand struct {
 // OwnersWords keeps what the owner settled by hand.
 type OwnersWords interface {
 	OutsideBooking
+	JudgedReader
 
 	// KeepSettled stores that the owner settled an order.
 	KeepSettled(ctx context.Context, s *SettledByHand) error

@@ -1182,3 +1182,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4ec58e1bcff
+  - type: verified_by
+    from: SCEN-fiefs-reapproval-names-by-hand
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:07:50.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee6067c2aa5e
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-worthseen
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:13:22.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f4666112ef2
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-worthseen
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:13:22.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ffb7d096fec
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-worthseen
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:13:22.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c2eeacf0a05
+  - type: verified_by
+    from: SCEN-fiefs-reapproval-names-by-hand
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:50:11.274Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-638afaca4fa8

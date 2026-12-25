@@ -61,6 +61,10 @@ func (f *fiefApprovals) kinds() identityapp.ApprovalKinds {
 	rules := func(take takerFunc) identityapp.ApprovalRules {
 		return identityapp.ApprovalRules{Lifetime: fiefApprovalLifetime, MaxContent: approvals.MaxContent, RecheckAtApproval: true, Taker: take}
 	}
+	reapproval := rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+		return takeFief(ctx, r, approve, reapprovalFormat(), f.asking.TakeReapproval)
+	})
+	reapproval.MaxContent = approvals.MaxReapproval
 	return identityapp.ApprovalKinds{
 		approvals.KindNewFief: rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 			return takeFief(ctx, r, approve, newFiefFormat(), f.asking.TakeNewFief)
@@ -71,6 +75,7 @@ func (f *fiefApprovals) kinds() identityapp.ApprovalKinds {
 		approvals.KindModeChange: rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 			return takeFief(ctx, r, approve, modeChangeFormat(), f.asking.TakeModeChange)
 		}),
+		approvals.KindReapproval: reapproval,
 	}
 }
 
@@ -305,14 +310,14 @@ func (v thesisVersions) ThesisVersion(ctx context.Context, id string, number int
 	return fiefs.ThesisVersion{}, fiefsapp.ErrNoThesisVersion
 }
 
-// fiefModes changes a fief's mode through the budget ledger.
-type fiefModes struct{ ledger *executionapp.BudgetLedger }
+// fiefLedger makes the changes that touch a fief's intents through the budget ledger.
+type fiefLedger struct{ ledger *executionapp.BudgetLedger }
 
-var _ fiefsapp.ModeChanger = fiefModes{}
+var _ fiefsapp.Ledger = fiefLedger{}
 
 // ChangeMode changes the fief's mode, and what waits of its intents with it.
-func (m fiefModes) ChangeMode(ctx context.Context, id fiefs.ID, to fiefs.Mode, by fiefs.Approval) error {
-	_, err := m.ledger.ChangeMode(ctx, id, to, by)
+func (l fiefLedger) ChangeMode(ctx context.Context, id fiefs.ID, to fiefs.Mode, by fiefs.Approval) error {
+	_, err := l.ledger.ChangeMode(ctx, id, to, by)
 	if errors.Is(err, execution.ErrIntentWaits) {
 		return fmt.Errorf("%w: %w", fiefsapp.ErrIntentsWait, err)
 	}

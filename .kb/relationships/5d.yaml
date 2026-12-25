@@ -1126,3 +1126,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e6342268dc7
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalthesis-wholethesis
+    to: TEST-ui-approval-thesis
+    created_at: 2026-12-24T23:21:42.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-329c63de2b50
+  - type: implements
+    from: SYM-approval-views-ui-approvalthesis-wholethesis
+    to: REQ-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T23:21:42.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02f1fe52ec1d

@@ -25,8 +25,8 @@ const (
 // the content holds (GR-12).
 var ErrContent = errors.New("not a content of its format")
 
-// MaxContent is how many bytes a content has at most: far more than its IDs and numbers
-// take.
+// MaxContent is how many bytes a content has at most, but for a Reapproval's
+// (MaxReapproval): far more than its IDs and numbers take.
 const MaxContent = 4096
 
 // NewFief is a new fief as the owner approves it: whose it is, the text of the thesis it
@@ -97,22 +97,30 @@ type Amount struct {
 
 // Content is one of the contents.
 type Content interface {
-	NewFief | LeaseChange | ModeChange
+	NewFief | LeaseChange | ModeChange | Reapproval
 }
 
 // Encode returns v in the one form its format has.
 func Encode[T Content](v T) ([]byte, error) {
-	if err := check(any(v)); err != nil {
+	if err := checkAny(any(v)); err != nil {
 		return nil, err
 	}
 	out, err := json.Marshal(v)
 	if err != nil {
 		return nil, fmt.Errorf("%w: it can't be written", ErrContent)
 	}
-	if len(out) > MaxContent {
+	if len(out) > maxOf(any(v)) {
 		return nil, fmt.Errorf("%w: it is too long", ErrContent)
 	}
 	return out, nil
+}
+
+// maxOf returns how many bytes the content v has at most.
+func maxOf(v any) int {
+	if _, ok := v.(Reapproval); ok {
+		return MaxReapproval
+	}
+	return MaxContent
 }
 
 // Decode reads a content that Encode wrote, and fails with ErrContent for any other: one
@@ -132,6 +140,14 @@ func Decode[T Content](content []byte) (T, error) { //nolint:ireturn // T is one
 	return out, nil
 }
 
+// checkAny is check for each of the contents.
+func checkAny(v any) error {
+	if r, ok := v.(Reapproval); ok {
+		return r.check()
+	}
+	return check(v)
+}
+
 // check fails with ErrContent unless every part of v says something, and each ID and
 // word of it is plain (kernel.IsRecordID): the owner reads them on the page they sign on,
 // so none may break a line there or hide a character.
@@ -143,11 +159,11 @@ func check(v any) error {
 	)
 	switch v := v.(type) {
 	case NewFief:
-		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis
-		amounts = given(&v.Lease, v.Ceiling)
 		if err := checkNumber(v.DrawdownLimit); err != nil {
 			return err
 		}
+		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis
+		amounts = given(&v.Lease, v.Ceiling)
 	case LeaseChange:
 		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis
 		amounts = given(&v.From, &v.To, v.Ceiling)

@@ -12,8 +12,8 @@ import (
 var errOtherFief = errors.New("the content is about another fief")
 
 // FiefApprovalViews returns the views of the approvals of a fief: a new fief, a lease
-// change and a move to a more autonomous mode (D-244). They read what the core writes
-// with the same code.
+// change, a move to a more autonomous mode (D-244) and making a suspended fief active
+// again (D-270). They read what the core writes with the same code.
 //
 // The view of a new fief says every term of it that is signed, and has the page show the
 // text of the thesis version it names. Those are not yet
@@ -24,6 +24,7 @@ func FiefApprovalViews() []ApprovalView {
 		fiefView(approvals.KindNewFief, approvals.FormatNewFief, "New fief", newFiefWords),
 		fiefView(approvals.KindLeaseChange, approvals.FormatLeaseChange, "Lease change", leaseChangeWords),
 		fiefView(approvals.KindModeChange, approvals.FormatModeChange, "Mode change", modeChangeWords),
+		fiefView(approvals.KindReapproval, approvals.FormatReapproval, "Fief active again", reapprovalWords),
 	}
 }
 
@@ -34,8 +35,11 @@ func fiefView[T approvals.Content](kind, format, name string, words func(subject
 		func(subject string, content T) (ApprovalWords, error) { return words(subject, &content) })
 }
 
-// gainsLabel names what becomes of a fief's gains.
-const gainsLabel = "Gains"
+// The labels of a fief's mode and of what becomes of its gains.
+const (
+	modeLabel  = "Mode"
+	gainsLabel = "Gains"
+)
 
 // newFiefWords puts a new fief in words.
 func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
@@ -54,7 +58,7 @@ func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
 		Asks: "Approve a new fief: lease part of a sleeve to an agent", About: f.Fief,
 		Facts: append(fiefFacts(f.Agent, f.Sleeve, &f.Thesis, f.Account),
 			ApprovalFact{"Lease", amountWords(f.Lease)},
-			ApprovalFact{"Mode", mode},
+			ApprovalFact{modeLabel, mode},
 			ApprovalFact{gainsLabel, gains},
 			ApprovalFact{"Drawdown limit", f.DrawdownLimit + "% below its highest value: the fief is suspended there, and nothing is sold by itself"},
 		),
@@ -78,7 +82,7 @@ func leaseChangeWords(subject string, c *approvals.LeaseChange) (ApprovalWords, 
 		Facts: append(fiefFacts(c.Agent, c.Sleeve, &c.Thesis, c.Account),
 			ApprovalFact{"Lease now", amountWords(c.From)},
 			ApprovalFact{"New lease", amountWords(c.To)},
-			ApprovalFact{"Mode", mode},
+			ApprovalFact{modeLabel, mode},
 			ApprovalFact{gainsLabel, gains},
 		),
 		Does: "The new lease holds at once. If the fief's lease, its mode or what becomes of its gains is another by then, nothing changes.",

@@ -1378,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f3cd9f933bf
+  - type: verified_by
+    from: SCEN-fiefs-reapproval-one-approval
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:07:48.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0821f2cc7d3f
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-changedsince
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:11:35.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6952a7519aaa

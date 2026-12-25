@@ -15,6 +15,7 @@
     <div><dt>About</dt><dd>{{template "shown-text" .About}}</dd></div>
     {{range .Facts}}<div><dt>{{.Label}}</dt><dd>{{template "shown-text" .Value}}</dd></div>{{end}}
     {{with .Rule}}<div><dt>Rule</dt><dd>{{template "shown-id" .}}</dd></div>{{end}}
+    {{with .RuleSays}}<div><dt>Why</dt><dd>{{.}}</dd></div>{{end}}
     <div><dt>Asked</dt><dd class="mono">{{.Requested}}</dd></div>
     <div><dt>Ends</dt><dd class="mono">{{.Expires}}</dd></div>
   </dl>

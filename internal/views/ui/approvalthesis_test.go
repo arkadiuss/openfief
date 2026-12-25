@@ -86,3 +86,31 @@ func TestNoApprovalWithoutTheThesis(t *testing.T) {
 		})
 	}
 }
+
+// TestNoApprovalOfAThesisWithoutAPart checks that a request can't be approved when the text
+// it names has the hash the owner would sign, but lacks a part or has an unknown horizon.
+func TestNoApprovalOfAThesisWithoutAPart(t *testing.T) {
+	t.Parallel()
+	for name, edit := range map[string]func(*thesisv1.ThesisDraft){
+		"no statement":               func(d *thesisv1.ThesisDraft) { d.Statement = "" },
+		"no horizon":                 func(d *thesisv1.ThesisDraft) { d.Horizon = thesisv1.Horizon_HORIZON_UNSPECIFIED },
+		"an unknown horizon":         func(d *thesisv1.ThesisDraft) { d.Horizon = 9 },
+		"no instruments":             func(d *thesisv1.ThesisDraft) { d.Instruments = nil },
+		"an instrument with no name": func(d *thesisv1.ThesisDraft) { d.Instruments = []string{"AAA", ""} },
+		"nothing it is wrong by":     func(d *thesisv1.ThesisDraft) { d.Invalidation = nil },
+		"no sources":                 func(d *thesisv1.ThesisDraft) { d.Sources = nil },
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			draft := agentsDraft()
+			edit(draft)
+			page := newFiefPage(t, draft, func(*fakeTheses, *thesisv1.ThesisVersion) {})
+			if strings.Contains(page, approveButton) || strings.Contains(page, "data-shown") {
+				t.Error("the page offers an approval")
+			}
+			if !strings.Contains(page, strings.ReplaceAll(thesisNotWhole, "'", "&#39;")) || !strings.Contains(page, ">Deny<") {
+				t.Error("the page doesn't say that a part is missing, or offers no way to deny")
+			}
+		})
+	}
+}

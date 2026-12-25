@@ -85,7 +85,7 @@ const pages = {
   'account-reconciliation': '/accounts/acc-synthetic-1?tab=reconciliation', 'account-settings': '/accounts/acc-synthetic-1?tab=settings',
   instrument: '/instruments/XX0000000001?account=acc-synthetic-1', 'instrument-isin-pending': '/instruments/PLCOI1130004', holdings: '/holdings?by=currency&key=EUR', inbox: '/inbox',
   'inbox-acknowledged': '/inbox?view=acknowledged', 'inbox-done': '/inbox?view=done', sleeves: '/sleeves', plugins: '/plugins',
-  settings: '/settings', models: '/settings/models', theses: '/settings/theses', approvals: '/inbox/approvals', approval: '/inbox/approvals/00112233445566aa', 'approval-free-text': '/inbox/approvals/00112233445566dd', 'approval-unknown-kind': '/inbox/approvals/00112233445566cc', 'approval-new-fief': '/inbox/approvals/00112233445566ee', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
+  settings: '/settings', models: '/settings/models', theses: '/settings/theses', approvals: '/inbox/approvals', approval: '/inbox/approvals/00112233445566aa', 'approval-free-text': '/inbox/approvals/00112233445566dd', 'approval-unknown-kind': '/inbox/approvals/00112233445566cc', 'approval-new-fief': '/inbox/approvals/00112233445566ee', 'approval-reapproval': '/inbox/approvals/00112233445566ff', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
 };
 // The check pages D-192 removed; each redirects to the Inbox.
 const removedPages = ['/attention', '/tickers', '/assertions', '/price-checks', '/transfers'];
@@ -1146,7 +1146,7 @@ async function approvals(browser) {
   const status = () => page.textContent('[data-approval-status]');
   await page.goto(base + '/inbox/approvals', { waitUntil: 'networkidle' });
   const count = await page.textContent('nav[aria-label="Inbox views"] a[aria-current="page"] .count');
-  check(count === '4', `approvals: the Inbox counts ${JSON.stringify(count)} approvals, want 4`);
+  check(count === '5', `approvals: the Inbox counts ${JSON.stringify(count)} approvals, want 5`);
   await Promise.all([page.waitForURL('**/inbox/approvals/00112233445566aa'), page.click('a[href="/inbox/approvals/00112233445566aa"]')]);
   check(await status() === 'Waiting for you', 'approvals: opening a request decided on it');
   const does = await page.locator('text=Sets the test record').boundingBox();
@@ -1200,6 +1200,9 @@ async function approvals(browser) {
   await page.goto(base + '/inbox/approvals/00112233445566ee', { waitUntil: 'networkidle' });
   const thesis = await page.locator('[data-approval-thesis]').boundingBox();
   check(thesis && thesis.y < (await page.locator('[data-webauthn="approve"]').boundingBox()).y, 'approvals: the page of a new fief does not show its thesis above the button');
+  await page.goto(base + '/inbox/approvals/00112233445566ff', { waitUntil: 'networkidle' });
+  check((await page.textContent('main')).includes('settled with 3 units filled') && await page.locator('[data-webauthn="approve"]').count() === 1, 'approvals: the page of a suspended fief does not name the order settled by hand, or offers no approval');
+  check(await sideways(page) <= 0, 'approvals: the page of a suspended fief scrolls sideways at 360 px');
   await page.goto(base + '/inbox/approvals/00112233445566cc', { waitUntil: 'networkidle' });
   check(await page.locator('[data-webauthn="approve"]').count() === 0, 'approvals: a request this UI cannot read can be approved');
   await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('form[action$="/deny"] button[type="submit"]')]);

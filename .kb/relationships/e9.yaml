@@ -1084,3 +1084,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c90c34acb9d7
+  - type: specified_by
+    from: REQ-fiefs-reapproval-one-approval
+    to: SCEN-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:07:52.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-986ac6675e18

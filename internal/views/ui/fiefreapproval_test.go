@@ -1,0 +1,136 @@
+package ui
+
+import (
+	"net/http"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
+	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
+)
+
+// signedReapproval has something in every part, with one order and one fill settled by
+// hand.
+func signedReapproval() approvals.Reapproval {
+	pln := func(n string) *approvals.Amount { return &approvals.Amount{Amount: n, Currency: "PLN"} }
+	return approvals.Reapproval{
+		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: signedThesis(), Account: "account-1",
+		Suspension: approvals.Suspension{Cause: "reconciliation_mismatch", Change: 14, Breaches: 2, Differences: 1}, Lease: *pln("5000"),
+		Was:   approvals.Autonomy{Mode: "autotrade", Gains: "compound", Ceiling: pln("9000"), DrawdownLimit: "20"},
+		To:    approvals.Autonomy{Mode: "approve_each", Gains: "compound", Ceiling: pln("8000"), DrawdownLimit: "30"},
+		Worth: approvals.Worth{At: "2026-11-02T09:00:00Z", Peak: *pln("5600"), Value: *pln("4900"), Fall: "12.5"},
+		TopUp: pln("250"), RestoreExitReserve: true,
+		SettledOrders: []approvals.SettledOrder{{
+			Intent: approvals.Quote("buy-1\nMode: manual"), Side: "buy", ISIN: "PL0000000001", Symbol: `"AAA"`, Units: "5", Filled: "3", Limit: *pln("100"),
+		}},
+		AnsweredFills: []approvals.AnsweredFill{{
+			Fill: `"exec-7"`, Order: `"order-8"`, Account: `"account-9"`, Side: "sell", ISIN: "PL0000000002", Symbol: `"BBB"`, Units: "2", Price: *pln("101"),
+		}},
+	}
+}
+
+// TestReapprovalSaysAllThatIsSigned changes each part of a reapproval in turn, those of its
+// orders and fills too, and checks that the words change with it (D-244, D-270).
+func TestReapprovalSaysAllThatIsSigned(t *testing.T) {
+	t.Parallel()
+	checkEveryPartSaid(t, approvals.KindReapproval, signedReapproval(), map[string]any{
+		"Fief": "fief-2", "Agent": "agent-2", "Sleeve": "sleeve-2", "Account": "account-2",
+		"Thesis.ID": "00000000000000a2", "Thesis.Version": 4, "Thesis.SHA256": strings.Repeat("0b", 32),
+		"Suspension.Cause": "kill", "Suspension.Change": int64(15), "Suspension.Breaches": 3, "Suspension.Differences": 0,
+		"Lease.Amount": "5001", "Lease.Currency": "EUR",
+		"Was.Mode": "manual", "Was.Gains": "sweep", "Was.Ceiling.Amount": "9001", "Was.Ceiling.Currency": "EUR", "Was.DrawdownLimit": "21",
+		"To.Mode": "autotrade", "To.Gains": "sweep", "To.Ceiling.Amount": "8001", "To.Ceiling.Currency": "EUR", "To.DrawdownLimit": "31",
+		"Worth.At": "2026-11-02T09:00:01Z", "Worth.Peak.Amount": "5601", "Worth.Peak.Currency": "EUR", "Worth.Value.Amount": "4901", "Worth.Value.Currency": "EUR", "Worth.Fall": "12.6",
+		"TopUp.Amount": "251", "TopUp.Currency": "EUR", "RestoreExitReserve": false,
+		"SettledOrders.Intent": `"buy-2"`, "SettledOrders.Side": "sell", "SettledOrders.ISIN": "PL0000000003", "SettledOrders.Symbol": `"CCC"`,
+		"SettledOrders.Units": "6", "SettledOrders.Filled": "4", "SettledOrders.Limit.Amount": "102", "SettledOrders.Limit.Currency": "EUR",
+		"AnsweredFills.Fill": `"exec-6"`, "AnsweredFills.Order": `"order-6"`, "AnsweredFills.Account": `"account-6"`, "AnsweredFills.Side": "", "AnsweredFills.ISIN": "",
+		"AnsweredFills.Symbol": `"DDD"`, "AnsweredFills.Units": "3", "AnsweredFills.Price.Amount": "103", "AnsweredFills.Price.Currency": "EUR",
+	})
+}
+
+// TestReapprovalNamesEveryOne checks that each of several orders and fills is said, and that
+// none is said to be none.
+func TestReapprovalNamesEveryOne(t *testing.T) {
+	t.Parallel()
+	r := signedReapproval()
+	second := r.SettledOrders[0]
+	second.Intent = `"buy-2"`
+	r.SettledOrders = append(r.SettledOrders, second)
+	words, ok := wordsOf(t, approvals.KindReapproval, r)
+	if !ok {
+		t.Fatal("the view can't read it")
+	}
+	for _, name := range []string{`"buy-1\nMode: manual"`, `"buy-2"`, `"exec-7"`} {
+		if n := len(slices.DeleteFunc(slices.Clone(words.Facts), func(f ApprovalFact) bool { return !strings.Contains(f.Value, name) })); n != 1 {
+			t.Errorf("%d facts name %s, want 1", n, name)
+		}
+	}
+	r.SettledOrders, r.AnsweredFills, r.TopUp = []approvals.SettledOrder{}, []approvals.AnsweredFill{}, nil
+	words, ok = wordsOf(t, approvals.KindReapproval, r)
+	if !ok || !slices.Contains(words.Facts, ApprovalFact{"Settled by hand", "Nothing"}) || !slices.Contains(words.Facts, ApprovalFact{"Top-up", "None"}) {
+		t.Errorf("with nothing settled the view says %+v", words.Facts)
+	}
+}
+
+// TestReapprovalRefusesWhatItDoesntKnow checks that a cause, a mode or a gains setting that
+// the view has no words for can't be approved.
+func TestReapprovalRefusesWhatItDoesntKnow(t *testing.T) {
+	t.Parallel()
+	for name, edit := range map[string]func(*approvals.Reapproval){
+		"another cause":              func(r *approvals.Reapproval) { r.Suspension.Cause = "weather" },
+		"another mode before":        func(r *approvals.Reapproval) { r.Was.Mode = "yolo" },
+		"another mode":               func(r *approvals.Reapproval) { r.To.Mode = "yolo" },
+		"another gains setting":      func(r *approvals.Reapproval) { r.To.Gains = "reinvest" },
+		"a ceiling while it sweeps":  func(r *approvals.Reapproval) { r.To.Gains = "sweep" },
+		"no ceiling while it did it": func(r *approvals.Reapproval) { r.Was.Ceiling = nil },
+	} {
+		r := signedReapproval()
+		edit(&r)
+		if words, ok := wordsOf(t, approvals.KindReapproval, r); ok {
+			t.Errorf("with %s the view says %+v", name, words)
+		}
+	}
+	for _, cause := range []string{"kill", "lease_breach", "drawdown_limit"} {
+		r := signedReapproval()
+		r.Suspension.Cause = cause
+		if _, ok := wordsOf(t, approvals.KindReapproval, r); !ok {
+			t.Errorf("the view has no words for %s", cause)
+		}
+	}
+}
+
+// TestReapprovalOnItsPage checks that the page of a reapproval says why the fief is
+// suspended, what it was worth and when, and each order and fill, and that a text of the
+// agent's stays inside its quotation marks.
+func TestReapprovalOnItsPage(t *testing.T) {
+	t.Parallel()
+	h := newHarnessWith(t, nil, func(c *Config) { c.ApprovalViews, c.Now = FiefApprovalViews(), approvalsNow })
+	h.approvals.served, h.approvals.requests = true, []*identityv1.GetApprovalResponse{reapprovalRequest(waitingID)}
+	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "Make a suspended fief active again", "the broker&#39;s report didn&#39;t match", "Approve-each", "Before: Autotrade", "30% below its highest value",
+		"Worth as of 2026-11-02 09:00:00 UTC", "4900 PLN, which is 12.5% below its highest value, 5600 PLN", "Up to 250 PLN",
+		"Buy 5 units of PL0000000001", "at a limit of 100 PLN", "settled with 3 units filled", `&#34;buy-1\nMode: manual&#34;`, "Sell 2 units of PL0000000002", "Approve with your passkey")
+}
+
+// TestRefusedRequestSaysWhy checks that the page of a request that a rule refused says what
+// that means and what to do, and names a rule it has no words for all the same (D-277).
+func TestRefusedRequestSaysWhy(t *testing.T) {
+	t.Parallel()
+	for rule, says := range map[string]string{
+		"changed_since": "what you settled by hand", "kept_fill": "that the fief&#39;s books lack", "drawdown_limit": "with a wider limit", "test.rule": "",
+	} {
+		r := inState(reapprovalRequest(waitingID), identityv1.ApprovalState_APPROVAL_STATE_REFUSED)
+		r.Approval.RefusedByRule = rule
+		h := newHarnessWith(t, nil, func(c *Config) { c.ApprovalViews, c.Now = FiefApprovalViews(), approvalsNow })
+		h.approvals.served, h.approvals.requests = true, []*identityv1.GetApprovalResponse{r}
+		rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+waitingID, ""), ownerSession))
+		wantStatus(t, rec, http.StatusOK)
+		wantBody(t, rec, rule)
+		if body := rec.Body.String(); strings.Contains(body, "<dt>Why</dt>") != (says != "") || !strings.Contains(body, says) {
+			t.Errorf("%s: the page doesn't say %q", rule, says)
+		}
+	}
+}

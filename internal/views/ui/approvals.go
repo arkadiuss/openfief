@@ -126,6 +126,9 @@ type approvalData struct {
 	// Requested is when it was asked for, and Rule the ID of the rule that refused
 	// it, if one did.
 	Requested, Rule string
+	// RuleSays is what the refusal means and what the owner can do, empty for a rule this UI
+	// has no words for.
+	RuleSays string
 	// Unsure reports that the core's answer to the owner's decision never came.
 	Unsure bool
 	// Shown is the digest of what the page shows, which the core checks before the
@@ -330,7 +333,7 @@ func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approval
 			Expires: when(a.GetExpiresAt().AsTime()), Status: statusOf(a, s.now()),
 		},
 		Hash: hex.EncodeToString(hash[:]), ID: a.GetId(), Subject: a.GetSubject(), Format: a.GetContentFormat(),
-		Requested: exactly(a.GetRequestedAt().AsTime()), Rule: a.GetRefusedByRule(), ExpiresExact: exactly(a.GetExpiresAt().AsTime()),
+		Requested: exactly(a.GetRequestedAt().AsTime()), Rule: a.GetRefusedByRule(), RuleSays: refusedWords(a.GetRefusedByRule()), ExpiresExact: exactly(a.GetExpiresAt().AsTime()),
 		Action: approvalPath(a.GetId()), NotText: !utf8.Valid(content),
 	}
 	if !d.NotText {
@@ -456,6 +459,20 @@ func (s *server) approvalFinish(w http.ResponseWriter, r *http.Request, sess ses
 		return
 	}
 	s.jsonRedirect(w, r, approvalPath(got.Msg.GetApproval().GetId()))
+}
+
+// refusedWords says what it means that the rule refused a request the owner signed, and what
+// they can do.
+func refusedWords(rule string) string {
+	switch rule {
+	case "changed_since":
+		return "Something this request names changed after you were asked, such as the fief itself or what you settled by hand. Nothing was done. Look at it as it is now, and ask again."
+	case "kept_fill":
+		return "The broker reported a fill that the fief's books lack. Nothing was done. Say whether it is the fief's, and then ask again."
+	case "drawdown_limit":
+		return "The fief is too far below its highest value for this drawdown limit. Nothing was done. Ask again with a wider limit, or once it has recovered."
+	}
+	return ""
 }
 
 // notTakenWords says why a request the owner signed still waits, and what to do about it.

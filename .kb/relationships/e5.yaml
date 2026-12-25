@@ -1364,3 +1364,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47929504db44
+  - type: covered_by
+    from: SYM-approval-execution-app-judged-judged
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:12:26.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d1332b3d32d
+  - type: implements
+    from: SYM-approval-execution-app-judged-judged
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-24T23:12:26.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bc1ea3ad7ae
+  - type: implements
+    from: SYM-approval-execution-app-judged-judged
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:12:26.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d6983bb77ea

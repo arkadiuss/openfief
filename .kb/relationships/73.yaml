@@ -1105,3 +1105,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be913e1b8be3
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalneedswhatitasksfor
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:12:07.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-411253e2a622
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testworthmaymoveuntilthesignature
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:12:19.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e5de3410239

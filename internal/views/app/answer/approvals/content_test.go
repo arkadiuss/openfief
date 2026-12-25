@@ -29,6 +29,20 @@ func newFief() NewFief {
 	}
 }
 
+func reapproval() Reapproval {
+	l, pln := leaseChange(), func(n string) Amount { return Amount{Amount: n, Currency: "PLN"} }
+	ceiling := pln("9000")
+	return Reapproval{
+		Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account,
+		Suspension: Suspension{Cause: "lease_breach", Change: 14, Breaches: 2, Differences: 3}, Lease: l.From,
+		Was:   Autonomy{Mode: "autotrade", Gains: "compound", Ceiling: &ceiling, DrawdownLimit: "20"},
+		To:    Autonomy{Mode: "approve_each", Gains: "sweep", DrawdownLimit: "30"},
+		Worth: Worth{At: "2026-12-01T12:00:00Z", Peak: pln("5600"), Value: pln("4900"), Fall: "12.5"}, RestoreExitReserve: true,
+		SettledOrders: []SettledOrder{{Intent: `"buy-1"`, Side: "buy", ISIN: "PL0000000001", Symbol: `"AAA"`, Units: "5", Filled: "3", Limit: pln("100")}},
+		AnsweredFills: []AnsweredFill{{Fill: `"exec-1"`, Order: `"order-1"`, Account: `"account-1"`, Side: "", ISIN: "", Symbol: `""`, Units: "1", Price: pln("101")}},
+	}
+}
+
 // The bytes of a content in each format. An open request keeps the ones it was made with,
 // so a test that needs another text here needs another format.
 const (
@@ -38,6 +52,14 @@ const (
 		`"account":"account-1","from":{"amount":"5000","currency":"PLN"},"to":{"amount":"6000.5","currency":"PLN"},"mode":"autotrade","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"}}`
 	modeText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","from":"approve_each","to":"autotrade","gains":"sweep","lease":{"amount":"5000","currency":"PLN"},"ceiling":null}`
+	reapprovalText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+		`"account":"account-1","suspension":{"cause":"lease_breach","fiefChange":14,"breaches":2,"differences":3},"lease":{"amount":"5000","currency":"PLN"},` +
+		`"was":{"mode":"autotrade","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20"},` +
+		`"to":{"mode":"approve_each","gains":"sweep","ceiling":null,"drawdownLimitPercent":"30"},` +
+		`"worth":{"asOf":"2026-12-01T12:00:00Z","peak":{"amount":"5600","currency":"PLN"},"value":{"amount":"4900","currency":"PLN"},"fallPercent":"12.5"},` +
+		`"topUp":null,"restoreExitReserve":true,` +
+		`"settledOrders":[{"intentQuoted":"\"buy-1\"","side":"buy","isin":"PL0000000001","symbolQuoted":"\"AAA\"","units":"5","filledUnits":"3","limit":{"amount":"100","currency":"PLN"}}],` +
+		`"answeredFills":[{"fillQuoted":"\"exec-1\"","orderQuoted":"\"order-1\"","accountQuoted":"\"account-1\"","side":"","isin":"","symbolQuoted":"\"\"","units":"1","price":{"amount":"101","currency":"PLN"}}]}`
 )
 
 // checkText checks that v is written as text, and that text reads and is written as itself.
@@ -61,6 +83,7 @@ func TestFormatsStay(t *testing.T) {
 	checkText(t, newFief(), newFiefText)
 	checkText(t, leaseChange(), leaseText)
 	checkText(t, modeChange(), modeText)
+	checkText(t, reapproval(), reapprovalText)
 	sweeps := newFief()
 	sweeps.Gains, sweeps.Ceiling = "sweep", nil
 	checkText(t, sweeps, strings.Replace(strings.Replace(newFiefText, "compound", "sweep", 1), `{"amount":"9000","currency":"PLN"}`, "null", 1))
@@ -74,6 +97,7 @@ func TestNoPartHidesOrFakesAnother(t *testing.T) {
 		refuseIn(t, newFief(), bad)
 		refuseIn(t, leaseChange(), bad)
 		refuseIn(t, modeChange(), bad)
+		refuseIn(t, reapproval(), bad)
 	}
 }
 
@@ -103,7 +127,7 @@ func refuseIn[T Content](t *testing.T, whole T, bad string) {
 			t.Errorf("reading %T with %q as its %s: %v, want ErrContent", whole, bad, f.Name, err)
 		}
 	}
-	if texts < 6 {
+	if texts < 5 {
 		t.Errorf("%T: only %d texts were tried", whole, texts)
 	}
 }

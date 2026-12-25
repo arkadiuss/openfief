@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-869466bf9444
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalcarriesmodeandsettings
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:11:23.469Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf64b7b23c3e

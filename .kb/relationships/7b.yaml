@@ -1294,3 +1294,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-409fc1877344
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-reapproval-test-testreapprovalhasroomforwhatwassettled
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:18:44.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f233bb91b772

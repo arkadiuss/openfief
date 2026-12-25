@@ -1427,3 +1427,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42bf3cd93e0f
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-settledorder
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:15:10.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68a36ac8d9ee
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-settledorder
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:15:10.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a33971c96464
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-settledorder
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:15:10.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eed3a6aba054

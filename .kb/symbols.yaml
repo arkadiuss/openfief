@@ -309675,35 +309675,6 @@ symbols:
         target: TEST-core-fief-approvals
       - type: implements
         target: REQ-fiefs-asked-change-exact
-  - id: SYM-approval-cmd-core-fiefapprovals-fiefmodes
-    title: fiefModes
-    status: active
-    sourceFile: cmd/core/fiefapprovals.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
-      recorded_at: 2026-12-24T14:51:35.011Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-approvals
-      - type: implements
-        target: REQ-fiefs-asked-change-exact
-  - id: SYM-approval-cmd-core-fiefapprovals-fiefmodes-changemode
-    title: fiefModes.ChangeMode
-    status: active
-    sourceFile: cmd/core/fiefapprovals.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for the first kinds of approval, 2026-12-24
-      recorded_at: 2026-12-24T14:51:40.739Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-fief-approvals
-      - type: implements
-        target: REQ-fiefs-asked-change-exact
   - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-theleased
     title: theLeased
     status: active
@@ -310738,3 +310709,1404 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefledger
+    title: fiefLedger
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:08:32.610Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-fiefledger-changemode
+    title: fiefLedger.ChangeMode
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:08:39.335Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-asked-change-exact
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-wholereapproval
+    title: wholeReapproval
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:08:45.739Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-othertraded
+    title: otherTraded
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:08:52.041Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefreapproval-fiefapprovals-requestreapproval
+    title: fiefApprovals.RequestReapproval
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:08:58.319Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-cmd-core-fiefreapproval-reapprovalformat
+    title: reapprovalFormat
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:09:04.792Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-cmd-core-fiefreapproval-fiefledger-judged
+    title: fiefLedger.Judged
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:09:11.369Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-cmd-core-fiefreapproval-fiefledger-reactivate
+    title: fiefLedger.Reactivate
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:09:17.778Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-cmd-core-fiefreapproval-signedreapproval
+    title: signedReapproval
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:09:24.597Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefreapproval-signedautonomy
+    title: signedAutonomy
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:09:31.903Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefreapproval-reapprovalof
+    title: reapprovalOf
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:09:38.741Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefreapproval-parts
+    title: parts
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:09:45.396Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefreapproval-part
+    title: part
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:09:52.099Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefreapproval-parts-money
+    title: parts.money
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:09:58.853Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefreapproval-parts-autonomy
+    title: parts.autonomy
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:10:05.440Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefreapproval-parts-instrument
+    title: parts.instrument
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:10:12.035Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-cmd-core-fiefreapproval-test-askagain
+    title: askAgain
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:10:19.018Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-suspends
+    title: suspends
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:10:25.612Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-suspended
+    title: suspended
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:10:32.257Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-again
+    title: fiefApprovalWorld.again
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:10:39.170Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-found
+    title: fiefApprovalWorld.found
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:10:46.071Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-strays
+    title: fiefApprovalWorld.strays
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:10:52.802Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-settles
+    title: fiefApprovalWorld.settles
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:10:59.856Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-byhand
+    title: byHand
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:11:06.562Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-signedagain
+    title: fiefApprovalWorld.signedAgain
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:11:13.499Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalcarriesmodeandsettings
+    title: TestReapprovalCarriesModeAndSettings
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:11:19.978Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalnameswhatwassettledbyhand
+    title: TestReapprovalNamesWhatWasSettledByHand
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:11:26.407Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-changedsince
+    title: changedSince
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:11:32.614Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-changessince
+    title: changesSince
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:11:38.895Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-latefill1
+    title: lateFill1
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:11:45.128Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalisforthefieftheownersaw
+    title: TestReapprovalIsForTheFiefTheOwnerSaw
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:11:51.224Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalsignedbeforethesettling
+    title: TestReapprovalSignedBeforeTheSettling
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:11:57.675Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalneedswhatitasksfor
+    title: TestReapprovalNeedsWhatItAsksFor
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:12:03.745Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-reapprovalrules
+    title: reapprovalRules
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:12:09.958Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testworthmaymoveuntilthesignature
+    title: TestWorthMayMoveUntilTheSignature
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:12:16.317Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-execution-app-judged-judged
+    title: Judged
+    status: active
+    sourceFile: internal/execution/app/judged.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:12:22.550Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-execution-app-judged-judgedreader
+    title: JudgedReader
+    status: active
+    sourceFile: internal/execution/app/judged.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:12:28.756Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-execution-app-judged-budgetledger-judged
+    title: BudgetLedger.Judged
+    status: active
+    sourceFile: internal/execution/app/judged.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:12:34.928Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-execution-postgres-judged-store-answeredreports
+    title: Store.AnsweredReports
+    status: active
+    sourceFile: internal/execution/postgres/judged.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:12:41.872Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+  - id: SYM-approval-execution-postgres-judged-store-differences
+    title: Store.Differences
+    status: active
+    sourceFile: internal/execution/postgres/judged.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:12:48.264Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-fiefs-app-asked-ledger
+    title: Ledger
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:12:54.678Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-reapproval
+    title: Reapproval
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:13:01.857Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-autonomy
+    title: Autonomy
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:13:09.020Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-worthseen
+    title: WorthSeen
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:13:17.316Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-autonomy-same
+    title: Autonomy.same
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:13:26.153Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-reactivator
+    title: Reactivator
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:13:34.717Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-reapprovalterms
+    title: ReapprovalTerms
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:13:44.604Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-reapprovalterms-on
+    title: ReapprovalTerms.on
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:13:52.760Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-asking-askreapproval
+    title: Asking.AskReapproval
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:14:00.751Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-asking-takereapproval
+    title: Asking.TakeReapproval
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:14:09.523Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-asking-reapproval
+    title: Asking.reapproval
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:14:17.382Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-asking-worth
+    title: Asking.worth
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:14:25.984Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-reapproval-reactivation
+    title: Reapproval.reactivation
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:14:34.063Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-one-approval
+  - id: SYM-approval-fiefs-app-reapproving-suspensionseen
+    title: SuspensionSeen
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:14:42.023Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-fiefs-app-reapproving-judged
+    title: Judged
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:15:33.939Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-fiefs-app-reapproving-reapproval-same
+    title: Reapproval.Same
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:15:40.382Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+      - type: implements
+        target: REQ-fiefs-reapproval-suspension-seen
+  - id: SYM-approval-fiefs-app-reapproving-settledorder
+    title: SettledOrder
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:15:05.589Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+  - id: SYM-approval-fiefs-app-reapproving-answeredfill
+    title: AnsweredFill
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:15:13.048Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+  - id: SYM-approval-fiefs-app-reapproving-settledorder-same
+    title: SettledOrder.same
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:15:19.906Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+  - id: SYM-approval-fiefs-app-reapproving-answeredfill-same
+    title: AnsweredFill.same
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:15:27.125Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+  - id: SYM-approval-views-app-answer-approvals-content-maxof
+    title: maxOf
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:15:46.720Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-checkany
+    title: checkAny
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:15:53.469Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-content-test-reapproval
+    title: reapproval
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:16:00.463Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-app-answer-approvals-reapproval-reapproval
+    title: Reapproval
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:16:08.304Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-reapproval-suspension
+    title: Suspension
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:16:16.279Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-reapproval-autonomy
+    title: Autonomy
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:16:24.533Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-reapproval-worth
+    title: Worth
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:16:31.870Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-reapproval-settledorder
+    title: SettledOrder
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:16:39.077Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-reapproval-answeredfill
+    title: AnsweredFill
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:16:46.690Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-reapproval-reapproval-check
+    title: Reapproval.check
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:16:54.362Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-reapproval-reapproval-settled
+    title: Reapproval.settled
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:17:03.705Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-reapproval-checktraded
+    title: checkTraded
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:17:11.451Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-reapproval-checknumbers
+    title: checkNumbers
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:17:18.417Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-approval-formats-one-text
+  - id: SYM-approval-views-app-answer-approvals-reapproval-quote
+    title: Quote
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:18:19.473Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+  - id: SYM-approval-views-app-answer-approvals-reapproval-unquote
+    title: Unquote
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:18:26.757Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-fiefs-reapproval-names-by-hand
+  - id: SYM-approval-views-app-answer-approvals-reapproval-test-testreapprovalrefuseswhatisnotwhole
+    title: TestReapprovalRefusesWhatIsNotWhole
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:18:33.808Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-reapproval-format
+  - id: SYM-approval-views-app-answer-approvals-reapproval-test-testreapprovalhasroomforwhatwassettled
+    title: TestReapprovalHasRoomForWhatWasSettled
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:18:40.632Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-reapproval-format
+  - id: SYM-approval-views-app-answer-approvals-reapproval-test-testquotehidesnothing
+    title: TestQuoteHidesNothing
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:18:48.107Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-reapproval-format
+  - id: SYM-approval-views-ui-approvals-refusedwords
+    title: refusedWords
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:18:54.949Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-refused-request-says-why
+  - id: SYM-approval-views-ui-approvals-fakes-test-reapprovalrequest
+    title: reapprovalRequest
+    status: active
+    sourceFile: internal/views/ui/approvals_fakes_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:19:01.767Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-views-ui-fiefapprovals-test-neverread
+    title: neverRead
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:19:08.657Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefreapproval-reapprovalwords
+    title: reapprovalWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:19:15.208Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-causewords
+    title: causeWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:19:21.985Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-suspensionwords
+    title: suspensionWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:19:27.713Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-countwords
+    title: countWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:19:34.589Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-autonomyfacts
+    title: autonomyFacts
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:19:41.694Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-changedwords
+    title: changedWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:19:47.801Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-worthwords
+    title: worthWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:19:53.683Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-topupwords
+    title: topUpWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:19:59.550Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-restorewords
+    title: restoreWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:20:06.280Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-byhandfacts
+    title: byHandFacts
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:20:12.271Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-sidewords
+    title: sideWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:20:18.146Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-instrumentwords
+    title: instrumentWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:20:23.944Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefreapproval-test-signedreapproval
+    title: signedReapproval
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:20:29.744Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-views-ui-fiefreapproval-test-testreapprovalsaysallthatissigned
+    title: TestReapprovalSaysAllThatIsSigned
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:20:35.524Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-views-ui-fiefreapproval-test-testreapprovalnameseveryone
+    title: TestReapprovalNamesEveryOne
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:20:41.197Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-views-ui-fiefreapproval-test-testreapprovalrefuseswhatitdoesntknow
+    title: TestReapprovalRefusesWhatItDoesntKnow
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:20:46.875Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-views-ui-fiefreapproval-test-testreapprovalonitspage
+    title: TestReapprovalOnItsPage
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:20:52.725Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-views-ui-fiefreapproval-test-testrefusedrequestsayswhy
+    title: TestRefusedRequestSaysWhy
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the approval that makes a suspended fief active again, 2026-12-24
+      recorded_at: 2026-12-24T23:21:00.736Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-views-ui-approvalthesis-wholethesis
+    title: wholeThesis
+    status: active
+    sourceFile: internal/views/ui/approvalthesis.go
+    origin:
+      kind: agent
+      ref: Security reviewer's finding on the thesis text of a new fief's approval, 2026-12-24
+      recorded_at: 2026-12-24T23:21:39.212Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-approval-thesis
+      - type: implements
+        target: REQ-ui-new-fief-shows-thesis
+  - id: SYM-approval-views-ui-approvalthesis-test-testnoapprovalofathesiswithoutapart
+    title: TestNoApprovalOfAThesisWithoutAPart
+    status: active
+    sourceFile: internal/views/ui/approvalthesis_test.go
+    origin:
+      kind: agent
+      ref: Security reviewer's finding on the thesis text of a new fief's approval, 2026-12-24
+      recorded_at: 2026-12-24T23:21:45.936Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-approval-thesis
