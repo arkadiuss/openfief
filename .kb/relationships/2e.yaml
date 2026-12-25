@@ -1623,3 +1623,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09a14c24fd43
+  - type: implements
+    from: SYM-m1-orchestration-postgres-needsowner-inrow
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:39:00.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-948c7f3e055e
+  - type: implements
+    from: SYM-m1-orchestration-postgres-needsowner-inrow
+    to: REQ-orchestration-failing
+    created_at: 2026-12-25T06:39:00.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56917d5ef0a0
+  - type: covered_by
+    from: SYM-m1-orchestration-postgres-needsowner-inrow
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:39:00.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4137d9cfde80

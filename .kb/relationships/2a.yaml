@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a4a1348f6e5a
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testwakenobodyheardistriedagain
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:37.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fbe0d4d4b06

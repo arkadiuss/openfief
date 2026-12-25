@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c06a1b19517c
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testwakeisgivenupforwhatisknown
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:35:06.782Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9c93642aacf

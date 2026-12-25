@@ -58,6 +58,15 @@ type Wake struct {
 	Block   orchestration.Block
 	// Overdue is when an open wake should have gone on to its next state.
 	Overdue time.Time
+	// Try counts the wakes for the same thing, from 1, while none reaches the agent
+	// (orchestration.Attempt), and For is when that happened: when the first of them was
+	// due, or was recorded for events. GivenUp says that it isn't tried again though it
+	// reached nobody.
+	Try     int
+	For     time.Time
+	GivenUp bool
+	// Awake is when the runner said that the agent was awake, zero when it never did.
+	Awake time.Time
 	// Recorded, Started and Ended are when it got to each state, zero for one it
 	// hasn't been in.
 	Recorded, Started, Ended time.Time
@@ -106,8 +115,12 @@ type Store interface {
 	FiefStore
 	EventStore
 	WakeStore
+	RepeatStore
 	FailureStore
 	OldStore
+	// Now returns the store's clock, which is one for all replicas. The cap's days go by
+	// it.
+	Now(ctx context.Context) (time.Time, error)
 	// InTx runs fn in one transaction, which every store and port on the same database
 	// joins through the context it hands on.
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
@@ -176,10 +189,19 @@ type WakeStore interface {
 	// WithOpenWake returns the fiefs that have one.
 	WithOpenWake(ctx context.Context) ([]fiefs.ID, error)
 	// CappedWakes counts the fief's wakes recorded on the day that count against its cap.
-	// One that never started doesn't.
+	// One that ended and reached no agent doesn't.
 	CappedWakes(ctx context.Context, fief fiefs.ID, day orchestration.Day) (int, error)
 	// Wakes returns the fief's latest wakes, newest first.
 	Wakes(ctx context.Context, fief fiefs.ID, limit int) ([]Wake, error)
+}
+
+// RepeatStore keeps what decides whether a wake is tried again (orchestration.Attempt).
+type RepeatStore interface {
+	// Heard stores that the running wake's agent was awake at the time, unless that is
+	// stored.
+	Heard(ctx context.Context, id WakeID, at time.Time) error
+	// GiveUp stores that the wake isn't tried again.
+	GiveUp(ctx context.Context, id WakeID) error
 }
 
 // FailureStore finds what of the wakes the owner has to know.
@@ -187,6 +209,9 @@ type FailureStore interface {
 	// FailingFiefs returns the fiefs with that many failed wakes
 	// (orchestration.BlamesEvents) since the last one that was done.
 	FailingFiefs(ctx context.Context, inARow int) ([]Failing, error)
+	// UnreachedFiefs returns the fiefs with that many wakes that reached no agent
+	// (orchestration.Unheard) since the last one that did.
+	UnreachedFiefs(ctx context.Context, inARow int) ([]Unreached, error)
 }
 
 // FiefView is what orchestration reads of a fief.
@@ -206,8 +231,13 @@ type Fiefs interface {
 
 // Kills says whether a kill stands over an agent: *fiefsapp.Fiefs. That says nothing of a
 // kill that was raised and cleared between two questions. So whoever raises a kill also
-// sends an orchestration.EventKill to every fief it reaches (Wakes.Receive), in the kill's
-// own transaction: the event tells the agent's wake of it when the kill stands no more.
+// sends an orchestration.EventKill to every fief it reaches (Wakes.Receive): the event tells
+// the agent's wake of it when the kill stands no more. It is sent once the kill stands, in a
+// transaction after the one that recorded it, and never in that one: a kill succeeds whatever
+// happens to its events, and waits for nothing here. From the recording on the kill itself
+// keeps agents asleep, refuses their calls and has the gateway refuse their intents. The
+// sender tries until the event is stored, and lets nobody clear the kill before that. A wake
+// that started in between is stopped when the event arrives.
 type Kills interface {
 	// CheckWake fails with fiefsapp.ErrKilled while one does (D-275), and with
 	// anything else when that isn't known.
@@ -257,8 +287,10 @@ type Runner interface {
 	// Run wakes the agent with what w says and returns once the agent has ended the
 	// wake, with nil only if it did so itself. Else, as when it was stopped or once ctx
 	// ends, it returns an error. It calls awake once the agent has started and has what w
-	// says, and not before: a wake that fails without it couldn't start, and is held neither
-	// against the agent nor against its events. awake doesn't block and may be called again.
+	// says, and not before: a wake that fails without it couldn't start, is held neither
+	// against the agent nor against its events, and is tried again as another wake. awake
+	// stores that, so it is called at once and takes a few seconds at most. It may be
+	// called again.
 	Run(ctx context.Context, w *Wake, awake func()) error
 	// Stop returns once nothing of the wake runs any more, also on another replica or
 	// left by one that crashed, and nothing of it can start. For a wake that doesn't

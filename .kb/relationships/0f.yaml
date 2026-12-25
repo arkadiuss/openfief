@@ -1560,3 +1560,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-156463688861
+  - type: specified_by
+    from: REQ-orchestration-repeat
+    to: SCEN-orchestration-repeat
+    created_at: 2026-12-25T06:32:21.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56b54090ab8f

@@ -66,8 +66,8 @@ func TestOldEventsAreForgottenInParts(t *testing.T) {
 	f.tick(t, "2026-03-02 11:00")
 	_, err := f.pool.Exec(t.Context(), `
 		WITH e AS (INSERT INTO orchestration.event (fief_id, kind, ref, state, received_at) SELECT 'fief-1', 'fill', 'exec-' || n, 'taken', $1 FROM generate_series(1, 1200) n RETURNING event_id),
-		w AS (INSERT INTO orchestration.wake (fief_id, agent_id, cause, state, recorded_at, started_at, ended_at, overdue_at)
-			SELECT 'fief-1', 'agent-1', 'event', 'done', $1, $1, $1, $1 FROM generate_series(1, 1200) RETURNING wake_id)
+		w AS (INSERT INTO orchestration.wake (fief_id, agent_id, cause, state, recorded_at, started_at, awake_at, ended_at, overdue_at, for_at)
+			SELECT 'fief-1', 'agent-1', 'event', 'done', $1, $1, $1, $1, $1, $1 FROM generate_series(1, 1200) RETURNING wake_id)
 		INSERT INTO orchestration.wake_event (wake_id, event_id)
 			SELECT wake_id, event_id FROM (SELECT wake_id, row_number() OVER () AS n FROM w) w JOIN (SELECT event_id, row_number() OVER () AS n FROM e) e USING (n)`, f.at)
 	noErr(t, "a long history", err)

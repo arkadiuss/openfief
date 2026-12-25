@@ -1371,3 +1371,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba7eb5e6c276
+  - type: implements
+    from: SYM-m1-orchestration-app-needsowner-wakes-unreached
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:37:29.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3756ad2f0d5f
+  - type: covered_by
+    from: SYM-m1-orchestration-app-needsowner-wakes-unreached
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:37:30.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-977da6e820ea

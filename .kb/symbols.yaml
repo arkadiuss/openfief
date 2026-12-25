@@ -309866,3 +309866,530 @@ symbols:
         target: TEST-orchestration-decide
       - type: implements
         target: REQ-orchestration-asleep
+  - id: SYM-m1-orchestration-repeat-unheard
+    title: Unheard
+    status: active
+    sourceFile: internal/orchestration/repeat.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: covered_by
+        target: TEST-orchestration-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-repeat-attempt
+    title: Attempt
+    status: active
+    sourceFile: internal/orchestration/repeat.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-repeat-attempt-again
+    title: Attempt.Again
+    status: active
+    sourceFile: internal/orchestration/repeat.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: covered_by
+        target: TEST-orchestration-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-repeat-attempt-pending
+    title: Attempt.Pending
+    status: active
+    sourceFile: internal/orchestration/repeat.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: covered_by
+        target: TEST-orchestration-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-repeat-test-testunheard
+    title: TestUnheard
+    status: active
+    sourceFile: internal/orchestration/repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-repeat
+  - id: SYM-m1-orchestration-repeat-test-testagain
+    title: TestAgain
+    status: active
+    sourceFile: internal/orchestration/repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-repeat
+  - id: SYM-m1-orchestration-repeat-test-testfeedbackroom
+    title: TestFeedbackRoom
+    status: active
+    sourceFile: internal/orchestration/repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-wakesfixture-notstarted
+    title: wakesFixture.notStarted
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-wakesfixture-shutdown
+    title: wakesFixture.shutDown
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-neverawake
+    title: neverAwake
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decisions in section 4 of docs/DESIGN.md, with the coordinator session's findings and brief, 2026-12-25
+      recorded_at: 2026-12-25T07:37:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-neverawake-run
+    title: neverAwake.Run
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-testwakenobodyheardistriedagain
+    title: TestWakeNobodyHeardIsTriedAgain
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-testwakeistriedthreetimes
+    title: TestWakeIsTriedThreeTimes
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-wakesfixture-notstartedthrice
+    title: wakesFixture.notStartedThrice
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-testwakeisgivenupforwhatisknown
+    title: TestWakeIsGivenUpForWhatIsKnown
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-testnextclosetakestheplaceofarepeat
+    title: TestNextCloseTakesThePlaceOfARepeat
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-testcapcountswakesanagenthad
+    title: TestCapCountsWakesAnAgentHad
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-testslowstopatthelimitisnocrash
+    title: TestSlowStopAtTheLimitIsNoCrash
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-testpileoffeedbackleavesplaces
+    title: TestPileOfFeedbackLeavesPlaces
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-repeat-test-testwakebetweenakillanditsevent
+    title: TestWakeBetweenAKillAndItsEvent
+    status: active
+    sourceFile: cmd/core/wakes_repeat_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-test-clockedwakes
+    title: clockedWakes
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions in section 4 of docs/DESIGN.md, with the coordinator session's findings and brief, 2026-12-25
+      recorded_at: 2026-12-25T07:37:03.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+      - type: executable_for
+        target: TEST-core-wakes-repeat
+  - id: SYM-m1-cmd-core-wakes-test-clockedwakes-now
+    title: clockedWakes.Now
+    status: active
+    sourceFile: cmd/core/wakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes
+  - id: SYM-m1-orchestration-decide-feedbackroom
+    title: FeedbackRoom
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: covered_by
+        target: TEST-orchestration-repeat
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-m1-orchestration-decide-situation-next
+    title: Situation.next
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-event-wakes
+  - id: SYM-m1-orchestration-app-needsowner-unreached
+    title: Unreached
+    status: active
+    sourceFile: internal/orchestration/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-app-needsowner-wakes-unreached
+    title: Wakes.Unreached
+    status: active
+    sourceFile: internal/orchestration/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-app-needsowner-wrapped
+    title: wrapped
+    status: active
+    sourceFile: internal/orchestration/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T07:09:02.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-failing
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-app-ports-repeatstore
+    title: RepeatStore
+    status: active
+    sourceFile: internal/orchestration/app/ports.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-app-wakes-wakes-heard
+    title: Wakes.heard
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-app-wakes-wakes-keepheard
+    title: Wakes.keepHeard
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-app-wakes-wakes-lastwake
+    title: Wakes.lastWake
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-app-wakes-wakes-pricessince
+    title: Wakes.pricesSince
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-app-wakes-wakes-wakeagent
+    title: Wakes.wakeAgent
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-app-wakes-attempt
+    title: attempt
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-app-wakes-idof
+    title: idOf
+    status: active
+    sourceFile: internal/orchestration/app/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-postgres-needsowner-store-unreachedfiefs
+    title: Store.UnreachedFiefs
+    status: active
+    sourceFile: internal/orchestration/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-postgres-needsowner-inrow
+    title: inRow
+    status: active
+    sourceFile: internal/orchestration/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-failing
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-postgres-store-store-now
+    title: Store.Now
+    status: active
+    sourceFile: internal/orchestration/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-postgres-wakes-store-heard
+    title: Store.Heard
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat
+  - id: SYM-m1-orchestration-postgres-wakes-store-giveup
+    title: Store.GiveUp
+    status: active
+    sourceFile: internal/orchestration/postgres/wakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
+      recorded_at: 2026-12-25T06:32:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-repeat
+      - type: implements
+        target: REQ-orchestration-repeat

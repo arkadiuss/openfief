@@ -55,6 +55,13 @@ CREATE TABLE orchestration.wake (
     ended_at    timestamptz,
     -- When an open wake should have gone on: after that any replica starts it again or takes it for lost.
     overdue_at  timestamptz NOT NULL,
+    -- When the runner said that the agent was awake. A wake that ends without it, for nothing known, is tried again as
+    -- another one: try counts those for the same thing, for_at is when that was due or happened, and given_up says that
+    -- something known got in the way of the next try.
+    awake_at timestamptz,
+    try      smallint NOT NULL DEFAULT 1 CHECK (try >= 1),
+    for_at   timestamptz NOT NULL,
+    given_up boolean NOT NULL DEFAULT false,
     -- Since when a running one is to be stopped, when that was last asked for, and how it ends then.
     stop_since    timestamptz,
     stop_asked_at timestamptz,
@@ -64,6 +71,9 @@ CREATE TABLE orchestration.wake (
     CONSTRAINT wake_stop_whole CHECK ((stop_since IS NULL) = (stop_asked_at IS NULL) AND (stop_since IS NULL) = (stop_state = '')
         AND (stop_state = 'failed') = (stop_failure <> '') AND (stop_failure = 'blocked') = (stop_block <> '')
         AND (stop_since IS NULL OR started_at IS NOT NULL)),
+    CONSTRAINT wake_awake_once_started CHECK (awake_at IS NULL OR started_at IS NOT NULL),
+    CONSTRAINT wake_done_was_awake CHECK (state NOT IN ('done', 'timed_out') OR awake_at IS NOT NULL),
+    CONSTRAINT wake_given_up_unheard CHECK (NOT given_up OR (state = 'failed' AND awake_at IS NULL)),
     CONSTRAINT wake_only_scheduled_waits CHECK (cause = 'schedule' OR NOT no_prices),
     CONSTRAINT wake_scheduled_was_due CHECK ((cause = 'schedule') = (due_at IS NOT NULL)),
     CONSTRAINT wake_failed_has_reason CHECK ((state = 'failed') = (failure <> '')),

@@ -1504,3 +1504,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3730a59c165
+  - type: implements
+    from: SYM-m1-orchestration-decide-feedbackroom
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-25T06:36:47.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1469c5c6bc84
+  - type: covered_by
+    from: SYM-m1-orchestration-decide-feedbackroom
+    to: TEST-orchestration-repeat
+    created_at: 2026-12-25T06:36:47.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75abfb382ee3
+  - type: covered_by
+    from: SYM-m1-orchestration-decide-feedbackroom
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:36:47.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da8163b07ca0

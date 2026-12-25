@@ -1518,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f03e4b0fc48
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-neverawake
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:17.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5c1d0f4b8f9

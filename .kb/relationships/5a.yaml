@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e0c80029f69
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testwakeistriedthreetimes
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:49.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f39e778ba3b

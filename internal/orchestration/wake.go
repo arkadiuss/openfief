@@ -78,8 +78,9 @@ type Limits struct {
 	Start time.Duration
 	// Run is how long an agent may work in one wake.
 	Run time.Duration
-	// Stop is how long stopping it may take. A wake still running that long after its
-	// time is one whose core crashed, and any other replica ends it.
+	// Stop is how long stopping it may take. A wake still running after both, and a minute
+	// for its core to store how it ended, is one whose core crashed, and any other
+	// replica ends it.
 	Stop time.Duration
 	// Prices is how long after the close a scheduled wake waits at most for the day's
 	// prices. Then the agent wakes without them, and is told so.
@@ -120,11 +121,15 @@ func (l Limits) Check() error {
 	return nil
 }
 
+// storing is what a core gets beside Run and Stop to store that a wake started and ended, so
+// that one that stops an agent slowly isn't taken for crashed.
+const storing = time.Minute
+
 // Overdue returns when a wake that got to the state at `at` is overdue: one that
 // should have started, or that should have ended.
 func (l Limits) Overdue(state WakeState, at time.Time) time.Time {
 	if state == WakeRunning {
-		return at.Add(l.Run + l.Stop)
+		return at.Add(l.Run + l.Stop + storing)
 	}
 	return at.Add(l.Start)
 }

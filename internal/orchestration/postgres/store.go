@@ -45,6 +45,15 @@ func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context) error) er
 	return nil
 }
 
+// Now returns the database's clock.
+func (s *Store) Now(ctx context.Context) (time.Time, error) {
+	var at time.Time
+	if err := s.db.QueryRow(ctx, "SELECT clock_timestamp()").Scan(&at); err != nil {
+		return time.Time{}, fmt.Errorf("reading the database's clock: %w", err)
+	}
+	return at.UTC(), nil
+}
+
 // Follow returns the fief as orchestration keeps it, storing it first if it is new.
 func (s *Store) Follow(ctx context.Context, fief fiefs.ID) (app.Followed, error) {
 	return s.readFief(ctx, fief, "")

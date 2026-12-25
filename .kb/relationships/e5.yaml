@@ -1371,3 +1371,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e3d6871cfd3
+  - type: implements
+    from: SYM-m1-orchestration-repeat-attempt-again
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:32:56.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-115d7a2a396d
+  - type: covered_by
+    from: SYM-m1-orchestration-repeat-attempt-again
+    to: TEST-orchestration-repeat
+    created_at: 2026-12-25T06:32:56.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c875bd193f7c
+  - type: covered_by
+    from: SYM-m1-orchestration-repeat-attempt-again
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:32:57.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53163987b42f

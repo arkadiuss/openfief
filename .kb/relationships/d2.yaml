@@ -1497,3 +1497,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82182055972f
+  - type: implements
+    from: SYM-m1-orchestration-app-wakes-wakes-wakeagent
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:38:26.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3886734f506
+  - type: covered_by
+    from: SYM-m1-orchestration-app-wakes-wakes-wakeagent
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:38:26.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57e0989c8f6b

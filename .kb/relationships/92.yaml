@@ -1532,3 +1532,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b4f48a2fc0a
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-wakesfixture-shutdown
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:04.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e995fb4d6fc
+  - type: implements
+    from: SYM-m1-orchestration-app-wakes-wakes-heard
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:37:56.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8e468b48c63
+  - type: covered_by
+    from: SYM-m1-orchestration-app-wakes-wakes-heard
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:37:56.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfdd1e563e77

@@ -411,8 +411,8 @@ func TestCoreKilledWhileItStopsAnAgent(t *testing.T) {
 		_, _ = f.wakes.Run(t.Context(), w.ID) //nolint:errcheck // it never returns
 	}()
 	f.runner.OnStop(nil)
-	f.tick(t, "2026-03-02 10:31")
-	f.want(t, "event running exec-1") // the fief waits for the wake's whole time
 	f.tick(t, "2026-03-02 10:32")
+	f.want(t, "event running exec-1") // the fief waits for the wake's whole time
+	f.tick(t, "2026-03-02 10:33")
 	f.want(t, "event failed core_lost exec-1")
 }

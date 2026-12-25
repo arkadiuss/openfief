@@ -113,6 +113,17 @@ func TestDecide(t *testing.T) {
 		{"switched off while no agent runs", situation{Authority: off, Cap: 3}, decision{PassLate: true}},
 		{"revoked while the agent runs", situation{Authority: revoked, Cap: 3, Running: true}, decision{PassDue: true, Stop: orchestration.BlockFiefOver}},
 		{"while the switch isn't known and the agent runs", situation{Authority: unknown, Cap: 3, Running: true}, decision{}},
+		{"a repeat is due", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Waiting: kinds{fill, feedback}}, decision{Wake: orchestration.CauseSchedule, Repeat: true}},
+		{"events in the pause before a repeat", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseEvent, Paused: true, Waiting: kinds{fill, feedback}}, decision{}},
+		{"a close in the pause before a repeat", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseEvent, Paused: true, Due: due, Prices: orchestration.Yes}, decision{Wake: orchestration.CauseSchedule, PassDue: true}},
+		{"a repeat while the next close's prices are waited for", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Due: due, Prices: orchestration.No}, decision{Wake: orchestration.CauseSchedule, Repeat: true}},
+		{"a repeat of events over the cap", situation{Authority: ready(), Cap: 0, Repeat: orchestration.CauseEvent, Waiting: kinds{fill}}, decision{Hold: true, GiveUp: true}},
+		{"a repeat of the schedule over the cap", situation{Authority: ready(), Cap: 0, Repeat: orchestration.CauseSchedule}, decision{Wake: orchestration.CauseSchedule, Repeat: true}},
+		{"a repeat after a kill long over", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Paused: true, Waiting: kinds{kill}}, decision{Hold: true, GiveUp: true}},
+		{"a repeat after a breach, and new feedback", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Waiting: kinds{breach, feedback}}, decision{Wake: orchestration.CauseFeedback, GiveUp: true}},
+		{"a repeat under a kill", situation{Authority: killed, Cap: 3, Repeat: orchestration.CauseSchedule}, decision{PassDue: true, GiveUp: true}},
+		{"a repeat while agents are off", situation{Authority: off, Cap: 3, Repeat: orchestration.CauseSchedule}, decision{PassLate: true, GiveUp: true}},
+		{"a repeat while the switch isn't known", situation{Authority: unknown, Cap: 3, Repeat: orchestration.CauseSchedule}, decision{}},
 		{"while the switch isn't known", situation{Authority: unknown, Cap: 3, Due: due, Waiting: kinds{feedback}}, decision{}},
 	}
 	for _, tt := range tests {
@@ -223,8 +234,8 @@ func TestLimits(t *testing.T) {
 	if got := l.Overdue(orchestration.WakeRecorded, now); !got.Equal(now.Add(time.Minute)) {
 		t.Errorf("a recorded wake is overdue at %s", got)
 	}
-	if got := l.Overdue(orchestration.WakeRunning, now); !got.Equal(now.Add(time.Hour + 2*time.Minute)) {
-		t.Errorf("a running wake is overdue at %s, want its time and the time to stop it", got)
+	if got := l.Overdue(orchestration.WakeRunning, now); !got.Equal(now.Add(time.Hour + 3*time.Minute)) {
+		t.Errorf("a running wake is overdue at %s, want its time, the time to stop it and a minute", got)
 	}
 	if err := orchestration.DefaultLimits().Check(); err != nil {
 		t.Errorf("the defaults: %v", err)
