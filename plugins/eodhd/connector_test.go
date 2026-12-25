@@ -13,6 +13,7 @@ import (
 	"strings"
 	stdsync "sync"
 	"testing"
+	"time"
 
 	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
@@ -401,7 +402,7 @@ func syncWith(t *testing.T, tt *syncCase) (*connectorv1.SyncResponse, *fakeEODHD
 	var src *fakeEODHD
 	today := day(t, tt.today)
 	c := &connector{
-		cfg: cfg, secrets: secretsDir(t, key), today: func() kernel.Date { return today },
+		cfg: cfg, secrets: secretsDir(t, key), now: func() time.Time { return endOf(today) },
 		source: func(token string) marketData { src = newFakeEODHD(token); src.err = tt.err; return src },
 	}
 	resp, err := c.Sync(t.Context(), connect.NewRequest(&connectorv1.SyncRequest{
@@ -492,7 +493,7 @@ func TestServedConnector(t *testing.T) {
 	}
 	today := day(t, "2025-01-03")
 	c := &connector{
-		cfg: cfg, secrets: secretsDir(t, fakeKey), today: func() kernel.Date { return today },
+		cfg: cfg, secrets: secretsDir(t, fakeKey), now: func() time.Time { return endOf(today) },
 		source: func(token string) marketData { return newFakeEODHD(token) },
 	}
 	server := openfief.NewConnectorServer("", c, fakeVerifier{})

@@ -4,10 +4,10 @@
   "sourceFile": "plugins/eodhd/connector.go",
   "symbol": "connector.Sync",
   "verdict": "keeps",
-  "note": "Keeps: the owner's API key and the source are read as before; only how missing prices are counted changes, with why each instrument was asked for; read in plugins/eodhd/connector.go. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: prices still come from EODHD alone, with the owner's key from the instance's Secret; the same client now also reads how much of that key's day is used, follows no redirect and keeps only the day and two numbers. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:661599e32bd14e294951c72ed7258dc3b915134936b7acf840918e3e53797914",
-  "codeHash": "sha256:76c738fb000fa1d8162fdfccfbc0a0fa722be52f2aa0fe92fed82383a376274d",
-  "startLine": 75,
-  "endLine": 103,
-  "recordedAt": "2026-12-25T18:29:39.504Z"
+  "codeHash": "sha256:65753daba3834f8880130a4ed9d65ea0ee1453f91cb1da1df2045144b53aa5cf",
+  "startLine": 98,
+  "endLine": 128,
+  "recordedAt": "2026-12-25T21:54:49.442Z"
 }

@@ -56825,13 +56825,14 @@ symbols:
       - type: implements
         target: REQ-plugins-eodhd-sync
   - id: SYM-plugins-eodhd-today
-    title: today
+    title: dateOf
     sourceFile: plugins/eodhd/main.go
     status: active
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-28T21:42:05.555Z
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:15:31.380Z
     relationships:
       - type: covered_by
         target: TEST-plugins-eodhd-main
@@ -341550,3 +341551,739 @@ symbols:
         target: TEST-ui-fief-prices
       - type: implements
         target: REQ-ui-fief-without-price
+  - id: SYM-fq-eodhd-latermarks
+    title: laterMarks
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:11:00.692Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-room
+    title: room
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:11:19.380Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-counteddata
+    title: countedData
+    status: active
+    sourceFile: plugins/eodhd/connector.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:11:35.123Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-counteddata-listings
+    title: countedData.Listings
+    status: active
+    sourceFile: plugins/eodhd/connector.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:11:54.440Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-counteddata-closes
+    title: countedData.Closes
+    status: active
+    sourceFile: plugins/eodhd/connector.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:12:07.955Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-latermarks-step
+    title: laterMarks.step
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:12:22.060Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-latermarks-next
+    title: laterMarks.next
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:12:35.479Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-quotaday
+    title: quotaDay
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:12:47.117Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-syncsleft
+    title: syncsLeft
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:12:58.956Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-roomin
+    title: roomIn
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:13:10.432Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-syncrun-roombesideheld
+    title: syncRun.roomBesideHeld
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:13:21.964Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-syncrun-share
+    title: syncRun.share
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:13:33.003Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-syncrun-answeredtoday
+    title: syncRun.answeredToday
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:13:45.516Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-syncrun-unansweredfirst
+    title: syncRun.unansweredFirst
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:13:57.302Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+  - id: SYM-fq-eodhd-syncrun-bounded
+    title: syncRun.bounded
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:14:09.280Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-later-answers
+  - id: SYM-fq-eodhd-syncrun-takelater
+    title: syncRun.takeLater
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:14:20.560Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-later-answers
+  - id: SYM-fq-eodhd-syncrun-later
+    title: syncRun.later
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:14:32.405Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-holdings-all-day
+      - type: implements
+        target: REQ-plugins-eodhd-later-answers
+  - id: SYM-fq-eodhd-syncrun-refuse
+    title: syncRun.refuse
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:14:44.567Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-fq-eodhd-syncrun-leave
+    title: syncRun.leave
+    status: active
+    sourceFile: plugins/eodhd/later.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:14:57.077Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-fq-eodhd-missing-total
+    title: missing.total
+    status: active
+    sourceFile: plugins/eodhd/missing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:15:09.215Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-later-answers
+  - id: SYM-fq-eodhd-connector-loglater
+    title: connector.logLater
+    status: active
+    sourceFile: plugins/eodhd/connector.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:15:19.814Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-later
+      - type: implements
+        target: REQ-plugins-eodhd-later-answers
+  - id: SYM-fq-valuation-eodhd-usage
+    title: Usage
+    status: active
+    sourceFile: internal/valuation/eodhd/usage.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:15:41.507Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-eodhd-usage
+      - type: implements
+        target: REQ-valuation-eodhd-usage
+  - id: SYM-fq-valuation-eodhd-client-usage
+    title: Client.Usage
+    status: active
+    sourceFile: internal/valuation/eodhd/usage.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:15:53.129Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-eodhd-usage
+      - type: implements
+        target: REQ-valuation-eodhd-usage
+  - id: SYM-fq-valuation-eodhd-parseusage
+    title: parseUsage
+    status: active
+    sourceFile: internal/valuation/eodhd/usage.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:16:04.660Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-eodhd-usage
+      - type: implements
+        target: REQ-valuation-eodhd-usage
+  - id: SYM-fq-ingest-scheduler-marketdatascope
+    title: Scheduler.marketDataScope
+    status: active
+    sourceFile: internal/ingest/app/scheduler.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:16:15.755Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-scheduler
+      - type: implements
+        target: REQ-ingest-fief-instruments
+      - type: implements
+        target: REQ-ingest-unreadable-fief-scope
+  - id: SYM-fq-e2e-fixture-eodhdusage
+    title: eodhdUsage
+    status: active
+    sourceFile: test/e2e/fixture/handler.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:16:26.652Z
+    relationships:
+      - type: covered_by
+        target: TEST-e2e-fixture-server
+      - type: implements
+        target: REQ-e2e-institution-fixture-server
+  - id: SYM-fq-test-eodhd-endof
+    title: endOf
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:16:38.357Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-meteredeodhd-usage
+    title: meteredEODHD.Usage
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:16:49.007Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-fakeeodhd-usage
+    title: fakeEODHD.Usage
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:17:01.075Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-plan
+    title: plan
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:17:12.396Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-plan-listings
+    title: plan.Listings
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:17:24.394Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-plan-closes
+    title: plan.Closes
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:17:35.804Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-plan-usage
+    title: plan.Usage
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:17:46.233Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-plan-take
+    title: plan.take
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:17:56.398Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-unreadable
+    title: unreadable
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:18:06.722Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-syncer
+    title: syncer
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:18:16.447Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-outcome
+    title: outcome
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:18:26.701Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-syncer-at
+    title: syncer.at
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:18:37.140Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testholdingscomefirstallday
+    title: TestHoldingsComeFirstAllDay
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:18:47.364Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testabigplanasksforalleachtime
+    title: TestABigPlanAsksForAllEachTime
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:18:59.069Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testtheroomgoesround
+    title: TestTheRoomGoesRound
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:19:10.431Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testanunreadableusagewaitsfortheevening
+    title: TestAnUnreadableUsageWaitsForTheEvening
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:19:21.238Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testanotherprogramusesthekey
+    title: TestAnotherProgramUsesTheKey
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:19:32.775Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testroomin
+    title: TestRoomIn
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:19:44.626Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testsyncsleft
+    title: TestSyncsLeft
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:19:56.300Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testafiefstickerdoesnotfailthesync
+    title: TestAFiefsTickerDoesNotFailTheSync
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:20:07.161Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testafailurethatisthesyncs
+    title: TestAFailureThatIsTheSyncs
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:20:17.299Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testaslowanswerkeepstheholdings
+    title: TestASlowAnswerKeepsTheHoldings
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:20:28.111Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testanunlistedfiefsinstrumentiscountedeachtime
+    title: TestAnUnlistedFiefsInstrumentIsCountedEachTime
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:20:39.692Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-eodhd-testashorterrequestforgetsnothing
+    title: TestAShorterRequestForgetsNothing
+    status: active
+    sourceFile: plugins/eodhd/later_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:20:49.981Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-later
+  - id: SYM-fq-test-usage-testusage
+    title: TestUsage
+    status: active
+    sourceFile: internal/valuation/eodhd/usage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:21:00.102Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-eodhd-usage
+  - id: SYM-fq-test-usage-testanoddusageisnone
+    title: TestAnOddUsageIsNone
+    status: active
+    sourceFile: internal/valuation/eodhd/usage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:21:10.929Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-eodhd-usage
+  - id: SYM-fq-test-usage-checknousage
+    title: checkNoUsage
+    status: active
+    sourceFile: internal/valuation/eodhd/usage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:21:20.811Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-eodhd-usage
+  - id: SYM-fq-test-usage-redirecting
+    title: redirecting
+    status: active
+    sourceFile: internal/valuation/eodhd/usage_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:21:32.505Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-eodhd-usage
+  - id: SYM-fq-test-usage-redirecting-roundtrip
+    title: redirecting.RoundTrip
+    status: active
+    sourceFile: internal/valuation/eodhd/usage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:21:48.484Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-eodhd-usage
+  - id: SYM-fq-test-usage-testusagefollowsnoredirect
+    title: TestUsageFollowsNoRedirect
+    status: active
+    sourceFile: internal/valuation/eodhd/usage_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:22:00.359Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-eodhd-usage
+  - id: SYM-fq-test-e2e-checkusage
+    title: checkUsage
+    status: active
+    sourceFile: test/e2e/fixture/handler_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:22:13.302Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-fixture-server
+  - id: SYM-fq-test-sched-brokenfiefsscope-marketdatascope
+    title: brokenFiefsScope.MarketDataScope
+    status: active
+    sourceFile: internal/ingest/app/scheduler_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:22:26.266Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-scheduler
+  - id: SYM-fq-test-sched-brokenfiefsscope-marketdatascopewithfiefs
+    title: brokenFiefsScope.MarketDataScopeWithFiefs
+    status: active
+    sourceFile: internal/ingest/app/scheduler_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:22:37.722Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-scheduler
+  - id: SYM-fq-test-sched-testunreadablefiefskeeptheholdingspriced
+    title: TestUnreadableFiefsKeepTheHoldingsPriced
+    status: active
+    sourceFile: internal/ingest/app/scheduler_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:22:48.334Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-scheduler
+  - id: SYM-fq-test-sched-brokenfiefsscope
+    title: brokenFiefsScope
+    status: active
+    sourceFile: internal/ingest/app/scheduler_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the fiefs' prices, findings P-1, P-2 and P-7, 2026-12-25
+      recorded_at: 2026-12-25T21:22:57.935Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-scheduler

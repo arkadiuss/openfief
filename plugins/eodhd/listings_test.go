@@ -3,11 +3,11 @@ package main
 import (
 	"fmt"
 	"testing"
+	"time"
 
 	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
 
-	"github.com/arkadiuss/openfief/internal/kernel"
 	connectorv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/connector/v1"
 )
 
@@ -73,7 +73,7 @@ func TestATickerEODHDNeverKnowsIsLookedForOnce(t *testing.T) {
 	src, today := newFakeEODHD(fakeKey), day(t, "2025-01-03")
 	delete(src.closes, "FAKEW.WAR")
 	c := &connector{
-		secrets: secretsDir(t, fakeKey), today: func() kernel.Date { return today }, source: func(string) marketData { return src },
+		secrets: secretsDir(t, fakeKey), now: func() time.Time { return endOf(today) }, source: func(string) marketData { return src },
 	}
 	resp, err := c.Sync(t.Context(), connect.NewRequest(&connectorv1.SyncRequest{
 		BatchId: "b-1", Instruments: []*connectorv1.Instrument{{Isin: fakewISIN, Symbol: "FAKEW"}},

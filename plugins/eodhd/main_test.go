@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"os"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
@@ -90,14 +91,14 @@ func TestConfigParse(t *testing.T) {
 func TestNewConnector(t *testing.T) {
 	t.Parallel()
 	c := newConnector(http.DefaultClient, eodhd.DefaultBaseURL, config{})
-	if _, ok := c.source(fakeKey).(*eodhd.Client); !ok || c.secrets != keyMount || c.today == nil {
+	if _, ok := c.source(fakeKey).(*eodhd.Client); !ok || c.secrets != keyMount || c.now == nil {
 		t.Errorf("newConnector = %+v, want EODHD's client, the mounted Secret and the clock", c)
 	}
 }
 
 func TestToday(t *testing.T) {
 	t.Parallel()
-	if today().IsZero() {
-		t.Error("today() is the zero date")
+	if dateOf(time.Now()).IsZero() {
+		t.Error("today is the zero date")
 	}
 }

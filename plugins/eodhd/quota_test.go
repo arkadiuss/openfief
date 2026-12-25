@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
@@ -89,7 +90,7 @@ func (m *meteredSyncs) syncOn(t *testing.T, date string, left int, isins []strin
 	t.Helper()
 	today := day(t, date)
 	c := &connector{
-		secrets: secretsDir(t, fakeKey), today: func() kernel.Date { return today },
+		secrets: secretsDir(t, fakeKey), now: func() time.Time { return endOf(today) },
 		source: func(string) marketData { return m.src }, log: m.log,
 	}
 	m.src.left, m.src.asked = left, 0

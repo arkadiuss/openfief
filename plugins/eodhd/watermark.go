@@ -25,6 +25,9 @@ type watermark struct {
 	Indices map[string]string `json:"indices,omitempty"`
 	// Listings are the listings found for instruments, keyed by ISIN (watermark.listing).
 	Listings map[string]foundListing `json:"listings,omitempty"`
+	// Later is about what the owner neither holds nor targets, nil while a sync has only
+	// one of the two.
+	Later *laterMarks `json:"later,omitempty"`
 }
 
 // foundListing is a listing EODHD's search found, and the day it did.
@@ -87,7 +90,7 @@ func nextFrom(marks map[string]string, key string, start, today kernel.Date) (ke
 // String is the watermark's text; no marks at all is empty, like a first
 // sync's.
 func (w watermark) String() string {
-	if len(w.Prices) == 0 && len(w.Indices) == 0 && len(w.Waiting) == 0 && len(w.Listings) == 0 {
+	if len(w.Prices) == 0 && len(w.Indices) == 0 && len(w.Waiting) == 0 && len(w.Listings) == 0 && w.Later == nil {
 		return ""
 	}
 	b, err := json.Marshal(w)

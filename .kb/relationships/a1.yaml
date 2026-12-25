@@ -1609,3 +1609,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f53e70b6c29
+  - type: constrains
+    from: REQ-ingest-unreadable-fief-scope
+    to: FACT-SUBJECT-INGEST-UNREADABLE-FIEF-SCOPE
+    created_at: 2026-12-25T21:10:51.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0b295e999b5
+  - type: specified_by
+    from: REQ-ingest-unreadable-fief-scope
+    to: SCEN-ingest-unreadable-fief-scope
+    created_at: 2026-12-25T21:10:52.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6932817a4408
+  - type: implements
+    from: SYM-fq-eodhd-counteddata-listings
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:12:02.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0832008c67
+  - type: covered_by
+    from: SYM-fq-eodhd-counteddata-listings
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:12:02.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-901a9005acf8

@@ -1525,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1aeea6a57f7a
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testafiefstickerdoesnotfailthesync
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:20:13.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7484e2a306c

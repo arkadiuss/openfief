@@ -386,11 +386,7 @@ func (s *Scheduler) told(ctx context.Context, instance string, bound []ledger.Ac
 		return syncPlan{}, err
 	}
 	if decl.MarketData && s.Scope != nil {
-		scope := s.Scope.MarketDataScope
-		if decl.FiefInstruments {
-			scope = s.Scope.MarketDataScopeWithFiefs
-		}
-		if p.scope, err = scope(ctx); err != nil {
+		if p.scope, err = s.marketDataScope(ctx, instance, decl.FiefInstruments); err != nil {
 			return syncPlan{}, fmt.Errorf("market-data scope: %w", err)
 		}
 	}
@@ -398,6 +394,22 @@ func (s *Scheduler) told(ctx context.Context, instance string, bound []ledger.Ac
 		return syncPlan{}, err
 	}
 	return p, nil
+}
+
+// marketDataScope returns what a sync of the market-data connector instance asks it to
+// price, with what fiefs may trade when it may be told that. When that can't be read,
+// what the owner holds and targets is asked for alone, so nothing of the fiefs ever
+// costs a holding its price. The log then names no instrument (LogSafe).
+func (s *Scheduler) marketDataScope(ctx context.Context, instance string, withFiefs bool) (ingest.MarketDataScope, error) {
+	if withFiefs {
+		scope, err := s.Scope.MarketDataScopeWithFiefs(ctx)
+		if err == nil {
+			return scope, nil
+		}
+		s.logger().Warn("what fiefs may trade can't be read; the sync asks for holdings and model targets only",
+			"instance", instance, "error", LogSafe(err))
+	}
+	return s.Scope.MarketDataScope(ctx) //nolint:wrapcheck // told says what it is
 }
 
 // boundHoldings adds to p what bound, the instance's bound accounts, hold

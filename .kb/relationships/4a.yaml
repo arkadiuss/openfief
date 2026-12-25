@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a0a141a736bd
+  - type: executable_for
+    from: SYM-fq-test-eodhd-meteredeodhd-usage
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:16:55.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fcc047ebadb

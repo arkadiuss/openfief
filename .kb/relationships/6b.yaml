@@ -1756,3 +1756,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59c7b7a54ab9
+  - type: executable_for
+    from: SYM-fq-test-usage-testanoddusageisnone
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:21:16.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eabd6b75193b
+  - type: executable_for
+    from: SYM-fq-test-usage-redirecting
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:21:42.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccebcd912ee1

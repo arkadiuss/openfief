@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-57599070a7db
+  - type: executable_for
+    from: SYM-fq-test-eodhd-plan
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:17:18.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe753c39a673
+  - type: executable_for
+    from: SYM-fq-test-sched-brokenfiefsscope-marketdatascope
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T21:22:33.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c66db5c93f4

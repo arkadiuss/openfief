@@ -27,6 +27,15 @@ func (m missing) add(kind connectorv1.MissingPricesKind, c class) {
 	m[kind] = n
 }
 
+// total is how many m counts.
+func (m missing) total() uint32 {
+	var n uint32
+	for _, t := range m {
+		n += t.count
+	}
+	return n
+}
+
 // entries are the counts as the delivery carries them, in the kinds' order;
 // none for none.
 func (m missing) entries() []*connectorv1.MissingPrices {

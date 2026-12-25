@@ -1308,3 +1308,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce8ed92061c3
+  - type: executable_for
+    from: SYM-fq-test-eodhd-fakeeodhd-usage
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:17:08.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd182ee9efcb
+  - type: executable_for
+    from: SYM-fq-test-eodhd-unreadable
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:18:12.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44ed147fb753

@@ -101,18 +101,18 @@ func run(ctx context.Context, log *slog.Logger) error {
 // newConnector is the connector reading EODHD's API at baseURL with hc.
 func newConnector(hc *http.Client, baseURL string, cfg config) *connector {
 	return &connector{
-		cfg: cfg, secrets: keyMount, today: today,
+		cfg: cfg, secrets: keyMount, now: time.Now,
 		source: func(token string) marketData { return eodhd.New(hc, baseURL, token) },
 	}
 }
 
-// today is the current date in UTC. A close EODHD hasn't published yet is
+// dateOf is t's date in UTC. A close EODHD hasn't published yet is
 // fetched by the next sync, which continues after the latest delivered one.
-func today() kernel.Date {
-	y, m, d := time.Now().UTC().Date()
-	t, err := kernel.NewDate(y, m, d)
+func dateOf(t time.Time) kernel.Date {
+	y, m, d := t.UTC().Date()
+	on, err := kernel.NewDate(y, m, d)
 	if err != nil { // a calendar date of the clock is always valid
 		return kernel.Date{}
 	}
-	return t
+	return on
 }

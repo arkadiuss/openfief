@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"connectrpc.com/connect"
 
@@ -34,13 +35,34 @@ const (
 // errNoAPIKey reports an API key file that is missing or empty.
 var errNoAPIKey = errors.New("no EODHD API key")
 
-// marketData is what the connector needs from EODHD: an ISIN's or a code's listings and a
-// ticker's closes.
+// marketData is what the connector needs from EODHD: an ISIN's or a code's listings, a
+// ticker's closes, and how much of the day's quota is used.
 type marketData interface {
 	Listings(ctx context.Context, isin ledger.ISIN) ([]eodhd.Listing, error)
 	Search(ctx context.Context, code, exchange string) ([]eodhd.Listing, error)
 	Find(ctx context.Context, query string) ([]eodhd.Listing, error)
 	Closes(ctx context.Context, ticker string, from, to kernel.Date) ([]eodhd.Close, error)
+	Usage(ctx context.Context, today kernel.Date) (eodhd.Usage, error)
+}
+
+// countedData is a sync's marketData, which counts the requests that cost some of the
+// day's quota. Reading the usage costs none.
+type countedData struct {
+	marketData
+
+	asked int
+}
+
+// Listings asks for them and counts the request.
+func (c *countedData) Listings(ctx context.Context, isin ledger.ISIN) ([]eodhd.Listing, error) {
+	c.asked++
+	return c.marketData.Listings(ctx, isin) //nolint:wrapcheck // it only counts
+}
+
+// Closes asks for them and counts the request.
+func (c *countedData) Closes(ctx context.Context, ticker string, from, to kernel.Date) ([]eodhd.Close, error) {
+	c.asked++
+	return c.marketData.Closes(ctx, ticker, from, to) //nolint:wrapcheck // it only counts
 }
 
 // connector serves EODHD end-of-day closes and index levels (D-22, D-51)
@@ -57,7 +79,8 @@ type connector struct {
 	cfg     config
 	secrets string
 	source  func(token string) marketData
-	today   func() kernel.Date
+	// now is the current time; its date in GMT is the day a sync asks up to.
+	now func() time.Time
 	// log is told when EODHD refuses a sync's requests; nil logs nothing.
 	log *slog.Logger
 }
@@ -85,12 +108,14 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 	if err != nil {
 		return nil, status(connect.CodeFailedPrecondition, err)
 	}
-	s := syncRun{src: c.source(token), marks: marks, start: c.cfg.start, today: c.today(), missing: missing{}}
+	now := c.now()
+	s := syncRun{src: &countedData{marketData: c.source(token)}, marks: marks, start: c.cfg.start, now: now, today: dateOf(now), missing: missing{}}
 	for range t.withoutTicker {
 		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, held)
 	}
 	err = s.fetch(ctx, s.turns(&t))
 	c.logRefusal(cmp.Or(s.refused, refusalOf(err)), len(s.marks.Waiting))
+	c.logLater(&s)
 	if err != nil {
 		return nil, status(connect.CodeUnavailable, fmt.Errorf("eodhd: %w", err))
 	}
@@ -111,20 +136,35 @@ func (c *connector) logRefusal(reason error, waiting int) {
 	c.log.Warn("EODHD refused a sync's request", "quota_used_up", errors.Is(reason, eodhd.ErrQuotaUsedUp), "waiting", waiting)
 }
 
+// logLater logs how many instruments and indices the owner neither holds nor targets got
+// an answer that can't be used, and that EODHD's usage couldn't be read: counts, no text
+// of EODHD's.
+func (c *connector) logLater(s *syncRun) {
+	if c.log == nil || (s.failed == 0 && !s.usageUnknown) {
+		return
+	}
+	c.log.Warn("EODHD's answers beside the holdings were incomplete", "failed", s.failed, "usage_unknown", s.usageUnknown)
+}
+
 // status is the Connect error with code for err.
 func status(code connect.Code, err error) *connect.Error { return connect.NewError(code, err) }
 
 // syncRun collects one sync's delivery and moves its watermark.
 type syncRun struct {
-	src     marketData
+	src     *countedData
 	marks   watermark
 	start   kernel.Date
+	now     time.Time
 	today   kernel.Date
 	prices  []*connectorv1.Price
 	levels  []*connectorv1.IndexLevel
 	missing missing
 	// refused is why EODHD answered no further request (refusalOf), nil when it did.
 	refused error
+	// failed is how many turns of the later classes failed, and usageUnknown says that
+	// EODHD's usage couldn't be read.
+	failed       int
+	usageUnknown bool
 }
 
 // instrument adds in's closes from the day from: it finds in's listing (syncRun.listing),

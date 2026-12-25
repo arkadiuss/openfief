@@ -19,8 +19,8 @@ import (
 
 // recordEODHD would switch the hypert tests to record against the real
 // eodhd.com. It stays off: the recordings under testdata/ are SYNTHETIC,
-// hand-written in the response shape EODHD documents for /api/search and
-// /api/eod, with made-up ISINs, tickers and prices, because recording needs
+// hand-written in the response shape EODHD documents for /api/search,
+// /api/eod and /api/user, with made-up ISINs, tickers and prices, because recording needs
 // an API key. Re-recording follows .claude/skills/hypert-recording/SKILL.md.
 const recordEODHD = false
 

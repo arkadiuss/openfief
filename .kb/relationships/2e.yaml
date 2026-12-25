@@ -1847,3 +1847,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e3ef284dcea
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-roombesideheld
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:13:27.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97f97f35ba68
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-roombesideheld
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:13:28.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-929a83a96482

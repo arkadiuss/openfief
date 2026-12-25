@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d89071bc3fd
+  - type: implements
+    from: SYM-fq-valuation-eodhd-usage
+    to: REQ-valuation-eodhd-usage
+    created_at: 2026-12-25T21:15:48.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea832674be57
+  - type: covered_by
+    from: SYM-fq-valuation-eodhd-usage
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:15:48.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-045b059e1250

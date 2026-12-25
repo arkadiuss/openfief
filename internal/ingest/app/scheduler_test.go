@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"slices"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -773,5 +775,43 @@ func TestSchedulerAsksMarketDataConnectorsForTheScope(t *testing.T) {
 				t.Errorf("scope (-want +got):\n%s", diff)
 			}
 		})
+	}
+}
+
+// brokenFiefsScope is a ScopeSource that can't read what fiefs may trade.
+type brokenFiefsScope struct{ held fixedScope }
+
+func (b *brokenFiefsScope) MarketDataScope(ctx context.Context) (ingest.MarketDataScope, error) {
+	return b.held.MarketDataScope(ctx)
+}
+
+func (*brokenFiefsScope) MarketDataScopeWithFiefs(context.Context) (ingest.MarketDataScope, error) {
+	return ingest.MarketDataScope{}, fmt.Errorf("the rule set of a fief names XX0000000001: %w", ledger.ErrInvalidISIN)
+}
+
+// TestUnreadableFiefsKeepTheHoldingsPriced checks that a sync asks for what the owner holds
+// and targets when what fiefs may trade can't be read, and logs that without an ISIN.
+func TestUnreadableFiefsKeepTheHoldingsPriced(t *testing.T) {
+	t.Parallel()
+	scope := ingest.MarketDataScope{Indices: []string{"FAKE20"}}
+	caller, store := &fakeCaller{delivery: app.Delivery{Institution: "eodhd"}}, newMemStore()
+	conns := connectors(t, caller, &fakeLedger{}, &fakeStores{})
+	conns.Bindings = &fakeBindings{}
+	conns.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"eodhd": {MarketData: true, FiefInstruments: true}}}
+	var log strings.Builder
+	s := &app.Scheduler{
+		Connectors: conns, Instances: listed{names: []string{"eodhd"}}, Store: store,
+		Scope: &brokenFiefsScope{held: fixedScope{scope: scope}}, Policy: ingest.SyncPolicy{Interval: time.Hour, RetryFirst: time.Minute, RetryMax: time.Hour},
+		Timeout: time.Minute, Now: t0, NewBatchID: func() ingest.BatchID { return "b-1" },
+		Jitter: func(time.Duration) time.Duration { return 0 }, Log: slog.New(slog.NewTextHandler(&log, nil)),
+	}
+	if _, err := s.SyncNow(t.Context(), "eodhd", 0); err != nil {
+		t.Fatalf("SyncNow: %v", err)
+	}
+	if diff := cmp.Diff(scope, caller.scope); diff != "" {
+		t.Errorf("scope (-want +got):\n%s", diff)
+	}
+	if got := log.String(); !strings.Contains(got, "what fiefs may trade can't be read") || strings.Contains(got, "XX0000000001") {
+		t.Errorf("the log is %q, want that the fiefs' instruments can't be read and no ISIN", got)
 	}
 }

@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/app/scheduler.go",
   "symbol": "Scheduler.told",
   "verdict": "keeps",
-  "note": "Keeps: marketDataOf returns nothing for an instance that isn't declared and approved as market data, and told gives it no scope then. Fiefs' instruments need a flag of their own, effective only when requested, granted and market data is; read from the manifest to Scheduler.told. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: without market data declared and approved there is still no scope at all, and the fiefs' instruments still need their own flag; when they can't be read, the sync gets the shorter list. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:7bda23181349bce041748fc5ecdf57c6183b0d47a8cf2f1eee14e6a060105557",
-  "codeHash": "sha256:fb04fda448c9d19145a9284af2d985bc4ccc571ac96102faf44348a04ba390dc",
+  "codeHash": "sha256:da5acbe3079e6864a12b268c982c276d9d9a8d6a1f7833687e9e4fbf7bd82e05",
   "startLine": 382,
-  "endLine": 401,
-  "recordedAt": "2026-12-25T19:55:03.792Z"
+  "endLine": 397,
+  "recordedAt": "2026-12-25T21:54:49.442Z"
 }

@@ -5,11 +5,11 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
 
-	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/valuation/eodhd"
 	connectorv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/connector/v1"
 )
@@ -35,7 +35,7 @@ func syncClasses(t *testing.T, c classes, indexAsked bool, left int, waiting ...
 	}
 	today := day(t, "2025-01-02")
 	con := &connector{
-		cfg: cfg, secrets: secretsDir(t, fakeKey), today: func() kernel.Date { return today },
+		cfg: cfg, secrets: secretsDir(t, fakeKey), now: func() time.Time { return endOf(today) },
 		source: func(string) marketData { return &meteredEODHD{left: left, refusal: eodhd.ErrQuotaUsedUp} },
 	}
 	marks := watermark{Waiting: waiting}

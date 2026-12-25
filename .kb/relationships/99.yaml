@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c958fac4644
+  - type: verified_by
+    from: SCEN-valuation-eodhd-usage
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:10:20.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-789193b86693

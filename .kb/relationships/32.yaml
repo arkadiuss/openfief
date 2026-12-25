@@ -1721,3 +1721,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddc6267ce52a
+  - type: executable_for
+    from: SYM-fq-test-eodhd-plan-closes
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:17:41.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93477c7c7258

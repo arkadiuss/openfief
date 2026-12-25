@@ -1693,3 +1693,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6f2d31ba22c2
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-later
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:14:39.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e231990b28f5
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-later
+    to: REQ-plugins-eodhd-later-answers
+    created_at: 2026-12-25T21:14:39.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaf5a9beec00
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-later
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:14:39.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cbecbd0acd4b
