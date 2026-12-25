@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-entry-content",
+  "sourceFile": "internal/identity/audit.go",
+  "symbol": "isGrantAction",
+  "verdict": "keeps",
+  "note": "The rule for a grant's entry, exactly its holder and then its target, now also holds for thesis grants. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:2f2541d7cfaaa3b7b632cd3ba8b382db0b48d1851923c5cceda3f8d23db30b35",
+  "codeHash": "sha256:ad0abc7fcdb1d0ae9d2c0c1a981ad61b68d1e5c0512b7fb6c6a8b78504f2a702",
+  "startLine": 247,
+  "endLine": 249,
+  "recordedAt": "2026-12-24T22:18:24.153Z"
+}

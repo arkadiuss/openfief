@@ -1358,6 +1358,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3da673d6814f
   - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-reconcilefiefs
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T17:00:33.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-072c11119517
+  - type: executable_for
     from: SYM-approval-thesis-hash-test-hashed
     to: TEST-thesis-hash
     created_at: 2026-12-24T14:43:03.254Z

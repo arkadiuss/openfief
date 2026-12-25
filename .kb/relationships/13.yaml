@@ -1582,6 +1582,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f8c2f48dc805
   - type: executable_for
+    from: SYM-rights-internal-views-ui-afterlogin-test-testlinkfromanothersite
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:10:36.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3327e3e3fe9a
+  - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-simulated-restart
     to: TEST-core-simulated-broker
     created_at: 2026-12-24T16:56:44.594Z
@@ -1602,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba38199b240f
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-changing
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:12:13.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aae7cab3c4f

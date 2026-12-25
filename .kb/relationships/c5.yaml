@@ -1392,6 +1392,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ba13074bc47
+  - type: covered_by
+    from: SYM-rights-internal-identity-fief-fieflinks-agentmayact
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:53:55.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ea0823453a5
+  - type: implements
+    from: SYM-rights-internal-identity-fief-fieflinks-agentmayact
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:53:55.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3afa49f344b9
   - type: implements
     from: SYM-m1-execution-app-simbroker-market-state-cancel
     to: REQ-execution-simulated-broker-connection

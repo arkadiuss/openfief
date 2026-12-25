@@ -1253,6 +1253,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-bed47dd65370
   - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-sighttargets
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:11:32.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f186678c707
+  - type: executable_for
     from: SYM-m1-cmd-core-demoprices-test-testcoreaddsthedemosdailyprices
     to: TEST-core-demo-prices
     created_at: 2026-12-24T14:26:40.792Z

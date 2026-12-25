@@ -1077,6 +1077,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-169b948688d4
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-markgrantcutover
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:09.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-debb83296e12
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-markgrantcutover
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:16:09.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b35f87ba7d26
   - type: verified_by
     from: SCEN-execution-settling-needs-proof
     to: TEST-core-gateway-settling

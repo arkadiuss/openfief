@@ -1609,6 +1609,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a8341f7236e
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-test-testnobodyandnothingarerefusedunasked
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:59:21.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eae0e2e8e0d5
   - type: covered_by
     from: SYM-gateway-execution-order-order-value
     to: TEST-execution-compare-account
@@ -1623,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2617fe99310b
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-writeupdates
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-24T23:44:09.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-743fc2badeb2
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-writeupdates
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-24T23:44:09.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74b4b20446d2

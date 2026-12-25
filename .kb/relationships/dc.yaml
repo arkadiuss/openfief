@@ -1246,6 +1246,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-de6431f56aa0
   - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore-savethesisgrant
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:25.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfe563ef1ac2
+  - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradesuspendsthefiefsitleavesshort
     to: TEST-core-gateway-direct-trades
     created_at: 2026-12-24T12:55:50.553Z
@@ -1273,3 +1280,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c68d83e9c5b
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-loader
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:12:52.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e3a15197e24

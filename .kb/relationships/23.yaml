@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c23045116c9a
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-test-testagentsenforced
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:59:32.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1433ac1849e9

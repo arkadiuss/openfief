@@ -1385,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dd1a3a6886a4
+  - type: covered_by
+    from: SYM-rights-cmd-core-agents-agentgate
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:04:15.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-253df57fafaf
+  - type: implements
+    from: SYM-rights-cmd-core-agents-agentgate
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:04:15.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2609a6b280c

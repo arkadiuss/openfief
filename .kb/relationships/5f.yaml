@@ -1133,6 +1133,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c4508973056
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-checksights
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:12:09.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03a1e6674777
   - type: specified_by
     from: REQ-execution-simulated-broker-stored
     to: SCEN-execution-simulated-broker-stored

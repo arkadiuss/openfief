@@ -1476,6 +1476,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14a2afe27796
+  - type: covered_by
+    from: SYM-rights-internal-views-ui-afterlogin-keptparams
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:08:23.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae40a87952b3
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-keptparams
+    to: REQ-ui-return-after-login
+    created_at: 2026-12-24T16:08:23.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46904d9d1781
+  - type: covered_by
+    from: SYM-rights-cmd-core-agents-agentgate-enforced
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:02:23.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba8cc8bb5d32
+  - type: implements
+    from: SYM-rights-cmd-core-agents-agentgate-enforced
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:02:23.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a1023102160
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesistuples
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:13:09.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f67d9891f54f
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesistuples
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:13:09.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-260654efaaf9
   - type: executable_for
     from: SYM-gateway-execution-account-test-testtwoordersnobodyknowsof
     to: TEST-execution-compare-account
@@ -1504,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df55350ab708
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-crossing
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:02:33.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89670e7a5843
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fake-test-fake-lookupresources
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:46:27.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-056a94cb50d7

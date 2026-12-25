@@ -1652,6 +1652,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3dc1a9895910
   - type: covered_by
+    from: SYM-rights-internal-views-ui-afterlogin-returnparams
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:07:56.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c7f2fdb5c58
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-returnparams
+    to: REQ-ui-return-after-login
+    created_at: 2026-12-24T16:07:56.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3773195c61b3
+  - type: covered_by
+    from: SYM-rights-internal-identity-postgres-thesisgrants-store-revokethesisgrants
+    to: TEST-identity-thesis-grants-postgres
+    created_at: 2026-12-24T19:09:52.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3de7fdd06974
+  - type: implements
+    from: SYM-rights-internal-identity-postgres-thesisgrants-store-revokethesisgrants
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:09:52.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebdb65fd7bfa
+  - type: covered_by
     from: SYM-gateway-execution-app-byhand-budgetledger-byhand
     to: TEST-core-gateway-settling
     created_at: 2026-12-24T13:40:57.814Z

@@ -1589,6 +1589,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b41cd0e86841
   - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-newthesisfixture
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:41.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc4fb0670afc
+  - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-testfiefkeepstheversionitwasapprovedwith
     to: TEST-core-fief-approvals
     created_at: 2026-12-24T14:55:27.022Z

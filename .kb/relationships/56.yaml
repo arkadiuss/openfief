@@ -1407,6 +1407,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e7c862972fc2
   - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-agentmay
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T17:00:42.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be612b22835f
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-grantcutoverdone
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:04.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe5123a0353d
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-grantcutoverdone
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:16:04.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d730a5ea3270
+  - type: executable_for
     from: SYM-gateway-cmd-core-gateway-held-test-testhanginglookupholdsupnoexpiry
     to: TEST-core-gateway-held-orders
     created_at: 2026-12-24T12:28:32.402Z

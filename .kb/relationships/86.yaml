@@ -1154,6 +1154,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-210ce393a007
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-testcontractafiefchangeshands
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T17:01:19.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20aff7dee0f1
   - type: covered_by
     from: SYM-gateway-execution-app-settlingorder-gateway-endone
     to: TEST-core-gateway-settling

@@ -1154,3 +1154,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-824e8259d63b
+  - type: verified_by
+    from: SCEN-identity-agent-own-fief
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:53:22.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3190bfdb5955

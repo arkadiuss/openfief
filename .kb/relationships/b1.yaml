@@ -1217,3 +1217,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79e475a4a22f
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-fiefauthorizer
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:56:26.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a22c7996d8a8
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-fiefauthorizer
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:56:26.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abc049a3e6aa
+  - type: executable_for
+    from: SYM-rights-cmd-core-agents-test-fiefknower-agentsenforced
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:04:24.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f92bb663f962
+  - type: executable_for
+    from: SYM-rights-internal-identity-fief-test-everything
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:07:27.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4b8fef04462
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-grantfixture-racing
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:42:19.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93bcca183de3

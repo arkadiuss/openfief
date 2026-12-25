@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7742df0d5cd9
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-test-loadfiefs
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:58:59.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91b41d37f85a
+  - type: executable_for
+    from: SYM-rights-internal-identity-postgres-thesisgrants-test-testthesisgrantsarekeptapart
+    to: TEST-identity-thesis-grants-postgres
+    created_at: 2026-12-24T19:10:19.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9e9a8460c57

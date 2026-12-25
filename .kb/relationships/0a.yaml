@@ -1652,6 +1652,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-275e02a91219
   - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer-projectgrants
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:12:48.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2be983d368c3
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer-projectgrants
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:12:48.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-809b6622eaee
+  - type: covered_by
     from: SYM-gateway-execution-account-allowance
     to: TEST-execution-compare-account
     created_at: 2026-12-24T12:57:41.563Z

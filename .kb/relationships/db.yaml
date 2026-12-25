@@ -1428,6 +1428,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-207e597f99e9
   - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-recordobject
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:58:09.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5759e1ad6b53
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-recordobject
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:58:09.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aee92c2c528
+  - type: covered_by
     from: SYM-gateway-execution-app-answering-keptanswer
     to: TEST-core-kept-fill-answers
     created_at: 2026-12-24T14:47:59.854Z

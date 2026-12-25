@@ -1245,6 +1245,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ec7466a06d91
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-fiefrights
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:55:38.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1be3f8de2278
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-fiefrights
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:55:38.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41e92831f183
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-sightaccounts
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:11:19.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-004c91118187
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-create
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:15:14.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f798f89411f8
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-create
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:15:14.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f81219e97476
   - type: implements
     from: SYM-m1-execution-brokertest-lossy-lossy-faultnext
     to: REQ-execution-simulated-broker-connection

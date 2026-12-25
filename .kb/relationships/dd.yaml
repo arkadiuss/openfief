@@ -1343,6 +1343,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0b5ccb0f58ca
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-sweep
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:15:38.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce116d172278
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-sweep
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:15:38.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f3a7be4e33e
   - type: implements
     from: SYM-m1-execution-app-simbroker-book-book-freeunits
     to: REQ-execution-simulated-broker
