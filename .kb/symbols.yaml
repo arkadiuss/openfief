@@ -57040,19 +57040,6 @@ symbols:
         target: TEST-plugins-eodhd-connector
       - type: implements
         target: REQ-plugins-eodhd-sync
-  - id: SYM-plugins-eodhd-sync-run-closes
-    title: syncRun.closes
-    sourceFile: plugins/eodhd/connector.go
-    status: active
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      recorded_at: 2026-10-28T21:43:20.351Z
-    relationships:
-      - type: covered_by
-        target: TEST-plugins-eodhd-connector
-      - type: implements
-        target: REQ-plugins-eodhd-sync
   - id: SYM-plugins-eodhd-read-secret-file
     title: readSecretFile
     sourceFile: plugins/eodhd/connector.go
@@ -85790,7 +85777,9 @@ symbols:
     symbol_role: type-shape
     origin:
       kind: agent
-      recorded_at: 2026-10-29T17:18:26.347Z
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T20:36:21.860Z
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-plugins-eodhd-connector

@@ -56,6 +56,18 @@ logic_claims:
   - CLAIM-450194EC599E0DC1
 id: REQ-ingest-missing-prices
 type: req
+pair_reviews:
+  - with: REQ-ingest-secondary-missing-prices
+    verdict: no_conflict
+    separated_by: how many prices are missing, why and for how long the status says so, which this requirement fixes, against how many of those are secondary
+    claims:
+      - claim_key: CLAIM-FCC606036F986AB4
+      - claim_key: CLAIM-5B24CC0805ABA379
+      - claim_key: CLAIM-782F09E6441BF5C9
+      - claim_key: CLAIM-450194EC599E0DC1
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
 ---
 The ingest context must keep, with each completed sync of a market-data connector, how many instruments and indices got no new prices for each reason of a fixed list; the entries of a delivery and each count must be capped and an unknown reason must count as another reason, without refusing the delivery; an instance's status must give each reason that a sync had in the 24 hours before the latest successful sync, with the highest count, and when the last sync that brought prices ended; a connector or a core that doesn't know the field must still sync.
 

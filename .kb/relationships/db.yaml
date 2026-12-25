@@ -1539,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9edbf35d044e
+  - type: relates_to
+    from: REQ-attention-missing-prices-item
+    to: REQ-attention-secondary-missing-prices
+    created_at: 2026-12-25T20:36:14.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4603ad4c1176

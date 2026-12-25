@@ -46,6 +46,17 @@ logic_claims:
   - CLAIM-93EA25C8A7C49A18
 id: REQ-attention-missing-prices-item
 type: req
+pair_reviews:
+  - with: REQ-attention-secondary-missing-prices
+    verdict: no_conflict
+    separated_by: when an item about a reason is raised, opened again and cleared, which this requirement fixes, against which subject an item about secondary prices alone has
+    claims:
+      - claim_key: CLAIM-BF1295172C99D4E9
+      - claim_key: CLAIM-F99A450B062527CC
+      - claim_key: CLAIM-93EA25C8A7C49A18
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
 ---
 The attention sweep must raise one item of kind prices-missing per connector instance and reason of its missing prices, in the core's own words with how many instruments and indices are missing and naming none; an acknowledged item must open again only when more are missing than when it was acknowledged; the item must clear once a day of syncs passed without the reason.
 
