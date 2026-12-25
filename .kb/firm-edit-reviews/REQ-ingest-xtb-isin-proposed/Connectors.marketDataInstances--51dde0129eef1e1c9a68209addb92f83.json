@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/app/tickers.go",
   "symbol": "Connectors.marketDataInstances",
   "verdict": "keeps",
-  "note": "The method delegates to a function over the same lister and declarations: the same running market-data connectors in name order, so the ISIN lookup still goes only to them.",
+  "note": "Keeps: it accepts the same instances as before, through isMarketData. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:717937a190763f89d4d51a161ec10d6c5e82bfa9370fafa8e8f39c570b578964",
-  "codeHash": "sha256:2d40fb905812032ba0864bd9eb85b15417db54e3aa758cface5a170d6d681438",
+  "codeHash": "sha256:7f2460af13573b338e06c79d8d66f856f4465d717a6966b37a3e95f5e1bc5523",
   "startLine": 164,
   "endLine": 166,
-  "recordedAt": "2026-11-21T12:37:20.260Z"
+  "recordedAt": "2026-12-25T19:55:03.792Z"
 }

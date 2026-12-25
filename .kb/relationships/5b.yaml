@@ -1378,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7edd0f09a37c
+  - type: implements
+    from: SYM-fp-ingest-pricingscope-marketdatascopewithfiefs
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-25T19:31:28.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb8135698cfe
+  - type: covered_by
+    from: SYM-fp-ingest-pricingscope-marketdatascopewithfiefs
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T19:31:29.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dc22325d4e2

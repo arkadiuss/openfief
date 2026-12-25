@@ -52,6 +52,15 @@ type ModelTargets interface {
 	MarketDataTargets(ctx context.Context) ([]ledger.Instrument, []string, error)
 }
 
+// FiefInstruments reads what the owner's fiefs may trade; an adapter over the
+// fiefs' store implements it.
+type FiefInstruments interface {
+	// TradableInstruments returns the instruments on the lists of the fiefs
+	// that are approved and neither closed nor revoked, never one that only a
+	// thesis names.
+	TradableInstruments(ctx context.Context) ([]ledger.Instrument, error)
+}
+
 // PricingScope works out what market-data connectors are asked to price
 // (D-93): every instrument held today in any account, other than treasury
 // bonds with stored terms, and the model portfolio's targets while it is
@@ -59,7 +68,9 @@ type ModelTargets interface {
 // is booked, with no configuration. One that is sold stays in it until a
 // close from after its last held day is stored, for EndedHoldingDays at
 // most: a source may still correct its newest close, so only a later one
-// makes those the holding was valued by final.
+// makes those the holding was valued by final. What fiefs may trade is asked for
+// apart (MarketDataScopeWithFiefs), so nothing about fiefs is in the scope of a
+// connector that isn't approved for it (D-123).
 type PricingScope struct {
 	Holdings Holdings
 	Bonds    BondSeries
@@ -67,12 +78,37 @@ type PricingScope struct {
 	Closes StoredCloses
 	// Model reads the model portfolio's targets; nil has none.
 	Model ModelTargets
+	// Fiefs reads what fiefs may trade; nil has none.
+	Fiefs FiefInstruments
 	// Today returns the day whose holdings count.
 	Today func() kernel.Date
 }
 
-// MarketDataScope returns the scope (ingest.NewMarketDataScope).
+// MarketDataScope returns the scope of what the owner holds and targets, and
+// nothing about fiefs (ingest.NewMarketDataScope).
 func (p *PricingScope) MarketDataScope(ctx context.Context) (ingest.MarketDataScope, error) {
+	return p.scope(ctx, nil)
+}
+
+// MarketDataScopeWithFiefs returns the scope with the instruments fiefs may
+// trade too, but for treasury bonds with stored terms.
+func (p *PricingScope) MarketDataScopeWithFiefs(ctx context.Context) (ingest.MarketDataScope, error) {
+	if p.Fiefs == nil {
+		return p.scope(ctx, nil)
+	}
+	tradable, err := p.Fiefs.TradableInstruments(ctx)
+	if err != nil {
+		return ingest.MarketDataScope{}, fmt.Errorf("what fiefs may trade: %w", err)
+	}
+	if tradable, err = p.withoutBonds(ctx, tradable); err != nil {
+		return ingest.MarketDataScope{}, err
+	}
+	return p.scope(ctx, tradable)
+}
+
+// scope returns the scope of what the owner holds and targets, and of the
+// instruments fiefs may trade.
+func (p *PricingScope) scope(ctx context.Context, fiefs []ledger.Instrument) (ingest.MarketDataScope, error) {
 	held, err := p.held(ctx)
 	if err != nil {
 		return ingest.MarketDataScope{}, err
@@ -85,7 +121,7 @@ func (p *PricingScope) MarketDataScope(ctx context.Context) (ingest.MarketDataSc
 		}
 		held, indices = append(held, targets...), ix
 	}
-	return ingest.NewMarketDataScope(held, indices, nil), nil
+	return ingest.NewMarketDataScope(held, indices, fiefs), nil
 }
 
 // held returns the instruments held today in any account and those whose

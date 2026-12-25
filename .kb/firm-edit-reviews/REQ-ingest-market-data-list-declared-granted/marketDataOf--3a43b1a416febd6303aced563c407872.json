@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-market-data-list-declared-granted",
+  "sourceFile": "internal/ingest/app/tickers.go",
+  "symbol": "marketDataOf",
+  "verdict": "keeps",
+  "note": "Keeps: marketDataOf returns nothing for an instance that isn't declared and approved as market data, and told gives it no scope then. Fiefs' instruments need a flag of their own, effective only when requested, granted and market data is; read from the manifest to Scheduler.told. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:7bda23181349bce041748fc5ecdf57c6183b0d47a8cf2f1eee14e6a060105557",
+  "codeHash": "sha256:a34ae4bc608db043708e417f843f812fb20f53cb5636b4dc3315002661ec2d00",
+  "startLine": 196,
+  "endLine": 208,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

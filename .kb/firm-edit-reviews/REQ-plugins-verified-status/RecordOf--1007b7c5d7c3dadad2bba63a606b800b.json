@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-verified-status",
+  "sourceFile": "internal/views/kube/plugins.go",
+  "symbol": "RecordOf",
+  "verdict": "keeps",
+  "note": "Keeps: two new fields; the image's trust is read and shown as before. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
+  "codeHash": "sha256:7cdb160e109dda06c6fd247bf90aa2a17ecb5f819c63ccc8286cdb4171a27158",
+  "startLine": 122,
+  "endLine": 174,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

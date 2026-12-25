@@ -1448,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f447a0efdf6
+  - type: implements
+    from: SYM-fp-viewsv1-fieftradable-protoreflect
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:36:38.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c642dca4d75
+  - type: covered_by
+    from: SYM-fp-viewsv1-fieftradable-protoreflect
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:36:39.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f6a37b28beb

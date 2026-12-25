@@ -93,6 +93,7 @@ func pluginOf(r *v1alpha1.Plugin) (plugins.Plugin, error) {
 			CrossCheckPrices: m.CrossCheckPrices,
 			StatementFiles:   m.StatementFiles,
 			MarketData:       m.MarketData,
+			FiefInstruments:  m.FiefInstruments,
 			BondTerms:        m.BondTerms,
 			IndexLevels:      m.IndexLevels,
 			IndexReadings:    m.IndexReadings,
@@ -137,7 +138,8 @@ func pluginOf(r *v1alpha1.Plugin) (plugins.Plugin, error) {
 func grantOf(r *v1alpha1.PluginGrant) plugins.Grant {
 	g := plugins.Grant{Plugin: r.Name, Permissions: plugins.Permissions{
 		Secrets: r.Spec.Secrets, BrowserPaths: r.Spec.BrowserPaths, MarketData: r.Spec.MarketData,
-		BondTerms: r.Spec.BondTerms, IndexLevels: r.Spec.IndexLevels, IndexReadings: r.Spec.IndexReadings,
+		FiefInstruments: r.Spec.FiefInstruments,
+		BondTerms:       r.Spec.BondTerms, IndexLevels: r.Spec.IndexLevels, IndexReadings: r.Spec.IndexReadings,
 	}}
 	if r.Spec.Institutions != nil && len(*r.Spec.Institutions) > 0 {
 		g.Permissions.Institutions = slices.Clone(*r.Spec.Institutions)

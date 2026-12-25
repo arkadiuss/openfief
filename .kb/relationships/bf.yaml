@@ -1721,3 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b9badf098337
+  - type: implements
+    from: SYM-fp-ui-fiefpricesourceof
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:34:42.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ca90e3ae121
+  - type: covered_by
+    from: SYM-fp-ui-fiefpricesourceof
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:34:42.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b32dfe35fac8

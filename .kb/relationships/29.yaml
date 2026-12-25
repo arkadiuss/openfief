@@ -1553,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43e12383a0b2
+  - type: implements
+    from: SYM-fp-ui-fiefpricesource
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:34:32.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5da4b8d73a6d
+  - type: covered_by
+    from: SYM-fp-ui-fiefpricesource
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:34:32.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a9fd637bc09

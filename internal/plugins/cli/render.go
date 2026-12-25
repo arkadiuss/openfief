@@ -23,6 +23,10 @@ const (
 	// connector learns what they hold (D-123, D-93).
 	marketDataText = "  Market data:  it is a market-data connector: each sync tells it every instrument you hold\n" +
 		"                and the model portfolio's targets, so it learns what you hold (D-123)\n"
+	// fiefInstrumentsText adds that it learns what the owner's fiefs may trade
+	// (D-123, D-93).
+	fiefInstrumentsText = "  Fiefs:        each sync also tells it the instruments your fiefs may trade, from the moment a request\n" +
+		"                to approve a fief is open, so it learns what your fiefs may trade (D-123)\n"
 )
 
 // shown is s as the CLI prints a string a plugin's vendor, its catalog or
@@ -309,6 +313,9 @@ func writeDeclarations(b *strings.Builder, m *plugins.Manifest) {
 	}
 	if m.MarketData {
 		b.WriteString(marketDataText)
+	}
+	if m.FiefInstruments {
+		b.WriteString(fiefInstrumentsText)
 	}
 	if m.CrossCheckPrices {
 		b.WriteString("  Declares:     it sends cross-check prices, which the core stores (D-112)\n")

@@ -19,6 +19,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 	"github.com/arkadiuss/openfief/internal/portfolio"
 	"github.com/arkadiuss/openfief/internal/thesis"
+	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 	"github.com/arkadiuss/openfief/internal/views"
 	"github.com/arkadiuss/openfief/internal/views/app/fiefview"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
@@ -48,7 +49,10 @@ func (n fiefNames) Get(context.Context, string) (thesis.Thesis, error) {
 // pages returns the owner's pages over the fixture's database.
 func (f *ledgerFixture) pages() *fiefPages {
 	db := joined(f.pool)
-	return &fiefPages{fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: fiefNames{}, accounts: fiefNames{}, sleeves: fiefNames{}, log: slog.New(slog.DiscardHandler)}
+	return &fiefPages{
+		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: fiefNames{}, accounts: fiefNames{}, sleeves: fiefNames{},
+		closes: pricedCloses{prices: pricesOf{}}, today: valuationpg.TodayIn(time.UTC, time.Now), log: slog.New(slog.DiscardHandler),
+	}
 }
 
 // later moves the fixture's clock on by a minute.
@@ -101,6 +105,7 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 		Value:        got.Value,
 		Thesis:       views.FiefThesis{ID: "thesis-1", Text: views.FiefThesisVersion{Version: 1, Statement: "It grows."}, Approved: 1, Latest: 2},
 		Holdings:     []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
+		Tradable:     []views.FiefTradable{{Instrument: f.in}},
 		Reservations: []views.FiefReservation{{ID: "buy-2", Instrument: f.in, Quantity: quantity(5), Limit: zloty(t, "100"), Held: zloty(t, "502")}},
 	}
 	if diff := cmp.Diff(want, got, asViews()); diff != "" {

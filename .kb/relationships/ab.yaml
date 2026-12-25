@@ -1616,3 +1616,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-466d29a4b4dc
+  - type: implements
+    from: SYM-fp-ingest-pricingscope-scope
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-25T19:31:39.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97a883ed9a6b
+  - type: covered_by
+    from: SYM-fp-ingest-pricingscope-scope
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T19:31:39.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-794aec5939b7
+  - type: executable_for
+    from: SYM-fp-test-ingest-fixedscope-withfiefs
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T19:33:51.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65bc58b79a05

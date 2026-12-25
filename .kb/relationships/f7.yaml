@@ -1315,3 +1315,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11806ee02974
+  - type: executable_for
+    from: SYM-fp-test-operator-changed
+    to: TEST-operator-fief-instruments
+    created_at: 2026-12-25T19:30:08.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57f7ddd071a0

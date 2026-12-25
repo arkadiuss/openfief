@@ -1518,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e783279de4d
+  - type: executable_for
+    from: SYM-fp-test-ingest-testpricingscopewithfiefs
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T19:33:31.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d8dee3c2947

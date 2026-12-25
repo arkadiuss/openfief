@@ -2043,3 +2043,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ae0c2f71023
+  - type: implements
+    from: SYM-fp-ui-unpriced
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:35:02.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-081699f1790c
+  - type: covered_by
+    from: SYM-fp-ui-unpriced
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:35:02.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1cb7c726a3f

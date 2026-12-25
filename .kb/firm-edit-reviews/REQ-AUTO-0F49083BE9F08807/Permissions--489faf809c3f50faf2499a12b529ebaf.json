@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-0F49083BE9F08807",
+  "sourceFile": "internal/plugins/operator/v1alpha1/types.go",
+  "symbol": "Permissions",
+  "verdict": "keeps",
+  "note": "Keeps: one new optional field in the custom resources. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:6c6fd870fce51d054058c15ac63f5376f597ee9754bf6fa85ca589ce9ab037d3",
+  "codeHash": "sha256:9bff5d568a6e9e0f1ab4aae4ad4c2f42eaed39a123f1ec4d898d280c106d40a1",
+  "startLine": 251,
+  "endLine": 322,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

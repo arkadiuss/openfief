@@ -193,6 +193,12 @@ type Manifest struct {
 	// +optional
 	MarketData bool `json:"marketData,omitempty"`
 
+	// FiefInstruments declares that a market-data connector is also told the
+	// instruments the owner's fiefs may trade (D-93). The PluginGrant
+	// approves it on its own (D-123).
+	// +optional
+	FiefInstruments bool `json:"fiefInstruments,omitempty"`
+
 	// BondTerms declares that a connector delivers treasury bond series
 	// terms. The PluginGrant approves it (D-179).
 	// +optional
@@ -285,6 +291,11 @@ type Permissions struct {
 	// (D-93, D-123).
 	// +optional
 	MarketData bool `json:"marketData,omitempty"`
+	// FiefInstruments lets a market-data connector also receive the
+	// instruments fiefs may trade; it means nothing without MarketData
+	// (D-93, D-123).
+	// +optional
+	FiefInstruments bool `json:"fiefInstruments,omitempty"`
 	// BondTerms lets a connector deliver treasury bond series terms, which
 	// the core stores only when this approves it (D-179).
 	// +optional

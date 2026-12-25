@@ -1413,3 +1413,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e382ed54d59a
+  - type: implements
+    from: SYM-fp-ingest-quotes-forfiefs
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-25T19:32:01.469Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4f519d5491b
+  - type: covered_by
+    from: SYM-fp-ingest-quotes-forfiefs
+    to: TEST-ingest-market-quote-source
+    created_at: 2026-12-25T19:32:01.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2711d324de4

@@ -6635,8 +6635,15 @@ type Plugin struct {
 	IndexReadings bool `protobuf:"varint,20,opt,name=index_readings,json=indexReadings,proto3" json:"index_readings,omitempty"`
 	// Whether its signed manifest declares index readings, approved or not.
 	RequestedIndexReadings bool `protobuf:"varint,21,opt,name=requested_index_readings,json=requestedIndexReadings,proto3" json:"requested_index_readings,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// Whether each sync also tells it the instruments fiefs may trade: it is a
+	// market-data connector, its signed manifest asks for them and its
+	// PluginGrant approves that (D-93, D-123).
+	FiefInstruments bool `protobuf:"varint,22,opt,name=fief_instruments,json=fiefInstruments,proto3" json:"fief_instruments,omitempty"`
+	// Whether its signed manifest asks for the instruments fiefs may trade,
+	// approved or not.
+	RequestedFiefInstruments bool `protobuf:"varint,23,opt,name=requested_fief_instruments,json=requestedFiefInstruments,proto3" json:"requested_fief_instruments,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *Plugin) Reset() {
@@ -6812,6 +6819,20 @@ func (x *Plugin) GetIndexReadings() bool {
 func (x *Plugin) GetRequestedIndexReadings() bool {
 	if x != nil {
 		return x.RequestedIndexReadings
+	}
+	return false
+}
+
+func (x *Plugin) GetFiefInstruments() bool {
+	if x != nil {
+		return x.FiefInstruments
+	}
+	return false
+}
+
+func (x *Plugin) GetRequestedFiefInstruments() bool {
+	if x != nil {
+		return x.RequestedFiefInstruments
 	}
 	return false
 }
@@ -10098,7 +10119,7 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x12reporting_currency\x18\t \x01(\tR\x11reportingCurrency\"\x14\n" +
 	"\x12ListPluginsRequest\"J\n" +
 	"\x13ListPluginsResponse\x123\n" +
-	"\aplugins\x18\x01 \x03(\v2\x19.openfief.views.v1.PluginR\aplugins\"\xbe\x06\n" +
+	"\aplugins\x18\x01 \x03(\v2\x19.openfief.views.v1.PluginR\aplugins\"\xa7\a\n" +
 	"\x06Plugin\x12\x1a\n" +
 	"\binstance\x18\x01 \x01(\tR\binstance\x12\x14\n" +
 	"\x05image\x18\x02 \x01(\tR\x05image\x12!\n" +
@@ -10123,7 +10144,9 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x16requested_index_levels\x18\x12 \x01(\bR\x14requestedIndexLevels\x123\n" +
 	"\x15approved_institutions\x18\x13 \x03(\tR\x14approvedInstitutions\x12%\n" +
 	"\x0eindex_readings\x18\x14 \x01(\bR\rindexReadings\x128\n" +
-	"\x18requested_index_readings\x18\x15 \x01(\bR\x16requestedIndexReadings\"\xcc\x01\n" +
+	"\x18requested_index_readings\x18\x15 \x01(\bR\x16requestedIndexReadings\x12)\n" +
+	"\x10fief_instruments\x18\x16 \x01(\bR\x0ffiefInstruments\x12<\n" +
+	"\x1arequested_fief_instruments\x18\x17 \x01(\bR\x18requestedFiefInstruments\"\xcc\x01\n" +
 	"\x13AttentionItemChange\x12\x10\n" +
 	"\x03seq\x18\x01 \x01(\x05R\x03seq\x12;\n" +
 	"\x05state\x18\x02 \x01(\x0e2%.openfief.views.v1.AttentionItemStateR\x05state\x12>\n" +

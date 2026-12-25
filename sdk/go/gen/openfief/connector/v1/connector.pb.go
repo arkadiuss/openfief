@@ -2873,8 +2873,10 @@ type SyncRequest struct {
 	// instrument the owner holds, other than treasury bonds, which have no
 	// market price, and the instrument targets of the model portfolio while
 	// it is on, each once, as the ledger knows it, so a newly bought
-	// instrument is priced without configuration. The connector adds the
-	// instruments its own config lists to watch, and keys each price by the
+	// instrument is priced without configuration. For a connector whose grant
+	// also approves fiefInstruments, the instruments the owner's fiefs may
+	// trade are among them (D-123), and fief_isins marks them. The connector
+	// adds the instruments its own config lists to watch, and keys each price by the
 	// instrument as given here. The core fills it only for a connector
 	// instance bound to no account: a broker connector gets it empty.
 	Instruments []*Instrument `protobuf:"bytes,4,rep,name=instruments,proto3" json:"instruments,omitempty"`

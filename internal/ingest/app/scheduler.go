@@ -92,7 +92,12 @@ type SyncClaims interface {
 // ScopeSource says what market-data connectors are asked to price (D-93).
 // PricingScope implements it.
 type ScopeSource interface {
+	// MarketDataScope returns what the owner holds and targets, and nothing
+	// about fiefs.
 	MarketDataScope(ctx context.Context) (ingest.MarketDataScope, error)
+	// MarketDataScopeWithFiefs returns that and what fiefs may trade, for a
+	// connector whose grant approves it (D-123).
+	MarketDataScopeWithFiefs(ctx context.Context) (ingest.MarketDataScope, error)
 }
 
 // Scheduler owns connector instances' syncs (D-49): it syncs every running
@@ -109,7 +114,8 @@ type ScopeSource interface {
 // transactions batch (ingest.PlanSync); one bound to no account syncs in
 // transactions mode. Only a market-data connector, an instance whose
 // manifest declares it and whose grant approves that (Connectors'
-// Declarations), is asked to price what Scope says (D-93, D-123).
+// Declarations), is asked to price what Scope says, and what fiefs may trade
+// only when they declare and approve that as well (D-93, D-123).
 type Scheduler struct {
 	Connectors *Connectors
 	Instances  InstanceLister
@@ -370,16 +376,21 @@ func (s *Scheduler) plan(ctx context.Context, instance string, mode ingest.Mode)
 
 // told returns what a sync of instance tells it: the market-data scope when
 // it is a market-data connector, one whose manifest declares it and whose
-// grant approves that (D-93, D-123), and what bound, its bound accounts,
+// grant approves that, with what fiefs may trade only when both say that too
+// (D-93, D-123), and what bound, its bound accounts,
 // hold (D-117) and post to under a provisional ISIN (D-214).
 func (s *Scheduler) told(ctx context.Context, instance string, bound []ledger.AccountID) (syncPlan, error) {
 	var p syncPlan
-	marketData, err := s.Connectors.marketData(ctx, instance)
+	decl, err := marketDataOf(ctx, s.Connectors.Declarations, instance)
 	if err != nil {
 		return syncPlan{}, err
 	}
-	if marketData && s.Scope != nil {
-		if p.scope, err = s.Scope.MarketDataScope(ctx); err != nil {
+	if decl.MarketData && s.Scope != nil {
+		scope := s.Scope.MarketDataScope
+		if decl.FiefInstruments {
+			scope = s.Scope.MarketDataScopeWithFiefs
+		}
+		if p.scope, err = scope(ctx); err != nil {
 			return syncPlan{}, fmt.Errorf("market-data scope: %w", err)
 		}
 	}

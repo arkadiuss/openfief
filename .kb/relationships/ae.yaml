@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-623b6654d280
+  - type: verified_by
+    from: SCEN-ui-fief-without-price
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:34:19.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d018058ee66a
+  - type: verified_by
+    from: SCEN-ui-fief-without-price
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-25T19:34:19.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5f6dd5b47d9

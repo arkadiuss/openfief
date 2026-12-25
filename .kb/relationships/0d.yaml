@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fe4445d0aaf
+  - type: implements
+    from: SYM-ingest-app-connectors-market-data
+    to: REQ-ingest-market-quote-source
+    created_at: 2026-12-25T19:34:02.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1cd1adfbc78
+  - type: covered_by
+    from: SYM-ingest-app-connectors-market-data
+    to: TEST-ingest-market-quote-source
+    created_at: 2026-12-25T19:34:02.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b09e27afedf

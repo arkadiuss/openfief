@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-statement-upload-file-connectors-only",
+  "sourceFile": "internal/ingest/declarations.go",
+  "symbol": "Declarations",
+  "verdict": "keeps",
+  "note": "Keeps: it only gains the flag for fiefs' instruments beside the others, whose reading is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:b9f98625d0deda269e94fa00e1c3c6f1d64097aac386ea7ad13a4cd5a144a6f5",
+  "codeHash": "sha256:e483462cf41c2b2b0cd554df91c372f8f82295c307ca8a6598cad0911bf50d2a",
+  "startLine": 19,
+  "endLine": 41,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

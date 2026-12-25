@@ -716,12 +716,18 @@ func (f *fixedScope) MarketDataScope(context.Context) (ingest.MarketDataScope, e
 	return f.scope, nil
 }
 
+func (f *fixedScope) MarketDataScopeWithFiefs(context.Context) (ingest.MarketDataScope, error) {
+	f.calls++
+	return ingest.MarketDataScope{Instruments: f.scope.Instruments, Indices: append([]string{"OF-A-FIEF"}, f.scope.Indices...)}, nil
+}
+
 // TestSchedulerAsksMarketDataConnectorsForTheScope checks that only a
 // market-data connector, an instance whose manifest declares it and whose
 // grant approves that, is asked to price the scope (D-93, D-123), bound to
 // accounts or not, and that one bound to no account syncs in transactions
 // mode. An instance bound to no account that isn't one, such as nbp-fx, and
-// a broker connector are asked for nothing.
+// a broker connector are asked for nothing. What fiefs may trade is in the scope only of
+// a market-data connector whose grant approves that too.
 func TestSchedulerAsksMarketDataConnectorsForTheScope(t *testing.T) {
 	t.Parallel()
 	scope := ingest.MarketDataScope{Indices: []string{"FAKE20"}}
@@ -729,12 +735,15 @@ func TestSchedulerAsksMarketDataConnectorsForTheScope(t *testing.T) {
 		name       string
 		bound      []ledger.AccountID
 		marketData bool
+		fiefs      bool
 		noDecl     bool
 		wantMode   ingest.Mode
 		wantScope  ingest.MarketDataScope
 	}{
 		{name: "a market-data connector", marketData: true, wantMode: ingest.ModeTransactions, wantScope: scope},
 		{name: "a market-data connector bound to an account", marketData: true, bound: []ledger.AccountID{"acc-1"}, wantMode: ingest.ModeOpening, wantScope: scope},
+		{name: "one that may be told what fiefs may trade", marketData: true, fiefs: true, wantMode: ingest.ModeTransactions, wantScope: ingest.MarketDataScope{Indices: []string{"OF-A-FIEF", "FAKE20"}}},
+		{name: "what fiefs may trade approved without market data", fiefs: true, wantMode: ingest.ModeTransactions},
 		{name: "bound to no account, not declared", wantMode: ingest.ModeTransactions},
 		{name: "no declarations port", noDecl: true, wantMode: ingest.ModeTransactions},
 		{name: "a broker connector", bound: []ledger.AccountID{"acc-1"}, wantMode: ingest.ModeOpening},
@@ -746,7 +755,7 @@ func TestSchedulerAsksMarketDataConnectorsForTheScope(t *testing.T) {
 			conns := connectors(t, caller, &fakeLedger{}, &fakeStores{})
 			conns.Bindings = &fakeBindings{accounts: tt.bound}
 			if !tt.noDecl {
-				conns.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"eodhd": {MarketData: tt.marketData}}}
+				conns.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"eodhd": {MarketData: tt.marketData, FiefInstruments: tt.fiefs}}}
 			}
 			s := &app.Scheduler{
 				Connectors: conns, Instances: listed{names: []string{"eodhd"}}, Store: store,

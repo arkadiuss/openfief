@@ -29,6 +29,7 @@ func pluginFromSpec(name string, spec *v1alpha1.PluginSpec) (*plugins.Plugin, er
 			CrossCheckPrices: spec.Manifest.CrossCheckPrices,
 			StatementFiles:   spec.Manifest.StatementFiles,
 			MarketData:       spec.Manifest.MarketData,
+			FiefInstruments:  spec.Manifest.FiefInstruments,
 			BondTerms:        spec.Manifest.BondTerms,
 			IndexLevels:      spec.Manifest.IndexLevels,
 			IndexReadings:    spec.Manifest.IndexReadings,
@@ -68,14 +69,15 @@ func grantFromResource(g *v1alpha1.PluginGrant) (*plugins.Grant, error) {
 	grant := &plugins.Grant{
 		Plugin: g.Name,
 		Permissions: plugins.Permissions{
-			Capabilities: capabilities(g.Spec.Capabilities),
-			Egress:       egress,
-			Secrets:      g.Spec.Secrets,
-			DataTiers:    dataTiers(g.Spec.DataTiers),
-			BrowserPaths: g.Spec.BrowserPaths,
-			MarketData:   g.Spec.MarketData,
-			BondTerms:    g.Spec.BondTerms,
-			IndexLevels:  g.Spec.IndexLevels,
+			Capabilities:    capabilities(g.Spec.Capabilities),
+			Egress:          egress,
+			Secrets:         g.Spec.Secrets,
+			DataTiers:       dataTiers(g.Spec.DataTiers),
+			BrowserPaths:    g.Spec.BrowserPaths,
+			MarketData:      g.Spec.MarketData,
+			FiefInstruments: g.Spec.FiefInstruments,
+			BondTerms:       g.Spec.BondTerms,
+			IndexLevels:     g.Spec.IndexLevels,
 			// The index readings bond terms depend on (D-186).
 			IndexReadings: g.Spec.IndexReadings,
 		},
@@ -107,7 +109,7 @@ func permissionsToAPI(p *plugins.Permissions) *v1alpha1.Permissions {
 		return nil
 	}
 	out := &v1alpha1.Permissions{
-		Secrets: p.Secrets, BrowserPaths: p.BrowserPaths, MarketData: p.MarketData,
+		Secrets: p.Secrets, BrowserPaths: p.BrowserPaths, MarketData: p.MarketData, FiefInstruments: p.FiefInstruments,
 		BondTerms: p.BondTerms, IndexLevels: p.IndexLevels, IndexReadings: p.IndexReadings,
 	}
 	if len(p.Institutions) > 0 {
@@ -151,13 +153,14 @@ func ClusterServiceToAPI(cs plugins.ClusterService) v1alpha1.ClusterServiceRef {
 // effectiveToAPI translates effective permissions into the API's shape.
 func effectiveToAPI(e *plugins.EffectivePermissions) *v1alpha1.Permissions {
 	p := plugins.Permissions{
-		Capabilities: e.Capabilities(),
-		Egress:       e.Egress(),
-		DataTiers:    e.DataTiers(),
-		MarketData:   e.MarketData(),
-		BondTerms:    e.BondTerms(),
-		IndexLevels:  e.IndexLevels(),
-		Institutions: e.Institutions(),
+		Capabilities:    e.Capabilities(),
+		Egress:          e.Egress(),
+		DataTiers:       e.DataTiers(),
+		MarketData:      e.MarketData(),
+		FiefInstruments: e.FiefInstruments(),
+		BondTerms:       e.BondTerms(),
+		IndexLevels:     e.IndexLevels(),
+		Institutions:    e.Institutions(),
 		// The index readings bond terms depend on (D-186).
 		IndexReadings: e.IndexReadings(),
 	}

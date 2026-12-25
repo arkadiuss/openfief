@@ -2,6 +2,7 @@ package app_test
 
 import (
 	"context"
+	"errors"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -167,5 +168,55 @@ func TestPricingScopeAfterASale(t *testing.T) {
 				t.Errorf("scope %+v, want it asked for: %v", got, tt.want)
 			}
 		})
+	}
+}
+
+// tradable is what fiefs may trade, or err.
+type tradable struct {
+	instruments []ledger.Instrument
+	err         error
+}
+
+func (l tradable) TradableInstruments(context.Context) ([]ledger.Instrument, error) {
+	return l.instruments, l.err
+}
+
+// TestPricingScopeWithFiefs checks that what fiefs may trade is only in the scope for a
+// connector that may be told it: with the ones only a fief may trade marked, bonds left
+// out, and never read for the others (D-93, D-123).
+func TestPricingScopeWithFiefs(t *testing.T) {
+	t.Parallel()
+	held := pricingInstrument(t, "IETEST000026", "TSTB")
+	fief := pricingInstrument(t, "XX00000SYNT3", "SYNT")
+	bond := pricingInstrument(t, "PL0000000006", "EDO0536")
+	scope := func(fiefs app.FiefInstruments) *app.PricingScope {
+		return &app.PricingScope{
+			Holdings: &heldBook{holdings: map[ledger.AccountID][]ledger.Instrument{"acc-1": {held}}}, Bonds: bondISINs{"PL0000000006": true},
+			Closes: closesOn{}, Fiefs: fiefs, Today: func() kernel.Date { return march2(t) },
+		}
+	}
+	isins := cmp.Comparer(func(x, y ledger.ISIN) bool { return x.Equal(y) })
+	alone := ingest.MarketDataScope{Instruments: []ledger.Instrument{held}}
+	with := ingest.MarketDataScope{Instruments: []ledger.Instrument{held, fief}, FiefOnly: []ledger.ISIN{fief.ISIN}}
+	for _, tt := range []struct {
+		name  string
+		fiefs app.FiefInstruments
+		want  ingest.MarketDataScope
+	}{
+		{name: "one held, one not and a bond", fiefs: tradable{instruments: []ledger.Instrument{bond, held, fief}}, want: with},
+		{name: "no fief", fiefs: tradable{}, want: alone},
+		{name: "no fiefs at all", want: alone},
+	} {
+		got, err := scope(tt.fiefs).MarketDataScopeWithFiefs(t.Context())
+		if diff := cmp.Diff(tt.want, got, isins); diff != "" || err != nil {
+			t.Errorf("%s: %v (-want +got):\n%s", tt.name, err, diff)
+		}
+	}
+	failing := scope(tradable{err: errStore})
+	if got, err := failing.MarketDataScope(t.Context()); err != nil || !cmp.Equal(alone, got, isins) {
+		t.Errorf("for a connector that isn't told: %+v, %v; want what is held, without reading the fiefs", got, err)
+	}
+	if _, err := failing.MarketDataScopeWithFiefs(t.Context()); !errors.Is(err, errStore) {
+		t.Errorf("the fiefs can't be read: %v, want the store's error", err)
 	}
 }

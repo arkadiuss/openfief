@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/app/pricing.go",
   "symbol": "PricingScope",
   "verdict": "keeps",
-  "note": "Keeps: what is held today is still asked for on every sync without configuration; a holding that ended is added until a later close is stored, 10 days at most. Read in internal/ingest/app/pricing.go. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: what is held today is in both scopes without configuration; the body moved to scope. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:090587a065ea25b1471a6cb52dc4e21e697cfde6aa986fedba08526e4e4a31b1",
-  "codeHash": "sha256:55b1be3b926ad13f66bbe2e29819cd4c9e359d571d467bfc71bdd3e86fd03a17",
-  "startLine": 62,
-  "endLine": 71,
-  "recordedAt": "2026-12-25T19:04:01.321Z"
+  "codeHash": "sha256:5a473547361bae0a6266e671d2726cef79a0a956c67679833e4414604d2e027e",
+  "startLine": 74,
+  "endLine": 85,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
 }

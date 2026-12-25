@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-cross-check-prices-declared-only",
+  "sourceFile": "internal/ingest/declarations.go",
+  "symbol": "Declarations",
+  "verdict": "keeps",
+  "note": "Keeps: it only gains the flag for fiefs' instruments beside the others, whose reading is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:717218206a2ddc208b8dc76f35045563e3af11b3ee82b62d9cb84aa50af9e452",
+  "codeHash": "sha256:e483462cf41c2b2b0cd554df91c372f8f82295c307ca8a6598cad0911bf50d2a",
+  "startLine": 19,
+  "endLine": 41,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

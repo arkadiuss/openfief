@@ -6,8 +6,8 @@
   "verdict": "keeps",
   "note": "Keeps: only the core's wiring gained a field for the pricing scope; the attention item is untouched. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:bc99dc8034562dc83a09491f8fa7c9f0f4697e518a08924bc517311cc452ceeb",
-  "codeHash": "sha256:6efc620dea53836200e958eef59efd81b53e178479a8a83a6304eec48120942a",
-  "startLine": 150,
-  "endLine": 186,
-  "recordedAt": "2026-12-25T19:04:01.321Z"
+  "codeHash": "sha256:1b5cb8fc51d9bb5e2b8fa3f9421b9300a1bd3eb20fd1edaf4010d1e561cec0a3",
+  "startLine": 153,
+  "endLine": 189,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
 }

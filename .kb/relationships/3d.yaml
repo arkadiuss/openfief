@@ -1448,3 +1448,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a2b6d139105
+  - type: executable_for
+    from: SYM-fp-test-ingest-quotesforfiefs
+    to: TEST-ingest-market-quote-source
+    created_at: 2026-12-25T19:33:41.337Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee38376cfb39

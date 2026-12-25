@@ -23,6 +23,10 @@ type Declarations struct {
 	// grant approves it, so each sync tells it the instruments the owner
 	// holds and the model portfolio's targets (D-93, D-123).
 	MarketData bool
+	// FiefInstruments: it is a market-data connector whose manifest also asks
+	// for the instruments fiefs may trade and whose grant approves that, so
+	// each sync tells it those too (D-93, D-123).
+	FiefInstruments bool
 	// BondTerms and IndexLevels: the manifest declares that the connector
 	// delivers treasury bond series terms, or market index levels, and the
 	// grant approves that, so the core stores them (D-179).

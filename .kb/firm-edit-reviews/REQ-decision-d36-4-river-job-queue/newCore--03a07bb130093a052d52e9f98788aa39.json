@@ -6,8 +6,8 @@
   "verdict": "keeps",
   "note": "Keeps: only the core's wiring gained a field for the pricing scope; revaluations still run through River. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:443d881fb3aeefe0b592441b9b44bede898fd01e27f52a67b104f513281d6cef",
+  "codeHash": "sha256:eaf7c633b5a227da6fe75bc05737c0902cec6cfcd64c2841f54bbb6971b2b16a",
   "startLine": 194,
   "endLine": 256,
-  "recordedAt": "2026-12-25T19:04:01.321Z"
+  "recordedAt": "2026-12-25T19:55:03.792Z"
 }

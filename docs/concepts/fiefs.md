@@ -466,6 +466,7 @@ flowchart LR
 ```
 
 - **Every figure comes from the core.** Amounts and percentages are decimal strings: each part of the usage in percent of the lease, the fall in percent of the peak.
+- **What it may trade** (`Fief.tradable`): each instrument of its latest rule set, with whether a close of the last 30 days is stored (`tradablePriceDays`), since the rules let no order through without a price. Only one fief's page has it, and only while the fief is approved, active or suspended. The page says why there is no price ([Fiefs in the UI](ui.md#fiefs)).
 - **A record that can't be read hides no other.** A fief or an order whose rows make no valid one is listed with its ID, its state and *unreadable*, and the core logs why, without an amount.
 - **The history** has three sources: the changes of state in `fiefs.transition`, the decisions on the terms, and the breaches. A trigger writes `transition` whenever a fief's row changes its state, its suspension or its voiding, so no use case can forget it, and the table takes no update and no delete. What happened before the table was made isn't in it.
 - **What isn't recorded says so.** The page shows the version of the thesis the owner approved, and says when a newer one exists. A fief that keeps none, such as a proposed one, shows the latest and says so. A version whose text no longer has the hash the owner signed shows no text, and the core logs it. Nothing values a fief yet, so its value, its peak and its fall are *not known yet*. The history can't tell a proposal the owner rejected from one the agent withdrew, and says *rejected or withdrawn*.
@@ -500,7 +501,7 @@ Nothing takes agents' intents through `intentRefusals` yet, and the core install
 
 The approvals of a fief are built and off:
 
-- A new fief can't be approved in the product until its approval signs its rule set, the instruments (D-239, D-240) and the parameters of its pre-trade rules (D-242), which is stored with the fief (`Fiefs.ApproveWithRules`). Today's content has none, so `fief.new` must stay out of `serve`.
+- A new fief can't be approved in the product until its approval signs its rule set, the instruments (D-239, D-240) and the parameters of its pre-trade rules (D-242), which is stored with the fief (`Fiefs.ApproveWithRules`). Today's content has none, so `fief.new` must stay out of `serve`. For the same reason the instruments of a fief that waits for its approval aren't priced yet (D-93): they are asked for from its approval on, and the approval's page can only say that no connector would be asked for them, not which of them have no price.
 - Removing a passkey doesn't call `Fiefs.VoidApprovals` yet, which every kind waits for: a fief approved and not yet active has to go back to proposed (D-276).
 - No kind of approval reactivates a suspended fief: a changed lease and a raised mode are refused while it is suspended, and the owner's re-approval (D-239, D-270), which also names the orders settled by hand and the kept fills answered for (D-292, D-294) and may bring a rule set (`Reactivation.Rules`), has no signed form yet.
 - No kind of approval changes a fief's rule set: what it has to cover is `fiefs.RuleChange`'s text, with the version the owner saw.

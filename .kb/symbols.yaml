@@ -124877,18 +124877,23 @@ symbols:
       - type: implements
         target: REQ-ingest-market-data-list-declared-granted
   - id: SYM-ingest-app-connectors-market-data
-    title: Connectors.marketData
+    title: marketDataOf
     sourceFile: internal/ingest/app/tickers.go
     status: active
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-11-01T10:11:18.175Z
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:33:56.299Z
     relationships:
       - type: covered_by
         target: TEST-ingest-app-scheduler
+      - type: covered_by
+        target: TEST-ingest-market-quote-source
       - type: implements
         target: REQ-ingest-market-data-list-declared-granted
+      - type: implements
+        target: REQ-ingest-market-quote-source
   - id: SYM-ingest-app-scheduler-told
     title: Scheduler.told
     sourceFile: internal/ingest/app/scheduler.go
@@ -242647,14 +242652,14 @@ symbols:
       - type: implements
         target: REQ-ingest-market-quote-source
   - id: SYM-d226-internal-ingest-app-tickers-go-marketdatadeclared
-    title: marketDataDeclared
+    title: isMarketData
     status: active
     sourceFile: internal/ingest/app/tickers.go
     symbol_role: behavioral
     origin:
       kind: agent
-      ref: D-226, the author's decision of 2026-11-21 (docs/DESIGN.md)
-      recorded_at: 2026-11-21T12:00:00.000Z
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:34:07.346Z
     relationships:
       - type: covered_by
         target: TEST-ingest-market-quote-source
@@ -341044,3 +341049,514 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ledger-ended-holdings
+  - id: SYM-fp-plugins-effective-fiefinstruments
+    title: EffectivePermissions.FiefInstruments
+    status: active
+    sourceFile: internal/plugins/effective.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:29:13.684Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-fief-instruments
+      - type: implements
+        target: REQ-plugins-fief-instruments-permission
+  - id: SYM-fp-test-plugins-testfiefinstruments
+    title: TestFiefInstruments
+    status: active
+    sourceFile: internal/plugins/marketdata_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:29:23.632Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-fief-instruments
+  - id: SYM-fp-test-plugins-testfiefinstrumentslabelanddiff
+    title: TestFiefInstrumentsLabelAndDiff
+    status: active
+    sourceFile: internal/plugins/marketdata_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:29:33.112Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-fief-instruments
+  - id: SYM-fp-test-plugins-fiefinstruments-outcome
+    title: outcome
+    status: active
+    sourceFile: internal/plugins/marketdata_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:29:42.550Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-fief-instruments
+  - id: SYM-fp-test-operator-testreconcilefiefinstruments
+    title: TestReconcileFiefInstruments
+    status: active
+    sourceFile: internal/plugins/operator/marketdata_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:29:52.889Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-fief-instruments
+  - id: SYM-fp-test-operator-changed
+    title: changed
+    status: active
+    sourceFile: internal/plugins/operator/marketdata_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:30:02.644Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-fief-instruments
+  - id: SYM-fp-test-operator-fiefinstruments-of
+    title: fiefInstruments
+    status: active
+    sourceFile: internal/plugins/operator/marketdata_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:30:12.709Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-fief-instruments
+  - id: SYM-fp-test-cli-renderfiefinstruments
+    title: TestRenderFiefInstruments
+    status: active
+    sourceFile: internal/plugins/cli/render_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:30:22.979Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-cli-render
+  - id: SYM-fp-viewsv1-plugin-getfiefinstruments
+    title: Plugin.GetFiefInstruments
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:30:33.899Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-plugins
+      - type: implements
+        target: REQ-plugins-fief-instruments-permission
+  - id: SYM-fp-viewsv1-plugin-getrequestedfiefinstruments
+    title: Plugin.GetRequestedFiefInstruments
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:30:48.369Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-plugins
+      - type: implements
+        target: REQ-plugins-fief-instruments-permission
+  - id: SYM-fp-ingest-pricingscope-marketdatascopewithfiefs
+    title: PricingScope.MarketDataScopeWithFiefs
+    status: active
+    sourceFile: internal/ingest/app/pricing.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:31:20.442Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-pricing
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-fp-ingest-pricingscope-scope
+    title: PricingScope.scope
+    status: active
+    sourceFile: internal/ingest/app/pricing.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:31:33.364Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-app-pricing
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-fp-ingest-fiefinstruments
+    title: FiefInstruments
+    status: active
+    sourceFile: internal/ingest/app/pricing.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:31:43.237Z
+  - id: SYM-fp-ingest-quotes-forfiefs
+    title: Quotes.ForFiefs
+    status: active
+    sourceFile: internal/ingest/app/quotes.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:31:55.537Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-market-quote-source
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-fp-fiefs-store-tradableinstruments
+    title: Store.TradableInstruments
+    status: active
+    sourceFile: internal/fiefs/postgres/ruleset.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:32:05.928Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-fp-fiefs-scantradable
+    title: scanTradable
+    status: active
+    sourceFile: internal/fiefs/postgres/ruleset.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:32:18.187Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-fp-test-core-testtradableinstruments
+    title: TestTradableInstruments
+    status: active
+    sourceFile: cmd/core/fieftradable_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:32:30.559Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-tradable
+  - id: SYM-fp-test-core-testavoidedlistisnottradable
+    title: TestAVoidedListIsNotTradable
+    status: active
+    sourceFile: cmd/core/fieftradable_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:32:40.460Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-tradable
+  - id: SYM-fp-test-core-testafiefspagehaswhatitmaytrade
+    title: TestAFiefsPageHasWhatItMayTrade
+    status: active
+    sourceFile: cmd/core/fieftradable_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:32:50.541Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-tradable
+  - id: SYM-fp-test-ingest-tradable
+    title: tradable
+    status: active
+    sourceFile: internal/ingest/app/pricing_test.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:33:01.373Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-pricing
+  - id: SYM-fp-test-ingest-tradable-tradableinstruments
+    title: tradable.TradableInstruments
+    status: active
+    sourceFile: internal/ingest/app/pricing_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:33:14.344Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-pricing
+  - id: SYM-fp-test-ingest-testpricingscopewithfiefs
+    title: TestPricingScopeWithFiefs
+    status: active
+    sourceFile: internal/ingest/app/pricing_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:33:25.847Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-pricing
+  - id: SYM-fp-test-ingest-quotesforfiefs
+    title: TestQuotesForFiefsAskOnlyThoseThatMayKnow
+    status: active
+    sourceFile: internal/ingest/app/quotes_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:33:35.611Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-market-quote-source
+  - id: SYM-fp-test-ingest-fixedscope-withfiefs
+    title: fixedScope.MarketDataScopeWithFiefs
+    status: active
+    sourceFile: internal/ingest/app/scheduler_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:33:45.941Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-scheduler
+  - id: SYM-fp-ui-fiefpricesource
+    title: fiefPriceSource
+    status: active
+    sourceFile: internal/views/ui/fiefprices.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:34:26.711Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-ui-fiefpricesourceof
+    title: fiefPriceSourceOf
+    status: active
+    sourceFile: internal/views/ui/fiefprices.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:34:36.444Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-ui-server-fiefprices
+    title: server.fiefPrices
+    status: active
+    sourceFile: internal/views/ui/fiefprices.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:34:46.746Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-ui-unpriced
+    title: unpriced
+    status: active
+    sourceFile: internal/views/ui/fiefprices.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:34:56.883Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-test-ui-testfiefpricesource
+    title: TestFiefPriceSource
+    status: active
+    sourceFile: internal/views/ui/fiefprices_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:35:06.557Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-prices
+  - id: SYM-fp-test-ui-testafiefspagesayswhythereisnoprice
+    title: TestAFiefsPageSaysWhyThereIsNoPrice
+    status: active
+    sourceFile: internal/views/ui/fiefprices_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:35:16.040Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-prices
+  - id: SYM-fp-test-ui-testanewfiefsapprovalsayswhythereisnoprice
+    title: TestANewFiefsApprovalSaysWhyThereIsNoPrice
+    status: active
+    sourceFile: internal/views/ui/fiefprices_test.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:35:25.106Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-prices
+  - id: SYM-fp-core-fiefpages-tradable
+    title: fiefPages.tradable
+    status: active
+    sourceFile: cmd/core/fiefpages.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:35:34.050Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-views-fieftradable
+    title: FiefTradable
+    status: active
+    sourceFile: internal/views/fief.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:35:43.513Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-viewsv1-fieftradable
+    title: FiefTradable
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    granularity_reason: module-level-behavior
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:35:53.065Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-viewsv1-fieftradable-reset
+    title: FiefTradable.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:36:03.400Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-viewsv1-fieftradable-string
+    title: FiefTradable.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:36:13.809Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-viewsv1-fieftradable-protomessage
+    title: FiefTradable.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:36:24.048Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-viewsv1-fieftradable-protoreflect
+    title: FiefTradable.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:36:33.858Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-viewsv1-fieftradable-descriptor
+    title: FiefTradable.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:36:43.366Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-viewsv1-fieftradable-getinstrument
+    title: FiefTradable.GetInstrument
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:36:53.464Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-viewsv1-fieftradable-getpriced
+    title: FiefTradable.GetPriced
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:37:03.459Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price
+  - id: SYM-fp-viewsv1-fief-gettradable
+    title: Fief.GetTradable
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    origin:
+      kind: agent
+      ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
+      recorded_at: 2026-12-25T19:37:13.799Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-prices
+      - type: implements
+        target: REQ-ui-fief-without-price

@@ -238,7 +238,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	deps := &connectorDeps{
 		pool: pool, outbox: changes, ledger: l, sleeves: acc.sleeves, recorder: recorder, crossChecks: checks, now: now, log: log,
 		today:   valuationpg.TodayIn(cfg.EndOfDay.Location, now),
-		entries: entries, syncs: &syncTrigger{}, bonds: vstore, closes: pricedCloses{prices: vstore}, model: models, wrappers: vstore,
+		entries: entries, syncs: &syncTrigger{}, bonds: vstore, closes: pricedCloses{prices: vstore}, fiefs: fiefspg.New(joined(pool)), model: models, wrappers: vstore,
 		rankings:  newRankings(pool, l, vstore, valuationOwners(auth, cfg.Auth.Origins)),
 		attention: attn.items, names: names, rekeyers: rekeyers(vstore, portfoliopg.New(joined(pool)), names, l),
 		providers: agents.providers,
@@ -252,7 +252,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
 		newTheses(pool, changes, auth, cfg.Auth.Origins, now), callers, log), callers, log)
-	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(pool, l, acc.sleeves, log), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc}, nil
+	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc}, nil
 }
 
 // newViews returns the views over the ledger l and vstore with opts, and the

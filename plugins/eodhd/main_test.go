@@ -38,6 +38,7 @@ func TestManifest(t *testing.T) {
 		ClusterService:   &plugins.ClusterServiceRequest{Description: "an in-cluster HTTPS service to call instead of EODHD, at the baseUrl path, its certificate issued for the baseUrl host"},
 		Secrets:          []plugins.SecretMount{{Role: "api-token", MountPath: keyMount}, {Role: openfief.CABundleRole, MountPath: openfief.CABundleDir, Optional: true}},
 		MarketData:       true,
+		FiefInstruments:  true,
 		// It books for the institution every delivery names (D-182).
 		Institutions: []string{institution},
 		IndexLevels:  true,

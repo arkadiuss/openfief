@@ -2515,6 +2515,19 @@ components:
           type: boolean
           title: requested_index_readings
           description: Whether its signed manifest declares index readings, approved or not.
+        fiefInstruments:
+          type: boolean
+          title: fief_instruments
+          description: |-
+            Whether each sync also tells it the instruments fiefs may trade: it is a
+             market-data connector, its signed manifest asks for them and its
+             PluginGrant approves that (D-93, D-123).
+        requestedFiefInstruments:
+          type: boolean
+          title: requested_fief_instruments
+          description: |-
+            Whether its signed manifest asks for the instruments fiefs may trade,
+             approved or not.
       title: Plugin
       additionalProperties: false
       description: Plugin is one installed plugin instance.

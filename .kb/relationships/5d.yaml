@@ -1294,3 +1294,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a021b7d24119
+  - type: implements
+    from: SYM-fp-viewsv1-fieftradable-getpriced
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:37:09.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd57d060d764
+  - type: covered_by
+    from: SYM-fp-viewsv1-fieftradable-getpriced
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:37:09.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce8ed92061c3

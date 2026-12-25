@@ -189,7 +189,8 @@ func (d *Discovery) Declarations(_ context.Context, instance string) (ingest.Dec
 // for from status.effective.institutions, those its signed manifest
 // declares and its PluginGrant approves (D-182, D-185), and whether it is a market-data connector from
 // status.effective.marketData, which is true only when the manifest
-// declares it and the PluginGrant approves it (D-123), and so whether it
+// declares it and the PluginGrant approves it (D-123), whether it is told what
+// fiefs may trade from status.effective.fiefInstruments, and so whether it
 // may deliver bond terms and index levels from status.effective.bondTerms
 // and indexLevels (D-179), and index readings from
 // status.effective.indexReadings (D-186); a field that is missing or of another type
@@ -203,6 +204,7 @@ func DeployedDeclarations(u *unstructured.Unstructured) ingest.Declarations {
 		CrossCheckPrices: flag("deployed", "manifest", "crossCheckPrices"),
 		StatementFiles:   flag("deployed", "manifest", "statementFiles"),
 		MarketData:       flag("effective", "marketData"),
+		FiefInstruments:  flag("effective", "fiefInstruments"),
 		BondTerms:        flag("effective", "bondTerms"),
 		IndexLevels:      flag("effective", "indexLevels"),
 		IndexReadings:    flag("effective", "indexReadings"),

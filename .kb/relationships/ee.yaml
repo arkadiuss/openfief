@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fe1a833f315
+  - type: constrains
+    from: REQ-ui-fief-without-price
+    to: FACT-SUBJECT-UI-FIEF-PRICES
+    created_at: 2026-12-25T19:34:21.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-828f38212ed0
+  - type: specified_by
+    from: REQ-ui-fief-without-price
+    to: SCEN-ui-fief-without-price
+    created_at: 2026-12-25T19:34:21.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddf27091f3f2

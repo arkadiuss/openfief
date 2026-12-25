@@ -106,6 +106,14 @@ func TestRecordOf(t *testing.T) {
 			r.RequestsMarketData = true
 			return r
 		}()},
+		{"what fiefs may trade asked for and approved (D-123)", func(t *testing.T) *unstructured.Unstructured {
+			t.Helper()
+			return withFlags(t, operatorPlugin(t, "prices"), []string{"spec", "manifest", "fiefInstruments"}, []string{"status", "effective", "fiefInstruments"})
+		}, func() views.PluginRecord {
+			r := signedRecord("prices")
+			r.RequestsFiefInstruments, r.FiefInstruments = true, true
+			return r
+		}()},
 		{"bond terms approved, index levels waiting for approval (D-179)", func(t *testing.T) *unstructured.Unstructured {
 			t.Helper()
 			return withFlags(t, operatorPlugin(t, "bonds"),

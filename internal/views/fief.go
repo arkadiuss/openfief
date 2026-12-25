@@ -63,6 +63,8 @@ type Fief struct {
 	Thesis       FiefThesis
 	Holdings     []FiefHolding
 	Reservations []FiefReservation
+	// Tradable are the instruments it may trade; only a fief read alone has them.
+	Tradable []FiefTradable
 
 	// Suspension is why it is suspended, and Voided why an approval of it was
 	// voided; empty otherwise.
@@ -75,6 +77,13 @@ type Fief struct {
 // Over says whether the fief is no more: closed, revoked or handed over.
 func (f *Fief) Over() bool {
 	return f.State == "closed" || f.State == "revoked" || !f.HandedOverAt.IsZero()
+}
+
+// FiefTradable is an instrument a fief may trade (D-240). Priced says that a recent
+// close of it is stored.
+type FiefTradable struct {
+	Instrument ledger.Instrument
+	Priced     bool
 }
 
 // FiefUsage is what uses a fief's lease (D-236), and Left what may still be

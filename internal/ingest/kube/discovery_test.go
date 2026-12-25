@@ -141,6 +141,14 @@ func TestDeployedDeclarations(t *testing.T) {
 		{name: "index readings declared, not approved", manifest: map[string]any{"indexReadings": true}},
 		{name: "bond terms declared, not approved", manifest: map[string]any{"bondTerms": true, "indexLevels": true}, granted: map[string]any{"indexLevels": true}, want: ingest.Declarations{IndexLevels: true}},
 		{name: "market data approved", manifest: map[string]any{"marketData": true}, granted: map[string]any{"marketData": true}, want: ingest.Declarations{MarketData: true}},
+		{
+			name: "what fiefs may trade approved", manifest: map[string]any{"marketData": true, "fiefInstruments": true},
+			granted: map[string]any{"marketData": true, "fiefInstruments": true}, want: ingest.Declarations{MarketData: true, FiefInstruments: true},
+		},
+		{
+			name: "what fiefs may trade not approved", manifest: map[string]any{"marketData": true, "fiefInstruments": true},
+			granted: map[string]any{"marketData": true}, want: ingest.Declarations{MarketData: true},
+		},
 		{name: "market data declared, not approved", manifest: map[string]any{"marketData": true}},
 		{name: "market data not a boolean", manifest: map[string]any{"marketData": true}, granted: map[string]any{"marketData": "true"}},
 		{name: "both declared", manifest: map[string]any{"crossCheckPrices": true, "statementFiles": true}, want: ingest.Declarations{CrossCheckPrices: true, StatementFiles: true}},

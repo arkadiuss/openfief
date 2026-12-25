@@ -4,10 +4,10 @@
   "sourceFile": "internal/ingest/app/pricing.go",
   "symbol": "PricingScope.MarketDataScope",
   "verdict": "keeps",
-  "note": "Keeps: the instruments held today still go into the scope of every sync without configuration; only a third argument, nil here, is new. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: what is held today is in both scopes without configuration; the body moved to scope. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:090587a065ea25b1471a6cb52dc4e21e697cfde6aa986fedba08526e4e4a31b1",
-  "codeHash": "sha256:2584e5e4126abc34ac44ab662e0c1192efce192d97c7f6a016ee154c7314dc23",
-  "startLine": 52,
-  "endLine": 66,
-  "recordedAt": "2026-12-25T18:29:39.504Z"
+  "codeHash": "sha256:9c07bce702c1c9b65e47098e24691e37a4f460f8faac9f65d31016bb980c815d",
+  "startLine": 89,
+  "endLine": 91,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
 }

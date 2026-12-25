@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-install-shows-market-data-list",
+  "sourceFile": "internal/views/kube/plugins.go",
+  "symbol": "RecordOf",
+  "verdict": "keeps",
+  "note": "Keeps: the sentence on market data is unchanged, and the one on fiefs follows it. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:4254f58525cab9947eefd46de8f80aeb96713ebfb4f40b6e970f564c85ce0d20",
+  "codeHash": "sha256:7cdb160e109dda06c6fd247bf90aa2a17ecb5f819c63ccc8286cdb4171a27158",
+  "startLine": 122,
+  "endLine": 174,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

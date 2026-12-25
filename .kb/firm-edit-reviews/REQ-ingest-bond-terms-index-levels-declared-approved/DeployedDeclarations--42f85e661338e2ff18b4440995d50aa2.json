@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-bond-terms-index-levels-declared-approved",
+  "sourceFile": "internal/ingest/kube/discovery.go",
+  "symbol": "DeployedDeclarations",
+  "verdict": "keeps",
+  "note": "Keeps: it only gains the flag for fiefs' instruments beside the others, whose reading is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:c7d1591aba993530cc8329b364b4c6b227554032ebbc4f884c06461831b1516f",
+  "codeHash": "sha256:463fbe7fc0a5f177f0c949172a0c82c091e0ea3e435f2d8a3f74c6360a9a8f3f",
+  "startLine": 198,
+  "endLine": 219,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}
