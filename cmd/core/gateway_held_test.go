@@ -272,7 +272,7 @@ func TestHangingAuditLogHoldsUpNoExpiry(t *testing.T) {
 func TestHangingLookUpHoldsUpNoExpiry(t *testing.T) {
 	t.Parallel()
 	f := newGatewayFixture(t)
-	f.params.CallTimeout = 200 * time.Millisecond
+	f.params.CallTimeout = time.Second
 	f.replica = f.newReplica(t)
 	f.ledgerFixture.ledger = f.replica.ledger
 	f.trading(t, "fief-1")

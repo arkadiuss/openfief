@@ -262,15 +262,13 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	fiefStore, store := &clockedStore{Store: fiefspg.New(db, fiefspg.WithKillPools(joined(f.kills.recording), joined(f.kills.stopping))), now: now}, &flakyStore{Store: executionpg.New(db)}
 	accounts, err := executionapp.NewStoredAccounts(fiefStore, f.tradingAccounts)
 	noErr(t, "the fiefs' accounts", err)
-	fresh, err := executionapp.NewFreshness(accounts, store, f.params, now)
-	noErr(t, "the check of the comparisons", err)
+	fresh := executionapp.NewFreshness(accounts, store, f.params, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
 	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.outbox), f.outbox)
-	g, err := executionapp.NewGateway(&executionapp.GatewayDeps{
+	g := executionapp.NewGateway(&executionapp.GatewayDeps{
 		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: accounts, Books: f.sources,
 		Outbox: f.outbox, Now: now,
 	}, f.params)
-	noErr(t, "the gateway", err)
 	return replica{gateway: g, ledger: l, fiefStore: fiefStore, gatewayStore: store}
 }
 

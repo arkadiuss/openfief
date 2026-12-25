@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94bccf45aaa6
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaysettings-conflict-string
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:26:28.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a61d7312c94
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaysettings-conflict-string
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-25T02:26:28.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3318d7c97c59

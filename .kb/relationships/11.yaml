@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-677b70f39bf3
+  - type: executable_for
+    from: SYM-gateway-execution-app-gatewayparams-test-testdefaultsofthegatewaysdurations
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:24:28.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61ae1c8292d5

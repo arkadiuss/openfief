@@ -20,7 +20,8 @@ const (
 	// atOnce is how many cancels are sent to the broker at the same time, for each
 	// account.
 	atOnce = 8
-	// dbPatience is how long a halt waits for the database where it can do without.
+	// dbPatience is how long a halt waits for the database where it can do without: any
+	// longer only keeps orders open that the broker's own list can cancel.
 	dbPatience = 2 * time.Second
 )
 

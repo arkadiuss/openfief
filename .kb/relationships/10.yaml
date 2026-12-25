@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ecd04f76997
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-freshness-reconciled
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:27:10.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e35f928f899
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-freshness-reconciled
+    to: REQ-execution-settings-conflict-stops-new-orders
+    created_at: 2026-12-25T02:27:10.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71038a6c0cc8

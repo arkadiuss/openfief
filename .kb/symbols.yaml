@@ -275783,24 +275783,6 @@ symbols:
         target: REQ-execution-gateway-durations
       - type: implements
         target: REQ-execution-order-placed-once
-  - id: SYM-gateway-execution-app-gateway-gatewayparams-check
-    title: GatewayParams.check
-    status: active
-    sourceFile: internal/execution/app/gateway.go
-    origin:
-      kind: agent
-      ref: Author decisions D-233, D-240, D-245 and D-247 to D-249 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the order gateway, 2026-12-23
-      recorded_at: 2026-12-23T21:23:30.328Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-order-gateway
-      - type: covered_by
-        target: TEST-execution-gateway-durations
-      - type: implements
-        target: REQ-execution-gateway-durations
-      - type: implements
-        target: REQ-execution-order-placed-once
   - id: SYM-gateway-execution-app-gateway-gateway
     title: Gateway
     status: active
@@ -275842,9 +275824,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-gateway-settings
+      - type: covered_by
         target: TEST-core-order-gateway
       - type: implements
         target: REQ-execution-order-placed-once
+      - type: implements
+        target: REQ-execution-settings-conflict-stops-new-orders
   - id: SYM-gateway-execution-app-gateway-gateway-run
     title: Gateway.Run
     status: active
@@ -275887,11 +275873,15 @@ symbols:
       - type: covered_by
         target: TEST-core-gateway-reconciliation
       - type: covered_by
+        target: TEST-core-gateway-settings
+      - type: covered_by
         target: TEST-execution-gateway-durations
       - type: implements
         target: REQ-execution-gateway-durations
       - type: implements
         target: REQ-execution-needs-fresh-reconciliation
+      - type: implements
+        target: REQ-execution-settings-conflict-stops-new-orders
   - id: SYM-gateway-execution-app-gateway-freshness-reconciled
     title: Freshness.Reconciled
     status: active
@@ -275904,8 +275894,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-reconciliation
+      - type: covered_by
+        target: TEST-core-gateway-settings
       - type: implements
         target: REQ-execution-needs-fresh-reconciliation
+      - type: implements
+        target: REQ-execution-settings-conflict-stops-new-orders
   - id: SYM-gateway-execution-app-gateway-freshness-check
     title: Freshness.check
     status: active
@@ -278310,8 +278304,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-races
+      - type: covered_by
+        target: TEST-core-gateway-settings
       - type: implements
         target: REQ-execution-cancel-without-ledger
+      - type: implements
+        target: REQ-execution-settings-conflict-stops-new-orders
   - id: SYM-gateway-execution-app-gatewaystore-routed
     title: Routed
     status: active
@@ -301836,8 +301834,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-gateway-held-orders
+      - type: covered_by
+        target: TEST-core-gateway-settings
       - type: implements
         target: REQ-execution-routed-orders-wait
+      - type: implements
+        target: REQ-execution-settings-conflict-stops-new-orders
   - id: SYM-gateway-cmd-core-gateway-held-test-outage
     title: outage
     status: active
@@ -311989,3 +311991,235 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-trading-audit-rebuild
+  - id: SYM-gateway-execution-app-gateway-defaultgatewayparams
+    title: DefaultGatewayParams
+    status: active
+    sourceFile: internal/execution/app/gateway.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:24:04.037Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
+  - id: SYM-gateway-execution-app-gateway-gateway-conflicts
+    title: Gateway.Conflicts
+    status: active
+    sourceFile: internal/execution/app/gateway.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:24:12.981Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settings
+      - type: implements
+        target: REQ-execution-settings-conflict-stops-new-orders
+  - id: SYM-gateway-execution-app-gatewayparams-test-testdefaultsofthegatewaysdurations
+    title: TestDefaultsOfTheGatewaysDurations
+    status: active
+    sourceFile: internal/execution/app/gatewayparams_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:24:23.498Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-gateway-durations
+  - id: SYM-gateway-cmd-core-gatewaysettings-gatewayparamsfromenv
+    title: gatewayParamsFromEnv
+    status: active
+    sourceFile: cmd/core/gatewaysettings.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:24:34.046Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-gateway-settings
+      - type: implements
+        target: REQ-execution-settings-conflict-stops-new-orders
+  - id: SYM-gateway-cmd-core-gatewaysettings-test-testgatewayparamsfromenv
+    title: TestGatewayParamsFromEnv
+    status: active
+    sourceFile: cmd/core/gatewaysettings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:24:43.660Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settings
+  - id: SYM-gateway-cmd-core-gatewaysettings-test-badsettings
+    title: badSettings
+    status: active
+    sourceFile: cmd/core/gatewaysettings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:24:55.540Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settings
+  - id: SYM-gateway-cmd-core-gatewaysettings-test-gatewayfixture-restart
+    title: gatewayFixture.restart
+    status: active
+    sourceFile: cmd/core/gatewaysettings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:25:07.710Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settings
+  - id: SYM-gateway-cmd-core-gatewaysettings-test-gatewayfixture-openandrouted
+    title: gatewayFixture.openAndRouted
+    status: active
+    sourceFile: cmd/core/gatewaysettings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:25:17.037Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settings
+  - id: SYM-gateway-cmd-core-gatewaysettings-test-gatewayfixture-wantnothingnew
+    title: gatewayFixture.wantNothingNew
+    status: active
+    sourceFile: cmd/core/gatewaysettings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:25:30.519Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settings
+  - id: SYM-gateway-cmd-core-gatewaysettings-test-testkillwhilethesettingsconflict
+    title: TestKillWhileTheSettingsConflict
+    status: active
+    sourceFile: cmd/core/gatewaysettings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:25:41.548Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settings
+  - id: SYM-gateway-cmd-core-gatewaysettings-test-testsettingsthatconflictholdnosaleandnocancel
+    title: TestSettingsThatConflictHoldNoSaleAndNoCancel
+    status: active
+    sourceFile: cmd/core/gatewaysettings_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:25:52.012Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-gateway-settings
+  - id: SYM-gateway-execution-app-gatewaysettings-setting
+    title: Setting
+    status: active
+    sourceFile: internal/execution/app/gatewaysettings.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:26:00.699Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
+  - id: SYM-gateway-execution-app-gatewaysettings-given
+    title: Given
+    status: active
+    sourceFile: internal/execution/app/gatewaysettings.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:26:10.239Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
+  - id: SYM-gateway-execution-app-gatewaysettings-conflict
+    title: Conflict
+    status: active
+    sourceFile: internal/execution/app/gatewaysettings.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:26:17.325Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
+  - id: SYM-gateway-execution-app-gatewaysettings-conflict-string
+    title: Conflict.String
+    status: active
+    sourceFile: internal/execution/app/gatewaysettings.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:26:24.958Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
+  - id: SYM-gateway-execution-app-gatewaysettings-bound
+    title: bound
+    status: active
+    sourceFile: internal/execution/app/gatewaysettings.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:26:31.822Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
+  - id: SYM-gateway-execution-app-gatewaysettings-gatewayparams-fit
+    title: GatewayParams.Fit
+    status: active
+    sourceFile: internal/execution/app/gatewaysettings.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:26:39.969Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations
+  - id: SYM-gateway-execution-app-gatewaysettings-bound-fit
+    title: bound.fit
+    status: active
+    sourceFile: internal/execution/app/gatewaysettings.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the order gateway's settings and the bounds on what an agent and a broker name, 2026-12-25
+      recorded_at: 2026-12-25T02:26:49.651Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-gateway-durations
+      - type: implements
+        target: REQ-execution-gateway-durations

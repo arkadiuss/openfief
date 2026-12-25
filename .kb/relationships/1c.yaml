@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1528217eef54
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaysettings-bound-fit
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:26:56.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdd883e5366f
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaysettings-bound-fit
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-25T02:26:56.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cbb145b20dc

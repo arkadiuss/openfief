@@ -1553,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47cbf304a703
+  - type: covered_by
+    from: SYM-gateway-cmd-core-gatewaysettings-gatewayparamsfromenv
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:24:38.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c79e24232b13
+  - type: implements
+    from: SYM-gateway-cmd-core-gatewaysettings-gatewayparamsfromenv
+    to: REQ-execution-settings-conflict-stops-new-orders
+    created_at: 2026-12-25T02:24:39.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76586afbf6c1

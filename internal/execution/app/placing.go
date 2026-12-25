@@ -636,10 +636,10 @@ func (g *Gateway) auditLog(ctx context.Context) error {
 }
 
 // reported returns what a run says of an order that is held: nothing when only a
-// comparison is missing, which the run makes and reports on its own, or the intent is late,
-// which ends it.
+// comparison is missing, which the run makes and reports on its own, or the settings
+// conflict, which Serve reports once, or the intent is late, which ends it.
 func reported(held error) error {
-	if errors.Is(held, ErrNotReconciled) || errors.Is(held, errLate) {
+	if errors.Is(held, ErrNotReconciled) || errors.Is(held, ErrSettings) || errors.Is(held, errLate) {
 		return nil
 	}
 	return held
