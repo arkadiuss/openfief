@@ -340412,3 +340412,14 @@ symbols:
         target: TEST-tooling-kibi-coverage
       - type: implements
         target: REQ-tooling-kibi-coverage-cache
+  - id: SYM-fp-ui-plugins-without-sync
+    title: TestPluginsPageWithoutSyncStatuses
+    status: active
+    sourceFile: internal/views/ui/plugins_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the missing-prices items, 2026-12-25
+      recorded_at: 2026-12-25T16:58:33.263Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-plugins

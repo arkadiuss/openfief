@@ -102,6 +102,22 @@ func missingPrices(h *harness) {
 	})
 }
 
+// TestPluginsPageWithoutSyncStatuses checks that a core that can't say how the
+// syncs stand still has the page list the plugins with who signed them, only
+// without the notes on their syncs.
+func TestPluginsPageWithoutSyncStatuses(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	missingPrices(h)
+	h.read.locked(func() { h.read.syncsUnavailable = true })
+	rec := h.serve(t, withSession(request(http.MethodGet, "/plugins", ""), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "prices-main", "sha256:c3c3", "Signed by OpenFief&#39;s CI")
+	if strings.Contains(rec.Body.String(), "Prices missing") {
+		t.Error("the page has a note on a sync the core said nothing about")
+	}
+}
+
 // TestInboxMissingPrices checks the Inbox's item about missing prices: its
 // reason, how many, that the next sync asks for them first, and the way to
 // the plugins page.
