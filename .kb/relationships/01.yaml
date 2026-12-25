@@ -1623,6 +1623,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2211e9a26cac
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getgains
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:05:47.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eea7f654102b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getgains
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:05:47.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a506a870063
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getgains
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:05:47.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0e4c14fbe57
+  - type: implements
+    from: SYM-m1-cmd-core-demomarket-democloses
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T16:54:34.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b22869fd876
+  - type: covered_by
+    from: SYM-m1-cmd-core-demomarket-democloses
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T16:54:34.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5cfc38c7dee
+  - type: covered_by
+    from: SYM-m1-cmd-core-demomarket-democloses
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:54:34.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-219151507179
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-testfillbookedwhilethebooksareread
     to: TEST-core-gateway-direct-trades

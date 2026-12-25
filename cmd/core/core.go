@@ -15,6 +15,8 @@ import (
 
 	askapp "github.com/arkadiuss/openfief/internal/ask/app"
 	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identityconnect "github.com/arkadiuss/openfief/internal/identity/connectapi"
@@ -50,32 +52,16 @@ func withPool(ctx context.Context, dsn string, fn func(d *deps) error) error {
 }
 
 // migrate applies every context's migrations: the ledger's, valuation's with
-// River's, identity's, ingest's, portfolio's, attention's and the models'. Each takes its own advisory lock, so replicas
-// starting at once apply each migration once.
+// River's, identity's, ingest's, portfolio's, attention's, the models', the theses', the fiefs' and execution's. Each
+// takes its own advisory lock, so replicas starting at once apply each migration once.
 func migrate(ctx context.Context, pool *pgxpool.Pool) error {
-	if err := ledgerpg.Migrate(ctx, pool); err != nil {
-		return fmt.Errorf("migrating: %w", err)
-	}
-	if err := valuationpg.Migrate(ctx, pool); err != nil {
-		return fmt.Errorf("migrating: %w", err)
-	}
-	if err := identitypg.Migrate(ctx, pool); err != nil {
-		return fmt.Errorf("migrating: %w", err)
-	}
-	if err := ingestpg.Migrate(ctx, pool); err != nil {
-		return fmt.Errorf("migrating: %w", err)
-	}
-	if err := portfoliopg.Migrate(ctx, pool); err != nil {
-		return fmt.Errorf("migrating: %w", err)
-	}
-	if err := attentionpg.Migrate(ctx, pool); err != nil {
-		return fmt.Errorf("migrating: %w", err)
-	}
-	if err := modelspg.Migrate(ctx, pool); err != nil {
-		return fmt.Errorf("migrating: %w", err)
-	}
-	if err := thesispg.Migrate(ctx, pool); err != nil {
-		return fmt.Errorf("migrating: %w", err)
+	for _, one := range []func(context.Context, *pgxpool.Pool) error{
+		ledgerpg.Migrate, valuationpg.Migrate, identitypg.Migrate, ingestpg.Migrate, portfoliopg.Migrate, attentionpg.Migrate, modelspg.Migrate, thesispg.Migrate,
+		fiefspg.Migrate, executionpg.Migrate,
+	} {
+		if err := one(ctx, pool); err != nil {
+			return fmt.Errorf("migrating: %w", err)
+		}
 	}
 	return nil
 }
@@ -200,8 +186,8 @@ func historyOptions(pool *pgxpool.Pool, vstore *valuationpg.Store) viewsapp.Opti
 // TransferService (D-105), the AttentionService (D-130) and the
 // CashCheckpointService (D-158), to the view
 // plugins callers accepts (D-69, D-79, D-115), and the AskModelService
-// (D-203) and the ApprovalService (D-244) to the plugins askCallers accepts,
-// the one that serves browsers alone. The read API
+// (D-203), the ApprovalService (D-244) and the FiefService to the plugins
+// askCallers accepts, the one that serves browsers alone. The read API
 // lists the installed plugins from installed, and without it, outside a
 // cluster, answers that they are unknown. Start the River client to run
 // the workers.
@@ -266,7 +252,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
 		newTheses(pool, changes, auth, cfg.Auth.Origins, now), callers, log), callers, log)
-	return &core{agents: agents, browserPort: apis.browser, pluginPort: plugin, river: rv.client, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc}, nil
+	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(pool, l, acc.sleeves, log), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc}, nil
 }
 
 // newViews returns the views over the ledger l and vstore with opts, and the

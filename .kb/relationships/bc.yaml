@@ -545,27 +545,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d939351d8a57
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-market-events
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:36:13.407Z
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testademosyearisplayeddaybyday
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:55:10.222Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-4094ea054443
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-events
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:36:13.483Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9489d44e84fc
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-events
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:36:13.530Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-39d780656dd0
+    id: rel-46515bf6614d
   - type: executable_for
     from: SYM-core-test-helper-coupon-connector
     to: TEST-core-bond-coupons
@@ -1742,3 +1728,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-824b85320d23
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-server-fiefpage
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:44:23.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-462d3180efd2
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-server-fiefpage
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:44:24.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c51273bf814a
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-server-fiefpage
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:44:24.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6d51cfc695e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsevent-enumdescriptor
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:54:54.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f07cbfb9de82
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsevent-enumdescriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:54:54.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73b627b92311
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsevent-enumdescriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:54:54.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cba14adc7578
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-getdrawdownlimitpercentofpeak
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:14:52.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c914fc9f2a78
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-getdrawdownlimitpercentofpeak
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:14:52.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31a89166ca3d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-getdrawdownlimitpercentofpeak
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:14:52.653Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5383d7dc5cef
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsrequest-protoreflect
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:20:15.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65e45db3f610
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsrequest-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:20:15.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25879911b5ea
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsrequest-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:20:15.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3921a7cf5c3b

@@ -1567,6 +1567,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58328eb5540f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-wordsof
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:24:53.477Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e05afecd708
   - type: covered_by
     from: SYM-gateway-execution-unbooked-maybetraded-take
     to: TEST-execution-compare-account

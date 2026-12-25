@@ -1287,3 +1287,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00fd1af69e59
+  - type: executable_for
+    from: SYM-m1-views-fief-test-testwhichfiefsakillreaches
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:36:08.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4884158a3b94
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-number
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:54:06.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a223f76cf1f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-number
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:54:06.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18837868e223
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-number
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:54:06.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1dc437af3f3
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-open
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:04:26.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-165eec5d65af
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-open
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:04:26.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c8dd6fb869d
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-open
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:04:26.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98d5d141ba35
+  - type: executable_for
+    from: SYM-m1-views-app-fiefview-test-testanidnofiefcanhavenamesnone
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-25T02:21:02.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0778d3e0ad54

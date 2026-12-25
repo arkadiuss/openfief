@@ -1462,6 +1462,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6e594e02779
+  - type: executable_for
+    from: SYM-m1-views-connectapi-fiefs-test-fiefports-fief
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:32:16.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44b62e04001e
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-test-testthefiefspagesaretheownersalone
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:41:38.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1b756097a1d
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-remembers
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:05:23.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12a8832b330b
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-remembers
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:05:23.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad74a41affb2
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-remembers
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:05:23.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e926b358762a
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-save
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:14:54.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9bb1caeddb1
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-save
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:14:54.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e51413f15db4
   - type: covered_by
     from: SYM-gateway-execution-settlement-books-addsup
     to: TEST-execution-settlement
@@ -1511,3 +1560,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b6b036bb0464
+  - type: implements
+    from: SYM-m1-views-ui-showntext-shownid
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-25T02:32:09.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-651696499040
+  - type: covered_by
+    from: SYM-m1-views-ui-showntext-shownid
+    to: TEST-ui-fiefs
+    created_at: 2026-12-25T02:32:09.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9383d81e843

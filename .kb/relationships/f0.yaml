@@ -1476,6 +1476,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-651276216a0f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-getcost
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:02:07.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54507d7c95d7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-getcost
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:02:07.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcc645d6a5f3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-getcost
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:02:07.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36bdfcfaa41d
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-signedmodechange
     to: TEST-core-fief-approvals-mapping

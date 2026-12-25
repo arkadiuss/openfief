@@ -1553,6 +1553,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a474c05dedbe
+  - type: implements
+    from: SYM-m1-views-fief-fieforder-filled
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:37:59.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7965c477b9da
+  - type: covered_by
+    from: SYM-m1-views-fief-fieforder-filled
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:37:59.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0943497c3a74
+  - type: covered_by
+    from: SYM-m1-views-fief-fieforder-filled
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:37:59.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2eea89978224
   - type: covered_by
     from: SYM-gateway-execution-unbooked-allowance-spent
     to: TEST-execution-compare-account

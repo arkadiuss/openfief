@@ -1175,6 +1175,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-38c3651efac1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryrequest-getsessiontoken
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:55:22.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82caac2f9d70
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryrequest-getsessiontoken
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:55:22.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb6e2804b931
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryrequest-getsessiontoken
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:55:22.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11efbb4560a3
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractremembers
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:01:46.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aea87de7f22
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-test-history-answerone
     to: TEST-core-gateway-random-faults
@@ -1196,10 +1224,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14d224bb7b61
-  - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-week
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:31:05.488Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9deff4bc688a

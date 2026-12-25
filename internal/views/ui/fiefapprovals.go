@@ -35,9 +35,10 @@ func fiefView[T approvals.Content](kind, format, name string, words func(subject
 		func(subject string, content T) (ApprovalWords, error) { return words(subject, &content) })
 }
 
-// The labels of a fief's mode and of what becomes of its gains.
+// The labels of a fief's mode, its drawdown limit and what becomes of its gains.
 const (
 	modeLabel  = "Mode"
+	limitLabel = "Drawdown limit"
 	gainsLabel = "Gains"
 )
 
@@ -60,7 +61,7 @@ func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
 			ApprovalFact{"Lease", amountWords(f.Lease)},
 			ApprovalFact{modeLabel, mode},
 			ApprovalFact{gainsLabel, gains},
-			ApprovalFact{"Drawdown limit", f.DrawdownLimit + "% below its highest value: the fief is suspended there, and nothing is sold by itself"},
+			ApprovalFact{limitLabel, f.DrawdownLimit + "% below its highest value: the fief is suspended there, and nothing is sold by itself"},
 		),
 		Thesis: &f.Thesis,
 		Does:   "The fief is approved on these terms and can then be activated. Until then the agent can send no orders.",

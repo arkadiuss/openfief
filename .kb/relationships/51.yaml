@@ -1441,3 +1441,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd2852344ea1
+  - type: implements
+    from: SYM-m1-views-app-fiefview-fiefview-views-any
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T20:30:53.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcc5f10cef8e
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views-any
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:30:53.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97b272672dbd
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views-any
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:30:53.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f72cc00975fe
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsevent-enum
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:54:24.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e283981a9f98
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsevent-enum
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:54:24.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69ee2a7ac293
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsevent-enum
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:54:24.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2297a7283aa

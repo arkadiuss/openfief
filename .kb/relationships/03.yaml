@@ -1441,6 +1441,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e35353c0458a
+  - type: implements
+    from: SYM-m1-views-app-fiefview-fiefview-entry
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:30:14.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-daa096e7b37c
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-entry
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:30:14.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11f8c2f68f19
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-entry
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:30:14.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25107d7b6799
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-requestnewfief
     to: TEST-core-fief-approvals

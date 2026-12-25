@@ -155,6 +155,7 @@ func TestServeForBrowser(t *testing.T) {
 	h.auth.locked(func() { h.auth.stale = true })
 	browserInboxItems(h)
 	browserTheses(h)
+	h.fiefs.useFiefs()
 	mux := http.NewServeMux()
 	mux.Handle("/", h.handler)
 	// The browser signs in here instead of with a passkey: the cookie comes

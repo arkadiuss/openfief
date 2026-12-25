@@ -546,3 +546,33 @@ textarea {
 .decide-head { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); }
 .decide-head h2 { margin: 0; }
 .decide-help { margin-top: var(--space-3); }
+
+/* Fiefs (D-235 to D-250): a card per fief and a fief's page. The meter is as long as the lease. */
+.fief-name { display: flex; align-items: center; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+.fief-name a { display: inline-flex; align-items: center; min-height: 44px; }
+.canton { flex: none; }
+.canton-shield { fill: var(--accent); }
+.canton-square { fill: var(--highlight); }
+.canton-over .canton-shield { fill: var(--border-strong); }
+.canton-over .canton-square { fill: var(--sunken); }
+.fief-meter { margin: var(--space-4) 0; }
+.fief-meter .bar-head { margin: 0 0 var(--space-1); max-width: none; flex-wrap: wrap; }
+.meter-parts { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: var(--space-1) 0 0; max-width: none; color: var(--muted); font-size: 0.85rem; }
+.fiefs .card-head { align-items: center; }
+.fiefs .card-head h2 { margin: 0; }
+.fief-history { list-style: none; margin: 0; padding: 0; }
+.fief-orders > li, .fief-history > li { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+.fief-orders > li:last-child, .fief-history > li:last-child { border-bottom: 0; }
+.fief-orders h3, .fief-history h3 { margin: 0 0 var(--space-1); overflow-wrap: anywhere; }
+.fief-orders p, .fief-history p { margin: 0 0 var(--space-2); }
+.fief-thesis dt { margin-top: var(--space-3); color: var(--label); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.fief-thesis dd { margin: var(--space-1) 0 0; }
+.agent-list > li + li { margin-top: var(--space-1); }
+.key-dot { display: inline-block; width: 0.7em; height: 0.7em; margin-right: var(--space-2); border-radius: var(--radius-pill); }
+.key-dot.series-1 { background: var(--series-1); }
+.key-dot.series-2 { background: var(--series-2); }
+.key-dot.series-3 { background: var(--series-3); }
+.key-dot.series-4 { background: var(--series-4); }
+.part-next { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.part-next a { display: inline-flex; align-items: center; min-height: 44px; }
+.fiefs .facts { margin-top: var(--space-3); }

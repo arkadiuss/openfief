@@ -1700,3 +1700,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d3b60460b80
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:08:56.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be3f0e814933
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:08:56.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82a11d0b11a1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:08:56.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40f1f3a5fcd6
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzenforced-test-testwrapperspassonthatgrantsareenforced
+    to: TEST-core-mcp
+    created_at: 2026-12-24T16:30:21.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eb8142b9c8d

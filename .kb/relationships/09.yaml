@@ -1463,33 +1463,40 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-39fbdf3dc04a
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-asviews
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:23:37.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-044ffaf444f8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvalue-protomessage
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:58:17.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5349c7dd6f2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvalue-protomessage
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:58:17.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ced9651946a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvalue-protomessage
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:58:17.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffd8596c4bec
+  - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-enroll
     to: TEST-core-fief-approvals
     created_at: 2026-12-24T14:53:05.863Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e612fedeaa8
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-due
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:36:42.125Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c6876a12c3bb
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-due
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:36:42.170Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-765bc0238a80
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-due
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:36:42.229Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-21d5f43056ab
   - type: covered_by
     from: SYM-approval-cmd-core-fiefreapproval-signedsuspension
     to: TEST-core-fief-reapproval

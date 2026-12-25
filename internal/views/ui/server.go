@@ -134,6 +134,10 @@ type Config struct {
 	// without it, and with a core that asks for no approval, no page links to
 	// the approvals and their pages answer 404.
 	Approvals identityv1connect.ApprovalServiceClient
+	// Fiefs calls the core's FiefService (D-239) like Auth: with the plugin's own
+	// token, the owner's session in the body. Without it, or with a core that
+	// serves none, nothing links to the fiefs and their pages answer 404.
+	Fiefs viewsv1connect.FiefServiceClient
 	// ApprovalViews put the requests of each kind of approval in words. A request
 	// that none of them reads can be denied and not approved.
 	ApprovalViews []ApprovalView
@@ -217,6 +221,8 @@ type server struct {
 	modelSettings modelsv1connect.ModelSettingsServiceClient
 	// theses is the core's draft theses (D-229); nil without Config.Theses.
 	theses thesisv1connect.ThesisServiceClient
+	// fiefs is the owner's fiefs (D-239); nil without Config.Fiefs.
+	fiefs viewsv1connect.FiefServiceClient
 	// approvals is what waits for the owner's approval (D-244); nil without
 	// Config.Approvals. approvalViews put it in words.
 	approvals     identityv1connect.ApprovalServiceClient
@@ -253,7 +259,7 @@ func New(cfg *Config) (http.Handler, error) {
 		settings: cfg.Settings, transfers: cfg.Transfers, tickers: cfg.Tickers, attention: cfg.Attention, syncs: cfg.Syncs,
 		instruments: cfg.Instruments, checkpoints: cfg.CashCheckpoints,
 		pages: p, pwa: app, today: cfg.Today, now: cfg.Now, log: cfg.Log, maintainer: cfg.Maintainer, modelSettings: cfg.ModelSettings,
-		theses: cfg.Theses, approvals: cfg.Approvals, approvalsTime: cmp.Or(cfg.approvalsTime, approvalsReadTime),
+		theses: cfg.Theses, approvals: cfg.Approvals, fiefs: cfg.Fiefs, approvalsTime: cmp.Or(cfg.approvalsTime, approvalsReadTime),
 	}
 	if s.approvalViews, err = approvalViewsOf(cfg.ApprovalViews); err != nil {
 		return nil, err
@@ -383,6 +389,7 @@ func (s *server) routes(static fs.FS) *http.ServeMux {
 	s.modelsRoutes(mux)
 	s.thesesRoutes(mux)
 	s.approvalRoutes(mux)
+	s.fiefRoutes(mux)
 	s.accessRoutes(mux)
 	s.auditRoutes(mux)
 	s.onboardingRoutes(mux)

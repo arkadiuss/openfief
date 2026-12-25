@@ -1421,19 +1421,54 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-efeb266cf3ec
   - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-marketat-order
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:32:08.815Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3c925933b2a1
-  - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-newapprovalsharness
     to: TEST-ui-approvals
     created_at: 2026-12-24T11:58:49.138Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce630f19a73a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvalue-getvalue
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:58:40.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6cee7252fd7a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvalue-getvalue
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:58:40.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4e5a73e133f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvalue-getvalue
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:58:40.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24abe44267e7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-protomessage
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:04:28.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74f1bb2f552e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-protomessage
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:04:28.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0757f21022d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-protomessage
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:04:28.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aba715299a16
   - type: covered_by
     from: SYM-approval-views-app-answer-approvals-content-newfief
     to: TEST-approval-formats
