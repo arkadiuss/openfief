@@ -46,8 +46,9 @@ type marketData interface {
 // sync request names, which the owner holds or targets (D-93), and those
 // its config lists to watch. Its watermark holds the date of the latest
 // close it delivered for each instrument and index, so each sync asks only
-// for the days after it, up to today, and an instrument first asked for or
-// added to the config later starts from the configured start.
+// for that day again, which may not have been over then, and the days after it, up to
+// today, and an instrument first asked for or added to the config later starts from the
+// configured start.
 type connector struct {
 	connectorv1connect.UnimplementedConnectorServiceHandler
 
@@ -112,8 +113,7 @@ type syncRun struct {
 }
 
 // instrument adds in's closes since its mark: it finds the listing by ISIN,
-// fetches its closes and quotes them in the listing's currency, one price
-// per close and symbol.
+// fetches its closes and quotes them (instrument.prices).
 func (s *syncRun) instrument(ctx context.Context, in instrument) error {
 	key := in.isin.String()
 	from, due := nextFrom(s.marks.Prices, key, s.start, s.today)
@@ -133,24 +133,41 @@ func (s *syncRun) instrument(ctx context.Context, in instrument) error {
 	if err != nil || len(closes) == 0 {
 		return err
 	}
-	symbols := in.symbols
-	if len(symbols) == 0 {
-		symbols = []string{listing.Code}
-	}
-	prices := make([]*connectorv1.Price, 0, len(closes)*len(symbols))
-	for _, cl := range closes {
-		m, err := listing.Quote(cl.Close)
-		if err != nil {
-			s.problems = append(s.problems, ingest.Unsupported(key, err.Error()))
-			return nil
-		}
-		for _, symbol := range symbols {
-			prices = append(prices, delivery.Price(ledger.Instrument{ISIN: in.isin, Symbol: symbol}, cl.Date, m, cl.Volume))
-		}
+	prices, err := in.prices(&listing, closes)
+	if err != nil {
+		s.problems = append(s.problems, ingest.Unsupported(key, err.Error()))
+		return nil
 	}
 	s.prices = append(s.prices, prices...)
 	s.marks.Prices[key] = closes[len(closes)-1].Date.String()
 	return nil
+}
+
+// prices returns closes in the listing's currency, one price per close and symbol, with
+// the day's volume under the listing's own symbol alone.
+func (in *instrument) prices(listing *eodhd.Listing, closes []eodhd.Close) ([]*connectorv1.Price, error) {
+	symbols, own := in.symbols, in.own
+	if len(symbols) == 0 {
+		symbols = []string{listing.Code}
+	}
+	if own == "" {
+		own = listing.Code
+	}
+	out := make([]*connectorv1.Price, 0, len(closes)*len(symbols))
+	for _, cl := range closes {
+		m, err := listing.Quote(cl.Close)
+		if err != nil {
+			return nil, err //nolint:wrapcheck // the caller reports its text
+		}
+		for _, symbol := range symbols {
+			volume := cl.Volume
+			if symbol != own {
+				volume = nil
+			}
+			out = append(out, delivery.Price(ledger.Instrument{ISIN: in.isin, Symbol: symbol}, cl.Date, m, volume))
+		}
+	}
+	return out, nil
 }
 
 // index adds ix's levels since its mark.

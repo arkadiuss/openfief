@@ -1693,6 +1693,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc16c058ddba
+  - type: implements
+    from: SYM-m1-cmd-core-fiefpages-costof
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:25:56.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0a116ec4ce3
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefpages-costof
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:25:56.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaf8bd1c743c
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-nofiefs-mayonfief
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:55:58.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c32ec992e6b5
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-nofiefs-mayonfief
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:55:59.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cdaa87e4115
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-simulated-wantorders
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:56:51.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3dd5036ffd2
+  - type: implements
+    from: SYM-m1-execution-brokertest-lossy-lossy
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:11:18.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa84952b2799
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-lossy-lossy
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:11:18.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2d9fa0fc4c5
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-load
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:14:17.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-130ea12738b1
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-load
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:14:17.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cd0914ae935
   - type: specified_by
     from: REQ-execution-kept-fill-answered
     to: SCEN-execution-kept-fill-answered
@@ -1714,3 +1777,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71795a7a6f9c
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-tuple
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-24T23:44:25.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cb0fece9072
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-tuple
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-24T23:44:25.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44467d1de602
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-record
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:01:40.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e00031d9efa
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-record
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T06:01:40.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be9415f18310

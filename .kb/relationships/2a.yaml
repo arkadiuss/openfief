@@ -1483,6 +1483,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79b2c221652c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-getinstrument
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:01:54.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fffa39f64b6b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-getinstrument
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:01:54.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b037ecbc3791
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-getinstrument
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:01:54.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20fe02c573bd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getid
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:08:49.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-544d3ce9f9c8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getid
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:08:49.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56a86fb203b5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getid
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:08:49.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-472089f184d8
   - type: covered_by
     from: SYM-gateway-execution-postgres-outside-wholenumber
     to: TEST-core-gateway-direct-trades
@@ -1532,3 +1574,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3c6e6baf57a
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-testreconcilekeepswhatanotherprocessended
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-24T23:44:36.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c07e065886bc

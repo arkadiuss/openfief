@@ -4,10 +4,10 @@
   "sourceFile": "plugins/ui/main.go",
   "symbol": "newHandler",
   "verdict": "keeps",
-  "note": "One more client, for the approval service, with the credentials of the other owner services. The UI plugin still ships in the bundle as the default view plugin. The author allowed checked reviews on 2026-12-24.",
+  "note": "One line gives the UI a client for the fiefs' service. It is still the built-in view plugin that ships and is installed by default. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ecf0d99e061995859065836be190afe9726a21751e10f52d98e2fb7702410965",
-  "codeHash": "sha256:825556c0390e0597298b41e785e5ff880089452773fd8c3c0f76a5bd8341f89c",
+  "codeHash": "sha256:63c2d1439dad1d9ea37dfc14c3f367ee8a7abbea95f7d05f3729ad75c7c88e84",
   "startLine": 118,
-  "endLine": 166,
-  "recordedAt": "2026-12-24T13:43:17.785Z"
+  "endLine": 167,
+  "recordedAt": "2026-12-25T00:19:45.643Z"
 }

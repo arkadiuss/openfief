@@ -48,11 +48,14 @@ type config struct {
 // instrument is one instrument to fetch closes for: its ISIN, the EODHD
 // exchange code of its listing when the owner named one, and the venue
 // symbols in the ledger its closes are delivered under; none means EODHD's
-// ticker code.
+// ticker code. A close is found by ISIN alone (D-51), so it is delivered under every one
+// of them. A volume is one venue's, so it goes only with the symbol of the listing it is
+// read from: own, the one the config names for it, or without one the listing's code.
 type instrument struct {
 	isin     ledger.ISIN
 	exchange string
 	symbols  []string
+	own      string
 }
 
 // index is one market index to fetch levels for: its name in OpenFief and
@@ -108,7 +111,7 @@ func (r rawInstrument) parse(seen map[ledger.ISIN]bool) (instrument, error) {
 	seen[isin] = true
 	in := instrument{isin: isin, exchange: r.Exchange}
 	if r.Symbol != "" {
-		in.symbols = []string{r.Symbol}
+		in.symbols, in.own = []string{r.Symbol}, r.Symbol
 	}
 	return in, nil
 }

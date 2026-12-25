@@ -1651,3 +1651,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-301b5578aef7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:08:56.412Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be3f0e814933
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:08:56.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82a11d0b11a1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:08:56.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40f1f3a5fcd6
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzenforced-test-testwrapperspassonthatgrantsareenforced
+    to: TEST-core-mcp
+    created_at: 2026-12-24T16:30:21.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4eb8142b9c8d
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-withfiefs
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:07:52.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c10ddbeb826
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-grantpolicy-withfiefs
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:07:52.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48862505e38e
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-testcontractwhoseeswhatofafief
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:12:01.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6774971f212e

@@ -1456,6 +1456,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-0a91bbd4f9f1
   - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testkillcancelsatthesimulatedbroker
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:57:30.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-941ac85c4492
+  - type: executable_for
     from: SYM-approval-cmd-core-approvals-test-testnoapprovalservicewithoutakind
     to: TEST-core-approval-service-mount
     created_at: 2026-12-24T12:08:14.786Z
@@ -1483,6 +1490,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4fcb153375a
+  - type: specified_by
+    from: REQ-ui-fief-pages-read-only
+    to: SCEN-ui-fief-pages-read-only
+    created_at: 2026-12-24T19:42:35.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e46cfcaa12c8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getowners
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:10:22.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43ecb1f09cb3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getowners
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:10:22.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f080ea6d147c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getowners
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:10:22.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9575417ca24f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:16:10.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8a99c8b0167
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:16:10.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-097763f2ee87
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:16:10.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd59d8b07c9c
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-fiefs-nofiefs-agentmayact
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:55:52.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e45fccd5e424
+  - type: implements
+    from: SYM-rights-internal-identity-app-fiefs-nofiefs-agentmayact
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:55:52.074Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-995d8d2ea599
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-toeveryreader
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:11:46.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8349a336a430
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-asknewfief
     to: TEST-core-fief-approvals

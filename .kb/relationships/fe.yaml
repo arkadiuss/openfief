@@ -1077,6 +1077,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-169b948688d4
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-testthefiefscomeapageatatime
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:24:02.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47082e928abd
+  - type: implements
+    from: SYM-m1-views-fief-fiefreservation
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:37:30.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c46d462e501
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefreservation
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:37:30.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9ef2131670f
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefreservation
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:37:30.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a11630788eb8
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-markgrantcutover
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:09.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-debb83296e12
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-markgrantcutover
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T20:16:09.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b35f87ba7d26
   - type: verified_by
     from: SCEN-execution-settling-needs-proof
     to: TEST-core-gateway-settling
@@ -1133,3 +1175,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5494f4c8c1b4
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-prepare
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-25T06:01:26.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89fc4df198d6
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-prepare
+    to: REQ-execution-ledger-fails-closed
+    created_at: 2026-12-25T06:01:26.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-749e9fbad65b

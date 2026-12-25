@@ -1316,6 +1316,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3b17c932dd6d
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-testthefiefcontracthaseveryword
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:24:47.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c1832afc34c
+  - type: implements
+    from: SYM-m1-execution-brokertest-lossy-lossy-land
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:11:37.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9c7d18c8afd
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-lossy-lossy-land
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:11:37.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b63892c1c029
+  - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-compoundsto
     to: TEST-core-fief-approvals
     created_at: 2026-12-24T17:05:19.250Z
@@ -1343,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a48ca32a4d1f
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-interrupted
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:43:14.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7d8ca0e1acb
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-testtworeconcilesthatcross
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:02:10.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37aa9dd5c211

@@ -1175,6 +1175,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3871d6d6ed52
+  - type: implements
+    from: SYM-m1-fiefs-postgres-listing-store-history
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:28:29.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0e15c44bda4
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-listing-store-history
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:28:29.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-378457481fce
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-test-testfiefrightsfailclosed
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:59:10.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0376673831a
+  - type: covered_by
+    from: SYM-rights-cmd-core-agents-agentgate-mayrun
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:01:46.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e12aae9ea42
+  - type: implements
+    from: SYM-rights-cmd-core-agents-agentgate-mayrun
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:01:46.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c9db89275af
   - type: executable_for
     from: SYM-approval-thesis-hash-test-testhashofadraftstays
     to: TEST-thesis-hash
@@ -1182,3 +1217,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4e9924bcd2f
+  - type: covered_by
+    from: SYM-m1-execution-postgres-store-store-attempt
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:36:23.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb9175f224dd
+  - type: implements
+    from: SYM-m1-execution-postgres-store-store-attempt
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T03:36:23.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfcc6ee15aa5

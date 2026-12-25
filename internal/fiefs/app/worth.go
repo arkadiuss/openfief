@@ -52,9 +52,9 @@ type ValuedFlow struct {
 	Value *FlowValue
 }
 
-// History is all that a fief's peak follows from, every part oldest first. Nothing in it
+// ValueHistory is all that a fief's peak follows from, every part oldest first. Nothing in it
 // ever changes, so the peak that comes of it is never lowered (D-267).
-type History struct {
+type ValueHistory struct {
 	// Opened is the lease the fief opened with, and OpenedAt when, both zero for one that
 	// never did.
 	Opened   kernel.Money
@@ -70,8 +70,8 @@ type History struct {
 type ValueStore interface {
 	Clock
 
-	// History returns the fief's, as of one moment.
-	History(ctx context.Context, fief fiefs.ID) (History, error)
+	// ValueHistory returns the fief's, as of one moment.
+	ValueHistory(ctx context.Context, fief fiefs.ID) (ValueHistory, error)
 	// SaveDayValues adds what the fief was worth at the end of days that have no value.
 	SaveDayValues(ctx context.Context, fief fiefs.ID, days []DayValue, at time.Time) error
 }
@@ -87,7 +87,7 @@ type Closes interface {
 
 // survey is a fief's history with every day in it that can be valued.
 type survey struct {
-	history History
+	history ValueHistory
 	// added are the days that had no value, and missed those that still have none.
 	added  []DayValue
 	missed []MissedDay
@@ -207,7 +207,7 @@ func (w *Worth) Valuation(ctx context.Context, r *Record) (fiefs.Valuation, erro
 // the fief held then, with what f moved out of it still in it, at the last closes before
 // it.
 func (w *Worth) BeforeFlow(ctx context.Context, r *Record, f *StoredFlow) (fiefs.Valuation, error) {
-	h, err := w.store.History(ctx, r.Fief.ID)
+	h, err := w.store.ValueHistory(ctx, r.Fief.ID)
 	if err != nil {
 		return fiefs.Valuation{}, fmt.Errorf("reading the fief's history: %w", err)
 	}
@@ -243,7 +243,7 @@ func (w *Worth) valuation(ctx context.Context, id fiefs.ID, before FlowID, book 
 // has it then. It fails with a *fiefs.ValueUnknownError for a fief whose holdings weren't
 // stored from its opening on: its peak would be made up.
 func (w *Worth) survey(ctx context.Context, id fiefs.ID, book *StoredBook) (*survey, error) {
-	h, err := w.store.History(ctx, id)
+	h, err := w.store.ValueHistory(ctx, id)
 	if err != nil {
 		return nil, fmt.Errorf("reading the fief's history: %w", err)
 	}
@@ -292,7 +292,7 @@ func (s *survey) addDays(days []kernel.Date, books []*fiefs.Book, closes []map[l
 }
 
 // whole says whether what the fief held is known from its opening on.
-func (h *History) whole() bool {
+func (h *ValueHistory) whole() bool {
 	return !h.OpenedAt.IsZero() && len(h.Books) > 0 && !h.Books[0].At.After(h.OpenedAt)
 }
 
@@ -314,7 +314,7 @@ func heldIn(books []*fiefs.Book) []ledger.Instrument {
 
 // unvaluedDays returns the days that are over by at and on which the fief was open to the
 // end, but for those that have a value.
-func (h *History) unvaluedDays(at time.Time, loc *time.Location) ([]kernel.Date, error) {
+func (h *ValueHistory) unvaluedDays(at time.Time, loc *time.Location) ([]kernel.Date, error) {
 	first, err := dayOf(h.OpenedAt, loc)
 	if err != nil {
 		return nil, err
@@ -333,7 +333,7 @@ func (h *History) unvaluedDays(at time.Time, loc *time.Location) ([]kernel.Date,
 }
 
 // bookAt returns what the fief had just before at. The history has a book by then.
-func (h *History) bookAt(at time.Time) *fiefs.Book {
+func (h *ValueHistory) bookAt(at time.Time) *fiefs.Book {
 	out := &h.Books[0].Book
 	for i := range h.Books {
 		if h.Books[i].At.Before(at) {
@@ -348,7 +348,7 @@ func (h *History) bookAt(at time.Time) *fiefs.Book {
 // peak starts at the lease the fief opened with, which it was worth then. A day's value
 // above it raises it, and a flow scales it (D-272). It is never below the one that a flow
 // stored, whatever is known since.
-func (h *History) follow(at time.Time, before FlowID, loc *time.Location) (kernel.Money, []fiefs.Valuation, error) {
+func (h *ValueHistory) follow(at time.Time, before FlowID, loc *time.Location) (kernel.Money, []fiefs.Valuation, error) {
 	now := fiefs.Valuation{Peak: h.Opened, Value: h.Opened}
 	var found []fiefs.Valuation
 	days := h.Days

@@ -81,6 +81,8 @@ func TestMarketDataNeverGuesses(t *testing.T) {
 		"another listing":       {price: &elsewhere, turnover: true},
 		"a calendar that ended": {price: price, ended: time.Minute, bad: true},
 		"a price of tomorrow's": {price: price, ago: 24 * time.Hour, bad: true},
+		"a price of 31 days":    {price: price, ago: -31 * 24 * time.Hour, down: "sessions", bad: true},
+		"a price of 32 days":    {price: price, ago: -32 * 24 * time.Hour, down: "sessions", turnover: true},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()

@@ -1483,6 +1483,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e9361df4076
+  - type: implements
+    from: SYM-m1-execution-brokertest-memory-memory-change
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:12:27.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee209725807f
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-memory-memory-change
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:12:27.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc599f015bfb
   - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-decodetestchange
     to: TEST-ui-approvals
@@ -1498,6 +1512,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f1d143694be9
   - type: executable_for
+    from: SYM-m1-views-ui-fiefs-test-testafiefsordersandhistorypageapart
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:42:09.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e42d6b0df7f4
+  - type: executable_for
     from: SYM-gateway-execution-brokertest-brokertest-test-testmovecash
     to: TEST-execution-brokertest
     created_at: 2026-12-24T17:11:53.430Z
@@ -1511,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7bc5c1f2c89f
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-endedgrants
+    to: TEST-identity-grants-contract
+    created_at: 2026-12-25T01:47:44.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a13316678ee

@@ -306,7 +306,7 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	if bad := l.bringRules(ctx, next.ID, rules); bad != nil {
 		return bad
 	}
-	s.next, s.value = next, fiefsapp.ValueAround(&now, &did.Now)
+	s.next, s.value, s.rules = next, fiefsapp.ValueAround(&now, &did.Now), rules != nil
 	d.Rest = did.Rest
 	s.decide(d)
 	return nil

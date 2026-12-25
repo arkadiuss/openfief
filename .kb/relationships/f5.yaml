@@ -1553,3 +1553,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47cbf304a703
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-getside
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:02:59.262Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6142bf2dfa0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-getside
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:02:59.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97ec96639e58
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-getside
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:02:59.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8148975feac1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getaccountid
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:05:25.116Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e04ab84f99a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getaccountid
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:05:25.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4da017612f84
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getaccountid
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:05:25.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01694aa4b725
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getfills
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:11:41.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd670aa544a5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getfills
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:11:41.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a38c5615a24d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getfills
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:11:41.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b48e93c959c2

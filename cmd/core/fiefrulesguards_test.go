@@ -3,12 +3,14 @@ package main
 import (
 	"errors"
 	"slices"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -126,7 +128,9 @@ func TestMarketIsAskedLast(t *testing.T) {
 
 // TestUncheckedIntentsCountForTheRate has the market data down: each intent that ends in
 // ErrUnavailable counts, whether it is sent under a new ID or the same one, one after
-// another or all at once.
+// another or all at once. The first ones over the limit are rejected for it, and those
+// after them aren't taken. The one that was sent before is still told that it couldn't be
+// checked, since it has no answer yet.
 func TestUncheckedIntentsCountForTheRate(t *testing.T) {
 	t.Parallel()
 	const most = 3
@@ -134,8 +138,8 @@ func TestUncheckedIntentsCountForTheRate(t *testing.T) {
 		"one after another": func(t *testing.T, f *ledgerFixture, subs []*executionapp.Submission) {
 			t.Helper()
 			for n, s := range subs {
-				if _, err := f.ledger.Submit(t.Context(), s); n < most && !errors.Is(err, executionapp.ErrUnavailable) {
-					t.Errorf("intent %d: %v, want ErrUnavailable", n, err)
+				if _, err := f.ledger.Submit(t.Context(), s); !errors.Is(err, wantUnchecked(n, most, s.Request.ID)) {
+					t.Errorf("intent %d: %v, want %v", n, err, wantUnchecked(n, most, s.Request.ID))
 				}
 			}
 		},
@@ -159,22 +163,36 @@ func TestUncheckedIntentsCountForTheRate(t *testing.T) {
 				t.Errorf("the market data was asked for %d times, want %d", n, most)
 			}
 			f.sources.down = ""
-			f.wantRejected(t, "after", execution.RuleRateLimit, 1)
+			f.wantLimited(t, "after")
 			f.at = f.at.Add(time.Minute + time.Second)
 			f.submit(t, "fief-1", "next-window", execution.SideBuy, 1)
 		})
 	}
 }
 
-// TestIntentsFromBeforeAttemptsCount takes the record of the attempts away, as the intents
-// of an earlier release have none: they count by their own rows.
+// wantUnchecked is what comes of the intent id, sent after n others at a limit of most
+// while the market data is down.
+func wantUnchecked(n, most int, id execution.IntentID) error {
+	switch {
+	case n < most, n > most && id == "same":
+		return executionapp.ErrUnavailable
+	case n == most:
+		return nil
+	}
+	return executionapp.ErrRateLimited
+}
+
+// TestIntentsFromBeforeAttemptsCount migrates a database whose intents are from a release
+// that recorded no attempts: they count, also one whose ID is longer than an attempt's.
 func TestIntentsFromBeforeAttemptsCount(t *testing.T) {
 	t.Parallel()
 	f := newRuledFixture(t)
 	f.openWith(t, func(s *fiefs.RuleSpec) { s.MaxIntents = 1 })
-	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
-	_, err := f.pool.Exec(t.Context(), "ALTER TABLE execution.attempt DISABLE TRIGGER attempt_append_only; DELETE FROM execution.attempt")
-	noErr(t, "deleting the attempts", err)
+	f.exec(t, "ALTER TABLE execution.attempt DROP CONSTRAINT attempt_id_short")
+	f.submit(t, "fief-1", strings.Repeat("a", 129), execution.SideBuy, 1)
+	f.exec(t, "DROP TABLE execution.attempt", "DROP FUNCTION execution.refuse_deleting_counted_attempt", "DROP INDEX execution.broker_order_open",
+		"DELETE FROM execution.schema_migrations WHERE version = 7")
+	noErr(t, "migrating", executionpg.Migrate(t.Context(), f.pool))
 	f.wantRejected(t, "buy-2", execution.RuleRateLimit, 1)
 }
 
@@ -307,6 +325,10 @@ func TestReactivationBringsRules(t *testing.T) {
 	}
 	if got := reapprove(nil); !errors.Is(got, fiefsapp.ErrApprovalUsed) {
 		t.Errorf("the approval without the rules it covered: %v, want ErrApprovalUsed", got)
+	}
+	if n := one[int](t, f, `SELECT count(*) FROM river.river_job
+		WHERE args->'event'->>'Kind' = 'fief.change_rules' AND args->'event'->>'Fief' = 'fief-1' AND args->'event'->>'Approval' = $1`, string(by)); n != 1 {
+		t.Errorf("the reactivation told %d changes of the rules, want 1 on its approval", n)
 	}
 	s := f.submission(t, "fief-1", "buy-1", execution.SideBuy, 25)
 	i, err := f.ledger.Submit(t.Context(), s)

@@ -1266,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-81e2396602a7
+  - type: covered_by
+    from: SYM-m1-cmd-core-intentrefusals-intentrefusals
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:36:54.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a56831a4bc1c
+  - type: implements
+    from: SYM-m1-cmd-core-intentrefusals-intentrefusals
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T03:36:54.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e23f106aa75

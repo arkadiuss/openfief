@@ -1588,6 +1588,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e80ef15be5d
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefkill
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:44:03.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8254e0b05f63
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefkill
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:44:03.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-533088a6bc2a
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefkill
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:44:03.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5edaf8783dae
+  - type: executable_for
+    from: SYM-rights-internal-views-ui-afterlogin-test-testlinkfromanothersite
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:10:36.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3327e3e3fe9a
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-simulated-restart
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:56:44.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20e4d767c0e2
   - type: covered_by
     from: SYM-approval-views-ui-fiefapprovals-atstakewords
     to: TEST-ui-fief-approvals
@@ -1602,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba38199b240f
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-changing
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:12:13.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aae7cab3c4f

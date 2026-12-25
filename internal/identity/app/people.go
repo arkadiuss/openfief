@@ -127,7 +127,9 @@ type Revocation struct {
 // audit entry for the person, each passkey and each grant (D-211). The person
 // stays, with their ID. It needs no passkey check: it only takes access away.
 // An unknown or revoked viewer fails with an error wrapping ErrNotFound; the
-// owner, with ErrInvalidRequest.
+// owner, with ErrInvalidRequest. One wrapping ErrGrantNotProjected says that
+// the viewer is revoked and the model may still hold a grant of theirs, made
+// at the same time, which the next reconcile removes.
 func (a *Auth) RevokePerson(ctx context.Context, origin, token, id string) (Revocation, error) {
 	_, s, err := a.sessionOn(ctx, origin, token, identity.SessionScopeOwner)
 	if err != nil {
@@ -147,16 +149,22 @@ func (a *Auth) RevokePerson(ctx context.Context, origin, token, id string) (Revo
 			return Revocation{}, unprojectErr
 		}
 	}
-	var out Revocation
+	var (
+		out   Revocation
+		ended []identity.Grant
+	)
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		var revokeErr error
-		out, revokeErr = a.revokeStored(ctx, ownerActor(&s), &person, match)
+		out, ended, revokeErr = a.revokeStored(ctx, ownerActor(&s), &person, match)
 		return revokeErr
 	})
 	if err != nil {
 		return Revocation{}, fmt.Errorf("revoking a viewer: %w", err)
 	}
-	return out, nil
+	if a.grants == nil {
+		return out, nil
+	}
+	return out, a.grants.settle(ctx, ended)
 }
 
 // activeViewer returns the viewer id, or an error wrapping ErrInvalidRequest
@@ -185,30 +193,30 @@ func (a *Auth) activeViewer(ctx context.Context, id string) (identity.Person, er
 // ended, by actor. A disabled passkey takes its approvals not used yet with it,
 // as a removed one does; only the owner's sign any today, so what those hold is
 // left to the job to let go of (Approvals.SettleEnds).
-func (a *Auth) revokeStored(ctx context.Context, actor identity.Actor, person *identity.Person, match identity.GrantMatch) (Revocation, error) {
+func (a *Auth) revokeStored(ctx context.Context, actor identity.Actor, person *identity.Person, match identity.GrantMatch) (Revocation, []identity.Grant, error) {
 	keys, sessions, err := a.store.RevokePerson(ctx, person.ID, a.now().UTC())
 	if errors.Is(err, ErrUnknownPerson) {
-		return Revocation{}, fmt.Errorf("%w: no such viewer", ErrNotFound)
+		return Revocation{}, nil, fmt.Errorf("%w: no such viewer", ErrNotFound)
 	}
 	if err != nil {
-		return Revocation{}, fmt.Errorf("revoking the viewer: %w", err)
+		return Revocation{}, nil, fmt.Errorf("revoking the viewer: %w", err)
 	}
 	out := Revocation{Sessions: sessions, Passkeys: len(keys)}
 	if recordErr := a.record(ctx, actor, identity.ActionPersonRevoked, identity.OutcomeOK, person.Ref()); recordErr != nil {
-		return Revocation{}, recordErr
+		return Revocation{}, nil, recordErr
 	}
 	for i := range keys {
 		passkey := identity.Ref{Kind: identity.RefPasskey, ID: keys[i].ID()}
 		if recordErr := a.record(ctx, actor, identity.ActionPasskeyRemoved, identity.OutcomeOK, passkey, person.Ref()); recordErr != nil {
-			return Revocation{}, recordErr
+			return Revocation{}, nil, recordErr
 		}
 	}
 	if a.grants == nil {
-		return out, nil
+		return out, nil, nil
 	}
 	ended, err := a.grants.revokeStored(ctx, actor, match)
 	out.Grants = len(ended)
-	return out, err
+	return out, ended, err
 }
 
 // storeViewerRegistration creates the viewer c's registration was begun for,
@@ -255,7 +263,8 @@ func (a *Auth) storeViewerRegistration(ctx context.Context, c *identity.Ceremony
 		return Registered{}, err
 	}
 	if len(made) > 0 {
-		out.NotProjected = a.grants.project(ctx, made)
+		// A target deleted meanwhile is not granted, as one deleted before isn't.
+		_, out.NotProjected = a.grants.pass(ctx, made)
 	}
 	return out, nil
 }

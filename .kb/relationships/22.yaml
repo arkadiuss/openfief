@@ -1365,6 +1365,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9e316940ed01
   - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer-unprojectgrants
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:12:56.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9316f5170ed1
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer-unprojectgrants
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:12:56.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-418e7ec60aa4
+  - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-leasechangeof
     to: TEST-core-fief-approvals-mapping
     created_at: 2026-12-24T14:49:33.851Z
@@ -1420,3 +1434,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1edc196ddf6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-protoreflect
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:22:04.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d61399fd2c8e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:22:04.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d54e70af07a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:22:04.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ec3d9170568
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-settled
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:06:37.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aeecc05ed9a2
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-settled
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:06:37.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33526723e618
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-settled
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:06:37.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84f9a755d24a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-testanattempthasashortid
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:02:50.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd5bb09b485a

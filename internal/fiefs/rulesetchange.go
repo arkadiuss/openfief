@@ -86,8 +86,9 @@ func atMost(a, b kernel.Money) bool {
 //     before it, since no earlier rule set of the fief counts any more.
 //   - of a change of the rules: the fief and the whole Canonical of the RuleChange,
 //     which has the version seen in it.
-//   - of a reactivation that brings rules (Reactivation.Rules): the whole Canonical of
-//     that RuleChange, with the rest of the Reactivation.
+//   - of a reactivation that brings rules (Reactivation.Rules): the fief, the whole
+//     Canonical of that RuleChange, and the rest of the Reactivation. The Canonical
+//     names no fief, so an approval without it could be taken for another one.
 //
 // Whoever makes the text the owner signs puts these in it unchanged, and whoever takes
 // the approval compares them with what is about to be done.

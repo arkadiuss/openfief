@@ -131,8 +131,8 @@ func TestInboxPriceChecks(t *testing.T) {
 		"Flagged beyond 5%, this instrument's own threshold", `name="threshold" inputmode="decimal" maxlength="12" value="5"`)
 	rec = h.serve(t, request(http.MethodGet, "/inbox", ""))
 	wantStatus(t, rec, http.StatusSeeOther)
-	if got := rec.Header().Get("Location"); got != "/login" {
-		t.Errorf("Location = %q, want /login", got)
+	if got := rec.Header().Get("Location"); got != "/login?next=%2Finbox" {
+		t.Errorf("Location = %q, want /login, leading back", got)
 	}
 }
 

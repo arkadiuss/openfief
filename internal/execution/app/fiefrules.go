@@ -8,6 +8,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -82,10 +83,16 @@ func NewMarketData(prices LatestPrices, calendars Calendars, turnovers Turnovers
 	return &MarketData{prices: prices, calendars: calendars, turnovers: turnovers, clock: clock}
 }
 
+// priceWithin is how many days ago the session of a price may be before its calendar is
+// asked. More than five trading days are too old anyway (D-278), and no market of D-51's
+// is closed for that long, so a date of long ago costs no walk through every session since.
+const priceWithin = 31
+
 // Market returns the instrument's market data. An instrument the connector has no price
 // of, or answers for another listing of, has no quote, which the price band makes a refusal, or an approval not taken
 // (D-277, D-278). A price that can't be asked for, or that can't be told how old it is,
-// is an error, and never a quote. A turnover that can't be read is left out, for the
+// is an error, and never a quote. One of a session more than priceWithin ago is no price at
+// all, and the calendar isn't asked how old it is. A turnover that can't be read is left out, for the
 // minimum-liquidity rule to judge: with a minimum of zero it reads none.
 func (m *MarketData) Market(ctx context.Context, in ledger.Instrument) (Market, error) {
 	var out Market
@@ -103,6 +110,9 @@ func (m *MarketData) Market(ctx context.Context, in ledger.Instrument) (Market, 
 	if err != nil {
 		return Market{}, fmt.Errorf("the time: %w", err)
 	}
+	if ancient(p.Session, at) {
+		return out, nil
+	}
 	calendar, err := m.calendars.Sessions(ctx, in, p, at)
 	if err != nil {
 		return Market{}, fmt.Errorf("the market's sessions: %w", err)
@@ -113,4 +123,15 @@ func (m *MarketData) Market(ctx context.Context, in ledger.Instrument) (Market, 
 	}
 	out.Quote, out.Source = &q, p.Source
 	return out, nil
+}
+
+// ancient says whether the session of a price is more than priceWithin days before the
+// time at. A price without a session is for the calendar to refuse.
+func ancient(session kernel.Date, at time.Time) bool {
+	if session.IsZero() {
+		return false
+	}
+	year, month, day := at.UTC().Date()
+	oldest := time.Date(year, month, day-priceWithin, 0, 0, 0, 0, time.UTC)
+	return time.Date(session.Year(), session.Month(), session.Day(), 0, 0, 0, 0, time.UTC).Before(oldest)
 }

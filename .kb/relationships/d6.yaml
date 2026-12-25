@@ -1812,6 +1812,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ac41289930fb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-protoreflect
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:07:24.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb6154809cca
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:07:24.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fa3fb2d13d1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:07:24.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4faa36c0127
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse-protomessage
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:19:20.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ccb2ec22ece
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse-protomessage
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:19:20.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ecd7df20719
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsresponse-protomessage
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:19:20.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a421f1641dcf
+  - type: specified_by
+    from: REQ-identity-fief-two-grants
+    to: SCEN-identity-fief-two-grants
+    created_at: 2026-12-24T19:06:51.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-930e2c17f5a3
+  - type: depends_on
+    from: REQ-identity-fief-two-grants
+    to: REQ-identity-authz-spicedb-schema
+    created_at: 2026-12-24T19:06:51.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4e738752b79
+  - type: specified_by
+    from: REQ-identity-fief-two-grants
+    to: SCEN-identity-thesis-grant-given
+    created_at: 2026-12-24T20:15:04.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27b86c9ce321
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-cash-test-history-settleunsuspended
     to: TEST-core-gateway-random-faults
@@ -1833,27 +1896,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a07a147c371
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-market-settle
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:36:55.993Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4456c1fdfd6c
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-settle
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:36:56.046Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d08b0e2d2cea
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-market-settle
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:36:56.084Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8a4cd0fe21f9
   - type: executable_for
     from: SYM-m1-cmd-core-fiefturnover-test-demovenue
     to: TEST-core-stored-turnover

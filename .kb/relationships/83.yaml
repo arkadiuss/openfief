@@ -1301,6 +1301,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-310efcaf6f94
+  - type: implements
+    from: SYM-m1-views-ui-fiefwords-killsof
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:46:24.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d1dcc9b38d6
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-killsof
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:46:24.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b761ef483fa0
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-killsof
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:46:24.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09465b26b814
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testsimulatedbrokerlostinacommit
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:56:02.277Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e7c77a6d332
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-events
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:05:57.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4818db76567a
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-events
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:05:57.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-922c05675890
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-events
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:05:57.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc4088ffaa86
   - type: executable_for
     from: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-oftwo
     to: TEST-core-kept-fill-answers
@@ -1329,13 +1378,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98413b02aade
-  - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-newweek
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:31:32.134Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-40ddb2b3bbd4
   - type: covered_by
     from: SYM-fiefvalue-fiefs-worth-book-value
     to: TEST-fiefs-value
@@ -1350,3 +1392,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b2e40695d0e
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-betweenreads
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T01:24:41.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d84f097ab13
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-wantunchecked
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-25T06:17:29.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50b6a3dea552

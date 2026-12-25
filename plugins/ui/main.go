@@ -145,6 +145,7 @@ func newHandler(log *slog.Logger) (http.Handler, error) {
 		ModelSettings:   modelsv1connect.NewModelSettingsServiceClient(authClient(openfief.TokenFile{}), coreURL),
 		Approvals:       identityv1connect.NewApprovalServiceClient(authClient(openfief.TokenFile{}), coreURL),
 		Theses:          thesisv1connect.NewThesisServiceClient(authClient(openfief.TokenFile{}), coreURL),
+		Fiefs:           viewsv1connect.NewFiefServiceClient(authClient(openfief.TokenFile{}), coreURL),
 		Read:            viewsv1connect.NewReadServiceClient(readClient(), coreURL),
 		Log:             log,
 		Settings:        valuationv1connect.NewSettingsServiceClient(authClient(openfief.TokenFile{}), coreURL),

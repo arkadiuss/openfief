@@ -330,7 +330,7 @@ func TestNoInlineScriptsOrStyles(t *testing.T) {
 		}
 	}
 	slices.Sort(names)
-	want := []string{"access", "account", "accounts", "approval", "approvals", "audit", "enroll", "error", "holdings", "inbox", "instrument", "login", "model", "models", "offline", "overview", "plugins", "settings", "setup", "shared", "sleeves", "theses", "thesis"}
+	want := []string{"access", "account", "accounts", "approval", "approvals", "audit", "enroll", "error", "fief", "fiefs", "holdings", "inbox", "instrument", "login", "model", "models", "offline", "opening", "overview", "plugins", "settings", "setup", "shared", "sleeves", "theses", "thesis"}
 	if diff := cmp.Diff(want, names); diff != "" {
 		t.Errorf("pages (-want +got):\n%s", diff)
 	}

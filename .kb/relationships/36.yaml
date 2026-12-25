@@ -1343,6 +1343,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f4f13f517cf6
+  - type: specified_by
+    from: REQ-core-agents-gate
+    to: SCEN-core-agents-may-run
+    created_at: 2026-12-24T16:53:26.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7386f83b656b
+  - type: depends_on
+    from: REQ-core-agents-gate
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:53:26.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00f61999695b
   - type: covered_by
     from: SYM-gateway-execution-app-answering-outsideof
     to: TEST-core-kept-fill-answers
@@ -1392,3 +1406,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9a00697c8fed
+  - type: implements
+    from: SYM-m1-fiefs-app-listing-listed
+    to: REQ-views-fief-damaged-hides-none
+    created_at: 2026-12-24T20:27:18.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8e01d16cb3a
+  - type: covered_by
+    from: SYM-m1-fiefs-app-listing-listed
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:27:18.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11d967e03971
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fieforderrow
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:43:05.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-466dee06a7fb
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fieforderrow
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:43:05.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc7e3e6f0f37
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fieforderrow
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:43:05.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8052d669e670
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:00:58.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a2be7a6486d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:00:58.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e764a0750caf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:00:58.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f676f3d23d6
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-heldgrants-relationships
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:42:03.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82feb5409cd5

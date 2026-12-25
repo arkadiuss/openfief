@@ -1182,3 +1182,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f918d85c30c5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getsuspension
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:06:38.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739233857a7e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getsuspension
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:06:38.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc2b85a17668
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getsuspension
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:06:38.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63eaed3b50b1
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-mayonfief
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:57:51.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e8c71b99519
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-mayonfief
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:57:51.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a31bcfc6d52f
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-mayonfief
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:13:45.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5e323fe7a2a
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-mayonfief
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:13:45.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d41a860ecf2
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-settle
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:41:31.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c64e525fe47e
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-settle
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-24T23:41:31.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07fbf26b390b
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-overstores
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:57:01.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-580134ebc6f5
+  - type: implements
+    from: SYM-m1-execution-brokertest-brokertest-broker-rules
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-24T17:11:11.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67ffc23fb025
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-brokertest-broker-rules
+    to: TEST-execution-brokertest
+    created_at: 2026-12-24T17:11:11.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e8b8b0ef1cd
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-test-testwhatthisuidoesntknowofafiefreadsasunknown
+    to: TEST-ui-fiefs
+    created_at: 2026-12-25T02:04:24.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acefa98830c3

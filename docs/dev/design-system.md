@@ -115,9 +115,12 @@ The pattern library, as drawn. M0 needs only the first group; the rest belong to
 - **Theses and opinions (D-225, D-229).** Settings' *Theses* tab, for the owner only: a card of draft theses, each a statement link, a horizon pill, its instruments as pills and its version; a draft's page with its fields (horizon, instruments, *Wrong if*, sources), an edit form and the version history folded one fold to a version. The Ask box's thesis answer is a bordered card under the answer with the same fields, a note that it is not investment advice and holds no lease size, and one primary button, *Save as draft thesis*, which becomes a line with a link once saved. The Models page gains an *Opinions in the Ask box* card with its state pill, the tier note and one button. No page offers to start an agent: the Theses page says only that it arrives with the control plane.
 - **Instrument.** The same frame for one instrument: price chart with its source, holdings and lots across accounts, transactions, price checks with their history, ticker and ISIN, OKI class.
 
+**Agent surfaces:**
+
+- **Fiefs.** A view of *Accounts*, behind a segmented *Accounts · Fiefs* switch, for the owner only. A card per fief: the canton (grey once it is over), its account as the title, a state pill and a mode pill, the start of the thesis in the agent's frame, a meter of the lease in use with its parts named under it (holdings, open orders, fees kept for selling, losses not won back), then lease, used, left, value, fall from the peak, account and agent. A fief's page has a gold banner saying why it is suspended, then a card each for what waits for the owner, budget, terms, thesis, orders and history. The rules as chips, and the owner's actions beside the title, come later.
+
 **Later, agent surfaces (not built):**
 
-- **Fief card.** The canton, the agent's name and thesis, an *Active* or *Revoked* pill, a meter of the lease in use split into holdings and open orders, and the lease's rules as chips.
 - **Approval request of an order.** On the owner's phone: the seal, the proposed order, the agent's "wrong if" condition, and the gateway's checks (within lease, rules pass, separate account). The page every kind of request shares is built ([Built-in UI](../concepts/ui.md#approvals)): the seal beside *Your decision*, with *Approve with your passkey* and *Deny*, plain labels in place of the design's *Seal it* and *Reject*. Values that come from the request stand in a frame (`--sunken`, `--border-strong`), and signs for characters that don't show in the warning colors, so neither passes for OpenFief's own words. An order's own words come with the gateway.
 - **Kill switch.** A sable panel titled *Raise the drawbridge*, saying what revoking does, with a `--danger` button that names the agent. Hold-to-confirm for two seconds **(P)**.
 
@@ -177,5 +180,5 @@ flowchart LR
 ## Not built yet
 
 - Direct labels on the UI's charts. Chart.js draws none without a plugin, so the value-over-time chart names its two lines in a legend, and the allocation's bars are labelled on their axis.
-- The agent surfaces above wait for their milestones.
+- The agent surfaces listed above as later wait for their milestones.
 - Kasztan's final illustration.

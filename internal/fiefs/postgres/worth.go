@@ -45,9 +45,9 @@ func queueBook(b *pgx.Batch, c *app.Change) error {
 	return nil
 }
 
-// readHistory reads all that a fief's peak follows from in one statement, so it is all of
+// readValueHistory reads all that a fief's peak follows from in one statement, so it is all of
 // one moment.
-const readHistory = `
+const readValueHistory = `
 	SELECT f.currency, o.amount::text, o.at,
 		GREATEST(o.at, (SELECT max(d.decided_at) FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.event = 'reapprove')),
 		(SELECT COALESCE(json_agg(json_build_object('at', b.at, 'fill', COALESCE(b.execution_id, ''), 'cash', b.cash::text,
@@ -83,9 +83,9 @@ type dayRow struct {
 	Value string `json:"value"`
 }
 
-// History reads the fief's, or fails with app.ErrUnknownFief when there is none and with
+// ValueHistory reads the fief's, or fails with app.ErrUnknownFief when there is none and with
 // app.ErrCorrupt when its rows make none.
-func (s *Store) History(ctx context.Context, id fiefs.ID) (app.History, error) {
+func (s *Store) ValueHistory(ctx context.Context, id fiefs.ID) (app.ValueHistory, error) {
 	var (
 		currency            string
 		opened              *string
@@ -94,19 +94,19 @@ func (s *Store) History(ctx context.Context, id fiefs.ID) (app.History, error) {
 		flows               []flowRow
 		days                []dayRow
 	)
-	err := s.db.QueryRow(ctx, readHistory, string(id)).Scan(&currency, &opened, &openedAt, &activeFor, &books, &flows, &days)
+	err := s.db.QueryRow(ctx, readValueHistory, string(id)).Scan(&currency, &opened, &openedAt, &activeFor, &books, &flows, &days)
 	if errors.Is(err, pgx.ErrNoRows) {
-		return app.History{}, app.ErrUnknownFief
+		return app.ValueHistory{}, app.ErrUnknownFief
 	}
 	if err != nil {
-		return app.History{}, fmt.Errorf("reading the fief's history: %w", asCorrupt(err))
+		return app.ValueHistory{}, fmt.Errorf("reading the fief's history: %w", asCorrupt(err))
 	}
 	if opened == nil {
-		return app.History{}, nil
+		return app.ValueHistory{}, nil
 	}
 	d := &decoder{}
 	d.currency = decode(d, currency, kernel.ParseCurrency)
-	out := app.History{Opened: d.money(*opened), OpenedAt: openedAt.UTC(), ActiveSince: activeFor.UTC()}
+	out := app.ValueHistory{Opened: d.money(*opened), OpenedAt: openedAt.UTC(), ActiveSince: activeFor.UTC()}
 	for i := range books {
 		out.Books = append(out.Books, books[i].book(d))
 	}
@@ -117,7 +117,7 @@ func (s *Store) History(ctx context.Context, id fiefs.ID) (app.History, error) {
 		out.Days = append(out.Days, app.DayValue{Day: decode(d, r.Day, kernel.ParseDate), Value: d.money(r.Value)})
 	}
 	if d.err != nil {
-		return app.History{}, fmt.Errorf("%w: %w", app.ErrCorrupt, d.err)
+		return app.ValueHistory{}, fmt.Errorf("%w: %w", app.ErrCorrupt, d.err)
 	}
 	return out, nil
 }

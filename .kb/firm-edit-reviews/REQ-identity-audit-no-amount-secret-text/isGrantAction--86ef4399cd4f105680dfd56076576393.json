@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-audit-no-amount-secret-text",
+  "sourceFile": "internal/identity/audit.go",
+  "symbol": "isGrantAction",
+  "verdict": "keeps",
+  "note": "It decides only which strict shape an entry must have. Thesis grants get the grants' shape, which holds IDs alone. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:39c118a32c41e7232a23f8070b847ccf1c5cdfa4dbaa78796663a1efa79c133e",
+  "codeHash": "sha256:ad0abc7fcdb1d0ae9d2c0c1a981ad61b68d1e5c0512b7fb6c6a8b78504f2a702",
+  "startLine": 247,
+  "endLine": 249,
+  "recordedAt": "2026-12-24T22:18:24.153Z"
+}

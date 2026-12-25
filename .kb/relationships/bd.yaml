@@ -1406,6 +1406,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c6806e84a27
+  - type: executable_for
+    from: SYM-m1-views-ui-fiefs-fakes-test-fakefiefs-listfieforders
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:39:54.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd260c0fa9d0
+  - type: implements
+    from: SYM-m1-views-ui-fiefwords-basiswords
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:47:02.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c77c4075968
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-basiswords
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:47:02.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d24030867c5b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-basiswords
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:47:02.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c701f74bca68
   - type: covered_by
     from: SYM-gateway-execution-account-shareof
     to: TEST-execution-compare-account

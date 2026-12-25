@@ -1546,6 +1546,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eee5fa62a80b
+  - type: executable_for
+    from: SYM-m1-views-fief-test-testfiefhistorycursors
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:36:24.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a304002442cd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-type
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:48:05.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faac6c5bf862
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-type
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:48:05.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-659ab12329c2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-type
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:48:05.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b418033c7b44
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-string
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:48:46.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-535a8565f247
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:48:46.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c3b77b7d32b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:48:46.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-226395d939aa
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-getwhat
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:16:55.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bd9ef978ae6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-getwhat
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:16:55.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67790c54e9b8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-getwhat
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:16:55.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a056b0521bc
   - type: covered_by
     from: SYM-gateway-execution-app-answering-budgetledger-bookanswered
     to: TEST-core-kept-fill-answers

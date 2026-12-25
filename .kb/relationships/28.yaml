@@ -1616,6 +1616,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3cca16df651d
+  - type: implements
+    from: SYM-m1-views-ui-fiefwords-orderword
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:46:40.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f11c7674d60
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-orderword
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:46:40.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a5f52569b5b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-orderword
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:46:40.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-982891ee0b7e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getcostpercentoflease
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:57:29.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaf2c1fe995f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getcostpercentoflease
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:57:29.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-161218704539
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-getcostpercentoflease
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:57:30.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34f183b14438
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsrequest-protoreflect
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T21:18:28.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba521d0e467a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsrequest-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:18:28.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7373dea05ff2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-hasfiefsrequest-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:18:28.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1054c402256
   - type: executable_for
     from: SYM-gateway-execution-account-test-testordervalue
     to: TEST-execution-compare-account
