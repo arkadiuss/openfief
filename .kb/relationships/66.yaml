@@ -1365,6 +1365,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c1dc437af3f3
   - type: implements
+    from: SYM-orch-internal-orchestration-schedule-beginof
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T19:06:33.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-403990060d72
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-beginof
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T19:06:33.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-013a8fbc1faf
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-halt
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:14:04.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef688888cbf4
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-halt
+    to: TEST-core-wakes
+    created_at: 2026-12-24T19:14:04.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0134046f7947
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-halt
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:14:04.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46c59c6a5d7f
+  - type: implements
     from: SYM-m1-execution-app-simbroker-broker-broker-open
     to: REQ-execution-simulated-broker-stored
     created_at: 2026-12-24T17:04:26.498Z
@@ -1392,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0778d3e0ad54
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-open
+    to: REQ-execution-simulated-broker-cash
+    created_at: 2026-12-25T01:12:11.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df8e7e57fd8a

@@ -10,13 +10,16 @@
 # published with duplicates, isn't counted in the first page's limit.
 #
 # Cache: the report is fully determined by the knowledge base and the kibi that reads it, so outside CI it is kept
-# under site/.gen/cache/kibi-coverage, named by a key that hashes the working-tree contents of every .kb file Git
-# tracks or would track (kibi reads the working tree, not the index), the installed kibi-cli and kibi-core
-# versions, both local kibi patches and this script. A run whose key matches a kept report copies it without
-# calling kibi. Under CI (CI or GITHUB_ACTIONS is true), with KIBI_COVERAGE_CACHE=off, or with ingested proof runs
-# in .kb/proof/runs (they count only for the workspace snapshot they were made from), the cache is neither read nor
-# written: the published site always comes from a fresh report. A report kibi answered from a store that wasn't
-# fresh (meta.syncState) is written but not kept.
+# under site/.gen/cache/kibi-coverage, named <tool key>-<kb key>: the tool key hashes the installed kibi-cli and
+# kibi-core versions, both local kibi patches and this script, the kb key the working-tree contents of every .kb file
+# Git tracks or would track (kibi reads the working tree, not the index). A run whose keys both match a kept report
+# copies it without calling kibi. With KIBI_COVERAGE_CACHE=latest, which the pre-commit hook sets
+# (scripts/check-commit.sh), the newest kept report with this tool key will do, whatever .kb holds: only the counts on
+# the generated status page come from it, and CI always builds that page from a fresh report. Under CI (CI or
+# GITHUB_ACTIONS is true), with KIBI_COVERAGE_CACHE=off, or with ingested proof runs in .kb/proof/runs (they count
+# only for the workspace snapshot they were made from), the cache is neither read nor written: the published site
+# always comes from a fresh report. A report kibi answered from a store that wasn't fresh (meta.syncState) is written
+# but not kept; with latest it is kept as <tool key>-latest, which only latest reads.
 #
 # Usage: kibi-coverage.sh <kibi> <out.json>   (run from the repository root)
 set -euo pipefail
@@ -56,34 +59,50 @@ version() {
   fi
 }
 
-# cache_key hashes everything the report depends on: one line per input, then sha256 of the lot.
-cache_key() {
+# tool_key hashes what answers the report: the installed kibi, its local patches and this script.
+tool_key() {
   {
     echo "kibi-cli $(version kibi-cli)"
     echo "kibi-core $(version kibi-core)"
-    # Tracked and untracked-but-not-ignored .kb files: kibi reads both.
-    {
-      git ls-files -z --cached --others --exclude-standard -- .kb
-      printf '%s\0' patches/kibi-*.patch
-    } | sort -zu >"$work/inputs"
+    for f in patches/kibi-*.patch; do
+      if [ -f "$f" ]; then sha256sum "$f"; else echo "missing $f"; fi
+    done
+    sha256sum <"$here/kibi-coverage.sh" | sed 's|-$|scripts/kibi-coverage.sh|'
+  } | sha256sum | cut -c1-16
+}
+
+# kb_key hashes what the report is about: one line per .kb file, then sha256 of the lot.
+kb_key() {
+  {
+    # Tracked and untracked-but-not-ignored files: kibi reads both.
+    git ls-files -z --cached --others --exclude-standard -- .kb | sort -zu >"$work/inputs"
     : >"$work/present"
     while IFS= read -r -d '' f; do
       if [ -f "$f" ]; then printf '%s\0' "$f" >>"$work/present"; else echo "missing $f"; fi
     done <"$work/inputs"
     xargs -0 -r sha256sum <"$work/present"
-    sha256sum <"$here/kibi-coverage.sh" | sed 's|-$|scripts/kibi-coverage.sh|'
   } | sha256sum | cut -d' ' -f1
 }
 
 off="$(cache_off)"
 key=""
 if [ -z "$off" ]; then
-  key="$(cache_key)"
+  tool="$(tool_key)"
+  key="$tool-$(kb_key)"
   if [ -f "$cache_dir/$key.json" ]; then
     cp "$cache_dir/$key.json" "$out"
     touch "$cache_dir/$key.json"
     echo "kibi coverage: reused cached report for $key" >&2
     exit 0
+  fi
+  if [ "${KIBI_COVERAGE_CACHE:-}" = latest ]; then
+    # Names are hashes, so ls is safe; no match prints nothing.
+    last="$(ls -t "$cache_dir/$tool"-*.json 2>/dev/null | head -n 1 || true)"
+    if [ -n "$last" ]; then
+      cp "$last" "$out"
+      echo "kibi coverage: reused the last report, $(basename "$last" .json), though .kb has changed since; CI asks for a fresh one" >&2
+      exit 0
+    fi
   fi
   echo "kibi coverage: no cached report for $key, asking kibi" >&2
 else
@@ -142,14 +161,21 @@ read -r count fresh <"$work/joined.txt"
 mv "$work/joined.json" "$out"
 echo "kibi coverage: $count requirements in $n pages of up to $page" >&2
 
+# keep_report stores the report as <name>.json in the cache and keeps only the newest few.
+keep_report() {
+  mkdir -p "$cache_dir"
+  cp "$out" "$cache_dir/.$1.json.tmp"
+  mv "$cache_dir/.$1.json.tmp" "$cache_dir/$1.json"
+  ls -t "$cache_dir"/*.json | tail -n +$((keep + 1)) | xargs -r rm -f
+}
+
 if [ -n "$key" ]; then
   if [ "$fresh" = yes ]; then
-    mkdir -p "$cache_dir"
-    cp "$out" "$cache_dir/.$key.json.tmp"
-    mv "$cache_dir/.$key.json.tmp" "$cache_dir/$key.json"
-    # Keep only the newest few reports.
-    ls -t "$cache_dir"/*.json | tail -n +$((keep + 1)) | xargs -r rm -f
+    keep_report "$key"
     echo "kibi coverage: regenerated and cached the report for $key" >&2
+  elif [ "${KIBI_COVERAGE_CACHE:-}" = latest ]; then
+    keep_report "$tool-latest"
+    echo "kibi coverage: regenerated the report; kept only for the next commits, kibi's store wasn't fresh (kibi sync)" >&2
   else
     echo "kibi coverage: regenerated the report; not cached, kibi's store wasn't fresh (kibi sync)" >&2
   fi

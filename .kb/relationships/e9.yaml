@@ -1189,6 +1189,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0909ae76111a
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-told
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:35.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e318d786e4b8
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-brokerdifferences
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:27.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e958648e4623
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-try
     to: TEST-core-fief-approvals
@@ -1203,6 +1217,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c90c34acb9d7
+  - type: executable_for
+    from: SYM-m1-ingest-app-scheduler-test-testschedulertakesadeliverywithaproblemasdone
+    to: TEST-ingest-delivery-with-problem-is-done
+    created_at: 2026-12-25T04:29:53.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c9a27389b79
   - type: covered_by
     from: SYM-m1-execution-postgres-attempts-record
     to: TEST-core-fief-rate-flood
@@ -1217,3 +1238,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ab6802c2f41
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-terms
+    to: REQ-execution-simulated-broker-cash
+    created_at: 2026-12-25T01:14:53.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b0bcbce1ac2
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-terms
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:14:53.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5902230a7d13

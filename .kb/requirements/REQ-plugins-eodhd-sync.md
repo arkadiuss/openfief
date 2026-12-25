@@ -1,5 +1,5 @@
 ---
-title: The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must report an unlisted, ambiguous or unknown series as an ingest problem and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
+title: The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must count an unlisted, ambiguous or unknown series among the delivery's missing prices and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
 status: open
 text_ref: docs/DESIGN.md#D-51
 tags:
@@ -8,29 +8,29 @@ tags:
   - confidence-band:high
   - provenance:docs-design-md-d-51
   - lane:strict
-semantic_text: The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must report an unlisted, ambiguous or unknown series as an ingest problem and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
+semantic_text: The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must count an unlisted, ambiguous or unknown series among the delivery's missing prices and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
 logic_claims:
-  - CLAIM-A90B0A001F621EC3
+  - CLAIM-263A2DC251BBDE01
 semantic_clauses:
-  - The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must report an unlisted, ambiguous or unknown series as an ingest problem and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
+  - The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must count an unlisted, ambiguous or unknown series among the delivery's missing prices and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: ccf82268d043ad0ed9c7bac8aa2af8fe6a567ead0be7e61f943e40328c0a93f0
+semantic_source_hash: 0b0aead4d436941ee4e931f5e0e7bb31fe21f914d59b9d0d3400f7fa584479ac
 semantic_inventory:
-  - claim_key: CLAIM-A90B0A001F621EC3
-    claim_text: The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must report an unlisted, ambiguous or unknown series as an ingest problem and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile
+  - claim_key: CLAIM-263A2DC251BBDE01
+    claim_text: The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must count an unlisted, ambiguous or unknown series among the delivery's missing prices and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile
     role: normative
     status: modeled
     span:
       start: 0
-      end: 456
+      end: 470
 origin:
   kind: agent
   recorded_at: '2026-10-28T21:37:44.418Z'
 id: REQ-plugins-eodhd-sync
 type: req
 ---
-The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must report an unlisted, ambiguous or unknown series as an ingest problem and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
+The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must count an unlisted, ambiguous or unknown series among the delivery's missing prices and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
 
 ## Context
 

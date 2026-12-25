@@ -1364,6 +1364,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40bc9595a035
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-notices-wantopen
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:41:06.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70fa47ce9cfb
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-prices-test-testownerlearnsofanagentthatkeepsfailing
+    to: TEST-core-wakes-prices
+    created_at: 2026-12-24T21:20:57.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1737a96c411e
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-notroubles-setaside
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T22:34:39.151Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e644ba959b5
   - type: covered_by
     from: SYM-approval-fiefs-app-asked-newfief
     to: TEST-core-fief-approvals

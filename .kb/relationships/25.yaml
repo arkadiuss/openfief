@@ -1539,6 +1539,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dabc86b87916
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-latecomparison
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:33:55.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f663b6c33b0a
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-latecomparison
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:33:55.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7abd3de60a0
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-latecomparison
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:33:55.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-915313817a03
   - type: verified_by
     from: SCEN-fiefs-asked-change-exact
     to: TEST-core-fief-approvals
@@ -1602,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ff764fd47d2
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-state-refusal
+    to: REQ-execution-simulated-broker-cash
+    created_at: 2026-12-25T01:12:46.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66d02af85dfc

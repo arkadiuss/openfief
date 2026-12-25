@@ -1406,3 +1406,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9e9a8460c57
+  - type: specified_by
+    from: REQ-decision-d250-4-rate-limit-counts-every-intent-taken
+    to: SCEN-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T09:08:18.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70e415460f99
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-proto-message
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:34:36.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d0c5054b5e7
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-proto-message
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:34:36.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa081c8ab679

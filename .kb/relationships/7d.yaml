@@ -1742,6 +1742,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3969ba3c6f3d
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-followed
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:51:49.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75b8064c4774
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-followed
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:51:49.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ef5ea4e8b94
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-decide-test-testdecide
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T16:10:45.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce9ab7c84954
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-cash-test-history-startcash
     to: TEST-core-gateway-random-faults
@@ -1749,6 +1770,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4d597de445a
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-lastcompared
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:39:08.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea3c95859792
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-lastcompared
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:39:08.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9935285753e7
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testeachcausehasitsownwords
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:43:24.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-670bb1b6fa03
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-askmodechange
     to: TEST-core-fief-approvals
@@ -1763,3 +1805,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8635b5e92d32
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-syncer-test-schemalog-diffschema
+    to: TEST-identity-schema-restored
+    created_at: 2026-12-25T04:23:24.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40e57a103f30

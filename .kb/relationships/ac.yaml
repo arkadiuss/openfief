@@ -1392,6 +1392,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e77e082d227
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testrunendswithitscontext
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:12:40.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-319b39b19809
   - type: implements
     from: SYM-m1-execution-simbroker-postgres-migrate-migratetx
     to: REQ-execution-simulated-broker-demo-only
@@ -1420,6 +1427,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-950b9f9d7825
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-keptfill
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:33:39.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d9952f60bd0
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-keptfill
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:33:40.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-787fd8a0b3ea
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-keptfill
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:33:40.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83088f3701e6
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-mapping-test-wholenewfief
     to: TEST-core-fief-approvals-mapping
@@ -1449,6 +1477,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e0af4d2c894a
   - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-afterrevocation
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T02:55:44.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70a38e25d781
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-afterrevocation
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-25T02:55:44.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b30bb3785b87
+  - type: covered_by
     from: SYM-fiefvalue-fiefs-app-worth-worth-beforeflow
     to: TEST-core-fief-value
     created_at: 2026-12-25T01:50:05.744Z
@@ -1462,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5008fb384a1
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-migrate-migratetx
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:14:33.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d75106bcbb2

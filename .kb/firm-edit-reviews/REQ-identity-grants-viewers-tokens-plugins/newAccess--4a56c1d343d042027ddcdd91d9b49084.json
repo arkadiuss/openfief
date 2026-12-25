@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newAccess",
   "verdict": "keeps",
-  "note": "Sets the SpiceDB diagnosis and starts the demo's followDemo reconcile; the grants wiring for viewers, script tokens and view plugins is unchanged. Reviewed and approved by the author in chat with the orchestrator, 2026-11-22.",
+  "note": "Viewers, tokens and plugins are granted as before. New is a sweep of grants whose holder or target is gone, after a change that failed. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:cbda041fb51659d6b5a2bb47dff4ecb002c64ddb621c201d078908a28db4aeb9",
-  "startLine": 316,
-  "endLine": 356,
-  "recordedAt": "2026-11-22T15:13:36.227Z"
+  "codeHash": "sha256:4d16f79763fdfbe225614e79708be49f94cb608c526fa19fda8871029f82426d",
+  "startLine": 323,
+  "endLine": 367,
+  "recordedAt": "2026-12-25T04:44:34.818Z"
 }

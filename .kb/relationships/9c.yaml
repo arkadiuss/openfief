@@ -1441,6 +1441,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f8ecb8d15a4
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-kills
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T15:52:55.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a81943411e54
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-kills
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:52:55.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e13318bbef8f
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-unstoppedagent
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:30:42.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1afe4716ae3b
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unstoppedagent
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:30:42.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a67bf6c2da3
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-setaside
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:33:09.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bec45d153f2a
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-setaside
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:33:09.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b40da06fe081
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-forget-wakes-forget
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:11:12.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d2ba4a98c8a
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-forget-wakes-forget
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:11:13.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a9a5aa15a97
   - type: covered_by
     from: SYM-gateway-execution-account-leeway-covers
     to: TEST-execution-compare-account

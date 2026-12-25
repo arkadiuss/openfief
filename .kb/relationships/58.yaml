@@ -1588,6 +1588,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48b327e602da
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saykept
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:35:52.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb252a1779da
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saykept
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:35:52.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7182caf525c6
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saykept
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:35:52.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6621b8c17bed
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-therest-subject
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:17:08.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-327e000276e8
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-therest-subject
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:17:08.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1f9dfb65716
   - type: specified_by
     from: REQ-decision-d281-6-direct-trade-leaving-all-whole-suspends-none
     to: SCEN-execution-direct-trades
@@ -1616,6 +1651,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9bc6e6f2236
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-countedschemas-writeschema
+    to: TEST-identity-schema-restored
+    created_at: 2026-12-25T02:57:06.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f303ed3d7f5
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant-appendaudit
+    to: TEST-identity-sweep-without-schema
+    created_at: 2026-12-25T05:13:53.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcdd9f64f430
   - type: verified_by
     from: SCEN-fiefs-value
     to: TEST-fiefs-value

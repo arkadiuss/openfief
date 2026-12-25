@@ -1512,6 +1512,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c98a446a1b37
   - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-limits
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:12:23.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25bc2f28aed1
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-want
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:16:46.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a05e6c7eae3
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-kill-test-wakesfixture-running
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:19:51.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eccca3773322
+  - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-tens
     to: TEST-execution-simulated-broker-contract
     created_at: 2026-12-24T17:02:14.475Z
@@ -1560,6 +1581,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05b59832e121
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unbookedreports
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:43:51.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca7764fcfd85
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-latecomparisons
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:19.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-188ebf567cd0
   - type: implements
     from: SYM-gateway-execution-app-answering-budgetledger-notthefiefs
     to: REQ-decision-d294-1-not-this-fiefs-ends-the-keeping

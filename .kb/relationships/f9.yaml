@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-afa41abd621c
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-noticesof
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:28.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2ec787565e

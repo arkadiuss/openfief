@@ -1364,3 +1364,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-485def48449a
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-repairtimer-takes
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T05:11:11.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdf3e665af24
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-repairtimer-takes
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T05:11:11.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26160d04d99f
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-clock
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:00:20.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d4d6f6ff8f5
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-clock
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:00:20.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a67f727cb47a
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-clock
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:00:20.514Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-717beddf3231

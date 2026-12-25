@@ -1924,3 +1924,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af2332dd1ffe
+  - type: executable_for
+    from: SYM-mp-test-ui-testinboxmissingprices
+    to: TEST-ui-plugins
+    created_at: 2026-12-25T06:18:15.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3481e4f613d6
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-testresetemptiestheagentstrading
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T01:03:43.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e379e77950b8

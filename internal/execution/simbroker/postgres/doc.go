@@ -5,5 +5,6 @@
 // It works only in a database that carries the demo's marker (D-68). Every
 // transaction, the migrations' included, looks for the marker first and keeps it
 // from being removed until it ends, so the simulated broker never writes to an
-// owner's own database.
+// owner's own database. An account's transactions also need the marker to name the
+// seed that the broker's prices are made with.
 package postgres

@@ -1399,6 +1399,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8b4c350cf12
+  - type: verified_by
+    from: SCEN-orchestration-owner-settings
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:44:54.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbed05737f9b
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick-kind
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:01:17.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd86a3797301
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick-kind
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:01:17.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4f75fe54cb8
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tick-kind
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:01:17.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6412c6d2ed1
+  - type: verified_by
+    from: SCEN-orchestration-owner-settings
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:01:42.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aea500e48eee
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-forget-store-forgetwakes
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:12:25.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8593804dbc47
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-forget-store-forgetwakes
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:12:25.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f61253bbc28
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeattention-unwoken-test-testowneristoldonceofanagentthatcannotstart
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T07:31:42.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44c7ed209a04
   - type: implements
     from: SYM-m1-execution-simbroker-postgres-store-store-orders
     to: REQ-execution-simulated-broker-stored
@@ -1448,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09fe4f2dfc5c
+  - type: executable_for
+    from: SYM-mp-test-ingest-rpc-notokens
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:14:18.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19866e9be805
+  - type: verified_by
+    from: SCEN-demo-reset-empties-agent-trading
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T00:58:11.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e783279de4d

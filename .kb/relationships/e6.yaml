@@ -1679,3 +1679,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdb2ac4769a3
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-reset
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:34:07.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebcb4cdb9919
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-reset
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:34:07.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3fb091c2964
+  - type: implements
+    from: SYM-orch-internal-orchestration-event-eventkind
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:48:44.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b27d27c0e38a
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-event-eventkind
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:48:44.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df4eb452bfe3
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-calls-wakes-maycall
+    to: REQ-orchestration-stopping
+    created_at: 2026-12-24T21:18:16.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e6e3be96156
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-calls-wakes-maycall
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:18:16.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-904267c099d1
+  - type: verified_by
+    from: SCEN-attention-agent-not-woken
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:16:05.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6a14f78e7ac
+  - type: verified_by
+    from: SCEN-attention-flood-keeps-items
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:18:38.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55d33c221193

@@ -1350,6 +1350,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5cd39f31338
+  - type: implements
+    from: SYM-tradeatt-internal-attention-trading-tradingkinds
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:36:30.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16cdd434c531
+  - type: implements
+    from: SYM-tradeatt-internal-attention-trading-tradingkinds
+    to: REQ-attention-agent-trading-owner-only
+    created_at: 2026-12-24T19:36:30.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-487978362177
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-trading-tradingkinds
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-24T19:36:30.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c951dfb46a96
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-outsidefills
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:38:28.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f35a9863ecce
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-outsidefills
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:38:28.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d68113ba350b
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-testonlywhatcanbedoneisasked
     to: TEST-core-fief-approvals
@@ -1392,3 +1427,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7f9710df6179
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-unstopped
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:33:00.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a786a9b467e
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-unstopped
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:33:00.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-425e74ba136a

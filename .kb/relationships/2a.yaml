@@ -1525,6 +1525,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-472089f184d8
+  - type: specified_by
+    from: REQ-orchestration-asleep
+    to: SCEN-orchestration-asleep
+    created_at: 2026-12-24T15:45:06.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a94c6ad2672
+  - type: implements
+    from: SYM-orch-internal-orchestration-event-eventkind-known
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:48:28.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf716417337
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-event-eventkind-known
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:48:28.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ca9ba2c15ab
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-forget-test-testoldeventsandwakesareforgotten
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:15:00.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec8c5c8a947a
+  - type: specified_by
+    from: REQ-orchestration-asleep
+    to: SCEN-orchestration-blame
+    created_at: 2026-12-25T01:27:23.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4a1348f6e5a
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testwakenobodyheardistriedagain
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:37.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fbe0d4d4b06
   - type: covered_by
     from: SYM-gateway-execution-postgres-outside-wholenumber
     to: TEST-core-gateway-direct-trades
@@ -1581,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c07e065886bc
+  - type: constrains
+    from: REQ-ingest-missing-prices
+    to: FACT-SUBJECT-INGEST-MISSING-PRICES
+    created_at: 2026-12-25T06:06:36.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-780b29b53b6b
+  - type: specified_by
+    from: REQ-ingest-missing-prices
+    to: SCEN-ingest-missing-prices
+    created_at: 2026-12-25T06:06:36.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2240e3599752

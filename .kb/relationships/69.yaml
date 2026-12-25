@@ -1217,6 +1217,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8dfc5c77c05
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-idsof
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:56:15.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61f588bb991c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-idsof
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:56:15.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b560748e6d0c
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-rig-place
     to: TEST-execution-simulated-broker-contract
@@ -1315,6 +1329,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-59a2cac044ee
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unaccountedorders
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:32:21.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc1c54b70464
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unaccountedorders
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:32:21.559Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95dd79ec856f
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-unbookedreport
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:33:47.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35ea4a4ad6bf
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unbookedreport
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:33:47.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f884b06278f1
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unbookedreport
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:33:48.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-794c4fb1437e
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-fiefmodes-changemode
     to: TEST-core-fief-approvals
@@ -1329,3 +1378,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c24540d0b49
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-unbookedreport-of
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:20:02.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e76fa20c5e3
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-unbookedreport-of
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:20:02.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f0f446e1df4

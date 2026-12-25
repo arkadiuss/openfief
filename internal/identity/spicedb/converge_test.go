@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"slices"
+	"strconv"
 	"testing"
+	"time"
 
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
 	"google.golang.org/grpc"
@@ -221,4 +223,146 @@ func deleted(f *fake, id string) bool {
 			return u.GetOperation() == v1.RelationshipUpdate_OPERATION_DELETE && u.GetRelationship().GetSubject().GetObject().GetObjectId() == id
 		})
 	})
+}
+
+// in reads that an account is in sleeve, "" for none.
+func in(sleeve string) func(context.Context) (string, error) {
+	return func(context.Context) (string, error) { return sleeve, nil }
+}
+
+// move is a placement or a removal of an account as the Syncer is told of it.
+type move func(*spicedb.Syncer, context.Context, string, func(context.Context) (string, error)) error
+
+// crossMoves has two processes write to f the moves outer and inner of one account, the
+// second between what the first reads and its first write, each with what it reads.
+func crossMoves(t *testing.T, f *fake, outer, inner move, outerSleeve, innerSleeve func(context.Context) (string, error)) {
+	t.Helper()
+	c := &crossing{fake: f}
+	c.before = func() {
+		if err := inner(spicedb.NewSyncer(f), t.Context(), "brokerage", innerSleeve); err != nil {
+			t.Errorf("the other process's change: %v", err)
+		}
+	}
+	if err := outer(spicedb.NewSyncer(c), t.Context(), "brokerage", outerSleeve); err != nil {
+		t.Fatalf("the change: %v", err)
+	}
+	if c.before != nil {
+		t.Fatal("the writes didn't cross")
+	}
+}
+
+// moved reads older once, as before a later change was stored, and newer after.
+func moved(older, newer string) func(context.Context) (string, error) {
+	reads := 0
+	return func(context.Context) (string, error) {
+		reads++
+		if reads == 1 {
+			return older, nil
+		}
+		return newer, nil
+	}
+}
+
+// TestTwoMovesThatCross checks that of two moves of one account in two processes whose
+// writes cross, the later one stays, whichever write lands last, and that the same holds
+// for a placement and a removal: SpiceDB holds the sleeve the portfolio says, or none.
+func TestTwoMovesThatCross(t *testing.T) {
+	t.Parallel()
+	place, remove := move((*spicedb.Syncer).AccountPlaced), move((*spicedb.Syncer).AccountUnplaced)
+	for name, tt := range map[string]struct {
+		first, second move
+		older, newer  string
+	}{
+		"moved twice":             {place, place, "core", "play"},
+		"placed and then removed": {place, remove, "core", ""},
+		"removed and then placed": {remove, place, "", "play"},
+	} {
+		t.Run(name+", the first write last", func(t *testing.T) {
+			t.Parallel()
+			f := &fake{tuples: []spicedb.Tuple{sleeveOf("bonds")}}
+			crossMoves(t, f, tt.first, tt.second, moved(tt.older, tt.newer), in(tt.newer))
+			wantSleeve(t, f, tt.newer)
+		})
+		t.Run(name+", the second write last", func(t *testing.T) {
+			t.Parallel()
+			f := &fake{tuples: []spicedb.Tuple{sleeveOf("bonds")}}
+			crossMoves(t, f, tt.second, tt.first, in(tt.newer), moved(tt.older, tt.newer))
+			wantSleeve(t, f, tt.newer)
+		})
+	}
+}
+
+// sleeveOf is the relationship of the account brokerage to sleeve.
+func sleeveOf(sleeve string) spicedb.Tuple {
+	return spicedb.Tuple{Resource: "account:brokerage", Relation: "sleeve", Subject: "sleeve:" + sleeve}
+}
+
+// wantSleeve checks that f holds brokerage in sleeve and in no other, or in none for "".
+func wantSleeve(t *testing.T, f *fake, sleeve string) {
+	t.Helper()
+	for _, s := range []string{"bonds", "core", "play"} {
+		if got := f.has(sleeveOf(s)); got != (s == sleeve) {
+			t.Errorf("SpiceDB holds the account in %s = %v, want it in %q only", s, got, sleeve)
+		}
+	}
+}
+
+// TestATableThatNeverStopsChanging checks that a reconcile whose every write is older
+// than the table by the time it lands says so, and doesn't report success.
+func TestATableThatNeverStopsChanging(t *testing.T) {
+	t.Parallel()
+	loads := 0
+	load := func(context.Context) (spicedb.Desired, error) {
+		loads++
+		return spicedb.Desired{Accounts: []string{"account-" + strconv.Itoa(loads)}}, nil
+	}
+	if err := spicedb.NewSyncer(&fake{}).Reconcile(t.Context(), load); !errors.Is(err, spicedb.ErrUnsettled) {
+		t.Errorf("Reconcile = %v, want ErrUnsettled", err)
+	}
+}
+
+// TestAWriteWaitsNoLongerThanItsCaller checks that a revocation, and any other write, whose
+// caller has a deadline ends with it while a reconcile holds the Syncer's turn, as one that
+// reads a locked table does, and that writes go on once that reconcile has ended.
+func TestAWriteWaitsNoLongerThanItsCaller(t *testing.T) {
+	t.Parallel()
+	s := spicedb.NewSyncer(&fake{})
+	reading, hung := make(chan struct{}), make(chan error)
+	ctx, end := context.WithCancel(t.Context())
+	defer end()
+	go func() {
+		hung <- s.Reconcile(ctx, func(ctx context.Context) (spicedb.Desired, error) {
+			close(reading)
+			<-ctx.Done()
+			return spicedb.Desired{}, ctx.Err()
+		})
+	}()
+	<-reading
+	grants := []identity.Grant{{Holder: identity.GrantHolder{Kind: identity.GrantHolderScriptToken, ID: "00000000000000aa"}, Target: identity.Household()}}
+	for name, write := range map[string]func(context.Context) error{
+		"a revocation": func(ctx context.Context) error { return s.UnprojectGrants(ctx, grants) },
+		"a grant":      func(ctx context.Context) error { return s.ProjectGrants(ctx, grants) },
+		"a placement":  func(ctx context.Context) error { return s.AccountPlaced(ctx, "bonds", in("core")) },
+		"a reconcile":  func(ctx context.Context) error { return s.Reconcile(ctx, fixed(spicedb.Desired{})) },
+	} {
+		short, cancel := context.WithTimeout(t.Context(), 10*time.Millisecond)
+		done := make(chan error, 1)
+		go func() { done <- write(short) }()
+		select {
+		case err := <-done:
+			if !errors.Is(err, context.DeadlineExceeded) {
+				t.Errorf("%s = %v, want its deadline", name, err)
+			}
+		case <-time.After(5 * time.Second):
+			t.Fatalf("%s waited on after its deadline", name)
+		}
+		cancel()
+	}
+	end()
+	if err := <-hung; !errors.Is(err, context.Canceled) {
+		t.Errorf("the reconcile = %v, want its context's end", err)
+	}
+	if err := s.UnprojectGrants(t.Context(), grants); err != nil {
+		t.Errorf("a revocation after it: %v", err)
+	}
 }

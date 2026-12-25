@@ -37,7 +37,8 @@ func (o *Order) Remaining() kernel.Quantity { return o.Quantity.Sub(o.Filled) }
 
 // Book is a cash account without margin, in one currency: its cash and units, what
 // working orders hold of them included, the flat fee of each order, taken with its
-// first fill, and the working orders.
+// first fill, and the working orders. Neither its cash nor its units ever go below
+// zero, whichever of the working orders fill, each whole.
 type Book struct {
 	Cash    kernel.Money
 	Fee     kernel.Money
@@ -47,21 +48,18 @@ type Book struct {
 
 // Check says why the account can't take a limit order, or nil: one with no limit
 // price (a market order), a buy whose units at the limit price and one fee are more
-// than the free cash, or a sale of more units than are held and not already
-// offered.
+// than the free cash, a sale of more units than are held and not already offered, or
+// one whose units at the limit price and the free cash don't cover the fee.
 func (b *Book) Check(in ledger.Instrument, side execution.Side, qty kernel.Quantity, limit kernel.Money) error {
 	switch {
 	case limit.Currency().IsZero() || limit.Sign() <= 0:
 		return ErrNotLimit
 	case !limit.Currency().Equal(b.Cash.Currency()) || qty.Sign() <= 0 || (side != execution.SideBuy && side != execution.SideSell):
 		return ErrInvalidOrder
-	case side == execution.SideBuy:
-		if need := limit.Mul(qty.Decimal()).Amount().Add(b.Fee.Amount()); need.Cmp(b.freeCash()) > 0 {
-			return ErrInsufficientCash
-		}
-		return nil
-	case qty.Cmp(b.freeUnits(in)) > 0:
+	case side == execution.SideSell && qty.Cmp(b.freeUnits(in)) > 0:
 		return ErrInsufficientUnits
+	case b.takes(side, qty, limit).Cmp(b.freeCash()) > 0:
+		return ErrInsufficientCash
 	}
 	return nil
 }
@@ -77,18 +75,29 @@ func (b *Book) Trade(in ledger.Instrument, side execution.Side, qty kernel.Quant
 	b.Units[in] = b.Units[in].Sub(qty)
 }
 
-// freeCash returns the cash that working buys don't hold: each its remaining units
-// at its limit price, and the fee until its first fill.
+// takes returns the cash that an order may take when it fills whole, its fee
+// included: a buy its units at the limit price, and a sale what they don't bring of
+// the fee, which is below zero when they bring more.
+func (b *Book) takes(side execution.Side, qty kernel.Quantity, limit kernel.Money) kernel.Decimal {
+	value := limit.Mul(qty.Decimal()).Amount()
+	if side == execution.SideSell {
+		value = value.Neg()
+	}
+	return value.Add(b.Fee.Amount())
+}
+
+// freeCash returns the cash that working orders don't hold: each what its remaining
+// units may take, without the fee after its first fill.
 func (b *Book) freeCash() kernel.Decimal {
 	free := b.Cash.Amount()
 	for i := range b.Working {
 		o := &b.Working[i]
-		if o.Side != execution.SideBuy {
-			continue
+		held := b.takes(o.Side, o.Remaining(), o.Limit)
+		if !o.Filled.IsZero() {
+			held = held.Sub(b.Fee.Amount())
 		}
-		free = free.Sub(o.Limit.Mul(o.Remaining().Decimal()).Amount())
-		if o.Filled.IsZero() {
-			free = free.Sub(b.Fee.Amount())
+		if held.Sign() > 0 {
+			free = free.Sub(held)
 		}
 	}
 	return free

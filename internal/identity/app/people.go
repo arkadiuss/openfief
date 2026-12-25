@@ -140,9 +140,10 @@ func (a *Auth) RevokePerson(ctx context.Context, origin, token, id string) (Revo
 		return Revocation{}, err
 	}
 	match := identity.GrantMatch{Holder: person.GrantHolder()}
+	var inForce []identity.Grant
 	if a.grants != nil {
-		inForce, listErr := a.grants.store.Grants(ctx, match, true)
-		if listErr != nil {
+		var listErr error
+		if inForce, listErr = a.grants.store.Grants(ctx, match, true); listErr != nil {
 			return Revocation{}, fmt.Errorf("loading the grants to revoke: %w", listErr)
 		}
 		if unprojectErr := a.grants.unproject(ctx, inForce); unprojectErr != nil {
@@ -159,12 +160,18 @@ func (a *Auth) RevokePerson(ctx context.Context, origin, token, id string) (Revo
 		return revokeErr
 	})
 	if err != nil {
-		return Revocation{}, fmt.Errorf("revoking a viewer: %w", err)
+		err = fmt.Errorf("revoking a viewer: %w", err)
+		if a.grants != nil { // the model gets back what it lost
+			err = errors.Join(err, a.grants.settle(ctx, inForce))
+		}
+		return Revocation{}, err
 	}
 	if a.grants == nil {
 		return out, nil
 	}
-	return out, a.grants.settle(ctx, ended)
+	more, err := a.grants.afterRevocation(ctx, ownerActor(&s), match.Holder, ended)
+	out.Grants += more
+	return out, err
 }
 
 // activeViewer returns the viewer id, or an error wrapping ErrInvalidRequest

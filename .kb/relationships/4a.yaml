@@ -889,20 +889,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-25f13faf42fe
   - type: implements
-    from: SYM-grants-internal-identity-app-grants-grants-gonesides
-    to: REQ-identity-grants-per-account-sleeve-household
-    created_at: 2026-11-13T10:05:54.321Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f4ce18e1d129
-  - type: covered_by
-    from: SYM-grants-internal-identity-app-grants-grants-gonesides
-    to: TEST-identity-grants-app
-    created_at: 2026-11-13T10:05:54.339Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7e2489d445c5
-  - type: implements
     from: SYM-grants-internal-identity-grant-grantmatch-validate
     to: REQ-identity-grants-per-account-sleeve-household
     created_at: 2026-11-13T10:13:17.862Z
@@ -1393,6 +1379,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-699f2f40d438
   - type: implements
+    from: SYM-m1-orchestration-app-ports-repeatstore
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:37:46.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25d60cf1c3d4
+  - type: covered_by
+    from: SYM-m1-orchestration-app-ports-repeatstore
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:37:46.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16f627c2110d
+  - type: implements
+    from: SYM-m1-orchestration-app-wakes-wakes-lastwake
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:38:12.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5adaa555095
+  - type: covered_by
+    from: SYM-m1-orchestration-app-wakes-wakes-lastwake
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:38:12.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92b2cb7de269
+  - type: implements
     from: SYM-m1-execution-app-simbroker-broker-broker-place-any
     to: REQ-execution-simulated-broker-connection
     created_at: 2026-12-24T17:48:14.547Z
@@ -1455,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba892382a11c
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-descriptor
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:35:10.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a7e06ea5aab
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-descriptor
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:35:10.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05a0ea01529c

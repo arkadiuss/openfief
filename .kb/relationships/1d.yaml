@@ -1959,6 +1959,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d415ad84042
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule-dues
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:47:14.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63aec6383c80
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-schedule-dues
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:14.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2d012591d7b
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-notroubles-failing
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T22:34:50.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47d45c1124e5
+  - type: implements
+    from: SYM-m1-orchestration-repeat-attempt
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:32:47.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c59a0bb56f3a
+  - type: covered_by
+    from: SYM-m1-orchestration-repeat-attempt
+    to: TEST-orchestration-repeat
+    created_at: 2026-12-25T06:32:47.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af44af0dc891
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-knows
     to: TEST-core-gateway-shortages
@@ -1966,3 +2001,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4df2687e1b06
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofeachfillthatiskept
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:42:25.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa79a18ebed4
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokerdatabase-test-everyday
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:05:33.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d283306a30c9

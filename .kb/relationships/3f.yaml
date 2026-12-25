@@ -1645,6 +1645,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-28545d5b098b
   - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testeventdeliveredagainwakesonce
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:17:06.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a670ae349349
+  - type: executable_for
     from: SYM-gateway-cmd-core-budgetledger-answers-test-testanswersthatcometogether
     to: TEST-core-kept-fill-answers
     created_at: 2026-12-24T14:46:55.059Z
@@ -1672,3 +1679,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94c6813f7785
+  - type: implements
+    from: SYM-m1-plugins-eodhd-connector-logger
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T04:27:09.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe8d67d65926
+  - type: covered_by
+    from: SYM-m1-plugins-eodhd-connector-logger
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:27:09.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46886b683846

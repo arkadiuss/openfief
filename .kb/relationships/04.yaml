@@ -1497,6 +1497,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a97eb6d6609
+  - type: specified_by
+    from: REQ-core-spicedb-repaired
+    to: SCEN-core-spicedb-repaired
+    created_at: 2026-12-25T02:53:19.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4160b32a165
   - type: covered_by
     from: SYM-fiefvalue-fiefs-app-worth-survey-adddays
     to: TEST-core-fief-value
@@ -1525,3 +1532,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a36aad23eac
+  - type: implements
+    from: SYM-tradeatt-internal-views-app-answer-trading-tradingtitles
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:40:09.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-234bfd7a8c0e
+  - type: covered_by
+    from: SYM-tradeatt-internal-views-app-answer-trading-tradingtitles
+    to: TEST-views-app-trading-titles
+    created_at: 2026-12-24T19:40:09.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e966e0cc1bc
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-wakeattention-unwoken-test-wokenagain
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:23:13.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-094be569db70

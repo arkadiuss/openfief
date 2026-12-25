@@ -1652,6 +1652,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-24ce97aaadbd
   - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-end
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:51:57.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5e791d7f11e
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-end
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:51:57.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d079a44acb4d
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-tick
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:16:16.542Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f32b6eb06d59
+  - type: implements
     from: SYM-m1-execution-brokertest-memory-remembered
     to: REQ-execution-simulated-broker-stored
     created_at: 2026-12-24T17:12:06.667Z
@@ -1714,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75df4c0b2251
+  - type: executable_for
+    from: SYM-rights-cmd-core-authz-test-testnewauthorizationspicedb
+    to: TEST-core-authz-flags
+    created_at: 2026-12-25T02:54:01.089Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d14daaceb934
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-testnoreconcilewaitsforever
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:52.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d718bf9bb015

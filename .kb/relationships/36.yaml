@@ -1357,6 +1357,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00f61999695b
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-runner
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:53:17.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a9ded491819
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-runner
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:53:17.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c024f600e27b
   - type: covered_by
     from: SYM-gateway-execution-app-answering-outsideof
     to: TEST-core-kept-fill-answers
@@ -1378,6 +1392,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc05663fafe0
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saysuspended
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:35:20.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5be4b8d1007c
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saysuspended
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:35:20.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b98c39dbe24
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saysuspended
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:35:20.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d486e44d5f17
   - type: covered_by
     from: SYM-approval-views-ui-fiefapprovals-modewords
     to: TEST-ui-fief-approvals
@@ -1469,3 +1504,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82feb5409cd5
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzsync-test-insleeves
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T02:54:12.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e6d2a83f826
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-testdemoreconcileswhatdidnotreachspicedb
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T02:54:55.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c810ac027d6
+  - type: executable_for
+    from: SYM-mp-test-ingest-rpc-answering
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:14:00.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d534699273d

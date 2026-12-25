@@ -1427,6 +1427,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2bab8b6e671
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant-grants
+    to: TEST-identity-sweep-without-schema
+    created_at: 2026-12-25T05:14:04.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73abd9a2d79e
   - type: covered_by
     from: SYM-fiefvalue-fiefs-app-worth-history-whole
     to: TEST-core-fief-value
@@ -1441,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-36557b7b2761
+  - type: implements
+    from: SYM-m1-plugins-eodhd-turns-refusalof
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T04:26:57.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c8e55ad48a4
+  - type: covered_by
+    from: SYM-m1-plugins-eodhd-turns-refusalof
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:26:57.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a8ce0f7c108

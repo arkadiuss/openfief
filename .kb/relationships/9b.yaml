@@ -1511,3 +1511,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5770c1542c8
+  - type: verified_by
+    from: SCEN-attention-missing-prices
+    to: TEST-attention-app-missing-prices
+    created_at: 2026-12-25T06:06:47.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-671ec9c75956
+  - type: verified_by
+    from: SCEN-attention-missing-prices
+    to: TEST-attention-rules
+    created_at: 2026-12-25T06:06:48.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5899891f52b
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-suspendedfief
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:33:24.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29a4ac2403cc
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-suspendedfief
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:33:25.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21ea31537fe9
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-suspendedfief
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:33:25.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4872ee7ec0e
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testlatestopleavesthenextwakealone
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:12:32.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fff1983bdf7
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-testwhattherunnerpromises
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:14:43.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a0aaa9e2326
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-postgres-needsowner-store-unstoppedwakes
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:33:28.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76b00992e620
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-postgres-needsowner-store-unstoppedwakes
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:33:28.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e69e7b29870c
+  - type: verified_by
+    from: SCEN-attention-unreadable-fief
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T09:18:45.402Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b3d80cf5f35

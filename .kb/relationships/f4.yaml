@@ -1287,3 +1287,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d80dc00d7a1d
+  - type: specified_by
+    from: REQ-identity-model-write-wait
+    to: SCEN-identity-model-write-wait
+    created_at: 2026-12-25T04:20:44.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9169abb7084
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-testdemotriesaforcedreconcileagain
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:46.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2a20ea6ada6
+  - type: implements
+    from: SYM-mp-eodhd-missingkindof
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:54.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a4be419349e
+  - type: implements
+    from: SYM-mp-eodhd-missingkindof
+    to: REQ-plugins-eodhd-sync
+    created_at: 2026-12-25T06:12:54.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0607dd2dceae
+  - type: covered_by
+    from: SYM-mp-eodhd-missingkindof
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:54.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a39b21e57cf5
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-sayoutside
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:35:05.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62210f436c5f
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayoutside
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:35:05.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e8e7beaed35
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayoutside
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:35:05.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d7aec290fb8

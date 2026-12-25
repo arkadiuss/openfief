@@ -1435,6 +1435,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8ea25ea6d52e
   - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule-check
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:46:33.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-895a9ba6df91
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-schedule-check
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:46:33.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81433abb94c8
+  - type: implements
     from: SYM-m1-execution-app-simbroker-market-close
     to: REQ-execution-simulated-market
     created_at: 2026-12-24T17:09:00.300Z
@@ -1455,3 +1469,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97ff8e94d7c4
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-repairtimer-restart
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T05:11:00.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9094fd36a1f
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-repairtimer-restart
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T05:11:00.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7c3f8117aea
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-testasweepgoesonpastagrantitcannotend
+    to: TEST-identity-gone-grants
+    created_at: 2026-12-25T05:12:04.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3edbc57e59f3
+  - type: executable_for
+    from: SYM-mp-test-answer-testnopricesnote
+    to: TEST-ui-missing-prices-notes
+    created_at: 2026-12-25T06:16:40.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a98c0afc6f27
