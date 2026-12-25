@@ -1672,6 +1672,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-851ea00940e4
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-decoder
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:15:19.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-285e5459c80d
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-decoder
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:15:19.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c81540616838
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-answers
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:45:27.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4227fd275949
   - type: executable_for
     from: SYM-approval-views-ui-approvals-test-testapprovaltextissetapart
     to: TEST-ui-approvals
@@ -1763,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b21be83fbf63
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-checkmapping
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:52:12.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05844de6c8de

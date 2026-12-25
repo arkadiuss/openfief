@@ -72,6 +72,11 @@ type Fief struct {
 	HandedOverAt time.Time
 }
 
+// Over says whether the fief is no more: closed, revoked or handed over.
+func (f *Fief) Over() bool {
+	return f.State == "closed" || f.State == "revoked" || !f.HandedOverAt.IsZero()
+}
+
 // FiefUsage is what uses a fief's lease (D-236), and Left what may still be
 // reserved.
 type FiefUsage struct {

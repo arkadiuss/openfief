@@ -128,12 +128,13 @@ const (
 // with its account, and the intent with its fief, side and instrument. Of an
 // intent that can't be read, only its ID and its fief are known; the rest is in
 // its rows once they are repaired. Of an unknown one there is the ID alone, and
-// the order may lack what made it invalid. Nothing books one to the account yet.
+// the order may lack what made it invalid. The owner's answer books one to its account, if
+// it can be (BudgetLedger.NotTheFiefs).
 type UnbookedFill struct {
 	Why    Why
 	Intent execution.Intent
 	// Order is the order as the report named it: its broker ID, account,
-	// quantity and limit price.
+	// quantity and limit price, and the instrument and the side where it said them.
 	Order execution.Order
 	Fill  execution.Fill
 }
@@ -143,6 +144,7 @@ type UnbookedFill struct {
 // change only while the fief is locked, or with its version.
 type Store interface {
 	Listings
+	OwnersWords
 
 	// Insert stores a new intent with its policy decision, or fails with
 	// ErrIntentExists.
@@ -191,7 +193,8 @@ type Listings interface {
 	// certain order: more than one when o names no account, and none when it has no
 	// broker ID.
 	Owners(ctx context.Context, o *execution.Order) ([]fiefs.ID, error)
-	// Unresolved returns the kept fills that may be the fief's and that its books lack:
+	// Unresolved returns the kept fills that may be the fief's, that its books lack and
+	// that the owner hasn't said aren't the fief's (OwnersWords.KeepAnswer):
 	// those kept under it, but for those the account took (WhyOutsideFief), and those
 	// kept elsewhere whose report named one of its orders, by the broker's ID and
 	// account. One is done once it is booked, on another report, for the intent or to

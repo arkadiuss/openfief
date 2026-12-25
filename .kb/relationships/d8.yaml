@@ -1406,3 +1406,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd6ae9884975
+  - type: specified_by
+    from: REQ-execution-simulated-broker-demo-only
+    to: SCEN-execution-simulated-broker-demo-only
+    created_at: 2026-12-24T16:21:29.077Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42b3ee68c669
+  - type: covered_by
+    from: SYM-gateway-execution-app-reconciling-gateway-readbooks
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T13:00:46.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af7b1b8e7e5d
+  - type: implements
+    from: SYM-gateway-execution-app-reconciling-gateway-readbooks
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T13:00:46.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a093a13923f

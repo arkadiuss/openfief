@@ -1336,13 +1336,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01c33623cb04
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-test-history-ownerbuys
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-23T21:22:56.625Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-96f4e7da0b19
   - type: covered_by
     from: SYM-gateway-execution-postgres-gateway-store-end
     to: TEST-core-order-gateway
@@ -1483,3 +1476,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a1b756097a1d
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-remembers
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:05:23.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12a8832b330b
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-remembers
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:05:23.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad74a41affb2
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-remembers
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:05:23.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e926b358762a
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-save
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:14:54.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9bb1caeddb1
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-save
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:14:54.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e51413f15db4
+  - type: covered_by
+    from: SYM-gateway-execution-settlement-books-addsup
+    to: TEST-execution-settlement
+    created_at: 2026-12-24T13:43:22.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12626c6c6757
+  - type: covered_by
+    from: SYM-gateway-execution-settlement-books-addsup
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:43:22.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f307bb1d1ea9
+  - type: implements
+    from: SYM-gateway-execution-settlement-books-addsup
+    to: REQ-execution-settling-needs-proof
+    created_at: 2026-12-24T13:43:22.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be9dee22f46e
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-budgetledger-answeredbefore
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:48:33.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8a08dfe17e7
+  - type: implements
+    from: SYM-gateway-execution-app-answering-budgetledger-answeredbefore
+    to: REQ-execution-kept-fill-answered
+    created_at: 2026-12-24T14:48:33.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ad73651a1c0
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-signedleasechange
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:47:15.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d6d6bf13445
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-others
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:52:42.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6b036bb0464
+  - type: implements
+    from: SYM-m1-views-ui-showntext-shownid
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-25T02:32:09.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-651696499040
+  - type: covered_by
+    from: SYM-m1-views-ui-showntext-shownid
+    to: TEST-ui-fiefs
+    created_at: 2026-12-25T02:32:09.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9383d81e843

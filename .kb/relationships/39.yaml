@@ -1294,3 +1294,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-364f877464e5
+  - type: executable_for
+    from: SYM-gateway-execution-account-test-testledgershortofitsfiefs
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:59:30.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0681fc9548c1
+  - type: covered_by
+    from: SYM-approval-fiefs-app-ports-transactions
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:06:59.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b24b7a150243
+  - type: implements
+    from: SYM-approval-fiefs-app-ports-transactions
+    to: REQ-fiefs-held-is-busy
+    created_at: 2026-12-24T17:06:59.607Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d37466613f67
+  - type: implements
+    from: SYM-m1-views-app-fiefview-names
+    to: REQ-views-fief-damaged-hides-none
+    created_at: 2026-12-25T02:20:14.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-868951bfbc3c
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-names
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-25T02:20:15.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c089052bdb5

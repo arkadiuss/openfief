@@ -156,6 +156,7 @@ func sideWord(s viewsv1.TradeSide) string {
 // ruleOf puts the rule id in words (D-242), or gives only its ID.
 func ruleOf(id string) ruleName {
 	return ruleName{ID: id, Words: map[string]string{
+		"lease.reservation":     "Room in the lease",
 		"instrument.allow-list": "Allowed instruments",
 		"order.limit-only":      "Limit orders only",
 		"price-band":            "Price band",

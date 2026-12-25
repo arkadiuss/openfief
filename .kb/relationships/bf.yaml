@@ -1651,3 +1651,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-55a1154f96ec
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testsimulatedbrokercreatesnothingwithoutthemarker
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:55:55.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fed36a2d5296
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-readwhole
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:06:39.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa30e14ce2f2
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-readwhole
+    to: REQ-ui-approval-content-reencoded
+    created_at: 2026-12-24T14:06:40.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54ea651eee38
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-rawtree
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:10:37.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76a5dd1f4f01

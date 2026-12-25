@@ -257,17 +257,17 @@ The UI is also an app the owner can install, a progressive web app:
 
 ### Approvals
 
-The owner approves some changes with their passkey, each over its exact content (D-244, [Identity](identity.md#approvals)). The pages are built; no kind of approval is in the product yet, so nobody sees them.
+The owner approves some changes with their passkey, each over its exact content (D-244, [Identity](identity.md#approvals)). The pages are built, and so are the words for a new fief, a lease change and a more autonomous mode (`FiefApprovalViews`, [Fiefs](fiefs.md)). The core serves no kind of approval yet and the UI plugin registers no views, so nobody sees them.
 
 **They are part of the Inbox**, since what needs the owner gathers there and the UI has four places (D-192). A request that waits counts in the Inbox's pill with the open items, and the Inbox and the overview say so and link to it. The overview's sentence of status counts it too, and says *or more* beyond the 200 requests the UI counts. While the core can't count the requests, that sentence says *No check needs you* and not *Nothing needs you*.
 
 **Whether they show** follows the core. A core that serves no kind, or is older than approvals, answers `ListApprovals` with *unimplemented*: then nothing links to them and the pages answer 404. When the core fails otherwise, the links stay, without a count, since something may wait. The count is one more core call for each page of an owner's session; a viewer's or a demo's makes none, and gets a 403 on every one of these paths.
 
-**A request's page** says, in this order: what became of it; what is asked, in words; the exact text that is signed, with its SHA-256 and the request, kind, record, format and expiry signed with it; and above the buttons, what approving does and what denying does. *Approve with your passkey* starts the signature. *Deny* needs no passkey, and works without JavaScript. A request that is denied, used, expired, replaced, withdrawn or refused by a rule says so and offers nothing. One approved and not used yet can be taken back, until the core says that it ended: the UI's clock doesn't decide that.
+**A request's page** says, in this order: what became of it; what is asked, in words; the exact text that is signed, with its SHA-256 and the request, kind, record, format and expiry signed with it; and above the buttons, what approving does and what denying does. *Approve with your passkey* starts the signature. *Deny* needs no passkey, and works without JavaScript. A request that is denied, used, expired, replaced, withdrawn or refused by a rule says so and offers nothing. One approved and not used yet can be taken back, until the core says that it ended: the UI's clock doesn't decide that. Past the expiry the page says that the time has probably run out, and once the core refused to take it back it no longer offers to.
 
 **The digest** of what the page shows is made as the page is rendered and travels in it. *Approve* sends that one, and the UI never makes it anew, so the core refuses a page that shows something else than what waits, before the passkey's prompt.
 
-**When no answer comes** to a signature, a denial or taking back, nobody knows whether it counts: the core may have done it, or still be at it. So the UI doesn't call that a failure. It opens the request's page again, which says that the outcome isn't known yet and shows what the core says now. If the core doesn't answer that page either, the error says the same and asks to reload it.
+**When no answer comes** to a signature, a denial or taking back, nobody knows whether it counts: the core may have done it, or still be at it. So the UI doesn't call that a failure. It opens the request's page again, which says that the outcome isn't known yet and shows what the core says now. Once the core says that the request has ended, its page says only that. If the core doesn't answer that page either, the error says the same and asks to reload it.
 
 **A kind brings its own words**, as an `ApprovalView` in `Config.ApprovalViews`. Only `NewApprovalView` makes one, from:
 
@@ -278,11 +278,11 @@ The owner approves some changes with their passkey, each over its exact content 
 | Codec | `Decode` reads the content into a value with a field for each thing it says; `Encode` writes that value in the one form the core accepts |
 | Words | Turns the record and the value into `ApprovalWords`: what is asked, the record it is about, every part as a label and a value, and what approving does |
 
-The words are made from the value alone, and the page encodes that value again. If the result isn't the content byte for byte, the request can't be approved. So a content that says something twice, in another spelling or in a field the kind doesn't know is refused, for every kind and without its help. What the page can't check is that the words name every field of the value: the kind's tests have to. They also have to fail for a value about another record than the request's.
+The words are made from the value alone, and the page encodes that value again. If the result isn't the content byte for byte, the request can't be approved. So a content that says something twice, in another spelling or in a field the kind doesn't know is refused, for every kind and without its help. The value may hold no bytes, raw JSON or interface at any depth, since what such a field holds would come back unread: the UI doesn't start with a kind whose value does. What the page can't check is that the words name every field of the value: the kind's tests have to. They also have to fail for a value about another record than the request's.
 
 `Encode` has to write what the context that asks writes, so they should share the code. A context's package is closed to the UI (D-6), so the shared part belongs where both can reach it.
 
-A request without a view, or that its view can't read, shows its text, can be denied, and can't be approved: that is what an older UI does with a newer core's kinds.
+A request without a view, or that its view can't read, shows its text, can be denied, and can't be approved: that is what an older UI does with a newer core's kinds. A view that panics makes its own request unreadable and no other. The list reads its requests within ten seconds in all, and one it didn't get to says so.
 
 **Text somebody else wrote** never passes for the page's own. What is asked, what approving does and the labels are printable ASCII from the view. Every value stands apart in a frame, each line isolated by its own direction, and the exact text stands in stored order, whatever its letters. Blanks at an end or in a row, tabs, empty lines, characters that show as nothing, marks that strike a character through and combining marks after the fourth in a row get a sign, such as `·` or `U+202E`. Nothing is cut.
 
@@ -290,11 +290,11 @@ A request without a view, or that its view can't read, shows its text, can be de
 
 The owner's fiefs (D-235 to D-250) are a view of the *Accounts* place, `/fiefs`, since each lives inside an account (D-285) and the UI has four places (D-192). *Accounts* links to them once there is a fief, or when the core can't say; without one nothing does, and `/fiefs` says that there is none. A core older than fiefs answers *unimplemented*, and the pages answer 404. They are the owner's alone: a viewer's or a demo's session gets a 403, and the UI asks the core nothing for it.
 
-**The list** has a card per fief: its state and mode, the start of its thesis, how much of the lease is used and left, its value and its fall from the peak against its drawdown limit, its account and its agent. A fief that is over comes last, with a grey canton. **A fief's page** has, in this order: why it is suspended, or why its approval no longer holds, with the kills over it; what waits for the owner; the budget with its holdings and reservations; the terms; the thesis; the orders with the rules' decisions and their fills; and the history. Orders and history come 20 at a time, each paged by a query parameter of its own.
+**The list** has a card per fief: its state and mode, the start of its thesis, how much of the lease is used and left, its value and its fall from the peak against its drawdown limit, its account and its agent. A fief that is over comes last, with a grey canton. **A fief's page** has, in this order: why it is suspended, or why its approval no longer holds, with the kills over it; what waits for the owner; the budget with its holdings and reservations; the terms; the thesis; the orders with the rules' decisions and their fills; and the history. Orders and history come 20 at a time, each paged by a query parameter of its own; one the core doesn't take gives that part's first page.
 
 - **They only read**, without a form and without JavaScript. The owner's actions on a fief come later, beside its title.
 - **The figures are the core's** ([Fiefs and execution](fiefs.md#the-owners-pages)). The UI only lays the parts of the usage side by side on a meter as long as the lease; what a breach took past the lease doesn't fit on it, and the figure above says so.
-- **The agent's text**, the thesis and the agent's ID, stands in a frame, as on an approval's page. So does nothing else, and a symbol an agent named is kept apart by its direction and shows a sign for a hidden character.
+- **The agent's text**, the thesis and the agent's ID, stands in a frame, as on an approval's page. So does nothing else, and a symbol an agent named, or the ID of an order or a fill, is kept apart by its direction and shows a sign for a hidden character.
 - **What fails takes only itself away.** A fief or an order that can't be read says so in its place, and when the core doesn't give the orders or the history, that part says so and the rest shows. No part then says that there is nothing.
 
 ### The demo
@@ -402,8 +402,8 @@ In the end-to-end suite the operator deploys the demo's `ui` instance from the U
 
 ## Not built yet
 
-- Fiefs: the owner's actions, and what the core doesn't have yet: a fief's value and results, the approved version of its thesis, its agent's model spend (D-255) and wakes (D-260).
-- Approvals: no kind has its words yet. The Ask box's *What needs me?* answers from the attention items alone, so it says "No check needs you" and doesn't mention a request that waits. A link to a request opened while signed out leads to the sign-in and then to the overview, not to the request.
+- Fiefs: the owner's actions, and what the core doesn't have yet: a fief's value and results, its agent's model spend (D-255) and wakes (D-260). The page doesn't say either that a fill the core keeps, or an order nobody can account for, waits for the owner's word (D-292, D-294).
+- Approvals: the UI plugin doesn't register `FiefApprovalViews`, and no page has the owner ask for a change of a fief. A request names the thesis by its ID, version and the hash of its text; the page doesn't show that text or link to it. The Ask box's *What needs me?* answers from the attention items alone, so it says "No check needs you" and doesn't mention a request that waits. A link to a request opened while signed out leads to the sign-in and then to the overview, not to the request.
 - Safari and Firefox are not driven by the browser checks: the kept overview and its wipe are verified in Chromium only. A browser that honors `Clear-Site-Data` only in part still has the copy wiped by offline.js and the worker.
 - A way to change the reporting currency from the UI.
 - OKI's yearly tax (D-76): the read API lists it, but the UI doesn't show it while no act is in force.

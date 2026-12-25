@@ -1133,13 +1133,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c4508973056
-  - type: executable_for
-    from: SYM-m1-cmd-core-demomarket-test-democloses
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:25:27.887Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-12896807f2a8
   - type: implements
     from: SYM-m1-views-app-fiefview-fiefview-views-history
     to: REQ-fiefs-transitions-kept
@@ -1224,3 +1217,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e5ce8471b4f
+  - type: specified_by
+    from: REQ-execution-simulated-broker-stored
+    to: SCEN-execution-simulated-broker-stored
+    created_at: 2026-12-24T16:21:27.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1998611b1d5a

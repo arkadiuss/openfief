@@ -135,6 +135,27 @@ func TestNothingIsReadForAnyoneButTheOwner(t *testing.T) {
 	}
 }
 
+// TestAnIDNoFiefCanHaveNamesNone asks for a fief by an ID with a NUL, which no store
+// keeps: there is none, and no store is asked.
+func TestAnIDNoFiefCanHaveNamesNone(t *testing.T) {
+	t.Parallel()
+	r := &records{n: 3}
+	v := fiefview.New(owners{}, r, r)
+	by, id := fiefview.Caller{SessionToken: "owner"}, "0\x00"
+	if _, err := v.Fief(t.Context(), by, id); !errors.Is(err, fiefview.ErrUnknownFief) {
+		t.Errorf("the fief: %v, want ErrUnknownFief", err)
+	}
+	if got, next, err := v.Orders(t.Context(), by, id, false, fiefview.Page{}); len(got) != 0 || next != "" || err != nil {
+		t.Errorf("its orders: %v, %q, %v, want none", got, next, err)
+	}
+	if got, next, err := v.History(t.Context(), by, id, fiefview.Page{}); len(got) != 0 || next != "" || err != nil {
+		t.Errorf("its history: %v, %q, %v, want none", got, next, err)
+	}
+	if r.reads != 0 {
+		t.Errorf("%d reads", r.reads)
+	}
+}
+
 // walk reads a list two rows at a time, and returns the rows and how many pages they
 // took.
 func walk(t *testing.T, by fiefview.Caller, list func(fiefview.Caller, fiefview.Page) ([]string, string, error)) (all []string, count int) { //nolint:nonamedreturns // they say which is which

@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -140,6 +141,9 @@ type Config struct {
 	// ApprovalViews put the requests of each kind of approval in words. A request
 	// that none of them reads can be denied and not approved.
 	ApprovalViews []ApprovalView
+	// approvalsTime is how long reading a page of approvals may take, for a test; zero
+	// is approvalsReadTime.
+	approvalsTime time.Duration
 	// DisableClientEvents turns off the reports the pages make about themselves
 	// (D-227) for the install, whatever the owner chose in Settings: the page then
 	// loads no reporting script and the endpoint discards what it is sent. The
@@ -223,6 +227,7 @@ type server struct {
 	// Config.Approvals. approvalViews put it in words.
 	approvals     identityv1connect.ApprovalServiceClient
 	approvalViews map[approvalFormat]ApprovalView
+	approvalsTime time.Duration
 	// clientEvents takes the pages' reports about themselves (D-227), and events
 	// is whether it keeps them: the owner's setting in the core.
 	clientEvents *clientEvents
@@ -254,7 +259,7 @@ func New(cfg *Config) (http.Handler, error) {
 		settings: cfg.Settings, transfers: cfg.Transfers, tickers: cfg.Tickers, attention: cfg.Attention, syncs: cfg.Syncs,
 		instruments: cfg.Instruments, checkpoints: cfg.CashCheckpoints,
 		pages: p, pwa: app, today: cfg.Today, now: cfg.Now, log: cfg.Log, maintainer: cfg.Maintainer, modelSettings: cfg.ModelSettings,
-		theses: cfg.Theses, approvals: cfg.Approvals, fiefs: cfg.Fiefs,
+		theses: cfg.Theses, approvals: cfg.Approvals, fiefs: cfg.Fiefs, approvalsTime: cmp.Or(cfg.approvalsTime, approvalsReadTime),
 	}
 	if s.approvalViews, err = approvalViewsOf(cfg.ApprovalViews); err != nil {
 		return nil, err

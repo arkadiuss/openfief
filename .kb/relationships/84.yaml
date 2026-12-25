@@ -1574,3 +1574,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f619cfce4312
+  - type: verified_by
+    from: SCEN-execution-answered-fill-outside
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:45:06.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c9f92f7c95e
+  - type: verified_by
+    from: SCEN-execution-answered-fill-outside
+    to: TEST-core-gateway-kept-fills
+    created_at: 2026-12-24T14:45:06.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0a4383b224f
+  - type: verified_by
+    from: SCEN-execution-answered-fill-outside
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T14:45:06.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99f5d7129bf5
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-testfiefapprovalonitspage
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:48:27.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf1846181ded
+  - type: executable_for
+    from: SYM-approval-cmd-core-budgetledger-voided-test-ledgerfixture-wantoldercorekills
+    to: TEST-core-voided-approvals
+    created_at: 2026-12-24T15:10:20.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cc105977621
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testdirecttradeatthesimulatedbrokerisbookedoutside
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T22:36:34.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db284f80527e

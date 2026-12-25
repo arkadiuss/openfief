@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"context"
 	"net/http"
 	"net/url"
 
@@ -263,10 +264,11 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 // fiefOrders reads the page of a fief's orders that the query parameter param
 // names: those that wait for the owner, or all.
 func (s *server) fiefOrders(r *http.Request, sess session, id, param string) (fiefList[fiefOrderRow], error) {
-	token := r.URL.Query().Get(param)
-	got, err := s.fiefs.ListFiefOrders(r.Context(), connect.NewRequest(&viewsv1.ListFiefOrdersRequest{
-		Origin: sess.Origin, SessionToken: sess.Token, FiefId: id, AwaitingOwner: param == waitingParam, PageSize: fiefPart, PageToken: token,
-	}))
+	got, token, err := partOf(r, param, func(ctx context.Context, token string) (*connect.Response[viewsv1.ListFiefOrdersResponse], error) {
+		return s.fiefs.ListFiefOrders(ctx, connect.NewRequest(&viewsv1.ListFiefOrdersRequest{
+			Origin: sess.Origin, SessionToken: sess.Token, FiefId: id, AwaitingOwner: param == waitingParam, PageSize: fiefPart, PageToken: token,
+		}))
+	})
 	if err != nil {
 		return fiefList[fiefOrderRow]{Unread: true}, s.partFailed(r, "ListFiefOrders", err)
 	}
@@ -279,10 +281,11 @@ func (s *server) fiefOrders(r *http.Request, sess session, id, param string) (fi
 
 // fiefHistory reads the page of a fief's history that the address names.
 func (s *server) fiefHistory(r *http.Request, sess session, id string) (fiefList[fiefEntry], error) {
-	token := r.URL.Query().Get(historyParam)
-	got, err := s.fiefs.ListFiefHistory(r.Context(), connect.NewRequest(&viewsv1.ListFiefHistoryRequest{
-		Origin: sess.Origin, SessionToken: sess.Token, FiefId: id, PageSize: fiefPart, PageToken: token,
-	}))
+	got, token, err := partOf(r, historyParam, func(ctx context.Context, token string) (*connect.Response[viewsv1.ListFiefHistoryResponse], error) {
+		return s.fiefs.ListFiefHistory(ctx, connect.NewRequest(&viewsv1.ListFiefHistoryRequest{
+			Origin: sess.Origin, SessionToken: sess.Token, FiefId: id, PageSize: fiefPart, PageToken: token,
+		}))
+	})
 	if err != nil {
 		return fiefList[fiefEntry]{Unread: true}, s.partFailed(r, "ListFiefHistory", err)
 	}
@@ -291,6 +294,19 @@ func (s *server) fiefHistory(r *http.Request, sess session, id string) (fiefList
 		out.Rows = append(out.Rows, entryOf(e))
 	}
 	return out, nil
+}
+
+// partOf reads the page of a part of a fief's page that the query parameter param
+// names, and returns the token it is of. A token the core doesn't take, as in an old
+// or a damaged link, gives the part's first page and leaves the other parts alone.
+func partOf[T any](r *http.Request, param string, read func(ctx context.Context, token string) (*connect.Response[T], error)) (*connect.Response[T], string, error) {
+	token := r.URL.Query().Get(param)
+	got, err := read(r.Context(), token)
+	if token != "" && connect.CodeOf(err) == connect.CodeInvalidArgument {
+		token = ""
+		got, err = read(r.Context(), "")
+	}
+	return got, token, err
 }
 
 // partFailed returns nil for a failure that only takes a part off a fief's page,

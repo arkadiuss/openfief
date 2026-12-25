@@ -34,7 +34,7 @@
     {{with .GetThesisVersion}}<div><dt>Thesis</dt><dd>Version {{.}}</dd></div>{{end}}
   </dl>
   {{range .Decisions}}
-  <p><span class="pill {{if .Allowed}}pill-ok{{else}}pill-danger{{end}}">{{if .Allowed}}Allowed{{else}}Denied{{end}}</span> {{.When}}{{if .Rules}}, {{if .Allowed}}checked by{{else}}by{{end}} {{range $i, $r := .Rules}}{{if $i}}, {{end}}{{if .Words}}<span title="{{.ID}}">{{.Words}}</span>{{else}}<code>{{.ID}}</code>{{end}}{{end}}{{end}}.
+  <p><span class="pill {{if .Allowed}}pill-ok{{else}}pill-danger{{end}}">{{if .Allowed}}Allowed{{else}}Denied{{end}}</span> {{.When}}{{if .Rules}}, {{if .Allowed}}checked by{{else}}by{{end}} {{range $i, $r := .Rules}}{{if $i}}, {{end}}{{if .Words}}<span title="{{.ID}}">{{.Words}}</span>{{else}}<code>{{template "shown-parts" shownID .ID}}</code>{{end}}{{end}}{{end}}.
   {{with .Price}}<span class="muted">Judged by {{money .}}</span>{{end}}{{with .Basis}}<span class="muted">, {{.}}.</span>{{end}}{{with .Version}} <span class="muted">Rules version <span class="mono ident">{{.}}</span>.</span>{{end}}</p>
   {{end}}
   {{if .Filled}}
@@ -51,4 +51,4 @@
 {{define "agent-list"}}<ul class="plain agent-list">{{range .}}<li>{{template "shown-text" .}}</li>{{end}}</ul>{{end}}
 
 {{/* An instrument of a fief. Its symbol may be the agent's word for it, so it is kept apart from the text around it, and a character that would not show has a sign. */}}
-{{define "fief-instrument"}}{{range shownInstrument .}}<bdi>{{range .}}{{if .Mark}}<span class="shown-sign" title="{{.Mark}}">{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}</bdi>{{end}}{{end}}
+{{define "fief-instrument"}}<bdi>{{template "shown-parts" shownInstrument .}}</bdi>{{end}}

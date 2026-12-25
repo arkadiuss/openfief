@@ -1,11 +1,11 @@
 ---
 title: Kernel
-description: The shared value types for exact decimals, currencies, money, quantities and calendar dates that every bounded context uses.
+description: The shared value types for exact decimals, currencies, money, quantities and calendar dates, and the shape of a record's ID, that every bounded context uses.
 covers:
   - internal/kernel/**
 ---
 
-The kernel, `internal/kernel`, holds the few value types that every bounded context needs: exact decimal numbers, currencies, money, quantities and calendar dates. It exists so that no code anywhere does money arithmetic in `float64`, every amount carries its currency, and a date never drifts with a time zone. It is pure: no I/O, no clock, no logging.
+The kernel, `internal/kernel`, holds the few value types that every bounded context needs: exact decimal numbers, currencies, money, quantities and calendar dates, and the rule of what a record's ID looks like (`IsRecordID`). It exists so that no code anywhere does money arithmetic in `float64`, every amount carries its currency, and a date never drifts with a time zone. It is pure: no I/O, no clock, no logging.
 
 ## Concepts
 

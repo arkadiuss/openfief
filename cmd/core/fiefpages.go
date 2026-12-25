@@ -83,11 +83,7 @@ func withFiefService(h http.Handler, pages *fiefPages, auth *identityapp.Auth, o
 
 // Any says whether there is a fief.
 func (p *fiefPages) Any(ctx context.Context) (bool, error) {
-	got, err := p.fiefs.List(ctx, "", 1)
-	if err != nil {
-		return false, err //nolint:wrapcheck // the store says what it did
-	}
-	return len(got) > 0, nil
+	return p.fiefs.Any(ctx) //nolint:wrapcheck // the store says what it did
 }
 
 // List returns at most limit fiefs after the fief after.
@@ -286,20 +282,22 @@ func (p *fiefPages) readFief(ctx context.Context, l fiefsapp.Listed, around *fie
 		out.Since = l.Since // it hasn't moved on since it was listed
 	}
 	out.AccountName, out.SleeveName = around.accounts[out.Account], around.sleeves[out.Sleeve]
-	for _, k := range around.kills {
-		if k.Reaches(out.Agent, out.Sleeve) {
-			out.Kills = append(out.Kills, k)
+	if !out.Over() { // a kill has nothing left to hold of one that is
+		for _, k := range around.kills {
+			if k.Reaches(out.Agent, out.Sleeve) {
+				out.Kills = append(out.Kills, k)
+			}
 		}
 	}
-	// The version the owner approved isn't recorded yet, so 0.
-	out.Thesis = views.NewFiefThesis(r.Thesis, p.thesis(ctx, r.Thesis), 0)
+	out.Thesis = views.NewFiefThesis(r.Thesis, p.thesis(ctx, r.Thesis, r.ThesisVersion), r.ThesisVersion.Number)
 	out.Value = p.value(ctx, &r)
 	return out, nil
 }
 
 // thesis returns the versions of the thesis id, or none when it can't be read:
-// the page then says so, and the fief still shows.
-func (p *fiefPages) thesis(ctx context.Context, id string) []views.FiefThesisVersion {
+// the page then says so, and the fief still shows. The version approved is left out
+// when its text isn't the one the owner signed (D-244).
+func (p *fiefPages) thesis(ctx context.Context, id string, approved fiefs.ThesisVersion) []views.FiefThesisVersion {
 	t, err := p.theses.Get(ctx, id)
 	if err != nil {
 		p.log.LogAttrs(ctx, slog.LevelWarn, "a fief's thesis can't be read", slog.String("error", kernel.LogSafe(err, thesis.ErrNotFound)))
@@ -308,6 +306,10 @@ func (p *fiefPages) thesis(ctx context.Context, id string) []views.FiefThesisVer
 	out := make([]views.FiefThesisVersion, 0, len(t.Versions))
 	for i := range t.Versions {
 		v := &t.Versions[i]
+		if v.Number == approved.Number && v.Draft.SHA256() != approved.SHA256 {
+			p.log.LogAttrs(ctx, slog.LevelError, "a fief's thesis isn't the text the owner approved")
+			continue
+		}
 		out = append(out, views.FiefThesisVersion{
 			Version: v.Number, Statement: v.Draft.Statement, Horizon: string(v.Draft.Horizon),
 			Instruments: v.Draft.Instruments, Invalidation: v.Draft.Invalidation, Sources: v.Draft.Sources,

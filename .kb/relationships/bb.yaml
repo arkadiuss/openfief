@@ -1441,3 +1441,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9aaf394c5ec
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-firstreached
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:09:10.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a34153a74d2a
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-firstreached
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:09:10.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5f63f906354
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-firstreached
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:09:10.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e750e12bda3
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-catchup
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:13:09.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cbfd14e5773
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-allowance-explainsold
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:17:33.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5834b5245cff
+  - type: implements
+    from: SYM-gateway-execution-unbooked-allowance-explainsold
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:17:33.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ae477cf0332
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-askedchanges
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:24.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-340e495d5ca9

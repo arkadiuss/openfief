@@ -170,7 +170,7 @@ func TestCorrectionRacingAFillAddsUp(t *testing.T) {
 			_, err := f.ledger.Settle(t.Context(), i)
 			noErr(t, "settling", err)
 		}
-		f.wantThreeBooked(t, fief, corrected == 2 && !refused)
+		f.wantThreeBooked(t, fief, corrected == 2 || refused)
 	}
 }
 
@@ -190,15 +190,15 @@ func succeeded(t *testing.T, errs []error, want error) int {
 }
 
 // wantThreeBooked checks that the fief holds three units and nothing more, and is
-// suspended if a fill breached.
-func (f *ledgerFixture) wantThreeBooked(t *testing.T, fief fiefs.ID, breached bool) {
+// suspended if a fill breached or the owner settled the order.
+func (f *ledgerFixture) wantThreeBooked(t *testing.T, fief fiefs.ID, suspended bool) {
 	t.Helper()
 	r := f.get(t, fief)
 	usage := r.Fief.Budget.Usage()
 	if !usage.Reserved.IsZero() || !usage.Cost.Amount().Equal(zloty(t, "300").Amount()) || len(r.Fief.Budget.Reservations()) != 0 {
 		t.Errorf("%s: usage is %s with %d reservations, want the cost of 3 units alone", fief, f.usage(t, fief), len(r.Fief.Budget.Reservations()))
 	}
-	if want := map[bool]fiefs.State{true: fiefs.StateSuspended, false: fiefs.StateActive}[breached]; r.Fief.State != want {
+	if want := map[bool]fiefs.State{true: fiefs.StateSuspended, false: fiefs.StateActive}[suspended]; r.Fief.State != want {
 		t.Errorf("%s: the fief is %s, want %s", fief, r.Fief.State, want)
 	}
 }

@@ -124,7 +124,7 @@ func TestAFiefsPageShowsItsTermsThesisBudgetOrdersAndHistory(t *testing.T) {
 		"Holdings, at cost", "15,05%", "Kept for the fees of selling", "Losses and fees not won back", "Reservations", "150,50 EUR",
 		"Denied", `title="price-band">Price band`, "<code>house.made-up-rule</code>",
 		"the last close, the exchange being closed, 1 trading day old", "a quote of the open session", "Before it went out",
-		"Booked", "2,00 EUR", "Can't be read", "intent-unreadable",
+		"Booked", "2,00 EUR", "Can't be read", "-unreadable",
 		"Terms approved", "With your approval.", "Settings changed", "It took no approval.", "Proposed",
 	)
 	// An agent's symbol can't turn the text around it around.
@@ -149,15 +149,15 @@ func TestAFiefsPageSaysWhyItIsHeld(t *testing.T) {
 	}{
 		{
 			suspendedFiefID,
-			[]string{"Why it is suspended", "<strong>Lease breach.</strong>", "A kill of its agent holds it since", "It goes on only when you approve it again.", "A fill took the usage past the lease.", "fill-too-large", "Suspended: Lease breach", "Which version you approved isn't recorded; this is the latest, version 1."},
-			[]string{"Why your approval no longer holds"},
+			[]string{"Why it is suspended", "<strong>Lease breach.</strong>", "A kill of its agent holds it since", "It goes on only when you approve it again.", "A fill took the usage past the lease.", `title="character U&#43;200B"`, `title="character U&#43;202E"`, "Suspended: Lease breach", "No version that you approved is recorded; this is the latest, version 1."},
+			[]string{"Why your approval no longer holds", "\u202e", "\u200b"},
 		},
 		{
 			proposedFiefID,
 			[]string{"Why your approval no longer holds", "Passkey removed.", "You haven't approved a version of it yet; this is the latest, version 1.", "It opens only when you approve it.", "Not set yet", "Not chosen yet", "shown-sign", "The lease isn't open yet, and nothing uses it."},
 			[]string{"Why it is suspended", "\u202e", "of the lease used", "Fall from the peak"},
 		},
-		{activeFiefID, []string{"Waits for you"}, []string{"Why it is suspended", "Why your approval no longer holds", "A kill holds it"}},
+		{activeFiefID, []string{"Waits for you", `title="character U&#43;200B"`}, []string{"Why it is suspended", "Why your approval no longer holds", "A kill holds it", "\u202e", "\u200b"}},
 		{
 			revokedFiefID,
 			[]string{"Handed over", "The lease is over, and nothing uses it.", "Its account took over what it held on", "Its text can't be read.", "No order waits for you.", "Its agent has asked for no trade yet.", "Nothing is recorded yet."},
@@ -185,10 +185,17 @@ func TestAFiefsOrdersAndHistoryPageApart(t *testing.T) {
 		`<a href="/fiefs/fief-active?history=2#orders">Back to the latest</a>`,
 		`<a href="/fiefs/fief-active?history=3&amp;orders=1#history" rel="next">Earlier ones</a>`,
 	)
+	// A token the core doesn't take gives that part's first page, and only that one's.
 	for _, param := range []string{waitingParam, ordersParam, historyParam} {
 		rec = h.serve(t, withSession(request(http.MethodGet, path+"?"+param+"=nothing", ""), ownerSession))
-		wantStatus(t, rec, http.StatusBadRequest)
+		wantStatus(t, rec, http.StatusOK)
+		wantBody(t, rec, "Buy 15 ", "Settings changed")
+		wantNoBody(t, rec, "Back to the latest", "just now")
 	}
+	rec = h.serve(t, withSession(request(http.MethodGet, path+"?orders=nothing&history=2", ""), ownerSession))
+	wantStatus(t, rec, http.StatusOK)
+	wantBody(t, rec, "Terms approved", `#history">Back to the latest</a>`)
+	wantNoBody(t, rec, `#orders">Back to the latest</a>`)
 }
 
 func TestAPartOfAFiefsPageThatFailsTakesNothingElse(t *testing.T) {
@@ -202,6 +209,33 @@ func TestAPartOfAFiefsPageThatFailsTakesNothingElse(t *testing.T) {
 	wantBody(t, rec, "The core didn't give the orders just now.", "The core didn't give the orders that wait for you just now.", "The core didn't give the history just now.", "56,75% of the lease used")
 	// Nothing says that there is none.
 	wantNoBody(t, rec, "No order waits for you.", "Its agent has asked for no trade yet.", "Nothing is recorded yet.")
+}
+
+// TestWhatThisUIDoesntKnowOfAFiefReadsAsUnknown opens the pages over a newer core's
+// values: each says that it is unknown, and the rest of the page shows.
+func TestWhatThisUIDoesntKnowOfAFiefReadsAsUnknown(t *testing.T) {
+	t.Parallel()
+	const newer = 99
+	h := newHarness(t)
+	h.fiefs.useFiefs()
+	for _, f := range h.fiefs.fiefs {
+		if f.GetId() == activeFiefID {
+			f.State, f.Mode, f.Gains = newer, newer, newer
+		}
+	}
+	for _, o := range h.fiefs.orders[activeFiefID] {
+		o.Status = newer
+	}
+	h.fiefs.history[activeFiefID] = []*viewsv1.FiefHistoryEntry{
+		{}, {What: &viewsv1.FiefHistoryEntry_Transition{Transition: &viewsv1.FiefTransition{To: newer}}},
+	}
+	for _, path := range []string{fiefsPath, fiefsPath + "/" + activeFiefID} {
+		rec := h.serve(t, withSession(request(http.MethodGet, path, ""), ownerSession))
+		wantStatus(t, rec, http.StatusOK)
+		wantBody(t, rec, unknownWord, "Agents EUR")
+	}
+	rec := h.serve(t, withSession(request(http.MethodGet, fiefsPath+"/"+activeFiefID, ""), ownerSession))
+	wantBody(t, rec, "The core is newer than this UI", "Orders and fills", "History")
 }
 
 // TestEveryWordOfTheFiefContractHasOneHere keeps the pages from calling a value of

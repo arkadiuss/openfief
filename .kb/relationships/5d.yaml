@@ -1133,3 +1133,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5facaa5be8ba
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-gainsof
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:06:33.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e9f5efa1627
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-gainsof
+    to: REQ-fiefs-mode-change-money
+    created_at: 2026-12-24T17:06:33.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e6342268dc7

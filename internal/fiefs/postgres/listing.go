@@ -15,13 +15,23 @@ import (
 
 // listFiefs reads what names a fief and nothing else, so a fief whose other
 // values can't be read is still listed. Those that are over, closed or handed
-// over, come last, and the newest first otherwise.
+// over, come last, and the newest first otherwise. List joins it to one fief of its
+// own, which has to use the fiefs' index and so mustn't be read from a copy.
 const listFiefs = `
-	WITH f AS (
+	WITH f AS NOT MATERIALIZED (
 		SELECT fief_id, state, created_at, state = 'closed' OR handed_over_at IS NOT NULL AS over FROM fiefs.fief)
 	SELECT f.fief_id, f.state,
 		(SELECT t.at FROM fiefs.transition t WHERE t.fief_id = f.fief_id AND t.from_state <> t.to_state ORDER BY t.transition_id DESC LIMIT 1)
 	FROM f`
+
+// Any says whether there is a fief.
+func (s *Store) Any(ctx context.Context) (bool, error) {
+	var found bool
+	if err := s.db.QueryRow(ctx, "SELECT EXISTS (SELECT FROM fiefs.fief)").Scan(&found); err != nil {
+		return false, fmt.Errorf("looking for a fief: %w", err)
+	}
+	return found, nil
+}
 
 // List returns at most limit fiefs after the fief after, or from the first when
 // it is empty. It fails with app.ErrUnknownFief when after names no fief.

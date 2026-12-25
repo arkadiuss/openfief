@@ -1280,3 +1280,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d1d0e93f2d3
+  - type: covered_by
+    from: SYM-gateway-execution-account-leewayof
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:57:47.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-574d420a78b5
+  - type: implements
+    from: SYM-gateway-execution-account-leewayof
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:57:47.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2b85a9cff52
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-outside-store-traded
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T13:01:11.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c950fbaaf89
+  - type: implements
+    from: SYM-gateway-execution-postgres-outside-store-traded
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T13:01:11.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-608b8eafa60a

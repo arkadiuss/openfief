@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d276-4-any-change-makes-a-new-request",
+  "sourceFile": "internal/identity/app/approvals.go",
+  "symbol": "Approvals.requestBy",
+  "verdict": "keeps",
+  "note": "The body moved to requestBy unchanged; only whose name the audit entry carries is new. Any other content for the subject still replaces the open request, and the same content finds it by its hash. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:114aaf2d53faaa8c8c6ec18a1b33f691f0b065e95d63bb43bac450b704b8cd13",
+  "codeHash": "sha256:47d720c5875c301cf169cb3c7b65169a3f830294328a32fad8b363bfff192299",
+  "startLine": 351,
+  "endLine": 382,
+  "recordedAt": "2026-12-24T17:59:49.894Z"
+}

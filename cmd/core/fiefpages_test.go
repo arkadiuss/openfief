@@ -81,6 +81,10 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-2"})
 	noErr(t, "killing another agent", err)
 
+	names, err := fiefNames{}.Get(t.Context(), "thesis-1")
+	noErr(t, "reading the thesis", err)
+	f.exec(t, "UPDATE fiefs.fief SET thesis_sha256 = '"+names.Versions[0].Draft.SHA256()+"' WHERE fief_id = 'fief-1'")
+
 	pages := f.pages()
 	pages.values = f.fiefs
 	got, err := pages.Fief(t.Context(), "fief-1")
@@ -95,7 +99,7 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 			Reserved: zloty(t, "502"), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1"), Shortfall: zloty(t, "1"), Total: zloty(t, "1504"), Left: zloty(t, "3496"),
 		},
 		Value:        got.Value,
-		Thesis:       views.FiefThesis{ID: "thesis-1", Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Latest: 2},
+		Thesis:       views.FiefThesis{ID: "thesis-1", Text: views.FiefThesisVersion{Version: 1, Statement: "It grows."}, Approved: 1, Latest: 2},
 		Holdings:     []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
 		Reservations: []views.FiefReservation{{ID: "buy-2", Instrument: f.in, Quantity: quantity(5), Limit: zloty(t, "100"), Held: zloty(t, "502")}},
 	}
@@ -110,11 +114,60 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 		t.Errorf("with nothing that values fiefs: value %v, %v, want none", got.Value, err)
 	}
 	pages.theses = fiefNames{noThesis: true}
-	if got, err = pages.Fief(t.Context(), "fief-1"); err != nil || got.Thesis.ID != "thesis-1" || got.Thesis.Text.Version != 0 || got.Mode != "autotrade" {
+	if got, err = pages.Fief(t.Context(), "fief-1"); err != nil || got.Mode != "autotrade" || !cmp.Equal(views.FiefThesis{ID: "thesis-1", Approved: 1}, got.Thesis) {
 		t.Errorf("with its thesis gone: %+v, %v, want the fief all the same", got.Thesis, err)
 	}
 	if _, err = pages.Fief(t.Context(), "fief-9"); !errors.Is(err, fiefview.ErrUnknownFief) {
 		t.Errorf("a fief there isn't: %v, want ErrUnknownFief", err)
+	}
+}
+
+// TestAFiefShowsOnlyTheThesisItsOwnerApproved reads a proposed fief, which has no
+// approved version, and an active one whose version no longer has the text the owner
+// signed: the page names that version and shows no other text in its place.
+func TestAFiefShowsOnlyTheThesisItsOwnerApproved(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade) // the fixture's hash is of no text
+	f.propose(t, "fief-2", "5000")
+	for id, want := range map[string]views.FiefThesis{
+		"fief-1": {ID: "thesis-1", Approved: 1, Latest: 2},
+		"fief-2": {ID: "thesis-1", Text: views.FiefThesisVersion{Version: 2, Statement: "It still grows.", Horizon: "long_term"}, Latest: 2},
+	} {
+		got, err := f.pages().Fief(t.Context(), id)
+		noErr(t, "reading the page", err)
+		if diff := cmp.Diff(want, got.Thesis); diff != "" {
+			t.Errorf("%s: the thesis (-want +got):\n%s", id, diff)
+		}
+	}
+}
+
+// TestAKillHoldsNoFiefThatIsOver kills everything while one fief is active, one is
+// revoked, one is handed over and one closed: only the first says that a kill holds it.
+func TestAKillHoldsNoFiefThatIsOver(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	ctx := t.Context()
+	for _, id := range []fiefs.ID{"active", "revoked", "handed-over"} {
+		f.open(t, id, "1000", fiefs.ModeAutotrade)
+	}
+	noErr(t, "revoking", second(f.ledger.Revoke(ctx, "revoked", ownerSessionID)))
+	noErr(t, "revoking", second(f.ledger.Revoke(ctx, "handed-over", ownerSessionID)))
+	noErr(t, "handing over", second(f.ledger.HandOver(ctx, "handed-over")))
+	f.propose(t, "closed", "1000")
+	f.exec(t, "UPDATE fiefs.fief SET state = 'closed' WHERE fief_id = 'closed'")
+	noErr(t, "killing everything", second(f.ledger.Kill(ctx, fiefsapp.Scope{})))
+	got, err := f.pages().List(ctx, "", 10)
+	noErr(t, "listing", err)
+	kills := map[string]int{}
+	for i := range got {
+		if got[i].Unreadable {
+			t.Errorf("%s can't be read", got[i].ID)
+		}
+		kills[got[i].ID] = len(got[i].Kills)
+	}
+	if diff := cmp.Diff(map[string]int{"active": 1, "revoked": 0, "handed-over": 0, "closed": 0}, kills); diff != "" {
+		t.Errorf("the kills over each (-want +got):\n%s", diff)
 	}
 }
 

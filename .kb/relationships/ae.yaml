@@ -1539,3 +1539,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7c9de9e6e00
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-direct
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:04:49.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-049ada031f99
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-direct
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:04:49.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27214fa290ad
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-direct
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:04:49.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ccdf18136f8
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-testansweredfillholdsnothingback
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:47:08.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa993e81d28b
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-testfiefviewsrefusewhattheydontknow
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:48:18.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f83dc091f710
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-variant
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:52:25.058Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75cf18c647ea

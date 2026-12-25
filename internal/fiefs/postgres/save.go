@@ -111,14 +111,23 @@ func (s *Store) saveFief(ctx context.Context, c *app.Change) error {
 	if !f.HandedOverAt.IsZero() {
 		handedOverAt = f.HandedOverAt
 	}
+	var thesis fiefs.ThesisVersion
+	if c.Decision != nil {
+		thesis = c.Decision.Thesis
+	}
+	// Only the approval of a new fief sets the thesis's version, and voiding it, which
+	// has the fief proposed again, takes it back.
 	err = s.expectOne(ctx, `
 		UPDATE fiefs.fief SET
 			version = version + 1, state = $3, mode = $4, suspension = $5, drawdown_limit = $6, lease = $7, gains = $8, ceiling = $9,
 			reserved = $10, cost = $11, exit_reserve = $12, shortfall = $13, handed_over_at = $14, handed_over_cost = $15,
-			handed_over_exit = $16, voided = $17, changed_at = $18, account_id = $19
+			handed_over_exit = $16, voided = $17, changed_at = $18, account_id = $19,
+			thesis_version = CASE WHEN $3 = 'proposed' THEN NULL ELSE COALESCE(NULLIF($20, 0), thesis_version) END,
+			thesis_sha256 = CASE WHEN $3 = 'proposed' THEN NULL ELSE COALESCE(NULLIF($21, ''), thesis_sha256) END
 		WHERE fief_id = $1 AND version = $2`,
 		string(f.ID), c.Was.Version, string(f.State), string(f.Mode), string(f.Suspension), n.drawdown, n.lease, string(f.Budget.Record().Gains), n.ceiling,
-		n.reserved, n.cost, n.exit, n.shortfall, handedOverAt, n.handedCost, n.handedExit, string(f.Voided), c.At, string(f.Account))
+		n.reserved, n.cost, n.exit, n.shortfall, handedOverAt, n.handedCost, n.handedExit, string(f.Voided), c.At, string(f.Account),
+		thesis.Number, thesis.SHA256)
 	switch {
 	case errors.Is(err, errRefused):
 		return app.ErrStale

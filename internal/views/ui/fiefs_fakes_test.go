@@ -257,7 +257,7 @@ func activeOrders() []*viewsv1.FiefOrder {
 			Decision: allowed, RoutingDecision: allowed, FilledQuantity: "40",
 			Fills: []*viewsv1.FiefFill{{Id: "fill-1", Quantity: "40", Price: eur("10.00"), Fee: eur("2.00"), FilledAt: fiefTime(49)}},
 		},
-		{Id: "intent-unreadable", Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_WORKING, SubmittedAt: fiefTime(40), Unreadable: true},
+		{Id: "intent\u200b-unreadable\u202e", Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_WORKING, SubmittedAt: fiefTime(40), Unreadable: true},
 	}
 }
 
@@ -290,7 +290,7 @@ func suspendedHistory() []*viewsv1.FiefHistoryEntry {
 		transition(80, &viewsv1.FiefTransition{
 			From: viewsv1.FiefState_FIEF_STATE_ACTIVE, To: viewsv1.FiefState_FIEF_STATE_SUSPENDED, Suspension: viewsv1.FiefSuspension_FIEF_SUSPENSION_LEASE_BREACH,
 		}),
-		{At: fiefTime(80), What: &viewsv1.FiefHistoryEntry_Breach{Breach: &viewsv1.FiefBreach{Kind: viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_LEASE, FillId: "fill-too-large"}}},
+		{At: fiefTime(80), What: &viewsv1.FiefHistoryEntry_Breach{Breach: &viewsv1.FiefBreach{Kind: viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_LEASE, FillId: "fill-too\u200b-large\u202e"}}},
 		transition(20, &viewsv1.FiefTransition{From: viewsv1.FiefState_FIEF_STATE_APPROVED, To: viewsv1.FiefState_FIEF_STATE_ACTIVE}),
 	}
 }

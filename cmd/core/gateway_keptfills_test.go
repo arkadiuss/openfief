@@ -144,7 +144,7 @@ func TestOrderWithAKeptFillIsNotSettledByTheOwner(t *testing.T) {
 	f.conn.Cut(f.clock.now())
 	f.tryFor(t, 5*time.Minute)
 	f.want(t, "buy-1", "routed working 0")
-	if err := f.settle(t, "buy-1", 0); !errors.Is(err, executionapp.ErrFillKept) {
+	if err := f.settle(t, "buy-1"); !errors.Is(err, executionapp.ErrFillKept) {
 		t.Errorf("settling: %v, want ErrFillKept", err)
 	}
 	if slices.Contains(f.events(t, "fief-1"), "order.settled_by_owner") {
@@ -410,5 +410,53 @@ func (f *gatewayFixture) within(t *testing.T, d time.Duration, query string) boo
 		case <-end:
 			return false
 		}
+	}
+}
+
+// misreported has somebody buy n units directly, which the broker reports as a fill of the
+// intent's order, saying what was traded.
+func (f *gatewayFixture) misreported(t *testing.T, r execution.ClientRef, id fiefs.FillID, side execution.Side, n int64) {
+	t.Helper()
+	f.ownerTrades(t, side, n)
+	f.conn.Report(&executionapp.BrokerEvent{
+		Kind: executionapp.EventFill, Ref: r, BrokerID: "direct-" + execution.BrokerOrderID(id), Quantity: quantity(100), Limit: zloty(t, "100"),
+		Fill:       execution.Fill{ID: id, Quantity: quantity(n), Price: zloty(t, "100"), Fee: zloty(t, "1"), At: f.at},
+		Instrument: f.in, Side: side,
+	})
+}
+
+// TestMisreportedFillIsTheAccounts has the broker report a direct trade as a fill of
+// buy-1's order, also while the fief can't be read: once the owner said that it isn't the
+// fief's, it is booked on the account as it was traded, the account agrees with its
+// ledger, and the fief goes on (D-294).
+func TestMisreportedFillIsTheAccounts(t *testing.T) {
+	t.Parallel()
+	for name, damaged := range map[string]bool{"in order": false, "after a repair": true} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGatewayFixture(t)
+			f.trading(t, "fief-1")
+			f.placed(t, "buy-1", execution.SideBuy, 10)
+			f.run(t)
+			if damaged {
+				f.sql(t, "UPDATE fiefs.fief SET reserved = reserved + 1")
+			}
+			f.misreported(t, ref("fief-1", "buy-1"), "exec-direct", execution.SideBuy, 2)
+			noErr(t, "receiving", f.gateway.ReceiveEvents(t.Context()))
+			if damaged {
+				f.sql(t, "UPDATE fiefs.fief SET reserved = reserved - 1")
+			}
+			f.runFor(t, 3*time.Minute)
+			f.wantFindings(t, "other_units  0/2, other_cash  100000/99799")
+			f.wantFief(t, "fief-1", fiefs.StateSuspended, fiefs.SuspensionReconciliation)
+			if got := f.answers(t, "fief-1", f.keptFor(t, "fief-1")); !got.Booked {
+				t.Errorf("the answer did %+v, want the fill booked", got)
+			}
+			f.wantEvents(t, "kept_fill.booked_outside", 1)
+			f.runFor(t, 3*time.Minute)
+			f.wantFindings(t, "")
+			f.want(t, "buy-1", "released cancelled 0")
+			noErr(t, "approving again", f.approveAgain(t, "fief-1"))
+		})
 	}
 }

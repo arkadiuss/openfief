@@ -1574,3 +1574,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db7386ed0dd1
+  - type: specified_by
+    from: REQ-decision-d292-2-unaccounted-orders-settled-together
+    to: SCEN-execution-unaccounted-orders-together
+    created_at: 2026-12-24T19:55:28.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7306930c671

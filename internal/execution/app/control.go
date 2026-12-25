@@ -235,7 +235,8 @@ func (l *BudgetLedger) HandOver(ctx context.Context, fief fiefs.ID) (fiefs.Holdi
 //
 // No intent waits then: what suspended the fief released its agent's, and a
 // sell-all's still open fails it with fiefs.ErrNotSettled. While a fill of its orders
-// is kept that isn't in its books it fails with ErrFillKept, and while a kill stands
+// is kept that isn't in its books it fails with ErrFillKept, unless r names what the owner
+// settled by hand (ByHand) with ErrByHandNotNamed, and while a kill stands
 // over the fief with fiefsapp.ErrKilled (D-275).
 func (l *BudgetLedger) Reapprove(ctx context.Context, fief fiefs.ID, r *fiefs.Reactivation) (kernel.Money, error) {
 	var rest kernel.Money
@@ -287,6 +288,9 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	if kept := l.noneKept(ctx, s.was.Fief.ID, anyKept); kept != nil {
 		return kept
 	}
+	if bad := l.nameByHand(ctx, s.was.Fief.ID, r); bad != nil {
+		return bad
+	}
 	if err = l.money.CheckReapproval(ctx, s.was, &next, r.TopUp.Sign() > 0); err != nil {
 		return fmt.Errorf("comparing with the cash: %w", err)
 	}
@@ -324,5 +328,13 @@ func askedReactivation(r *fiefs.Reactivation) string {
 	if r.Settings != nil {
 		settings = askedSettings(r.Settings)
 	}
-	return fiefsapp.Asked(string(r.Mode), settings, fiefsapp.AskedMoney(r.TopUp), strconv.FormatBool(r.Restore))
+	asked := fiefsapp.Asked(string(r.Mode), settings, fiefsapp.AskedMoney(r.TopUp), strconv.FormatBool(r.Restore))
+	for _, id := range sortedNames(r.SettledOrders) {
+		// Quoted, since an intent's ID may be any text.
+		asked = fiefsapp.Asked(asked, strconv.Quote(id))
+	}
+	for _, id := range sortedNames(namesOf(r.AnsweredFills)) {
+		asked = fiefsapp.Asked(asked, "fill:"+strconv.Quote(id))
+	}
+	return asked
 }

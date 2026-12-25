@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms",
   "verdict": "keeps",
-  "note": "The owner still names the mode when approving, empty is refused and approve-each is still suggested; the change adds the account beside it. The author allowed checked reviews on 2026-12-24.",
+  "note": "One new field, the thesis version the owner approves the fief with. The mode is still named by the owner and never defaulted. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:56c4a0b97c894ba07ff39104c371b2273a3e449df222d092e15457706871ca2a",
-  "codeHash": "sha256:47c4528fbe3bc13da2bca2e605d2b817a2642962f60c15f5f466dee980b4556f",
+  "codeHash": "sha256:0da54aa76738d680e3306a5302eedec250d1b429b02f56fb8f3f9560b5fe89f9",
   "startLine": 185,
-  "endLine": 208,
-  "recordedAt": "2026-12-24T09:42:06.119Z"
+  "endLine": 211,
+  "recordedAt": "2026-12-24T16:23:01.054Z"
 }

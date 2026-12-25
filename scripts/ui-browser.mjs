@@ -1043,9 +1043,11 @@ async function addPasskey(browser) {
   check(await sideways(page) <= 0, 'add a passkey: step 2 scrolls sideways at 360 px');
   await page.screenshot({ path: path.join(out, 'phone360-light-add-passkey-confirm.png'), fullPage: true });
   const finished = page.waitForResponse((r) => r.url() === base + '/settings/passkeys/finish', { timeout: 30_000 });
+  // The page leaves by itself after the answer: a goto before that has happened would clash with it.
+  const left = page.waitForNavigation({ waitUntil: 'networkidle', timeout: 30_000 });
   await page.click('[data-webauthn="enroll-confirm"]');
   check((await finished).status() === 200, 'add a passkey: the signature was not taken');
-  await page.waitForLoadState('networkidle');
+  await left;
   const { credentials } = await cdp.send('WebAuthn.getCredentials', { authenticatorId });
   check(credentials.length === 2, `add a passkey: the authenticator holds ${credentials.length} passkeys, want 2`);
 
@@ -1165,6 +1167,11 @@ async function approvals(browser) {
   await Promise.all([page.waitForURL('**/approvals/00112233445566aa?unsure'), button.click()]);
   check(await page.locator('[data-approval-unsure]').isVisible() && await status() === 'Waiting for you', 'approvals: a signature nobody answered does not say that its outcome is unknown');
   check(await sideways(page) <= 0, 'approvals: the page of a lost answer scrolls sideways at 360 px');
+  await page.unroute('**/sign/finish');
+  await page.goto(base + '/inbox/approvals/00112233445566aa', { waitUntil: 'networkidle' });
+  await page.route('**/sign/finish', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await Promise.all([page.waitForURL('**/approvals/**'), page.waitForNavigation({ waitUntil: 'networkidle' }), button.click()]);
+  check(page.url().endsWith('/approvals/00112233445566aa?unsure'), `approvals: an answer that says nothing leads to ${page.url()}`);
   await page.unroute('**/sign/finish');
   await page.goto(base + '/inbox/approvals/00112233445566aa', { waitUntil: 'networkidle' });
   await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), button.click()]);

@@ -1784,3 +1784,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44094dea862e
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-openorders
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:05:31.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47c813511314
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-openorders
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:05:31.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-386071e597e3
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-openorders
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:05:31.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c866919ffc1
+  - type: verified_by
+    from: SCEN-execution-listed-order-ends-by-list
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T17:07:12.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84ee3116601c
+  - type: verified_by
+    from: SCEN-execution-listed-order-ends-by-list
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:07:12.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1586f84fdf5
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-leaves
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:52:36.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3181463cd134

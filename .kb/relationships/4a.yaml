@@ -1385,27 +1385,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cbcea6511497
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-settled
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:36:28.116Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5239524e13d0
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-settled
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:36:28.215Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-908d08c5ec3f
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-settled
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:36:28.311Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0595853386b4
   - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-fiefnames-accounts
     to: TEST-core-fief-pages
@@ -1413,3 +1392,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-699f2f40d438
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-place-any
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:48:14.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97e33e3327e5
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-place-any
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:48:14.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4133b7294e53
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-place-any
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:48:14.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2b7a9a4df52
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-oforder
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:41:52.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55d9fa10d0ba
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-oforder
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:41:52.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db5ce82dc1c0
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-oforder
+    to: REQ-execution-unaccounted-orders-together
+    created_at: 2026-12-24T13:41:52.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40217d76a534
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-newfief-same
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:38:50.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1b75776c04c
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-newfief-same
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:38:50.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56cd8799fda9

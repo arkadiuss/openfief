@@ -13,6 +13,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/arkadiuss/openfief/internal/views"
 )
@@ -130,6 +131,9 @@ func (v *Views) Fief(ctx context.Context, by Caller, id string) (views.Fief, err
 	if err := v.checkOwner(ctx, by); err != nil {
 		return views.Fief{}, err
 	}
+	if !names(id) {
+		return views.Fief{}, ErrUnknownFief
+	}
 	got, err := v.fiefs.Fief(ctx, id)
 	if err != nil {
 		return views.Fief{}, fmt.Errorf("reading the fief: %w", err)
@@ -147,6 +151,9 @@ func (v *Views) Orders(ctx context.Context, by Caller, fief string, awaiting boo
 	size, after, err := p.after()
 	if err != nil {
 		return nil, "", err
+	}
+	if !names(fief) {
+		return nil, "", nil
 	}
 	got, err := v.orders.Orders(ctx, fief, awaiting, after, size+1)
 	if err != nil {
@@ -172,6 +179,9 @@ func (v *Views) History(ctx context.Context, by Caller, fief string, p Page) ([]
 	before, err := views.ParseFiefHistoryCursor(p.Token)
 	if err != nil {
 		return nil, "", fmt.Errorf("paging: %w", err)
+	}
+	if !names(fief) {
+		return nil, "", nil
 	}
 	got, err := v.fiefs.History(ctx, fief, before, size+1)
 	if err != nil {
@@ -205,6 +215,10 @@ func (p Page) after() (size int, id string, err error) { //nolint:nonamedreturns
 	}
 	return size, id, nil
 }
+
+// names says whether id can be a fief's: a store keeps no text with a NUL, and fails
+// when it is asked for one.
+func names(id string) bool { return !strings.ContainsRune(id, 0) }
 
 // cut returns at most size of rows, and whether there are more.
 func cut[T any](rows []T, size int) ([]T, bool) {
