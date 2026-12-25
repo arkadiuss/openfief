@@ -1490,3 +1490,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c616bdbadd16
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-testnewfiefwhoserulesend
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:30:13.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe145557565a

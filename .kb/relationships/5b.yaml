@@ -1350,3 +1350,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9f78d19f21
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-rulechangeof
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:23:16.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79867460a691
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-rulechangeof
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T06:23:16.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad2832364ee5
+  - type: implements
+    from: SYM-approval-cmd-core-fiefruleapproval-rulechangeof
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:23:16.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d46cbe4a7df4
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-listed
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:24:30.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9a79f40729c
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-listed
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:24:30.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e56de287515

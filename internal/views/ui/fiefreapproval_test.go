@@ -23,7 +23,7 @@ func signedReapproval() approvals.Reapproval {
 		Was:   approvals.Autonomy{Mode: "autotrade", Gains: "compound", Ceiling: pln("9000"), DrawdownLimit: "20"},
 		To:    approvals.Autonomy{Mode: "approve_each", Gains: "compound", Ceiling: pln("8000"), DrawdownLimit: "30"},
 		Worth: approvals.Worth{Oldest: "2026-10-30", Peak: *pln("5600"), Value: *pln("4900"), Fall: "12.5"},
-		TopUp: pln("250"), RestoreExitReserve: true,
+		TopUp: pln("250"), RestoreExitReserve: true, Rules: approvals.Rules{Now: signedRuleSet(""), Change: "fiefs.rule-change.v1\nseen=3\n" + signedRuleSet("max_intents=8")},
 		SettledOrders: []approvals.SettledOrder{{
 			Intent: approvals.Quote("buy-1\nMode: manual"), Side: "buy", ISIN: "PL0000000001", Symbol: `"AAA"`, Units: "5", Filled: "3", Limit: *pln("100"),
 		}},
@@ -48,6 +48,7 @@ func TestReapprovalSaysAllThatIsSigned(t *testing.T) {
 		"To.Mode": "autotrade", "To.Gains": "sweep", "To.Ceiling.Amount": "8001", "To.Ceiling.Currency": "EUR", "To.DrawdownLimit": "31",
 		"Worth.Oldest": "2026-10-29", "Worth.Peak.Amount": "5601", "Worth.Peak.Currency": "EUR", "Worth.Value.Amount": "4901", "Worth.Value.Currency": "EUR", "Worth.Fall": "12.6",
 		"TopUp.Amount": "251", "TopUp.Currency": "EUR", "RestoreExitReserve": false,
+		"Rules.Now": signedRuleSet("max_intents=9"), "Rules.Change": "fiefs.rule-change.v1\nseen=4\n" + signedRuleSet("max_intents=8"),
 		"SettledOrders.Intent": `"buy-2"`, "SettledOrders.Side": "sell", "SettledOrders.ISIN": "PL0000000003", "SettledOrders.Symbol": `"CCC"`,
 		"SettledOrders.Units": "6", "SettledOrders.Filled": "4", "SettledOrders.Limit.Amount": "102", "SettledOrders.Limit.Currency": "EUR",
 		"AnsweredFills.Fill": `"exec-6"`, "AnsweredFills.Order": `"order-6"`, "AnsweredFills.Account": `"account-6"`, "AnsweredFills.Side": "", "AnsweredFills.ISIN": "",
@@ -118,6 +119,7 @@ func TestReapprovalOnItsPage(t *testing.T) {
 	wantBody(t, rec, "Make a suspended fief active again", "the broker&#39;s report didn&#39;t match", "Approve-each", "Before: Autotrade", "30% below its highest value",
 		"Worth when you were asked", "4900 PLN, which is 12.5% below its highest value, 5600 PLN", "the close of 2026-10-30", "everything so far: 7",
 		"Still differs from the broker", "holds less of an instrument than its fiefs do", "The broker has 1 PLN less than the books", "Up to 250 PLN",
+		"Version 3 of them, which you saw", "At most 8 orders in 1 hour. Before: At most 7 orders in 1 hour",
 		"Buy 5 units of PL0000000001", "at a limit of 100 PLN", "settled with 3 units filled", `&#34;buy-1\nMode: manual&#34;`, "Sell 2 units of PL0000000002", "Approve with your passkey")
 }
 

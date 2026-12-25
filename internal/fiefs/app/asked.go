@@ -22,11 +22,8 @@ type Leased struct {
 }
 
 // NewFief is a new fief as the owner is asked to approve it (D-235, D-237, D-246): all
-// that Fiefs.Approve sets, and whose the fief is.
-//
-// It holds no instruments and no parameters of the pre-trade rules (D-242), since a
-// fief has none yet. Until it does, an approval of it isn't one of all the owner is to
-// decide, so the core serves no approvals of this kind.
+// that Fiefs.ApproveWithRules sets, the instruments it may trade and the parameters of its
+// pre-trade rules among it (D-239, D-242), and whose the fief is.
 type NewFief struct {
 	Leased
 
@@ -36,6 +33,7 @@ type NewFief struct {
 	// Ceiling is zero for a fief whose gains don't compound.
 	Ceiling       kernel.Money
 	DrawdownLimit kernel.Decimal
+	Rules         fiefs.RuleSet
 }
 
 // LeaseChange is a change of a fief's lease as the owner is asked to approve it, with
@@ -63,10 +61,35 @@ type ModeChange struct {
 	Lease, Ceiling kernel.Money
 }
 
+// RuleChange is a looser rule set of an active fief as the owner is asked to approve it,
+// with the one it has now and what the agent does with it on its own (D-244, D-265).
+type RuleChange struct {
+	Leased
+
+	Mode fiefs.Mode
+	// Was is the rule set in force, zero for none.
+	Was fiefs.RuleSet
+	// Change is the new one, with the version of the one the owner saw.
+	Change fiefs.RuleChange
+}
+
+// Same reports whether c and d say the same.
+func (c *RuleChange) Same(d *RuleChange) bool {
+	return c.Leased == d.Leased && c.Mode == d.Mode && c.Was.Equal(&d.Was) && sameRuleChange(&c.Change, &d.Change)
+}
+
+// sameRuleChange reports whether a and b say the same, or are both none.
+func sameRuleChange(a, b *fiefs.RuleChange) bool {
+	if a == nil || b == nil {
+		return a == b
+	}
+	return a.Canonical() == b.Canonical()
+}
+
 // Same reports whether f and g say the same, whatever way their numbers are held.
 func (f *NewFief) Same(g *NewFief) bool {
 	return f.Leased == g.Leased && f.Mode == g.Mode && f.Gains == g.Gains && f.DrawdownLimit.Equal(g.DrawdownLimit) &&
-		sameMoney(f.Lease, g.Lease) && sameMoney(f.Ceiling, g.Ceiling)
+		sameMoney(f.Lease, g.Lease) && sameMoney(f.Ceiling, g.Ceiling) && f.Rules.Equal(&g.Rules)
 }
 
 // Same reports whether c and d say the same.
@@ -100,6 +123,7 @@ type Requests interface {
 	RequestLeaseChange(ctx context.Context, owner OwnerSessionID, c *LeaseChange) (RequestID, error)
 	RequestModeChange(ctx context.Context, owner OwnerSessionID, c *ModeChange) (RequestID, error)
 	RequestReapproval(ctx context.Context, owner OwnerSessionID, r *Reapproval) (RequestID, error)
+	RequestRuleChange(ctx context.Context, owner OwnerSessionID, c *RuleChange) (RequestID, error)
 }
 
 // ThesisVersions reads the versions of theses, which the thesis context keeps.

@@ -22,7 +22,7 @@ func signedNewFief() approvals.NewFief {
 	return approvals.NewFief{
 		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: signedThesis(), Account: "account-1",
 		Lease: approvals.Amount{Amount: "5000", Currency: "PLN"}, Mode: "approve_each", Gains: "compound",
-		Ceiling: &approvals.Amount{Amount: "9000", Currency: "PLN"}, DrawdownLimit: "20",
+		Ceiling: &approvals.Amount{Amount: "9000", Currency: "PLN"}, DrawdownLimit: "20", RuleSet: signedRuleSet(""),
 	}
 }
 
@@ -179,7 +179,7 @@ func TestFiefViewsSayAllThatIsSigned(t *testing.T) {
 	whole := signedNewFief()
 	said, _ := wordsOf(t, approvals.KindNewFief, whole)
 	checkEveryPartSaid(t, approvals.KindNewFief, whole, with(map[string]any{
-		"Lease.Amount": "5000.01", "Lease.Currency": "EUR", "Mode": "autotrade", "Gains": "sweep", "DrawdownLimit": "20.5",
+		"Lease.Amount": "5000.01", "Lease.Currency": "EUR", "Mode": "autotrade", "Gains": "sweep", "DrawdownLimit": "20.5", "RuleSet": signedRuleSet("max_intents=8"),
 		"Ceiling.Amount": "9000.01", "Ceiling.Currency": "EUR",
 	}))
 	whole.Gains, whole.Ceiling = "sweep", nil

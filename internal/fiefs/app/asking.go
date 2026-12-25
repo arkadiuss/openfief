@@ -27,6 +27,9 @@ var (
 	// one approval can name. Making it active again would leave some of it unsigned, so what
 	// is left to do is to revoke it.
 	ErrTooMuchByHand = errors.New("more was settled by hand than an approval can name")
+	// ErrTooManyRules reports a rule set, or a change of one, that says more than an approval
+	// can hold: it lists too many instruments.
+	ErrTooManyRules = errors.New("the rule set lists more than an approval can name")
 	// ErrIntentsWait reports a mode that can't change while an intent waits for the owner.
 	ErrIntentsWait = errors.New("an intent waits for the owner")
 )
@@ -38,8 +41,8 @@ var errRehearsed = errors.New("tried")
 const rehearsal fiefs.Approval = "rehearsal"
 
 // Asking is how the owner asks for the changes of a fief that need their approval, a
-// new fief, a lease change, a move to a more autonomous mode (D-244) and making a
-// suspended fief active again (D-270), and how the approval, once they give it, changes
+// new fief, a lease change, a move to a more autonomous mode, a looser rule set (D-244) and
+// making a suspended fief active again (D-270), and how the approval, once they give it, changes
 // the fief.
 //
 // Only the owner asks: each needs the ID of the session they act in, and nothing an agent
@@ -75,6 +78,7 @@ type FiefTerms struct {
 	Gains         fiefs.Gains
 	Ceiling       kernel.Money
 	DrawdownLimit kernel.Decimal
+	Rules         fiefs.RuleSet
 }
 
 // AskNewFief asks for the approval of the proposed fief id on the terms.
@@ -114,7 +118,7 @@ func (a *Asking) AskModeChange(ctx context.Context, owner OwnerSessionID, id fie
 func (a *Asking) TakeNewFief(ctx context.Context, by fiefs.Approval, signed *NewFief, approve func(context.Context, *NewFief) error) error {
 	c := a.newFief(signed.Fief, &FiefTerms{
 		ThesisVersion: signed.Version.Number, Account: signed.Account, Mode: signed.Mode,
-		Gains: signed.Gains, Ceiling: signed.Ceiling, DrawdownLimit: signed.DrawdownLimit,
+		Gains: signed.Gains, Ceiling: signed.Ceiling, DrawdownLimit: signed.DrawdownLimit, Rules: signed.Rules,
 	})
 	if err := take(ctx, a, by, signed, c, approve); err != nil {
 		return fmt.Errorf("taking the approval of a new fief: %w", err)
@@ -236,7 +240,7 @@ func (a *Asking) newFief(id fiefs.ID, terms *FiefTerms) *asked[NewFief] {
 			}
 			out := &NewFief{
 				Leased: leased(r), Lease: r.Fief.Budget.Lease().Amount(), Mode: terms.Mode, Gains: cmp.Or(terms.Gains, fiefs.GainsSweep),
-				DrawdownLimit: terms.DrawdownLimit,
+				DrawdownLimit: terms.DrawdownLimit, Rules: terms.Rules,
 			}
 			if !terms.Ceiling.IsZero() {
 				out.Ceiling = terms.Ceiling
@@ -245,10 +249,10 @@ func (a *Asking) newFief(id fiefs.ID, terms *FiefTerms) *asked[NewFief] {
 			return out, nil
 		},
 		apply: func(ctx context.Context, f *NewFief, by fiefs.Approval) error {
-			return a.fiefs.Approve(ctx, id, &fiefs.Terms{
+			return a.fiefs.ApproveWithRules(ctx, id, &fiefs.Terms{
 				Approval: by, Account: f.Account, Mode: f.Mode, Thesis: f.Version,
 				Gains: f.Gains, Ceiling: f.Ceiling, DrawdownLimit: f.DrawdownLimit,
-			})
+			}, &f.Rules)
 		},
 		same: (*NewFief).Same,
 	}

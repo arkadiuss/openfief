@@ -1840,3 +1840,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-264116890925
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-fiefapprovalworld-wantsigned
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:29:21.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bce55702329

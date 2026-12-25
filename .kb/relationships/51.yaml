@@ -1483,3 +1483,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2297a7283aa
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-lines-sides
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:26:15.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ed50d044c35
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-lines-sides
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:26:15.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47966a0f9d21

@@ -17,10 +17,23 @@ import (
 // RequestReapproval puts before the owner that a suspended fief becomes active again.
 func (f *fiefApprovals) RequestReapproval(ctx context.Context, owner fiefsapp.OwnerSessionID, r *fiefsapp.Reapproval) (fiefsapp.RequestID, error) {
 	id, err := requestFief(ctx, f.approvals, owner, reapprovalFormat(), r)
-	if errors.Is(err, approvals.ErrTooLong) {
-		return "", fmt.Errorf("%w: %w", fiefsapp.ErrTooMuchByHand, err)
+	why := fiefsapp.ErrTooMuchByHand
+	if bare := *r; r.RuleChange != nil && err != nil {
+		// What was settled may fit with the rule set the fief has.
+		bare.RuleChange = nil
+		if _, bad := approvals.Encode(signedReapproval(&bare)); bad == nil {
+			why = fiefsapp.ErrTooManyRules
+		}
 	}
-	return id, err
+	return id, tooLong(err, why)
+}
+
+// tooLong returns err, as why when it is of a content that says more than an approval holds.
+func tooLong(err, why error) error {
+	if errors.Is(err, approvals.ErrTooLong) {
+		return fmt.Errorf("%w: %w", why, err)
+	}
+	return err
 }
 
 func reapprovalFormat() fiefFormat[fiefsapp.Reapproval, approvals.Reapproval] {
@@ -83,7 +96,7 @@ func signedReapproval(r *fiefsapp.Reapproval) approvals.Reapproval {
 		Worth: approvals.Worth{
 			Oldest: signedDay(r.Worth.Oldest), Peak: signedAmount(r.Worth.Peak), Value: signedAmount(r.Worth.Value), Fall: r.Worth.Fall.String(),
 		},
-		TopUp: signedIfAny(r.TopUp), RestoreExitReserve: r.Restore,
+		TopUp: signedIfAny(r.TopUp), RestoreExitReserve: r.Restore, Rules: approvals.Rules{Now: r.Rules.Canonical(), Change: signedRuleChange(r.RuleChange)},
 		SettledOrders: make([]approvals.SettledOrder, 0, len(r.Orders)), AnsweredFills: make([]approvals.AnsweredFill, 0, len(r.Fills)),
 	}
 	for i := range r.Orders {
@@ -145,6 +158,7 @@ func reapprovalOf(c *approvals.Reapproval) (*fiefsapp.Reapproval, error) {
 		Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), Lease: p.money(&c.Lease),
 		Suspension: p.suspension(&c.Suspension),
 		Was:        p.autonomy(&c.Was), To: p.autonomy(&c.To), TopUp: p.money(c.TopUp), Restore: c.RestoreExitReserve,
+		Rules: partIfAny(p, c.Rules.Now, ruleSetOf), RuleChange: partIfAny(p, c.Rules.Change, ruleChangeOf),
 		Worth: fiefsapp.WorthSeen{
 			Valued: fiefsapp.Valued{
 				Valuation: fiefs.Valuation{Peak: p.money(&c.Worth.Peak), Value: p.money(&c.Worth.Value)}, Oldest: partIfAny(p, c.Worth.Oldest, kernel.ParseDate),

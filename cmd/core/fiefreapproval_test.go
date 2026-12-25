@@ -463,7 +463,7 @@ func TestReapprovalTooLongToSign(t *testing.T) {
 	t.Parallel()
 	w := newFiefApprovalWorld(t)
 	byHand(t, w)
-	w.strays(t, fiefs.FillID(strings.Repeat("a", approvals.MaxReapproval)), true)
+	w.strays(t, fiefs.FillID(strings.Repeat("a", approvals.MaxListing)), true)
 	_, err := askAgain(&fiefsapp.ReapprovalTerms{})(t, w)
 	if rule, denied := fiefsapp.RefusalOf(err); !errors.Is(err, fiefsapp.ErrTooMuchByHand) || !denied || rule.Rule != "too_much_by_hand" || rule.Reason != "" {
 		t.Errorf("asking: %v, by %+v", err, rule)

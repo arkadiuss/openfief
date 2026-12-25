@@ -330090,3 +330090,946 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-ui-fiefs
+  - id: SYM-approval-fiefs-app-asked-rulechange
+    title: RuleChange
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:21:42.433Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-fiefs-app-asked-rulechange-same
+    title: RuleChange.Same
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:21:51.144Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-fiefs-app-asked-samerulechange
+    title: sameRuleChange
+    status: active
+    sourceFile: internal/fiefs/app/asked.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:21:59.280Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-fiefs-app-askingrules-asking-askrulechange
+    title: Asking.AskRuleChange
+    status: active
+    sourceFile: internal/fiefs/app/askingrules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:22:07.185Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-fiefs-app-askingrules-asking-takerulechange
+    title: Asking.TakeRuleChange
+    status: active
+    sourceFile: internal/fiefs/app/askingrules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:22:15.203Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-fiefs-app-askingrules-asking-rulechange
+    title: Asking.ruleChange
+    status: active
+    sourceFile: internal/fiefs/app/askingrules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:22:23.294Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-fiefs-app-reapproving-reapproval-sameterms
+    title: Reapproval.sameTerms
+    status: active
+    sourceFile: internal/fiefs/app/reapproving.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:22:31.241Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-cmd-core-fiefruleapproval-rulechangeformat
+    title: ruleChangeFormat
+    status: active
+    sourceFile: cmd/core/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:22:39.297Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-cmd-core-fiefruleapproval-signedlooserrules
+    title: signedLooserRules
+    status: active
+    sourceFile: cmd/core/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:22:47.360Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-cmd-core-fiefruleapproval-looserrulesof
+    title: looserRulesOf
+    status: active
+    sourceFile: cmd/core/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:22:56.120Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-cmd-core-fiefruleapproval-signedrulechange
+    title: signedRuleChange
+    status: active
+    sourceFile: cmd/core/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:23:04.550Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-cmd-core-fiefruleapproval-rulechangeof
+    title: ruleChangeOf
+    status: active
+    sourceFile: cmd/core/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:23:12.543Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-cmd-core-fiefruleapproval-rulesetof
+    title: ruleSetOf
+    status: active
+    sourceFile: cmd/core/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:23:20.624Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-cmd-core-fiefruleapproval-rulesetsaying
+    title: ruleSetSaying
+    status: active
+    sourceFile: cmd/core/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:23:28.584Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-cmd-core-fiefruleapproval-fiefapprovals-requestrulechange
+    title: fiefApprovals.RequestRuleChange
+    status: active
+    sourceFile: cmd/core/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:23:37.227Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-signed-rules
+      - type: implements
+        target: REQ-fiefs-too-many-rules
+  - id: SYM-approval-cmd-core-fiefreapproval-toolong
+    title: tooLong
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:23:46.605Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rule-approval
+      - type: implements
+        target: REQ-fiefs-too-many-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-rulechange
+    title: RuleChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:23:55.950Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-rules
+    title: Rules
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:24:05.281Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-ruleset
+    title: RuleSet
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:24:14.958Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-listed
+    title: Listed
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:24:24.383Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-readruleset
+    title: ReadRuleSet
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:24:35.534Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-readrulechange
+    title: ReadRuleChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:24:43.811Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines
+    title: lines
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:24:51.562Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines-must
+    title: lines.must
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:24:59.751Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines-next
+    title: lines.next
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:25:07.666Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines-value
+    title: lines.value
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:25:15.287Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines-number
+    title: lines.number
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:25:23.812Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines-amount
+    title: lines.amount
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:25:32.893Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines-count
+    title: lines.count
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:25:43.183Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines-time
+    title: lines.time
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:25:52.872Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines-seconds
+    title: lines.seconds
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:26:01.476Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines-sides
+    title: lines.sides
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:26:10.892Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-lines-instruments
+    title: lines.instruments
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:26:20.168Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-plainsymbol
+    title: plainSymbol
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:26:28.586Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-checkruleset
+    title: checkRuleSet
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:26:37.036Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-rules-check
+    title: Rules.check
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:26:44.883Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-app-answer-approvals-rules-rulechange-check
+    title: RuleChange.check
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:26:52.535Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-rule-text
+      - type: implements
+        target: REQ-fiefs-signed-rules
+  - id: SYM-approval-views-ui-fiefruleapproval-rulechangewords
+    title: ruleChangeWords
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:27:02.552Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-rule-approval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefruleapproval-rulefacts
+    title: ruleFacts
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:27:11.797Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-rule-approval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefruleapproval-listedfacts
+    title: listedFacts
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:27:21.648Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-rule-approval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefruleapproval-parameterfacts
+    title: parameterFacts
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:27:35.398Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-rule-approval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefruleapproval-sideswords
+    title: sidesWords
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:27:49.478Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-rule-approval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefruleapproval-windowwords
+    title: windowWords
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:28:01.600Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-rule-approval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-views-ui-fiefruleapproval-turnoverwords
+    title: turnoverWords
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:28:13.271Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-rule-approval
+      - type: implements
+        target: REQ-ui-fief-approval-words
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-notionalto
+    title: notionalTo
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:28:25.807Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-fiefapprovalworld-changed
+    title: fiefApprovalWorld.changed
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:28:34.566Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-askrules
+    title: askRules
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:28:42.341Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-askagainwith
+    title: askAgainWith
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:28:50.452Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-tightens
+    title: tightens
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:28:58.249Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-fiefapprovalworld-wantrules
+    title: fiefApprovalWorld.wantRules
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:29:06.370Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-fiefapprovalworld-wantsigned
+    title: fiefApprovalWorld.wantSigned
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:29:16.277Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-testapprovedruleshold
+    title: TestApprovedRulesHold
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:29:27.984Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-testreapprovalsaystherulesitkeeps
+    title: TestReapprovalSaysTheRulesItKeeps
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:29:41.249Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-rulesetrules
+    title: ruleSetRules
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:29:51.987Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-damaged
+    title: damaged
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:30:00.229Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-testnewfiefwhoserulesend
+    title: TestNewFiefWhoseRulesEnd
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:30:09.760Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-fiefapprovalworld-many
+    title: fiefApprovalWorld.many
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:30:17.283Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-testrulesnobodycanapprove
+    title: TestRulesNobodyCanApprove
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:30:25.959Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-testdamagedrulesarereplaced
+    title: TestDamagedRulesAreReplaced
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:30:36.510Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-cmd-core-fiefruleapproval-test-testsignedrulesarethefiefsown
+    title: TestSignedRulesAreTheFiefsOwn
+    status: active
+    sourceFile: cmd/core/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:30:46.644Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rule-approval
+  - id: SYM-approval-views-ui-fiefruleapproval-test-signedruleset
+    title: signedRuleSet
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:30:57.192Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-rule-approval
+  - id: SYM-approval-views-ui-fiefruleapproval-test-signedlooserrules
+    title: signedLooserRules
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:31:04.845Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-rule-approval
+  - id: SYM-approval-views-ui-fiefruleapproval-test-otherrules
+    title: otherRules
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:31:12.889Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-rule-approval
+  - id: SYM-approval-views-ui-fiefruleapproval-test-testrulessayallthatissigned
+    title: TestRulesSayAllThatIsSigned
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:31:22.717Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-rule-approval
+  - id: SYM-approval-views-ui-fiefruleapproval-test-testrulechangeinwords
+    title: TestRuleChangeInWords
+    status: active
+    sourceFile: internal/views/ui/fiefruleapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:31:34.283Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-rule-approval
+  - id: SYM-approval-views-app-answer-approvals-rules-test-testruletextsareread
+    title: TestRuleTextsAreRead
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:31:46.651Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-rule-text
+  - id: SYM-approval-views-app-answer-approvals-rules-test-testruletextshaveoneform
+    title: TestRuleTextsHaveOneForm
+    status: active
+    sourceFile: internal/views/app/answer/approvals/rules_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:31:59.752Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-rule-text
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-rulesof
+    title: rulesOf
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:32:18.610Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-wholerulechange
+    title: wholeRuleChange
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:32:38.961Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-views-app-answer-approvals-content-test-injson
+    title: inJSON
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:50:27.086Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-app-answer-approvals-content-test-rulechange
+    title: ruleChange
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief to have the approvals of fiefs sign their rule sets, 2026-12-25
+      recorded_at: 2026-12-25T06:50:40.600Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats

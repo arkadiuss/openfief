@@ -28,7 +28,7 @@ func wholeNewFief(t *testing.T) *fiefsapp.NewFief {
 	t.Helper()
 	return &fiefsapp.NewFief{
 		Leased: theLeased(), Lease: zloty(t, "5000.5"), Mode: fiefs.ModeApproveEach,
-		Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000"), DrawdownLimit: kernel.NewDecimal(125, -1),
+		Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000"), DrawdownLimit: kernel.NewDecimal(125, -1), Rules: rulesOf(t, 3),
 	}
 }
 
@@ -45,6 +45,24 @@ func wholeModeChange(t *testing.T) *fiefsapp.ModeChange {
 	}
 }
 
+// rulesOf is a rule set of two instruments that takes n orders a minute.
+func rulesOf(t *testing.T, n int) fiefs.RuleSet {
+	t.Helper()
+	ins, err := brokertest.Instruments(2)
+	noErr(t, "the instruments", err)
+	r, err := fiefs.NewRuleSet(&fiefs.RuleSpec{
+		Instruments: ins, Sides: []fiefs.Side{fiefs.SideSell}, MaxNotional: zloty(t, "1500.25"), Expires: time.Date(2027, time.March, 1, 9, 30, 1, 0, time.UTC),
+		BandPercent: kernel.NewDecimal(25, -1), MaxIntents: n, Window: 61 * time.Second, MinTurnover: zloty(t, "0"),
+	}, zloty(t, "1").Currency())
+	noErr(t, "the rule set", err)
+	return r
+}
+
+func wholeRuleChange(t *testing.T) *fiefsapp.RuleChange {
+	t.Helper()
+	return &fiefsapp.RuleChange{Leased: theLeased(), Mode: fiefs.ModeAutotrade, Was: rulesOf(t, 3), Change: fiefs.RuleChange{Seen: 2, To: rulesOf(t, 4)}}
+}
+
 // wholeReapproval has one order and one fill settled by hand.
 func wholeReapproval(t *testing.T) *fiefsapp.Reapproval {
 	t.Helper()
@@ -59,7 +77,7 @@ func wholeReapproval(t *testing.T) *fiefsapp.Reapproval {
 		}}},
 		Was:   fiefsapp.Autonomy{Mode: fiefs.ModeAutotrade, Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000"), DrawdownLimit: kernel.NewDecimal(20, 0)},
 		To:    fiefsapp.Autonomy{Mode: fiefs.ModeApproveEach, Gains: fiefs.GainsCompound, Ceiling: zloty(t, "8000"), DrawdownLimit: kernel.NewDecimal(30, 0)},
-		TopUp: zloty(t, "250"), Restore: true,
+		TopUp: zloty(t, "250"), Restore: true, Rules: rulesOf(t, 3), RuleChange: &fiefs.RuleChange{Seen: 2, To: rulesOf(t, 4)},
 		Worth: fiefsapp.WorthSeen{
 			Valued: fiefsapp.Valued{Valuation: fiefs.Valuation{Peak: zloty(t, "5600"), Value: zloty(t, "4900")}, Oldest: priced},
 			Fall:   kernel.NewDecimal(125, -1),
@@ -102,6 +120,7 @@ func TestApprovalFormatsLoseNothing(t *testing.T) {
 	checkMapping(t, wholeNewFief(t), newFiefFormat(), (*fiefsapp.NewFief).Same)
 	checkMapping(t, wholeLeaseChange(t), leaseChangeFormat(), (*fiefsapp.LeaseChange).Same)
 	checkMapping(t, wholeModeChange(t), modeChangeFormat(), (*fiefsapp.ModeChange).Same)
+	checkMapping(t, wholeRuleChange(t), ruleChangeFormat(), (*fiefsapp.RuleChange).Same)
 	// What it was worth counts for no change, but nothing of it is lost.
 	checkMapping(t, wholeReapproval(t), reapprovalFormat(), func(a, b *fiefsapp.Reapproval) bool {
 		return a.Same(b) && a.Worth.Oldest == b.Worth.Oldest && a.Worth.Fall.Equal(b.Worth.Fall) && a.Worth.Peak.Equal(b.Worth.Peak) && a.Worth.Value.Equal(b.Worth.Value)
@@ -163,7 +182,7 @@ func variants[T any](t *testing.T, whole T) []variant[T] {
 // leaves returns the paths of the parts of v, by field.
 func leaves(v reflect.Value, path []int) [][]int {
 	switch v.Interface().(type) {
-	case kernel.Money, kernel.Decimal, kernel.Quantity, ledger.ISIN, kernel.Date, kernel.Currency:
+	case kernel.Money, kernel.Decimal, kernel.Quantity, ledger.ISIN, kernel.Date, kernel.Currency, fiefs.RuleSet:
 		return [][]int{path}
 	}
 	if v.Kind() == reflect.Pointer {
@@ -220,6 +239,8 @@ func otherTraded(t *testing.T, v reflect.Value) (reflect.Value, bool) {
 		ins, err := brokertest.Instruments(3)
 		noErr(t, "the instruments", err)
 		return reflect.ValueOf(ins[2].ISIN), true
+	case fiefs.RuleSet:
+		return reflect.ValueOf(rulesOf(t, was.Spec().MaxIntents+2)), true
 	case kernel.Quantity:
 		return reflect.ValueOf(was.Add(quantity(1))), true
 	case kernel.Date:

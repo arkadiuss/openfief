@@ -1742,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-340e52c4ec5a
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-testdamagedrulesarereplaced
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:30:41.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8635af74bb08

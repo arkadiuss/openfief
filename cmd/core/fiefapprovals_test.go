@@ -157,11 +157,16 @@ func askMode(to fiefs.Mode) func(*testing.T, *fiefApprovalWorld) (fiefsapp.Reque
 	}
 }
 
-// askNew asks for the approval of fief-1 on the terms.
+// askNew asks for the approval of fief-1 on the terms, with the fixture's rule set unless
+// they have one.
 func askNew(terms *fiefsapp.FiefTerms) func(*testing.T, *fiefApprovalWorld) (fiefsapp.RequestID, error) {
 	return func(t *testing.T, w *fiefApprovalWorld) (fiefsapp.RequestID, error) {
 		t.Helper()
-		return w.served.asking.AskNewFief(t.Context(), ownerSessionID, "fief-1", terms)
+		asked := *terms
+		if asked.Rules.IsZero() {
+			asked.Rules = *w.rules(t, func(*fiefs.RuleSpec) {})
+		}
+		return w.served.asking.AskNewFief(t.Context(), ownerSessionID, "fief-1", &asked)
 	}
 }
 
@@ -212,6 +217,10 @@ func askedChanges() map[string]askedChange {
 		"mode change": {
 			before: openIn(fiefs.ModeDraftOnly), ask: askMode(fiefs.ModeApproveEach), other: askMode(fiefs.ModeAutotrade), event: "fief.change_mode",
 			fits: func(_ *testing.T, r *fiefsapp.Record) bool { return r.Fief.Mode == fiefs.ModeAutotrade },
+		},
+		"rule change": {
+			before: openIn(fiefs.ModeAutotrade), ask: askRules(1, notionalTo("3000")), other: askRules(1, notionalTo("4000")), event: "fief.change_rules",
+			fits: func(_ *testing.T, r *fiefsapp.Record) bool { return r.Fief.State == fiefs.StateActive },
 		},
 		"reapproval": {
 			before: suspended, event: "fief.reapprove",
@@ -391,6 +400,7 @@ func TestRulesAreCheckedAgainWhenTaken(t *testing.T) {
 	t.Parallel()
 	kinds, all := askedChanges(), refusedChanges()
 	maps.Copy(all, reapprovalRules())
+	maps.Copy(all, ruleSetRules())
 	for name, tt := range all {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -610,12 +620,6 @@ func TestFiefKeepsTheVersionItWasApprovedWith(t *testing.T) {
 	noErr(t, "asking again", err)
 	_, err = w.approve(t, id)
 	noErr(t, "approving again", err)
-	if early := w.fiefs.Activate(t.Context(), "fief-1"); !errors.Is(early, fiefsapp.ErrNoRuleSet) {
-		t.Errorf("activating on an approval that signs no rule set: %v, want ErrNoRuleSet", early)
-	}
-	by := one[string](t, w.ledgerFixture, "SELECT approval_ref FROM fiefs.decision WHERE event = 'approve' ORDER BY decision_id DESC LIMIT 1")
-	set := &fiefsapp.StoredRuleSet{Rules: *w.rules(t, func(*fiefs.RuleSpec) {}), Version: 1, Approval: fiefs.Approval(by), SetAt: w.at}
-	noErr(t, "giving it the rule set", w.store.AddRuleSet(t.Context(), "fief-1", set))
 	noErr(t, "activating", w.fiefs.Activate(t.Context(), "fief-1"))
 	if v := w.get(t, "fief-1").ThesisVersion; v.Number != 3 {
 		t.Errorf("the fief has version %d once active, want 3", v.Number)

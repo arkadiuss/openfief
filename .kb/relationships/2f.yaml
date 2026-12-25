@@ -1245,3 +1245,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fea95523d6b2
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-rulechange
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:24:00.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-736885e07df5
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-rulechange
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:24:00.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-650db816dbb0

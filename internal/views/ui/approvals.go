@@ -484,6 +484,12 @@ func refusedWords(rule string) string {
 	case "too_much_by_hand":
 		return "You settled more by hand since you last approved this fief than one request can name, so it can't be made active again. Nothing was done. " +
 			"What is left is to revoke the fief, take over what it holds, and lease a new one."
+	case "too_many_rules":
+		return "The rules name more instruments than one request can hold. Nothing was done. Ask again with fewer."
+	case "rule_set":
+		return "The fief has no rules that hold, so nothing its agent sends could be checked. Nothing was done. Ask again with new rules."
+	case "rule_set_expired":
+		return "The rules had ended by the time you approved, so they would allow nothing. Nothing was done. Ask again with a later end."
 	case "kept_fill":
 		return "The broker reported a fill that the fief's books lack. Nothing was done. Say whether it is the fief's, and then ask again."
 	case "drawdown_limit":

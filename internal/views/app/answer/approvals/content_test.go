@@ -25,7 +25,24 @@ func newFief() NewFief {
 	l := leaseChange()
 	return NewFief{
 		Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, Lease: l.From,
-		Mode: "approve_each", Gains: "compound", Ceiling: &Amount{Amount: "9000", Currency: "PLN"}, DrawdownLimit: "20",
+		Mode: "approve_each", Gains: "compound", Ceiling: &Amount{Amount: "9000", Currency: "PLN"}, DrawdownLimit: "20", RuleSet: ruleSetText,
+	}
+}
+
+// ruleSetText and ruleChangeText are texts as the fiefs write them.
+const (
+	ruleSetText    = "fiefs.rule-set.v1\ninstruments=PL0000000001/AAA,PL0000000002/B B\nsides=buy,sell\nmax_notional=2000 PLN\nexpires=2026-12-31T12:00:00Z\nband_percent=10\nmax_intents=100\nwindow_seconds=3600\nmin_turnover=0 PLN\n"
+	ruleChangeText = "fiefs.rule-change.v1\nseen=2\n" + ruleSetText
+)
+
+// inJSON is a text as a content has it.
+func inJSON(s string) string { return strings.ReplaceAll(s, "\n", `\n`) }
+
+func ruleChange() RuleChange {
+	l := leaseChange()
+	return RuleChange{
+		Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, Mode: l.Mode,
+		Rules: Rules{Now: strings.Replace(ruleSetText, "=2000", "=1000", 1), Change: ruleChangeText},
 	}
 }
 
@@ -39,7 +56,7 @@ func reapproval() Reapproval {
 		}}, Lease: l.From,
 		Was:   Autonomy{Mode: "autotrade", Gains: "compound", Ceiling: &ceiling, DrawdownLimit: "20"},
 		To:    Autonomy{Mode: "approve_each", Gains: "sweep", DrawdownLimit: "30"},
-		Worth: Worth{Oldest: "2026-11-30", Peak: pln("5600"), Value: pln("4900"), Fall: "12.5"}, RestoreExitReserve: true,
+		Worth: Worth{Oldest: "2026-11-30", Peak: pln("5600"), Value: pln("4900"), Fall: "12.5"}, RestoreExitReserve: true, Rules: Rules{Now: ruleSetText},
 		SettledOrders: []SettledOrder{{Intent: `"buy-1"`, Side: "buy", ISIN: "PL0000000001", Symbol: `"AAA"`, Units: "5", Filled: "3", Limit: pln("100")}},
 		AnsweredFills: []AnsweredFill{{Fill: `"exec-1"`, Order: `"order-1"`, Account: `"account-1"`, Side: "", ISIN: "", Symbol: `""`, Units: "1", Price: pln("101")}},
 	}
@@ -49,18 +66,20 @@ func reapproval() Reapproval {
 // so a test that needs another text here needs another format.
 const (
 	newFiefText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
-		`"account":"account-1","lease":{"amount":"5000","currency":"PLN"},"mode":"approve_each","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20"}`
+		`"account":"account-1","lease":{"amount":"5000","currency":"PLN"},"mode":"approve_each","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20","ruleSet":"`
 	leaseText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","from":{"amount":"5000","currency":"PLN"},"to":{"amount":"6000.5","currency":"PLN"},"mode":"autotrade","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"}}`
 	modeText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","from":"approve_each","to":"autotrade","gains":"sweep","lease":{"amount":"5000","currency":"PLN"},"ceiling":null}`
+	rulesText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+		`"account":"account-1","mode":"autotrade","rules":{"now":"WAS","change":"CHANGE"}}`
 	reapprovalText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","suspension":{"cause":"lease_breach","fiefChange":14,"breaches":2,"differences":3,` +
 		`"standingDifferences":[{"kind":"missing_units","intentQuoted":"\"\"","orderQuoted":"\"\"","isin":"PL0000000001","symbolQuoted":"\"AAA\"","currency":"","brokerHasLess":"1"}],"kills":4},"lease":{"amount":"5000","currency":"PLN"},` +
 		`"was":{"mode":"autotrade","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20"},` +
 		`"to":{"mode":"approve_each","gains":"sweep","ceiling":null,"drawdownLimitPercent":"30"},` +
 		`"worth":{"oldestPrice":"2026-11-30","peak":{"amount":"5600","currency":"PLN"},"value":{"amount":"4900","currency":"PLN"},"fallPercent":"12.5"},` +
-		`"topUp":null,"restoreExitReserve":true,` +
+		`"topUp":null,"restoreExitReserve":true,"rules":{"now":"RULES","change":""},` +
 		`"settledOrders":[{"intentQuoted":"\"buy-1\"","side":"buy","isin":"PL0000000001","symbolQuoted":"\"AAA\"","units":"5","filledUnits":"3","limit":{"amount":"100","currency":"PLN"}}],` +
 		`"answeredFills":[{"fillQuoted":"\"exec-1\"","orderQuoted":"\"order-1\"","accountQuoted":"\"account-1\"","side":"","isin":"","symbolQuoted":"\"\"","units":"1","price":{"amount":"101","currency":"PLN"}}]}`
 )
@@ -83,10 +102,12 @@ func checkText[T Content](t *testing.T, v T, text string) {
 // TestFormatsStay checks the exact text of each format.
 func TestFormatsStay(t *testing.T) {
 	t.Parallel()
+	newFiefText := newFiefText + inJSON(ruleSetText) + `"}`
 	checkText(t, newFief(), newFiefText)
 	checkText(t, leaseChange(), leaseText)
 	checkText(t, modeChange(), modeText)
-	checkText(t, reapproval(), reapprovalText)
+	checkText(t, ruleChange(), strings.NewReplacer("WAS", inJSON(ruleChange().Rules.Now), "CHANGE", inJSON(ruleChangeText)).Replace(rulesText))
+	checkText(t, reapproval(), strings.Replace(reapprovalText, "RULES", inJSON(ruleSetText), 1))
 	sweeps := newFief()
 	sweeps.Gains, sweeps.Ceiling = "sweep", nil
 	checkText(t, sweeps, strings.Replace(strings.Replace(newFiefText, "compound", "sweep", 1), `{"amount":"9000","currency":"PLN"}`, "null", 1))
@@ -100,6 +121,7 @@ func TestNoPartHidesOrFakesAnother(t *testing.T) {
 		refuseIn(t, newFief(), bad)
 		refuseIn(t, leaseChange(), bad)
 		refuseIn(t, modeChange(), bad)
+		refuseIn(t, ruleChange(), bad)
 		refuseIn(t, reapproval(), bad)
 	}
 }

@@ -26,7 +26,11 @@ type Reapproval struct {
 	// TopUp is zero for none.
 	TopUp   kernel.Money
 	Restore bool
-	Worth   WorthSeen
+	// Rules is the rule set in force, zero for none. RuleChange is what the fief gets in its
+	// place, looser or tighter, nil when it keeps the one it has.
+	Rules      fiefs.RuleSet
+	RuleChange *fiefs.RuleChange
+	Worth      WorthSeen
 	// Orders and Fills are what the owner settled by hand since the approval before.
 	Orders []SettledOrder
 	Fills  []AnsweredFill
@@ -117,10 +121,15 @@ type AnsweredFill struct {
 // Same reports whether r and s say the same but for what the fief was worth when the owner
 // was asked, which moves with every price.
 func (r *Reapproval) Same(s *Reapproval) bool {
-	return r.Leased == s.Leased && r.Suspension.same(&s.Suspension) && sameMoney(r.Lease, s.Lease) &&
-		r.Was.same(&s.Was) && r.To.same(&s.To) && sameMoney(r.TopUp, s.TopUp) && r.Restore == s.Restore &&
+	return r.Leased == s.Leased && r.Suspension.same(&s.Suspension) && r.sameTerms(s) &&
 		slices.EqualFunc(r.Orders, s.Orders, func(a, b SettledOrder) bool { return a.same(&b) }) &&
 		slices.EqualFunc(r.Fills, s.Fills, func(a, b AnsweredFill) bool { return a.same(&b) })
+}
+
+// sameTerms reports whether r and s leave the fief with the same.
+func (r *Reapproval) sameTerms(s *Reapproval) bool {
+	return sameMoney(r.Lease, s.Lease) && r.Was.same(&s.Was) && r.To.same(&s.To) && sameMoney(r.TopUp, s.TopUp) && r.Restore == s.Restore &&
+		r.Rules.Equal(&s.Rules) && sameRuleChange(r.RuleChange, s.RuleChange)
 }
 
 func (n *SuspensionSeen) same(m *SuspensionSeen) bool {
@@ -177,6 +186,8 @@ type ReapprovalTerms struct {
 	// TopUp is zero for none.
 	TopUp   kernel.Money
 	Restore bool
+	// Rules is another rule set, nil for the one it has. A fief with none in force needs it.
+	Rules *fiefs.RuleChange
 }
 
 // on returns what a fief that was w is with the terms.
@@ -211,7 +222,7 @@ func (a *Asking) AskReapproval(ctx context.Context, owner OwnerSessionID, id fie
 func (a *Asking) TakeReapproval(ctx context.Context, by fiefs.Approval, signed *Reapproval, approve func(context.Context, *Reapproval) error) error {
 	c := a.reapproval(signed.Fief, &ReapprovalTerms{
 		Mode: signed.To.Mode, Gains: signed.To.Gains, Ceiling: signed.To.Ceiling, DrawdownLimit: signed.To.DrawdownLimit,
-		TopUp: signed.TopUp, Restore: signed.Restore,
+		TopUp: signed.TopUp, Restore: signed.Restore, Rules: signed.RuleChange,
 	}, &signed.Worth)
 	if err := take(ctx, a, by, signed, c, approve); err != nil {
 		return fmt.Errorf("taking the approval that makes a fief active again: %w", err)
@@ -239,13 +250,17 @@ func (a *Asking) reapproval(id fiefs.ID, terms *ReapprovalTerms, seen *WorthSeen
 			if err != nil {
 				return nil, err
 			}
+			rules, err := RulesNow(ctx, a.fiefs.store, id)
+			if err != nil {
+				return nil, err
+			}
 			out := &Reapproval{
 				Leased: leased(r), Lease: r.Fief.Budget.Lease().Amount(),
 				Suspension: SuspensionSeen{
 					Cause: r.Fief.Suspension, Change: r.Version, Breaches: len(r.Fief.Breaches), Differences: judged.Differences, Standing: judged.Standing, Kills: kills,
 				},
 				Was:   Autonomy{Mode: r.Fief.Mode, DrawdownLimit: r.Fief.DrawdownLimit},
-				TopUp: terms.TopUp, Restore: terms.Restore, Orders: judged.Orders, Fills: judged.Fills,
+				TopUp: terms.TopUp, Restore: terms.Restore, Rules: rules.Rules, RuleChange: terms.Rules, Orders: judged.Orders, Fills: judged.Fills,
 			}
 			out.Was.Gains, out.Was.Ceiling = gainsOf(r)
 			out.To = terms.on(&out.Was)
@@ -296,7 +311,7 @@ func (a *Asking) worth(ctx context.Context, r *Record) (WorthSeen, error) {
 // reactivation returns r as the domain takes it, on the owner's approval by.
 func (r *Reapproval) reactivation(by fiefs.Approval) *fiefs.Reactivation {
 	out := &fiefs.Reactivation{
-		Approval: by, Mode: r.To.Mode, TopUp: r.TopUp, Restore: r.Restore,
+		Approval: by, Mode: r.To.Mode, TopUp: r.TopUp, Restore: r.Restore, Rules: r.RuleChange,
 		Settings: &fiefs.Settings{Gains: r.To.Gains, Ceiling: r.To.Ceiling, DrawdownLimit: r.To.DrawdownLimit},
 	}
 	for i := range r.Orders {

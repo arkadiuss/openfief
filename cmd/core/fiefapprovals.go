@@ -38,7 +38,8 @@ var _ fiefsapp.Requests = (*fiefApprovals)(nil)
 
 // RequestNewFief puts a new fief before the owner.
 func (f *fiefApprovals) RequestNewFief(ctx context.Context, owner fiefsapp.OwnerSessionID, c *fiefsapp.NewFief) (fiefsapp.RequestID, error) {
-	return requestFief(ctx, f.approvals, owner, newFiefFormat(), c)
+	id, err := requestFief(ctx, f.approvals, owner, newFiefFormat(), c)
+	return id, tooLong(err, fiefsapp.ErrTooManyRules)
 }
 
 // RequestLeaseChange puts a lease change before the owner.
@@ -59,32 +60,32 @@ func (f *fiefApprovals) RequestModeChange(ctx context.Context, owner fiefsapp.Ow
 // approval is voided with the passkey that signed it (D-276). The other changes are made as
 // they are approved, and stand.
 //
-// approvals.KindNewFief has to stay out of serve until the fief holds the instruments
-// it may trade and the parameters of its pre-trade rules (D-239, D-242) and its content
-// says them: the owner decides them with the rest, and would sign without them now.
+// The contents that hold a rule set list its instruments, so they may be longer than the
+// others.
 func (f *fiefApprovals) kinds() identityapp.ApprovalKinds {
-	rules := func(take takerFunc) identityapp.ApprovalRules {
-		return identityapp.ApprovalRules{Lifetime: fiefApprovalLifetime, MaxContent: approvals.MaxContent, RecheckAtApproval: true, Taker: take}
+	rules := func(most int, take takerFunc) identityapp.ApprovalRules {
+		return identityapp.ApprovalRules{Lifetime: fiefApprovalLifetime, MaxContent: most, RecheckAtApproval: true, Taker: take}
 	}
-	newFief := rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+	newFief := rules(approvals.MaxListing, func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 		return takeFief(ctx, r, approve, newFiefFormat(), f.asking.TakeNewFief)
 	})
 	newFief.Voider = voiderFunc(func(ctx context.Context, used *identity.Approval) error {
 		return f.fiefs.VoidApprovalSignedAs(ctx, fiefs.ID(used.Request.Item.Subject), fiefs.Approval(used.Request.ID))
 	})
-	reapproval := rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
-		return takeFief(ctx, r, approve, reapprovalFormat(), f.asking.TakeReapproval)
-	})
-	reapproval.MaxContent = approvals.MaxReapproval
 	return identityapp.ApprovalKinds{
 		approvals.KindNewFief: newFief,
-		approvals.KindLeaseChange: rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+		approvals.KindLeaseChange: rules(approvals.MaxContent, func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 			return takeFief(ctx, r, approve, leaseChangeFormat(), f.asking.TakeLeaseChange)
 		}),
-		approvals.KindModeChange: rules(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+		approvals.KindModeChange: rules(approvals.MaxContent, func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 			return takeFief(ctx, r, approve, modeChangeFormat(), f.asking.TakeModeChange)
 		}),
-		approvals.KindReapproval: reapproval,
+		approvals.KindRuleChange: rules(approvals.MaxListing, func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+			return takeFief(ctx, r, approve, ruleChangeFormat(), f.asking.TakeRuleChange)
+		}),
+		approvals.KindReapproval: rules(approvals.MaxListing, func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+			return takeFief(ctx, r, approve, reapprovalFormat(), f.asking.TakeReapproval)
+		}),
 	}
 }
 
@@ -202,7 +203,7 @@ func signedNewFief(f *fiefsapp.NewFief) approvals.NewFief {
 	out := approvals.NewFief{
 		Fief: string(f.Fief), Agent: string(f.Agent), Sleeve: string(f.Sleeve), Thesis: signedThesis(&f.Leased), Account: string(f.Account),
 		Lease: signedAmount(f.Lease), Mode: string(f.Mode), Gains: string(f.Gains), DrawdownLimit: f.DrawdownLimit.String(),
-		Ceiling: signedIfAny(f.Ceiling),
+		Ceiling: signedIfAny(f.Ceiling), RuleSet: f.Rules.Canonical(),
 	}
 	return out
 }
@@ -210,10 +211,11 @@ func signedNewFief(f *fiefsapp.NewFief) approvals.NewFief {
 // newFiefOf returns the new fief that c says.
 func newFiefOf(c *approvals.NewFief) (*fiefsapp.NewFief, error) {
 	out := &fiefsapp.NewFief{Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), Mode: fiefs.Mode(c.Mode), Gains: fiefs.Gains(c.Gains)}
-	var errs [3]error
+	var errs [4]error
 	out.Lease, errs[0] = moneyOf(c.Lease)
 	out.Ceiling, errs[1] = moneyIfAny(c.Ceiling)
 	out.DrawdownLimit, errs[2] = kernel.ParseDecimal(c.DrawdownLimit)
+	out.Rules, errs[3] = ruleSetOf(c.RuleSet)
 	return out, errors.Join(errs[:]...)
 }
 

@@ -28,9 +28,14 @@ var ErrContent = errors.New("not a content of its format")
 // ErrTooLong reports a content that says more than an approval can hold. It is an ErrContent too.
 var ErrTooLong = errors.New("it is too long")
 
-// MaxContent is how many bytes a content has at most, but for a Reapproval's
-// (MaxReapproval): far more than its IDs and numbers take.
+// MaxContent is how many bytes the content of a lease change and of a mode change has at
+// most: far more than its IDs and numbers take.
 const MaxContent = 4096
+
+// MaxListing is how many bytes every other content has at most, as many as an approval can
+// hold. It lists the instruments of a rule set, and a Reapproval names every order and every
+// fill that the owner settled by hand as well.
+const MaxListing = 65536
 
 // NewFief is a new fief as the owner approves it: whose it is, the text of the thesis it
 // is for, and every term of its lease.
@@ -48,6 +53,8 @@ type NewFief struct {
 	Ceiling *Amount `json:"ceiling"`
 	// DrawdownLimit is a percentage.
 	DrawdownLimit string `json:"drawdownLimitPercent"`
+	// RuleSet is the text of its rule set (ReadRuleSet).
+	RuleSet string `json:"ruleSet"`
 }
 
 // LeaseChange is a change of a fief's lease, from what it is to what it becomes, with
@@ -100,7 +107,7 @@ type Amount struct {
 
 // Content is one of the contents.
 type Content interface {
-	NewFief | LeaseChange | ModeChange | Reapproval
+	NewFief | LeaseChange | ModeChange | RuleChange | Reapproval
 }
 
 // Encode returns v in the one form its format has.
@@ -120,10 +127,11 @@ func Encode[T Content](v T) ([]byte, error) {
 
 // maxOf returns how many bytes the content v has at most.
 func maxOf(v any) int {
-	if _, ok := v.(Reapproval); ok {
-		return MaxReapproval
+	switch v.(type) {
+	case LeaseChange, ModeChange:
+		return MaxContent
 	}
-	return MaxContent
+	return MaxListing
 }
 
 // Decode reads a content that Encode wrote, and fails with ErrContent for any other: one
@@ -145,8 +153,11 @@ func Decode[T Content](content []byte) (T, error) { //nolint:ireturn // T is one
 
 // checkAny is check for each of the contents.
 func checkAny(v any) error {
-	if r, ok := v.(Reapproval); ok {
-		return r.check()
+	switch v := v.(type) {
+	case Reapproval:
+		return v.check()
+	case RuleChange:
+		return v.check()
 	}
 	return check(v)
 }
@@ -162,7 +173,7 @@ func check(v any) error {
 	)
 	switch v := v.(type) {
 	case NewFief:
-		if err := checkNumber(v.DrawdownLimit); err != nil {
+		if err := errors.Join(checkNumber(v.DrawdownLimit), checkRuleSet(v.RuleSet)); err != nil {
 			return err
 		}
 		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis

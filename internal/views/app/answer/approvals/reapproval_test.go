@@ -76,7 +76,7 @@ func TestReapprovalHasRoomForWhatWasSettled(t *testing.T) {
 	if _, err = Decode[Reapproval](b); err != nil {
 		t.Errorf("Decode: %v", err)
 	}
-	r.SettledOrders[0].Intent = Quote(strings.Repeat("a", MaxReapproval))
+	r.SettledOrders[0].Intent = Quote(strings.Repeat("a", MaxListing))
 	if _, err := Encode(r); !errors.Is(err, ErrContent) {
 		t.Errorf("a longer one: %v, want ErrContent", err)
 	}

@@ -1,6 +1,7 @@
 package approvals
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"strconv"
@@ -13,10 +14,6 @@ const (
 	KindReapproval   = "fief.reapprove"
 	FormatReapproval = "fief.reapprove.v1"
 )
-
-// MaxReapproval is how many bytes the content of a Reapproval has at most, as many as an
-// approval can hold: it names every order and every fill that the owner settled by hand.
-const MaxReapproval = 65536
 
 // Reapproval is making a suspended fief active again as the owner approves it: which
 // suspension they judged, what the fief is active again with and was suspended with, what
@@ -35,6 +32,7 @@ type Reapproval struct {
 	// TopUp is nil for none.
 	TopUp              *Amount        `json:"topUp"`
 	RestoreExitReserve bool           `json:"restoreExitReserve"`
+	Rules              Rules          `json:"rules"`
 	SettledOrders      []SettledOrder `json:"settledOrders"`
 	AnsweredFills      []AnsweredFill `json:"answeredFills"`
 }
@@ -145,7 +143,7 @@ func (r *Reapproval) check() error {
 	if slices.ContainsFunc(texts, func(s string) bool { return !kernel.IsRecordID(s) }) {
 		return fmt.Errorf("%w: a part of it is no plain ID or word", ErrContent)
 	}
-	if err := r.Suspension.check(); err != nil {
+	if err := errors.Join(r.Suspension.check(), r.Rules.check()); err != nil {
 		return err
 	}
 	if day := r.Worth.Oldest; day != "" {

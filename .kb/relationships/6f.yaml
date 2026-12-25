@@ -1553,3 +1553,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-879886088463
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-signedrulechange
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:23:08.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d2c01ed5716
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-signedrulechange
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T06:23:08.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa5ab2c4b4e4
+  - type: implements
+    from: SYM-approval-cmd-core-fiefruleapproval-signedrulechange
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:23:08.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73fa7f73cfdd

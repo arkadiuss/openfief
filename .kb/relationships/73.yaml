@@ -1161,3 +1161,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-315c974d263e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-fiefapprovalworld-many
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:30:21.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7070ec280e5f

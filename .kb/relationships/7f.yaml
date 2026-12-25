@@ -1217,3 +1217,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02e30f3f2ae4
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefruleapproval-test-signedlooserrules
+    to: TEST-ui-fief-rule-approval
+    created_at: 2026-12-25T06:31:08.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7526109b7238
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-injson
+    to: TEST-approval-formats
+    created_at: 2026-12-25T06:50:33.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b070e036d67e

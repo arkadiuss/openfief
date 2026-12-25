@@ -1574,3 +1574,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a97009cf3404
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-lines
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:24:55.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46d765dfdccf
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-lines
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:24:55.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f67db2864c0
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-damaged
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:30:04.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f04f19f261b3

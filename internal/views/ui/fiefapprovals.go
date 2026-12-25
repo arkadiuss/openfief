@@ -12,18 +12,18 @@ import (
 var errOtherFief = errors.New("the content is about another fief")
 
 // FiefApprovalViews returns the views of the approvals of a fief: a new fief, a lease
-// change, a move to a more autonomous mode (D-244) and making a suspended fief active
-// again (D-270). They read what the core writes with the same code.
+// change, a move to a more autonomous mode, a looser rule set (D-244) and making a
+// suspended fief active again (D-270). They read what the core writes with the same code.
 //
-// The view of a new fief says every term of it that is signed, and has the page show the
-// text of the thesis version it names. Those are not yet
-// all that the owner is to decide: a fief has no list of instruments and no parameters
-// of the pre-trade rules (D-242). So the core serves no request of that kind yet.
+// The view of a new fief says every term of it that is signed, its instruments and the
+// parameters of its pre-trade rules among them (D-242), and has the page show the text of
+// the thesis version it names.
 func FiefApprovalViews() []ApprovalView {
 	return []ApprovalView{
 		fiefView(approvals.KindNewFief, approvals.FormatNewFief, "New fief", newFiefWords),
 		fiefView(approvals.KindLeaseChange, approvals.FormatLeaseChange, "Lease change", leaseChangeWords),
 		fiefView(approvals.KindModeChange, approvals.FormatModeChange, "Mode change", modeChangeWords),
+		fiefView(approvals.KindRuleChange, approvals.FormatRuleChange, "Looser rules", ruleChangeWords),
 		fiefView(approvals.KindReapproval, approvals.FormatReapproval, "Fief active again", reapprovalWords),
 	}
 }
@@ -55,14 +55,18 @@ func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
 	if err != nil {
 		return ApprovalWords{}, err
 	}
+	rules, err := ruleFacts(&approvals.Rules{Now: f.RuleSet})
+	if err != nil {
+		return ApprovalWords{}, err
+	}
 	return ApprovalWords{
 		Asks: "Approve a new fief: lease part of a sleeve to an agent", About: f.Fief,
-		Facts: append(fiefFacts(f.Agent, f.Sleeve, &f.Thesis, f.Account),
+		Facts: append(append(fiefFacts(f.Agent, f.Sleeve, &f.Thesis, f.Account),
 			ApprovalFact{"Lease", amountWords(f.Lease)},
 			ApprovalFact{modeLabel, mode},
 			ApprovalFact{gainsLabel, gains},
 			ApprovalFact{limitLabel, f.DrawdownLimit + "% below its highest value: the fief is suspended there, and nothing is sold by itself"},
-		),
+		), rules...),
 		Thesis: &f.Thesis,
 		Does:   "The fief is approved on these terms and can then be activated. Until then the agent can send no orders.",
 	}, nil

@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3aae7cab3c4f
+  - type: specified_by
+    from: REQ-fiefs-signed-rules
+    to: SCEN-fiefs-signed-rules
+    created_at: 2026-12-25T06:21:30.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdad00d51c80

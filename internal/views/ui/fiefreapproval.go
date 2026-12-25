@@ -18,7 +18,8 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 	cause, causeErr := causeWords(r.Suspension.Cause)
 	to, toErr := autonomyFacts(&r.Was, &r.To)
 	standing, standingErr := standingFacts(r.Suspension.Standing)
-	if err := errors.Join(causeErr, toErr, standingErr); err != nil {
+	rules, rulesErr := ruleFacts(&r.Rules)
+	if err := errors.Join(causeErr, toErr, standingErr, rulesErr); err != nil {
 		return ApprovalWords{}, err
 	}
 	facts := append(fiefFacts(r.Agent, r.Sleeve, &r.Thesis, r.Account),
@@ -26,7 +27,7 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 		ApprovalFact{"Which suspension", suspensionWords(&r.Suspension)},
 	)
 	facts = append(append(facts, standing...), ApprovalFact{"Lease", amountWords(r.Lease)})
-	facts = append(append(facts, to...), worthFact(&r.Worth), ApprovalFact{"Top-up", topUpWords(r.TopUp)}, ApprovalFact{"Exit-fee reserve", restoreWords(r)})
+	facts = append(append(append(facts, to...), rules...), worthFact(&r.Worth), ApprovalFact{"Top-up", topUpWords(r.TopUp)}, ApprovalFact{"Exit-fee reserve", restoreWords(r)})
 	byHand, err := byHandFacts(r)
 	if err != nil {
 		return ApprovalWords{}, err
@@ -34,7 +35,7 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 	return ApprovalWords{
 		Asks: "Make a suspended fief active again", About: r.Fief, WorthOf: r.Fief,
 		Facts: append(facts, byHand...),
-		Does: "The fief is active again at once, and its agent can act in the mode above. If anything about the fief changed since you were asked, " +
+		Does: "The fief is active again at once, and its agent can act in the mode and by the rules above. If anything about the fief changed since you were asked, " +
 			"its differences with the broker included, or you settled more by hand, nothing happens and you can ask again. The drawdown limit is compared with what the fief is worth when you sign.",
 	}, nil
 }
