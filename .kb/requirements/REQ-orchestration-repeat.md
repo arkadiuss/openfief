@@ -6,11 +6,11 @@ tags:
   - control-plane
   - decision:D-260
 semantic_text: A wake that ended before its agent was awake, with nothing known in its way, is tried again with its events, after five minutes and then after fifteen, in three tries at most and within 24 hours of what it is for; what happens in the pause waits for the next try, but for a scheduled wake that falls due, which takes its place; a kill, a breach, a fief that isn't active, agents or their permissions that are off and a cap of none end the tries for good; a wake the agent heard of is never tried again; a fief is named for the owner once three wakes in a row, or as many as the install sets, reached nobody, until one does; only a wake its agent heard of counts against the cap, by the days of the database's clock.
-rationale: A new version of the core at the close would otherwise cost a weekly agent its week, and the owner's feedback would wait as long. A reading of D-260, for the author to confirm.
+rationale: A new version of the core at the close would otherwise cost a weekly agent its week. A reading of D-260, for the author to confirm.
 origin:
   kind: agent
-  ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
-  recorded_at: '2026-12-25T06:32:00.000Z'
+  ref: Author decisions D-212, D-239, D-260 as approved on 2026-12-25, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the wake of a fief that becomes active, 2026-12-25
+  recorded_at: '2026-12-25T11:52:05.000Z'
 semantic_inventory:
   - claim_key: CLAIM-435DE4B47BD0CB75
     claim_text: A wake that ended before its agent was awake, with nothing known in its way, is tried again with its events, after five minutes and then after fifteen, in three tries at most and within 24 hours of what it is for
@@ -83,8 +83,8 @@ A wake that ended before its agent was awake, with nothing known in its way, is 
 
 ## Context
 
-A new version of the core at the close would otherwise cost a weekly agent its week, and the owner's feedback would wait as long. A reading of D-260, for the author to confirm.
+A new version of the core at the close would otherwise cost a weekly agent its week. A reading of D-260, for the author to confirm.
 
 ## Source
 
-Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25.
+Author decisions D-212, D-239, D-260 as approved on 2026-12-25, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the wake of a fief that becomes active, 2026-12-25.

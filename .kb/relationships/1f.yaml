@@ -1735,3 +1735,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-193fa50284f9
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-stop-test-testeventafteranoisntheld
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-25T11:55:36.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a8d0f1f6676

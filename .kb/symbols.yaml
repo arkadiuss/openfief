@@ -319145,12 +319145,16 @@ symbols:
     sourceFile: internal/orchestration/event.go
     origin:
       kind: agent
-      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
-      recorded_at: 2026-12-24T15:48:15.455Z
+      ref: Author decisions D-212, D-239, D-260 as approved on 2026-12-25, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the wake of a fief that becomes active, 2026-12-25
+      recorded_at: 2026-12-25T11:52:05.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-wakes-activation
+      - type: covered_by
         target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-activation
       - type: implements
         target: REQ-orchestration-event-wakes
   - id: SYM-orch-internal-orchestration-event-eventkind-known
@@ -319374,12 +319378,16 @@ symbols:
     sourceFile: internal/orchestration/decide.go
     origin:
       kind: agent
-      ref: Author decisions D-212, D-239, D-260, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the first slice of orchestration, 2026-12-24
-      recorded_at: 2026-12-24T15:50:10.647Z
+      ref: Author decisions D-212, D-239, D-260 as approved on 2026-12-25, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the wake of a fief that becomes active, 2026-12-25
+      recorded_at: 2026-12-25T11:52:05.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-wakes-activation
+      - type: covered_by
         target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-activation
       - type: implements
         target: REQ-orchestration-event-wakes
   - id: SYM-orch-internal-orchestration-decide-answer
@@ -322469,17 +322477,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wakes-stop
-  - id: SYM-orch-cmd-core-wakes-stop-test-testfeedbackafteranoisntheld
-    title: TestFeedbackAfterANoIsntHeld
-    status: active
-    sourceFile: cmd/core/wakes_stop_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-212, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's findings F1 to F8 from the review of the first slice of orchestration, 2026-12-24
-      recorded_at: 2026-12-24T19:09:06.453Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-wakes-stop
   - id: SYM-orch-cmd-core-wakes-stop-test-testoddreferenceleavesthesenderitschange
     title: TestOddReferenceLeavesTheSenderItsChange
     status: active
@@ -323704,17 +323701,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wakes-blame
-  - id: SYM-orch-cmd-core-wakes-blame-test-testfeedbackisneversetaside
-    title: TestFeedbackIsNeverSetAside
-    status: active
-    sourceFile: cmd/core/wakes_blame_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
-      recorded_at: 2026-12-25T01:31:04.157Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-wakes-blame
   - id: SYM-orch-cmd-core-wakes-blame-test-wakesfixture-clearedkill
     title: wakesFixture.clearedKill
     status: active
@@ -324410,17 +324396,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-orchestration-repeat
-  - id: SYM-m1-orchestration-repeat-test-testfeedbackroom
-    title: TestFeedbackRoom
-    status: active
-    sourceFile: internal/orchestration/repeat_test.go
-    origin:
-      kind: agent
-      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
-      recorded_at: 2026-12-25T06:32:00.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-orchestration-repeat
   - id: SYM-m1-cmd-core-wakes-repeat-test-wakesfixture-notstarted
     title: wakesFixture.notStarted
     status: active
@@ -324544,17 +324519,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wakes-repeat
-  - id: SYM-m1-cmd-core-wakes-repeat-test-testpileoffeedbackleavesplaces
-    title: TestPileOfFeedbackLeavesPlaces
-    status: active
-    sourceFile: cmd/core/wakes_repeat_test.go
-    origin:
-      kind: agent
-      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
-      recorded_at: 2026-12-25T06:32:00.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-wakes-repeat
   - id: SYM-m1-cmd-core-wakes-repeat-test-testwakebetweenakillanditsevent
     title: TestWakeBetweenAKillAndItsEvent
     status: active
@@ -324592,22 +324556,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wakes
-  - id: SYM-m1-orchestration-decide-feedbackroom
-    title: FeedbackRoom
-    status: active
-    sourceFile: internal/orchestration/decide.go
-    origin:
-      kind: agent
-      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the second review of the wakes and the design session's reading of a kill's events, 2026-12-25
-      recorded_at: 2026-12-25T06:32:00.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-wakes-repeat
-      - type: covered_by
-        target: TEST-orchestration-repeat
-      - type: implements
-        target: REQ-orchestration-event-wakes
   - id: SYM-m1-orchestration-decide-situation-next
     title: Situation.next
     status: active
@@ -340391,3 +340339,47 @@ symbols:
         target: TEST-core-wake-attention-unwoken
       - type: implements
         target: REQ-attention-agent-wakes
+  - id: SYM-m1-cmd-core-wakes-stop-test-testeventafteranoisntheld
+    title: TestEventAfterANoIsntHeld
+    status: active
+    sourceFile: cmd/core/wakes_stop_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 as approved on 2026-12-25, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the wake of a fief that becomes active, 2026-12-25
+      recorded_at: 2026-12-25T11:52:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-stop
+  - id: SYM-m1-cmd-core-wakes-blame-test-wakesfixture-approveagain
+    title: wakesFixture.approveAgain
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 as approved on 2026-12-25, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the wake of a fief that becomes active, 2026-12-25
+      recorded_at: 2026-12-25T11:52:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-m1-cmd-core-wakes-activation-test-testfiefthatbecomesactivewakesitsagent
+    title: TestFiefThatBecomesActiveWakesItsAgent
+    status: active
+    sourceFile: cmd/core/wakes_activation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 as approved on 2026-12-25, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the wake of a fief that becomes active, 2026-12-25
+      recorded_at: 2026-12-25T11:52:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-activation
+  - id: SYM-m1-cmd-core-wakes-activation-test-testkillbeforethefirstwake
+    title: TestKillBeforeTheFirstWake
+    status: active
+    sourceFile: cmd/core/wakes_activation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 as approved on 2026-12-25, D-261 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the wake of a fief that becomes active, 2026-12-25
+      recorded_at: 2026-12-25T11:52:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-activation

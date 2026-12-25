@@ -392,32 +392,20 @@ func (l *look) toHold(events []StoredEvent) []EventID {
 }
 
 // takenBy returns the events the next wake takes and those it leaves to be held. It takes up
-// to orchestration.MaxEventsPerWake: the owner's feedback first, then those that wait, then
-// the held ones, each from the oldest. However much feedback there is, it leaves places for
-// the others (orchestration.FeedbackRoom). The rest is held, so that a flood is one wake and not
-// several, but for feedback, which has its own wake.
+// to orchestration.MaxEventsPerWake: those that wait, then the held ones, each from the
+// oldest. The rest is held, so that a flood is one wake and not several.
 func takenBy(events []StoredEvent) ([]EventID, []EventID) { //nolint:gocritic // the comment names them
-	rank := func(e *StoredEvent) int {
-		switch {
-		case e.Event.Kind == orchestration.EventOwnerFeedback:
-			return 0
-		case !e.Held:
-			return 1
+	var ordered []StoredEvent
+	for _, held := range []bool{false, true} {
+		for i := range events {
+			if events[i].Held == held {
+				ordered = append(ordered, events[i])
+			}
 		}
-		return 2 //nolint:mnd // the last rank
 	}
-	ordered := slices.Clone(events)
-	slices.SortStableFunc(ordered, func(a, b StoredEvent) int { return rank(&a) - rank(&b) })
-	split := len(ordered)
-	if i := slices.IndexFunc(ordered, func(e StoredEvent) bool { return rank(&e) > 0 }); i >= 0 {
-		split = i
-	}
-	feedback, others := ordered[:split], ordered[split:]
-	fed := orchestration.FeedbackRoom(len(feedback), len(others))
-	told := min(len(others), orchestration.MaxEventsPerWake-fed)
-	all := func(*StoredEvent) bool { return true }
-	return append(idsOf(feedback[:fed], all), idsOf(others[:told], all)...),
-		idsOf(others[told:], func(e *StoredEvent) bool { return rank(e) == 1 })
+	told := min(len(ordered), orchestration.MaxEventsPerWake)
+	return idsOf(ordered[:told], func(*StoredEvent) bool { return true }),
+		idsOf(ordered[told:], func(e *StoredEvent) bool { return !e.Held })
 }
 
 // idOf returns the wake's ID, zero for none.

@@ -32,8 +32,9 @@ const (
 	EventApprovalDecided EventKind = "approval_decided"
 	// EventPolicyDenied is an intent a pre-trade rule denied.
 	EventPolicyDenied EventKind = "policy_denied"
-	// EventOwnerFeedback is the owner's guidance to the agent.
-	EventOwnerFeedback EventKind = "owner_feedback"
+	// EventActivated is the fief become active, for the first time or again after a
+	// suspension. Its reference is the ID of the approval that did it.
+	EventActivated EventKind = "fief_activated"
 	// EventLeaseBreach is the fief suspended for a breach.
 	EventLeaseBreach EventKind = "lease_breach"
 	// EventKill is a kill over the fief.
@@ -45,7 +46,7 @@ const (
 // is false for what is no kind.
 func (k EventKind) Wakes() bool {
 	switch k {
-	case EventPriceTrigger, EventNewsTrigger, EventFill, EventApprovalDecided, EventPolicyDenied, EventOwnerFeedback:
+	case EventPriceTrigger, EventNewsTrigger, EventFill, EventApprovalDecided, EventPolicyDenied, EventActivated:
 		return true
 	case EventLeaseBreach, EventKill:
 		return false

@@ -102,8 +102,7 @@ func (s *Store) AskStop(ctx context.Context, id app.WakeID, how app.End, at, bef
 }
 
 // EndWake ends a wake that is still in state was, for the first caller only, and holds
-// its events unless it is done, or sets aside those that failed too often, but for the owner's
-// feedback.
+// its events unless it is done, or sets aside those that failed too often.
 func (s *Store) EndWake(ctx context.Context, id app.WakeID, was orchestration.WakeState, end app.End, at time.Time) (bool, error) {
 	ended, err := s.changed(ctx, "ending a wake",
 		"UPDATE orchestration.wake SET state = $3, failure = $4, block = $5, ended_at = $6 WHERE wake_id = $1 AND state = $2 AND ended_at IS NULL",
@@ -116,8 +115,8 @@ func (s *Store) EndWake(ctx context.Context, id app.WakeID, was orchestration.Wa
 		failed = 1
 	}
 	return true, s.exec(ctx, "holding a wake's events", `UPDATE orchestration.event SET failed_tellings = failed_tellings + $2,
-		state = CASE WHEN failed_tellings + $2 >= $3 AND kind <> $4 THEN 'set_aside' ELSE 'held' END
-		WHERE event_id IN (SELECT event_id FROM orchestration.wake_event WHERE wake_id = $1)`, id, failed, orchestration.MaxFailedTellings, string(orchestration.EventOwnerFeedback))
+		state = CASE WHEN failed_tellings + $2 >= $3 THEN 'set_aside' ELSE 'held' END
+		WHERE event_id IN (SELECT event_id FROM orchestration.wake_event WHERE wake_id = $1)`, id, failed, orchestration.MaxFailedTellings)
 }
 
 // wakeColumns are what scanWake reads.

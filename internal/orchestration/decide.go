@@ -20,19 +20,8 @@ var ErrInvalidCap = errors.New("a day's cap on event wakes is zero or more")
 // held for the next wake.
 const MaxEventsPerWake = 50
 
-// minOtherEvents are the places in a full wake that the owner's feedback leaves to other
-// events, so that a pile of it doesn't keep a fill from the agent.
-const minOtherEvents = 10
-
-// FeedbackRoom returns how many of the owner's feedbacks one wake tells the agent of, when
-// there are that many and that many other events. The others get the places that are left.
-func FeedbackRoom(feedback, others int) int {
-	return min(feedback, MaxEventsPerWake-min(others, minOtherEvents))
-}
-
 // MaxFailedTellings is how many wakes may fail with an event before it is set aside: no
-// later wake takes it, since it may be what breaks the agent. The owner's feedback never
-// is: it goes with every wake until one is done, and the owner is told that the agent fails.
+// later wake takes it, since it may be what breaks the agent.
 const MaxFailedTellings = 3
 
 // CheckCap fails with ErrInvalidCap for a cap that is none. Zero lets no event
@@ -154,11 +143,12 @@ type Cause string
 const (
 	CauseSchedule Cause = "schedule"
 	CauseEvent    Cause = "event"
-	CauseFeedback Cause = "owner_feedback"
+	// CauseActivation is a fief that became active.
+	CauseActivation Cause = "activation"
 )
 
 // Capped says whether a wake of the cause counts against the day's cap: scheduled
-// wakes and the owner's feedback don't.
+// wakes and that of a fief which became active don't.
 func (c Cause) Capped() bool { return c == CauseEvent }
 
 // Situation is a fief as it is when something may wake its agent.
@@ -217,7 +207,7 @@ type Decision struct {
 //     by now: its event tells of it.
 //   - While that isn't known, or while a wake runs, everything waits as it is.
 //   - Otherwise one wake starts for everything there is: on the schedule if it is due,
-//     else for the owner's feedback, else for events, within the day's cap. Events over
+//     else because the fief became active, else for events, within the day's cap. Events over
 //     the cap are held. A scheduled wake waits for the day's prices, up to a limit, and
 //     events still wake the agent meanwhile.
 //   - A wake that reached no agent (Unheard) is tried again, and what happens in the pause
@@ -291,8 +281,8 @@ func (s *Situation) killedMeanwhile() Block {
 func causeOf(waiting []EventKind) Cause {
 	var cause Cause
 	for _, k := range waiting {
-		if k == EventOwnerFeedback {
-			return CauseFeedback
+		if k == EventActivated {
+			return CauseActivation
 		}
 		if k.Wakes() {
 			cause = CauseEvent

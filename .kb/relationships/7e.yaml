@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c03e2a6c780d
+  - type: implements
+    from: SYM-orch-internal-orchestration-decide-causeof
+    to: REQ-orchestration-activation
+    created_at: 2026-12-25T11:56:35.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ecf7c15cbb3
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-decide-causeof
+    to: TEST-core-wakes-activation
+    created_at: 2026-12-25T11:56:35.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a508ecdcdf6

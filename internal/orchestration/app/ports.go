@@ -186,8 +186,7 @@ type WakeStore interface {
 	AskStop(ctx context.Context, id WakeID, how End, at, before time.Time) (bool, error)
 	// EndWake ends a wake that is in state was, and says whether it did. The events of
 	// one that isn't done are held, for the next wake, or set aside once
-	// orchestration.MaxFailedTellings wakes failed with them (orchestration.BlamesEvents),
-	// but for the owner's feedback, which is always held.
+	// orchestration.MaxFailedTellings wakes failed with them (orchestration.BlamesEvents).
 	EndWake(ctx context.Context, id WakeID, was orchestration.WakeState, end End, at time.Time) (bool, error)
 	// Wake returns a wake, or ErrUnknownWake.
 	Wake(ctx context.Context, id WakeID) (Wake, error)
