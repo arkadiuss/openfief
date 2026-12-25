@@ -1652,6 +1652,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-75cf18c647ea
   - type: covered_by
+    from: SYM-gateway-views-ui-audit-tradingactorwords
+    to: TEST-ui-audit-names-changes
+    created_at: 2026-12-24T20:39:28.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02d52259791d
+  - type: implements
+    from: SYM-gateway-views-ui-audit-tradingactorwords
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:39:28.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdfa8030b762
+  - type: specified_by
+    from: REQ-execution-agent-intent-plain-text
+    to: SCEN-execution-agent-intent-text
+    created_at: 2026-12-25T13:22:50.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55ea7d9ade04
+  - type: covered_by
     from: SYM-fiefvalue-fiefs-worth-book-oldestclose
     to: TEST-fiefs-value
     created_at: 2026-12-25T01:47:28.770Z

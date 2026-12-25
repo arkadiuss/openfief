@@ -1679,6 +1679,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ba38199b240f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-testnochangewithoutitsentry
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:24:22.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94bccf45aaa6
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaysettings-conflict-string
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:26:28.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a61d7312c94
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaysettings-conflict-string
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-25T02:26:28.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3318d7c97c59
   - type: implements
     from: SYM-m1-plugins-eodhd-turns-syncrun-fetch
     to: REQ-plugins-eodhd-quota
@@ -1700,6 +1721,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3aae7cab3c4f
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-interruptedmoney-valueflows
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:22:08.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2957db554d4
   - type: executable_for
     from: SYM-m1-cmd-demo-seed-trading-test-testeveryschemaisresetorkept
     to: TEST-demo-seed-trading

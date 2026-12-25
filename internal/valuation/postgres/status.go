@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"sort"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 
@@ -93,23 +94,93 @@ func scanStatus(row pgx.CollectableRow) (app.ValuationStatus, error) {
 	}, nil
 }
 
-// jobsFailedSQL counts the jobs of a kind that have not finished and have
-// already failed at least $2 attempts: River keeps the error of each failed
-// attempt in river_job.errors.
-const jobsFailedSQL = `
-SELECT count(*) FROM river.river_job
-WHERE kind = $1 AND state IN ('available', 'pending', 'scheduled', 'retryable', 'running')
-  AND coalesce(array_length(errors, 1), 0) >= $2`
+// unfinishedSQL is of a job that isn't finished: neither completed, cancelled nor discarded.
+const unfinishedSQL = "state IN ('available', 'pending', 'scheduled', 'retryable', 'running')"
 
-// JobsFailedAtLeast returns how many jobs of kind are still waiting to run
-// again after failing at least failures attempts: a job that River keeps
-// retrying and that has not got through. It reads the job queue valuation owns
-// (D-36) for the audit outbox's check (D-211); a finished job, completed,
-// cancelled or discarded, counts for none.
-func (s *Store) JobsFailedAtLeast(ctx context.Context, kind string, failures int) (int, error) {
-	var n int
-	if err := s.pool.QueryRow(ctx, jobsFailedSQL, kind, failures).Scan(&n); err != nil {
-		return 0, fmt.Errorf("counting the jobs of kind %s that failed %d times: %w", kind, failures, err)
+// StuckJobs are the jobs of a kind that still wait after too much: how many, and how many of
+// them MarkRefused marked.
+type StuckJobs struct{ Waiting, Refused int }
+
+// JobsStuck returns how many jobs of kind still wait to be done after failing at
+// least failures attempts, or for longer than waited: jobs that River keeps
+// retrying and that have not got through. River keeps the error of each failed
+// attempt in river_job.errors. It reads the job queue valuation owns (D-36) for
+// the audit outbox's check (D-211).
+func (s *Store) JobsStuck(ctx context.Context, kind string, failures int, waited time.Duration) (StuckJobs, error) {
+	var n StuckJobs
+	if err := s.pool.QueryRow(ctx, `
+SELECT count(*), count(*) FILTER (WHERE metadata ? '`+refusedKey+`') FROM river.river_job
+WHERE kind = $1 AND `+unfinishedSQL+`
+  AND (coalesce(array_length(errors, 1), 0) >= $2 OR created_at < now() - $3 * interval '1 millisecond')`,
+		kind, failures, waited.Milliseconds()).Scan(&n.Waiting, &n.Refused); err != nil {
+		return StuckJobs{}, fmt.Errorf("counting the jobs of kind %s that are stuck: %w", kind, err)
 	}
 	return n, nil
+}
+
+// OldestJob returns for how long the oldest job of kind that isn't finished has waited, by
+// the database's clock, and 0 when there is none. It reads the job queue for whether the
+// audit outbox is written at all (D-248).
+func (s *Store) OldestJob(ctx context.Context, kind string) (time.Duration, error) {
+	var ms int64
+	if err := s.pool.QueryRow(ctx, `
+SELECT coalesce(floor(extract(epoch FROM now() - min(created_at)) * 1000), 0)::bigint FROM river.river_job
+WHERE kind = $1 AND `+unfinishedSQL, kind).Scan(&ms); err != nil {
+		return 0, fmt.Errorf("finding the oldest job of kind %s: %w", kind, err)
+	}
+	return max(0, time.Duration(ms)*time.Millisecond), nil
+}
+
+// WaitingJob is a job that isn't finished, with its arguments in JSON.
+type WaitingJob struct {
+	ID   int64
+	Args []byte
+}
+
+// WaitingJobs returns up to limit jobs of kind that aren't finished, in the order of their
+// IDs from the lowest, without those named. It returns one that runs too: the core that runs
+// it may be dead. It reads the job queue for the audit outbox's writer (D-211).
+func (s *Store) WaitingJobs(ctx context.Context, kind string, without []int64, limit int) ([]WaitingJob, error) {
+	rows, err := s.pool.Query(ctx, `
+SELECT id, args FROM river.river_job
+WHERE kind = $1 AND `+unfinishedSQL+` AND id <> ALL(coalesce($2::bigint[], '{}')) ORDER BY id LIMIT $3`, kind, without, limit)
+	if err != nil {
+		return nil, fmt.Errorf("reading the jobs of kind %s that wait: %w", kind, err)
+	}
+	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[WaitingJob])
+	if err != nil {
+		return nil, fmt.Errorf("reading the jobs of kind %s that wait: %w", kind, err)
+	}
+	return out, nil
+}
+
+// refusedKey marks a job, in its metadata, whose work is refused for what the job says.
+const refusedKey = "openfief:refused"
+
+// MarkRefused marks the jobs as refused for what they say, so that trying them again won't
+// do. They stay unfinished, and JobsStuck tells them from those that wait for an outage.
+func (s *Store) MarkRefused(ctx context.Context, ids []int64) error {
+	if len(ids) == 0 {
+		return nil
+	}
+	if _, err := s.pool.Exec(ctx, `
+UPDATE river.river_job SET metadata = metadata || '{"`+refusedKey+`": true}'
+WHERE id = ANY($1) AND NOT metadata ? '`+refusedKey+`' AND `+unfinishedSQL, ids); err != nil {
+		return fmt.Errorf("marking jobs as refused: %w", err)
+	}
+	return nil
+}
+
+// FinishJobs marks the jobs completed, whatever River makes of them: what they are for is
+// done. A worker that is at one of them changes nothing of that when it ends, whether it
+// failed or not.
+func (s *Store) FinishJobs(ctx context.Context, ids []int64) error {
+	if len(ids) == 0 {
+		return nil
+	}
+	if _, err := s.pool.Exec(ctx, `
+UPDATE river.river_job SET state = 'completed', finalized_at = now() WHERE id = ANY($1) AND `+unfinishedSQL, ids); err != nil {
+		return fmt.Errorf("finishing jobs: %w", err)
+	}
+	return nil
 }

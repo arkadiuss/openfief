@@ -1483,6 +1483,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb8d248384ea
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:21:28.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a42de4e7d0b9
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:21:28.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2680d1b6e7a
   - type: implements
     from: SYM-m1-attention-app-tradingdays-therest-named
     to: REQ-attention-agent-trading

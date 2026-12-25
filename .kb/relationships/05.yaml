@@ -1413,6 +1413,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7395866a114b
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-changewords
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:26:41.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8df00524f334
+  - type: implements
+    from: SYM-gateway-identity-audittrading-changewords
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:26:41.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f18cb7d38280
   - type: implements
     from: SYM-m1-valuation-eodhd-client-refusal
     to: REQ-valuation-eodhd-request

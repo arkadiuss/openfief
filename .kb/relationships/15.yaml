@@ -1554,6 +1554,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3378cc92b705
   - type: covered_by
+    from: SYM-gateway-execution-unbooked-allowance-brought
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:38:38.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12bd5e7ab697
+  - type: implements
+    from: SYM-gateway-execution-unbooked-allowance-brought
+    to: REQ-execution-sale-average
+    created_at: 2026-12-24T21:38:38.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db26dda8de63
+  - type: covered_by
+    from: SYM-m1-execution-intent-submit
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T13:28:03.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e292ed36724
+  - type: implements
+    from: SYM-m1-execution-intent-submit
+    to: REQ-execution-agent-intent-plain-text
+    created_at: 2026-12-25T13:28:03.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d68881bfc554
+  - type: verified_by
+    from: SCEN-identity-audit-log-hangs
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:00:40.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfd36296b865
+  - type: covered_by
     from: SYM-rights-internal-identity-app-grants-grants-write
     to: TEST-identity-grants-at-once
     created_at: 2026-12-24T23:41:42.392Z

@@ -1595,6 +1595,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b0be324f393c
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-attempt-ends
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:38:56.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e64b0d1610f
+  - type: implements
+    from: SYM-gateway-execution-app-placing-attempt-ends
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:38:56.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6607241529da
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gateway-serve
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:27:45.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c1e1c3bf1f3
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gateway-serve
+    to: REQ-execution-settings-conflict-stops-new-orders
+    created_at: 2026-12-25T02:27:45.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dba3f5364f93
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractasweepbeforetheschemaleavesthereconcilefree
     to: TEST-identity-sweep-without-schema

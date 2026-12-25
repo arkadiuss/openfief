@@ -1413,6 +1413,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-750949028d39
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuiltfief
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:22:01.840Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-635e2cf1c548
+  - type: covered_by
+    from: SYM-gateway-execution-app-asking-gateway-ask
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:25:56.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7942bb79ea6
+  - type: implements
+    from: SYM-gateway-execution-app-asking-gateway-ask
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:25:56.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-561d41b940c2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-wordy
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:24:28.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8c667737b92
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testmanyentriesarewrittenatonce
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:35:15.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47c9ce798068
+  - type: implements
+    from: SYM-gateway-execution-app-asking-gateway-ask
+    to: REQ-core-audit-cancel-names-the-order
+    created_at: 2026-12-25T14:52:42.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6f07ecebae9
   - type: covered_by
     from: SYM-m1-execution-simulatedvenue-simulatedsessions
     to: TEST-execution-simulated-venue

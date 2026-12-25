@@ -79,6 +79,7 @@ func (f *wakesFixture) approveAgain(t *testing.T) {
 	t.Helper()
 	scope := fiefsapp.Scope{Agent: "agent-1"}
 	noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, newApproval()))
+	f.byHand = true
 	_, err := f.pool.Exec(t.Context(), "UPDATE fiefs.fief SET state = 'active', suspension = '' WHERE fief_id = 'fief-1'")
 	noErr(t, "approving again", err)
 }

@@ -1574,6 +1574,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f5c4b4de971
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:32:21.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba12325c3ad6
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:32:21.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faf978ec59bc
   - type: executable_for
     from: SYM-fiefvalue-cmd-core-fiefvalue-test-testafiefwithnoholdingneedsnoclose
     to: TEST-core-fief-value
@@ -1665,3 +1679,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8649fce24fb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-intentid-test-intentmodes
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T19:15:50.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dca7bc9a310c

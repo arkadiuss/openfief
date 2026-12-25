@@ -19,6 +19,9 @@ import (
 // latestOf is a connector with one price of every instrument.
 type latestOf struct{ price execution.LatestPrice }
 
+// Symbols says that the connector lists nothing: no test asks it for one.
+func (*latestOf) Symbols(context.Context, ledger.ISIN) ([]string, error) { return nil, nil }
+
 func (l *latestOf) LatestPrice(_ context.Context, in ledger.Instrument) (*execution.LatestPrice, error) {
 	p := l.price
 	p.Instrument = in

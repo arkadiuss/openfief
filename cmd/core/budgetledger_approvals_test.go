@@ -133,7 +133,7 @@ func TestVoidedApprovalIsNotUsedAgain(t *testing.T) {
 	for range 2 {
 		noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-1", old))
 	}
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{})
+	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{}, newApproval()))
 	if err = f.fiefs.Approve(t.Context(), "fief-1", old); !errors.Is(err, fiefsapp.ErrApprovalSpent) {

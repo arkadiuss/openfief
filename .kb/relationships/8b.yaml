@@ -1547,6 +1547,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-eb2d4ef60e1a
   - type: covered_by
+    from: SYM-gateway-fiefs-app-ports-eventkinds
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:18:09.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dd8b2062852
+  - type: implements
+    from: SYM-gateway-fiefs-app-ports-eventkinds
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:18:10.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4c130c44fcf
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-countsat
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-25T07:40:29.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-961a8b8f8888
+  - type: covered_by
     from: SYM-m1-cmd-core-intentrefusals-intentrefusals-submit
     to: TEST-core-fief-rate-flood
     created_at: 2026-12-25T03:37:07.484Z

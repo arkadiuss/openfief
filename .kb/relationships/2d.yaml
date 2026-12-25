@@ -1595,6 +1595,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf2d8d05a5fa
+  - type: verified_by
+    from: SCEN-core-trading-audit-rebuilt
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:17:04.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d828fb28442
   - type: executable_for
     from: SYM-m1-cmd-core-fiefrateflood-test-ledgerfixture-sendas
     to: TEST-core-fief-rate-flood

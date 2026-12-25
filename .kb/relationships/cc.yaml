@@ -1182,6 +1182,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-358d8909d303
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testnoentryovertakesonethatfails
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:35:51.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb177d7bd71c
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefgains
     to: REQ-views-fief-page-whole-budget

@@ -1484,6 +1484,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d2dd0900abc0
   - type: covered_by
+    from: SYM-gateway-execution-app-ports-whys
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:52.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-303d4a0a602e
+  - type: covered_by
+    from: SYM-gateway-execution-app-ports-whys
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:17:52.218Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fae817c3608e
+  - type: implements
+    from: SYM-gateway-execution-app-ports-whys
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:17:52.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf8eb36f8dfc
+  - type: covered_by
     from: SYM-m1-ingest-connectrpc-mapping-volumefrom
     to: TEST-ingest-price-volume
     created_at: 2026-12-24T23:28:07.011Z

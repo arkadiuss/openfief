@@ -1491,6 +1491,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7f5ea9517260
   - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingrefs
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:20:52.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe60b5f4af2c
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingrefs
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:20:52.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cce1aa1945b9
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingrefs
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:20:52.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a30e71d291b9
+  - type: covered_by
     from: SYM-fiefvalue-cmd-core-fiefvalue-closehistory-closeat
     to: TEST-core-fief-value
     created_at: 2026-12-25T02:01:41.791Z

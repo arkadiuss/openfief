@@ -1238,6 +1238,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79e475a4a22f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-versioned
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T23:54:36.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f3ba7dfc3b5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testentryofadeadcoreiswrittenbythenext
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:35:04.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c688b34ca71d
   - type: covered_by
     from: SYM-rights-internal-identity-app-fiefs-fiefauthorizer
     to: TEST-identity-fief-rights

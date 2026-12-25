@@ -1504,6 +1504,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63bcd719bcc2
+  - type: implements
+    from: SYM-gateway-execution-reconcile-judge
+    to: REQ-execution-masked-shortage-lasts
+    created_at: 2026-12-25T07:40:55.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0ffe16500fb
   - type: executable_for
     from: SYM-m1-plugins-eodhd-quota-test-meteredsyncs-syncon
     to: TEST-plugins-eodhd-quota

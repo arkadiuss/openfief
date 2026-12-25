@@ -16,7 +16,7 @@ import (
 // kill kills the fief's agent, whose events come with it.
 func (f *wakesFixture) kill(t *testing.T) {
 	t.Helper()
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 	noErr(t, "killing", err)
 }
 
@@ -79,7 +79,7 @@ func TestKillWhileTheCoreRestarts(t *testing.T) {
 	lease, err := fiefs.NewLease(zloty(t, "5000"))
 	noErr(t, "the lease", err)
 	noErr(t, "opening fief-2", errors.Join(
-		f.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: "fief-2", Agent: "agent-2", Sleeve: "sleeve-1", Thesis: "thesis-1", Lease: lease}),
+		f.fiefs.Propose(t.Context(), &fiefsapp.Proposal{ID: "fief-2", Agent: "agent-2", Sleeve: "sleeve-1", Thesis: fiefThesis, Lease: lease}),
 		f.fiefs.ApproveWithRules(t.Context(), "fief-2", terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})), f.fiefs.Activate(t.Context(), "fief-2")))
 	f.sources.other = "fief-2"
 	killed, spared := f.running(t, "fief-1", "exec-1"), f.running(t, "fief-2", "exec-2")

@@ -1287,6 +1287,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-00fd1af69e59
+  - type: specified_by
+    from: REQ-core-trading-audit-with-the-change
+    to: SCEN-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:17:10.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1b1cd87b13d
+  - type: verified_by
+    from: SCEN-identity-audit-refused-entry
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:27:52.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-028f2016e5cd
+  - type: specified_by
+    from: REQ-execution-instrument-named-as-known
+    to: SCEN-execution-instrument-named-as-known
+    created_at: 2026-12-25T17:00:25.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f779d1491dc
   - type: executable_for
     from: SYM-m1-execution-latestprice-test-testquoteatofnoquote
     to: TEST-execution-latest-price

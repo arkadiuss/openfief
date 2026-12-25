@@ -1308,6 +1308,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0314c2600e03
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-store-oldestjob
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:19:00.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c313ddc1cc1
+  - type: implements
+    from: SYM-gateway-valuation-postgres-status-store-oldestjob
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:19:00.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8be85b13d403
+  - type: specified_by
+    from: REQ-execution-masked-shortage-lasts
+    to: SCEN-execution-masked-shortage
+    created_at: 2026-12-25T07:39:59.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1f60ea25d12
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-store-oldestjob
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:36:36.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69f0609c8add
   - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-testasweepasksagainbeforeitends
     to: TEST-identity-gone-grants
@@ -1322,6 +1350,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3a2e453d349
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-scopeends
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-25T15:21:27.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91d597990353
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-scopeends
+    to: REQ-execution-approval-rechecks-rules
+    created_at: 2026-12-25T15:21:27.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e480cbd0f31
   - type: executable_for
     from: SYM-tradeatt-internal-attention-app-trading-test-testtradingitemssaywhattodo
     to: TEST-attention-app-trading

@@ -95,7 +95,7 @@ func (l *BudgetLedger) keep(ctx context.Context, why Why, fief fiefs.ID, id exec
 			return err
 		}
 		e := u.event()
-		e.Fief, e.At = fief, at
+		e.Fief, e.At, e.By = fief, at, fiefsapp.PartyBroker
 		if failed := l.publish(ctx, []fiefsapp.Event{e}); failed != nil {
 			return failed
 		}

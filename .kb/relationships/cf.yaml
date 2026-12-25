@@ -1847,6 +1847,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05844de6c8de
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testagedentryisstuck
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:36:18.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b43e1f26f817
   - type: covered_by
     from: SYM-rights-internal-identity-spicedb-syncer-syncer-place
     to: TEST-identity-reconcile-at-once
@@ -1868,6 +1875,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a254615631ad
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-unvaluedmoney-valueflows
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:22:17.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a6a11afb0db
   - type: implements
     from: SYM-m1-plugins-eodhd-turns-syncrun-turns
     to: REQ-plugins-eodhd-quota
@@ -1882,3 +1896,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1978ac9b9fbd
+  - type: covered_by
+    from: SYM-gateway-cmd-core-fiefprices-connectorprices-ask
+    to: TEST-core-connector-prices
+    created_at: 2026-12-25T19:16:35.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8739316774bc
+  - type: implements
+    from: SYM-gateway-cmd-core-fiefprices-connectorprices-ask
+    to: REQ-execution-instrument-named-as-known
+    created_at: 2026-12-25T19:16:35.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4829ba1d4d9

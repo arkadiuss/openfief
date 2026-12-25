@@ -21,7 +21,7 @@ var ErrInvalidParams = errors.New("invalid rule parameters")
 // The rule types that ship with OpenFief, a closed set (D-242). A fief's
 // policy has all of them (NewPolicy).
 const (
-	// RuleAllowList allows only the instruments of ParamInstruments.
+	// RuleAllowList allows a buy only of the instruments of ParamInstruments.
 	RuleAllowList RuleID = "instrument.allow-list"
 	// RuleLimitOnly allows only an intent with a limit price.
 	RuleLimitOnly RuleID = "order.limit-only"
@@ -72,9 +72,9 @@ const liquidityVersion = "2"
 // close where the open session has no quote (D-278).
 const bandVersion = "2"
 
-// allowListVersion is the allow-list rule's version: 2 since it compares the whole
-// instrument, where 1 let any symbol of a listed ISIN through.
-const allowListVersion = "2"
+// allowListVersion is the allow-list rule's version: 2 compares the whole instrument, where
+// 1 let any symbol of a listed ISIN through, and 3 is for buys alone.
+const allowListVersion = "3"
 
 // rateLimitVersion is the rate-limit rule's version: 2 since it counts the attempts that
 // came to nothing, where 1 counted the intents alone.
@@ -193,7 +193,8 @@ func NewPolicy(version string, params map[RuleID]RuleParams) (Policy, error) {
 // BuiltInRules returns the six rule types of D-242, in the order a decision
 // names them.
 //
-// Each allows or denies an intent, a buy or a sale alike. One that lacks what
+// Each allows or denies an intent, a buy or a sale alike, but for the allow-list, which is
+// for buys alone (buysOnly). One that lacks what
 // it must read from the state, or finds it unusable, denies the intent and so
 // names itself, apart from a quote that isn't there or is too old, or a turnover that isn't there, which is
 // missing data (MissingDataError) for the evaluation to judge; one that lacks its parameters, or can't read them, fails with
@@ -225,10 +226,28 @@ func always(allows func(i *Intent, s *RuleState) bool) verdict {
 	return func(i *Intent, s *RuleState) (bool, error) { return allows(i, s), nil }
 }
 
+// buysOnly returns read for a rule that limits what an agent may acquire: it allows every
+// sale, so the agent can always sell what its fief holds, whole and in one order, whatever
+// the owner has tightened since. How much it may sell is for RuleNoLeverage.
+func buysOnly(read func(RuleParams) (verdict, error)) func(RuleParams) (verdict, error) {
+	return func(params RuleParams) (verdict, error) {
+		judge, err := read(params)
+		if err != nil {
+			return nil, err
+		}
+		return func(i *Intent, s *RuleState) (bool, error) {
+			if i.Side == SideSell {
+				return true, nil
+			}
+			return judge(i, s)
+		}, nil
+	}
+}
+
 // builtIn returns the built-in rules.
 func builtIn() []builtInRule {
 	return []builtInRule{
-		{RuleAllowList, allowListVersion, allowList},
+		{RuleAllowList, allowListVersion, buysOnly(allowList)},
 		{RuleLimitOnly, builtInVersion, limitOnly},
 		{RulePriceBand, bandVersion, priceBand},
 		{RuleRateLimit, rateLimitVersion, rateLimit},
@@ -281,6 +300,16 @@ func allowList(params RuleParams) (verdict, error) {
 		listed = append(listed, in)
 	}
 	return always(func(i *Intent, _ *RuleState) bool { return slices.Contains(listed, i.Instrument) }), nil
+}
+
+// Lists says whether p's allow-list has the instrument, as RuleAllowList judges it.
+func (p *Policy) Lists(in ledger.Instrument) bool {
+	judge, err := allowList(p.Params[RuleAllowList])
+	if err != nil {
+		return false // no policy is made of such a list
+	}
+	listed, err := judge(&Intent{Request: Request{Instrument: in}}, nil)
+	return err == nil && listed
 }
 
 // limitOnly allows an intent with a limit price above zero. An intent has no

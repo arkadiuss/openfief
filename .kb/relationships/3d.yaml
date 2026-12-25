@@ -1371,6 +1371,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14aea32fa3a8
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-testlimitscomparewithinacurrency
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:40:25.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18e7ea0ed336
   - type: implements
     from: SYM-m1-cmd-core-demoprices-loadeddemo
     to: REQ-demo-price-each-trading-day

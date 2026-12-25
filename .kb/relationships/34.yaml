@@ -1532,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69350b7be2ea
+  - type: specified_by
+    from: REQ-identity-audit-refused-entry
+    to: SCEN-identity-audit-refused-entry
+    created_at: 2026-12-25T14:28:06.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98099dd3bdeb

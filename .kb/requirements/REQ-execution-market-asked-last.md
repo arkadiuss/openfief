@@ -10,20 +10,20 @@ tags:
 origin:
   kind: agent
   ref: Author decisions D-242, D-243, D-248 in section 4 of docs/DESIGN.md, with the review of the pre-trade rules, 2026-12-24
-  recorded_at: '2026-12-25T03:35:33.760Z'
+  recorded_at: '2026-12-25T09:46:35.551Z'
 rationale: An agent must not use up the quota of the owner's provider, nor tell it about instruments its fief may not trade.
-semantic_text: An intent that its fief's scope, allow-list or rate limit denies is rejected without the owner's market data being asked; every intent an agent sends that the gateway takes is counted for the rate limit before anything is asked, whatever becomes of it; an intent sent again under the same ID counts again; intents sent at once are counted one after another; an intent that is approved or routed is checked against the scope and the allow-list before the market data is asked.
+semantic_text: An intent that its fief's scope, allow-list or rate limit denies is rejected without the owner's market data being asked, as is a sale of more than the fief holds; every intent an agent sends that the gateway takes is counted for the rate limit before anything is asked, whatever becomes of it; an intent sent again under the same ID counts again; intents sent at once are counted one after another; an intent that is approved or routed is checked against the scope and the allow-list before the market data is asked.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 321ee2c7cc6256ecb9a0cfb8db6e2b4e2f54b847c9d124bbe786a7a6b92839a6
+semantic_source_hash: a3b034df14ffe59c820055cf7a0bc4dfcf1a1eb9b349b5a20435829f0be419e5
 semantic_inventory:
-  - claim_key: CLAIM-7064B319EEB3F262
-    claim_text: An intent that its fief's scope, allow-list or rate limit denies is rejected without the owner's market data being asked
+  - claim_key: CLAIM-73F3EB91A50FCE56
+    claim_text: An intent that its fief's scope, allow-list or rate limit denies is rejected without the owner's market data being asked, as is a sale of more than the fief holds
     role: normative
     status: ontology_gap
     span:
       start: 0
-      end: 120
+      end: 162
     subjects:
       - execution.market_asked_last
   - claim_key: CLAIM-A92EA7B541B74C7A
@@ -31,8 +31,8 @@ semantic_inventory:
     role: normative
     status: ontology_gap
     span:
-      start: 122
-      end: 251
+      start: 164
+      end: 293
     subjects:
       - execution.market_asked_last
   - claim_key: CLAIM-E5D39D7742455AEE
@@ -40,8 +40,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 253
-      end: 304
+      start: 295
+      end: 346
     subjects:
       - execution.market_asked_last
   - claim_key: CLAIM-5C8D84A91A71EB0F
@@ -49,8 +49,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 306
-      end: 356
+      start: 348
+      end: 398
     subjects:
       - execution.market_asked_last
   - claim_key: CLAIM-0DC1DBDEACA2A9FB
@@ -58,12 +58,12 @@ semantic_inventory:
     role: normative
     status: ontology_gap
     span:
-      start: 358
-      end: 474
+      start: 400
+      end: 516
     subjects:
       - execution.market_asked_last
 logic_claims:
-  - CLAIM-7064B319EEB3F262
+  - CLAIM-73F3EB91A50FCE56
   - CLAIM-A92EA7B541B74C7A
   - CLAIM-E5D39D7742455AEE
   - CLAIM-5C8D84A91A71EB0F
@@ -71,7 +71,7 @@ logic_claims:
 id: REQ-execution-market-asked-last
 type: req
 ---
-An intent that its fief's scope, allow-list or rate limit denies is rejected without the owner's market data being asked; every intent an agent sends that the gateway takes is counted for the rate limit before anything is asked, whatever becomes of it; an intent sent again under the same ID counts again; intents sent at once are counted one after another; an intent that is approved or routed is checked against the scope and the allow-list before the market data is asked.
+An intent that its fief's scope, allow-list or rate limit denies is rejected without the owner's market data being asked, as is a sale of more than the fief holds; every intent an agent sends that the gateway takes is counted for the rate limit before anything is asked, whatever becomes of it; an intent sent again under the same ID counts again; intents sent at once are counted one after another; an intent that is approved or routed is checked against the scope and the allow-list before the market data is asked.
 
 ## Context
 

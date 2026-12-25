@@ -16,12 +16,12 @@ func TestCrashAfterAFinishedKillLosesNoOrder(t *testing.T) {
 	for name, halt := range map[string]func(*testing.T, *gatewayFixture) error{
 		"killed": func(t *testing.T, f *gatewayFixture) error {
 			t.Helper()
-			_, err := f.replica.ledger.Kill(t.Context(), fiefsapp.Scope{})
+			_, err := f.replica.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 			return err //nolint:wrapcheck // the test reads the ledger's own error
 		},
 		"killed and cleared": func(t *testing.T, f *gatewayFixture) error {
 			t.Helper()
-			_, err := f.replica.ledger.Kill(t.Context(), fiefsapp.Scope{})
+			_, err := f.replica.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 			noErr(t, "killing", err)
 			return f.clear(t, fiefsapp.Scope{}, newApproval())
 		},

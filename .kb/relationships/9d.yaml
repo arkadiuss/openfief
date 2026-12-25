@@ -1428,6 +1428,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-67bb095f168d
   - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-causeof
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:20:34.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-add20cc79599
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-causeof
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:20:34.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cc5bd71fc35
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-causeof
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:20:34.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26a7f480c948
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-wordy-place
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:25:02.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37bcffba8949
+  - type: covered_by
     from: SYM-fiefvalue-fiefs-app-worth-change-booked
     to: TEST-core-fief-value
     created_at: 2026-12-25T01:48:02.889Z

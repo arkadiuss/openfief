@@ -1539,6 +1539,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98ba0c908342
+  - type: verified_by
+    from: SCEN-execution-late-units
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:36:23.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ae6c204c0bf
+  - type: covered_by
+    from: SYM-gateway-execution-account-books-mayhavesold
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:38:15.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51c0a95cd5c4
+  - type: implements
+    from: SYM-gateway-execution-account-books-mayhavesold
+    to: REQ-execution-open-fill
+    created_at: 2026-12-24T21:38:15.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97f65c41ac18
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditverify-test-auditwriterover
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:30:51.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f9ed860aa6a
   - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-fiefnames
     to: TEST-core-fief-pages

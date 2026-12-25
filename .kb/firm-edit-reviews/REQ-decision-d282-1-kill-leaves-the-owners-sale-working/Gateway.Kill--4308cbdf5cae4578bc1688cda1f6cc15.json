@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d282-1-kill-leaves-the-owners-sale-working",
+  "sourceFile": "internal/execution/app/cancelling.go",
+  "symbol": "Gateway.Kill",
+  "verdict": "keeps",
+  "note": "Only the owner's session is passed on to KillEach for the kill's audit entry; which orders are cancelled, which fiefs are suspended and that the owner's sales stay open are as before. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:59b53d3abc77f5c5ae4261d149206b8f4ac7eff3178beb1c014942bf1a1e997b",
+  "codeHash": "sha256:06e3fca43b9f5978e3773476e0c5daea2e2fee2afab2a8bb0b5a81b3c0bc935e",
+  "startLine": 71,
+  "endLine": 113,
+  "recordedAt": "2026-12-25T01:03:03.244Z"
+}

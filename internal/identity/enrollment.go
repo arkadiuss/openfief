@@ -106,7 +106,7 @@ func (c *EnrollmentCode) Way() PasskeyWay {
 		return WayCommandLine
 	case ActorOwner:
 		return WayOwnerLink
-	case ActorViewer, ActorEnrollmentCode, ActorAnonymous, ActorOperator, ActorScriptToken:
+	case ActorViewer, ActorEnrollmentCode, ActorAnonymous, ActorOperator, ActorScriptToken, ActorAgent, ActorBroker:
 	}
 	return WayLink
 }

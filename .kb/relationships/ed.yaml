@@ -1645,6 +1645,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-dc849baf7475
   - type: covered_by
+    from: SYM-gateway-execution-unbooked-unitsof
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T22:03:24.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5380e3009d0a
+  - type: implements
+    from: SYM-gateway-execution-unbooked-unitsof
+    to: REQ-execution-stated-first
+    created_at: 2026-12-24T22:03:25.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebc96728d8ce
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditedof
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:20:24.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-933ed612a889
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditedof
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:20:25.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69a78e55cb36
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-auditedof
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:20:25.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2af68e84ed9c
+  - type: covered_by
     from: SYM-rights-internal-identity-app-grants-onceperside
     to: TEST-identity-grants-at-once
     created_at: 2026-12-25T01:45:57.357Z

@@ -41,7 +41,7 @@ func TestTradableInstruments(t *testing.T) {
 	want("with one less on its list", other)
 	f.open(t, "fief-3", "1000", fiefs.ModeAutotrade)
 	want("with an active fief", f.in, other)
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 	noErr(t, "killing the agent", err)
 	want("suspended", f.in, other)
 	_, err = f.ledger.Revoke(t.Context(), "fief-3", ownerSessionID)

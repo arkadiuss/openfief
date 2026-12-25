@@ -1742,6 +1742,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d4bfadc7883
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-gateway-conflicts
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:24:18.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93090c7e113c
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-gateway-conflicts
+    to: REQ-execution-settings-conflict-stops-new-orders
+    created_at: 2026-12-25T02:24:18.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70d26ac2d914
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-string
     to: REQ-views-fief-page-whole-budget

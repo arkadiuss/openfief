@@ -1771,6 +1771,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-57b452b3bf9e
   - type: verified_by
+    from: SCEN-identity-audit-refused-entry-logged
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:00:34.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84ccb3e51782
+  - type: verified_by
     from: SCEN-fiefs-transitions-kept
     to: TEST-core-fief-pages
     created_at: 2026-12-24T19:42:31.098Z

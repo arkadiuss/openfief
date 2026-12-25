@@ -1546,13 +1546,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07233f88e090
-  - type: executable_for
-    from: SYM-m1-cmd-core-budgetledger-kills-test-row
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T18:07:27.908Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9867d9617a0e
   - type: covered_by
     from: SYM-gateway-execution-app-reconciling-gateway-figures
     to: TEST-core-gateway-reconciliation
@@ -1665,6 +1658,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-301b5578aef7
+  - type: covered_by
+    from: SYM-gateway-identity-postgres-audit-store-appendauditbatch
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:31:09.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34b58e3d4ada
+  - type: implements
+    from: SYM-gateway-identity-postgres-audit-store-appendauditbatch
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:31:09.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-257a934bb2f2
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
     to: REQ-views-fief-page-whole-budget

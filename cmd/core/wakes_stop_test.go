@@ -51,12 +51,12 @@ func TestRunningWakeIsStopped(t *testing.T) {
 		"agents off": {func(_ context.Context, f *wakesFixture) error { f.sources.off = true; return nil }, true, "event failed blockedagents_off exec-1"},
 		"no SpiceDB": {func(_ context.Context, f *wakesFixture) error { f.sources.noSpiceDB = true; return nil }, true, "event failed blockedno_permissions exec-1"},
 		"a kill": {func(ctx context.Context, f *wakesFixture) error {
-			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"})
+			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 			return err //nolint:wrapcheck // the test reads it
 		}, true, "event failed blockedkill exec-1"},
 		"a kill cleared at once": {func(ctx context.Context, f *wakesFixture) error {
 			// The kill's event comes with it, whoever sends it.
-			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"})
+			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 			err = errors.Join(err, f.wakes.Receive(ctx, orchestration.Event{Fief: "fief-1", Kind: orchestration.EventKill, Ref: "kill-1"}))
 			return errors.Join(err, f.ledger.ClearKill(ctx, fiefsapp.Scope{Agent: "agent-1"}, one[fiefsapp.KillID](t, f.ledgerFixture, "SELECT max(kill_id) FROM fiefs.kill"), newApproval()))
 		}, true, "event failed blockedkill exec-1"},

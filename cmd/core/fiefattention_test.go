@@ -224,7 +224,7 @@ func TestOwnerIsToldOfAKill(t *testing.T) {
 	f.trading(t, "fief-1")
 	scope := fiefsapp.Scope{Agent: "agent-1"}
 	for range 2 {
-		_, err := f.replica.ledger.Kill(t.Context(), scope)
+		_, err := f.replica.ledger.Kill(t.Context(), scope, ownerSessionID)
 		noErr(t, "killing", err)
 	}
 	says(t, f.wantOpen(t, "kill-stands agent/agent-1"), "kill-stands agent/agent-1", "nothing was sold")
@@ -268,7 +268,7 @@ func TestFiefSuspendedAgainIsToldOfAgain(t *testing.T) {
 	scope := fiefsapp.Scope{Agent: "agent-1"}
 	killed := func() {
 		t.Helper()
-		_, err := f.replica.ledger.Kill(t.Context(), scope)
+		_, err := f.replica.ledger.Kill(t.Context(), scope, ownerSessionID)
 		noErr(t, "killing", err)
 		noErr(t, "clearing", f.replica.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, newApproval()))
 	}

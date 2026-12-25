@@ -137,7 +137,7 @@ func TestKillSweepsOnceMore(t *testing.T) {
 			t.Errorf("intent %s never reached the broker", id)
 		}
 	}
-	if _, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}); err == nil {
+	if _, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID); err == nil {
 		t.Error("the kill says nothing of what failed")
 	}
 	f.wantBroker(t, 2, 0)

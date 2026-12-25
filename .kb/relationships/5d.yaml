@@ -1231,6 +1231,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e6342268dc7
+  - type: verified_by
+    from: SCEN-execution-sale-average
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:36:57.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fedf503f08d0
   - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-testarevocationthatfailsgivestheaccessback
     to: TEST-identity-grants-at-once
@@ -1322,3 +1329,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-44ed147fb753
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-ispolicyversion
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-25T19:20:21.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6211c7b13bbe
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-ispolicyversion
+    to: TEST-core-trading-audit
+    created_at: 2026-12-25T19:20:21.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f263f57e256d
+  - type: implements
+    from: SYM-gateway-identity-audittrading-ispolicyversion
+    to: REQ-core-trading-audit-foreign-ids
+    created_at: 2026-12-25T19:20:21.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9444cd189800
+  - type: implements
+    from: SYM-gateway-identity-audittrading-ispolicyversion
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-25T19:20:21.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bd937448a1c

@@ -1092,13 +1092,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-03554a95fd72
   - type: executable_for
-    from: SYM-s9-cmd-core-auditdrain-test-job
-    to: TEST-core-owner-changes-audited
-    created_at: 2026-11-14T04:23:26.097Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ac58b11e980f
-  - type: executable_for
     from: SYM-s9b-dbtimeouts-test-test-pool-config-sets-the-timeouts-on-every-connection
     to: TEST-core-db-timeouts
     created_at: 2026-11-14T06:44:05.610Z
@@ -1483,6 +1476,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64a666f192c5
+  - type: covered_by
+    from: SYM-gateway-views-ui-audit-tradingactionwords
+    to: TEST-ui-audit-names-changes
+    created_at: 2026-12-24T20:19:07.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2097780968a6
+  - type: implements
+    from: SYM-gateway-views-ui-audit-tradingactionwords
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:19:07.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8bdc72297a2
+  - type: specified_by
+    from: REQ-identity-audit-batch-time-limit
+    to: SCEN-identity-audit-log-hangs
+    created_at: 2026-12-25T17:00:43.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78a8efda6348
   - type: covered_by
     from: SYM-m1-execution-app-submit-rulebook-beforemarket
     to: TEST-core-fief-rules-guards

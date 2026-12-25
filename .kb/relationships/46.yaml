@@ -1448,6 +1448,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-309e4d7b3d1d
+  - type: covered_by
+    from: SYM-gateway-execution-app-asking-asked-by
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:25:39.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2d8a81d345
+  - type: implements
+    from: SYM-gateway-execution-app-asking-asked-by
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:25:39.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2f3215f220a
   - type: implements
     from: SYM-views-pb-sync-status-get-missing-prices
     to: REQ-ui-missing-prices

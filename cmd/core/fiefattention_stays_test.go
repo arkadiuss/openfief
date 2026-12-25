@@ -60,6 +60,7 @@ func TestWhatDiffersOutlivesItsFief(t *testing.T) {
 	f := newTold(t)
 	f.buyAndSaleForgotten(t, 0)
 	f.wantOpen(t, "fief-suspended account-1/fief-1", "order-unaccounted account-1/buy-1", "order-unaccounted account-1/sell-1")
+	f.byHand = true
 	_, err := f.pool.Exec(t.Context(), `INSERT INTO execution.difference (reconciliation_id, seq, kind, client_ref, isin, symbol, ledger_has, broker_has, since, confirmed)
 		SELECT max(reconciliation_id), 99, 'other_units', '', 'IE00TEST0001', 'ETF1', 2, 1, now(), true FROM execution.reconciliation WHERE failed = ''`)
 	noErr(t, "a difference", err)

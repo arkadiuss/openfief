@@ -1582,6 +1582,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f54372cc286c
   - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-testshortageoutlivessteadytrading
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:39:55.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0ef44a45f25
+  - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-grantfixture-viewer
     to: TEST-identity-grants-at-once
     created_at: 2026-12-25T02:55:31.176Z

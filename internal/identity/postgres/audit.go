@@ -62,6 +62,45 @@ func (s *Store) AppendAuditOnce(ctx context.Context, key int64, e *identity.Audi
 	return true, nil
 }
 
+// OutboxEntry is an entry with the ID of the River job that carries it.
+type OutboxEntry struct {
+	Job   int64
+	Entry identity.AuditEntry
+}
+
+// AppendAuditBatch adds the entries to the audit log in their order, each as
+// AppendAuditOnce does, in one transaction: all of them or, when it fails, none.
+func (s *Store) AppendAuditBatch(ctx context.Context, entries []OutboxEntry) error {
+	var seq int64
+	pending := make([]pendingAudit, len(entries))
+	for i := range entries {
+		e := &entries[i]
+		if err := e.Entry.Validate(); err != nil {
+			return fmt.Errorf("appending an audit entry: %w", err)
+		}
+		pending[i] = pendingAudit{entry: e.Entry, seq: &seq, job: &e.Job}
+	}
+	if err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error { return appendChained(ctx, tx, pending) }); err != nil {
+		return fmt.Errorf("appending audit entries: %w", err)
+	}
+	return nil
+}
+
+// AuditReady returns nil when an entry could be appended now: the log is there, this role
+// may append to it, and nobody has locked it against that. It appends nothing.
+func (s *Store) AuditReady(ctx context.Context) error {
+	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
+		if _, err := tx.Exec(ctx, "LOCK TABLE identity.audit_log IN ROW EXCLUSIVE MODE NOWAIT"); err != nil {
+			return fmt.Errorf("asking whether the audit log takes entries: %w", err)
+		}
+		return nil
+	})
+	if err != nil {
+		return fmt.Errorf("in a transaction: %w", err)
+	}
+	return nil
+}
+
 // AuditEntries returns the page of entries f selects, newest first, and the
 // cursor of the next page (zero on the last). The filter must be valid.
 func (s *Store) AuditEntries(ctx context.Context, f *identity.AuditFilter) (app.AuditPage, error) {

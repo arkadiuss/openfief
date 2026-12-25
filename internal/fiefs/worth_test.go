@@ -45,6 +45,8 @@ func TestBookValue(t *testing.T) {
 		why  fiefs.UnknownWhy
 		// day is why the value at the end of the day isn't known, when it differs.
 		day fiefs.UnknownWhy
+		// held is why it isn't known while the fief still holds the units, when that differs.
+		held fiefs.UnknownWhy
 	}{
 		"cash and units at their close":       {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90.5")}}, want: "1905"},
 		"a close five trading days old":       {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), AgeTradingDays: 5}}, want: "1900"},
@@ -56,6 +58,10 @@ func TestBookValue(t *testing.T) {
 		"a close in another currency":         {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: euros}}, why: fiefs.UnknownOtherCurrency},
 		"a disputed close":                    {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), Unknown: fiefs.UnknownPriceDisputed}}, why: fiefs.UnknownPriceDisputed},
 		"a market without a calendar":         {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Unknown: fiefs.UnknownNoCalendar}}, why: fiefs.UnknownNoCalendar},
+		"a close that may be corrected":       {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), Provisional: true}}, want: "1900", day: fiefs.UnknownCloseProvisional},
+		"a disputed one that may be, too":     {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), Unknown: fiefs.UnknownPriceDisputed, Provisional: true}}, why: fiefs.UnknownPriceDisputed},
+		"one nothing will correct":            {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), Provisional: true, Overdue: true}}, want: "1900", held: fiefs.UnknownCloseUnconfirmed},
+		"the last session's close never came": {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), AgeTradingDays: 1, Awaited: true, Overdue: true}}, want: "1900", day: fiefs.UnknownCloseMissing},
 		"the last session's close is awaited": {cash: "1000", closes: map[ledger.Instrument]fiefs.Close{testa(t): {Price: pln(t, "90"), AgeTradingDays: 1, Awaited: true}}, want: "1900", day: fiefs.UnknownCloseAwaited},
 	}
 	for name, tt := range tests {
@@ -64,9 +70,14 @@ func TestBookValue(t *testing.T) {
 			b := fiefs.Book{Cash: pln(t, tt.cash), Units: map[ledger.Instrument]kernel.Quantity{testa(t): units(10)}}
 			got, err := b.Value(tt.closes)
 			checkValue(t, got, err, tt.want, tt.why)
-			got, err = b.DayValue(tt.closes)
+			got, err = b.DayValue(tt.closes, &fiefs.Book{Cash: b.Cash})
 			if tt.day != "" {
 				tt.want, tt.why = "", tt.day
+			}
+			checkValue(t, got, err, tt.want, tt.why)
+			got, err = b.DayValue(tt.closes, &b)
+			if tt.held != "" {
+				tt.want, tt.why = "", tt.held
 			}
 			checkValue(t, got, err, tt.want, tt.why)
 		})

@@ -1378,6 +1378,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c24540d0b49
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaysettings-bound
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:26:36.340Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf47caf42bc1
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaysettings-bound
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-25T02:26:36.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-134013818ed1
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-testmaskeddifferenceneedsthelongertime
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-25T07:40:20.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c432ddc614b
   - type: implements
     from: SYM-m1-attention-app-tradingdays-unbookedreport-of
     to: REQ-attention-agent-trading

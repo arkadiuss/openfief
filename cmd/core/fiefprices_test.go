@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -77,5 +78,44 @@ func TestConnectorPrices(t *testing.T) {
 				t.Errorf("LatestPrice = %+v, want the close of the 4th", got)
 			}
 		})
+	}
+}
+
+// TestConnectorSymbols checks that an ISIN's symbol is the one of the listing the connector
+// answers it with, that there is none when it answers for no ISIN or another, and that a
+// connector that can't be asked is an error.
+func TestConnectorSymbols(t *testing.T) {
+	t.Parallel()
+	isin, err := ledger.ParseISIN("PLTEST000010")
+	noErr(t, "the ISIN", err)
+	other, err := ledger.ParseISIN("PLTEST000028")
+	noErr(t, "the other ISIN", err)
+	today, err := kernel.ParseDate("2026-12-05")
+	noErr(t, "the date", err)
+	named := func(of ledger.ISIN, symbol string) ingest.QuoteAnswer {
+		return ingest.QuoteAnswer{Source: "market-1", Quote: &ingest.Quote{Listing: ingest.QuoteListing{ISIN: of, Symbol: symbol}}}
+	}
+	for name, tt := range map[string]struct {
+		quotes quoteOf
+		want   string
+		bad    bool
+	}{
+		"its listing":          {quotes: quoteOf{answer: named(isin, "TESTA.X")}, want: "TESTA.X"},
+		"another ISIN":         {quotes: quoteOf{answer: named(other, "TESTA")}},
+		"no ISIN":              {quotes: quoteOf{answer: named(ledger.ISIN{}, "TESTA")}},
+		"no symbol":            {quotes: quoteOf{answer: named(isin, "")}},
+		"several listings":     {quotes: quoteOf{answer: ingest.QuoteAnswer{Source: "market-1"}}},
+		"none listed":          {quotes: quoteOf{err: ingestapp.ErrQuoteNotFound}},
+		"no connector":         {quotes: quoteOf{err: ingestapp.ErrNoQuoteSource}, bad: true},
+		"the connector failed": {quotes: quoteOf{err: errSourceDown}, bad: true},
+	} {
+		prices := &connectorPrices{quotes: &tt.quotes, today: func() kernel.Date { return today }}
+		got, err := prices.Symbols(t.Context(), isin)
+		if (err != nil) != tt.bad || strings.Join(got, " ") != tt.want {
+			t.Errorf("%s: Symbols = %q, %v, want %q", name, got, err, tt.want)
+		}
+		if tt.quotes.asked.Query != "PLTEST000010" {
+			t.Errorf("%s: asked for %+v", name, tt.quotes.asked)
+		}
 	}
 }

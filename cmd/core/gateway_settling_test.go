@@ -256,7 +256,7 @@ func TestSettlingEndsAListedOrderByTheList(t *testing.T) {
 	f.trading(t, "fief-1")
 	f.trading(t, "fief-2")
 	noErr(t, "placing", f.gateway.Place(t.Context(), f.routed(t, "fief-2", "a-listed", execution.SideBuy, 5)))
-	f.unaccounted(t, "lost", execution.SideBuy, 5)
+	f.unaccounted(t, execution.SideBuy, 5)
 	f.tryFor(t, 4*time.Minute)
 	f.ownerTrades(t, execution.SideBuy, 1)
 	f.cancelUnheard(t, "fief-2", "a-listed")

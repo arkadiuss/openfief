@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d281-1-trade-without-reference-is-direct",
+  "sourceFile": "internal/execution/app/receiving.go",
+  "symbol": "Gateway.bookDirect",
+  "verdict": "keeps",
+  "note": "The trade is booked outside any fief as before, once; only the event of it now also carries its account and that the broker reported it, for the audit entry. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:f152e1fc5b0e9881f036930b32a775c431e98424852313aa7da3ce984bbfe46c",
+  "codeHash": "sha256:e201c868e7fb4aad29e2059e6546c66e881231a28c4c6e18de5032ce0564e966",
+  "startLine": 141,
+  "endLine": 154,
+  "recordedAt": "2026-12-25T01:03:03.244Z"
+}

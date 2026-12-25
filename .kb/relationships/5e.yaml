@@ -1610,6 +1610,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-28185455f9ab
   - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditedbysubject
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:39:36.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-882f139aa87a
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-auditedbysubject
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:39:36.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5c7ff07c5dd
+  - type: covered_by
+    from: SYM-gateway-execution-app-brokerids-shortids-openorders
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:27:14.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e52730c9ca
+  - type: implements
+    from: SYM-gateway-execution-app-brokerids-shortids-openorders
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:27:15.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-445e8895aa2f
+  - type: covered_by
     from: SYM-m1-execution-app-submit-budgetledger-askmarket
     to: TEST-core-fief-rules-guards
     created_at: 2026-12-24T19:53:34.101Z

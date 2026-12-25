@@ -1554,6 +1554,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-dc3d2771ef5c
   - type: covered_by
+    from: SYM-gateway-execution-account-books-masked
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:37:43.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12bee569cbfb
+  - type: implements
+    from: SYM-gateway-execution-account-books-masked
+    to: REQ-execution-late-units
+    created_at: 2026-12-24T21:37:43.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61fb308f887a
+  - type: covered_by
+    from: SYM-gateway-execution-app-asking-gateway-sending
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:26:06.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c9cb08b92ee
+  - type: implements
+    from: SYM-gateway-execution-app-asking-gateway-sending
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:26:06.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de0d934d2c4d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-hanginglog-appendauditbatch
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:02:03.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58322fb94b7a
+  - type: covered_by
     from: SYM-fiefvalue-fiefs-worth-valueunknownerror-unwrap
     to: TEST-fiefs-value
     created_at: 2026-12-25T01:46:41.597Z

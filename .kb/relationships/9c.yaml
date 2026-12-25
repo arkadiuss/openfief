@@ -1532,3 +1532,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b856ad2bfc2
+  - type: specified_by
+    from: REQ-core-audit-cancel-names-the-order
+    to: SCEN-core-audit-cancel-names-the-order
+    created_at: 2026-12-25T14:52:09.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8e12e582e55
+  - type: covered_by
+    from: SYM-m1-execution-beforemarket-ofsales-evaluate
+    to: TEST-core-fief-sales
+    created_at: 2026-12-25T09:48:05.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b467bb19bbd
+  - type: implements
+    from: SYM-m1-execution-beforemarket-ofsales-evaluate
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-25T09:48:05.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e049a8aca1a8

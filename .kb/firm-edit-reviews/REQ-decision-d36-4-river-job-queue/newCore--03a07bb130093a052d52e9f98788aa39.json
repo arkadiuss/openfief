@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: only the core's wiring gained a field for the pricing scope; revaluations still run through River. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: revaluations still run through the River client that newRevaluation returns. The merge puts together the outbox's audit writer from main and the fief pages' dependencies from this branch. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:eaf7c633b5a227da6fe75bc05737c0902cec6cfcd64c2841f54bbb6971b2b16a",
-  "startLine": 194,
-  "endLine": 256,
-  "recordedAt": "2026-12-25T19:55:03.792Z"
+  "codeHash": "sha256:509f6a3e630d45d78511bf067b385a412592a2d24bcf678292cb041df77f0359",
+  "startLine": 196,
+  "endLine": 258,
+  "recordedAt": "2026-12-25T22:50:24.308Z"
 }

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d239-4-only-active-accepts-intents",
+  "sourceFile": "internal/execution/intent.go",
+  "symbol": "Submit",
+  "verdict": "keeps",
+  "note": "An intent whose ID or symbol isn't short plain text is refused first, before anything is stored; the check of the fief's state and mode after it is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:2e71b069d71aa00c5a276c6acdee4dca92d05686be1a9b592c68d3e3d5c188c9",
+  "codeHash": "sha256:6668b447bba94d2a7b55581f2b3d728758869084e4571edaa6e49f983f203830",
+  "startLine": 170,
+  "endLine": 189,
+  "recordedAt": "2026-12-25T12:55:20.432Z"
+}

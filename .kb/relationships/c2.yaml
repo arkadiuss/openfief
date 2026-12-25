@@ -1532,6 +1532,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7de2497f5e2d
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-testshortagewaitsforafillonitsway
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:40:02.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e29af524a5bb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-intentid-test-ledgerfixture-rename
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T13:24:13.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-087df07dab8e
   - type: covered_by
     from: SYM-fiefvalue-fiefs-app-worth-look
     to: TEST-core-fief-value

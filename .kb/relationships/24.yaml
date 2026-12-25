@@ -1539,6 +1539,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa440519d2cf
+  - type: covered_by
+    from: SYM-gateway-execution-app-ledger-judged
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:37.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5542623c533
+  - type: covered_by
+    from: SYM-gateway-execution-app-ledger-judged
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:17:37.608Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebd48b7c3138
+  - type: implements
+    from: SYM-gateway-execution-app-ledger-judged
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:17:37.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4671da1bec31
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-grants-contract-test-notargets-viewplugininstalled
     to: TEST-identity-sweep-without-schema

@@ -3,6 +3,7 @@ package app_test
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 	"time"
 
@@ -26,6 +27,10 @@ type market struct {
 
 func (m *market) LatestPrice(context.Context, ledger.Instrument) (*execution.LatestPrice, error) {
 	return m.price, m.fail("price")
+}
+
+func (m *market) Symbols(context.Context, ledger.ISIN) ([]string, error) {
+	return []string{"TESTA"}, m.fail("symbols")
 }
 
 func (m *market) Sessions(context.Context, ledger.Instrument, *execution.LatestPrice, time.Time) (execution.Calendar, error) {
@@ -53,6 +58,22 @@ func parsed[T any](t *testing.T, parse func(string) (T, error), s string) T { //
 		t.Fatal(err)
 	}
 	return v
+}
+
+// TestMarketDataSymbols checks that the instrument's symbols are the connector's, and none
+// are told when it is down.
+func TestMarketDataSymbols(t *testing.T) {
+	t.Parallel()
+	isin := parsed(t, ledger.ParseISIN, "PLTEST000010")
+	m := &market{}
+	got, err := app.NewMarketData(m, m, m, m).Symbols(t.Context(), isin)
+	if err != nil || !slices.Equal(got, []string{"TESTA"}) {
+		t.Errorf("Symbols = %v, %v", got, err)
+	}
+	m.down = "symbols"
+	if got, err = app.NewMarketData(m, m, m, m).Symbols(t.Context(), isin); !errors.Is(err, errDown) || got != nil {
+		t.Errorf("Symbols of a connector that is down = %v, %v", got, err)
+	}
 }
 
 // TestMarketDataNeverGuesses checks what is told of an instrument when a part of the

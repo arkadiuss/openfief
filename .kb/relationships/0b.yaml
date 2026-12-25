@@ -1470,6 +1470,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-6fc4b779a17a
   - type: covered_by
+    from: SYM-gateway-execution-app-brokerids-shortids-events
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:27:36.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5843afe1c55b
+  - type: implements
+    from: SYM-gateway-execution-app-brokerids-shortids-events
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:27:36.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a449d0ebdc0d
+  - type: covered_by
     from: SYM-fiefvalue-fiefs-worth-close
     to: TEST-fiefs-value
     created_at: 2026-12-25T01:46:48.168Z

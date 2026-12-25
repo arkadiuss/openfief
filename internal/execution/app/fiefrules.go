@@ -54,6 +54,9 @@ type LatestPrices interface {
 	// LatestPrice returns nil when the connector has no price of the instrument, and an
 	// error when it can't say.
 	LatestPrice(ctx context.Context, in ledger.Instrument) (*execution.LatestPrice, error)
+	// Symbols returns what the connector calls the instrument with the ISIN, none when it
+	// lists none, and an error when it can't say.
+	Symbols(ctx context.Context, isin ledger.ISIN) ([]string, error)
 }
 
 // Calendars tell when the markets of instruments are open.
@@ -87,6 +90,15 @@ func NewMarketData(prices LatestPrices, calendars Calendars, turnovers Turnovers
 // asked. More than five trading days are too old anyway (D-278), and no market of D-51's
 // is closed for that long, so a date of long ago costs no walk through every session since.
 const priceWithin = 31
+
+// Symbols returns the symbols the connector has for the ISIN (Sources.Symbols).
+func (m *MarketData) Symbols(ctx context.Context, isin ledger.ISIN) ([]string, error) {
+	symbols, err := m.prices.Symbols(ctx, isin)
+	if err != nil {
+		return nil, fmt.Errorf("the instrument's symbols: %w", err)
+	}
+	return symbols, nil
+}
 
 // Market returns the instrument's market data. An instrument the connector has no price
 // of, or answers for another listing of, has no quote, which the price band makes a refusal, or an approval not taken

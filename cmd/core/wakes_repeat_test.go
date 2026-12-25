@@ -142,6 +142,7 @@ func TestWakeIsGivenUpForWhatIsKnown(t *testing.T) {
 			f.tick(t, "2026-03-02 11:05")
 			scope := fiefsapp.Scope{Agent: "agent-1"}
 			noErr(t, "clearing", f.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, newApproval()))
+			f.byHand = true
 			_, err := f.pool.Exec(t.Context(), "UPDATE fiefs.fief SET state = 'active', suspension = '' WHERE fief_id = 'fief-1'")
 			noErr(t, "approving again", err)
 		},
@@ -266,6 +267,7 @@ func TestWakeBetweenAKillAndItsEvent(t *testing.T) {
 		noErr(t, "the kill's event, and clearing it", errors.Join(
 			f.wakes.Receive(other, orchestration.Event{Fief: w.Fief, Kind: orchestration.EventKill, Ref: "kill-1"}),
 			f.ledger.ClearKill(other, fiefsapp.Scope{Agent: "agent-1"}, one[fiefsapp.KillID](t, f.ledgerFixture, "SELECT max(kill_id) FROM fiefs.kill"), newApproval())))
+		f.byHand = true
 		_, err := f.pool.Exec(other, "UPDATE fiefs.fief SET state = 'active', suspension = '' WHERE fief_id = 'fief-1'")
 		noErr(t, "approving again", err)
 		noErr(t, "looking and stopping", errors.Join(f.wakes.Consider(other, w.Fief), f.wakes.Stop(other, w.ID)))

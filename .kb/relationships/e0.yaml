@@ -1714,6 +1714,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06ec49a2b1c9
+  - type: executable_for
+    from: SYM-gateway-views-ui-audit-test-testauditlogreadstheagentstrading
+    to: TEST-ui-audit-names-changes
+    created_at: 2026-12-24T20:19:22.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6cc6894f3b81
+  - type: executable_for
+    from: SYM-gateway-identity-audittrading-test-testtradingactorshavetheirids
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:28:16.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c43658e2c73d
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-defaultgatewayparams
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:24:08.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23703f0e4984
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-defaultgatewayparams
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-25T02:24:08.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1b3e6a6be0c
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-missingcash
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-25T07:40:46.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1df6d4e9102
+  - type: specified_by
+    from: REQ-execution-lag-of-zero
+    to: SCEN-execution-lag-of-zero
+    created_at: 2026-12-25T17:00:50.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93c65acce844
   - type: covered_by
     from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses
     to: TEST-core-fief-value

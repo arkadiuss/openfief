@@ -1512,6 +1512,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-af640c236128
   - type: covered_by
+    from: SYM-gateway-execution-app-brokerids-shortids-place
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:26:42.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-482c42bf8c15
+  - type: implements
+    from: SYM-gateway-execution-app-brokerids-shortids-place
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:26:42.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55a9716c80f6
+  - type: covered_by
     from: SYM-rights-internal-identity-spicedb-syncer-changes
     to: TEST-identity-reconcile-at-once
     created_at: 2026-12-24T23:44:31.245Z

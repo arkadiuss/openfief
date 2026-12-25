@@ -187,8 +187,9 @@ type Inbox interface {
 
 // Cancels keeps the cancels asked for until the broker is done with the orders.
 type Cancels interface {
-	// Request stores that the order is to be cancelled, on event, if it isn't yet.
-	Request(ctx context.Context, o OrderKey, event execution.Event, at time.Time) error
+	// Request stores that the order is to be cancelled, on event, if it isn't yet, and says
+	// whether it did.
+	Request(ctx context.Context, o OrderKey, event execution.Event, at time.Time) (bool, error)
 	// Requested returns the event the order's cancel was asked on, empty when none
 	// was.
 	Requested(ctx context.Context, o OrderKey) (execution.Event, error)

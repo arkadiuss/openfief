@@ -19,8 +19,8 @@ import (
 	"github.com/riverqueue/river/riverdriver/riverpgxv5"
 	"google.golang.org/grpc"
 
+	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/identity"
-	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
 	ingestapp "github.com/arkadiuss/openfief/internal/ingest/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
@@ -29,7 +29,7 @@ import (
 // The audit outbox (D-211): a change of state enqueues the entry of it as a
 // River job in the transaction of the change, and a worker writes the entry to
 // identity's log afterwards, once, keyed by the job's ID, with the change's own
-// time. The change and its pending entry commit or roll back together; no
+// time (auditWriter). The change and its pending entry commit or roll back together; no
 // transaction is held open on identity's tables, and a log that is down only
 // delays the entries, which the worker keeps retrying.
 
@@ -205,49 +205,6 @@ func entryOf(a *auditEntryArgs) (identity.AuditEntry, error) {
 		return identity.AuditEntry{}, fmt.Errorf("the audit entry of a job: %w", err)
 	}
 	return e, nil
-}
-
-// auditLog is what the worker writes entries to: *identitypg.Store.
-type auditLog interface {
-	AppendAuditOnce(ctx context.Context, key int64, e *identity.AuditEntry) (bool, error)
-}
-
-var _ auditLog = (*identitypg.Store)(nil)
-
-// auditWorker writes the audit entries the outbox holds to the log (D-211).
-type auditWorker struct {
-	river.WorkerDefaults[auditEntryArgs]
-
-	log auditLog
-}
-
-// Work writes the entry of job, with the change's time, once: a job that runs
-// again, after a crash or a commit that was not acknowledged, writes nothing.
-// Any error is returned, so River tries again, with its default backoff: the
-// worker never drops an entry.
-func (w *auditWorker) Work(ctx context.Context, job *river.Job[auditEntryArgs]) error {
-	return w.write(ctx, job.ID, &job.Args)
-}
-
-// write is Work for the job with ID id and args.
-func (w *auditWorker) write(ctx context.Context, id int64, args *auditEntryArgs) error {
-	e, err := entryOf(args)
-	if err != nil {
-		return err
-	}
-	if _, err := w.log.AppendAuditOnce(ctx, id, &e); err != nil {
-		return fmt.Errorf("writing the audit entry of job %d: %w", id, err)
-	}
-	return nil
-}
-
-// auditJob is the River job of the audit entries, to run on the core's River
-// client: the queue and the worker that writes to log.
-func auditJob(log auditLog) valuationpg.Job {
-	return valuationpg.Job{
-		Queue: auditQueue, MaxWorkers: 1,
-		Register: func(w *river.Workers) error { return river.AddWorkerSafely(w, &auditWorker{log: log}) },
-	}
 }
 
 // ErrNoChangeTx reports an entry enqueued outside a transaction of a change.
@@ -565,25 +522,28 @@ func syncEntry(at time.Time, instance string, c *ingestapp.SyncChange) (identity
 }
 
 // auditStuckAfter is how many failed attempts to write its entry make an audit
-// job stuck: the log is behind (D-211, D-196). River keeps retrying it, with
-// no limit, whatever this says; it only decides when the owner is told.
+// job stuck: the log is behind (D-211, D-196). One that waits for longer than
+// auditLate is stuck too, whether it was tried or not. The entry is tried again,
+// with no limit, whatever this says; it only decides when the owner is told.
 const auditStuckAfter = 5
 
-// jobCounter counts jobs of a kind that failed some attempts and are still
-// waiting; *valuationpg.Store, which owns River's tables, implements it.
+// jobCounter counts jobs of a kind that are still waiting after some failed
+// attempts or for some time; *valuationpg.Store, which owns River's tables, implements it.
 type jobCounter interface {
-	JobsFailedAtLeast(ctx context.Context, kind string, failures int) (int, error)
+	JobsStuck(ctx context.Context, kind string, failures int, waited time.Duration) (valuationpg.StuckJobs, error)
 }
 
 // auditBacklog is attentionapp.AuditBacklog over the outbox's job queue: the
-// audit entries that have failed auditStuckAfter attempts and still wait.
+// audit entries that still wait after auditStuckAfter failed attempts or for
+// longer than auditLate.
 type auditBacklog struct{ jobs jobCounter }
 
-// StuckEntries returns how many audit entries are stuck.
-func (b auditBacklog) StuckEntries(ctx context.Context) (int, error) {
-	n, err := b.jobs.JobsFailedAtLeast(ctx, auditEntryArgs{}.Kind(), auditStuckAfter)
+// StuckEntries returns how many audit entries are stuck, and how many of them the log
+// refuses for what they say.
+func (b auditBacklog) StuckEntries(ctx context.Context) (attentionapp.StuckEntries, error) {
+	n, err := b.jobs.JobsStuck(ctx, auditEntryArgs{}.Kind(), auditStuckAfter, auditLate)
 	if err != nil {
-		return 0, fmt.Errorf("the audit entries that wait: %w", err)
+		return attentionapp.StuckEntries{}, fmt.Errorf("the audit entries that wait: %w", err)
 	}
-	return n, nil
+	return attentionapp.StuckEntries{Waiting: n.Waiting, Refused: n.Refused}, nil
 }
