@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-verified-status",
+  "sourceFile": "internal/views/ui/plugins.go",
+  "symbol": "server.loadPlugins",
+  "verdict": "keeps",
+  "note": "The plugins and their verification status are read as before; the sync statuses are read after them and only add notes. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
+  "codeHash": "sha256:bef8a54852778771c4eaf51e6705d20468d02169476b4b24e4c3203827148bfb",
+  "startLine": 34,
+  "endLine": 47,
+  "recordedAt": "2026-12-25T12:31:46.582Z"
+}

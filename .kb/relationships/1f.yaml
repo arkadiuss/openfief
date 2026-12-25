@@ -1700,3 +1700,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-810f8afb448f
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-meteredeodhd
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:27:29.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-946d6649b056
+  - type: implements
+    from: SYM-mp-ingest-missingpricesnames
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:07:56.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cf685e129dd
+  - type: covered_by
+    from: SYM-mp-ingest-missingpricesnames
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:07:56.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94b5d77d427b

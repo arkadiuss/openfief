@@ -1784,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df60dcd0adf7
+  - type: executable_for
+    from: SYM-mp-test-ingest-testbroughtnoprices
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:13:26.845Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7e2b7381aaf

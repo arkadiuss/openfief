@@ -1595,6 +1595,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-84b69ddbbe59
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-testarefusalinthemiddle
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:29:07.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d78475d3702
   - type: implements
     from: SYM-m1-cmd-core-fiefpages-fiefpages-fief
     to: REQ-views-fief-page-whole-budget

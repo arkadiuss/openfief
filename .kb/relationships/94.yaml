@@ -1617,9 +1617,37 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5b2e22c29a29
   - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-syntheticisins
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:28:11.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c271481283da
+  - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-testagrantendedwhileitismadeleavesnothing
     to: TEST-identity-grants-at-once
     created_at: 2026-12-24T23:42:25.204Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2b895a50485
+  - type: implements
+    from: SYM-mp-eodhd-missing
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:15.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb2f7a99ced8
+  - type: implements
+    from: SYM-mp-eodhd-missing
+    to: REQ-plugins-eodhd-sync
+    created_at: 2026-12-25T06:12:15.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e07c63d4b0bd
+  - type: covered_by
+    from: SYM-mp-eodhd-missing
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:15.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e1ef4618913

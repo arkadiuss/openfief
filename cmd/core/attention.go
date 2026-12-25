@@ -84,7 +84,7 @@ func attentionOwners(auth *identityapp.Auth, origins identity.Origins) *ownerSes
 // newAttention wires the attention items over pool (D-130, D-131) with the
 // core's checks: flagged balance assertions and price checks, import
 // problems, unmapped broker accounts, unconfirmed tickers, the missing
-// marginal rate, broken and suggested transfers, syncs that keep failing,
+// marginal rate, broken and suggested transfers, syncs that keep failing and prices they miss,
 // mismatched cash checkpoints (D-158), instruments to classify for a
 // yearly tax (D-148), held bonds whose early-redemption fee is assumed
 // (D-97) and held bond series still without their ISIN or terms after a
@@ -106,6 +106,7 @@ func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.S
 		attentionapp.BrokenTransfers(l),
 		attentionapp.SuggestedTransfers(transferSuggestions{ledger: l}),
 		attentionapp.FailingSyncs(imports),
+		attentionapp.MissingPrices(imports),
 		attentionapp.AuditLogBehind(auditBacklog{jobs: vstore}),
 		attentionapp.CashCheckpoints(l),
 		attentionapp.UnclassifiedInstruments(l, vstore, vstore, jurisdictionPack()),

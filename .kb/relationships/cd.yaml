@@ -1819,3 +1819,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-490ca5e992c1
+  - type: verified_by
+    from: SCEN-ingest-missing-prices
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:06:32.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d3e28aa14d9
+  - type: verified_by
+    from: SCEN-ingest-missing-prices
+    to: TEST-ingest-app-missing-prices
+    created_at: 2026-12-25T06:06:33.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6edb86977a7
+  - type: verified_by
+    from: SCEN-ingest-missing-prices
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:06:33.552Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-544dfb6d21ff
+  - type: verified_by
+    from: SCEN-ingest-missing-prices
+    to: TEST-ingest-pg-missing-prices
+    created_at: 2026-12-25T06:06:33.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1bed760ed1f

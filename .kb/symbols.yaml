@@ -14077,13 +14077,14 @@ symbols:
       - type: implements
         target: REQ-valuation-revaluation-triggers
   - id: SYM-valuation-app-planner-for-instrument
-    title: Planner.ForInstrument
+    title: Planner.Holders
     sourceFile: internal/valuation/app/plan.go
     status: active
     symbol_role: behavioral
     origin:
       kind: agent
-      recorded_at: 2026-10-28T07:35:03.912Z
+      ref: 'Coordinator session''s review of 3a9c71b4: revaluations queued for prices that didn''t change, 2026-12-25'
+      recorded_at: 2026-12-25T06:04:03.960Z
     relationships:
       - type: covered_by
         target: TEST-valuation-app-plan
@@ -57205,12 +57206,13 @@ symbols:
       - type: executable_for
         target: TEST-plugins-eodhd-connector
   - id: SYM-plugins-eodhd-test-helper-unsupported
-    title: unsupported
+    title: missed
     sourceFile: plugins/eodhd/connector_test.go
     status: active
     origin:
       kind: agent
-      recorded_at: 2026-10-28T21:44:27.916Z
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:17:56.953Z
     relationships:
       - type: executable_for
         target: TEST-plugins-eodhd-connector
@@ -325726,6 +325728,275 @@ symbols:
         target: TEST-core-fief-rules-guards
       - type: implements
         target: REQ-fiefs-rule-set-approved
+  - id: SYM-m1-plugins-eodhd-turns-turn
+    title: turn
+    status: active
+    sourceFile: plugins/eodhd/turns.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:26:03.774Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-turns-syncrun-turns
+    title: syncRun.turns
+    status: active
+    sourceFile: plugins/eodhd/turns.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:26:16.468Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-turns-inorder
+    title: inOrder
+    status: active
+    sourceFile: plugins/eodhd/turns.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:26:28.379Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-turns-syncrun-fetch
+    title: syncRun.fetch
+    status: active
+    sourceFile: plugins/eodhd/turns.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:26:38.651Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-turns-refusalof
+    title: refusalOf
+    status: active
+    sourceFile: plugins/eodhd/turns.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:26:50.021Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-connector-logger
+    title: connector.logRefusal
+    status: active
+    sourceFile: plugins/eodhd/connector.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:41:38.271Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+  - id: SYM-m1-valuation-eodhd-client-refusal
+    title: refusal
+    status: active
+    sourceFile: internal/valuation/eodhd/client.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:27:14.717Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-eodhd-client
+      - type: implements
+        target: REQ-valuation-eodhd-request
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredeodhd
+    title: meteredEODHD
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T06:09:07.306Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-listings
+    title: meteredEODHD.Listings
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:27:33.973Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-closes
+    title: meteredEODHD.Closes
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:27:45.219Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-take
+    title: meteredEODHD.take
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:27:56.251Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-syntheticisins
+    title: syntheticISINs
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:28:04.532Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredsyncs
+    title: meteredSyncs
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T06:09:23.116Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-meteredsyncs-syncon
+    title: meteredSyncs.syncOn
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:28:29.033Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-testausedupquotakeepswhatwasfetched
+    title: TestAUsedUpQuotaKeepsWhatWasFetched
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:28:42.108Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-refusalcase
+    title: refusalCase
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:28:52.299Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-testarefusalinthemiddle
+    title: TestARefusalKeepsTheRestWaiting
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:17:28.352Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-checkrefusal
+    title: checkRefusal
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:29:12.742Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-testasyncthatfetchednothingfails
+    title: TestFailuresOfTheWholeSync
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:17:36.009Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-testnobodywaitsforever
+    title: TestNobodyWaitsForEver
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:29:29.723Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-plugins-eodhd-quota-test-testinorder
+    title: TestInOrder
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:29:38.856Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-m1-ingest-app-scheduler-test-testschedulertakesadeliverywithaproblemasdone
+    title: TestSchedulerTakesMissingPricesAsDone
+    status: active
+    sourceFile: internal/ingest/app/scheduler_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:17:44.327Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-delivery-with-problem-is-done
+  - id: SYM-m1-plugins-eodhd-quota-test-testthelogsaysthatthequotaranout
+    title: TestTheLogSaysThatTheQuotaRanOut
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on EODHD's used-up quota, 2026-12-25
+      recorded_at: 2026-12-25T04:41:55.838Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
   - id: SYM-m1-execution-app-ports-attempt
     title: Attempt
     status: active
@@ -330227,3 +330498,1311 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-rules-guards
+  - id: SYM-valuation-for-prices
+    title: ForPrices
+    status: active
+    sourceFile: internal/valuation/revaluation.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s review of 3a9c71b4: revaluations queued for prices that didn''t change, 2026-12-25'
+      recorded_at: 2026-12-25T06:04:15.700Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-revaluation
+      - type: implements
+        target: REQ-valuation-revaluation-triggers
+  - id: SYM-valuation-postgres-upsert-prices
+    title: upsertPrices
+    status: active
+    sourceFile: internal/valuation/postgres/queue.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s review of 3a9c71b4: revaluations queued for prices that didn''t change, 2026-12-25'
+      recorded_at: 2026-12-25T06:04:27.949Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-same-price-again
+      - type: implements
+        target: REQ-valuation-inputs-report-changes
+      - type: implements
+        target: REQ-valuation-revaluation-triggers
+  - id: SYM-valuation-test-for-prices
+    title: TestForPrices
+    status: active
+    sourceFile: internal/valuation/revaluation_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s review of 3a9c71b4: revaluations queued for prices that didn''t change, 2026-12-25'
+      recorded_at: 2026-12-25T06:04:40.056Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-revaluation
+  - id: SYM-valuation-postgres-test-same-price-again
+    title: TestOnlyANewOrChangedPriceIsRevalued
+    status: active
+    sourceFile: internal/valuation/postgres/samepriceagain_test.go
+    origin:
+      kind: agent
+      ref: 'Coordinator session''s review of 3a9c71b4: revaluations queued for prices that didn''t change, 2026-12-25'
+      recorded_at: 2026-12-25T06:04:50.556Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-postgres-same-price-again
+  - id: SYM-mp-ingest-missingpriceskind
+    title: MissingPricesKind
+    status: active
+    sourceFile: internal/ingest/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:18:19.803Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-missingpricesnames
+    title: missingPricesNames
+    status: active
+    sourceFile: internal/ingest/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:07:52.607Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-missingpriceskind-string
+    title: MissingPricesKind.String
+    status: active
+    sourceFile: internal/ingest/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:08:00.523Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-parsemissingpriceskind
+    title: ParseMissingPricesKind
+    status: active
+    sourceFile: internal/ingest/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:08:09.369Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-missingprices
+    title: MissingPrices
+    status: active
+    sourceFile: internal/ingest/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:08:18.836Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-summissingprices
+    title: SumMissingPrices
+    status: active
+    sourceFile: internal/ingest/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:08:28.354Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-standingmissingprices
+    title: StandingMissingPrices
+    status: active
+    sourceFile: internal/ingest/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:08:37.196Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-syncstatus-broughtnoprices
+    title: SyncStatus.BroughtNoPrices
+    status: active
+    sourceFile: internal/ingest/syncattempt.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:08:47.382Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-rpc-missingpricesfrom
+    title: missingPricesFrom
+    status: active
+    sourceFile: internal/ingest/connectrpc/mapping.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:09:00.447Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-rpc-missingpriceskinds
+    title: missingPricesKinds
+    status: active
+    sourceFile: internal/ingest/connectrpc/mapping.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:09:18.488Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-pg-appendmissingprices
+    title: appendMissingPrices
+    status: active
+    sourceFile: internal/ingest/postgres/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:09:30.892Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-pg-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-ingest-pg-store-standingmissingprices
+    title: Store.standingMissingPrices
+    status: active
+    sourceFile: internal/ingest/postgres/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:09:41.547Z
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-pg-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-mp-attention-condition-startswithcount
+    title: Condition.startsWithCount
+    status: active
+    sourceFile: internal/attention/item.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:09:52.223Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-rules
+      - type: implements
+        target: REQ-attention-missing-prices-item
+      - type: implements
+        target: REQ-attention-reconcile
+  - id: SYM-mp-attention-condition-nomorethan
+    title: Condition.noMoreThan
+    status: active
+    sourceFile: internal/attention/item.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:10:01.664Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-rules
+      - type: implements
+        target: REQ-attention-missing-prices-item
+      - type: implements
+        target: REQ-attention-reconcile
+  - id: SYM-mp-attention-leadingcount
+    title: leadingCount
+    status: active
+    sourceFile: internal/attention/item.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:10:12.073Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-rules
+      - type: implements
+        target: REQ-attention-missing-prices-item
+      - type: implements
+        target: REQ-attention-reconcile
+  - id: SYM-mp-attention-app-missingprices
+    title: MissingPrices
+    status: active
+    sourceFile: internal/attention/app/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:10:24.678Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-missing-prices
+      - type: implements
+        target: REQ-attention-missing-prices-item
+  - id: SYM-mp-attention-app-missingpricesdetail
+    title: missingPricesDetail
+    status: active
+    sourceFile: internal/attention/app/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:10:38.217Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-missing-prices
+      - type: implements
+        target: REQ-attention-missing-prices-item
+  - id: SYM-mp-answer-missingpricesnotes
+    title: MissingPricesNotes
+    status: active
+    sourceFile: internal/views/app/answer/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:10:50.700Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-missing-prices-notes
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-mp-answer-missingpricesnote
+    title: missingPricesNote
+    status: active
+    sourceFile: internal/views/app/answer/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:10:59.340Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-missing-prices-notes
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-mp-answer-nopricesnote
+    title: NoPricesNote
+    status: active
+    sourceFile: internal/views/app/answer/missingprices.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:11:10.735Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-missing-prices-notes
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-mp-answer-missingpricestitle
+    title: missingPricesTitle
+    status: active
+    sourceFile: internal/views/app/answer/attention.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:11:19.580Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-missing-prices-notes
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-mp-views-api-pbmissingprices
+    title: pbMissingPrices
+    status: active
+    sourceFile: internal/views/connectapi/activity.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:11:29.732Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ingest-missing-prices
+      - type: implements
+        target: REQ-views-sync-history
+  - id: SYM-mp-ui-pluginrow
+    title: pluginRow
+    status: active
+    sourceFile: internal/views/ui/plugins.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:11:42.061Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-plugins
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-mp-ui-pluginrows
+    title: pluginRows
+    status: active
+    sourceFile: internal/views/ui/plugins.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:11:54.910Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-plugins
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-mp-eodhd-missing
+    title: missing
+    status: active
+    sourceFile: plugins/eodhd/missing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:18:29.037Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-sync
+  - id: SYM-mp-eodhd-missing-add
+    title: missing.add
+    status: active
+    sourceFile: plugins/eodhd/missing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:12:20.851Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-sync
+  - id: SYM-mp-eodhd-missing-entries
+    title: missing.entries
+    status: active
+    sourceFile: plugins/eodhd/missing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:12:36.206Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-sync
+  - id: SYM-mp-eodhd-missingkindof
+    title: missingKindOf
+    status: active
+    sourceFile: plugins/eodhd/missing.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:12:49.856Z
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-quota
+      - type: implements
+        target: REQ-plugins-eodhd-sync
+  - id: SYM-mp-test-ingest-testsummissingprices
+    title: TestSumMissingPrices
+    status: active
+    sourceFile: internal/ingest/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:12:59.733Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-missing-prices
+  - id: SYM-mp-test-ingest-testmissingpriceskindnames
+    title: TestMissingPricesKindNames
+    status: active
+    sourceFile: internal/ingest/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:13:09.571Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-missing-prices
+  - id: SYM-mp-test-ingest-testbroughtnoprices
+    title: TestBroughtNoPrices
+    status: active
+    sourceFile: internal/ingest/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:13:20.009Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-missing-prices
+  - id: SYM-mp-test-ingest-app-testsynckeepsmissingprices
+    title: TestSyncKeepsMissingPrices
+    status: active
+    sourceFile: internal/ingest/app/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:13:31.812Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-app-missing-prices
+  - id: SYM-mp-test-ingest-rpc-missing
+    title: missing
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:13:39.868Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-rpc-testmissingpricesfrom
+    title: TestMissingPricesFrom
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:13:49.227Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-rpc-answering
+    title: answering
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:18:40.470Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-rpc-answering-sync
+    title: answering.Sync
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:14:05.650Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-rpc-notokens
+    title: noTokens
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:18:56.082Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-rpc-notokens-tokenfor
+    title: noTokens.TokenFor
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:14:21.956Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-rpc-serve
+    title: serve
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:14:33.329Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-rpc-testolderconnectorstillsyncs
+    title: TestOlderConnectorStillSyncs
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:14:43.979Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-rpc-olderresponse
+    title: olderResponse
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:14:54.176Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-rpc-testoldercorestillsyncs
+    title: TestOlderCoreStillSyncs
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:15:03.160Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-rpc-withoutunknown
+    title: withoutUnknown
+    status: active
+    sourceFile: internal/ingest/connectrpc/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:15:13.103Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-connectrpc-missing-prices
+  - id: SYM-mp-test-ingest-pg-testmissingpricesstand
+    title: TestMissingPricesStand
+    status: active
+    sourceFile: internal/ingest/postgres/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:15:23.241Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-pg-missing-prices
+  - id: SYM-mp-test-attention-testobservecount
+    title: TestObserveCount
+    status: active
+    sourceFile: internal/attention/rules_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:15:35.646Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-rules
+  - id: SYM-mp-test-attention-app-missed
+    title: missed
+    status: active
+    sourceFile: internal/attention/app/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:15:48.816Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-missing-prices
+  - id: SYM-mp-test-attention-app-testmissingprices
+    title: TestMissingPrices
+    status: active
+    sourceFile: internal/attention/app/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:15:59.628Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-missing-prices
+  - id: SYM-mp-test-attention-app-testmissingpricesitem
+    title: TestMissingPricesItem
+    status: active
+    sourceFile: internal/attention/app/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:16:08.705Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-missing-prices
+  - id: SYM-mp-test-attention-app-reconcileinto
+    title: reconcileInto
+    status: active
+    sourceFile: internal/attention/app/syncs_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:16:18.256Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-missing-prices
+  - id: SYM-mp-test-answer-testmissingpricesnotes
+    title: TestMissingPricesNotes
+    status: active
+    sourceFile: internal/views/app/answer/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:16:27.915Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-missing-prices-notes
+  - id: SYM-mp-test-answer-testnopricesnote
+    title: TestNoPricesNote
+    status: active
+    sourceFile: internal/views/app/answer/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:16:36.553Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-missing-prices-notes
+  - id: SYM-mp-test-answer-testmissingpricestitles
+    title: TestMissingPricesTitles
+    status: active
+    sourceFile: internal/views/app/answer/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:16:44.823Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-missing-prices-notes
+  - id: SYM-mp-test-views-api-testmissingpriceskindsmatch
+    title: TestMissingPricesKindsMatch
+    status: active
+    sourceFile: internal/views/connectapi/uiv2_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:16:53.612Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-connectapi-uiv2
+  - id: SYM-mp-test-ui-testpluginspagemissingprices
+    title: TestPluginsPageMissingPrices
+    status: active
+    sourceFile: internal/views/ui/plugins_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:17:03.278Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-plugins
+  - id: SYM-mp-test-eodhd-testmissingkindof
+    title: TestMissingKindOf
+    status: active
+    sourceFile: plugins/eodhd/missing_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:17:13.454Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-mp-test-eodhd-missingtext
+    title: missingText
+    status: active
+    sourceFile: plugins/eodhd/quota_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:17:21.624Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-eodhd-quota
+  - id: SYM-mp-test-ui-missingprices
+    title: missingPrices
+    status: active
+    sourceFile: internal/views/ui/plugins_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:18:04.208Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-plugins
+  - id: SYM-mp-test-ui-testinboxmissingprices
+    title: TestInboxMissingPrices
+    status: active
+    sourceFile: internal/views/ui/plugins_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:18:10.715Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-plugins
+  - id: SYM-mp-attention-condition-alreadyin
+    title: Condition.alreadyIn
+    status: active
+    sourceFile: internal/attention/item.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:19:13.120Z
+    relationships:
+      - type: covered_by
+        target: TEST-attention-rules
+      - type: implements
+        target: REQ-attention-missing-prices-item
+      - type: implements
+        target: REQ-attention-reconcile
+  - id: SYM-mp-answer-instancetitles
+    title: instanceTitles
+    status: active
+    sourceFile: internal/views/app/answer/attention.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:19:22.042Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-inbox
+      - type: implements
+        target: REQ-ui-inbox-page
+  - id: SYM-mp-test-ingest-pg-syncedstatus
+    title: syncedStatus
+    status: active
+    sourceFile: internal/ingest/postgres/missingprices_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:19:29.681Z
+    relationships:
+      - type: executable_for
+        target: TEST-ingest-pg-missing-prices
+  - id: SYM-mp-test-views-api-testrestmissingprices
+    title: TestRESTMissingPrices
+    status: active
+    sourceFile: internal/views/connectapi/uiv2_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T06:19:45.319Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-connectapi-uiv2
+  - id: SYM-connector-gen-pb-missing-prices-kind
+    title: MissingPricesKind
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:31:45.870Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-kind-enum
+    title: MissingPricesKind.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:32:02.930Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-kind-string
+    title: MissingPricesKind.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:32:20.058Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-kind-descriptor
+    title: MissingPricesKind.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:32:37.815Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-kind-type
+    title: MissingPricesKind.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:32:51.737Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-kind-number
+    title: MissingPricesKind.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:33:05.402Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-kind-enum-descriptor
+    title: MissingPricesKind.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:33:20.934Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-delivery-get-missing-prices
+    title: Delivery.GetMissingPrices
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:33:35.123Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices
+    title: MissingPrices
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:33:48.322Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-reset
+    title: MissingPrices.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:34:01.200Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-string
+    title: MissingPrices.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:34:13.368Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-proto-message
+    title: MissingPrices.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:34:28.291Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-proto-reflect
+    title: MissingPrices.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:34:42.330Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-descriptor
+    title: MissingPrices.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:34:57.473Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-get-kind
+    title: MissingPrices.GetKind
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:35:20.465Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-connector-gen-pb-missing-prices-get-count
+    title: MissingPrices.GetCount
+    status: active
+    sourceFile: sdk/go/gen/openfief/connector/v1/connector.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:35:40.056Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ingest-connectrpc-missing-prices
+      - type: implements
+        target: REQ-ingest-missing-prices
+  - id: SYM-views-pb-missing-prices-kind
+    title: MissingPricesKind
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:36:00.871Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-kind-enum
+    title: MissingPricesKind.Enum
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:36:28.668Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-kind-string
+    title: MissingPricesKind.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:36:55.556Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-kind-descriptor
+    title: MissingPricesKind.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:37:21.365Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-kind-type
+    title: MissingPricesKind.Type
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:37:42.395Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-kind-number
+    title: MissingPricesKind.Number
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:38:07.667Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-kind-enum-descriptor
+    title: MissingPricesKind.EnumDescriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:38:34.907Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-sync-status-get-last-prices-at
+    title: SyncStatus.GetLastPricesAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:38:53.054Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-sync-status-get-brought-no-prices
+    title: SyncStatus.GetBroughtNoPrices
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:39:13.302Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-sync-status-get-missing-prices
+    title: SyncStatus.GetMissingPrices
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:39:33.425Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices
+    title: MissingPrices
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:39:48.779Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-reset
+    title: MissingPrices.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:40:02.865Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-string
+    title: MissingPrices.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:40:17.985Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-proto-message
+    title: MissingPrices.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:40:31.335Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-proto-reflect
+    title: MissingPrices.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:40:44.297Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-descriptor
+    title: MissingPrices.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:40:56.582Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-get-kind
+    title: MissingPrices.GetKind
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:41:08.550Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-get-count
+    title: MissingPrices.GetCount
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:41:21.820Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices
+  - id: SYM-views-pb-missing-prices-get-last-at
+    title: MissingPrices.GetLastAt
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/read_service.pb.go
+    origin:
+      kind: agent
+      ref: Coordinator session's approved plan for missing prices, 2026-12-25
+      recorded_at: 2026-12-25T13:41:33.749Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-connectapi-uiv2
+      - type: implements
+        target: REQ-ui-missing-prices

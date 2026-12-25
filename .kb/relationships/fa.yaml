@@ -1392,6 +1392,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-467ef67720a6
+  - type: verified_by
+    from: SCEN-plugins-eodhd-quota
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:25:58.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbbce8d12552
+  - type: verified_by
+    from: SCEN-plugins-eodhd-quota
+    to: TEST-ingest-delivery-with-problem-is-done
+    created_at: 2026-12-25T04:25:58.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f62ff29ba89c
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-protoreflect
     to: REQ-views-fief-page-whole-budget
@@ -1427,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2609a6b280c
+  - type: implements
+    from: SYM-views-pb-missing-prices-get-kind
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:41:15.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f952a21b8ae7
+  - type: covered_by
+    from: SYM-views-pb-missing-prices-get-kind
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:41:16.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f0d39ec84dc

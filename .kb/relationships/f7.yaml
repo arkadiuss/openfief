@@ -1224,3 +1224,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3190bfdb5955
+  - type: implements
+    from: SYM-mp-answer-instancetitles
+    to: REQ-ui-inbox-page
+    created_at: 2026-12-25T06:19:25.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb29b6e69450
+  - type: covered_by
+    from: SYM-mp-answer-instancetitles
+    to: TEST-ui-inbox
+    created_at: 2026-12-25T06:19:25.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97f793466ad2

@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1dc1fcf43863
+  - type: implements
+    from: SYM-mp-answer-missingpricestitle
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T06:11:24.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-274117da021b
+  - type: covered_by
+    from: SYM-mp-answer-missingpricestitle
+    to: TEST-ui-missing-prices-notes
+    created_at: 2026-12-25T06:11:24.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cbeaeb0c36e

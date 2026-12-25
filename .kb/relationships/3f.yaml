@@ -1672,3 +1672,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94c6813f7785
+  - type: implements
+    from: SYM-m1-plugins-eodhd-connector-logger
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T04:27:09.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe8d67d65926
+  - type: covered_by
+    from: SYM-m1-plugins-eodhd-connector-logger
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:27:09.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46886b683846

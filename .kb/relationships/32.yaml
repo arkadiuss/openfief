@@ -1658,3 +1658,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e2bb415dae7
+  - type: implements
+    from: SYM-mp-ui-pluginrows
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T06:12:04.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccf226d6efd1
+  - type: covered_by
+    from: SYM-mp-ui-pluginrows
+    to: TEST-ui-plugins
+    created_at: 2026-12-25T06:12:04.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3c9a809587f
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-kind-type
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:32:58.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f1deb8b2502
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-kind-type
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:32:58.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddc6267ce52a

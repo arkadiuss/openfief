@@ -196,8 +196,8 @@ type fakeRecorder struct {
 	err     error
 }
 
-func (f *fakeRecorder) SavePricesChanged(_ context.Context, prices []valuation.Price, revals []valuation.Revaluation) (int, error) {
-	return len(prices), f.record("prices", revals)
+func (f *fakeRecorder) SavePricesChanged(_ context.Context, prices []valuation.Price, revals func([]valuation.Price) []valuation.Revaluation) (int, error) {
+	return len(prices), f.record("prices", revals(prices))
 }
 
 func (f *fakeRecorder) SaveFXRatesChanged(_ context.Context, rates []valuation.FXRate, revals []valuation.Revaluation) (int, error) {

@@ -1714,3 +1714,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1b5d15c7a643
+  - type: executable_for
+    from: SYM-mp-test-ingest-rpc-missing
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:13:45.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c9c0e11eba4

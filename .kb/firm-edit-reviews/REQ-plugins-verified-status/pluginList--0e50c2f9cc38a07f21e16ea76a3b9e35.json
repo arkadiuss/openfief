@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-verified-status",
+  "sourceFile": "internal/views/ui/plugins.go",
+  "symbol": "pluginList",
+  "verdict": "keeps",
+  "note": "Each row still holds the whole Plugin with its verification status; it now carries the notes about missing prices beside it. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
+  "codeHash": "sha256:674b2612f23d598b300498ee6b815e0170576583b2716672cd77fcdfcfb60789",
+  "startLine": 15,
+  "endLine": 18,
+  "recordedAt": "2026-12-25T12:31:46.582Z"
+}

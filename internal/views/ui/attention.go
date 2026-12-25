@@ -34,6 +34,7 @@ const (
 	kindTransferSuggested = answer.KindTransferSuggested
 	kindUnclassified      = answer.KindUnclassified
 	kindSyncFailing       = answer.KindSyncFailing
+	kindPricesMissing     = answer.KindPricesMissing
 	kindCashCheckpoint    = answer.KindCashCheckpoint
 	kindBondFeeAssumed    = answer.KindBondFeeAssumed
 	kindBondSeries        = answer.KindBondSeries
@@ -65,6 +66,7 @@ func attentionKindOf(kind string) attentionKind {
 		"market-data-gap":                       {Page: "/settings#series-sources-title", Action: "Open the sources"},
 		"bond-terms-or-index-levels-undeclared": {Page: pluginsPath, Action: openPlugins},
 		kindSyncFailing:                         {Page: pluginsPath, Action: openPlugins},
+		kindPricesMissing:                       {Page: pluginsPath, Action: openPlugins},
 		"model-route-broken":                    {Page: modelsPath + "#routes-title", Action: "Fix the route"},
 		kindTargetProposal:                      {Page: modelPath, Action: "Open the model portfolio"},
 		kindMaintainerFailing:                   {Page: modelPath, Action: "Open the model portfolio"},

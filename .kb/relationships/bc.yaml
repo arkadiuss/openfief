@@ -1847,3 +1847,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef8a5020f139
+  - type: executable_for
+    from: SYM-mp-test-attention-app-reconcileinto
+    to: TEST-attention-app-missing-prices
+    created_at: 2026-12-25T06:16:23.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07678459ac71
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-proto-reflect
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:34:49.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e5543d63822
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-proto-reflect
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:34:49.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e65013094e7a
