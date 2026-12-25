@@ -324526,6 +324526,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-rate-flood
       - type: implements
+        target: REQ-decision-d250-4-rate-limit-counts-every-intent-taken
+      - type: implements
         target: REQ-execution-rate-limit-stops-a-flood
   - id: SYM-m1-execution-postgres-attempts-record
     title: record
@@ -327826,6 +327828,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-rate-flood
+      - type: implements
+        target: REQ-decision-d250-3-refused-submission-is-not-recorded
       - type: implements
         target: REQ-execution-rate-limit-stops-a-flood
   - id: SYM-m1-execution-postgres-attempts-store-giveback
