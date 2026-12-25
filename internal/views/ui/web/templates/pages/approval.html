@@ -45,7 +45,7 @@
 </section>
 {{end}}<section class="card" aria-labelledby="signed-title">
   <h2 id="signed-title">{{if .Shown}}Exactly what you sign{{else}}Exactly what was asked{{end}}</h2>
-  <p class="muted">{{if .Known}}The words above are made from this text. {{end}}A signature is good for this text and this request alone. What stands in a frame comes from the request, not from OpenFief's own words. A sign such as <span class="shown-sign">·</span> stands for a blank that would not show.</p>
+  <p class="muted">{{if .Known}}The words above are made from this text{{if or .Worth .Prices}}, except what is said to be no part of it, such as the worth now{{end}}. {{end}}A signature is good for this text and this request alone. What stands in a frame comes from the request, not from OpenFief's own words. A sign such as <span class="shown-sign">·</span> stands for a blank that would not show.</p>
   {{if .NotText}}<p class="alert alert-warn">The content is not text, so it isn't shown.</p>{{else}}<div class="shown-content">{{template "shown-text" .Text}}</div>{{end}}
   <dl class="facts">
     <div><dt>SHA-256 of the text</dt><dd class="mono ident" data-approval-hash>{{.Hash}}</dd></div>

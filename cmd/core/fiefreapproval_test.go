@@ -415,7 +415,7 @@ func TestWorthMayMoveUntilTheSignature(t *testing.T) {
 func TestReapprovalNamesWhatStillDiffers(t *testing.T) {
 	t.Parallel()
 	w := newFiefApprovalWorld(t)
-	suspended(t, w)
+	byHand(t, w)
 	order := execution.Finding{
 		Difference: execution.Difference{Kind: execution.DiffOverbooked, Fief: "fief-1", Intent: "buy-1", Instrument: w.in, Ledger: kernel.NewDecimal(3, 0), Broker: kernel.NewDecimal(1, 0)},
 		Since:      w.at, Confirmed: true,
@@ -424,20 +424,55 @@ func TestReapprovalNamesWhatStillDiffers(t *testing.T) {
 		Difference: execution.Difference{Kind: execution.DiffMissingCash, Fief: "fief-1", Currency: zloty(t, "1").Currency(), Ledger: kernel.NewDecimal(1, 0), Broker: kernel.NewDecimal(35, -1)},
 		Since:      w.at, Confirmed: true,
 	}
+	terms := execution.Finding{
+		Difference: execution.Difference{Kind: execution.DiffOtherTerms, Fief: "fief-1", Intent: "buy-1", Instrument: w.in, Ledger: kernel.NewDecimal(3, 0), Broker: kernel.NewDecimal(0, 0)},
+		Since:      w.at, Confirmed: true,
+	}
 	other := w.short(w.at, 3, true)
 	other.Fief = "fief-2"
-	w.compared(t, w.at, "", []execution.Finding{order, other, w.short(w.at, 1, true), w.short(w.at.Add(time.Second), 2, false), cash})
+	w.compared(t, w.at, "", []execution.Finding{order, terms, other, w.short(w.at, 1, true), w.short(w.at.Add(time.Second), 2, false), cash})
 	id, err := askAgain(&fiefsapp.ReapprovalTerms{})(t, w)
 	noErr(t, "asking", err)
 	isin, symbol := w.in.ISIN.String(), approvals.Quote(w.in.Symbol)
+	sent, err := executionpg.New(joined(w.pool)).Intent(t.Context(), "buy-1")
+	noErr(t, "the order", err)
+	limit := signedAmount(sent.Intent.Limit)
 	want := []approvals.Difference{
 		{Kind: "missing_cash", Intent: `""`, Order: `""`, Symbol: `""`, Currency: "PLN", Short: "-2.5"},
 		{Kind: "missing_units", Intent: `""`, Order: `""`, ISIN: isin, Symbol: symbol, Short: "1"},
+		{Kind: "other_terms", Intent: `"buy-1"`, Order: `""`, ISIN: isin, Symbol: symbol, Units: sent.Intent.Quantity.String(), Limit: &limit},
 		{Kind: "overbooked", Intent: `"buy-1"`, Order: `""`, ISIN: isin, Symbol: symbol, Short: "2"},
 	}
 	if diff := cmp.Diff(want, w.signedAgain(t, id).Suspension.Standing); diff != "" {
 		t.Errorf("the owner signs other differences (-want +got):\n%s", diff)
 	}
+	w.wantTaken(t, id)
+}
+
+// TestReapprovalSaysWhenItWasCompared checks that the owner signs when the books were last
+// compared with the broker in full, or that they never were, that a comparison that failed
+// doesn't count, and that a later one which finds the same is no reason to ask again.
+func TestReapprovalSaysWhenItWasCompared(t *testing.T) {
+	t.Parallel()
+	w := newFiefApprovalWorld(t)
+	suspended(t, w)
+	compared := func() (fiefsapp.RequestID, string) {
+		id, err := askAgain(&fiefsapp.ReapprovalTerms{})(t, w)
+		noErr(t, "asking", err)
+		return id, w.signedAgain(t, id).Suspension.Compared
+	}
+	if _, at := compared(); at != "" {
+		t.Errorf("never compared: %q, want nothing", at)
+	}
+	first := w.at
+	w.compared(t, first.Add(-time.Hour), "", nil)
+	w.compared(t, first, "", nil)
+	w.compared(t, first.Add(time.Minute), executionapp.FailedBroker, nil)
+	id, at := compared()
+	if want := first.UTC().Format(time.RFC3339); at != want {
+		t.Errorf("compared at %q, want %q", at, want)
+	}
+	w.compared(t, first.Add(2*time.Minute), "", nil)
 	w.wantTaken(t, id)
 }
 

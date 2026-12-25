@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
@@ -45,7 +46,10 @@ type Suspension struct {
 	Change      int64  `json:"fiefChange"`
 	Breaches    int    `json:"breaches"`
 	Differences int    `json:"differences"`
-	// Standing are the confirmed differences that the latest comparison still found.
+	// Compared is when the latest complete comparison with the broker began, in UTC as
+	// RFC 3339 to the second, and empty when there never was one.
+	Compared string `json:"comparedAt"`
+	// Standing are the confirmed differences that this comparison still found.
 	Standing []Difference `json:"standingDifferences"`
 	Kills    int          `json:"kills"`
 }
@@ -62,8 +66,13 @@ type Difference struct {
 	Symbol string `json:"symbolQuoted"`
 	// Currency is empty for a difference in units.
 	Currency string `json:"currency"`
-	// Short is how much less the broker has than the books, below zero for more.
+	// Short is how much less the broker has than the books, below zero for more, and empty
+	// when no amount says what differs.
 	Short string `json:"brokerHasLess"`
+	// Units and Limit are those of the order as it was sent, when the order itself differs,
+	// and empty and nil otherwise.
+	Units string  `json:"orderUnits"`
+	Limit *Amount `json:"orderLimit"`
 }
 
 // DifferenceKinds returns the kinds of difference that a fief can have, as the execution
@@ -165,10 +174,28 @@ func (s *Suspension) check() error {
 	if s.Change < 1 || s.Breaches < 0 || s.Differences < 0 || s.Kills < 0 || s.Standing == nil {
 		return fmt.Errorf("%w: it names no suspension", ErrContent)
 	}
+	if err := s.checkCompared(); err != nil {
+		return err
+	}
 	for i := range s.Standing {
 		if err := s.Standing[i].check(); err != nil {
 			return err
 		}
+	}
+	return nil
+}
+
+// checkCompared fails with ErrContent unless Compared is a time in its one form, or empty with
+// no difference: without a comparison none was found.
+func (s *Suspension) checkCompared() error {
+	if s.Compared == "" {
+		if len(s.Standing) > 0 {
+			return fmt.Errorf("%w: a difference without a comparison", ErrContent)
+		}
+		return nil
+	}
+	if at, err := time.Parse(time.RFC3339, s.Compared); err != nil || at.UTC().Format(time.RFC3339) != s.Compared {
+		return fmt.Errorf("%w: a time is not written as one", ErrContent)
 	}
 	return nil
 }
@@ -185,7 +212,26 @@ func (d *Difference) check() error {
 	if err := checkTraded("", d.ISIN, d.Intent, d.Order, d.Symbol); err != nil {
 		return err
 	}
-	return checkNumber(d.Short)
+	if (d.Units == "") != (d.Limit == nil) {
+		return fmt.Errorf("%w: an order with half its terms", ErrContent)
+	}
+	if d.Limit != nil {
+		if err := checkAmount(*d.Limit); err != nil {
+			return err
+		}
+	}
+	return errors.Join(checkIfAny(d.Short), checkIfAny(d.Units))
+}
+
+// checkIfAny is checkNumber for a number that is empty when there is none, and never zero.
+func checkIfAny(s string) error {
+	if s == "" {
+		return nil
+	}
+	if s == "0" {
+		return fmt.Errorf("%w: a number that says nothing", ErrContent)
+	}
+	return checkNumber(s)
 }
 
 // settled checks the texts of what was settled by hand and returns its amounts and numbers.

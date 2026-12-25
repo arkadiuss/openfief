@@ -1518,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58b443ca7bbb
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalsayswhenitwascompared
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T11:08:29.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b05d8858b4c

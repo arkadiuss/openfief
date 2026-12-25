@@ -1546,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e994d45b337e
+  - type: covered_by
+    from: SYM-approval-execution-app-judged-standingdifference
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T11:06:17.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94a1e44a3bdd
+  - type: implements
+    from: SYM-approval-execution-app-judged-standingdifference
+    to: REQ-fiefs-order-difference
+    created_at: 2026-12-25T11:06:18.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ef16021201d

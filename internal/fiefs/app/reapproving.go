@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -50,8 +51,12 @@ type SuspensionSeen struct {
 	// Differences is how many differences between the fief's books and its broker were ever
 	// confirmed. A suspended fief keeps none itself, so they are counted apart.
 	Differences int
-	// Standing are those that the latest comparison still found, in a fixed order. None of
-	// them keeps the owner from approving.
+	// Compared is when the latest complete comparison of the books with the broker began,
+	// zero when there never was one: how much what stands, or that nothing does, is worth.
+	// The next one is no reason to ask again, so it is for the owner to read.
+	Compared time.Time
+	// Standing are those that this comparison still found, in a fixed order. None of them
+	// keeps the owner from approving.
 	Standing []StandingDifference
 	// Kills is how many kills ever reached the fief's agent, its sleeve or everything. One
 	// that came and was cleared while the fief was suspended changes nothing else.
@@ -70,8 +75,13 @@ type StandingDifference struct {
 	// Currency is set when it is about cash, and otherwise it is about units.
 	Currency kernel.Currency
 	// Short is how much less the broker has than the books, below zero when it has more. What
-	// each of them has isn't said: it moves with every trade of the account's other fiefs.
+	// each of them has isn't said: it moves with every trade of the account's other fiefs. It
+	// is zero when no amount says what differs.
 	Short kernel.Decimal
+	// Units and Limit are those of the order as it was sent, when the order itself is what
+	// differs, and none otherwise.
+	Units kernel.Quantity
+	Limit kernel.Money
 }
 
 // Autonomy is a fief's mode with its settings.
@@ -118,8 +128,8 @@ type AnsweredFill struct {
 	Price      kernel.Money
 }
 
-// Same reports whether r and s say the same but for what the fief was worth when the owner
-// was asked, which moves with every price.
+// Same reports whether r and s say the same but for what moves by itself: what the fief was
+// worth when the owner was asked, and when its books were last compared with the broker.
 func (r *Reapproval) Same(s *Reapproval) bool {
 	return r.Leased == s.Leased && r.Suspension.same(&s.Suspension) && r.sameTerms(s) &&
 		slices.EqualFunc(r.Orders, s.Orders, func(a, b SettledOrder) bool { return a.same(&b) }) &&
@@ -132,6 +142,7 @@ func (r *Reapproval) sameTerms(s *Reapproval) bool {
 		r.Rules.Equal(&s.Rules) && sameRuleChange(r.RuleChange, s.RuleChange)
 }
 
+// same leaves out when the books were compared last.
 func (n *SuspensionSeen) same(m *SuspensionSeen) bool {
 	return n.Cause == m.Cause && n.Change == m.Change && n.Breaches == m.Breaches && n.Differences == m.Differences && n.Kills == m.Kills &&
 		slices.EqualFunc(n.Standing, m.Standing, func(a, b StandingDifference) bool { return a.same(&b) })
@@ -139,7 +150,7 @@ func (n *SuspensionSeen) same(m *SuspensionSeen) bool {
 
 func (d *StandingDifference) same(e *StandingDifference) bool {
 	return d.Kind == e.Kind && d.Intent == e.Intent && d.Order == e.Order && d.Instrument == e.Instrument &&
-		d.Currency.Equal(e.Currency) && d.Short.Equal(e.Short)
+		d.Currency.Equal(e.Currency) && d.Short.Equal(e.Short) && d.Units.Equal(e.Units) && sameMoney(d.Limit, e.Limit)
 }
 
 func (a *Autonomy) same(b *Autonomy) bool {
@@ -162,7 +173,9 @@ type Judged struct {
 	Orders      []SettledOrder
 	Fills       []AnsweredFill
 	Differences int
-	Standing    []StandingDifference
+	// Compared is when the latest complete comparison began, and Standing what it found.
+	Compared time.Time
+	Standing []StandingDifference
 }
 
 // Reactivator makes a suspended fief active again, which the execution context does, in the
@@ -223,16 +236,16 @@ func (a *Asking) TakeReapproval(ctx context.Context, by fiefs.Approval, signed *
 	c := a.reapproval(signed.Fief, &ReapprovalTerms{
 		Mode: signed.To.Mode, Gains: signed.To.Gains, Ceiling: signed.To.Ceiling, DrawdownLimit: signed.To.DrawdownLimit,
 		TopUp: signed.TopUp, Restore: signed.Restore, Rules: signed.RuleChange,
-	}, &signed.Worth)
+	}, signed)
 	if err := take(ctx, a, by, signed, c, approve); err != nil {
 		return fmt.Errorf("taking the approval that makes a fief active again: %w", err)
 	}
 	return nil
 }
 
-// reapproval is making the fief id active again on the terms. seen is what the owner saw
-// the fief worth, nil before they were asked.
-func (a *Asking) reapproval(id fiefs.ID, terms *ReapprovalTerms, seen *WorthSeen) *asked[Reapproval] {
+// reapproval is making the fief id active again on the terms. seen is what the owner was
+// shown, nil before they were asked: what of it moves by itself stays as they saw it.
+func (a *Asking) reapproval(id fiefs.ID, terms *ReapprovalTerms, seen *Reapproval) *asked[Reapproval] {
 	return &asked[Reapproval]{
 		hold: func(ctx context.Context) (Record, error) {
 			r, err := a.fiefs.Get(ctx, id)
@@ -257,7 +270,8 @@ func (a *Asking) reapproval(id fiefs.ID, terms *ReapprovalTerms, seen *WorthSeen
 			out := &Reapproval{
 				Leased: leased(r), Lease: r.Fief.Budget.Lease().Amount(),
 				Suspension: SuspensionSeen{
-					Cause: r.Fief.Suspension, Change: r.Version, Breaches: len(r.Fief.Breaches), Differences: judged.Differences, Standing: judged.Standing, Kills: kills,
+					Cause: r.Fief.Suspension, Change: r.Version, Breaches: len(r.Fief.Breaches), Differences: judged.Differences,
+					Compared: judged.Compared, Standing: judged.Standing, Kills: kills,
 				},
 				Was:   Autonomy{Mode: r.Fief.Mode, DrawdownLimit: r.Fief.DrawdownLimit},
 				TopUp: terms.TopUp, Restore: terms.Restore, Rules: rules.Rules, RuleChange: terms.Rules, Orders: judged.Orders, Fills: judged.Fills,
@@ -265,7 +279,7 @@ func (a *Asking) reapproval(id fiefs.ID, terms *ReapprovalTerms, seen *WorthSeen
 			out.Was.Gains, out.Was.Ceiling = gainsOf(r)
 			out.To = terms.on(&out.Was)
 			if seen != nil {
-				out.Worth = *seen
+				out.Worth, out.Suspension.Compared = seen.Worth, seen.Suspension.Compared
 				return out, nil
 			}
 			out.Worth, err = a.worth(ctx, r)

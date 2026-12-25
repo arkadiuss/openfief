@@ -496,7 +496,8 @@ func refusedWords(rule string) string {
 	case "changed_since":
 		return "Something this request names changed after you were asked, such as the fief itself or what you settled by hand. Nothing was done. Look at it as it is now, and ask again."
 	case "too_much_by_hand":
-		return "You settled more by hand since you last approved this fief than one request can name, so it can't be made active again. Nothing was done. " +
+		return "One request can't name every order and fill you have to judge, so this fief can't be made active again. " +
+			"Either you settled too much by hand since you last approved it, or the name that an agent or a broker gave an order or a fill is too long. Nothing was done. " +
 			"What is left is to revoke the fief, take over what it holds, and lease a new one."
 	case "too_many_rules":
 		return "The rules name more instruments than one request can hold. Nothing was done. Ask again with fewer."

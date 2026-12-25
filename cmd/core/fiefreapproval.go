@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
@@ -50,7 +51,7 @@ func (l fiefLedger) Judged(ctx context.Context, id fiefs.ID) (fiefsapp.Judged, e
 	if err != nil {
 		return fiefsapp.Judged{}, err //nolint:wrapcheck // the budget ledger says what failed
 	}
-	out := fiefsapp.Judged{Differences: j.Differences}
+	out := fiefsapp.Judged{Differences: j.Differences, Compared: j.Compared}
 	for i := range j.Orders {
 		p := &j.Orders[i]
 		o := fiefsapp.SettledOrder{
@@ -70,9 +71,13 @@ func (l fiefLedger) Judged(ctx context.Context, id fiefs.ID) (fiefsapp.Judged, e
 	}
 	for i := range j.Standing {
 		d := &j.Standing[i]
-		out.Standing = append(out.Standing, fiefsapp.StandingDifference{
-			Kind: string(d.Kind), Intent: string(d.Intent), Order: string(d.Order), Instrument: d.Instrument, Currency: d.Currency, Short: d.Ledger.Sub(d.Broker),
-		})
+		s := fiefsapp.StandingDifference{
+			Kind: string(d.Kind), Intent: string(d.Intent), Order: string(d.Order), Instrument: d.Instrument, Currency: d.Currency, Units: d.Units, Limit: d.Limit,
+		}
+		if !d.Kind.OfOrder() {
+			s.Short = d.Ledger.Sub(d.Broker)
+		}
+		out.Standing = append(out.Standing, s)
 	}
 	return out, nil
 }
@@ -123,7 +128,7 @@ func signedReapproval(r *fiefsapp.Reapproval) approvals.Reapproval {
 func signedSuspension(s *fiefsapp.SuspensionSeen) approvals.Suspension {
 	out := approvals.Suspension{
 		Cause: string(s.Cause), Change: s.Change, Breaches: s.Breaches, Differences: s.Differences, Kills: s.Kills,
-		Standing: make([]approvals.Difference, 0, len(s.Standing)),
+		Compared: signedTime(s.Compared), Standing: make([]approvals.Difference, 0, len(s.Standing)),
 	}
 	for i := range s.Standing {
 		d := &s.Standing[i]
@@ -133,10 +138,32 @@ func signedSuspension(s *fiefsapp.SuspensionSeen) approvals.Suspension {
 		}
 		out.Standing = append(out.Standing, approvals.Difference{
 			Kind: d.Kind, Intent: approvals.Quote(d.Intent), Order: approvals.Quote(d.Order), ISIN: d.Instrument.ISIN.String(),
-			Symbol: approvals.Quote(d.Instrument.Symbol), Currency: currency, Short: d.Short.String(),
+			Symbol: approvals.Quote(d.Instrument.Symbol), Currency: currency,
+			Short: signedNumber(d.Short), Units: signedNumber(d.Units.Decimal()), Limit: signedIfAny(d.Limit),
 		})
 	}
 	return out
+}
+
+// signedNumber returns n as the owner signs it, empty for zero.
+func signedNumber(n kernel.Decimal) string {
+	if n.IsZero() {
+		return ""
+	}
+	return n.String()
+}
+
+// signedTime returns at as the owner signs it, to the second, empty for no time.
+func signedTime(at time.Time) string {
+	if at.IsZero() {
+		return ""
+	}
+	return at.UTC().Format(time.RFC3339)
+}
+
+// timeOf reads what signedTime wrote.
+func timeOf(s string) (time.Time, error) {
+	return time.Parse(time.RFC3339, s) //nolint:wrapcheck // the caller says what can't be read
 }
 
 // signedDay returns d as the owner signs it, empty for no day.
@@ -206,12 +233,14 @@ func partIfAny[T any](p *parts, s string, parse func(string) (T, error)) T { //n
 func (p *parts) suspension(s *approvals.Suspension) fiefsapp.SuspensionSeen {
 	out := fiefsapp.SuspensionSeen{
 		Cause: fiefs.Suspension(s.Cause), Change: s.Change, Breaches: s.Breaches, Differences: s.Differences, Kills: s.Kills,
+		Compared: partIfAny(p, s.Compared, timeOf),
 	}
 	for i := range s.Standing {
 		d := &s.Standing[i]
 		out.Standing = append(out.Standing, fiefsapp.StandingDifference{
 			Kind: d.Kind, Intent: part(p, d.Intent, approvals.Unquote), Order: part(p, d.Order, approvals.Unquote),
-			Instrument: p.instrument(d.ISIN, d.Symbol), Currency: partIfAny(p, d.Currency, kernel.ParseCurrency), Short: part(p, d.Short, kernel.ParseDecimal),
+			Instrument: p.instrument(d.ISIN, d.Symbol), Currency: partIfAny(p, d.Currency, kernel.ParseCurrency), Short: partIfAny(p, d.Short, kernel.ParseDecimal),
+			Units: partIfAny(p, d.Units, kernel.ParseQuantity), Limit: p.money(d.Limit),
 		})
 	}
 	return out

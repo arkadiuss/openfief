@@ -1546,3 +1546,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-34e419a7901c
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-standingfacts
+    to: REQ-fiefs-comparison-seen
+    created_at: 2026-12-25T11:07:54.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-763081c0da13

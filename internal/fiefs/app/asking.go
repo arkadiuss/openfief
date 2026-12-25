@@ -23,10 +23,11 @@ var (
 	// ErrNoApprovalNeeded reports a change that needs no approval: a lease that stays as
 	// it is, or a mode that isn't more autonomous.
 	ErrNoApprovalNeeded = errors.New("the change needs no approval")
-	// ErrTooMuchByHand reports a suspended fief of which the owner settled more by hand than
-	// one approval can name. Making it active again would leave some of it unsigned, so what
-	// is left to do is to revoke it.
-	ErrTooMuchByHand = errors.New("more was settled by hand than an approval can name")
+	// ErrTooMuchByHand reports a suspended fief of which one approval can't name all that the
+	// owner has to judge: they settled too much by hand, or an agent or a broker gave an order
+	// or a fill too long an ID. Making the fief active again would leave some of it unsigned,
+	// so what is left to do is to revoke it.
+	ErrTooMuchByHand = errors.New("the orders and fills to judge are more than an approval can name")
 	// ErrTooManyRules reports a rule set, or a change of one, that says more than an approval
 	// can hold: it lists too many instruments.
 	ErrTooManyRules = errors.New("the rule set lists more than an approval can name")

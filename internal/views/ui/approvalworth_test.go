@@ -35,16 +35,14 @@ func TestReapprovalShowsTheWorthNow(t *testing.T) {
 		if !found || !strings.Contains(now, tt.says) || !strings.Contains(now, "isn't part of what you sign") {
 			t.Errorf("%s: the page says %q, want %q", name, now, tt.says)
 		}
-		if !strings.Contains(page, "Worth when you were asked") || !strings.Contains(page, approveButton) {
-			t.Errorf("%s: the page lacks the worth that is signed, or offers no approval", name)
-		}
+		wantBody(t, rec, "Worth when you were asked", approveButton, "except what is said to be no part of it")
 	}
 	h := newHarnessWith(t, nil, func(c *Config) { c.ApprovalViews, c.Now = FiefApprovalViews(), approvalsNow })
 	h.approvals.served = true
 	h.approvals.requests = []*identityv1.GetApprovalResponse{inState(reapprovalRequest(reapprovalID), identityv1.ApprovalState_APPROVAL_STATE_DENIED)}
 	rec := h.serve(t, withSession(request(http.MethodGet, "/inbox/approvals/"+reapprovalID, ""), ownerSession))
 	wantStatus(t, rec, http.StatusOK)
-	if h.fiefs.called("GetFief") != 0 || strings.Contains(rec.Body.String(), "data-approval-worth") {
+	if h.fiefs.called("GetFief") != 0 || strings.Contains(rec.Body.String(), "data-approval-worth") || !strings.Contains(rec.Body.String(), "are made from this text. ") {
 		t.Error("the page of a request that is over shows what the fief is worth now")
 	}
 }

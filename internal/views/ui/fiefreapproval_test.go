@@ -16,8 +16,8 @@ func signedReapproval() approvals.Reapproval {
 	pln := func(n string) *approvals.Amount { return &approvals.Amount{Amount: n, Currency: "PLN"} }
 	return approvals.Reapproval{
 		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: signedThesis(), Account: "account-1",
-		Suspension: approvals.Suspension{Cause: "reconciliation_mismatch", Change: 14, Breaches: 2, Differences: 1, Kills: 7, Standing: []approvals.Difference{
-			{Kind: "missing_units", Intent: `"buy-3"`, Order: `"order-3"`, ISIN: "PL0000000004", Symbol: `"EEE"`, Currency: "PLN", Short: "1"},
+		Suspension: approvals.Suspension{Cause: "reconciliation_mismatch", Change: 14, Breaches: 2, Differences: 1, Kills: 7, Compared: "2026-10-31T08:30:00Z", Standing: []approvals.Difference{
+			{Kind: "missing_units", Intent: `"buy-3"`, Order: `"order-3"`, ISIN: "PL0000000004", Symbol: `"EEE"`, Currency: "PLN", Short: "1", Units: "5", Limit: pln("99")},
 		}},
 		Lease: *pln("5000"),
 		Was:   approvals.Autonomy{Mode: "autotrade", Gains: "compound", Ceiling: pln("9000"), DrawdownLimit: "20"},
@@ -42,7 +42,8 @@ func TestReapprovalSaysAllThatIsSigned(t *testing.T) {
 		"Thesis.ID": "00000000000000a2", "Thesis.Version": 4, "Thesis.SHA256": strings.Repeat("0b", 32),
 		"Suspension.Cause": "kill", "Suspension.Change": int64(15), "Suspension.Breaches": 3, "Suspension.Differences": 0, "Suspension.Kills": 8,
 		"Suspension.Standing.Kind": "overbooked", "Suspension.Standing.Intent": `"buy-4"`, "Suspension.Standing.Order": `"order-4"`, "Suspension.Standing.ISIN": "PL0000000005",
-		"Suspension.Standing.Symbol": `"FFF"`, "Suspension.Standing.Currency": "EUR", "Suspension.Standing.Short": "-1",
+		"Suspension.Standing.Symbol": `"FFF"`, "Suspension.Standing.Currency": "EUR", "Suspension.Standing.Short": "-1", "Suspension.Standing.Units": "6",
+		"Suspension.Standing.Limit.Amount": "98", "Suspension.Standing.Limit.Currency": "EUR", "Suspension.Compared": "2026-10-31T08:30:01Z",
 		"Lease.Amount": "5001", "Lease.Currency": "EUR",
 		"Was.Mode": "manual", "Was.Gains": "sweep", "Was.Ceiling.Amount": "9001", "Was.Ceiling.Currency": "EUR", "Was.DrawdownLimit": "21",
 		"To.Mode": "autotrade", "To.Gains": "sweep", "To.Ceiling.Amount": "8001", "To.Ceiling.Currency": "EUR", "To.DrawdownLimit": "31",
@@ -144,30 +145,52 @@ func TestRefusedRequestSaysWhy(t *testing.T) {
 	}
 }
 
+// comparedAt is when the books of the tests' fief were compared.
+const comparedAt = "2026-10-31T08:30:00Z"
+
+// standingWords returns when the books were compared and what still differs, in words.
+func standingWords(t *testing.T, compared string, standing ...approvals.Difference) [2]string {
+	t.Helper()
+	facts, err := standingFacts(&approvals.Suspension{Compared: compared, Standing: standing})
+	if err != nil || len(facts) != 2 {
+		t.Fatalf("%+v in words: %+v, %v", standing, facts, err)
+	}
+	return [2]string{facts[0].Value, facts[1].Value}
+}
+
 // TestStandingDifferencesInWords checks that every kind of difference a fief can have is in
-// words of its own, by how much it is off, and that none is said to be none.
+// words of its own, and that a figure is said only where there is one.
 func TestStandingDifferencesInWords(t *testing.T) {
 	t.Parallel()
-	value := func(standing []approvals.Difference) string {
-		facts, err := standingFacts(standing)
-		if err != nil || len(facts) != 1 {
-			t.Fatalf("%+v in words: %+v, %v", standing, facts, err)
-		}
-		return facts[0].Value
-	}
 	seen := map[string]bool{}
 	for _, kind := range approvals.DifferenceKinds() {
-		says := value([]approvals.Difference{{Kind: kind, Intent: `""`, Order: `""`, Symbol: `""`, Short: "2.5"}})
-		if seen[says] || !strings.HasSuffix(says, ". The broker has 2.5 units less than the books") || strings.Contains(says, `""`) {
-			t.Errorf("%s: %q", kind, says)
+		d := approvals.Difference{Kind: kind, Intent: `""`, Order: `""`, Symbol: `""`}
+		words := standingWords(t, comparedAt, d)[1]
+		d.Short = "2.5"
+		says := standingWords(t, comparedAt, d)[1]
+		if seen[words] || strings.Contains(words, "units less") || strings.Contains(words, `""`) || says != words+". The broker has 2.5 units less than the books" {
+			t.Errorf("%s: %q, and with a figure %q", kind, words, says)
 		}
-		seen[says] = true
+		seen[words] = true
 	}
-	if says := value([]approvals.Difference{{Kind: "missing_cash", Intent: `""`, Order: `""`, Symbol: `""`, Currency: "PLN", Short: "-3"}}); !strings.HasSuffix(says, "3 PLN more than the books") {
-		t.Errorf("more at the broker: %q", says)
-	}
-	if says := value(nil); says != "Nothing, as of the latest comparison" {
-		t.Errorf("none: %q", says)
+}
+
+// TestComparisonInWords checks that the owner reads when the books were compared, or that
+// they never were, and by how much or in which order they differ.
+func TestComparisonInWords(t *testing.T) {
+	t.Parallel()
+	const full = "In full on 2026-10-31 08:30:00 UTC, the last time before you were asked"
+	cash := approvals.Difference{Kind: "missing_cash", Intent: `""`, Order: `""`, Symbol: `""`, Currency: "PLN", Short: "-3"}
+	order := approvals.Difference{Kind: "other_terms", Intent: `""`, Order: `""`, Symbol: `""`, Units: "5", Limit: &approvals.Amount{Amount: "99", Currency: "PLN"}}
+	for name, tt := range map[string]struct{ says, want [2]string }{
+		"cash":                 {standingWords(t, comparedAt, cash), [2]string{full, "The account has less cash than its fiefs still have to spend. The broker has 3 PLN more than the books"}},
+		"an order":             {standingWords(t, comparedAt, order), [2]string{full, "An order isn't at the broker what was sent. Sent for 5 units. Sent with a limit of 99 PLN"}},
+		"nothing":              {standingWords(t, comparedAt), [2]string{full, "Nothing, as of that comparison"}},
+		"no comparison at all": {standingWords(t, ""), [2]string{"Never in full", "Not known, since no comparison was ever complete"}},
+	} {
+		if tt.says != tt.want {
+			t.Errorf("%s: %q, want %q", name, tt.says, tt.want)
+		}
 	}
 }
 

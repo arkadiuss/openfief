@@ -326207,6 +326207,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-reapproval
       - type: implements
+        target: REQ-fiefs-comparison-seen
+      - type: implements
         target: REQ-fiefs-reapproval-suspension-seen
   - id: SYM-approval-views-app-answer-approvals-reapproval-difference
     title: Difference
@@ -326342,6 +326344,8 @@ symbols:
       - type: covered_by
         target: TEST-ui-fief-reapproval
       - type: implements
+        target: REQ-fiefs-comparison-seen
+      - type: implements
         target: REQ-fiefs-reapproval-suspension-seen
   - id: SYM-approval-views-ui-fiefreapproval-differencewords
     title: differenceWords
@@ -326369,6 +326373,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-order-difference
       - type: implements
         target: REQ-fiefs-reapproval-suspension-seen
   - id: SYM-approval-views-ui-fiefreapproval-worthfact
@@ -331402,3 +331408,171 @@ symbols:
         target: REQ-fiefs-account-cash
       - type: implements
         target: REQ-fiefs-sleeve-cash
+  - id: SYM-approval-execution-reconcile-differencekind-oforder
+    title: DifferenceKind.OfOrder
+    status: active
+    sourceFile: internal/execution/reconcile.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:06:00.422Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-order-difference
+  - id: SYM-approval-execution-app-judged-standingdifference
+    title: StandingDifference
+    status: active
+    sourceFile: internal/execution/app/judged.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:06:11.790Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-order-difference
+  - id: SYM-approval-execution-app-judged-budgetledger-differing
+    title: BudgetLedger.differing
+    status: active
+    sourceFile: internal/execution/app/judged.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:06:23.899Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-comparison-seen
+      - type: implements
+        target: REQ-fiefs-order-difference
+  - id: SYM-approval-cmd-core-fiefreapproval-signedtime
+    title: signedTime
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:06:48.440Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-comparison-seen
+  - id: SYM-approval-cmd-core-fiefreapproval-timeof
+    title: timeOf
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:07:01.189Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-comparison-seen
+  - id: SYM-approval-cmd-core-fiefreapproval-signednumber
+    title: signedNumber
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:07:12.903Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: covered_by
+        target: TEST-core-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-order-difference
+  - id: SYM-approval-views-app-answer-approvals-reapproval-suspension-checkcompared
+    title: Suspension.checkCompared
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:07:25.584Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-fiefs-comparison-seen
+  - id: SYM-approval-views-app-answer-approvals-reapproval-checkifany
+    title: checkIfAny
+    status: active
+    sourceFile: internal/views/app/answer/approvals/reapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:07:37.011Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-reapproval-format
+      - type: implements
+        target: REQ-fiefs-order-difference
+  - id: SYM-approval-views-ui-fiefreapproval-sentwords
+    title: sentWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:07:59.872Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-fiefs-order-difference
+  - id: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalsayswhenitwascompared
+    title: TestReapprovalSaysWhenItWasCompared
+    status: active
+    sourceFile: cmd/core/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:08:22.744Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-reapproval
+  - id: SYM-approval-views-ui-fiefreapproval-test-standingwords
+    title: standingWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:08:35.119Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-views-ui-fiefreapproval-test-testcomparisoninwords
+    title: TestComparisonInWords
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the security review of the voided approvals, 2026-12-25
+      recorded_at: 2026-12-25T11:08:46.530Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval

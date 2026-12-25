@@ -51,8 +51,9 @@ func reapproval() Reapproval {
 	ceiling := pln("9000")
 	return Reapproval{
 		Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account,
-		Suspension: Suspension{Cause: "lease_breach", Change: 14, Breaches: 2, Differences: 3, Kills: 4, Standing: []Difference{
+		Suspension: Suspension{Cause: "lease_breach", Change: 14, Breaches: 2, Differences: 3, Kills: 4, Compared: "2026-12-01T08:30:00Z", Standing: []Difference{
 			{Kind: "missing_units", Intent: `""`, Order: `""`, ISIN: "PL0000000001", Symbol: `"AAA"`, Short: "1"},
+			{Kind: "other_terms", Intent: `"buy-2"`, Order: `""`, ISIN: "PL0000000001", Symbol: `"AAA"`, Units: "4", Limit: &ceiling},
 		}}, Lease: l.From,
 		Was:   Autonomy{Mode: "autotrade", Gains: "compound", Ceiling: &ceiling, DrawdownLimit: "20"},
 		To:    Autonomy{Mode: "approve_each", Gains: "sweep", DrawdownLimit: "30"},
@@ -75,7 +76,8 @@ const (
 		`"account":"account-1","mode":"autotrade","rules":{"now":"WAS","change":"CHANGE"}}`
 	reapprovalText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","suspension":{"cause":"lease_breach","fiefChange":14,"breaches":2,"differences":3,` +
-		`"standingDifferences":[{"kind":"missing_units","intentQuoted":"\"\"","orderQuoted":"\"\"","isin":"PL0000000001","symbolQuoted":"\"AAA\"","currency":"","brokerHasLess":"1"}],"kills":4},"lease":{"amount":"5000","currency":"PLN"},` +
+		`"comparedAt":"2026-12-01T08:30:00Z","standingDifferences":[{"kind":"missing_units","intentQuoted":"\"\"","orderQuoted":"\"\"","isin":"PL0000000001","symbolQuoted":"\"AAA\"","currency":"","brokerHasLess":"1","orderUnits":"","orderLimit":null},` +
+		`{"kind":"other_terms","intentQuoted":"\"buy-2\"","orderQuoted":"\"\"","isin":"PL0000000001","symbolQuoted":"\"AAA\"","currency":"","brokerHasLess":"","orderUnits":"4","orderLimit":{"amount":"9000","currency":"PLN"}}],"kills":4},"lease":{"amount":"5000","currency":"PLN"},` +
 		`"was":{"mode":"autotrade","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20"},` +
 		`"to":{"mode":"approve_each","gains":"sweep","ceiling":null,"drawdownLimitPercent":"30"},` +
 		`"worth":{"oldestPrice":"2026-11-30","peak":{"amount":"5600","currency":"PLN"},"value":{"amount":"4900","currency":"PLN"},"fallPercent":"12.5"},` +

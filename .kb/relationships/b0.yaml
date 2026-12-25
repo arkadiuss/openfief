@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca54c9050e43
+  - type: covered_by
+    from: SYM-approval-execution-reconcile-differencekind-oforder
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T11:06:06.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abec90169ade
+  - type: implements
+    from: SYM-approval-execution-reconcile-differencekind-oforder
+    to: REQ-fiefs-order-difference
+    created_at: 2026-12-25T11:06:06.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2a1b7fd872f

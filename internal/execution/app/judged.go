@@ -3,9 +3,12 @@ package app
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // Judged is what the owner judges when they approve a suspended fief again, beside the
@@ -21,9 +24,21 @@ type Judged struct {
 	// comparison ever confirmed, each once however long it stayed. A difference found
 	// while the fief is suspended changes nothing of the fief, so only this tells of it.
 	Differences int
-	// Standing are the confirmed ones that the account's latest complete comparison found,
-	// in a fixed order. A comparison that failed since says nothing of them.
-	Standing []execution.Difference
+	// Compared is when the latest complete comparison of the fief's account began to read,
+	// zero when there never was one. One that failed since says nothing of the fief.
+	Compared time.Time
+	// Standing are the confirmed ones that it found, in a fixed order.
+	Standing []StandingDifference
+}
+
+// StandingDifference is a confirmed difference that the latest complete comparison found.
+type StandingDifference struct {
+	execution.Difference
+
+	// Units and Limit are what was sent, for a difference in the order itself
+	// (execution.DifferenceKind.OfOrder) and none for any other.
+	Units kernel.Quantity
+	Limit kernel.Money
 }
 
 // JudgedReader reads what Judged says and the other ports don't.
@@ -33,9 +48,9 @@ type JudgedReader interface {
 	AnsweredReports(ctx context.Context, fief fiefs.ID) ([]UnbookedFill, error)
 	// Differences counts the fief's confirmed differences.
 	Differences(ctx context.Context, fief fiefs.ID) (int, error)
-	// StandingDifferences returns the fief's confirmed differences that the latest complete
-	// comparison of their account found.
-	StandingDifferences(ctx context.Context, fief fiefs.ID) ([]execution.Difference, error)
+	// StandingDifferences returns when the latest complete comparison of the account began
+	// to read, zero for none, with the fief's confirmed differences that it found.
+	StandingDifferences(ctx context.Context, account ledger.AccountID, fief fiefs.ID) (time.Time, []execution.Difference, error)
 }
 
 // Judged returns what the owner judges when they approve the fief again (Reapprove). The
@@ -59,8 +74,33 @@ func (l *BudgetLedger) Judged(ctx context.Context, fief fiefs.ID) (*Judged, erro
 	if out.Differences, err = l.store.Differences(ctx, fief); err != nil {
 		return nil, fmt.Errorf("counting the differences: %w", err)
 	}
-	if out.Standing, err = l.store.StandingDifferences(ctx, fief); err != nil {
+	if err = l.differing(ctx, fief, out); err != nil {
 		return nil, fmt.Errorf("reading the differences that stand: %w", err)
 	}
 	return out, nil
+}
+
+// differing puts into out what the latest complete comparison found of the fief.
+func (l *BudgetLedger) differing(ctx context.Context, fief fiefs.ID, out *Judged) error {
+	r, err := l.fiefs.Read(ctx, fief)
+	if err != nil {
+		return fmt.Errorf("reading the fief: %w", err)
+	}
+	at, found, err := l.store.StandingDifferences(ctx, r.Fief.Account, fief)
+	if err != nil {
+		return err //nolint:wrapcheck // the caller says what is read
+	}
+	out.Compared, out.Standing = at, make([]StandingDifference, 0, len(found))
+	for i := range found {
+		d := StandingDifference{Difference: found[i]}
+		if d.Kind.OfOrder() && d.Intent != "" {
+			p, err := l.store.Intent(ctx, d.Intent)
+			if err != nil {
+				return fmt.Errorf("reading an order that differs: %w", err)
+			}
+			d.Units, d.Limit = p.Intent.Quantity, p.Intent.Limit
+		}
+		out.Standing = append(out.Standing, d)
+	}
+	return nil
 }

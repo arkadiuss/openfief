@@ -72,8 +72,9 @@ func wholeReapproval(t *testing.T) *fiefsapp.Reapproval {
 	noErr(t, "the day of the oldest price", err)
 	return &fiefsapp.Reapproval{
 		Leased: theLeased(), Lease: zloty(t, "5000"),
-		Suspension: fiefsapp.SuspensionSeen{Cause: fiefs.SuspensionLeaseBreach, Change: 14, Breaches: 2, Differences: 3, Kills: 4, Standing: []fiefsapp.StandingDifference{{
+		Suspension: fiefsapp.SuspensionSeen{Cause: fiefs.SuspensionLeaseBreach, Change: 14, Breaches: 2, Differences: 3, Kills: 4, Compared: time.Date(2026, 12, 1, 8, 30, 0, 0, time.UTC), Standing: []fiefsapp.StandingDifference{{
 			Kind: string(execution.DiffOverbooked), Intent: "buy 3\n", Order: "order \u202e", Instrument: ins[1], Currency: zloty(t, "1").Currency(), Short: kernel.NewDecimal(15, -1),
+			Units: quantity(7), Limit: zloty(t, "99"),
 		}}},
 		Was:   fiefsapp.Autonomy{Mode: fiefs.ModeAutotrade, Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000"), DrawdownLimit: kernel.NewDecimal(20, 0)},
 		To:    fiefsapp.Autonomy{Mode: fiefs.ModeApproveEach, Gains: fiefs.GainsCompound, Ceiling: zloty(t, "8000"), DrawdownLimit: kernel.NewDecimal(30, 0)},
@@ -121,9 +122,10 @@ func TestApprovalFormatsLoseNothing(t *testing.T) {
 	checkMapping(t, wholeLeaseChange(t), leaseChangeFormat(), (*fiefsapp.LeaseChange).Same)
 	checkMapping(t, wholeModeChange(t), modeChangeFormat(), (*fiefsapp.ModeChange).Same)
 	checkMapping(t, wholeRuleChange(t), ruleChangeFormat(), (*fiefsapp.RuleChange).Same)
-	// What it was worth counts for no change, but nothing of it is lost.
+	// What it was worth and when it was compared count for no change, but nothing of them is lost.
 	checkMapping(t, wholeReapproval(t), reapprovalFormat(), func(a, b *fiefsapp.Reapproval) bool {
-		return a.Same(b) && a.Worth.Oldest == b.Worth.Oldest && a.Worth.Fall.Equal(b.Worth.Fall) && a.Worth.Peak.Equal(b.Worth.Peak) && a.Worth.Value.Equal(b.Worth.Value)
+		return a.Same(b) && a.Worth.Oldest == b.Worth.Oldest && a.Worth.Fall.Equal(b.Worth.Fall) && a.Worth.Peak.Equal(b.Worth.Peak) && a.Worth.Value.Equal(b.Worth.Value) &&
+			a.Suspension.Compared.Equal(b.Suspension.Compared)
 	})
 
 	sweeps := wholeNewFief(t)
@@ -182,7 +184,7 @@ func variants[T any](t *testing.T, whole T) []variant[T] {
 // leaves returns the paths of the parts of v, by field.
 func leaves(v reflect.Value, path []int) [][]int {
 	switch v.Interface().(type) {
-	case kernel.Money, kernel.Decimal, kernel.Quantity, ledger.ISIN, kernel.Date, kernel.Currency, fiefs.RuleSet:
+	case kernel.Money, kernel.Decimal, kernel.Quantity, ledger.ISIN, kernel.Date, kernel.Currency, fiefs.RuleSet, time.Time:
 		return [][]int{path}
 	}
 	if v.Kind() == reflect.Pointer {
@@ -230,7 +232,7 @@ func others(t *testing.T, v reflect.Value) []reflect.Value {
 	return []reflect.Value{other}
 }
 
-// otherTraded returns another ISIN, quantity, day or currency than v, and says whether it is one.
+// otherTraded returns another ISIN, quantity, day, time or currency than v, and says whether it is one.
 func otherTraded(t *testing.T, v reflect.Value) (reflect.Value, bool) {
 	t.Helper()
 	switch was := v.Interface().(type) {
@@ -245,6 +247,8 @@ func otherTraded(t *testing.T, v reflect.Value) (reflect.Value, bool) {
 		return reflect.ValueOf(was.Add(quantity(1))), true
 	case kernel.Date:
 		return reflect.ValueOf(was.AddDays(1)), true
+	case time.Time:
+		return reflect.ValueOf(was.Add(time.Second)), true
 	case kernel.Currency:
 		usd, err := kernel.ParseCurrency("USD")
 		noErr(t, "the currency", err)

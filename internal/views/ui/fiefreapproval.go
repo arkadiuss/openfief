@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
 )
@@ -17,7 +18,7 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 	}
 	cause, causeErr := causeWords(r.Suspension.Cause)
 	to, toErr := autonomyFacts(&r.Was, &r.To)
-	standing, standingErr := standingFacts(r.Suspension.Standing)
+	standing, standingErr := standingFacts(&r.Suspension)
 	rules, listed, rulesErr := ruleFacts(&r.Rules)
 	if err := errors.Join(causeErr, toErr, standingErr, rulesErr); err != nil {
 		return ApprovalWords{}, err
@@ -65,14 +66,26 @@ func suspensionWords(s *approvals.Suspension) string {
 // standingLabel names a difference that is still there.
 const standingLabel = "Still differs from the broker"
 
-// standingFacts name each confirmed difference that the latest comparison still found.
-func standingFacts(standing []approvals.Difference) ([]ApprovalFact, error) {
-	if len(standing) == 0 {
-		return []ApprovalFact{{standingLabel, "Nothing, as of the latest comparison"}}, nil
+// standingFacts say when the books were last compared with the broker and name each confirmed
+// difference that this comparison still found.
+func standingFacts(s *approvals.Suspension) ([]ApprovalFact, error) {
+	const comparedLabel = "Last compared with the broker"
+	if s.Compared == "" {
+		return []ApprovalFact{
+			{comparedLabel, "Never in full"},
+			{standingLabel, "Not known, since no comparison was ever complete"},
+		}, nil
 	}
-	out := make([]ApprovalFact, 0, len(standing))
-	for i := range standing {
-		d := &standing[i]
+	at, err := time.Parse(time.RFC3339, s.Compared)
+	if err != nil {
+		return nil, fmt.Errorf("%w: a comparison at no time", errUnreadableApproval)
+	}
+	out := []ApprovalFact{{comparedLabel, "In full on " + exactly(at) + ", the last time before you were asked"}}
+	if len(s.Standing) == 0 {
+		return append(out, ApprovalFact{standingLabel, "Nothing, as of that comparison"}), nil
+	}
+	for i := range s.Standing {
+		d := &s.Standing[i]
 		what := differenceWords(d.Kind)
 		if what == "" {
 			return nil, fmt.Errorf("%w: an unknown kind of difference", errUnreadableApproval)
@@ -87,7 +100,7 @@ func standingFacts(standing []approvals.Difference) ([]ApprovalFact, error) {
 		if d.Order != `""` {
 			what += ". The broker's name for the order: " + d.Order
 		}
-		out = append(out, ApprovalFact{standingLabel, what + ". " + shortWords(d)})
+		out = append(out, ApprovalFact{standingLabel, what + sentWords(d) + shortWords(d)})
 	}
 	return out, nil
 }
@@ -108,16 +121,32 @@ func differenceWords(kind string) string {
 	}[kind]
 }
 
-// shortWords says by how much the broker's figure differs from the books'.
+// sentWords says what the order was sent as, empty for a difference that isn't in the order.
+func sentWords(d *approvals.Difference) string {
+	out := ""
+	if d.Units != "" {
+		out = ". Sent for " + d.Units + " units"
+	}
+	if d.Limit != nil {
+		out += ". Sent with a limit of " + amountWords(*d.Limit)
+	}
+	return out
+}
+
+// shortWords says by how much the broker's figure differs from the books', empty when no
+// amount says what differs.
 func shortWords(d *approvals.Difference) string {
+	if d.Short == "" {
+		return ""
+	}
 	unit := " units"
 	if d.Currency != "" {
 		unit = " " + d.Currency
 	}
 	if more, isMore := strings.CutPrefix(d.Short, "-"); isMore {
-		return "The broker has " + more + unit + " more than the books"
+		return ". The broker has " + more + unit + " more than the books"
 	}
-	return "The broker has " + d.Short + unit + " less than the books"
+	return ". The broker has " + d.Short + unit + " less than the books"
 }
 
 func countWords(n int, one, many string) string {
