@@ -1812,3 +1812,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-361899aabd45
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-horizon
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:03:33.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-806e1c5d7477
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-horizon
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:03:33.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0532d212632
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:20:20.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84b77ee414b9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:20:21.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e45872c14f9d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentrequest-getwakeid
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:44:13.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-477f48d14d0f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentrequest-getwakeid
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:44:13.274Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49c0b4038cc0

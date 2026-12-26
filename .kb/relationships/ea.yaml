@@ -1525,3 +1525,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8734abe3071d
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agent-wake-thesis
+    to: REQ-sdk-go-serve-agent
+    created_at: 2026-12-26T15:48:51.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f32df0692024
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agent-wake-thesis
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:48:51.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-360efc138814
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:19:51.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd30df74d40c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:19:51.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b34a30c742ef
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:57:34.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7fbb9dd42ec
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:57:35.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c767538eed6c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentresponse-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:45:53.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9af8999e1979
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentresponse-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:45:53.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-270b45acc30b

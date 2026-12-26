@@ -1700,3 +1700,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-812909fe272b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentrefusal
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:04:03.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c0479197680
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentrefusal
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:04:03.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80462dee53ae
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-newagenttoolsservicehandler
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:26:20.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e17a80ca74a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-newagenttoolsservicehandler
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:26:20.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dfba368c9e7

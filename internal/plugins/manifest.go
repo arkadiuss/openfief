@@ -20,13 +20,16 @@ const (
 	// CapabilityModelProvider serves a model provider to the core's model
 	// router: it lists models and generates with them (D-205).
 	CapabilityModelProvider Capability = "model-provider"
+	// CapabilityAgent works on one thesis with one fief: the core wakes it, and
+	// it asks to trade by sending intents (D-253). See validateAgent.
+	CapabilityAgent Capability = "agent"
 )
 
 // Capabilities returns every capability a manifest may declare. The parser
 // accepts exactly these, and the Enum markers of the operator's API types, so
 // the generated CRDs, must list the same values.
 func Capabilities() []Capability {
-	return []Capability{CapabilityConnector, CapabilityView, CapabilityModelProvider}
+	return []Capability{CapabilityConnector, CapabilityView, CapabilityModelProvider, CapabilityAgent}
 }
 
 func (c Capability) known() bool {
@@ -161,6 +164,7 @@ func (m *Manifest) Validate() error {
 		errs = append(errs, &FieldError{Field: "fiefInstruments", Err: ErrFiefInstrumentsNeedMarketData})
 	}
 	errs = append(errs, m.validateDeliveries()...)
+	errs = append(errs, m.validateAgent()...)
 	errs = append(errs, validateInstitutions(m)...)
 	if len(m.ConfigSchema) > 0 && !json.Valid(m.ConfigSchema) {
 		errs = append(errs, &FieldError{Field: "configSchema", Err: ErrInvalidJSON})

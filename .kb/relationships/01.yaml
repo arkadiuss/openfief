@@ -1840,3 +1840,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a30f3d58659
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-page
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:21:39.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-136e1b184c12
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-page
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:21:39.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9c04a4a8dca
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-side-enumdescriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:36:11.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0cc2d7645cc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-side-enumdescriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:36:11.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7c4da36d025

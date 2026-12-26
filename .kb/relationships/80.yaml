@@ -1546,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-585daec327d5
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-positive
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:07:46.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ecbc6fea691
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-positive
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:07:46.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54b5b687eeec

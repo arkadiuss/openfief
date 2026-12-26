@@ -1490,3 +1490,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-91bf235b6e2f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:20:53.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a4993eceddf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:20:53.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15563120a108
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:46:49.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa3c74261164
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:46:49.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82e95004f1ed

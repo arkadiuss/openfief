@@ -1371,3 +1371,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47d0ee0639f5
+  - type: verified_by
+    from: SCEN-sdk-go-agenttest
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:01:14.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf00252c7809
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:19:07.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b4317c807a6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:19:08.046Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7131d4cf4bb9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stopresponse-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:44:29.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c7f9f73bed2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stopresponse-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:44:29.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f586f0e4ff14
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getdrawdownlimitpercent
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:08:29.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf3c961f5217
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getdrawdownlimitpercent
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:08:29.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0f5b4de1c69
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getside
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:33:05.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82c5fcfe672a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getside
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:33:05.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c04f3d9970b

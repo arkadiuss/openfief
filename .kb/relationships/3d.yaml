@@ -1560,3 +1560,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5664bfa9923f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agentservicehandler
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:18:44.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c4f9f7bd2a4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agentservicehandler
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:18:44.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4962e381eb9b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-getpagetoken
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:49:40.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df5cb55f241c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-getpagetoken
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:49:40.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6450ca5fff9

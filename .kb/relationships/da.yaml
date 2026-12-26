@@ -1938,3 +1938,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-77884cc84a2e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-issubmitintentresponse_result
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:16:08.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d35745cfbb13
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-issubmitintentresponse_result
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:16:08.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33bc5534a732
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-callrefusal-getreason
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:46:42.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e30526ec4979
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-callrefusal-getreason
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:46:43.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a754bc6af5ff

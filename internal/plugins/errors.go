@@ -34,6 +34,16 @@ var (
 	// ErrDeliveryNeedsConnector: only a connector delivers bond terms,
 	// index levels (D-179) or index readings (D-186).
 	ErrDeliveryNeedsConnector = errors.New("only a connector may declare that it delivers bond terms, index levels or index readings")
+	// ErrAgentStandsAlone: an agent acts as nothing else.
+	ErrAgentStandsAlone = errors.New("an agent may have no other capability")
+	// ErrAgentReachesOnlyCore: an agent talks to the core and nothing else
+	// (D-32, D-240).
+	ErrAgentReachesOnlyCore = errors.New("an agent may reach only the core")
+	// ErrAgentHoldsNoSecret: an agent holds no credentials (GR-6, D-240).
+	ErrAgentHoldsNoSecret = errors.New("an agent may hold no Secret")
+	// ErrAgentSeesNoPortfolio: no agent sees the owner's whole portfolio
+	// (D-206).
+	ErrAgentSeesNoPortfolio = errors.New("an agent may not see tier T0")
 	// ErrInstitutionsNeedConnector: only a connector books for
 	// institutions (D-182).
 	ErrInstitutionsNeedConnector = errors.New("only a connector may declare institutions")

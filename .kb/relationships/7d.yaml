@@ -1889,3 +1889,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ef7a0de2601e
+  - type: executable_for
+    from: SYM-m1-plugins-agent-compile-test-testcompilerefusesanagentwithawayout
+    to: TEST-plugins-agent-compile-refuses
+    created_at: 2026-12-26T15:42:42.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ff48b0a4628
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-intents
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:04:58.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2decb1235adb
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-intents
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:04:58.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abbe1e50744b

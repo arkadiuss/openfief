@@ -1406,3 +1406,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c9e2582fc76
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stopresponse-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:44:51.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3dbaaf959d79
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stopresponse-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:44:51.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8a7ac25021f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fill-getprice
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:40:51.416Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87d4835ca151
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fill-getprice
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:40:51.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97e7d6947365
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-getpagesize
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:49:22.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40e329af1ea1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-getpagesize
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:49:22.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b9559e9b8b4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentrequest-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:52:30.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79098555b0cf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentrequest-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:52:31.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a6d24b2773e

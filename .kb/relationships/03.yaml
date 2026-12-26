@@ -1686,3 +1686,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1878d709f830
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-refuse
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:03:48.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f320df0beb3c
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-refuse
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:03:48.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73c100008c27
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-withdrawintent
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:26:07.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b0832448ca3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-withdrawintent
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:26:07.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04ee907f0fac
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agentserviceclient-unexported
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T20:01:12.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ec27ff36223
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agentserviceclient-unexported
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T20:01:13.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d49dca46fb3b

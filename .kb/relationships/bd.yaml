@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae6f7c08b954
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agent-callrefusal
+    to: REQ-sdk-go-serve-agent
+    created_at: 2026-12-26T15:50:56.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6214e8e1205
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agent-callrefusal
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:50:56.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-526a6598d906

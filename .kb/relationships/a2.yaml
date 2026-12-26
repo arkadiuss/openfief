@@ -1574,3 +1574,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d436c504b3c
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-test-synthetic
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:51:10.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-378d762cbf69
+  - type: specified_by
+    from: REQ-agent-contract-messages
+    to: SCEN-agent-contract-messages
+    created_at: 2026-12-26T18:02:10.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-814554f418d9

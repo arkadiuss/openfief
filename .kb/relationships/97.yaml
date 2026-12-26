@@ -1546,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19f0da371e87
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-horizon-enum
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:33:59.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-099dabb9d705
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-horizon-enum
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:33:59.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ed82e90e5f5

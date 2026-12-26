@@ -1595,3 +1595,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d34424770ce
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-money
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:06:28.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94d6a78e9128
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-money
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:06:28.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0db4014840d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-horizon-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:34:09.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51a52d660306
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-horizon-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:34:09.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd5ecf3e5b52
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-dailyprice-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:22:07.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f568b41b60c9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-dailyprice-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:22:07.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2b2af93dac0

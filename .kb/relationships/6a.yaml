@@ -1399,3 +1399,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6049f9a0eec3
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-timeout-test-readablewake-getwake
+    to: TEST-sdk-go-agent-long-wake
+    created_at: 2026-12-26T16:00:30.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-461f09c50e1a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsresponse-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:51:02.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9802d433b8c5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsresponse-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:51:02.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cda15f1f0c1

@@ -1588,3 +1588,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80fc26777c6f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakecause-type
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:31:14.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-560139606af6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakecause-type
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:31:14.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b770fd69d21
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:42:18.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99c4d8c880d7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:42:18.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29432f02c173

@@ -1637,3 +1637,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-582f7a316f02
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentstatus-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:37:50.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4a09e1b324d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentstatus-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:37:50.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f13c30a77b1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakerequest-getwakeid
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:40:52.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-950ef6e386be
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakerequest-getwakeid
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:40:52.057Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea74aa940da2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getminturnover
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:08:11.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c233e79afb5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getminturnover
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:08:11.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e082c984f727

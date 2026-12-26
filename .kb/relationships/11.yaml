@@ -1651,3 +1651,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7bef66b1f88d
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-listprices
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:06:15.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-127129f8382d
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-listprices
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:06:16.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cb7f4c4fc62
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fiefmode-type
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:33:29.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-001cdb3f2fcb
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fiefmode-type
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:33:29.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0cfb9aaeffb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:06:08.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f13eb8d199e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:06:08.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52a93f48a4c4

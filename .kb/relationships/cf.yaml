@@ -1994,3 +1994,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c9f1cef030a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:50:48.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6377f6cb8c96
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:50:48.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e0428eae6a8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentresponse-getintent
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:57:20.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b50e0799b8c2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentresponse-getintent
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:57:20.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fbd49313cbb

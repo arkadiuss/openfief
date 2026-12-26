@@ -1574,3 +1574,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96723f678673
+  - type: executable_for
+    from: SYM-m1-plugins-agent-test-testeffectiverefusesanagentwithegress
+    to: TEST-plugins-agent-manifest
+    created_at: 2026-12-26T15:42:21.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a43db3a605b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeresponse-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:41:44.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17da35e525ba
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeresponse-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:41:44.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0376d6bb5b44

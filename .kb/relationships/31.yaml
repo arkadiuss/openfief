@@ -1553,3 +1553,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48e236666adf
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getfiefrequest-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:12:44.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6c76481c826
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getfiefrequest-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:12:44.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-950212dab8c3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getthesisversion
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:34:20.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e40f22234ea
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getthesisversion
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:34:20.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b82bcb83ac3

@@ -1721,3 +1721,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-464b54f52068
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsresponse
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:17:52.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-901c43f28238
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsresponse
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:17:52.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7c9edd060de
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getexpiresat
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:35:21.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb6c2b24118e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getexpiresat
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:35:21.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6c8d43dbd9d

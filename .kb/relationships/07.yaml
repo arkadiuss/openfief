@@ -1420,3 +1420,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79de069f679e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentresponse-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:46:10.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e14e8bf2e19
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getintentresponse-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:46:10.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b325a196681

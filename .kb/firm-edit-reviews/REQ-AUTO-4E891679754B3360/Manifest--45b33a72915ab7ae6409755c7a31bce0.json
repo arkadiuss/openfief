@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/operator/v1alpha1/types.go",
   "symbol": "Manifest",
   "verdict": "keeps",
-  "note": "Keeps: the request stays in the Plugin's manifest and the approval in the PluginGrant. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: what a plugin requests stays in the manifest, apart from the grant; the only change is one more allowed capability. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:0f913a04c28773eb476cea7301552ae6ce0dfcd4c488752539bdd359e68dafdf",
-  "codeHash": "sha256:93e0176e8aff08a54d0650f0ab68a80800ae0a59b38ae31c7af12e1daeeae6e5",
+  "codeHash": "sha256:3fe7fdbbd5b4c547c8c25b55a37c26bedc37db5b62a155615c83f834a80522af",
   "startLine": 120,
   "endLine": 226,
-  "recordedAt": "2026-12-25T19:55:03.792Z"
+  "recordedAt": "2026-12-26T17:30:28.304Z"
 }

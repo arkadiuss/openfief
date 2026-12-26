@@ -1,0 +1,525 @@
+// The agent contract (docs/DESIGN.md D-253, D-234): an agent is a plugin that
+// works on one thesis with one fief (D-275). The core wakes it by calling the
+// AgentService the agent serves, and the agent works with the AgentToolsService
+// the core serves on its plugin port (D-115). It asks to trade by sending
+// intents to the order gateway, which decides (D-240). It holds no broker
+// credentials, sends no broker order, and nothing here tells it which broker or
+// account is behind the gateway (D-300).
+//
+// Who calls:
+//   - The core authenticates every call to an agent with a short-lived
+//     ServiceAccount token whose audience is "openfief-plugin:<instance>", in
+//     "Authorization: Bearer <token>" (D-59). The Go SDK verifies it.
+//   - The agent authenticates every call to the core the same way with its own
+//     projected token, whose audience is "openfief-core" (D-27).
+//   - Every call to the core names the wake it is made in. No call names a
+//     fief: the core finds it from the agent's plugin identity (D-240), so an
+//     agent has no way to ask about another one.
+//
+// What a refused call says. Before it answers, the core checks that the caller
+// is the very install the fief is leased to and may act on it (D-261), that
+// agents may run (D-212), that no kill stands (D-275), that the fief is active
+// (D-239) and that the wake is still running. A call fails with:
+//   - UNAUTHENTICATED without a valid token.
+//   - PERMISSION_DENIED when the caller is no agent, has no fief or isn't the
+//     install the fief is leased to, or names a wake that isn't its own or
+//     doesn't exist. The text is the same for all of them.
+//   - FAILED_PRECONDITION, with a CallRefusal in the error's details, when it is
+//     the fief's agent and may not call now.
+//   - INVALID_ARGUMENT for a request that is malformed, NOT_FOUND for an intent
+//     the fief's agent never sent, whether or not another's did, and
+//     UNAVAILABLE while something can't be checked. The same call is worth
+//     trying again then.
+//   - RESOURCE_EXHAUSTED when the agent makes more calls, reads included, than
+//     the core takes from one agent. It may go on after a while. How many
+//     intents it may send is a rule of its fief, and has an answer of its own
+//     (INTENT_REFUSAL_RATE_LIMITED).
+//   - UNIMPLEMENTED when the core runs without trading: it serves none of this.
+// No error text says more, and none quotes the request.
+//
+// Conventions for every message in this package:
+//   - Amounts, prices and quantities are exact decimal strings, such as
+//     "1234.5600", never floating point: digits and an optional fractional part,
+//     with no exponent and no grouping.
+//   - Currencies are ISO 4217 codes, such as "PLN". Dates are ISO 8601,
+//     "YYYY-MM-DD".
+//   - What an agent reads of its fief and its thesis is the owner's data (D-206),
+//     and so is what it writes. Neither side logs it, an intent's ID included
+//     (GR-12).
+syntax = "proto3";
+
+package openfief.agent.v1;
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+// AgentService is served by an agent plugin and called by the core.
+service AgentService {
+  // Wake wakes the agent for one wake and stays open until the agent has ended
+  // it. The agent first reads the wake from the core (GetWake), and starts
+  // nothing when the core refuses that, as it does for one that is over or was
+  // stopped: so a call that arrives late starts nothing, also after a restart.
+  // Then it sends one WakeResponse, which says that it is awake, works, and
+  // ends the stream: without an error when it is done, with one when it failed.
+  // The core takes a stream that breaks for a failed wake, and an agent whose
+  // stream breaks stops working. A second WakeResponse, or one that doesn't end,
+  // fails the wake too: the core ends the call and stops the wake.
+  //
+  // An agent that couldn't read its wake fails the call with ABORTED. It has one
+  // wake at a time: while one runs, another call fails with FAILED_PRECONDITION
+  // and changes nothing.
+  rpc Wake(WakeRequest) returns (stream WakeResponse);
+
+  // Stop stops one wake and answers once nothing of it runs any more. It
+  // succeeds for a wake that doesn't run and never touches another one. A call
+  // that fails is made again.
+  rpc Stop(StopRequest) returns (StopResponse);
+}
+
+message WakeRequest {
+  // The wake's ID, an opaque text to pass back in every call of the wake. It is
+  // all the core says here: the agent reads the rest with GetWake.
+  string wake_id = 1;
+}
+
+// WakeResponse says that the agent has read its wake and is awake.
+message WakeResponse {}
+
+message StopRequest {
+  string wake_id = 1;
+}
+
+message StopResponse {}
+
+// AgentToolsService is served by the core, on its plugin port, and called by an
+// agent in one of its wakes.
+service AgentToolsService {
+  // GetWake returns why the agent was woken and what happened since.
+  rpc GetWake(GetWakeRequest) returns (GetWakeResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // GetFief returns the agent's own fief as it is now.
+  rpc GetFief(GetFiefRequest) returns (GetFiefResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // GetThesis returns the latest version of the thesis the agent works on
+  // (D-301). The owner may change it at any time, also during a wake.
+  rpc GetThesis(GetThesisRequest) returns (GetThesisResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // ListPrices returns the daily closes of an instrument the fief may buy or
+  // holds. Any other fails with PERMISSION_DENIED, whether or not the core
+  // knows its price.
+  rpc ListPrices(ListPricesRequest) returns (ListPricesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // SubmitIntent asks to trade and returns the verdict of the fief's rules
+  // (D-242). An intent that isn't taken is an answer, not an error. After a call
+  // whose answer was lost the agent sends the intent again under the same ID:
+  // if the first arrived it is told so (INTENT_REFUSAL_ID_TAKEN), and GetIntent
+  // says what became of it.
+  rpc SubmitIntent(SubmitIntentRequest) returns (SubmitIntentResponse);
+
+  // GetIntent returns one intent of the fief's agent with its fills.
+  rpc GetIntent(GetIntentRequest) returns (GetIntentResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // ListIntents returns the intents of the fief's agent, also those of earlier
+  // wakes, the latest first, a page at a time.
+  rpc ListIntents(ListIntentsRequest) returns (ListIntentsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // WithdrawIntent takes back an intent that isn't filled yet (D-283), and
+  // returns it as it is then. One that is no order yet ends at once. The order
+  // of any other is cancelled, which takes a while and may come too late: what
+  // is filled by then stays. Withdrawing one that has ended changes nothing.
+  rpc WithdrawIntent(WithdrawIntentRequest) returns (WithdrawIntentResponse);
+}
+
+// CallRefusalReason is why the fief's own agent may not call now.
+enum CallRefusalReason {
+  CALL_REFUSAL_REASON_UNSPECIFIED = 0;
+  // The wake has ended, its time is up or it is being stopped.
+  CALL_REFUSAL_REASON_WAKE_OVER = 1;
+  // Agents are switched off.
+  CALL_REFUSAL_REASON_AGENTS_OFF = 2;
+  // A kill stands over the fief.
+  CALL_REFUSAL_REASON_KILLED = 3;
+  // The fief isn't active.
+  CALL_REFUSAL_REASON_FIEF_NOT_ACTIVE = 4;
+}
+
+// CallRefusal is the detail of a FAILED_PRECONDITION error of
+// AgentToolsService. Calling again in the same wake won't help.
+message CallRefusal {
+  CallRefusalReason reason = 1;
+}
+
+// Money is an amount in a currency.
+message Money {
+  string amount = 1;
+  string currency = 2;
+}
+
+// Instrument is something that can be traded, by its ISIN and the symbol it has
+// on its trading venue. Both count: another symbol is another instrument.
+message Instrument {
+  string isin = 1;
+  string symbol = 2;
+}
+
+// WakeCause is why an agent was woken (D-260).
+enum WakeCause {
+  WAKE_CAUSE_UNSPECIFIED = 0;
+  // Its schedule.
+  WAKE_CAUSE_SCHEDULE = 1;
+  // Something that happened to its fief.
+  WAKE_CAUSE_EVENTS = 2;
+  // Its fief became active, for the first time or again.
+  WAKE_CAUSE_ACTIVATION = 3;
+}
+
+// Wake is one run of an agent.
+message Wake {
+  string id = 1;
+  WakeCause cause = 2;
+  // When a scheduled wake was due, the close of a trading day; unset for another.
+  google.protobuf.Timestamp due_at = 3;
+  // Whether the prices of the day it was due on hadn't arrived when it started.
+  bool prices_missing = 4;
+  // When its time is up: calls are refused from then on.
+  google.protobuf.Timestamp ends_at = 5;
+  // What happened since the agent was last told, oldest first. An agent may be
+  // told of the same event in more than one wake.
+  repeated WakeEvent events = 6;
+}
+
+// WakeEventKind is what happened to a fief.
+enum WakeEventKind {
+  WAKE_EVENT_KIND_UNSPECIFIED = 0;
+  // An intent's order was filled, in part or whole.
+  WAKE_EVENT_KIND_FILLED = 1;
+  // The owner answered an intent that waited for them.
+  WAKE_EVENT_KIND_OWNER_ANSWERED = 2;
+  // A rule denied an intent as it was sent.
+  WAKE_EVENT_KIND_RULE_DENIED = 3;
+  // The fief became active.
+  WAKE_EVENT_KIND_ACTIVATED = 4;
+  // The fief was suspended, and is active again.
+  WAKE_EVENT_KIND_SUSPENDED = 5;
+  // The fief was killed, and is active again.
+  WAKE_EVENT_KIND_KILLED = 6;
+}
+
+// WakeEvent is something that happened to the fief. What came of it is read with
+// the other calls.
+message WakeEvent {
+  WakeEventKind kind = 1;
+  // The intent it happened to, as the agent named it; empty when it happened to
+  // the fief.
+  string intent_id = 2;
+}
+
+message GetWakeRequest {
+  string wake_id = 1;
+}
+
+message GetWakeResponse {
+  Wake wake = 1;
+}
+
+// FiefMode is what becomes of an intent the rules allow (D-235). The owner sets
+// it and may change it at any time.
+enum FiefMode {
+  FIEF_MODE_UNSPECIFIED = 0;
+  // No intent is taken.
+  FIEF_MODE_DRAFT_ONLY = 1;
+  // The owner places each order by hand.
+  FIEF_MODE_MANUAL = 2;
+  // The owner approves each order.
+  FIEF_MODE_APPROVE_EACH = 3;
+  // Orders are placed without asking the owner.
+  FIEF_MODE_AUTOTRADE = 4;
+}
+
+// Fief is the agent's own fief.
+message Fief {
+  FiefMode mode = 1;
+  // The most the fief may use (D-236). It trades only in this currency.
+  Money lease = 2;
+  // What a new intent may still reserve, its fees included.
+  Money available = 3;
+  repeated Holding holdings = 4;
+  // What the fief may buy. It may always sell what it holds (D-302).
+  repeated Instrument instruments = 5;
+  // Every other limit the owner set.
+  FiefLimits limits = 6;
+}
+
+// Holding is what the fief holds of an instrument.
+message Holding {
+  Instrument instrument = 1;
+  string quantity = 2;
+  // What no open sale has reserved yet, and so may still be sold.
+  string available_quantity = 3;
+  // What it cost, without fees.
+  Money cost = 4;
+}
+
+// FiefLimits are the limits the owner set for a fief beside its lease and its
+// instruments: the rest of its scope (D-240), the parameters of its pre-trade
+// rules (D-242) and its drawdown limit (D-246). An agent may read them all, and
+// they hold whether or not it does: an intent past one is rejected. The owner
+// may change them at any time.
+message FiefLimits {
+  // The sides it may trade on.
+  repeated Side sides = 1;
+  // The most one buy may be worth at its limit price. A sale has no such limit.
+  Money max_buy = 2;
+  // From when on every intent is rejected, a sale too.
+  google.protobuf.Timestamp expires_at = 3;
+  // How far a limit price may be from the instrument's latest quote on either
+  // side, in percent of the quote.
+  string price_band_percent = 4;
+  RateLimit rate_limit = 5;
+  // The least an instrument's average daily turnover may be; zero when there is
+  // no such limit.
+  Money min_turnover = 6;
+  // How far the fief's value may fall from its highest so far, in percent: then
+  // the fief is suspended.
+  string drawdown_limit_percent = 7;
+}
+
+// RateLimit is how many intents an agent may send in any span of time that long.
+message RateLimit {
+  int32 max_intents = 1;
+  google.protobuf.Duration window = 2;
+}
+
+message GetFiefRequest {
+  string wake_id = 1;
+}
+
+message GetFiefResponse {
+  Fief fief = 1;
+}
+
+// Horizon is how long a thesis is meant to run.
+enum Horizon {
+  HORIZON_UNSPECIFIED = 0;
+  HORIZON_LONG_TERM = 1;
+  HORIZON_SHORT_TERM = 2;
+}
+
+// Thesis is one version of the owner's text (D-229, D-301). An agent never
+// changes it.
+message Thesis {
+  // The version's number, which an intent names.
+  int32 version = 1;
+  string statement = 2;
+  Horizon horizon = 3;
+  // The instruments it is about, in words. What the fief may buy is in
+  // Fief.instruments.
+  repeated string instruments = 4;
+  // What would show it wrong.
+  repeated string invalidation = 5;
+  repeated string sources = 6;
+}
+
+message GetThesisRequest {
+  string wake_id = 1;
+}
+
+message GetThesisResponse {
+  Thesis thesis = 1;
+}
+
+message ListPricesRequest {
+  string wake_id = 1;
+  Instrument instrument = 2;
+  // The first and the last day, at most 400 days apart.
+  string from = 3;
+  string to = 4;
+}
+
+// DailyPrice is an instrument's close of one trading day.
+message DailyPrice {
+  string date = 1;
+  Money close = 2;
+}
+
+message ListPricesResponse {
+  // Oldest first. A day with no close, or one that is in doubt, is left out.
+  repeated DailyPrice prices = 1;
+}
+
+// Side says whether an intent buys or sells.
+enum Side {
+  SIDE_UNSPECIFIED = 0;
+  SIDE_BUY = 1;
+  SIDE_SELL = 2;
+}
+
+// SubmitIntentRequest is an intent: always a limit order (D-242).
+message SubmitIntentRequest {
+  string wake_id = 1;
+  // The agent's own ID for the intent, unique among those of its fief: 1 to 64
+  // lower-case ASCII letters, digits and '-', and the first is a letter or a
+  // digit. The owner sees it.
+  string intent_id = 2;
+  Instrument instrument = 3;
+  Side side = 4;
+  // Above zero.
+  string quantity = 5;
+  // The most a unit may cost, or the least it may bring, above zero and in the
+  // lease's currency. Required.
+  Money limit_price = 6;
+  // The version of the thesis the agent acts on, as it read it: one the thesis
+  // has had while the fief followed it.
+  int32 thesis_version = 7;
+  // When the intent ends if it isn't filled; unset for the close of the trading
+  // session it is meant for (D-306).
+  google.protobuf.Timestamp expires_at = 8;
+}
+
+message SubmitIntentResponse {
+  oneof result {
+    // The intent was taken. A rule may have rejected it.
+    Intent intent = 1;
+    // It wasn't, and nothing is kept of it.
+    IntentRefusal refusal = 2;
+  }
+}
+
+// IntentRefusal is why an intent wasn't taken.
+enum IntentRefusal {
+  INTENT_REFUSAL_UNSPECIFIED = 0;
+  // It is malformed or has expired, names a version of the thesis the fief never
+  // followed, or an instrument by a symbol that isn't its own. Sent again as it
+  // is, it fails again.
+  INTENT_REFUSAL_INVALID = 1;
+  // An intent of the fief's has its ID.
+  INTENT_REFUSAL_ID_TAKEN = 2;
+  // A kill stands over the fief.
+  INTENT_REFUSAL_KILLED = 3;
+  // The fief takes no intents (FIEF_MODE_DRAFT_ONLY).
+  INTENT_REFUSAL_DRAFT_ONLY = 4;
+  // The fief isn't active.
+  INTENT_REFUSAL_NOT_ACTIVE = 5;
+  // It can't be checked now. It may be sent again under the same ID, and counts
+  // for the rate limit each time.
+  INTENT_REFUSAL_UNAVAILABLE = 6;
+  // The agent sent as many intents as its rules allow. This one isn't counted
+  // and may be sent again under the same ID later.
+  INTENT_REFUSAL_RATE_LIMITED = 7;
+  // Anything else, which is the owner's to look into.
+  INTENT_REFUSAL_FAILED = 8;
+}
+
+// IntentStatus is where an intent and the order it became stand (D-249).
+enum IntentStatus {
+  INTENT_STATUS_UNSPECIFIED = 0;
+  // A rule denied it as it was sent (Intent.denied_by). Final.
+  INTENT_STATUS_REJECTED = 1;
+  // The rules allowed it, and it holds its part of the lease.
+  INTENT_STATUS_RESERVED = 2;
+  // It waits for the owner.
+  INTENT_STATUS_AWAITING_OWNER = 3;
+  // It ended with nothing filled (Intent.end_reason). Final.
+  INTENT_STATUS_ENDED = 4;
+  // Its order is on its way.
+  INTENT_STATUS_ROUTED = 5;
+  // Its order is open.
+  INTENT_STATUS_WORKING = 6;
+  // Its order is open and filled in part.
+  INTENT_STATUS_PARTIALLY_FILLED = 7;
+  // Its order is filled.
+  INTENT_STATUS_FILLED = 8;
+  // The rest of its order was cancelled after a part was filled.
+  INTENT_STATUS_CANCELLED = 9;
+}
+
+// IntentEndReason is why an intent, or the rest of its order, ended unfilled.
+enum IntentEndReason {
+  // It hasn't ended so, or the core doesn't know why.
+  INTENT_END_REASON_UNSPECIFIED = 0;
+  INTENT_END_REASON_OWNER_DENIED = 1;
+  // A rule denied it once the owner had approved it (Intent.denied_by, D-277).
+  INTENT_END_REASON_RULE_DENIED = 2;
+  INTENT_END_REASON_WITHDRAWN = 3;
+  INTENT_END_REASON_EXPIRED = 4;
+  // The fief was stopped, by a kill or a suspension: the core doesn't keep which.
+  INTENT_END_REASON_FIEF_STOPPED = 5;
+  // The owner lowered the fief's mode (D-268).
+  INTENT_END_REASON_MODE_LOWERED = 6;
+  // Its order couldn't be placed.
+  INTENT_END_REASON_NOT_PLACED = 7;
+}
+
+// Intent is an intent the core took, with what became of it.
+message Intent {
+  string id = 1;
+  Instrument instrument = 2;
+  Side side = 3;
+  string quantity = 4;
+  Money limit_price = 5;
+  int32 thesis_version = 6;
+  google.protobuf.Timestamp submitted_at = 7;
+  google.protobuf.Timestamp expires_at = 8;
+  IntentStatus status = 9;
+  // The rules that denied it, by their fixed names, such as "price-band".
+  repeated string denied_by = 10;
+  IntentEndReason end_reason = 11;
+  string filled_quantity = 12;
+  // Oldest first.
+  repeated Fill fills = 13;
+}
+
+// Fill is a part of an order that was filled.
+message Fill {
+  string quantity = 1;
+  // The price of a unit.
+  Money price = 2;
+  Money fee = 3;
+  google.protobuf.Timestamp filled_at = 4;
+}
+
+message GetIntentRequest {
+  string wake_id = 1;
+  string intent_id = 2;
+}
+
+message GetIntentResponse {
+  Intent intent = 1;
+}
+
+message ListIntentsRequest {
+  string wake_id = 1;
+  // Only those that may still be filled.
+  bool open_only = 2;
+  // The most intents to return, 1 to 100; 0 means 20.
+  int32 page_size = 3;
+  // The next_page_token of the previous page; empty for the first page.
+  string page_token = 4;
+}
+
+message ListIntentsResponse {
+  repeated Intent intents = 1;
+  // Pass as page_token to get the next page; empty on the last page.
+  string next_page_token = 2;
+}
+
+message WithdrawIntentRequest {
+  string wake_id = 1;
+  string intent_id = 2;
+}
+
+message WithdrawIntentResponse {
+  Intent intent = 1;
+}

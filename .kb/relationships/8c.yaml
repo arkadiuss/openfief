@@ -1819,3 +1819,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-faea2fb6e066
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-getfief
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:26:46.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc4589c5b8c3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-getfief
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:26:46.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e02553bb395

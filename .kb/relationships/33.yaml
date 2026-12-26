@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ac8709e26fd
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agent-newagentserver-unexported
+    to: REQ-sdk-go-serve-agent
+    created_at: 2026-12-26T20:02:18.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-114d4e3fe3eb
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agent-newagentserver-unexported
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T20:02:18.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33b5f5f4ebc8

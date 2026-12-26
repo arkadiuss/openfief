@@ -1749,3 +1749,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24a97c4f9d38
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-getthesisversion
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:28:18.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d552bb7ee7f0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentrequest-getthesisversion
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:28:18.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b629ecab3e4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getfilledquantity
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:37:30.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c71925ba1878
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intent-getfilledquantity
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:37:30.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44a714ec8fda
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:47:49.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc6370ef2f38
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsrequest-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:47:50.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cc56ffc3229

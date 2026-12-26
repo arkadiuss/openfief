@@ -1350,3 +1350,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1630e60a3db8
+  - type: implements
+    from: SYM-m1-plugins-agent-workload-checkagent
+    to: REQ-plugins-agent-reaches-core-only
+    created_at: 2026-12-26T15:40:45.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9eb096edbdd
+  - type: covered_by
+    from: SYM-m1-plugins-agent-workload-checkagent
+    to: TEST-plugins-agent-manifest
+    created_at: 2026-12-26T15:40:46.148Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3304e7e33621
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-exit-test-anywake-getwake
+    to: TEST-sdk-go-agent-exits
+    created_at: 2026-12-26T15:58:40.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c47dbb50b5d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:07:58.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e39506ed1413
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:07:58.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd21360c46f0

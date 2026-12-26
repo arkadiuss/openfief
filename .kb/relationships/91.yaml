@@ -1784,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12739ace8ddb
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-timeout-test-readablewake
+    to: TEST-sdk-go-agent-long-wake
+    created_at: 2026-12-26T16:00:11.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f03ef2f99b2

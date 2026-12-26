@@ -1826,3 +1826,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-469704cc2e78
+  - type: specified_by
+    from: REQ-sdk-go-serve-agent
+    to: SCEN-sdk-go-serve-agent
+    created_at: 2026-12-26T15:44:04.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-394c062d0f79
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakerequest-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:55:57.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c159c4fe1c26
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakerequest-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:55:57.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c12a0888dd23

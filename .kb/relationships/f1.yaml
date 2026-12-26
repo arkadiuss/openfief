@@ -1721,3 +1721,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8f7f84f5c593
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-getwakeid
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:21:15.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-772b4565cb91
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesrequest-getwakeid
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:21:15.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a87067fd903b
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentresponse-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:29:49.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64004e88c17f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-submitintentresponse-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:29:49.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58ee1f72e044

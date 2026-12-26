@@ -1434,3 +1434,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f20dd99085cb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-getwake
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:26:33.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7164929864bf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-getwake
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:26:33.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e172ab022a6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-getwake
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:58:27.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5a5096cc109
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakeresponse-getwake
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:58:27.730Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e33912cf7a1
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:04:37.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f76a3036ec47
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:04:37.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7863320755cf

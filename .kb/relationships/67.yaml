@@ -1896,3 +1896,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6e9daaeb116e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakecause
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:02:49.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43abe4b3b42d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakecause
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:02:50.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f77de45738b3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentendreason-enumdescriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:39:36.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-252614b8872c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentendreason-enumdescriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:39:36.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c94feaa37994
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest-getwakeid
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:43:24.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bcb1a4fb193
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest-getwakeid
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:43:25.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1512201b9a93
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-money-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:48:00.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbc0096c9bfd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-money-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:48:00.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-854df9ad1cd9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getthesisresponse-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:19:57.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c0ca66bf78d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getthesisresponse-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:19:57.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3dc7c6f57cda

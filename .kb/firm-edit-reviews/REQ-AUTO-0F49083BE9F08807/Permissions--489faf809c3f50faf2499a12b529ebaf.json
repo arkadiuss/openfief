@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/operator/v1alpha1/types.go",
   "symbol": "Permissions",
   "verdict": "keeps",
-  "note": "Keeps: one new optional field in the custom resources. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the operator still manages plugins through the Plugin resource; a permission set's capabilities may also be `agent`. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:6c6fd870fce51d054058c15ac63f5376f597ee9754bf6fa85ca589ce9ab037d3",
-  "codeHash": "sha256:9bff5d568a6e9e0f1ab4aae4ad4c2f42eaed39a123f1ec4d898d280c106d40a1",
+  "codeHash": "sha256:76c582df2aad125f045a42e4c5ed5f7059f18cb02ade79da2d0298f6fa39c4e6",
   "startLine": 251,
   "endLine": 322,
-  "recordedAt": "2026-12-25T19:55:03.792Z"
+  "recordedAt": "2026-12-26T17:30:28.304Z"
 }

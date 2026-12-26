@@ -1553,3 +1553,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3d70ceebb331
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-money-getamount
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:48:13.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5e00795257d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-money-getamount
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:48:13.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d667dfec030
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-instrument-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:48:52.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51910193cd11
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-instrument-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:48:52.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e87df68d2389
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeevent-getkind
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:55:05.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5420e76b791c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeevent-getkind
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:55:05.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f117ce5e796c

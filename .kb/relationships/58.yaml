@@ -1791,3 +1791,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d86e3c3e8ab
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agent-wake-details
+    to: REQ-sdk-go-serve-agent
+    created_at: 2026-12-26T15:48:17.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3624a3abb8e6
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agent-wake-details
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:48:17.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f10556b86c66
+  - type: implements
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-run
+    to: REQ-sdk-go-agenttest
+    created_at: 2026-12-26T16:03:11.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b72bce73b35
+  - type: covered_by
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-core-run
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:03:12.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15dec0663819
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-getmode
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:59:47.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ae8819df251
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fief-getmode
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:59:47.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50330e9c0e80

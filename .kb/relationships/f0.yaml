@@ -1693,3 +1693,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d3cf721cc36
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-test-testagent
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:55:00.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38e871b2e75a
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agenttest-agenttest-test-testcorepages
+    to: TEST-sdk-go-agenttest
+    created_at: 2026-12-26T16:12:20.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ab8fdcae68e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakerequest-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:56:34.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0752ff91333d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getwakerequest-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:56:34.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-876ab3efb1be
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getpricebandpercent
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:07:36.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79cd8c0ba0fc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getpricebandpercent
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:07:36.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff55b9217b2a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentrequest-getwakeid
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:53:59.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a08dac95c7f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-withdrawintentrequest-getwakeid
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:53:59.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8ddb534c37d

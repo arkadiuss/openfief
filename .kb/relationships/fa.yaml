@@ -1581,3 +1581,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65d12689598f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-listintents
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:27:51.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f32e18f7d6b0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-unimplementedagenttoolsservicehandler-listintents
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:27:51.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4efdcd638ae
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentstatus-type
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:38:00.383Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef52f10d8afa
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-intentstatus-type
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:38:00.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a51d1318f67
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-ratelimit-getwindow
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:11:02.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75fca04adb91
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-ratelimit-getwindow
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:11:02.397Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c31117f74e82
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesresponse-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:24:20.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b696ac055d10
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesresponse-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:24:20.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93d1f25cf253

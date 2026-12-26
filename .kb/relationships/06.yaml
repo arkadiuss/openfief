@@ -1679,3 +1679,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69b5200b94b9
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakerequest-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:40:27.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b8830f71f1a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakerequest-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:40:27.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ce5a7ea5e0d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsresponse-getnextpagetoken
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:51:39.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cbff8dc17a3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listintentsresponse-getnextpagetoken
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:51:39.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a167ef601277

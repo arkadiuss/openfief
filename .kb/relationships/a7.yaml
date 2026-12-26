@@ -1791,3 +1791,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78e4a34fde21
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-test-tradesandwithdraws
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T15:52:55.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10a5c71858b8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getthesisrequest-protomessage
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:17:57.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-127b025e06b7
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getthesisrequest-protomessage
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:17:57.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f80e70f31e78

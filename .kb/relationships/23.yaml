@@ -1539,3 +1539,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6688c1f1445
+  - type: executable_for
+    from: SYM-m1-sdk-go-openfief-agent-test-awake
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T16:22:14.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fa28d00fdbc
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeevent
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:07:16.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1c44f747c69
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wakeevent
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:07:16.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97341202b622
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-callrefusal-descriptor
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:46:26.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65637dab858e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-callrefusal-descriptor
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:46:26.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc5697a36de2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesis-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:14:52.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d4b6ce371a5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-thesis-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:14:52.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6083c1bea1d

@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-30fe8863c81f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest-protoreflect
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:42:39.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc644678226c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-stoprequest-protoreflect
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:42:39.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b286f1095232

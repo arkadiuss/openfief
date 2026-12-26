@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/cli/render.go",
   "symbol": "writeDeclarations",
   "verdict": "keeps",
-  "note": "Keeps: it only gains the flag for fiefs' instruments beside the others, whose reading is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the line on index readings a connector declares is printed as before; an agent gets two lines of its own. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ff4a9bfe51a130930bc94179e2db9888dcbefe92811d9319045c91285ec18904",
-  "codeHash": "sha256:7a0d4b5ba91139f7285869195659edacd74c99b5b4d5ced7dcfe062eaec77714",
-  "startLine": 310,
-  "endLine": 335,
-  "recordedAt": "2026-12-25T19:55:03.792Z"
+  "codeHash": "sha256:a86bdaae7ea3a04265de7a7849a8280c74a85669172d9f55095e8f330c530ff2",
+  "startLine": 315,
+  "endLine": 343,
+  "recordedAt": "2026-12-26T17:30:28.304Z"
 }

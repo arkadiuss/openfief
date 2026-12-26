@@ -95,6 +95,10 @@ func RenderUpgrade(up *app.UpgradeProposal) string {
 func writePermissions(b *strings.Builder, prefix string, p *plugins.Permissions) {
 	line := func(kind, value string) { fmt.Fprintf(b, "%s%-13s %s\n", prefix, kind, shown(value)) }
 	for _, c := range p.Capabilities {
+		if c == plugins.CapabilityAgent {
+			line("capability", "agent: it trades for a fief you lease to it, within the fief's rules (D-240)")
+			continue
+		}
 		line("capability", string(c))
 	}
 	for _, h := range p.Egress {

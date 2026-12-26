@@ -1462,3 +1462,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-41d031591312
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-getwake
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:24:36.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26ecc42a2db2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-getwake
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:24:36.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ee77c74b4b0

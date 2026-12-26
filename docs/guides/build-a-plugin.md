@@ -14,7 +14,7 @@ Everything outside OpenFief's core is a [plugin](../glossary.md): a container im
 
 - A **connector** brings data in. The core calls it over the [connector contract](../glossary.md) to sync, or to import a file or bond lots, and it answers with a [delivery](../glossary.md).
 - A **view** shows the record somewhere else. It reads the [read API](../glossary.md) and never writes back.
-- Agents come in a later milestone.
+- An **agent** trades for a [fief](../glossary.md) the owner leases to it. [Agents](../concepts/agents.md) explains how to write one; the core doesn't run any yet.
 
 The image declares what it needs in its [manifest](../glossary.md), and the [owner](../glossary.md) approves it in a [grant](../glossary.md). Only what both hold is enforced (D-16). From that, the operator gives each instance:
 

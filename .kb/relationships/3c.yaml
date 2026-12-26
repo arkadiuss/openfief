@@ -1483,3 +1483,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-346df2f0b069
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesresponse-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:23:59.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-310d20798fd3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-listpricesresponse-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:23:59.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65f048845fb6

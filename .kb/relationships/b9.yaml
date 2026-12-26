@@ -1819,3 +1819,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66ca048cf56a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getfiefresponse
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:12:25.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fea545a05793
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-getfiefresponse
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:12:26.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4a53cb03b84
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-getthesis
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:25:05.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ed552ee33a4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agentv1connect-agent-connect-agenttoolsserviceclient-getthesis
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:25:05.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1736a9493120
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-string
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T18:50:29.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41a657a61d73
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-wake-string
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T18:50:29.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ac1770142d3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-holding-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:01:25.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c8dd9cff1a5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-holding-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:01:25.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b009a4c5227c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-ratelimit-reset
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T19:08:50.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-570ad9c2501e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-ratelimit-reset
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T19:08:50.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-042e645f99df
