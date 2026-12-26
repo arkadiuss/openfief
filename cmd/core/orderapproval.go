@@ -17,7 +17,7 @@ import (
 // orderApprovals joins the orders of fiefs in approve-each mode to the approvals, as
 // fiefApprovals joins the fiefs' changes, and its parts are set the same way.
 //
-// Nothing in serve makes one yet either (docs/concepts/fiefs.md, "Not built yet").
+// serve makes one with the trading alone (tradingApprovals).
 type orderApprovals struct {
 	approvals *identityapp.Approvals
 	asking    *executionapp.OrderAsking

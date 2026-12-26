@@ -1539,3 +1539,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be7688a15d10
+  - type: implements
+    from: SYM-m1-cmd-core-intentdriver-askingrounds
+    to: REQ-core-trading-approvals
+    created_at: 2026-12-26T16:27:56.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80e74ccb4caf
+  - type: covered_by
+    from: SYM-m1-cmd-core-intentdriver-askingrounds
+    to: TEST-core-trading-approvals
+    created_at: 2026-12-26T16:27:56.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c42be76f13a7

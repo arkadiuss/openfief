@@ -263,7 +263,7 @@ The UI is also an app the owner can install, a progressive web app:
 
 ### Approvals
 
-The owner approves some changes with their passkey, each over its exact content (D-244, [Identity](identity.md#approvals)). The pages are built, and so are the words for a new fief, a lease change, a more autonomous mode, looser rules, a suspended fief that becomes active again, a kill that is cleared and an order (`FiefApprovalViews`, [Fiefs](fiefs.md)). The core serves no kind of approval yet and the UI plugin registers no views, so nobody sees them.
+The owner approves some changes with their passkey, each over its exact content (D-244, [Identity](identity.md#approvals)). The pages are built, and so are the words for a new fief, a lease change, a more autonomous mode, looser rules, a suspended fief that becomes active again, a kill that is cleared and an order (`FiefApprovalViews`, [Fiefs](fiefs.md)). The UI plugin registers them. The core serves a kind of approval with `--trading=simulated` alone, which is off by default, so elsewhere nobody sees them.
 
 **They are part of the Inbox**, since what needs the owner gathers there and the UI has four places (D-192). A request that waits counts in the Inbox's pill with the open items, and the Inbox and the overview say so and link to it. The overview's sentence of status counts it too, and says *or more* beyond the 200 requests the UI counts. While the core can't count the requests, that sentence says *No check needs you* and not *Nothing needs you*.
 
@@ -417,7 +417,7 @@ In the end-to-end suite the operator deploys the demo's `ui` instance from the U
 ## Not built yet
 
 - Fiefs: the owner's actions, and what the core doesn't have yet: a fief's value and results, its agent's model spend (D-255) and wakes (D-260). The page doesn't say either that a fill the core keeps, or an order nobody can account for, waits for the owner's word (D-292, D-294).
-- Approvals: the UI plugin doesn't register `FiefApprovalViews`, and no page has the owner ask for a change of a fief. A lease change, a mode change or a reapproval names the thesis by its ID, version and the hash of its text, and its page doesn't show that text or link to it. The Ask box's *What needs me?* answers from the attention items alone, so it says "No check needs you" and doesn't mention a request that waits.
+- Approvals: no page has the owner ask for a change of a fief. A lease change, a mode change or a reapproval names the thesis by its ID, version and the hash of its text, and its page doesn't show that text or link to it. The Ask box's *What needs me?* answers from the attention items alone, so it says "No check needs you" and doesn't mention a request that waits.
 - Safari and Firefox are not driven by the browser checks: the kept overview and its wipe are verified in Chromium only, and so is a link from another site opening its page. A browser that honors `Clear-Site-Data` only in part still has the copy wiped by offline.js and the worker.
 - A way to change the reporting currency from the UI.
 - OKI's yearly tax (D-76): the read API lists it, but the UI doesn't show it while no act is in force.

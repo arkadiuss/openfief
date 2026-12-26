@@ -43,9 +43,8 @@ type authConfig struct {
 	// DemoSessions turns the demo authenticator on; it also needs the demo
 	// marker in the database.
 	DemoSessions bool
-	// ApprovalKinds are the kinds of approval the core serves (D-244). No flag
-	// sets them, and serve leaves them empty: no context asks for an approval
-	// yet (docs/concepts/identity.md, "Approvals").
+	// ApprovalKinds are the kinds of approval the core serves (D-244): those of agent
+	// trading, which serve sets unless that is off (offerApprovals), and no other yet.
 	ApprovalKinds identityapp.ApprovalKinds
 	// ApprovalCallbacks bounds the calls of their takers and enders, over the
 	// owner's side and the job of expired approvals: newAuthWithOutbox makes it

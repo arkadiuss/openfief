@@ -33,8 +33,7 @@ import (
 )
 
 // The budget ledger is tested here, over both contexts' stores, the core's
-// joined pool and River's own tables: no context may import another's adapters,
-// and nothing in the product wires them together yet.
+// joined pool and River's own tables: no context may import another's adapters.
 
 var (
 	errSourceDown = errors.New("the source is down")

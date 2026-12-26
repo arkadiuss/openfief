@@ -22,7 +22,7 @@ func TestTheDriverMovesOnWhatWaits(t *testing.T) {
 	f := newRuledFixture(t)
 	ends := f.awaiting(t)
 	d := &intentDriver{
-		rounds:  executionapp.NewRouter(f.ledger, func(context.Context, fiefs.ID, error) {}),
+		rounds: executionapp.NewRouter(f.ledger, func(context.Context, fiefs.ID, error) {}), asking: &scriptedWaiting{},
 		waiting: f.ledger, fiefs: f.store, now: func() time.Time { return f.at }, log: newQuietFailures(quiet(), time.Now),
 	}
 	d.round(t.Context())
@@ -51,6 +51,8 @@ func (s *scriptedWaiting) Waiting(context.Context) ([]executionapp.Waiting, erro
 
 func (s *scriptedWaiting) RouteWaiting(context.Context) error { return s.err }
 
+func (s *scriptedWaiting) AskWaiting(context.Context) error { return s.err }
+
 // TestIntentsNothingCanEndAreToldOf has intents wait whose fief's rules can't be read, which
 // have no end of their scope: the owner is told after a quarter of an hour, not of the owner's
 // own sale, which never has one, and not once the rules are read again.
@@ -64,7 +66,7 @@ func TestIntentsNothingCanEndAreToldOf(t *testing.T) {
 		{Intent: "d", Fief: "fief-3", Origin: execution.OriginAgent, ScopeEndsAt: at.Add(time.Hour)},
 	}}
 	now := func() time.Time { return at }
-	d := &intentDriver{rounds: s, waiting: s, fiefs: &scriptedLimits{}, now: now, log: newQuietFailures(quiet(), now)}
+	d := &intentDriver{rounds: s, asking: s, waiting: s, fiefs: &scriptedLimits{}, now: now, log: newQuietFailures(quiet(), now)}
 	notYet := func(when string) {
 		t.Helper()
 		if _, err := d.stuckLong(); !errors.Is(err, errNotDriven) {
