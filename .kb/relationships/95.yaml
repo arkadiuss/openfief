@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3b363547d71
+  - type: specified_by
+    from: REQ-core-wakes-served
+    to: SCEN-core-wakes-served
+    created_at: 2026-12-26T19:28:42.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-698bdb17ba58

@@ -1833,3 +1833,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8bb5e10a31b
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentwakes-test-testawakeendswiththecore
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:34:45.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a701ed18f37e
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-unreadyet
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T19:35:49.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-636ed7261f67
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-unreadyet
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T19:35:49.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7621357b251e

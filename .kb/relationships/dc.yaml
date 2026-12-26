@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d71ef1079bda
+  - type: verified_by
+    from: SCEN-core-wakes-served
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:28:38.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-430343125e0e

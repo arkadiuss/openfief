@@ -857,6 +857,9 @@ enum AuditAction {
   AUDIT_ACTION_BROKER_DIFFERENCE = 88;
   // A report of the broker's that couldn't be booked.
   AUDIT_ACTION_BROKER_REPORT_KEPT = 89;
+  // A wake of a fief's agent was recorded or came to another state, which the
+  // entry names, with why it was recorded or what it failed for.
+  AUDIT_ACTION_WAKE_CHANGED = 90;
 }
 
 // AuditOutcome is how the recorded change ended.
@@ -956,6 +959,8 @@ enum AuditRefKind {
   AUDIT_REF_KIND_CAUSE = 54;
   // An order whose intent isn't known, by OpenFief's reference of it at the broker.
   AUDIT_REF_KIND_ORDER = 55;
+  // A wake of a fief's agent, by its number.
+  AUDIT_REF_KIND_WAKE = 56;
 }
 
 // AuditActor is who made the change.

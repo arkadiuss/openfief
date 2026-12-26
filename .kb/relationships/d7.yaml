@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d65f7b8f1da6
+  - type: implements
+    from: SYM-m1-cmd-core-agentwakes-newagentwakes
+    to: REQ-core-wakes-served
+    created_at: 2026-12-26T19:30:11.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92ac5b9fb5ec
+  - type: covered_by
+    from: SYM-m1-cmd-core-agentwakes-newagentwakes
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:30:12.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a32e953de57

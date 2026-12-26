@@ -85,7 +85,7 @@ func tradingRules(t *testing.T, in ledger.Instrument) *fiefs.RuleSet {
 func TestNoTradingWithoutTheOwnersApproval(t *testing.T) {
 	t.Parallel()
 	cfg := &serveConfig{Trading: tradingConfig{Mode: tradingSimulated}}
-	if _, _, err := buildTrading(nil, cfg, nil, nil, nil, time.Now, quiet()); !errors.Is(err, errNoApprovals) {
+	if _, _, err := buildTrading(t.Context(), nil, cfg, nil, nil, nil, time.Now, quiet()); !errors.Is(err, errNoApprovals) {
 		t.Errorf("trading without approvals: %v, want errNoApprovals", err)
 	}
 }

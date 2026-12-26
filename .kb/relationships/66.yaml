@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6782da4552b6
+  - type: implements
+    from: SYM-m1-views-app-answer-approvals-refusals-refusalrules
+    to: REQ-ui-refused-request-says-why
+    created_at: 2026-12-26T19:40:57.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b6dc8a9599b
+  - type: covered_by
+    from: SYM-m1-views-app-answer-approvals-refusals-refusalrules
+    to: TEST-ui-every-refusal-has-words
+    created_at: 2026-12-26T19:40:57.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-297d77edd4d4

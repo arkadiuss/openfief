@@ -1952,3 +1952,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb0178cda19b
+  - type: verified_by
+    from: SCEN-ui-refused-request-says-why
+    to: TEST-ui-every-refusal-has-words
+    created_at: 2026-12-26T20:37:58.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df1d8371724d

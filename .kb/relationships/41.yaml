@@ -1700,3 +1700,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-96df1116cc47
+  - type: executable_for
+    from: SYM-m1-plugins-operator-runsagain-test-testcluster-lastran
+    to: TEST-operator-runs-again
+    created_at: 2026-12-26T18:55:46.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a1b83bc1ee5

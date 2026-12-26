@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: the core's background jobs still run on the River queue it builds as before; the only change is that the fief pages are told whether agents may trade. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the revaluations' job and queue on the River client are as before; the wakes' jobs join the same client on queues of their own, and only while trading is on. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:808131ae3f1ff8650d10924fbf380a814cc9b1699cc362cd1922c2216a532bc6",
+  "codeHash": "sha256:265e089c7d352e1930eb19d0a2add18d7a979e00ef5dc4b9addeb5bd0fd19933",
   "startLine": 203,
   "endLine": 265,
-  "recordedAt": "2026-12-26T15:12:56.306Z"
+  "recordedAt": "2026-12-26T20:03:35.252Z"
 }

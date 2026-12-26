@@ -215,6 +215,8 @@ type FailingAgent struct {
 type UnwokenAgent struct {
 	Fief           string
 	Planned, Since time.Time
+	// Unreached says that the wakes since Since were tried, and none reached the agent.
+	Unreached bool
 	// Unreadable says that the fief's records can't be read, so that nothing wakes its agent.
 	Unreadable bool
 }
@@ -625,6 +627,11 @@ func sayUnwoken(u *UnwokenAgent) saying {
 		return saying{hashedIfLong(u.Fief), fmt.Sprintf("OpenFief can't read its own records of fief %q, so it doesn't wake the fief's agent, and nobody looks after the fief. It keeps what it holds, and its orders stay as they are. "+
 			"Check the database's health, and look at the account at the broker meanwhile. This closes once the records can be read and nothing else keeps the agent asleep.", cut(u.Fief, maxNameInText))}
 	}
+	if u.Unreached {
+		return saying{hashedIfLong(u.Fief), fmt.Sprintf("OpenFief can't wake the agent of fief %q: every try since %s failed before the agent answered. The fief keeps what it holds, and its orders stay as they are, "+
+			"but nobody looks after it. OpenFief goes on trying at each wake. Check that the agent's plugin is ready and that this version of OpenFief can start agents. This closes once the agent has woken.",
+			cut(u.Fief, maxNameInText), atText(u.Since))}
+	}
 	what := "should have woken at " + atText(u.Planned) + ", and hasn't been reached since"
 	if u.Planned.IsZero() {
 		what = "hasn't been reached since " + atText(u.Since) + ", though it should have woken or had its next wake planned"
@@ -639,10 +646,10 @@ func sayLostAgent(l *LostAgent) saying {
 	if l.Gone {
 		what, now = "isn't installed any more", "an agent you have installed again"
 	}
-	then := fmt.Sprintf("The fief doesn't start, and closes by itself seven days after you approved it. To let %s have it, end that approval: kill the agent and clear the kill, "+
+	then := fmt.Sprintf("The fief doesn't start, and closes by itself seven days after you approved it. To let %s have it, end that approval: kill the agent, which suspends its other active fiefs too, and clear the kill, "+
 		"or take your approvals back as you sign out everywhere. The fief is then only proposed, and you can approve it again.", now)
 	if l.Active {
-		then = "It keeps what it holds, and its orders stay as they are, but nobody looks after it. Stop it with a kill of its agent. Then approve it again for the agent that is installed, or revoke it."
+		then = "It keeps what it holds, and its orders stay as they are, but nobody looks after it. Stop it with a kill of its agent, which suspends its other active fiefs too. Then approve it again for the agent that is installed, or revoke it."
 	}
 	return saying{subjectOf(l.Account, l.Fief), fmt.Sprintf("The plugin of fief %q's agent, %q, %s, so the fief has no agent now. %s",
 		cut(l.Fief, maxNameInText), cut(l.Agent, maxNameInText), what, then)}

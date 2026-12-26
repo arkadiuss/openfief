@@ -1,6 +1,7 @@
 package operator
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -127,7 +128,7 @@ func (o *observation) result() ctrl.Result {
 // the rollout. Problems that are the owner's to fix are recorded in the
 // observation; only API failures are returned.
 func (r *PluginReconciler) observe(ctx context.Context, p *v1alpha1.Plugin) (*observation, error) {
-	o := &observation{generation: p.Generation, instance: p.Name, caBundle: plugins.CABundleStateOf(p.Spec.ExtraCA, p.Spec.CABundleSHA256)}
+	o := &observation{generation: p.Generation, instance: p.Name, lastRan: lastRan(p), caBundle: plugins.CABundleStateOf(p.Spec.ExtraCA, p.Spec.CABundleSHA256)}
 	current, specErr := pluginFromSpec(p.Name, &p.Spec)
 	o.specErr = specErr
 	if current != nil {
@@ -239,23 +240,31 @@ func (r *PluginReconciler) plan(ctx context.Context, p *v1alpha1.Plugin, o *obse
 	switch {
 	case o.planErr != nil || o.rollout.Run == nil:
 	case o.rollout.Outcome == plugins.RolloutPrevious:
-		if v := r.verify(ctx, p.Status.Deployed.Image, declaredManifest(previous)); !v.Verified() {
+		if v := r.verify(ctx, o.lastRan.Image, declaredManifest(previous)); !v.Verified() {
 			o.previousSignature = &v
 			return
 		}
-		o.runSpec = p.Status.Deployed
+		o.runSpec = o.lastRan
 	default:
 		o.runSpec = &p.Spec
 	}
 }
 
-// previousVersion is the version that runs now, from the Plugin's status;
-// nil when none runs or the record is unreadable.
+// lastRan is the version that runs now or, while nothing runs for a reason
+// that may pass (observation.mayPass), the one that ran last, from the
+// Plugin's status; nil when there is neither.
+func lastRan(p *v1alpha1.Plugin) *v1alpha1.PluginSpec {
+	return cmp.Or(p.Status.Deployed, p.Status.LastDeployed)
+}
+
+// previousVersion is the version to go back to (lastRan); nil when there is
+// none or the record is unreadable.
 func previousVersion(p *v1alpha1.Plugin) *plugins.Plugin {
-	if p.Status.Deployed == nil {
+	last := lastRan(p)
+	if last == nil {
 		return nil
 	}
-	previous, err := pluginFromSpec(p.Name, p.Status.Deployed)
+	previous, err := pluginFromSpec(p.Name, last)
 	if err != nil {
 		return nil
 	}

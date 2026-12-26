@@ -32,12 +32,13 @@ func (f *activationFixture) behind(image string, do func()) {
 }
 
 // asks has the owner ask for the image while running, if any, runs: the operator keeps that until
-// the grant is there. The resource's generation stays, as it does when a grant changes.
+// the grant is there. While an outage lets nothing run, the operator says only what ran last. The resource's generation stays, as it does when a grant changes.
 func (f *activationFixture) asks(image, running string) {
 	u := &unstructured.Unstructured{Object: map[string]any{
 		"metadata": map[string]any{"name": "agent-1", "uid": "uid-one", "generation": int64(2)},
 		"spec":     map[string]any{"image": image},
 	}}
+	u.Object["status"] = map[string]any{"lastDeployed": map[string]any{"image": "made-up/agent:0"}}
 	if running != "" {
 		u.Object["status"] = map[string]any{"deployed": map[string]any{"image": running}}
 	}

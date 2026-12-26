@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3deb0c62bceb
+  - type: implements
+    from: SYM-m1-cmd-core-agentwakes-trading-jobs
+    to: REQ-core-wakes-served
+    created_at: 2026-12-26T19:30:47.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-767355da86d3
+  - type: covered_by
+    from: SYM-m1-cmd-core-agentwakes-trading-jobs
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:30:47.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-395f94f113b3

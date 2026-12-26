@@ -86,7 +86,7 @@ func (c *tradingConfig) open(ctx context.Context, dsn string) error {
 
 // buildTrading returns the parts of the agents' trading, nil while it is off, and the
 // attention checks of agent trading. It comes after the owner's side of cfg.Auth is made.
-func buildTrading(pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger, changes *outbox, acc *access, now func() time.Time, log *slog.Logger) (*trading, []attentionapp.Check, error) {
+func buildTrading(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger, changes *outbox, acc *access, now func() time.Time, log *slog.Logger) (*trading, []attentionapp.Check, error) {
 	params := tradingParams()
 	if cfg.Trading.Mode != tradingSimulated {
 		return nil, tradingChecks(pool, books, &trading{}, params, now), nil
@@ -96,7 +96,7 @@ func buildTrading(pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger,
 	}
 	t, err := newTrading(&tradingDeps{
 		approvals: cfg.Trading.Approvals,
-		pool:      pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log,
+		pool:      pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log, stopping: ctx.Done(),
 	})
 	if err != nil {
 		return nil, nil, err
@@ -157,6 +157,8 @@ type tradingDeps struct {
 	loc       *time.Location
 	now       func() time.Time
 	log       *slog.Logger
+	// stopping is closed once the core begins to stop; nil never is.
+	stopping <-chan struct{}
 }
 
 // trading are the parts of the agents' trading, made together over one set of stores. The
@@ -178,6 +180,8 @@ type trading struct {
 	driver *intentDriver
 	// activation makes the approved fiefs active.
 	activation *fiefActivation
+	// wakes wake the fiefs' agents.
+	wakes *agentWakes
 }
 
 // tradingSources are what the budget ledger asks before it takes or sends anything
@@ -211,11 +215,17 @@ func newTrading(d *tradingDeps) (*trading, error) {
 		ledger: d.books, fills: intents, spent: store, sleeves: portfoliopg.New(db), connections: connections, today: valuationpg.TodayIn(d.loc, d.now),
 	}
 	theses := thesispg.New(db)
-	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store, theses: theses}, d.changes.insert)
+	told := &wakeEvents{fiefs: store, intents: intents, log: d.log}
+	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store, theses: theses, next: told}, d.changes.insert)
 	worth := fiefsapp.NewWorth(store, market.closes, d.loc)
 	signed := d.approvals.fiefs
 	gate := newAgentGate(modelsapp.NewSettings(modelspg.New(db), nil), d.access.authorizer, d.access.fiefs.agents)
 	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).WithAgentSwitch(gate)
+	wakes, err := newAgentWakes(d, f, market, gate)
+	if err != nil {
+		return nil, err
+	}
+	told.wakes = wakes
 	l := executionapp.New(store, intents, &tradingSources{
 		FiefRules: executionapp.NewFiefRules(store), MarketData: market.data, fiefFees: &fiefFees{fiefs: store, connections: connections},
 		Freshness:    executionapp.NewFreshness(accounts, intents, d.params, d.now),
@@ -230,6 +240,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	d.approvals.acts(f, theses, l, market.venue, gateway)
 	return &trading{
 		worth:      worth,
+		wakes:      wakes,
 		limits:     &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
 		driver:     &intentDriver{rounds: router, asking: d.approvals.orders.asking, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
 		activation: &fiefActivation{fiefs: f, leased: store, live: d.access.fiefs.now(), mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},

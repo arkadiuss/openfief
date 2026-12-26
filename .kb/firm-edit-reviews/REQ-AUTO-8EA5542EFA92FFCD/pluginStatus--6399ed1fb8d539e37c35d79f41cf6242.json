@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-8EA5542EFA92FFCD",
+  "sourceFile": "internal/plugins/operator/status.go",
+  "symbol": "pluginStatus",
+  "verdict": "keeps",
+  "note": "Keeps: it records the version that ran as one to go back to only while an outage stops it; nothing waiting for approval is recorded as running. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:9e31a7461ef8cfe6a1227e8925f0280f61ab28edc7a46ea0ba006dd97ed11d6f",
+  "codeHash": "sha256:0e5931246fef5cc0d34fcfa73b1d4b835f35595723209faa64d2d7449713c915",
+  "startLine": 92,
+  "endLine": 125,
+  "recordedAt": "2026-12-26T19:12:07.205Z"
+}

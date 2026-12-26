@@ -70,15 +70,7 @@ func testNameTaken(t *testing.T, tc *testCluster, r *operator.PluginReconciler) 
 	ctx, name := t.Context(), "taken"
 	om := metav1.ObjectMeta{Name: "plugin-" + name, Namespace: "openfief"}
 	sa := &corev1.ServiceAccount{ObjectMeta: om, ImagePullSecrets: []corev1.LocalObjectReference{{Name: "by-hand"}}}
-	labels := map[string]string{"app": "elsewhere", "app.kubernetes.io/managed-by": "openfief-operator"}
-	d := &appsv1.Deployment{ObjectMeta: om, Spec: appsv1.DeploymentSpec{
-		Selector: &metav1.LabelSelector{MatchLabels: labels},
-		Template: corev1.PodTemplateSpec{
-			ObjectMeta: metav1.ObjectMeta{Labels: labels},
-			Spec:       corev1.PodSpec{Containers: []corev1.Container{{Name: "main", Image: "registry.example/elsewhere:1"}}},
-		},
-	}}
-	d.Labels = labels
+	d := foreignDeployment(name)
 	create(ctx, t, tc.client, sa)
 	create(ctx, t, tc.client, d)
 	before := tc.identityOf(ctx, t, name)
@@ -98,6 +90,21 @@ func testNameTaken(t *testing.T, tc *testCluster, r *operator.PluginReconciler) 
 	tc.reconcile(ctx, t, r, name)
 	if s := tc.state(ctx, t, name); s.DeployedImage != imageA {
 		t.Errorf("once nothing is in the way %q runs, want %s", s.DeployedImage, imageA)
+	}
+}
+
+// foreignDeployment is a Deployment of the plugin's name that the operator didn't make.
+func foreignDeployment(name string) *appsv1.Deployment {
+	labels := map[string]string{"app": "elsewhere", "app.kubernetes.io/managed-by": "openfief-operator"}
+	return &appsv1.Deployment{
+		ObjectMeta: metav1.ObjectMeta{Name: "plugin-" + name, Namespace: "openfief", Labels: labels},
+		Spec: appsv1.DeploymentSpec{
+			Selector: &metav1.LabelSelector{MatchLabels: labels},
+			Template: corev1.PodTemplateSpec{
+				ObjectMeta: metav1.ObjectMeta{Labels: labels},
+				Spec:       corev1.PodSpec{Containers: []corev1.Container{{Name: "main", Image: "registry.example/elsewhere:1"}}},
+			},
+		},
 	}
 }
 

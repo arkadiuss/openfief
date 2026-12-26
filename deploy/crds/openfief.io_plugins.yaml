@@ -699,6 +699,236 @@ spec:
                     type: array
                     x-kubernetes-list-type: set
                 type: object
+              lastDeployed:
+                description: |-
+                  LastDeployed is the version that ran last, while nothing runs for a
+                  reason that may pass on its own, so that an upgrade that waits for its
+                  approval doesn't keep it from running again. It says nothing about what
+                  runs now. Absent otherwise.
+                properties:
+                  caBundleSha256:
+                    description: |-
+                      CABundleSHA256 is the hex SHA-256 of the CA bundle Secret's ca.crt,
+                      which `openfief plugin ca-bundle set` computes and stamps. The
+                      operator never reads the Secret: it copies this to the pod template,
+                      so a new stamp restarts the plugin. The owner keeps it in step with
+                      the Secret; a mismatch shows only as the plugin's TLS failures.
+                    pattern: ^[0-9a-f]{64}$
+                    type: string
+                  clusterService:
+                    description: |-
+                      ClusterService is the in-cluster service the owner picked at install
+                      for a manifest that asks for one (D-74). The plugin reaches it
+                      directly at its ClusterIP, not through the egress proxy.
+                    properties:
+                      namespace:
+                        description: Namespace is the Service's namespace; never openfief.
+                        maxLength: 63
+                        pattern: ^[a-z]([-a-z0-9]*[a-z0-9])?$
+                        type: string
+                      port:
+                        description: Port is the Service port the plugin dials.
+                        format: int32
+                        maximum: 65535
+                        minimum: 1
+                        type: integer
+                      service:
+                        description: Service is the Service's name.
+                        maxLength: 63
+                        pattern: ^[a-z]([-a-z0-9]*[a-z0-9])?$
+                        type: string
+                    required:
+                    - namespace
+                    - port
+                    - service
+                    type: object
+                  config:
+                    description: |-
+                      Config is the plugin's configuration, a JSON object checked against
+                      manifest.configSchema. It must not hold credentials: those belong in
+                      Secrets (D-29).
+                    type: object
+                    x-kubernetes-preserve-unknown-fields: true
+                  extraCa:
+                    description: |-
+                      ExtraCA says the owner expects an extra CA bundle for this instance,
+                      such as for an endpoint whose certificate a private CA signs. Only
+                      then does the operator mount the Secret <instance>--ca-bundle, which
+                      the manifest must ask for as role ca-bundle, and report in the
+                      CABundleMissing condition whether a bundle's checksum is stamped.
+                    type: boolean
+                  image:
+                    description: |-
+                      Image is the plugin's container image, pinned by digest:
+                      repository@sha256:<64 hex digits>. Tags are refused (D-17).
+                    maxLength: 320
+                    pattern: ^[^@]+@sha256:[0-9a-f]{64}$
+                    type: string
+                  manifest:
+                    description: Manifest is what the plugin requests.
+                    properties:
+                      bondTerms:
+                        description: |-
+                          BondTerms declares that a connector delivers treasury bond series
+                          terms. The PluginGrant approves it (D-179).
+                        type: boolean
+                      browserPath:
+                        description: |-
+                          BrowserPath is the path prefix a view plugin serves to browsers: the
+                          core, the only entry point for browsers, proxies it to the plugin
+                          (D-81). "/" means every path the core doesn't serve itself.
+                        maxLength: 256
+                        pattern: ^/[-a-z0-9_./]*$
+                        type: string
+                      capabilities:
+                        description: Capabilities are what the plugin acts as.
+                        items:
+                          enum:
+                          - connector
+                          - view
+                          - model-provider
+                          type: string
+                        minItems: 1
+                        type: array
+                        x-kubernetes-list-type: set
+                      clusterService:
+                        description: |-
+                          ClusterService, when set, asks for one in-cluster service that the
+                          owner picks at install (D-74).
+                        properties:
+                          description:
+                            description: |-
+                              Description says what the service is for, such as "the owner's
+                              Ghostfolio"; the CLI shows it when it asks for the service.
+                            maxLength: 200
+                            type: string
+                        type: object
+                      configSchema:
+                        description: ConfigSchema is the JSON Schema that spec.config
+                          must satisfy.
+                        type: object
+                        x-kubernetes-preserve-unknown-fields: true
+                      crossCheckPrices:
+                        description: |-
+                          CrossCheckPrices declares that a connector sends cross-check prices,
+                          which the core stores only from a connector that declares it (D-112).
+                        type: boolean
+                      dataTiers:
+                        description: DataTiers lists the classes of data the plugin
+                          asks to see.
+                        items:
+                          maxLength: 32
+                          type: string
+                        maxItems: 32
+                        type: array
+                        x-kubernetes-list-type: set
+                      egress:
+                        description: |-
+                          Egress lists the hosts the plugin reaches through the egress proxy, as
+                          "host" (port 443) or "host:port". Never IP addresses or wildcards.
+                        items:
+                          maxLength: 259
+                          type: string
+                        maxItems: 64
+                        type: array
+                        x-kubernetes-list-type: set
+                      egressFromConfig:
+                        description: |-
+                          EgressFromConfig names top-level config fields whose https URL's host
+                          the plugin reaches through the egress proxy, instead of a fixed host
+                          (D-75).
+                        items:
+                          maxLength: 64
+                          type: string
+                        maxItems: 8
+                        type: array
+                        x-kubernetes-list-type: set
+                      fiefInstruments:
+                        description: |-
+                          FiefInstruments declares that a market-data connector is also told the
+                          instruments the owner's fiefs may trade (D-93). The PluginGrant
+                          approves it on its own (D-123).
+                        type: boolean
+                      indexLevels:
+                        description: |-
+                          IndexLevels declares that a connector delivers market index levels.
+                          The PluginGrant approves it (D-179).
+                        type: boolean
+                      indexReadings:
+                        description: |-
+                          IndexReadings declares that a connector delivers the index readings
+                          bond terms depend on, such as CPI and the NBP reference rate. The
+                          PluginGrant approves it (D-186).
+                        type: boolean
+                      institutions:
+                        description: |-
+                          Institutions are the institutions a connector books for, such as
+                          ibkr: the core refuses a delivery that names any other (D-182).
+                        items:
+                          maxLength: 63
+                          pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                          type: string
+                        maxItems: 16
+                        type: array
+                        x-kubernetes-list-type: set
+                      marketData:
+                        description: |-
+                          MarketData declares a market-data connector, which each sync tells
+                          the instruments the owner holds and the model portfolio's targets
+                          (D-93). The PluginGrant approves it (D-123).
+                        type: boolean
+                      secrets:
+                        description: |-
+                          Secrets lists, by role, the Kubernetes Secrets the plugin needs
+                          mounted read-only. Each instance mounts the Secret named
+                          <instance>--<role> in the openfief namespace, so two instances never
+                          share one (D-89). The owner creates them (D-29).
+                        items:
+                          description: |-
+                            SecretMount asks for the instance's Secret of one role to be mounted
+                            read-only at MountPath.
+                          properties:
+                            mountPath:
+                              description: MountPath is an absolute path outside /var/run/secrets.
+                              maxLength: 1024
+                              minLength: 2
+                              type: string
+                            optional:
+                              description: |-
+                                Optional lets the plugin run while the Secret doesn't exist, such as
+                                the extra CA bundle a connector trusts only when the owner creates
+                                one.
+                              type: boolean
+                            role:
+                              description: |-
+                                Role names the Secret's purpose, such as flex-token; the instance's
+                                Secret is <instance>--<role>, so a role has no two hyphens in a row
+                                (D-89).
+                              maxLength: 63
+                              minLength: 1
+                              pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+                              type: string
+                          required:
+                          - mountPath
+                          - role
+                          type: object
+                        maxItems: 32
+                        type: array
+                        x-kubernetes-list-map-keys:
+                        - role
+                        x-kubernetes-list-type: map
+                      statementFiles:
+                        description: |-
+                          StatementFiles declares that a connector takes statement files the
+                          owner uploads (D-109).
+                        type: boolean
+                    required:
+                    - capabilities
+                    type: object
+                required:
+                - image
+                - manifest
+                type: object
               observedGeneration:
                 description: ObservedGeneration is the spec generation the status
                   describes.

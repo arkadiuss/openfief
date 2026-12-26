@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0162a6908074
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentwakes-test-theiragents
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:31:58.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb733db54895
+  - type: executable_for
+    from: SYM-m1-views-ui-refusals-test-testeveryrefusalhaswords
+    to: TEST-ui-every-refusal-has-words
+    created_at: 2026-12-26T19:41:50.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ae28362fff9

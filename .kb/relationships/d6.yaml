@@ -2183,3 +2183,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-647fe2720155
+  - type: implements
+    from: SYM-m1-plugins-operator-status-observation-maypass
+    to: REQ-operator-runs-again-after-outage
+    created_at: 2026-12-26T18:53:51.816Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4361c32bd6bf
+  - type: covered_by
+    from: SYM-m1-plugins-operator-status-observation-maypass
+    to: TEST-operator-runs-again
+    created_at: 2026-12-26T18:53:52.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1969e6694c0

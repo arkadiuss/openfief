@@ -1917,3 +1917,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0bbeed48d154
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentwakes-test-wakeentries
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:33:37.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a91f87b4ee77

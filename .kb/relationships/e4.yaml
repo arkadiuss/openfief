@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b9bcef008c2
+  - type: implements
+    from: SYM-m1-cmd-core-serve-startondatabase
+    to: REQ-core-serves-read-api
+    created_at: 2026-12-26T19:42:49.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f8d1ea758fa
+  - type: covered_by
+    from: SYM-m1-cmd-core-serve-startondatabase
+    to: TEST-core-approvals
+    created_at: 2026-12-26T19:42:49.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6466bf801f3

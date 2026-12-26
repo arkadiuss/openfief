@@ -1224,3 +1224,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9a750fe27df
+  - type: implements
+    from: SYM-m1-cmd-core-agentwakes-startsnobody-run
+    to: REQ-core-wakes-served
+    created_at: 2026-12-26T19:29:37.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71003a3e34cb
+  - type: covered_by
+    from: SYM-m1-cmd-core-agentwakes-startsnobody-run
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:29:37.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9c73ba67558

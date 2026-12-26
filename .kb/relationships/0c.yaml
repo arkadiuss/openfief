@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87904c87e9cb
+  - type: implements
+    from: SYM-m1-cmd-core-serve-sqlstate
+    to: REQ-core-serves-read-api
+    created_at: 2026-12-26T19:44:01.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65d262d929eb
+  - type: covered_by
+    from: SYM-m1-cmd-core-serve-sqlstate
+    to: TEST-core-approvals
+    created_at: 2026-12-26T19:44:02.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bc82e307ccb

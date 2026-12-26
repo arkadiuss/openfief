@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-8EA5542EFA92FFCD",
+  "sourceFile": "internal/plugins/operator/reconciler.go",
+  "symbol": "PluginReconciler.plan",
+  "verdict": "keeps",
+  "note": "Keeps: an upgrade that requests more still isn't run before its approval; the version before it runs, once its image verifies, under the current grant, now also after an outage. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:9e31a7461ef8cfe6a1227e8925f0280f61ab28edc7a46ea0ba006dd97ed11d6f",
+  "codeHash": "sha256:3509035b0dc6b5b8186ba39023d29334c63fa11d2a7beb888886aa7a5c264ae3",
+  "startLine": 232,
+  "endLine": 251,
+  "recordedAt": "2026-12-26T19:12:07.205Z"
+}

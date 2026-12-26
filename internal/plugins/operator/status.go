@@ -67,6 +67,9 @@ type observation struct {
 	// its extra CA bundle.
 	instance string
 	caBundle plugins.CABundleState
+	// lastRan is the version that ran before this reconcile, nil when none
+	// did (lastRan).
+	lastRan *v1alpha1.PluginSpec
 	// runSpec is the version that runs, nil when nothing does.
 	runSpec         *v1alpha1.PluginSpec
 	deploymentReady bool
@@ -74,6 +77,15 @@ type observation struct {
 
 // running reports whether a plugin version runs after this reconcile.
 func (o *observation) running() bool { return o.runSpec != nil }
+
+// mayPass reports whether what keeps a version from running may end without
+// a change of the Plugin or its grant: the cluster couldn't be read, an
+// object that isn't the operator's is in the way, or the signature of the
+// version that ran couldn't be checked.
+func (o *observation) mayPass() bool {
+	return o.clusterErr != nil || o.takenErr != nil ||
+		(o.previousSignature != nil && o.previousSignature.Status == metav1.ConditionUnknown)
+}
 
 // pluginStatus is the status the operator writes after a reconcile. It keeps
 // the transition times of conditions that did not change.
@@ -86,6 +98,8 @@ func pluginStatus(o *observation, old []metav1.Condition) v1alpha1.PluginStatus 
 	if o.running() {
 		st.Deployed = o.runSpec.DeepCopy()
 		st.Effective = effectiveToAPI(o.rollout.Run)
+	} else if o.mayPass() {
+		st.LastDeployed = o.lastRan.DeepCopy()
 	}
 	set := func(t string, s metav1.ConditionStatus, reason, msg string) {
 		meta.SetStatusCondition(&st.Conditions, metav1.Condition{

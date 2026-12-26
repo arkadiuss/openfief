@@ -1,10 +1,13 @@
 package main
 
 import (
+	"context"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 
+	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/orchestration"
@@ -52,6 +55,29 @@ func TestOwnerIsToldOfAnAgentThatIsNeverWoken(t *testing.T) {
 	}
 }
 
+// unknownAgents are wakes that can't tell whether a fief's agent is still installed.
+type unknownAgents struct{ noWakes }
+
+func (unknownAgents) Unwoken(context.Context) ([]orchestrationapp.Unwoken, error) {
+	return nil, fmt.Errorf("a fief's agent: %w", fiefsapp.ErrAgentUnknown)
+}
+
+// TestARestartSaysNothingOfUnwokenAgents starts a core that hasn't read the installed plugins:
+// it can't say which agents weren't woken, so their items stay. Later that is a failure.
+func TestARestartSaysNothingOfUnwokenAgents(t *testing.T) {
+	t.Parallel()
+	started := time.Date(2026, time.March, 2, 11, 0, 0, 0, time.UTC)
+	now := started
+	core := &fiefAttention{wakes: unknownAgents{}, now: func() time.Time { return now }, started: started}
+	if _, err := core.UnwokenAgents(t.Context()); !errors.Is(err, attentionapp.ErrUndecided) {
+		t.Errorf("as it starts: %v, want ErrUndecided", err)
+	}
+	now = started.Add(pluginsWithin)
+	if _, err := core.UnwokenAgents(t.Context()); err == nil || errors.Is(err, attentionapp.ErrUndecided) {
+		t.Errorf("minutes later: %v, want a failure", err)
+	}
+}
+
 // wokenAgain are the wakes there are once what is broken is mended.
 func wokenAgain(name string) []string {
 	if name == "no agent starts" {
@@ -61,8 +87,9 @@ func wokenAgain(name string) []string {
 }
 
 // TestOwnerIsToldOnceOfAnAgentThatCannotStart has no agent start for an event, in any of its
-// three tries, and then for the planned wake either: one item says so from the third on, hours
-// before a planned wake would be late, and it closes once an agent has woken.
+// three tries, and then for the planned wakes of two days either: one item says so from the third
+// on, hours before a planned wake would be late. It stays the same, so nobody is told again with
+// each wake, and it closes once an agent has woken.
 func TestOwnerIsToldOnceOfAnAgentThatCannotStart(t *testing.T) {
 	t.Parallel()
 	const item = "agent-not-woken fief-1"
@@ -82,18 +109,20 @@ func TestOwnerIsToldOnceOfAnAgentThatCannotStart(t *testing.T) {
 	fails("2026-03-02 11:10")
 	told.wantOpen(t)
 	fails("2026-03-02 11:25")
-	says(t, told.wantOpen(t, item), item, "hasn't been reached since 2026-03-02 11:05 UTC")
-	for _, at := range []string{"2026-03-02 17:00", "2026-03-02 17:05", "2026-03-02 17:20"} {
+	says(t, told.wantOpen(t, item), item, "every try since 2026-03-02 11:05 UTC failed")
+	for _, at := range []string{"2026-03-02 17:00", "2026-03-02 17:05", "2026-03-02 17:20", "2026-03-03 17:00", "2026-03-03 17:05", "2026-03-03 17:20"} {
 		fails(at)
-		says(t, told.wantOpen(t, item), item, "should have woken at 2026-03-02 17:00 UTC")
+		told.wantOpen(t, item)
 	}
-	f.setTime(t, "2026-03-02 19:42")
-	told.wantOpen(t, item)
+	f.setTime(t, "2026-03-03 19:42")
+	if n := len(told.wantOpen(t, item)[item].Changes); n != 1 {
+		t.Errorf("the owner was told %d times, want once", n)
+	}
 	f.runner.FailStart(nil)
-	f.tick(t, "2026-03-03 17:00")
+	f.tick(t, "2026-03-04 17:00")
 	told.wantOpen(t)
 	event, planned := "event failed not_started fill-1", "schedule failed not_started fill-1"
-	f.want(t, event, event, event, planned, planned, planned, "schedule done fill-1")
+	f.want(t, event, event, event, planned, planned, planned, planned, planned, planned, "schedule done fill-1")
 }
 
 // TestNobodyIsToldOfATryThatWasGivenUp has no agent start for the planned wake, and a kill

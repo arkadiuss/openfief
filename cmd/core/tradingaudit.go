@@ -62,19 +62,27 @@ func (t *tradingAudit) Enqueue(ctx context.Context, events []fiefsapp.Event) err
 
 // entryOf returns the entry of the event, nil for one that is no change of its own.
 func (t *tradingAudit) entryOf(ctx context.Context, e *fiefsapp.Event) (*identity.AuditEntry, error) {
-	var names fiefsapp.Names
-	if e.Fief != "" {
-		var err error
-		// An unknown fief is named by its ID alone.
-		if names, err = t.fiefs.Names(ctx, e.Fief); err != nil && !errors.Is(err, fiefsapp.ErrUnknownFief) {
-			return nil, fmt.Errorf("reading whose the fief is: %w", err)
-		}
-		e.Thesis = cmp.Or(e.Thesis, names.Thesis)
-		if e.ThesisVersion, err = t.followed(ctx, e.Thesis); err != nil {
-			return nil, err
-		}
+	names, err := t.named(ctx, e)
+	if err != nil {
+		return nil, err
 	}
 	return tradingEntry(e, &names)
+}
+
+// named names in the event its fief's thesis and the version it follows, and returns whose the
+// fief is.
+func (t *tradingAudit) named(ctx context.Context, e *fiefsapp.Event) (fiefsapp.Names, error) {
+	if e.Fief == "" {
+		return fiefsapp.Names{}, nil
+	}
+	// An unknown fief is named by its ID alone.
+	names, err := t.fiefs.Names(ctx, e.Fief)
+	if err != nil && !errors.Is(err, fiefsapp.ErrUnknownFief) {
+		return fiefsapp.Names{}, fmt.Errorf("reading whose the fief is: %w", err)
+	}
+	e.Thesis = cmp.Or(e.Thesis, names.Thesis)
+	e.ThesisVersion, err = t.followed(ctx, e.Thesis)
+	return names, err
 }
 
 // followed returns the number of the latest version of the thesis id, or 0 when there is no

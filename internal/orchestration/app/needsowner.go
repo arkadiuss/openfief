@@ -18,11 +18,14 @@ const StopOverdue = 5 * time.Minute
 
 // Unwoken is an active fief whose agent should have been reached long ago: by the wake planned
 // for then, or, when Planned is zero, by any at all since Since, as no wake could be planned
-// since then or none reached it. Unreadable says that what is stored of the fief makes no sense, so
+// since then. Unreached says that wakes were tried and each since Since failed before anything was
+// heard of the agent: that stays the same from one planned wake to the next, so the owner is told
+// once. Unreadable says that what is stored of the fief makes no sense, so
 // that nothing wakes its agent and nobody can say since when.
 type Unwoken struct {
 	Fief           fiefs.ID
 	Planned, Since time.Time
+	Unreached      bool
 	Unreadable     bool
 }
 
@@ -145,22 +148,20 @@ func (s *Wakes) Unwoken(ctx context.Context) ([]Unwoken, error) {
 			out = append(out, Unwoken{Fief: id, Unreadable: true})
 		case err != nil:
 			return nil, fmt.Errorf("looking for agents that weren't woken: %w", err)
-		case late || u.among(unreached, now):
+		case u.among(unreached) || late:
 			out = append(out, u)
 		}
 	}
 	return out, nil
 }
 
-// among says whether the fief is among those unreached, and since when if no planned wake says so.
-func (u *Unwoken) among(unreached []Unreached, now time.Time) bool {
+// among says whether the fief is among those unreached, and notes since when.
+func (u *Unwoken) among(unreached []Unreached) bool {
 	at := slices.IndexFunc(unreached, func(r Unreached) bool { return r.Fief == u.Fief })
 	if at < 0 {
 		return false
 	}
-	if u.Planned.IsZero() || u.Planned.After(now) {
-		u.Planned, u.Since = time.Time{}, unreached[at].Since
-	}
+	u.Planned, u.Since, u.Unreached = time.Time{}, unreached[at].Since, true
 	return true
 }
 
