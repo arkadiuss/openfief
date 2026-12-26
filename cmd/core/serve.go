@@ -210,7 +210,7 @@ func plain(w http.ResponseWriter, status int, body string) {
 // to the shutdown timeout, and cancels what is left.
 func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.Time) error {
 	cfg := &cmd.Serve
-	pool, closePools, err := openPools(ctx, cmd.DSN, &cfg.Auth)
+	pool, closePools, err := openServePools(ctx, cmd.DSN, cfg)
 	if err != nil {
 		return err
 	}
@@ -221,7 +221,10 @@ func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.
 	if err != nil {
 		return err
 	}
-	c, startErr := start(ctx, pool, cfg, now, log, clusterOrNil(log))
+	// A port that fails stops the core's loops as the end of ctx does.
+	running, stop := context.WithCancel(ctx)
+	defer stop()
+	c, startErr := start(running, pool, cfg, now, log, clusterOrNil(log))
 	if startErr == nil {
 		s.ready(c)
 		log.Info("ready")
@@ -234,6 +237,7 @@ func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.
 		}
 	}
 	log.Info("shutting down")
+	stop()
 	stopErr := shutdown(ctx, s, c, cfg.ShutdownTimeout, servers...)
 	if errors.Is(startErr, context.Canceled) && ctx.Err() != nil {
 		startErr = nil // stopped while starting
@@ -348,6 +352,7 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 	if err := c.river.Start(context.WithoutCancel(ctx)); err != nil {
 		return nil, fmt.Errorf("starting the revaluation workers: %w", err)
 	}
+	c.startTrading(ctx, pool, log)
 	go c.audit.run(ctx)
 	go c.attention.run(ctx, attentionEvery, log)
 	// The cutover waits for the installed plugins to be read, so it runs in the background: until it has,
@@ -433,9 +438,13 @@ func shutdown(ctx context.Context, s *server, c *core, timeout time.Duration, se
 	if c == nil {
 		return errors.Join(errs...)
 	}
-	if c.connectors != nil {
-		select { // the scheduler stops with ctx and records its attempts
-		case <-c.connectors:
+	// Both stop with ctx: the scheduler records its attempts, and the trading what its calls came to.
+	for _, stopped := range []chan struct{}{c.connectors, c.tradingDone} {
+		if stopped == nil {
+			continue
+		}
+		select {
+		case <-stopped:
 		case <-sctx.Done():
 		}
 	}

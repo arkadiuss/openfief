@@ -7,16 +7,22 @@ import (
 	"log/slog"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	thesisapp "github.com/arkadiuss/openfief/internal/thesis/app"
+	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
+	viewskube "github.com/arkadiuss/openfief/internal/views/kube"
 )
 
 // fiefAccess tells the authorization model whose each fief is. The fiefs' store is the
@@ -25,15 +31,74 @@ import (
 // that is missing and one that is left over. Until SpiceDB holds a fief every question
 // about it is refused.
 //
-// Nothing runs it yet: serve has no fiefs. What starts them there starts this too, with
-// onUninstall called for each plugin that is removed, and gives it to the fiefs' use cases
+// The core runs it with trading off too (access.followFiefs), since a fief ends for its agent
+// however it ends, and it tells the fiefs' use cases which agents are installed
 // (Fiefs.WithAgentInstalls).
 type fiefAccess struct {
 	store fiefsapp.AccessStore
+	// theses tell which version of its thesis a fief follows, the latest one.
+	theses savedVersions
 	// agents are the installed plugins, nil outside a cluster, where no agent runs and
 	// none is linked to a fief.
 	agents installedPlugins
 	log    *slog.Logger
+}
+
+// savedVersions reads when each version of a thesis was saved: *thesispg.Store.
+type savedVersions interface {
+	SavedAt(ctx context.Context, thesis string) ([]time.Time, error)
+}
+
+// newFiefAccess returns it over the fiefs in pool and the installed plugins, nil outside a
+// cluster.
+func newFiefAccess(pool *pgxpool.Pool, installed *viewskube.Plugins, log *slog.Logger) fiefAccess {
+	f := fiefAccess{store: fiefspg.New(joined(pool)), theses: thesispg.New(joined(pool)), log: log}
+	if installed != nil {
+		f.agents = installed
+	}
+	return f
+}
+
+// followFiefs keeps SpiceDB in step with the fiefs until ctx ends, and takes the fiefs of an
+// uninstalled plugin from it at once. Call it before the watch of the plugins starts. With the
+// policy there is nothing to do.
+func (a *access) followFiefs(ctx context.Context, installed *viewskube.Plugins) error {
+	if a.syncer == nil {
+		return nil
+	}
+	if installed != nil {
+		if err := installed.OnRemoved(a.fiefs.onUninstall(ctx, a.authorization)); err != nil {
+			return fmt.Errorf("watching for uninstalled agents: %w", err)
+		}
+	}
+	go a.fiefs.run(ctx, a.authorization)
+	return nil
+}
+
+// telling returns the outbox next that also has SpiceDB, when it answers for the core, told of
+// each fief whose lifecycle a change moved.
+func (a *access) telling(next fiefsapp.Outbox, insert *river.Client[pgx.Tx]) fiefPlacing {
+	if a.syncer == nil {
+		insert = nil
+	}
+	return fiefPlacing{next: next, insert: insert}
+}
+
+// tellingEdits returns the Auditor next that also has SpiceDB, when it answers for the core, told
+// of the fiefs that follow a thesis the owner edits.
+func (a *access) tellingEdits(next thesisapp.Auditor, insert *river.Client[pgx.Tx]) thesisPlacing {
+	if a.syncer == nil {
+		insert = nil
+	}
+	return thesisPlacing{next: next, fiefs: a.fiefs.store, insert: insert}
+}
+
+// fiefJobs are the jobs that telling enqueues, none with the policy.
+func (a *access) fiefJobs() []valuationpg.Job {
+	if a.syncer == nil {
+		return nil
+	}
+	return []valuationpg.Job{fiefAccessJob(a.fiefs, a.authorization)}
 }
 
 var (
@@ -69,6 +134,9 @@ func (f fiefAccess) FiefsHolding(ctx context.Context, r identity.FiefRecord) ([]
 		of = []fiefsapp.Access{one}
 	case identity.FiefRecordThesis, identity.FiefRecordThesisVersion:
 		of, err = f.store.AccessByThesis(ctx, r.ID)
+	}
+	if err == nil {
+		err = f.follow(ctx, of)
 	}
 	if err != nil {
 		return nil, fmt.Errorf("reading whose the fief is: %w", err)
@@ -127,6 +195,24 @@ func (f fiefAccess) links(of []fiefsapp.Access, installed map[string]string) []i
 	return out
 }
 
+// follow has each fief say which versions of its thesis it follows and followed, as the theses
+// are saved now.
+func (f fiefAccess) follow(ctx context.Context, of []fiefsapp.Access) error {
+	saved := map[string][]time.Time{}
+	for i := range of {
+		id := of[i].Thesis
+		if _, read := saved[id]; !read {
+			at, err := f.theses.SavedAt(ctx, id)
+			if err != nil {
+				return fmt.Errorf("which version of its thesis a fief follows: %w", err)
+			}
+			saved[id] = at
+		}
+		of[i].Follow(saved[id])
+	}
+	return nil
+}
+
 // current returns the links of the fiefs the model can hold. The error, with which the
 // links are good all the same, is why the installed plugins couldn't be read when a leased
 // fief needs them. The model then leaves the agents of the leased fiefs as they are, so
@@ -162,12 +248,16 @@ func (f fiefAccess) current(ctx context.Context, of []fiefsapp.Access) ([]identi
 func (f fiefAccess) place(ctx context.Context, proj identityapp.FiefProjector, id fiefs.ID) error {
 	var unread error
 	err := proj.PlaceFief(ctx, string(id), func(ctx context.Context) (identity.FiefLinks, error) {
-		of, err := f.store.AccessOf(ctx, id)
+		one, err := f.store.AccessOf(ctx, id)
+		of := []fiefsapp.Access{one}
+		if err == nil {
+			err = f.follow(ctx, of)
+		}
 		if err != nil {
 			return identity.FiefLinks{}, fmt.Errorf("reading whose the fief is: %w", err)
 		}
 		var links []identity.FiefLinks
-		if links, unread = f.current(ctx, []fiefsapp.Access{of}); len(links) == 0 {
+		if links, unread = f.current(ctx, of); len(links) == 0 {
 			return identity.FiefLinks{}, identity.ErrInvalidFief
 		}
 		return links[0], nil
@@ -220,6 +310,9 @@ func (f fiefAccess) repair(ctx context.Context, az authorization) error {
 	var unread error
 	err = s.ReconcileFiefs(ctx, func(ctx context.Context) ([]identity.FiefLinks, error) {
 		of, readErr := f.store.AccessOfAll(ctx)
+		if readErr == nil {
+			readErr = f.follow(ctx, of)
+		}
 		if readErr != nil {
 			return nil, fmt.Errorf("reading the fiefs: %w", readErr)
 		}
@@ -259,7 +352,8 @@ func (placeFiefArgs) InsertOpts() river.InsertOpts {
 // that has committed and never for one that hasn't, and no change, a kill least of all,
 // waits for SpiceDB.
 type fiefPlacing struct {
-	next   fiefsapp.Outbox
+	next fiefsapp.Outbox
+	// insert is nil with the policy, which reads the fiefs themselves.
 	insert *river.Client[pgx.Tx]
 }
 
@@ -269,6 +363,9 @@ var _ fiefsapp.Outbox = fiefPlacing{}
 func (o fiefPlacing) Enqueue(ctx context.Context, events []fiefsapp.Event) error {
 	if err := o.next.Enqueue(ctx, events); err != nil {
 		return fmt.Errorf("passing the events on: %w", err)
+	}
+	if o.insert == nil {
+		return nil
 	}
 	tx, ok := txOf(ctx)
 	if !ok {
@@ -282,6 +379,45 @@ func (o fiefPlacing) Enqueue(ctx context.Context, events []fiefsapp.Event) error
 		}
 		seen[id] = true
 		if _, err := o.insert.InsertTx(ctx, tx.Tx, placeFiefArgs{Fief: string(id)}, nil); err != nil {
+			return fmt.Errorf("enqueuing the fief for the authorization model: %w", err)
+		}
+	}
+	return nil
+}
+
+// thesisPlacing is the draft theses' Auditor that also has each leased fief of an edited thesis
+// written to SpiceDB, by a job in the edit's transaction: from then on the fief follows the new
+// version, and its agent may read that one.
+type thesisPlacing struct {
+	next  thesisapp.Auditor
+	fiefs fiefsapp.AccessStore
+	// insert is nil with the policy, which reads the fiefs themselves.
+	insert *river.Client[pgx.Tx]
+}
+
+var _ thesisapp.Auditor = thesisPlacing{}
+
+// RecordChange passes the change on and enqueues the jobs.
+func (p thesisPlacing) RecordChange(ctx context.Context, c *thesisapp.Change) error {
+	if err := p.next.RecordChange(ctx, c); err != nil {
+		return fmt.Errorf("passing the change of a thesis on: %w", err)
+	}
+	if p.insert == nil || !c.Edited {
+		return nil
+	}
+	tx, ok := txOf(ctx)
+	if !ok {
+		return ErrNoChangeTx
+	}
+	of, err := p.fiefs.AccessByThesis(ctx, c.Thesis)
+	if err != nil {
+		return fmt.Errorf("reading the fiefs of a thesis: %w", err)
+	}
+	for i := range of {
+		if !of[i].Leased() {
+			continue
+		}
+		if _, err := p.insert.InsertTx(ctx, tx.Tx, placeFiefArgs{Fief: string(of[i].ID)}, nil); err != nil {
 			return fmt.Errorf("enqueuing the fief for the authorization model: %w", err)
 		}
 	}

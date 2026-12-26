@@ -36,7 +36,8 @@ type Drawdown struct {
 	// offers the owner a sell-all: nothing sells by itself. Every check says it until the
 	// owner acts, so an item lost in a crash is raised by the next one.
 	Reached bool
-	// Unknown is why the fief's value now isn't known, nil when it is. The limit isn't
+	// Unknown is why the fief's value now isn't known, not even by an old price
+	// (fiefs.Book.LatestValue), nil when it is. The limit isn't
 	// checked against it then, and the caller has to tell the owner, since the fief keeps
 	// trading.
 	Unknown *fiefs.ValueUnknownError

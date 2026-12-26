@@ -2,6 +2,7 @@ package app_test
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 	"testing"
@@ -87,60 +88,107 @@ func (s *tradesSwept) sweep(t *testing.T) map[string]attention.Reason {
 	return out
 }
 
+// restOfDay is the subject of the shared item of the day of the trades.
+const restOfDay = "a/day/2026-03-02"
+
+// noon is the middle of the day of the trades.
+func noon() time.Time { return time.Date(2026, 3, 2, 12, 0, 0, 0, time.UTC) }
+
+// newFullDay has as many open orders of one day as a day has items for.
+func newFullDay(t *testing.T) *tradesSwept {
+	t.Helper()
+	s := &tradesSwept{f: &fakeTrading{}, items: map[string]*attention.Item{}, at: noon()}
+	for n := range app.MaxItemsOfADay {
+		s.open(fmt.Sprintf("own-%d", n), "ETF1", noon().Add(time.Duration(n)*time.Minute))
+	}
+	if got := s.sweep(t); len(got) != app.MaxItemsOfADay {
+		t.Fatalf("%d items, want %d", len(got), app.MaxItemsOfADay)
+	}
+	return s
+}
+
+// open has an order stand open at the broker that wasn't sent from here.
+func (s *tradesSwept) open(name, symbol string, at time.Time) {
+	s.f.direct = append(s.f.direct, app.OutsideTrade{Account: "a", Order: name, Symbol: symbol, First: at})
+}
+
+// changed sweeps and fails the test unless that changed the items of want alone, for its reasons.
+func (s *tradesSwept) changed(t *testing.T, when string, want map[string]attention.Reason) {
+	t.Helper()
+	if got := s.sweep(t); !maps.Equal(got, want) {
+		t.Errorf("%s: %v changed, want %v", when, got, want)
+	}
+}
+
+// says fails the test unless the shared item has the text.
+func (s *tradesSwept) says(t *testing.T, when, want string) {
+	t.Helper()
+	if detail := s.items[restOfDay].Current().Detail; !strings.Contains(detail, want) {
+		t.Errorf("%s: %q, want %q in it", when, detail, want)
+	}
+}
+
 // TestADirectTradeKeepsItsItem has as many open orders as a day has items for and three more.
 // Those with an item keep it whatever comes before them, and one of the rest that fills opens
 // the shared item again. That one is told of in steps, and never because there are fewer.
 func TestADirectTradeKeepsItsItem(t *testing.T) {
 	t.Parallel()
-	const rest = "a/day/2026-03-02"
-	noon := time.Date(2026, 3, 2, 12, 0, 0, 0, time.UTC)
-	s := &tradesSwept{f: &fakeTrading{}, items: map[string]*attention.Item{}, at: noon}
-	open := func(name, symbol string, at time.Time) {
-		s.f.direct = append(s.f.direct, app.OutsideTrade{Account: "a", Order: name, Symbol: symbol, First: at})
-	}
-	changed := func(when string, want map[string]attention.Reason) {
-		t.Helper()
-		got := s.sweep(t)
-		if len(got) != len(want) {
-			t.Errorf("%s: %v changed, want %v", when, got, want)
-		}
-		for subject, reason := range want {
-			if got[subject] != reason {
-				t.Errorf("%s: %s was %q, want %q", when, subject, got[subject], reason)
-			}
-		}
-	}
-	says := func(when, want string) {
-		t.Helper()
-		if detail := s.items[rest].Current().Detail; !strings.Contains(detail, want) {
-			t.Errorf("%s: %q, want %q in it", when, detail, want)
-		}
-	}
-	for n := range app.MaxItemsOfADay {
-		open(fmt.Sprintf("own-%d", n), "ETF1", noon.Add(time.Duration(n)*time.Minute))
-	}
-	if got := s.sweep(t); len(got) != app.MaxItemsOfADay {
-		t.Fatalf("%d items, want %d", len(got), app.MaxItemsOfADay)
-	}
-	open("rest-1", "ETF2", noon.Add(-time.Hour)) // before all of the others
-	changed("one more", map[string]attention.Reason{rest: attention.ReasonRaised})
-	says("one more", "(fewer than 10 orders, no fills), among them for ETF2.")
-	open("rest-2", "ETF3", noon.Add(time.Hour))
-	open("rest-3", "ETF3", noon.Add(time.Hour))
-	changed("three more", nil)
-	s.items[rest].Changes = append(s.items[rest].Changes, attention.Change{Seq: 2, State: attention.StateResolved, Reason: attention.ReasonResolved, Detail: s.items[rest].Current().Detail, At: s.at})
-	changed("the owner resolved it", nil)
+	s := newFullDay(t)
+	s.open("rest-1", "ETF2", noon().Add(-time.Hour)) // before all of the others
+	s.changed(t, "one more", map[string]attention.Reason{restOfDay: attention.ReasonRaised})
+	s.says(t, "one more", "(fewer than 10 orders, no fills, 1 symbol), the last for ETF2.")
+	s.open("rest-2", "ETF3", noon().Add(time.Hour))
+	s.open("rest-3", "ETF3", noon().Add(time.Hour))
+	s.changed(t, "three more", map[string]attention.Reason{restOfDay: attention.ReasonChanged}) // of a new symbol
+	s.open("rest-4", "ETF3", noon().Add(time.Hour))
+	s.changed(t, "another of it", nil)
+	s.items[restOfDay].Changes = append(s.items[restOfDay].Changes, attention.Change{Seq: 2, State: attention.StateResolved, Reason: attention.ReasonResolved, Detail: s.items[restOfDay].Current().Detail, At: s.at})
+	s.changed(t, "the owner resolved it", nil)
 	last := func() *app.OutsideTrade { return &s.f.direct[len(s.f.direct)-1] }
 	i := slices.IndexFunc(s.f.direct, func(o app.OutsideTrade) bool { return o.Order == "rest-2" })
 	s.f.direct[i].Fills = 1
-	changed("one of the rest filled", map[string]attention.Reason{rest: attention.ReasonReopened})
-	says("one of the rest filled", "(fewer than 10 orders, fewer than 10 fills), among them for ETF2, ETF3.")
+	s.changed(t, "one of the rest filled", map[string]attention.Reason{restOfDay: attention.ReasonReopened})
+	s.says(t, "one of the rest filled", "(fewer than 10 orders, fewer than 10 fills, 2 symbols), the last for ETF3, ETF2.")
 	for n := range 9 {
-		open(fmt.Sprintf("flood-%d", n), "ETF4", noon.Add(2*time.Hour))
+		s.open(fmt.Sprintf("flood-%d", n), "ETF4", noon().Add(2*time.Hour))
 		last().Fills = 1
 	}
-	changed("twelve more", map[string]attention.Reason{rest: attention.ReasonChanged})
-	says("twelve more", "(10 or more orders, 10 or more fills), among them for ETF2, ETF3, ETF4.")
+	s.changed(t, "twelve more", map[string]attention.Reason{restOfDay: attention.ReasonChanged})
+	s.says(t, "twelve more", "(10 or more orders, 10 or more fills, 3 symbols), the last for ETF4, ETF3, ETF2.")
 	s.f.direct = slices.DeleteFunc(s.f.direct, func(o app.OutsideTrade) bool { return !strings.HasPrefix(o.Order, "own") })
-	changed("none of the rest", nil)
+	s.changed(t, "none of the rest", nil)
+}
+
+// TestANewSymbolIsAlwaysNamed has twenty more orders of a full day, each of a symbol of its own:
+// the shared item names each new one until there are ten, and then says so once.
+func TestANewSymbolIsAlwaysNamed(t *testing.T) {
+	t.Parallel()
+	s := newFullDay(t)
+	for n := range 20 {
+		symbol := fmt.Sprintf("NEW%d", n)
+		s.open(symbol, symbol, noon().Add(time.Hour+time.Duration(n)*time.Minute))
+		reason := attention.ReasonChanged
+		if n == 0 {
+			reason = attention.ReasonRaised
+		}
+		if n >= 10 { // the tenth was the last told of on its own
+			s.changed(t, symbol, nil)
+			continue
+		}
+		s.changed(t, symbol, map[string]attention.Reason{restOfDay: reason})
+		s.says(t, symbol, "the last for "+symbol)
+	}
+	s.says(t, "20 new symbols", ", 10 or more symbols), the last for NEW9, NEW8, NEW7.")
+}
+
+// TestTheSharedItemSaysHowManyMore has five symbols, of which the text names three.
+func TestTheSharedItemSaysHowManyMore(t *testing.T) {
+	t.Parallel()
+	s := newFullDay(t)
+	for n := range 5 {
+		symbol := fmt.Sprintf("NEW%d", n)
+		s.open(symbol, symbol, noon().Add(time.Hour+time.Duration(n)*time.Minute))
+	}
+	s.changed(t, "five more", map[string]attention.Reason{restOfDay: attention.ReasonRaised})
+	s.says(t, "five more", ", 5 symbols), the last for NEW4, NEW3, NEW2 and 2 more.")
 }

@@ -111,6 +111,8 @@ func TestDecide(t *testing.T) {
 		{"a kill long over", situation{Authority: ready(), Cap: 3, Waiting: kinds{kill}}, decision{Hold: true}},
 		{"switched off while the agent runs", situation{Authority: off, Cap: 3, Running: true, Waiting: kinds{fill}}, decision{Hold: true, PassLate: true, Stop: orchestration.BlockAgentsOff}},
 		{"without SpiceDB while the agent runs", situation{Authority: grants, Cap: 3, Running: true}, decision{PassLate: true, Stop: orchestration.BlockNoPermissions}},
+		{"active while switched off", situation{Authority: off, Cap: 3, Waiting: kinds{active}}, decision{PassLate: true}},
+		{"active and filled without SpiceDB", situation{Authority: grants, Cap: 3, Waiting: kinds{active, fill}}, decision{Hold: true, PassLate: true}},
 		{"switched off while no agent runs", situation{Authority: off, Cap: 3}, decision{PassLate: true}},
 		{"revoked while the agent runs", situation{Authority: revoked, Cap: 3, Running: true}, decision{PassDue: true, Stop: orchestration.BlockFiefOver}},
 		{"while the switch isn't known and the agent runs", situation{Authority: unknown, Cap: 3, Running: true}, decision{}},
@@ -255,6 +257,21 @@ func TestLimits(t *testing.T) {
 		spoil(&bad)
 		if err := bad.Check(); !errors.Is(err, orchestration.ErrInvalidLimits) {
 			t.Errorf("%s: %v, want ErrInvalidLimits", name, err)
+		}
+	}
+}
+
+// TestHolds checks which waiting events a block holds: that a fief became active waits for the
+// switch and for SpiceDB, and for nothing else.
+func TestHolds(t *testing.T) {
+	t.Parallel()
+	for block, want := range map[orchestration.Block][2]bool{
+		orchestration.BlockNone: {false, false}, orchestration.BlockUnknown: {false, false},
+		orchestration.BlockAgentsOff: {false, true}, orchestration.BlockNoPermissions: {false, true},
+		orchestration.BlockKill: {true, true}, orchestration.BlockFiefNotActive: {true, true}, orchestration.BlockFiefOver: {true, true},
+	} {
+		if got := [2]bool{block.Holds(orchestration.EventActivated), block.Holds(orchestration.EventFill)}; got != want {
+			t.Errorf("block %q holds an activation and a fill: %v, want %v", block, got, want)
 		}
 	}
 }

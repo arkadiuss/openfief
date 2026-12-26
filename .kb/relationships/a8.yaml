@@ -1728,3 +1728,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b1af2d10be5
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-cancel
+    to: REQ-core-simulated-connection
+    created_at: 2026-12-26T01:11:11.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bf1c2ac003a
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-cancel
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:11:11.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81d5e6297dfa

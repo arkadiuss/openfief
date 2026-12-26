@@ -20,8 +20,10 @@ import (
 )
 
 // closesWithin is how many days before the first moment asked for a close may be from.
-// It is well over the five trading days after which none counts (D-278), whatever
-// holidays are among them.
+// It is well over the five trading days after which none values a day (D-278), whatever
+// holidays are among them. The check of the drawdown limit takes older ones too, and misses
+// none by it: the day of a holding's last close is itself among the moments until a later
+// close is in, unless the fief bought the holding since.
 const closesWithin = 31
 
 // priceChecks tells how the stored prices compare with other sources':
@@ -33,8 +35,7 @@ type priceChecks interface {
 var _ priceChecks = (*valuationapp.CrossChecks)(nil)
 
 // storedCloses tell the closes that fiefs are valued by, from what the instruments' own
-// sources delivered (D-94), with no network call. Like connectorPrices, nothing in serve
-// makes one yet (docs/concepts/fiefs.md, "Not built yet").
+// sources delivered (D-94), with no network call.
 type storedCloses struct {
 	prices    pricesBetween
 	checks    priceChecks
@@ -55,9 +56,9 @@ func newStoredCloses(pool *pgxpool.Pool, calendars executionapp.Calendars) (*sto
 }
 
 // ClosesAt returns the latest close of each instrument, under exactly its ISIN and symbol,
-// at each of the moments. An instrument whose market has no calendar has no close to value
-// by, nor does one whose close differs from another source's by more than its threshold,
-// until the owner acknowledges that (D-112).
+// at each of the moments. That of an instrument whose market has no calendar is of unknown
+// age (fiefs.UnknownNoCalendar). There is none to value by for one whose close differs from
+// another source's by more than its threshold, until the owner acknowledges that (D-112).
 func (s *storedCloses) ClosesAt(ctx context.Context, ins []ledger.Instrument, moments []time.Time) ([]map[ledger.Instrument]fiefs.Close, error) {
 	out := make([]map[ledger.Instrument]fiefs.Close, len(moments))
 	for i := range out {
@@ -169,7 +170,7 @@ func (h *closeHistory) closeAt(at time.Time) (fiefs.Close, error) {
 		return fiefs.Close{Unknown: fiefs.UnknownNoPrice}, nil
 	}
 	if h.noCalendar || h.calendar.Until.Before(at) {
-		return fiefs.Close{Unknown: fiefs.UnknownNoCalendar}, nil
+		return h.ofUnknownAge(at)
 	}
 	closed, newest := h.closedBy(at)
 	var p *valuation.Price
@@ -193,6 +194,25 @@ func (h *closeHistory) closeAt(at time.Time) (fiefs.Close, error) {
 		Awaited: latest.Before(newest), Provisional: !p.Date.Before(latest), Overdue: h.overdue,
 	}
 	if h.disputed[p.Date] {
+		out.Unknown = fiefs.UnknownPriceDisputed
+	}
+	return out, nil
+}
+
+// ofUnknownAge returns the latest close of a day until at, for a market nothing knows the
+// sessions of. A stored close is of a session that is over.
+func (h *closeHistory) ofUnknownAge(at time.Time) (fiefs.Close, error) {
+	today, err := utcDay(at)
+	if err != nil {
+		return fiefs.Close{}, err
+	}
+	out := fiefs.Close{Unknown: fiefs.UnknownNoCalendar}
+	for i := range h.prices {
+		if p := &h.prices[i]; !p.Date.After(today) {
+			out.Price, out.Day = p.Close, p.Date
+		}
+	}
+	if h.disputed[out.Day] {
 		out.Unknown = fiefs.UnknownPriceDisputed
 	}
 	return out, nil

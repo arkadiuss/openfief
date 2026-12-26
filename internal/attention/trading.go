@@ -40,6 +40,15 @@ const (
 	// D-286). It clears with the next comparison that is completed. Subject: the
 	// account.
 	KindComparisonLate = "broker-comparison-late"
+	// KindOrdersUnwatched is orders that may still be open at the broker of an account the
+	// core has no trading connection to, because trading is switched off or the connection
+	// is gone: nobody books their fills or cancels them. It clears once the core has the
+	// connection again or the orders are over. Subject: the account.
+	KindOrdersUnwatched = "orders-unwatched"
+	// KindIntentsStuck is an agent's intents that nothing can route or end, since their fief's
+	// rules can't be read. It clears once they are read again or no intent waits. Subject:
+	// the account and the fief.
+	KindIntentsStuck = "intents-stuck"
 	// KindBrokerDifference is a difference between the broker's figures and the
 	// ledger that lasted long enough to count (D-247, D-281), in an account that is
 	// compared. It clears once a comparison doesn't find it. Subject: the account and what differs.
@@ -63,26 +72,45 @@ const (
 	// it was reached, whatever kept it, its own records included when they can't be read. It clears once one is, or agents are switched
 	// off. Subject: the fief.
 	KindAgentNotWoken = "agent-not-woken"
+	// KindFiefAgentLost is an approved or active fief whose agent's plugin was uninstalled or
+	// installed again, so that no agent holds it any more. It clears once the owner approved
+	// the fief for the agent there is, or the fief is neither. Subject: the account and the
+	// fief.
+	KindFiefAgentLost = "fief-agent-lost"
+	// KindFiefNotStarted is a fief that the owner approved and that isn't active some minutes
+	// later, or was closed because it never was (D-239). It clears once the fief is active or
+	// proposed again; that it was closed stays so, and the owner resolves it. Subject: the
+	// account and the fief.
+	KindFiefNotStarted = "fief-not-started"
 	// KindFiefUnvalued is a fief whose value around a flow of cash isn't known, so its
 	// peak isn't and its drawdown limit can't be measured (D-272). It clears once the
 	// flow has its value. Subject: the account and the fief.
 	KindFiefUnvalued = "fief-value-unknown"
+	// KindFiefUnwatched is a fief that trades while its drawdown limit can't be checked, as
+	// its value now isn't known or its check fails (D-246). It clears once the limit is
+	// checked again. Subject: the account and the fief.
+	KindFiefUnwatched = "fief-limit-unchecked"
+	// KindFiefUnjudged is a past day, with those that follow it, on which a fief had no value,
+	// so that a fall then was never judged. It clears once the days have their values.
+	// Subject: the account, the fief and the first of the days.
+	KindFiefUnjudged = "fief-days-unjudged"
 )
 
 // TradingKinds returns every kind of what agent trading needs the owner for.
 func TradingKinds() []Kind {
 	return []Kind{
 		KindDirectTrade, KindOutsideFiefFill, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
-		KindBrokerReportUnbooked, KindComparisonLate, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
+		KindBrokerReportUnbooked, KindComparisonLate, KindOrdersUnwatched, KindIntentsStuck, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
 		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
-		KindAgentNotWoken, KindFiefUnvalued, KindOrderNotAsked,
+		KindAgentNotWoken, KindFiefAgentLost, KindFiefNotStarted, KindFiefUnvalued, KindFiefUnwatched, KindFiefUnjudged, KindOrderNotAsked,
 	}
 }
 
 // tradingEvent says whether k is a kind of something that happened and stays so: no
 // check clears its item, so the owner resolves it.
 func tradingEvent(k Kind) bool {
-	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft
+	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft ||
+		k == KindFiefNotStarted
 }
 
 // tradingAccount returns the account an item of a trading kind is tied to, empty for

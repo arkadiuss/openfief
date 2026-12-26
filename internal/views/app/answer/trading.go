@@ -11,6 +11,8 @@ const (
 	KindFillKept             = "fill-kept"
 	KindBrokerReportUnbooked = "broker-report-unbooked"
 	KindComparisonLate       = "broker-comparison-late"
+	KindOrdersUnwatched      = "orders-unwatched"
+	KindIntentsStuck         = "intents-stuck"
 	KindBrokerDifference     = "broker-difference"
 	KindBrokerDifferenceLeft = "broker-difference-left"
 	KindKillStands           = "kill-stands"
@@ -19,7 +21,11 @@ const (
 	KindAgentFailing         = "agent-wakes-failing"
 	KindAgentNotWoken        = "agent-not-woken"
 	KindOrderNotAsked        = "order-not-asked"
+	KindFiefAgentLost        = "fief-agent-lost"
+	KindFiefNotStarted       = "fief-not-started"
 	KindFiefUnvalued         = "fief-value-unknown"
+	KindFiefUnwatched        = "fief-limit-unchecked"
+	KindFiefUnjudged         = "fief-days-unjudged"
 )
 
 // tradingTitles are the titles of those kinds: each says what happened.
@@ -32,6 +38,8 @@ func tradingTitles() map[string]string {
 		KindFillKept:             "A fill isn't in the books yet",
 		KindBrokerReportUnbooked: "The broker reported something that can't be booked",
 		KindComparisonLate:       "An account isn't being compared with the broker",
+		KindIntentsStuck:         "An agent's orders are stuck",
+		KindOrdersUnwatched:      "Orders are open where OpenFief can't see them",
 		KindBrokerDifference:     "The broker and OpenFief's books disagree",
 		KindBrokerDifferenceLeft: "A broker's difference that nobody checks any more",
 		KindKillStands:           "A kill stands",
@@ -40,6 +48,10 @@ func tradingTitles() map[string]string {
 		KindAgentFailing:         "An agent keeps failing",
 		KindAgentNotWoken:        "An agent wasn't woken",
 		KindOrderNotAsked:        "Orders you weren't asked about",
+		KindFiefAgentLost:        "A fief has lost its agent",
+		KindFiefNotStarted:       "An approved fief didn't start",
 		KindFiefUnvalued:         "A fief's value isn't known",
+		KindFiefUnwatched:        "A fief trades with its drawdown limit unchecked",
+		KindFiefUnjudged:         "A fall of a fief may have gone unseen",
 	}
 }

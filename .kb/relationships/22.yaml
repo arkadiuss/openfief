@@ -1539,6 +1539,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd5bb09b485a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-newcashfixture
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:53:49.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21d3ca09f404
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-cashfixture-adds
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:54:21.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c720f94bbe55
+  - type: specified_by
+    from: REQ-attention-intents-stuck
+    to: SCEN-attention-intents-stuck
+    created_at: 2026-12-26T03:25:18.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3deef1a1336
   - type: constrains
     from: REQ-plugins-eodhd-later-answers
     to: FACT-SUBJECT-PLUGINS-EODHD-LATER-ANSWERS
@@ -1553,6 +1574,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23c13a330cb0
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-book-latestvalue
+    to: TEST-fiefs-value
+    created_at: 2026-12-26T03:45:07.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd16ba74b2bb
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-latestvalue
+    to: REQ-execution-drawdown-latest-prices
+    created_at: 2026-12-26T03:45:07.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-410244c10e3a
   - type: covered_by
     from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
     to: TEST-core-hand-parts

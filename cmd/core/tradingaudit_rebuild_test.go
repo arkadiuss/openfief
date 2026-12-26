@@ -131,15 +131,7 @@ func (r *rebuilt) addIntent(e *identity.AuditEntry, refs map[identity.RefKind]st
 			return fmt.Errorf("%w: the intent %s was sent by %+v", errNotRebuilt, refs[identity.RefIntent], e.Actor)
 		}
 	case identity.ActionIntentChanged:
-		i := r.intent(refs[identity.RefIntent])
-		i.fief, i.state = refs[identity.RefFief], change
-		if decision != "" {
-			i.routing, i.approval = decision, refs[identity.RefApproval]
-		}
-		if change == "released" && i.order != "" {
-			// Its order ended with nothing filled.
-			i.order = "cancelled"
-		}
+		r.intent(refs[identity.RefIntent]).changed(refs, decision)
 	case identity.ActionOrderChanged:
 		if slices.Contains([]string{"working", "partially_filled", "filled", "cancelled", "committed", "reconciled"}, change) {
 			i := r.intent(refs[identity.RefIntent])
@@ -147,6 +139,22 @@ func (r *rebuilt) addIntent(e *identity.AuditEntry, refs map[identity.RefKind]st
 		}
 	}
 	return nil
+}
+
+// changed takes the entry of a change of the intent, with the decision of the rules in it.
+func (i *rebuiltIntent) changed(refs map[identity.RefKind]string, decision string) {
+	i.fief, i.state = refs[identity.RefFief], refs[identity.RefChange]
+	switch a := refs[identity.RefApproval]; {
+	case decision != "":
+		i.routing, i.approval = decision, a
+	case i.decision == "" && a != "":
+		// The owner's sale, which no rule decides on.
+		i.approval = a
+	}
+	if i.state == "released" && i.order != "" {
+		// Its order ended with nothing filled.
+		i.order = "cancelled"
+	}
 }
 
 // decisionLine is a decision of the rules in one line.
@@ -285,16 +293,17 @@ func (f *auditCheck) run(ctx context.Context, t *testing.T) {
 	for id, i := range log.intents {
 		intents = append(intents, strings.Join([]string{id, i.fief, i.decision, i.routing, i.approval, i.state, i.order}, "|"))
 	}
-	// The log names the rules that denied, and not each one that was asked. No use case sells
-	// all of a fief yet: the tests store such a sale, so the log only says what became of it.
+	// The log names the rules that denied, and not each one that was asked. Of a sale that a
+	// test turned an agent's intent into, it only says what became of it.
 	same("the intents, decisions, approvals and orders", intents, 2, `
 		SELECT i.intent_id, i.fief_id,
 			CASE WHEN i.origin = 'agent' THEN d.policy_version || CASE d.outcome WHEN 'deny' THEN ' ' || array_to_string(d.rules, ' ') ELSE '' END ELSE '' END,
 			COALESCE(r.policy_version || CASE r.outcome WHEN 'deny' THEN ' ' || array_to_string(r.rules, ' ') ELSE '' END, ''),
-			COALESCE(r.approval_ref, ''), CASE WHEN i.origin = 'agent' OR i.state <> 'routed' THEN i.state ELSE '' END, COALESCE(o.state, '')
+			COALESCE(r.approval_ref, s.approval_id, ''), CASE WHEN i.origin = 'agent' OR s.intent_id IS NOT NULL OR i.state <> 'routed' THEN i.state ELSE '' END, COALESCE(o.state, '')
 		FROM execution.intent i LEFT JOIN execution.policy_decision d USING (intent_id)
 			LEFT JOIN execution.routing_decision r USING (intent_id) LEFT JOIN execution.broker_order o USING (intent_id)
-		WHERE i.origin = 'agent' OR o.state IS NOT NULL OR i.state <> 'routed'
+			LEFT JOIN execution.owner_sale s USING (intent_id)
+		WHERE i.origin = 'agent' OR s.intent_id IS NOT NULL OR o.state IS NOT NULL OR i.state <> 'routed'
 			OR EXISTS (SELECT FROM identity.audit_log l WHERE l.refs @> jsonb_build_array(jsonb_build_object('kind', 'intent', 'id', i.intent_id)))`)
 	same("the fills", log.fills, 3, "SELECT i.fief_id, f.intent_id, f.execution_id FROM execution.fill f JOIN execution.intent i USING (intent_id)")
 	same("the direct trades", log.outside, 2, "SELECT account_id, execution_id FROM execution.outside_fill")

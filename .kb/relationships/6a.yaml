@@ -1301,6 +1301,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cfcc6ee15aa5
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcash-fiefcash
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:50:13.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-777ca05d82e1
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcash-fiefcash
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:50:13.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42bd52a4b534
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefconnections-test-namedaccounts
+    to: TEST-core-fief-connections
+    created_at: 2026-12-25T06:54:58.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8474ef6fb175
+  - type: implements
+    from: SYM-m1-execution-app-router-pause
+    to: REQ-execution-routed-once-reserved
+    created_at: 2026-12-25T07:02:21.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69fb780c14c5
+  - type: covered_by
+    from: SYM-m1-execution-app-router-pause
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:02:21.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f6b8e0dc069
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-events
+    to: REQ-core-simulated-connection
+    created_at: 2026-12-26T01:12:17.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d773e25fce7
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-events
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:12:17.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97ff5eae5ecb
   - type: executable_for
     from: SYM-approval-cmd-core-orderfees-test-lostonce
     to: TEST-core-order-fees
@@ -1329,3 +1378,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8b02a7c0ed3
+  - type: verified_by
+    from: SCEN-core-fief-activation
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:35:32.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38d2a09ede9c
+  - type: verified_by
+    from: SCEN-core-fief-activation
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:35:33.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ccdbf5b3cc0
+  - type: verified_by
+    from: SCEN-core-fief-activation
+    to: TEST-core-fief-wakes-gate
+    created_at: 2026-12-26T07:35:33.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6049f9a0eec3

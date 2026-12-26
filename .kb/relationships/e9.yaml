@@ -1266,6 +1266,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ab6802c2f41
+  - type: implements
+    from: SYM-m1-cmd-core-fiefprices-storedlatest-latestprice
+    to: REQ-core-demo-latest-price
+    created_at: 2026-12-25T06:53:33.767Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d79f6f3c8346
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefprices-storedlatest-latestprice
+    to: TEST-core-stored-latest-price
+    created_at: 2026-12-25T06:53:33.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9e192ce862b
   - type: covered_by
     from: SYM-approval-fiefs-app-askingrules-asking-rulechange
     to: TEST-core-fief-rule-approval
@@ -1350,6 +1364,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5902230a7d13
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-place
+    to: REQ-core-simulated-connection
+    created_at: 2026-12-26T01:10:57.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e7c0471a9ea
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-place
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:10:58.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07eee299209e
   - type: executable_for
     from: SYM-fp-test-eodhd-watchedmissed
     to: TEST-plugins-eodhd-connector

@@ -5,9 +5,11 @@ import (
 	"errors"
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -182,6 +184,21 @@ func TestAnswerAfterTheIntentEnded(t *testing.T) {
 	}
 }
 
+// TestAHeldIntentIsNoFailureOfTheRound checks that a round of the router leaves an intent past
+// its end as it is while a transaction is held for it, reports nothing, and ends it once the
+// owner said that the transaction isn't its order.
+func TestAHeldIntentIsNoFailureOfTheRound(t *testing.T) {
+	t.Parallel()
+	f := newHandFixture(t)
+	f.held(t)
+	f.exec(t, "UPDATE execution.intent SET expires_at = '2026-03-01'")
+	noErr(t, "a round while it is held", executionapp.NewRouter(f.ledger, nil).RouteWaiting(t.Context()))
+	f.want(t, "buy-1", "awaiting_approval")
+	f.answer(t, first(t), false)
+	noErr(t, "a round after the answer", executionapp.NewRouter(f.ledger, nil).RouteWaiting(t.Context()))
+	f.want(t, "buy-1", "released")
+}
+
 // TestAgentWithdrawsOnceNothingIsHeld checks that the agent can end its intent again after a no,
 // and after the import has lost the transaction.
 func TestAgentWithdrawsOnceNothingIsHeld(t *testing.T) {
@@ -260,6 +277,30 @@ func TestInstrumentOfAFillByHand(t *testing.T) {
 	if r := f.get(t, "fief-1"); len(r.Lots) != 1 || r.Lots[0].Instrument != f.in || r.Fief.State != fiefs.StateActive {
 		t.Errorf("the fief is %s with the lots %v, want it active with the intent's instrument", r.Fief.State, r.Lots)
 	}
+}
+
+// TestAnOrderPlacedByHandIsNoUnwatchedOne has an order that the owner placed by hand
+// stand as filled in part, which no import leaves today: the rest isn't open at a broker that
+// OpenFief should watch.
+func TestAnOrderPlacedByHandIsNoUnwatchedOne(t *testing.T) {
+	t.Parallel()
+	f := newHandFixture(t)
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	f.mark(t, "buy-1")
+	f.bought(t, "7", 3, 10, "1000")
+	f.match(t)
+	is := func(state string) {
+		t.Helper()
+		_, err := f.pool.Exec(t.Context(), "UPDATE execution.broker_order SET state = $1 WHERE intent_id = 'buy-1'", state)
+		noErr(t, "the order's state", err)
+	}
+	is("partially_filled")
+	defer is("committed") // as the audit log has it
+	f.want(t, "buy-1", "routed partially_filled 10 at 100 fee 1")
+	if open, err := executionpg.New(joined(f.pool)).OpenOrdersByAccount(t.Context()); err != nil || len(open) != 0 {
+		t.Errorf("the open orders are %v, %v; want none", open, err)
+	}
+	noticesOf(t, f.ledgerFixture, nil, noTroubles{}, func() time.Time { return f.at }).wantOpen(t)
 }
 
 // TestLostTransactionOnAnotherDay checks that one that comes back dated a day later fills no

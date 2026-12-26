@@ -1532,3 +1532,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a92032f0c0a1
+  - type: implements
+    from: SYM-m1-fiefs-app-needsowner-notstarted-until
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:39:39.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bca10afe258d
+  - type: covered_by
+    from: SYM-m1-fiefs-app-needsowner-notstarted-until
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:39:39.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6788d8cd9232
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-idlefiefs
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:40:07.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-948eaf7f799d
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-idlefiefs
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:40:07.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a12fe1a239b

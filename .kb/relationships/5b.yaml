@@ -1462,6 +1462,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7edd0f09a37c
+  - type: specified_by
+    from: REQ-core-limits-watched
+    to: SCEN-core-limits-watched
+    created_at: 2026-12-26T03:12:55.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70d28ef2f154
   - type: implements
     from: SYM-fp-ingest-pricingscope-marketdatascopewithfiefs
     to: REQ-ingest-fief-instruments

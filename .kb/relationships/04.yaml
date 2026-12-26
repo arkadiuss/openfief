@@ -1637,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dce8dcc76a56
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivationraces-test-testactivationmeetswhatforbidsit
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:39:05.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff49c9a4792b

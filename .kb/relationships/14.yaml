@@ -1728,6 +1728,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-abf230fd8d03
+  - type: specified_by
+    from: REQ-attention-orders-unwatched
+    to: SCEN-attention-orders-unwatched
+    created_at: 2026-12-26T02:35:12.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-513c5bd6906b
   - type: executable_for
     from: SYM-fq-test-eodhd-plan-listings
     to: TEST-plugins-eodhd-later

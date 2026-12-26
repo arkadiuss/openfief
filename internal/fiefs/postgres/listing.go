@@ -71,6 +71,20 @@ func (s *Store) Listed(ctx context.Context, id fiefs.ID) (app.Listed, error) {
 	return out, nil
 }
 
+// Followable returns the fiefs whose agents are woken or may be again, by ID: those active
+// and those suspended.
+func (s *Store) Followable(ctx context.Context) ([]fiefs.ID, error) {
+	rows, err := s.db.Query(ctx, "SELECT fief_id FROM fiefs.fief WHERE state IN ('active', 'suspended') ORDER BY fief_id")
+	if err != nil {
+		return nil, fmt.Errorf("listing the fiefs to follow: %w", err)
+	}
+	ids, err := pgx.CollectRows(rows, pgx.RowTo[fiefs.ID])
+	if err != nil {
+		return nil, fmt.Errorf("listing the fiefs to follow: %w", err)
+	}
+	return ids, nil
+}
+
 func scanListed(row pgx.CollectableRow) (app.Listed, error) {
 	var (
 		out   app.Listed

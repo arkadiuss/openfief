@@ -1770,6 +1770,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5aa00c6c8c3e
+  - type: verified_by
+    from: SCEN-tooling-archtest-trading
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-26T01:46:41.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ac33183deee
   - type: covered_by
     from: SYM-approval-cmd-core-fiefreapproval-timeof
     to: TEST-core-fief-reapproval
@@ -1833,3 +1840,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-823c61a9f8c3
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-testcashafteranorderplacedbyhand
+    to: TEST-core-fief-cash
+    created_at: 2026-12-26T05:47:18.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2015d0674007

@@ -1763,6 +1763,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13443be4df5d
+  - type: implements
+    from: SYM-m1-cmd-core-wakeevents-wakeevents-of
+    to: REQ-core-agents-told
+    created_at: 2026-12-26T03:43:33.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ed081f2f917
+  - type: covered_by
+    from: SYM-m1-cmd-core-wakeevents-wakeevents-of
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:43:34.100Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-653d626ad3c9
+  - type: executable_for
+    from: SYM-m1-cmd-core-fieffollow-test-testthecorerepairswhatspicedblacks
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T04:49:37.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a2d22f60ba3
   - type: covered_by
     from: SYM-approval-fiefs-lease-claimed
     to: TEST-fiefs-budget
@@ -1784,3 +1805,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7fd3dc4f5986
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefapprovals-test-enrolled
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T06:48:17.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d85172019cd3

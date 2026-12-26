@@ -1792,6 +1792,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e47fe8542fbb
   - type: executable_for
+    from: SYM-m1-execution-app-simbroker-fee-test-testflatfee
+    to: TEST-execution-simbroker-fee
+    created_at: 2026-12-25T06:55:31.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1df76788e93
+  - type: executable_for
     from: SYM-m1-execution-app-simbroker-market-test-testadayistrieduntilitisover
     to: TEST-execution-simulated-market
     created_at: 2026-12-25T01:07:46.751Z
@@ -1840,3 +1847,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-15628ed14f87
+  - type: executable_for
+    from: SYM-m1-cmd-core-drawdownwatch-test-testalatepricehidesnofall
+    to: TEST-core-drawdown-watch
+    created_at: 2026-12-26T03:46:34.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48b9f74a5d6c

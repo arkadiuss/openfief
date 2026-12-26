@@ -1540,6 +1540,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c616bdbadd16
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefsale-test-newsalefixture
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:07:39.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eeadca6bd28
+  - type: implements
+    from: SYM-m1-cmd-core-config-tradingconfig
+    to: REQ-core-trading-switch
+    created_at: 2026-12-26T01:07:54.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcb96f032dcd
+  - type: covered_by
+    from: SYM-m1-cmd-core-config-tradingconfig
+    to: TEST-core-unit
+    created_at: 2026-12-26T01:07:54.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e39c96f1eb7
+  - type: executable_for
     from: SYM-approval-cmd-core-fiefruleapproval-test-testnewfiefwhoserulesend
     to: TEST-core-fief-rule-approval
     created_at: 2026-12-25T06:30:13.423Z

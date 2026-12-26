@@ -19,10 +19,14 @@ type UnknownWhy string
 // The reasons, a closed set. All but the last two are of one instrument, and Passes tells
 // those that are no fault.
 const (
-	// UnknownNoPrice: nothing has a close of the instrument, under its ISIN and symbol.
+	// UnknownNoPrice: nothing has a close of the instrument, under its ISIN and symbol, from
+	// the weeks before.
 	UnknownNoPrice UnknownWhy = "no_price"
 	// UnknownPriceTooOld: its latest close is more than five trading days old (D-278).
 	UnknownPriceTooOld UnknownWhy = "price_too_old"
+	// UnknownPriceBeforeBuy: its latest close is too old, or of unknown age, and the fief
+	// bought more of it since. By that close a buy above it would look like a loss.
+	UnknownPriceBeforeBuy UnknownWhy = "price_before_buy"
 	// UnknownOtherCurrency: its close is in another currency than the lease.
 	UnknownOtherCurrency UnknownWhy = "other_currency"
 	// UnknownNoCalendar: nothing knows its market's trading days, so how old the close is
@@ -92,7 +96,8 @@ type Close struct {
 	// may be old (Quote.TooOld): nobody holds the instrument any more, so its source isn't
 	// asked, or its source is down.
 	Overdue bool
-	// Unknown is why there is no close to value by, empty when there is one.
+	// Unknown is why there is no close to value by, empty when there is one. A close whose
+	// age nothing can tell has its Price and Day beside UnknownNoCalendar (LatestValue).
 	Unknown UnknownWhy
 }
 
@@ -124,21 +129,31 @@ func (b *Book) Equal(o *Book) bool {
 // one: neither its cost nor a converted amount. A book worth less than nothing is worth
 // nothing, which is below any drawdown limit.
 func (b *Book) Value(closes map[ledger.Instrument]Close) (kernel.Money, error) {
-	total := b.Cash.Amount()
-	for _, in := range sortedInstruments(b.Units) {
-		c, ok := closes[in]
-		if !ok {
-			c.Unknown = UnknownNoPrice
+	return b.valueUnless(closes, func(_ ledger.Instrument, c *Close) UnknownWhy { return c.unusable(b.Cash.Currency()) })
+}
+
+// LatestValue is Value for checking the drawdown limit now, by the latest close of each
+// holding however old it is, so that one late price doesn't leave the others' fall unseen
+// (D-246). bought is the day the fief last bought each. A close that is too old, or whose age
+// nothing can tell, values no holding that the fief bought more of after its day. It is for
+// nothing else: an old close that is too high would raise the peak for good, and any would
+// scale a flow wrongly.
+func (b *Book) LatestValue(closes map[ledger.Instrument]Close, bought map[ledger.Instrument]kernel.Date) (kernel.Money, error) {
+	return b.valueUnless(closes, func(in ledger.Instrument, c *Close) UnknownWhy {
+		why := c.unusable(b.Cash.Currency())
+		if why != UnknownPriceTooOld && why != UnknownNoCalendar {
+			return why
 		}
-		if why := c.unusable(b.Cash.Currency()); why != "" {
-			return kernel.Money{}, &ValueUnknownError{Why: why, Instrument: in}
+		ageless := *c
+		ageless.Unknown, ageless.AgeTradingDays = "", 0
+		if why = ageless.unusable(b.Cash.Currency()); why != "" {
+			return why
 		}
-		total = total.Add(b.Units[in].Decimal().Mul(c.Price.Amount()))
-	}
-	if total.Sign() < 0 {
-		total = kernel.Decimal{}
-	}
-	return kernel.NewMoney(total, b.Cash.Currency()), nil
+		if day, ok := bought[in]; ok && day.After(c.Day) {
+			return UnknownPriceBeforeBuy
+		}
+		return ""
+	})
 }
 
 // OldestClose returns the day of the oldest of closes that the book is valued by, zero for
@@ -180,6 +195,26 @@ func (b *Book) DayValue(closes map[ledger.Instrument]Close, now *Book) (kernel.M
 		}
 	}
 	return value, nil
+}
+
+// valueUnless returns the book's value at the closes, unless unusable says why one of its
+// holdings has none.
+func (b *Book) valueUnless(closes map[ledger.Instrument]Close, unusable func(ledger.Instrument, *Close) UnknownWhy) (kernel.Money, error) {
+	total := b.Cash.Amount()
+	for _, in := range sortedInstruments(b.Units) {
+		c, ok := closes[in]
+		if !ok {
+			c.Unknown = UnknownNoPrice
+		}
+		if why := unusable(in, &c); why != "" {
+			return kernel.Money{}, &ValueUnknownError{Why: why, Instrument: in}
+		}
+		total = total.Add(b.Units[in].Decimal().Mul(c.Price.Amount()))
+	}
+	if total.Sign() < 0 {
+		total = kernel.Decimal{}
+	}
+	return kernel.NewMoney(total, b.Cash.Currency()), nil
 }
 
 // unsettled says why no day can end with c for good, and is empty when one can. held says

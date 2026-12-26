@@ -1133,6 +1133,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-734542071f90
+  - type: implements
+    from: SYM-m1-cmd-core-intentdriver-intentdriver-stucklong
+    to: REQ-attention-intents-stuck
+    created_at: 2026-12-26T03:25:48.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02b9e2628496
+  - type: covered_by
+    from: SYM-m1-cmd-core-intentdriver-intentdriver-stucklong
+    to: TEST-core-intent-driver
+    created_at: 2026-12-26T03:25:48.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfcbd730b401
   - type: executable_for
     from: SYM-approval-identity-postgres-approvalsigner-test-approvalworld-signsinagain
     to: TEST-identity-approval-signer

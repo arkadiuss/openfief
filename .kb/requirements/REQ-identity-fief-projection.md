@@ -7,11 +7,11 @@ tags:
   - agents
   - decision:D-261
 semantic_text: Each change of a fief's lifecycle must be written to SpiceDB after it is stored, and a reconcile must add the fiefs SpiceDB lacks and remove the relationships no stored fief has; until SpiceDB holds a fief, every check on it is refused.
-rationale: The write is a job enqueued in the change's transaction, so no change, a kill least of all, waits for SpiceDB and a change that rolls back writes nothing. The core starts none of it until it serves fiefs.
+rationale: The write is a job enqueued in the change's transaction, so no change, a kill least of all, waits for SpiceDB and a change that rolls back writes nothing. The core with SpiceDB runs the reconcile with trading off too, since a fief may be left from before.
 origin:
   kind: agent
-  ref: The coordinator session's brief on wiring the agents' rights, 2026-12-24
-  recorded_at: '2026-12-25T15:29:48.968Z'
+  ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+  recorded_at: '2026-12-26T04:48:21.000Z'
 semantic_inventory:
   - claim_key: CLAIM-A21B9AD7A3C2A8E3
     claim_text: Each change of a fief's lifecycle must be written to SpiceDB after it is stored
@@ -54,8 +54,8 @@ Each change of a fief's lifecycle must be written to SpiceDB after it is stored,
 
 ## Context
 
-The write is a job enqueued in the change's transaction, so no change, a kill least of all, waits for SpiceDB and a change that rolls back writes nothing. The core starts none of it until it serves fiefs.
+The write is a job enqueued in the change's transaction, so no change, a kill least of all, waits for SpiceDB and a change that rolls back writes nothing. The core with SpiceDB runs the reconcile with trading off too, since a fief may be left from before.
 
 ## Source
 
-The coordinator session's brief, 2026-12-24, on D-163 and D-261, docs/DESIGN.md: a fief's account, thesis and agent, written from its events, with a reconciler that repairs what an outage or a crash lost, both ways; until it is there every check on that fief is refused.
+The coordinator session's brief on joining the fiefs' parts, 2026-12-26.

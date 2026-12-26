@@ -1693,6 +1693,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-24cbb233fdba
+  - type: implements
+    from: SYM-m1-cmd-core-trading-demomarket
+    to: REQ-core-trading-switch
+    created_at: 2026-12-26T01:10:13.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5019c26521a
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-demomarket
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:10:13.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b92044227be9
+  - type: executable_for
+    from: SYM-m1-cmd-core-intentdriver-test-testthedrivermovesonwhatwaits
+    to: TEST-core-intent-driver
+    created_at: 2026-12-26T03:27:03.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4552b6c8851c
   - type: covered_by
     from: SYM-rights-cmd-core-fiefaccess-placefiefargs-kind
     to: TEST-core-fief-projection

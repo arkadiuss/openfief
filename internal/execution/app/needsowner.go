@@ -71,6 +71,12 @@ type Compared struct {
 	Failed   FailedSide
 }
 
+// OpenAt is how many orders of an account may be open at its broker.
+type OpenAt struct {
+	Account ledger.AccountID
+	Orders  int
+}
+
 // StandingDifference is a difference that the last completed comparison of an account
 // confirmed: in the order of the reference, or in the instrument's units or the currency's
 // cash. It has no number.
@@ -101,6 +107,10 @@ type NeedsOwner interface {
 	// LostReports returns the reports that no fief can answer for: events that can't be
 	// read, and kept fills of an order and an intent nobody knows.
 	LostReports(ctx context.Context) ([]LostReport, error)
+	// OpenOrdersByAccount returns the accounts with orders that may be open at the broker:
+	// those it took and hasn't ended, the owner's sales too, and those whose placing wasn't
+	// answered yet or can't be any more.
+	OpenOrdersByAccount(ctx context.Context) ([]OpenAt, error)
 	// LastCompared returns how the comparisons of each of the accounts go.
 	LastCompared(ctx context.Context, accounts []ledger.AccountID) ([]Compared, error)
 	// StandingDifferences returns the confirmed differences of the accounts, but for

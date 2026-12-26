@@ -1721,3 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d91db78bd07
+  - type: implements
+    from: SYM-m1-fiefs-app-access-span-meets
+    to: REQ-core-thesis-edit-rights
+    created_at: 2026-12-26T07:54:00.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-664e5e7b244c
+  - type: covered_by
+    from: SYM-m1-fiefs-app-access-span-meets
+    to: TEST-fiefs-app-follow
+    created_at: 2026-12-26T07:54:00.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9941a3eb1269

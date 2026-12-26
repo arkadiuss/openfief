@@ -13,7 +13,7 @@ import (
 // once and stays so is the owner's to resolve.
 func TestTradingKinds(t *testing.T) {
 	t.Parallel()
-	byHand := map[attention.Kind]bool{attention.KindDirectTrade: true, attention.KindOutsideFiefFill: true, attention.KindBrokerReportUnbooked: true, attention.KindAgentEventsSetAside: true, attention.KindBrokerDifferenceLeft: true}
+	byHand := map[attention.Kind]bool{attention.KindDirectTrade: true, attention.KindOutsideFiefFill: true, attention.KindBrokerReportUnbooked: true, attention.KindAgentEventsSetAside: true, attention.KindBrokerDifferenceLeft: true, attention.KindFiefNotStarted: true}
 	noAccount := []attention.Kind{attention.KindKillStands, attention.KindAgentNotStopped, attention.KindAgentEventsSetAside, attention.KindAgentFailing, attention.KindAgentNotWoken, attention.KindOrderNotAsked}
 	groups := map[attention.Kind]attention.Group{
 		attention.KindComparisonLate:   attention.GroupDataComingIn,
@@ -40,7 +40,7 @@ func TestTradingKinds(t *testing.T) {
 			t.Errorf("%s is tied to account %q, and part of it to %q, want %q", k, whole.Account, part.Account, want)
 		}
 	}
-	if len(seen) != 16 {
-		t.Errorf("%d kinds are listed, want 16", len(seen))
+	if len(seen) != 22 {
+		t.Errorf("%d kinds are listed, want 22", len(seen))
 	}
 }

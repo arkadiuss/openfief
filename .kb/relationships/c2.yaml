@@ -1630,6 +1630,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-173233dfd861
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-cashfixture-date
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:53:57.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6aa874012600
   - type: covered_by
     from: SYM-approval-fiefs-app-asked-samerulechange
     to: TEST-core-fief-rule-approval
@@ -1693,6 +1700,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d1e584b7dcb
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefwakes-test-marketfixture
+    to: TEST-core-fief-markets
+    created_at: 2026-12-25T10:57:24.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63596479ef64
   - type: covered_by
     from: SYM-rights-internal-identity-grant-plugininstall-oldestgrant
     to: TEST-identity-grants-end-with-install

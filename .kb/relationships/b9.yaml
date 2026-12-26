@@ -1812,3 +1812,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65417a71eb38
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivation-test-activationfixture-round
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:37:31.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66ca048cf56a

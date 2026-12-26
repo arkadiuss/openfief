@@ -1665,3 +1665,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e84bbf64b5a9
+  - type: executable_for
+    from: SYM-m1-fiefs-app-access-test-testfollow
+    to: TEST-fiefs-app-follow
+    created_at: 2026-12-26T07:55:07.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0190542c40a

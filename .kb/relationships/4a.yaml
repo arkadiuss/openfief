@@ -1525,6 +1525,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05a0ea01529c
+  - type: implements
+    from: SYM-m1-cmd-core-fiefprices-storedlatest-symbols
+    to: REQ-execution-instrument-named-as-known
+    created_at: 2026-12-25T23:58:50.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9daed42996b3
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefprices-storedlatest-symbols
+    to: TEST-core-stored-latest-price
+    created_at: 2026-12-25T23:58:50.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-471bb3776186
   - type: covered_by
     from: SYM-rights-internal-plugins-app-tokencache-tokenclaims
     to: TEST-plugins-token-cache-by-install
@@ -1567,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5fcc047ebadb
+  - type: implements
+    from: SYM-m1-attention-app-trading-saylostagent
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:40:51.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e5c9c413cc1
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-saylostagent
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:40:51.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e44616d74699

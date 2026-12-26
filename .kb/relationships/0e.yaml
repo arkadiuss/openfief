@@ -1672,6 +1672,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-308969c1cbec
+  - type: implements
+    from: SYM-m1-cmd-core-intentdriver-intentdriver-round
+    to: REQ-core-intents-driven
+    created_at: 2026-12-26T03:26:26.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b41a9835ab27
+  - type: covered_by
+    from: SYM-m1-cmd-core-intentdriver-intentdriver-round
+    to: TEST-core-intent-driver
+    created_at: 2026-12-26T03:26:26.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cf1882ac379
+  - type: implements
+    from: SYM-m1-attention-app-trading-saystuck
+    to: REQ-attention-intents-stuck
+    created_at: 2026-12-26T03:26:40.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b50366b9a49
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-saystuck
+    to: TEST-attention-app-trading
+    created_at: 2026-12-26T03:26:40.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ad85b335b83
   - type: executable_for
     from: SYM-gateway-cmd-core-handparts-test-handfixture-buys
     to: TEST-core-hand-parts

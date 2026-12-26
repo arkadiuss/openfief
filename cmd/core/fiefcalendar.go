@@ -19,8 +19,7 @@ var errNoCalendar = errors.New("no trading calendar of the instrument's market")
 // simulatedVenue is the one trading calendar there is, of the simulated broker's venue
 // (execution.SimulatedTradingDay). An instrument it doesn't trade is of a real exchange,
 // which has no calendar, so how old its price is can't be told and no intent in it is
-// decided. Like connectorPrices, nothing in serve makes one yet (docs/concepts/fiefs.md,
-// "Not built yet").
+// decided.
 type simulatedVenue struct {
 	// trades are the instruments the simulated broker trades.
 	trades []ledger.Instrument

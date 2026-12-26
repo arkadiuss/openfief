@@ -305,7 +305,7 @@ func TestOldFindingSettlesNoLaterAttempt(t *testing.T) {
 	f.conn.Deafen(false)
 	noErr(t, "placing again", f.gateway.PlaceOrders(t.Context()))
 	f.wantBroker(t, 2, 1)
-	const sale execution.IntentID = "sale/XSSIMU000013"
+	sale := one[execution.IntentID](t, f.ledgerFixture, "SELECT intent_id FROM execution.owner_sale")
 	for range 5 {
 		f.wantMaybeOpen(t, sale)
 		f.clock.pass(2 * time.Second)

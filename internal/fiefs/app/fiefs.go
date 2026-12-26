@@ -218,7 +218,8 @@ func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID, ownerSession OwnerSes
 // Activate opens an approved fief's lease. It fails with ErrNoRuleSet unless the
 // fief's approval gave it a rule set (ApproveWithRules), since its scope is set by then
 // (D-239), with ErrKilled while a kill stands over the fief, with ErrAgentsOff while agents
-// are off (D-212), and with ErrApprovalLapsed once it was approved seven days ago.
+// are off (D-212), and with ErrApprovalLapsed once it was approved seven days ago. It fails as
+// SameAgent does unless the agent installed now is the one the owner approved.
 //
 // It fails with ErrSignerGone once the passkey that signed the approval is removed, or the
 // owner took their approvals back, also while the approval isn't voided yet (D-276). Either of
@@ -237,6 +238,9 @@ func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
 			}
 			if lapsed := s.stillLasts(ctx, id); lapsed != nil {
 				return fiefs.Fief{}, nil, lapsed
+			}
+			if other := s.SameAgent(ctx, r); other != nil {
+				return fiefs.Fief{}, nil, other
 			}
 			return next, nil, s.standsApproved(ctx, id)
 		})

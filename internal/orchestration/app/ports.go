@@ -30,6 +30,9 @@ var (
 	// ErrNoCalendar reports a trading calendar that can't be read, so that when an agent
 	// wakes isn't known.
 	ErrNoCalendar = errors.New("the trading calendar can't be read")
+	// ErrUnreadable reports a fief whose stored records make no sense, so that reading them
+	// again gives nothing else (Fiefs.View). Any other error may pass.
+	ErrUnreadable = errors.New("the fief's records can't be read")
 	// ErrInvalidSetup reports a service built without what it needs.
 	ErrInvalidSetup = errors.New("orchestration lacks what it needs")
 )

@@ -1763,6 +1763,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b2b3643570f9
+  - type: implements
+    from: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-unchecked
+    to: REQ-attention-limits-unwatched
+    created_at: 2026-12-26T03:13:34.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-124cd6395f0c
+  - type: covered_by
+    from: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-unchecked
+    to: TEST-core-drawdown-watch
+    created_at: 2026-12-26T03:13:34.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-895651043db8
+  - type: implements
+    from: SYM-m1-cmd-core-intentdriver-waitingrounds
+    to: REQ-core-intents-driven
+    created_at: 2026-12-26T03:25:55.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b477e1b62ace
+  - type: covered_by
+    from: SYM-m1-cmd-core-intentdriver-waitingrounds
+    to: TEST-core-intent-driver
+    created_at: 2026-12-26T03:25:55.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e8a20a6e354
   - type: covered_by
     from: SYM-gateway-execution-app-handorders-handorders-cancel
     to: TEST-core-hand-parts
@@ -1784,3 +1812,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e447c2346743
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivation-test-testtheownerlearnsthatafiefdidnotstart
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:38:04.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faea2fb6e066

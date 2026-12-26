@@ -17,7 +17,7 @@ const (
 )
 
 // gatewayParamsFromEnv returns the gateway's defaults, with the lag the broker's connection
-// states and what the environment sets through getenv. Nothing calls it in the product yet.
+// states and what the environment sets through getenv.
 //
 // A bad value is no error, unlike a database timeout's (dbTimeoutsFromEnv): the Deployment
 // ends the old core before the new one starts (strategy Recreate), so a core that refused to

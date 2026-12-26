@@ -1868,6 +1868,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50114df5916a
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcash-accounttransactions
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:49:24.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc7ce0729f1e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcash-accounttransactions
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:49:24.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df8dcb41d5e2
   - type: covered_by
     from: SYM-fiefvalue-fiefs-postgres-worth-bookrow
     to: TEST-core-fief-value
@@ -1917,6 +1931,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e934076a2e35
+  - type: implements
+    from: SYM-m1-cmd-core-trading-tradingpools
+    to: REQ-core-trading-switch
+    created_at: 2026-12-26T01:08:49.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6ca130e2da5
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-tradingpools
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:08:49.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce28e469a517
+  - type: implements
+    from: SYM-m1-cmd-core-wakeevents-wakeevents-decided
+    to: REQ-core-agents-told
+    created_at: 2026-12-26T03:44:10.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6ba6114df75
+  - type: covered_by
+    from: SYM-m1-cmd-core-wakeevents-wakeevents-decided
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:44:10.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f7caa302f53
   - type: covered_by
     from: SYM-rights-cmd-core-fiefaccess-fiefaccess-agentinstall
     to: TEST-core-fief-leased-to-install
@@ -1931,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b2a45c25ba6
+  - type: executable_for
+    from: SYM-fiefvalue-fiefs-worth-test-testlatestvalue
+    to: TEST-fiefs-value
+    created_at: 2026-12-26T03:45:51.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f3e2b8fc4bb
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsync-test-nothingkept
+    to: TEST-core-thesis-edit-rights
+    created_at: 2026-12-26T07:54:25.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-558b508f919e

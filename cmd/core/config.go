@@ -171,6 +171,15 @@ type serveConfig struct {
 	// Guards are D-208's limits on the model router and the Ask box, and how the
 	// front door reads the browser's address; all off by default.
 	Guards guardConfig
+	// Trading is which broker the core trades at; off by default.
+	Trading tradingConfig
+}
+
+// tradingConfig is which broker the core trades at.
+type tradingConfig struct {
+	Mode tradingMode
+	// Pools are the trading's own connections, which serve sets unless the mode is off.
+	Pools *tradingPools
 }
 
 // syncConfig is the connector scheduler's configuration.
@@ -292,6 +301,7 @@ func parseServe(args []string, getenv func(string) string) (serveConfig, error) 
 	fs.BoolVar(&c.EnsureDefaults, "ensure-defaults", true, "store the built-in sleeve kinds and sleeves that are missing")
 	fs.DurationVar(&c.ShutdownTimeout, "shutdown-timeout", defaultShutdownTimeout, "how long requests and revaluations may drain on shutdown")
 	fs.BoolVar(&c.Connectors, "connectors", inCluster, "sync the cluster's connector instances (D-49); on by default in a cluster")
+	fs.StringVar((*string)(&c.Trading.Mode), "trading", string(tradingOff), "the broker that agents' fiefs trade at: off, or simulated, which works on a database with the demo marker alone")
 	syncFlags(fs, &c.Sync)
 	authFlags(fs, &c.Auth)
 	authzFlags(fs, &c.Authz)
@@ -299,7 +309,7 @@ func parseServe(args []string, getenv func(string) string) (serveConfig, error) 
 	if err := fs.Parse(args); err != nil {
 		return serveConfig{}, fmt.Errorf("serve: %w", err)
 	}
-	if err := c.Guards.validate(); err != nil {
+	if err := errors.Join(c.Guards.validate(), c.Trading.validate()); err != nil {
 		return serveConfig{}, err
 	}
 	if err := parseAuth(&c.Auth, getenv); err != nil {

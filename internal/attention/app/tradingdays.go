@@ -49,21 +49,28 @@ type theDay struct {
 }
 
 // theRest are the things of a day that have no item of their own: how
-// many, how many fills they have, and the symbols they are of.
+// many, how many fills they have, and the symbols they are of, each once and the one that came
+// first before the others.
 type theRest struct {
 	theDay
 
 	more, fills int
 	symbols     []string
+	has         map[string]bool
 }
 
 // add counts one more thing among the rest.
 func (r *theRest) add(fills int, symbol string) {
 	r.more++
 	r.fills += fills
-	if symbol != "" && !slices.Contains(r.symbols, symbol) {
-		r.symbols = append(r.symbols, symbol)
+	if symbol == "" || r.has[symbol] {
+		return
 	}
+	if r.has == nil {
+		r.has = map[string]bool{}
+	}
+	r.has[symbol] = true
+	r.symbols = append(r.symbols, symbol)
 }
 
 // fewOfADay is the check of kind that gives an item of its own to each of what list returns that
@@ -143,9 +150,12 @@ type counted struct {
 	after  string
 }
 
+// count is a number of what, which is one of it for 1. An each count is said as it is below
+// firstStep, so that the owner is told of every one until there are many.
 type count struct {
-	n    int
-	what string
+	n         int
+	what, one string
+	each      bool
 }
 
 // firstStep is the first number that is said, and by how much each next one is larger.
@@ -165,14 +175,26 @@ func step(n int) int {
 }
 
 func (c *count) String() string {
-	switch s := step(c.n); s {
-	case 0:
+	switch s := c.at(); {
+	case s == 0:
 		return "no " + c.what
-	case 1:
+	case c.each && s == 1:
+		return "1 " + c.one
+	case c.each && s < firstStep:
+		return fmt.Sprintf("%d %s", s, c.what)
+	case s == 1:
 		return fmt.Sprintf("fewer than %d %s", firstStep, c.what)
 	default:
 		return fmt.Sprintf("%d or more %s", s, c.what)
 	}
+}
+
+// at returns the step the count is on: for an each count below firstStep, the count.
+func (c *count) at() int {
+	if c.each && c.n < firstStep {
+		return max(0, c.n)
+	}
+	return step(c.n)
 }
 
 // saidStep is the step that a count's text is on, 0 for one it can't read.
@@ -181,10 +203,10 @@ func saidStep(said string) int {
 	if strings.HasPrefix(said, "fewer than ") {
 		return 1
 	}
-	if _, err := fmt.Sscanf(said, "%d or more ", &n); err != nil {
+	if _, err := fmt.Sscanf(said, "%d ", &n); err != nil {
 		return 0
 	}
-	return step(n)
+	return n
 }
 
 // since returns the text to follow told, the item's last one, empty for none: told itself until
@@ -197,8 +219,8 @@ func (c counted) since(told string) string {
 	texts := make([]string, len(c.counts))
 	for i := range c.counts {
 		if len(was) == len(c.counts) {
-			grown = grown || step(c.counts[i].n) > saidStep(was[i])
-			c.counts[i].n = max(step(c.counts[i].n), saidStep(was[i]))
+			grown = grown || c.counts[i].at() > saidStep(was[i])
+			c.counts[i].n = max(c.counts[i].at(), saidStep(was[i]))
 		}
 		texts[i] = c.counts[i].String()
 	}
@@ -211,28 +233,39 @@ func (c counted) since(told string) string {
 // maxSymbolsInText is how many symbols the text of the rest names.
 const maxSymbolsInText = 3
 
-// named returns the first of the symbols of the rest.
+// named says which symbols the rest are of: the last that came first, so that a new one is
+// always named, and how many more there are while the count of them is exact. It is empty when no symbol is known.
 func (r *theRest) named() string {
+	if len(r.symbols) == 0 {
+		return ""
+	}
 	some := make([]string, 0, maxSymbolsInText)
-	for _, s := range r.symbols[:min(len(r.symbols), maxSymbolsInText)] {
+	for _, s := range slices.Backward(r.symbols) {
+		if len(some) == maxSymbolsInText {
+			break
+		}
 		some = append(some, cut(s, maxNameInText/2)) //nolint:mnd // half as long, since there are more of them
 	}
-	return strings.Join(some, ", ")
+	out := ", the last for " + strings.Join(some, ", ")
+	if more := len(r.symbols) - len(some); more > 0 && len(r.symbols) < firstStep { // else the count says it
+		out += fmt.Sprintf(" and %d more", more)
+	}
+	return out
 }
 
 func sayMoreDirect(r *theRest) counted {
 	return counted{
-		"Somebody traded in this broker account directly, far more often than usual: beside the orders of " + r.day + " UTC with items of their own there are others ",
-		[]count{{r.more, "orders"}, {r.fills, "fills"}},
-		", among them for " + r.named() + ". If it wasn't you, act now: sign in at the broker, cancel what you don't know, change the password and call them. " +
-			"What filled is booked on the account, outside any fief. If it was you, resolve this.",
+		"Somebody traded in this broker account directly, unusually often: beside the orders of " + r.day + " UTC with items of their own there are others ",
+		[]count{{n: r.more, what: "orders"}, {n: r.fills, what: "fills"}, {n: len(r.symbols), what: "symbols", one: "symbol", each: true}},
+		r.named() + ". If it wasn't you, act now: sign in at the broker, cancel what you don't know, change the password and call them. " +
+			"What filled is booked outside any fief. If it was you, resolve this.",
 	}
 }
 
 func sayMoreReports(r *theRest) counted {
 	return counted{
 		"The broker sent many reports that OpenFief can't book: beside those of " + r.day + " UTC with items of their own there are others ",
-		[]count{{r.more, "names"}, {r.fills, "reports"}},
+		[]count{{n: r.more, what: "names"}, {n: r.fills, what: "reports"}},
 		", so the books may lack trades. Look in the broker's own history for what happened that day. " +
 			"If the account's units or cash differ, another item says so. Then resolve this.",
 	}

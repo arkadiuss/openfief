@@ -1665,6 +1665,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-917d6a5d184d
+  - type: implements
+    from: SYM-m1-cmd-core-tradingloop-nowakes-failing
+    to: REQ-core-trading-loops
+    created_at: 2026-12-26T02:50:52.938Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcd7c05746e9
+  - type: covered_by
+    from: SYM-m1-cmd-core-tradingloop-nowakes-failing
+    to: TEST-core-trading-loops
+    created_at: 2026-12-26T02:50:53.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-992c26d09774
   - type: covered_by
     from: SYM-approval-execution-postgres-judged-store-judgeddifferences
     to: TEST-core-fief-reapproval

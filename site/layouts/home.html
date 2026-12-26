@@ -1,6 +1,6 @@
 {{- /*
 The landing page at the site root, styled by the design system (docs/dev/design-system.md). Its copy is in site/content/_index.md; the docs live under /docs/.
-It reads as a story: what OpenFief is, how it works, how to build on it and where it's going. Where it stands comes last, with decision counts taken from
+It reads as a story: what OpenFief is, how an agent trades, what it tracks and how to build on it. Where it stands comes last, with decision counts taken from
 the generated status page, so they are as current as the build.
 */ -}}
 {{- $docs := site.GetPage "/docs" -}}
@@ -35,7 +35,7 @@ the generated status page, so they are as current as the build.
         <p class="hero-lede">{{ .Params.lede }}</p>
         <p class="actions">
           <a class="button primary" href="{{ (site.GetPage "/docs/quickstart.md").RelPermalink }}">Take the tour</a>
-          <a class="button" href="{{ (site.GetPage "/docs/architecture.md").RelPermalink }}">How it works</a>
+          <a class="button" href="{{ (site.GetPage "/docs/agents.md").RelPermalink }}">How agents trade</a>
           <a class="button" href="{{ site.Params.repoURL }}">GitHub</a>
         </p>
       </div>

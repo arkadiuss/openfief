@@ -1707,6 +1707,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d959c264e8b1
+  - type: implements
+    from: SYM-m1-execution-app-router-router
+    to: REQ-execution-routed-once-reserved
+    created_at: 2026-12-25T07:02:11.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05287418358f
+  - type: covered_by
+    from: SYM-m1-execution-app-router-router
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:02:12.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26e8b16b44ce
   - type: verified_by
     from: SCEN-ui-approval-worth
     to: TEST-ui-approval-worth
@@ -1770,6 +1784,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5273b4c8b9c0
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection
+    to: REQ-core-simulated-connection
+    created_at: 2026-12-26T01:10:46.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3687428656e
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:10:46.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10441d0a9d19
+  - type: specified_by
+    from: REQ-core-agents-told
+    to: SCEN-core-agents-told
+    created_at: 2026-12-26T03:42:19.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-969d1df68a20
+  - type: implements
+    from: SYM-m1-cmd-core-wakeevents-wakeevents-killed
+    to: REQ-core-agents-told
+    created_at: 2026-12-26T03:43:58.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6421742f0850
+  - type: covered_by
+    from: SYM-m1-cmd-core-wakeevents-wakeevents-killed
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:43:58.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e7589fd0967
   - type: covered_by
     from: SYM-rights-internal-identity-app-grants-grants-bind
     to: TEST-identity-grants-end-with-install

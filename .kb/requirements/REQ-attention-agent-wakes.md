@@ -5,12 +5,12 @@ firmness: exploratory
 tags:
   - control-plane
   - decision:D-260
-semantic_text: An agent that failed three wakes in a row, or as many as the install sets, has one attention item until a wake is done; an agent that still runs five minutes after it was told to stop has one until its wake has ended; a fief with events that were set aside has one that the owner resolves, and none while its agent still fails; an active fief whose planned wake reached no agent for longer than a wake may take, or for which none could be planned for as long, or whose last three wakes, or as many as the install sets, reached no agent, or whose records can't be read, has one until an agent is reached, and none while agents are switched off.
+semantic_text: An agent that failed three wakes in a row, or as many as the install sets, has one attention item until a wake is done; an agent that still runs five minutes after it was told to stop has one until its wake has ended; a fief with events that were set aside has one that the owner resolves, and none while its agent still fails; an active fief whose planned wake reached no agent for longer than a wake may take, or for which none could be planned for as long, or whose last three wakes, or as many as the install sets, reached no agent, or whose records make no sense, has one until an agent is reached, and none while agents are switched off.
 rationale: An agent works unattended, so the owner has to learn when nobody looks after a fief. This is a reading of D-260, not the author's words.
 origin:
   kind: agent
-  ref: Author decisions D-130, D-196, D-239, D-247, D-260, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief and the findings of the reviews of agent trading's attention items, 2026-12-25
-  recorded_at: '2026-12-25T09:18:07.000Z'
+  ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on fiefs whose records can't be read, 2026-12-25
+  recorded_at: '2026-12-26T00:48:57.000Z'
 semantic_inventory:
   - claim_key: CLAIM-BC2D61292DD35AE9
     claim_text: An agent that failed three wakes in a row, or as many as the install sets, has one attention item until a wake is done
@@ -39,10 +39,10 @@ semantic_inventory:
       end: 326
     subjects:
       - attention.agent_wakes
-  - claim_key: CLAIM-20806FB9C3D443EE
-    claim_text: an active fief whose planned wake reached no agent for longer than a wake may take, or for which none could be planned for as long, or whose last three wakes, or as many as the install sets, reached no agent, or whose records can't be read, has one until an agent is reached, and none while agents are switched off
-    role: normative
-    status: ontology_gap
+  - claim_key: CLAIM-1C7487AC4EB04052
+    claim_text: an active fief whose planned wake reached no agent for longer than a wake may take, or for which none could be planned for as long, or whose last three wakes, or as many as the install sets, reached no agent, or whose records make no sense, has one until an agent is reached, and none while agents are switched off
+    role: descriptive
+    status: missing
     span:
       start: 328
       end: 642
@@ -50,16 +50,16 @@ semantic_inventory:
       - attention.agent_wakes
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: a7a6b882d08a68fcf8211eb9b52eb85e6fa0aed758869c87cdb83d34de6931cc
+semantic_source_hash: e04fcf81d895d4ca929458794c477ea1ac5782385c9c48c7824ec5f3d3c55c6c
 logic_claims:
   - CLAIM-BC2D61292DD35AE9
   - CLAIM-C3C4756595A22EDC
   - CLAIM-C5BD28AEE9D7275E
-  - CLAIM-20806FB9C3D443EE
+  - CLAIM-1C7487AC4EB04052
 id: REQ-attention-agent-wakes
 type: req
 ---
-An agent that failed three wakes in a row, or as many as the install sets, has one attention item until a wake is done; an agent that still runs five minutes after it was told to stop has one until its wake has ended; a fief with events that were set aside has one that the owner resolves, and none while its agent still fails; an active fief whose planned wake reached no agent for longer than a wake may take, or for which none could be planned for as long, or whose last three wakes, or as many as the install sets, reached no agent, or whose records can't be read, has one until an agent is reached, and none while agents are switched off.
+An agent that failed three wakes in a row, or as many as the install sets, has one attention item until a wake is done; an agent that still runs five minutes after it was told to stop has one until its wake has ended; a fief with events that were set aside has one that the owner resolves, and none while its agent still fails; an active fief whose planned wake reached no agent for longer than a wake may take, or for which none could be planned for as long, or whose last three wakes, or as many as the install sets, reached no agent, or whose records make no sense, has one until an agent is reached, and none while agents are switched off.
 
 ## Context
 
@@ -67,4 +67,4 @@ An agent works unattended, so the owner has to learn when nobody looks after a f
 
 ## Source
 
-Author decisions D-130, D-196, D-239, D-247, D-260, D-275, D-279, D-281, D-286, D-292 and D-294 in section 4 of docs/DESIGN.md, with the coordinator session's brief and the findings of the reviews of agent trading's attention items, 2026-12-25.
+Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on fiefs whose records can't be read, 2026-12-25.

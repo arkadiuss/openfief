@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: only where the fiefs' instruments for the market-data sync come from changed, now with those of open requests; the River client, its queues and its jobs are made as before. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: revaluations still run through the River client that newRevaluation returns; the theses are only also given the access, so that an edit has the leased fiefs' rights written anew by the job there is. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:1094257d974a6071f903d7ccf61a2132f0dce556000959677c3efb6997383341",
-  "startLine": 198,
-  "endLine": 260,
-  "recordedAt": "2026-12-26T06:34:20.937Z"
+  "codeHash": "sha256:a54ab3ac8b9fbc632c18c6654f087105b3977025c5d736ccebdcee9eee663197",
+  "startLine": 203,
+  "endLine": 265,
+  "recordedAt": "2026-12-26T08:14:20.236Z"
 }
