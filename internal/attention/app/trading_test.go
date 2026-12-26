@@ -155,7 +155,7 @@ func everything(name string) *fakeTrading {
 	f.unwoken = []app.UnwokenAgent{{Fief: name, Planned: at}, {Fief: name + "1", Since: at}, {Fief: name + "2", Unreadable: true}}
 	f.unvalued = []app.UnvaluedFief{{Account: "a", Fief: name, Since: at}}
 	for _, why := range []string{
-		"", "no_price", "price_too_old", "other_currency", "no_calendar", "price_disputed", "close_unconfirmed", "close_missing", "no_history", "flow_unvalued", "unheard_of",
+		"", "no_price", "price_too_old", "price_before_buy", "other_currency", "no_calendar", "price_disputed", "close_unconfirmed", "close_missing", "no_history", "flow_unvalued", "unheard_of",
 	} {
 		f.unchecked = append(f.unchecked, app.UnwatchedFief{Account: "a", Fief: name + why, Why: why, Symbol: name})
 		f.unjudged = append(f.unjudged, app.UnjudgedDays{Account: "a", Fief: name + why, Why: why, Symbol: name})
@@ -214,9 +214,12 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 		unstopped: []app.UnstoppedAgent{{Fief: "fief-1", Agent: "agent-1", Since: at, Why: "agents_off"}},
 		unwatched: []app.UnwatchedOrders{{Account: "account-1", Orders: 2}},
 		stuck:     []app.StuckIntents{{Account: "account-1", Fief: "fief-1", Intents: 2}},
-		unchecked: []app.UnwatchedFief{{Account: "account-1", Fief: "fief-1", Why: "price_too_old", Symbol: "ETF1"}},
-		unjudged:  []app.UnjudgedDays{{Account: "account-1", Fief: "fief-1", From: march(t, 2), Why: "close_missing", Symbol: "ETF1"}},
-		aside:     []app.EventsSetAside{{Fief: "fief-1", Events: 2, Latest: at}},
+		unchecked: []app.UnwatchedFief{
+			{Account: "account-1", Fief: "fief-1", Why: "price_before_buy", Symbol: "ETF1"},
+			{Account: "account-1", Fief: "fief-2", Why: "price_disputed", Symbol: "ETF1"},
+		},
+		unjudged: []app.UnjudgedDays{{Account: "account-1", Fief: "fief-1", From: march(t, 2), Why: "close_missing", Symbol: "ETF1"}},
+		aside:    []app.EventsSetAside{{Fief: "fief-1", Events: 2, Latest: at}},
 	})
 	for subject, want := range map[string]string{
 		"direct-trade account-1/order-7": "Somebody traded in this broker account directly, not through OpenFief: sold ETF1, 2 fills, the first 2026-03-02 09:04 UTC. " +
@@ -227,11 +230,14 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 			"Decide whether to sell what it holds, approve it again with a wider limit, or revoke it.",
 		"kill-stands everything": "A kill of everything stands since 2026-03-02 09:04 UTC. Its fiefs are suspended and keep what they hold; nothing was sold. " +
 			"No agent in it is woken or can trade. To go on, clear the kill, then approve each fief again: clearing starts nothing by itself.",
-		"fief-limit-unchecked account-1/fief-1": `Fief "fief-1" trades while its drawdown limit can't be checked: the latest price of ETF1 is too old. ` +
+		"fief-limit-unchecked account-1/fief-1": `Fief "fief-1" trades while its drawdown limit can't be checked: the latest price of ETF1 is from before the fief last bought it, so it may show a loss there isn't. ` +
 			"Nothing suspends it for falling too far meanwhile. Check that prices arrive for everything it holds. " +
 			"Kill its agent if you don't want to wait. This closes once the limit is checked again.",
+		"fief-limit-unchecked account-1/fief-2": `Fief "fief-2" trades while its drawdown limit can't be checked: two sources disagree on the price of ETF1. ` +
+			"Nothing suspends it for falling too far meanwhile. Compare the two prices and acknowledge the right one. " +
+			"Kill its agent if you don't want to wait. This closes once the limit is checked again.",
 		"fief-days-unjudged account-1/fief-1/2026-03-02": `OpenFief doesn't know what fief "fief-1" was worth at the end of 2026-03-02, nor of the days that follow it here without a value: ` +
-			"a day's price of ETF1 never came. If the fief fell past its drawdown limit then, nothing suspended it. Check that prices arrive for everything it holds. " +
+			"a day's price of ETF1 never came. OpenFief checked its drawdown limit by the latest prices it had, if at all, so a fall past it then may have gone unseen. Check that prices arrive for everything it holds. " +
 			"Look at what it holds and decide whether it goes on. This closes once the days have their values.",
 		"intents-stuck account-1/fief-1": `OpenFief can't read the rules of fief "fief-1", so orders that its agent asked for are neither sent nor ended, and the budget they reserve stays taken. ` +
 			"No order gets past the rules meanwhile. Check the database's health, or kill the agent, which ends them. This closes once the rules are read again.",

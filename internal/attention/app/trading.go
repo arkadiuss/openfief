@@ -586,7 +586,7 @@ func sayUnwatchedFief(f *UnwatchedFief) saying {
 // new detail would tell the owner again.
 func sayUnjudged(d *UnjudgedDays) saying {
 	return saying{subjectOf(d.Account, d.Fief, d.From.String()), fmt.Sprintf("OpenFief doesn't know what fief %q was worth at the end of %s, nor of the days that follow it here without a value: %s. "+
-		"If the fief fell past its drawdown limit then, nothing suspended it. %s Look at what it holds and decide whether it goes on. This closes once the days have their values.",
+		"OpenFief checked its drawdown limit by the latest prices it had, if at all, so a fall past it then may have gone unseen. %s Look at what it holds and decide whether it goes on. This closes once the days have their values.",
 		cut(d.Fief, maxNameInText), d.From, whyNoValue(d.Why, d.Symbol), afterNoValue(d.Why))}
 }
 
@@ -595,8 +595,9 @@ func whyNoValue(why, symbol string) string {
 	of := cut(symbol, maxNameInText)
 	said, known := map[string]string{
 		"":                  "the check fails",
-		"no_price":          "no price of " + of + " is stored",
+		"no_price":          "no recent price of " + of + " is stored",
 		"price_too_old":     "the latest price of " + of + " is too old",
+		"price_before_buy":  "the latest price of " + of + " is from before the fief last bought it, so it may show a loss there isn't",
 		"other_currency":    "the price of " + of + " is in another currency than the fief's lease",
 		"no_calendar":       "OpenFief doesn't know the trading days of " + of,
 		"price_disputed":    "two sources disagree on the price of " + of,
@@ -618,7 +619,7 @@ func afterNoValue(why string) string {
 		return "Check the database's health."
 	case "price_disputed":
 		return "Compare the two prices and acknowledge the right one."
-	case "no_price", "price_too_old", "close_unconfirmed", "close_missing":
+	case "no_price", "price_too_old", "price_before_buy", "close_unconfirmed", "close_missing":
 		return "Check that prices arrive for everything it holds."
 	}
 	return "Look at the account at the broker."

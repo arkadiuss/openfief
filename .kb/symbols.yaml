@@ -354401,3 +354401,143 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-projection
+  - id: SYM-fiefvalue-fiefs-worth-book-latestvalue
+    title: Book.LatestValue
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:45:03.127Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-execution-drawdown-latest-prices
+  - id: SYM-fiefvalue-fiefs-worth-book-valueunless
+    title: Book.valueUnless
+    status: active
+    sourceFile: internal/fiefs/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:45:11.681Z
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-value
+      - type: implements
+        target: REQ-fiefs-value
+  - id: SYM-fiefvalue-fiefs-app-worth-valuehistory-bought
+    title: ValueHistory.bought
+    status: active
+    sourceFile: internal/fiefs/app/worth.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:45:24.117Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-latest-prices
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-closehistory-ofunknownage
+    title: closeHistory.ofUnknownAge
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:45:36.287Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-value
+      - type: implements
+        target: REQ-execution-drawdown-latest-prices
+  - id: SYM-fiefvalue-fiefs-worth-test-testlatestvalue
+    title: TestLatestValue
+    status: active
+    sourceFile: internal/fiefs/worth_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:45:45.950Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-nocalendar
+    title: valuedFixture.noCalendar
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:45:55.611Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-fiefvalue-cmd-core-fiefvalue-test-testthelimitischeckedbyanystoredclose
+    title: TestTheLimitIsCheckedByAnyStoredClose
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:46:07.051Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-m1-cmd-core-drawdownwatch-test-valuedfixture-watchedby
+    title: valuedFixture.watchedBy
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:46:18.613Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-testalatepricehidesnofall
+    title: TestALatePriceHidesNoFall
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:46:29.451Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-valuedfixture-twoholdings
+    title: valuedFixture.twoHoldings
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:46:39.414Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-valuedfixture-wantwatched
+    title: valuedFixture.wantWatched
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
+      recorded_at: 2026-12-26T03:46:49.646Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch

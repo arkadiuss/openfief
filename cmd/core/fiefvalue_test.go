@@ -240,15 +240,16 @@ func TestAnUnknownValueSuspendsNothing(t *testing.T) {
 				{Instrument: f.in.String(), Date: demoDate(t, "2026-03-04"), Close: kernel.NewMoney(kernel.NewDecimal(10, 0), euro), Source: "market-1"},
 			}, nil))
 		}, fiefs.UnknownOtherCurrency},
-		"no calendar": {func(t *testing.T, f *valuedFixture) {
+		"no calendar, and bought since": {func(t *testing.T, f *valuedFixture) {
 			t.Helper()
-			f.venue = &simulatedVenue{loc: time.UTC}
-			f.restart(t)
-		}, fiefs.UnknownNoCalendar},
-		"a close too old": {func(t *testing.T, f *valuedFixture) {
+			f.noCalendar(t)
+			f.buy(t, "fief-1", "buy-2", 5)
+		}, fiefs.UnknownPriceBeforeBuy},
+		"a close too old, and bought since": {func(t *testing.T, f *valuedFixture) {
 			t.Helper()
 			f.on(t, "2026-03-11")
-		}, fiefs.UnknownPriceTooOld},
+			f.buy(t, "fief-1", "buy-2", 5)
+		}, fiefs.UnknownPriceBeforeBuy},
 		"no history": {func(t *testing.T, f *valuedFixture) {
 			t.Helper()
 			f.forgetBooks(t)
@@ -267,6 +268,49 @@ func TestAnUnknownValueSuspendsNothing(t *testing.T) {
 			}
 			r := f.get(t, "fief-1")
 			if v, err := f.fiefs.Valuation(t.Context(), &r); !errors.Is(err, fiefsapp.ErrFlowUnvalued) || !errors.Is(err, fiefs.ErrValueUnknown) {
+				t.Errorf("the value is %v, %v; want it refused", v, err)
+			}
+		})
+	}
+}
+
+// noCalendar leaves the fixture's market without a calendar.
+func (f *valuedFixture) noCalendar(t *testing.T) {
+	t.Helper()
+	f.venue = &simulatedVenue{loc: time.UTC}
+	f.restart(t)
+}
+
+// TestTheLimitIsCheckedByAnyStoredClose checks a fief by a close that values nothing else, as
+// it is too old or its age isn't known. A sale since changes nothing about that. The peak and
+// what a re-approval goes by stay unknown.
+func TestTheLimitIsCheckedByAnyStoredClose(t *testing.T) {
+	t.Parallel()
+	for name, prepare := range map[string]func(t *testing.T, f *valuedFixture){
+		"no calendar": func(t *testing.T, f *valuedFixture) { t.Helper(); f.noCalendar(t) },
+		"too old":     func(t *testing.T, f *valuedFixture) { t.Helper(); f.on(t, "2026-03-12") },
+		"too old, and sold some since": func(t *testing.T, f *valuedFixture) {
+			t.Helper()
+			f.on(t, "2026-03-12")
+			_, err := f.fill(t, f.place(t, "fief-1", "sell-1", execution.SideSell, 1), f.fillOf(t, "exec-sell", 1))
+			noErr(t, "selling", err)
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newValuedFixture(t)
+			f.holding(t)
+			f.on(t, "2026-03-05")
+			prepare(t, f)
+			if got := f.check(t); got.Reached || got.Unwatched() {
+				t.Fatalf("at the price it bought for the check found %+v, want an active fief whose limit is watched", got)
+			}
+			f.closeOf(t, "2026-03-03", "50")
+			if got := f.check(t); !got.Reached || got.Unwatched() {
+				t.Errorf("after the fall the check found %+v, want the fief suspended", got)
+			}
+			r := f.get(t, "fief-1")
+			if v, err := f.fiefs.Valuation(t.Context(), &r); !errors.Is(err, fiefs.ErrValueUnknown) {
 				t.Errorf("the value is %v, %v; want it refused", v, err)
 			}
 		})
