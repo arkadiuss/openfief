@@ -254,7 +254,7 @@ func TestDayOfThePlacing(t *testing.T) {
 }
 
 // TestInstrumentOfAFillByHand checks that the import's symbol doesn't matter, that the fill is
-// booked under the intent's, and that a purchase in another currency isn't its fill.
+// booked under the intent's, and that a purchase in another currency isn't its fill by itself.
 func TestInstrumentOfAFillByHand(t *testing.T) {
 	t.Parallel()
 	f := newHandFixture(t)
@@ -266,7 +266,7 @@ func TestInstrumentOfAFillByHand(t *testing.T) {
 	inEuro, err := ledger.NewBuy(imported(t, "6", 3), f.in, quantity(10), euro(900), euro(1))
 	noErr(t, "the purchase in euro", err)
 	f.imported(t, inEuro)
-	wantMatched(t, f.match(t), &executionapp.Matched{})
+	wantMatched(t, f.match(t), &executionapp.Matched{Held: f.holds(execution.HandMatch{Intent: "buy-1", Trade: trade(t, "6")}, execution.HeldOtherCurrency)})
 	f.state(t, "fief-1", fiefs.StateActive)
 	theirs := f.in
 	theirs.Symbol = "ELSE"
@@ -280,7 +280,7 @@ func TestInstrumentOfAFillByHand(t *testing.T) {
 }
 
 // TestAnOrderPlacedByHandIsNoUnwatchedOne has an order that the owner placed by hand
-// stand as filled in part, which no import leaves today: the rest isn't open at a broker that
+// stand as filled in part: the rest isn't open at a broker that
 // OpenFief should watch.
 func TestAnOrderPlacedByHandIsNoUnwatchedOne(t *testing.T) {
 	t.Parallel()

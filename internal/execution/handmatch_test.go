@@ -98,11 +98,32 @@ func TestMatchByHand(t *testing.T) {
 		"before it was sent": {
 			execution.HandBook{Orders: []execution.HandOrder{order("a", 6, func(o *execution.HandOrder) { o.Sent = march(t, 6) })}, Trades: one}, execution.HandMatches{},
 		},
-		"of more units":            {execution.HandBook{Orders: marked, Trades: trade(func(x *execution.ImportedTrade) { x.Quantity = units(11) })}, execution.HandMatches{}},
-		"of the other side":        {execution.HandBook{Orders: marked, Trades: trade(func(x *execution.ImportedTrade) { x.Side = execution.SideSell })}, execution.HandMatches{}},
-		"in another currency":      {execution.HandBook{Orders: marked, Trades: trade(func(x *execution.ImportedTrade) { x.Total = money(t, 1000, "EUR") })}, execution.HandMatches{}},
-		"in another, for a waiter": {execution.HandBook{Orders: waiting, Trades: trade(func(x *execution.ImportedTrade) { x.Total = money(t, 1000, "EUR") })}, execution.HandMatches{}},
-		"under another symbol":     {execution.HandBook{Orders: marked, Trades: trade(otherSymbol)}, fills("a", "t")},
+		"of more units": {execution.HandBook{Orders: marked, Trades: trade(func(x *execution.ImportedTrade) { x.Quantity = units(11) })}, held(execution.HeldMoreUnits, "a", "t")},
+		"of more units, for a waiter": {
+			execution.HandBook{Orders: waiting, Trades: trade(func(x *execution.ImportedTrade) { x.Quantity = units(11) })}, held(execution.HeldMoreUnits, "w", "t"),
+		},
+		"of the other side": {execution.HandBook{Orders: marked, Trades: trade(func(x *execution.ImportedTrade) { x.Side = execution.SideSell })}, execution.HandMatches{}},
+		"in another currency": {
+			execution.HandBook{Orders: marked, Trades: trade(func(x *execution.ImportedTrade) { x.Total = money(t, 1000, "EUR") })}, held(execution.HeldOtherCurrency, "a", "t"),
+		},
+		"in another, for a waiter": {
+			execution.HandBook{Orders: waiting, Trades: trade(func(x *execution.ImportedTrade) { x.Total = money(t, 1000, "EUR") })}, held(execution.HeldOtherCurrency, "w", "t"),
+		},
+		"it may be a part of a waiter":    {execution.HandBook{Orders: waiting, Trades: four}, held(execution.HeldWaitingPart, "w", "t")},
+		"a part before the waiter":        {execution.HandBook{Orders: []execution.HandOrder{order("w", 0, func(o *execution.HandOrder) { o.Sent = march(t, 6) })}, Trades: four}, execution.HandMatches{}},
+		"it may be a part, on a late day": {execution.HandBook{Orders: []execution.HandOrder{order("a", 5, func(*execution.HandOrder) {})}, Trades: four}, held(execution.HeldPartOtherDay, "a", "t")},
+		"a part past the limit":           {execution.HandBook{Orders: []execution.HandOrder{order("a", 4, limit(99))}, Trades: four}, held(execution.HeldPartPastLimit, "a", "t")},
+		"it fits one and hardly others": {
+			execution.HandBook{Orders: []execution.HandOrder{
+				handOrder(t, "a", 4), order("b", 4, func(o *execution.HandOrder) { fief2(o); o.Quantity = units(4) }), order("w", 0, func(o *execution.HandOrder) { fief2(o); o.Quantity = units(20) }),
+			}, Trades: one},
+			fills("a", "t"),
+		},
+		"it was asked about as more than another fief's": {
+			execution.HandBook{Orders: []execution.HandOrder{handOrder(t, "a", 4), order("w", 4, func(o *execution.HandOrder) { fief2(o); o.Quantity = units(4); asked(o) })}, Trades: one},
+			severalAnd(execution.HeldMoreUnits),
+		},
+		"under another symbol": {execution.HandBook{Orders: marked, Trades: trade(otherSymbol)}, fills("a", "t")},
 		"under another symbol, for a waiter": {
 			execution.HandBook{Orders: waiting, Trades: trade(otherSymbol)},
 			execution.HandMatches{Held: []execution.HeldTrade{{HandMatch: pairs("w", "t")[0], Why: execution.HeldWaiting, Symbol: symbol, TradeSymbol: "ELSE"}}},
@@ -111,7 +132,7 @@ func TestMatchByHand(t *testing.T) {
 			execution.HandBook{Orders: marked, Trades: trade(func(x *execution.ImportedTrade) { x.Total = money(t, 1001, "PLN") })}, held(execution.HeldPastLimit, "a", "t"),
 		},
 		"past the limit on another day": {
-			execution.HandBook{Orders: marked, Trades: trade(func(x *execution.ImportedTrade) { x.Total, x.Date = money(t, 1001, "PLN"), march(t, 12) })}, execution.HandMatches{},
+			execution.HandBook{Orders: marked, Trades: trade(func(x *execution.ImportedTrade) { x.Total, x.Date = money(t, 1001, "PLN"), march(t, 12) })}, held(execution.HeldPastLimit, "a", "t"),
 		},
 		"past the limit of one and not of the other": {
 			execution.HandBook{Orders: []execution.HandOrder{order("a", 4, limit(99)), order("b", 4, func(o *execution.HandOrder) { fief2(o); limit(101)(o) })}, Trades: one}, fills("b", "t"),

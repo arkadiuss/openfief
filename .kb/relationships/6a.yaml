@@ -1399,3 +1399,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6049f9a0eec3
+  - type: covered_by
+    from: SYM-approval-execution-app-handbook-left
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T14:46:08.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d69f4d51b5a
+  - type: implements
+    from: SYM-approval-execution-app-handbook-left
+    to: REQ-execution-hand-part
+    created_at: 2026-12-26T14:46:08.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79302b603276
+  - type: implements
+    from: SYM-approval-execution-app-handbook-left
+    to: REQ-execution-hand-cancel
+    created_at: 2026-12-26T14:46:08.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-540bb4d3aa43

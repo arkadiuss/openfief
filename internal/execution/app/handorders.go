@@ -33,10 +33,6 @@ var (
 	// ErrNotHeld reports an answer for a transaction that isn't held for the intent any more:
 	// it is another order's fill, or the import lost it.
 	ErrNotHeld = errors.New("the transaction isn't held for the intent")
-	// ErrPart reports the owner's word that a transaction is a part of an order. No part is
-	// booked alone, and the transaction stays held: once the owner has said of the others that
-	// they aren't of the order, those left that make it up are its fill.
-	ErrPart = errors.New("a transaction that is a part of an order isn't booked yet")
 	// ErrHeldForOwner reports an intent that its agent or its expiry can't end, since a
 	// transaction is held for it until the owner has answered.
 	ErrHeldForOwner = errors.New("a transaction may be the intent's order, and the owner hasn't answered yet")
@@ -254,11 +250,13 @@ func (h *HandOrders) Fitting(ctx context.Context, id execution.IntentID, on kern
 // Answer records whether the held transaction is the intent's order (Matched.Held). If it isn't,
 // it is never matched to that intent, and is the owner's own trade once it is held for none.
 //
-// If it is, it is the intent's fill, past the limit or not. An intent that waited is marked as
-// placed on its day. One that ended before the owner answered, by a suspension or a kill, takes
+// If it is, it is the intent's fill, whatever its price and units. One of fewer units than the
+// order is a partial fill, and the order waits on for the rest. One of more units, or past the
+// limit, suspends the fief for the breach, and one in another currency is kept, as any the
+// fief's books can't take. An intent that waited is marked as placed on its day. One that ended before the owner answered, by a suspension or a kill, takes
 // the fill all the same, with the breach of a fill that has no reservation. One held as a
 // transaction the import had lost (execution.HeldLost) is that one from then on, and no second
-// fill. One held as a part of an order fails with ErrPart and stays held.
+// fill.
 //
 // It fails with ErrNotHeld once the transaction isn't held for the intent any more, but the same
 // answer again changes nothing.
@@ -268,10 +266,10 @@ func (h *HandOrders) Answer(ctx context.Context, m execution.HandMatch, is bool,
 	})
 }
 
-// Cancel ends an order the owner marked as placed that no transaction is matched to, on their
-// word that it won't be filled, and releases its reservation. A transaction imported later is
+// Cancel ends an order the owner marked as placed, or what is left of one filled in parts, on their
+// word that it won't be filled further, and releases what is still reserved for it. A transaction imported later is
 // then their own trade, which the caller warns them of, and so is one held for the order. It fails
-// with ErrMatched for one that is filled, after booking the fill if a run before couldn't, and
+// with ErrMatched for one that is filled, or while a part of it isn't booked, after booking what a run before couldn't, and
 // with ErrNotByHand for an intent that isn't marked: one that waits is denied
 // (BudgetLedger.Deny). One whose fill is kept can be cancelled once the owner answered that the
 // fill isn't the fief's, and fails with ErrFillKept before. Of an order filled in parts, those
@@ -384,8 +382,9 @@ func (h *HandOrders) correct(ctx context.Context, p *PlacedByHand) error {
 	return h.publish(ctx, eventDayCorrected, &execution.HandMatch{Intent: p.Intent}, p.Session, at)
 }
 
-// unfilled fails with ErrMatched when transactions are matched to the intent, unless the fief's
-// books didn't take one of them and the others are booked. The owner then says that it isn't the fief's (BudgetLedger.NotTheFiefs),
+// unfilled fails with ErrMatched when the transactions matched to the intent are all of its order, or
+// one of them is still to be booked, unless the fief's books didn't take one of them and the others
+// are booked. The owner then says that it isn't the fief's (BudgetLedger.NotTheFiefs),
 // before the order can end without it.
 func (h *HandOrders) unfilled(ctx context.Context, account ledger.AccountID, id execution.IntentID) error {
 	fills, err := h.store.HandFills(ctx, account)
@@ -414,7 +413,7 @@ func (h *HandOrders) unfilled(ctx context.Context, account ledger.AccountID, id 
 		}
 		anyKept = true
 	}
-	if !anyKept {
+	if !anyKept && left(fills, &p.Intent).Sign() <= 0 {
 		return ErrMatched
 	}
 	return nil
@@ -438,9 +437,6 @@ func (h *HandOrders) answered(ctx context.Context, a *HandAnswer) error {
 			return nil
 		}
 		return ErrNotHeld
-	}
-	if a.Is && held[i].Why == execution.HeldPart {
-		return ErrPart
 	}
 	return h.take(ctx, b, a, held[i].Why)
 }
@@ -470,11 +466,16 @@ func (h *HandOrders) accept(ctx context.Context, b *handBook, a *HandAnswer, why
 	}
 	t := b.trades[a.Trade]
 	event := eventTheOrder
-	if why == execution.HeldWaiting {
-		// The event of an intent that waited is that it is routed.
-		route := h.ledger.placeByHand
-		if event = ""; b.ended(a.Intent) {
-			route, event = h.ledger.placedAfterAll, eventLate
+	ended := b.ended(a.Intent)
+	if ended {
+		event = eventLate
+	}
+	// One that ended and has a part already was marked with it.
+	if b.waits(a.Intent) && !b.filled(a.Intent) {
+		route := h.ledger.placedAfterAll
+		if !ended {
+			// The event of an intent that waited is that it is routed.
+			route, event = h.ledger.placeByHand, ""
 		}
 		if err := h.mark(ctx, &PlacedByHand{Intent: a.Intent, Account: a.Account, On: t.Date, Session: a.Session}, route); err != nil {
 			return err
@@ -509,7 +510,7 @@ func (h *HandOrders) settle(ctx context.Context, b *handBook) (Matched, error) {
 	if failed := h.holds(ctx, b, found.Held, at); failed != nil {
 		return Matched{}, failed
 	}
-	out.Missing, err = h.missing(ctx, b, found.Held, at)
+	out.Missing, err = h.missing(ctx, b, &found, at)
 	return out, err
 }
 
@@ -533,15 +534,15 @@ func (h *HandOrders) holds(ctx context.Context, b *handBook, held []execution.He
 }
 
 // missing tells the owner of the marked orders whose transaction should be in the import by now,
-// with those held that may be parts of one.
-func (h *HandOrders) missing(ctx context.Context, b *handBook, held []execution.HeldTrade, at time.Time) ([]MissingTrade, error) {
+// or the rest of it, with those held that may be parts of one. found is what this run matched.
+func (h *HandOrders) missing(ctx context.Context, b *handBook, found *execution.HandMatches, at time.Time) ([]MissingTrade, error) {
 	var out []MissingTrade
 	for i := range b.open {
 		o := &b.open[i]
-		if !o.Missing(b.latest) || b.filled(o.Intent) {
+		if !o.Missing(b.latest) || slices.ContainsFunc(found.Fills, func(m execution.HandMatch) bool { return m.Intent == o.Intent }) {
 			continue
 		}
-		gone := MissingTrade{Intent: o.Intent, Parts: partsOf(o.Intent, held)}
+		gone := MissingTrade{Intent: o.Intent, Parts: partsOf(o.Intent, found.Held)}
 		out = append(out, gone)
 		named := gone.Parts
 		if len(named) == 0 {
@@ -664,7 +665,8 @@ func (h *HandOrders) booked(ctx context.Context, b *handBook, f *HandFill) (Plac
 	}
 	name := execution.BrokerOrderID(f.Trade)
 	if p.Order != nil {
-		if p.Order.Confirmed() || p.booked(f.Trade) {
+		// A done order takes no more, but for one placed late, which is over from the start.
+		if p.booked(f.Trade) || (p.Order.Confirmed() && !p.placedLate()) {
 			return p, nil
 		}
 		// It is another part of the order, which has the name of the first one booked.

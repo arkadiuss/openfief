@@ -1721,3 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb0713c8c7d0
+  - type: covered_by
+    from: SYM-approval-execution-app-handbook-placed-placedlate
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T14:46:42.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c701fa7f1b30
+  - type: implements
+    from: SYM-approval-execution-app-handbook-placed-placedlate
+    to: REQ-execution-hand-question
+    created_at: 2026-12-26T14:46:42.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dff10968f56c

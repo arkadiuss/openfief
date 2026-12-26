@@ -10,14 +10,16 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-// HandOrder is an intent whose order the owner places by hand, and that no trade is matched to.
+// HandOrder is an intent whose order the owner places by hand, or what is left of it once trades
+// are matched to a part of it.
 type HandOrder struct {
 	Intent     IntentID
 	Fief       fiefs.ID
 	Instrument ledger.Instrument
 	Side       Side
-	Quantity   kernel.Quantity
-	Limit      kernel.Money
+	// Quantity is what no trade is matched to yet, the whole order at first.
+	Quantity kernel.Quantity
+	Limit    kernel.Money
 	// Sent is the day the agent sent it, in UTC.
 	Sent kernel.Date
 	// Placed is the day the owner says they placed it, and Marked when they said so. Both are
@@ -27,7 +29,7 @@ type HandOrder struct {
 	// Asked are the trades the owner was asked about for it and hasn't answered no to.
 	Asked []fiefs.FillID
 	// Ended says that the intent ended before the owner said anything of its order. What they
-	// were asked by then stays open.
+	// were asked by then stays open, one by one for an order filled in parts.
 	Ended bool
 }
 
@@ -92,6 +94,18 @@ const (
 	// HeldPart: it has fewer units than a marked order and may be a part of it, but it isn't
 	// certain which trades make up the order.
 	HeldPart HeldWhy = "part"
+	// HeldWaitingPart: it may be a part of the order of an intent that the owner hasn't marked as
+	// placed.
+	HeldWaitingPart HeldWhy = "waiting_part"
+	// HeldPartPastLimit: it may be a part of a marked order but for the price, which is past the
+	// limit.
+	HeldPartPastLimit HeldWhy = "part_past_limit"
+	// HeldPartOtherDay: it may be a part of a marked order but for the day.
+	HeldPartOtherDay HeldWhy = "part_other_day"
+	// HeldMoreUnits: it has more units than the order, marked or not.
+	HeldMoreUnits HeldWhy = "more_units"
+	// HeldOtherCurrency: it was paid in another currency than the order's, marked or not.
+	HeldOtherCurrency HeldWhy = "other_currency"
 	// HeldLost: the intent's fill is gone from the import, and it may be that one, or a part of
 	// it, under another name.
 	HeldLost HeldWhy = "lost"
@@ -103,11 +117,14 @@ const (
 // quantity and the currency are the same, it isn't priced past the limit, and it is dated within
 // DaysToMatch of the day of the placing. Of several such intents of one fief the one marked first
 // takes it, and of several such trades it takes the earliest. Trades of one day that make up
-// exactly the quantity are its fill too, when nothing else could be meant (partsOf). Symbols aren't compared: they are
-// the institution's, and the fill is booked under the intent's own instrument.
+// exactly the quantity are its fill too, when nothing else could be meant (partsOf). Once the
+// owner said that a trade is a part of an order, the same goes for what is left of it. Symbols
+// aren't compared: they are the institution's, and the fill is booked under the intent's own
+// instrument.
 //
-// Whatever could be taken for the wrong order is held for the owner's answer instead (HeldWhy).
-// Any other trade is the owner's own, one in another currency included.
+// Any other trade of an order's instrument and side, dated on or after the first day the order can
+// have been placed on, is held for the owner's answer (HeldWhy), however little it looks like the
+// order. The rest are the owner's own.
 func (b *HandBook) Match() HandMatches {
 	m := matching{denied: b.Denied, orders: slices.Clone(b.Orders)}
 	slices.SortFunc(m.orders, func(a, b HandOrder) int { return cmp.Or(a.Marked.Compare(b.Marked), cmp.Compare(a.Intent, b.Intent)) })
@@ -223,10 +240,11 @@ func (o *HandOrder) asked(t *ImportedTrade) bool { return slices.Contains(o.Aske
 // sent it, since that day is UTC's and the institution's may be another.
 func (o *HandOrder) earliest() kernel.Date { return o.Sent.AddDays(-1) }
 
-// fitsWaiting is fits for an intent the owner said nothing of yet, whatever t cost.
+// fitsWaiting is fits for an intent the owner said nothing of yet and a t of no more units,
+// whatever t cost.
 func (o *HandOrder) fitsWaiting(t *ImportedTrade) HeldWhy {
-	if !o.Quantity.Equal(t.Quantity) || t.Date.Before(o.earliest()) || (o.Ended && !o.asked(t)) {
-		return fitsNot
+	if t.Quantity.Cmp(o.Quantity) < 0 {
+		return HeldWaitingPart
 	}
 	return HeldWaiting
 }
@@ -234,43 +252,48 @@ func (o *HandOrder) fitsWaiting(t *ImportedTrade) HeldWhy {
 // fits says how t fits o, unless the owner said that it isn't of it.
 func (m *matching) fits(o *HandOrder, t *ImportedTrade) HeldWhy {
 	switch {
-	case slices.Contains(m.denied, HandMatch{o.Intent, t.ID}), !o.sameKind(t):
+	case slices.Contains(m.denied, HandMatch{o.Intent, t.ID}), !o.mayBe(t):
 		return fitsNot
+	case !o.Limit.Currency().Equal(t.Total.Currency()):
+		return HeldOtherCurrency
+	case t.Quantity.Cmp(o.Quantity) > 0:
+		return HeldMoreUnits
 	case o.Placed.IsZero():
 		return o.fitsWaiting(t)
 	}
 	return o.fitsMarked(t)
 }
 
-// sameKind says whether t is of what o trades: the instrument by its ISIN, the side and the
-// currency.
-func (o *HandOrder) sameKind(t *ImportedTrade) bool {
-	return o.Instrument.ISIN == t.Instrument.ISIN && o.Side == t.Side && o.Limit.Currency().Equal(t.Total.Currency())
+// mayBe says whether t can be of o at all: it is of the same instrument, by its ISIN, on the same
+// side, and not dated before o can have been placed. Of an intent that ended, only what the owner
+// was asked about can be.
+func (o *HandOrder) mayBe(t *ImportedTrade) bool {
+	return o.Instrument.ISIN == t.Instrument.ISIN && o.Side == t.Side && !t.Date.Before(o.earliest()) && (!o.Ended || o.asked(t))
 }
 
-// fitsMarked is fits for an order the owner marked as placed.
+// fitsMarked is fits for an order the owner marked as placed and a t of no more units.
 func (o *HandOrder) fitsMarked(t *ImportedTrade) HeldWhy {
-	f, more := t.Fill(), t.Quantity.Cmp(o.Quantity)
-	past, inDays := f.pastLimit(o.Side, o.Limit), !t.Date.Before(o.Placed) && !t.Date.After(o.Placed.AddDays(DaysToMatch))
-	switch {
-	case more > 0, past && (more < 0 || !inDays):
-		return fitsNot
-	case past:
-		return HeldPastLimit
-	case more < 0:
-		return partIf(inDays)
-	case inDays:
-		return fitsAll
-	case t.Date.Before(o.earliest()):
-		return fitsNot
+	f, past, otherDay, all := t.Fill(), HeldPastLimit, HeldOtherDay, fitsAll
+	if t.Quantity.Cmp(o.Quantity) < 0 {
+		past, otherDay, all = HeldPartPastLimit, HeldPartOtherDay, HeldPart
 	}
-	return HeldOtherDay
+	switch {
+	case f.pastLimit(o.Side, o.Limit):
+		return past
+	case t.Date.Before(o.Placed), t.Date.After(o.Placed.AddDays(DaysToMatch)):
+		return otherDay
+	}
+	return all
 }
 
-// partIf returns HeldPart for a trade in the days its order's can be dated, and fitsNot else.
-func partIf(inDays bool) HeldWhy {
-	if inDays {
-		return HeldPart
+// unlikely says whether a trade that fits an order in the way w keeps no other order from taking
+// it as one of its parts: that order fits it better.
+func (w HeldWhy) unlikely() bool {
+	switch w {
+	case fitsNot, HeldWaitingPart, HeldPartPastLimit, HeldPartOtherDay, HeldMoreUnits, HeldOtherCurrency:
+		return true
+	case fitsAll, HeldWaiting, HeldSeveral, HeldPastLimit, HeldOtherDay, HeldPart, HeldLost:
+		return false
 	}
-	return fitsNot
+	return false
 }

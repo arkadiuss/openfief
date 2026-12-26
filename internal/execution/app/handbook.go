@@ -17,8 +17,8 @@ import (
 // handBook is an account's orders placed by hand and what its import says, as of one moment.
 type handBook struct {
 	account ledger.AccountID
-	// open are the orders with no match: the marked ones, those that wait, and those that ended
-	// before the owner answered for a transaction. fills are the matches.
+	// open are the orders with units that nothing is matched to: the marked ones, those that wait,
+	// and those that ended before the owner answered for a transaction. fills are the matches.
 	open    []execution.HandOrder
 	fills   []HandFill
 	answers []HandAnswer
@@ -163,9 +163,26 @@ func (b *handBook) answered(m *execution.HandMatch, is bool) bool {
 		(is && slices.ContainsFunc(b.fills, func(f HandFill) bool { return f.HandMatch == *m }))
 }
 
+// waits says whether the owner hasn't marked the open order of the intent.
+func (b *handBook) waits(id execution.IntentID) bool {
+	return slices.ContainsFunc(b.open, func(o execution.HandOrder) bool { return o.Intent == id && o.Placed.IsZero() })
+}
+
 // ended says whether the intent ended before the owner said anything of its order.
 func (b *handBook) ended(id execution.IntentID) bool {
 	return slices.ContainsFunc(b.open, func(o execution.HandOrder) bool { return o.Intent == id && o.Ended })
+}
+
+// left returns how many of the units of the order of i no transaction is matched to. One whose
+// fill the fief's books didn't take counts as matched.
+func left(fills []HandFill, i *execution.Intent) kernel.Quantity {
+	units := i.Quantity
+	for j := range fills {
+		if fills[j].Intent == i.ID {
+			units = units.Sub(fills[j].Import.Quantity)
+		}
+	}
+	return units
 }
 
 // filled says whether a transaction is matched to the intent.
@@ -204,7 +221,7 @@ func (h *HandOrders) read(ctx context.Context, account ledger.AccountID) (*handB
 	return b, h.readOrders(ctx, b)
 }
 
-// readOrders adds the orders that nothing is matched to.
+// readOrders adds the orders with units that nothing is matched to.
 func (h *HandOrders) readOrders(ctx context.Context, b *handBook) error {
 	for _, read := range []func(context.Context, *handBook) error{h.readMarked, h.readWaiting, h.readEnded} {
 		if err := read(ctx, b); err != nil {
@@ -218,24 +235,21 @@ func (h *HandOrders) readOrders(ctx context.Context, b *handBook) error {
 	return nil
 }
 
-// readMarked adds the marked orders that nothing is matched to and that weren't cancelled.
+// readMarked adds what is left of the marked orders that aren't done.
 func (h *HandOrders) readMarked(ctx context.Context, b *handBook) error {
 	placed, err := h.store.PlacedOn(ctx, b.account)
 	if err != nil {
 		return fmt.Errorf("reading the orders placed by hand: %w", err)
 	}
 	for i := range placed {
-		if b.filled(placed[i].Intent) {
-			continue
-		}
 		p, err := h.ledger.store.Intent(ctx, placed[i].Intent)
 		if err != nil {
 			return fmt.Errorf("reading an intent: %w", err)
 		}
-		if p.Intent.State != execution.StateRouted || p.Order != nil {
+		o := b.handOrderOf(&p.Intent)
+		if p.Intent.State != execution.StateRouted || (p.Order != nil && p.Order.Confirmed()) || o.Quantity.Sign() <= 0 {
 			continue
 		}
-		o := handOrderOf(&p.Intent)
 		o.Placed, o.Marked = placed[i].On, placed[i].Marked
 		if o.Sent, err = dayOf(placed[i].Sent); err != nil {
 			return err
@@ -266,7 +280,7 @@ func (h *HandOrders) readWaiting(ctx context.Context, b *handBook) error {
 		if err != nil {
 			return fmt.Errorf("reading an intent: %w", err)
 		}
-		o := handOrderOf(&p.Intent)
+		o := b.handOrderOf(&p.Intent)
 		if o.Sent, err = dayOf(waiting[i].SubmittedAt); err != nil {
 			return err
 		}
@@ -286,23 +300,23 @@ func (h *HandOrders) readEnded(ctx context.Context, b *handBook) error {
 		if err != nil {
 			return fmt.Errorf("reading an intent: %w", err)
 		}
-		if p.Intent.State != execution.StateReleased || p.Intent.Route != "" {
+		o := b.handOrderOf(&p.Intent)
+		o.Ended = p.Intent.State == execution.StateReleased && (p.Intent.Route == "" || p.placedLate())
+		if !o.Ended || o.Quantity.Sign() <= 0 {
 			continue
 		}
-		o := handOrderOf(&p.Intent)
-		o.Ended = true
 		b.open = append(b.open, o)
 	}
 	return nil
 }
 
-// asked returns the transactions the owner was asked about and didn't say no to, for each intent
-// that isn't filled.
+// asked returns the transactions the owner was asked about for each intent, without those they
+// said no to and those that are its fill.
 func (b *handBook) asked() map[execution.IntentID][]fiefs.FillID {
 	out := map[execution.IntentID][]fiefs.FillID{}
 	for key := range b.notes {
 		m := &key.match
-		if key.kind != eventHeld || !b.has(m.Trade) || b.filled(m.Intent) || b.answered(m, false) {
+		if key.kind != eventHeld || !b.has(m.Trade) || b.answered(m, false) || b.answered(m, true) {
 			continue
 		}
 		out[m.Intent] = append(out[m.Intent], m.Trade)
@@ -310,9 +324,15 @@ func (b *handBook) asked() map[execution.IntentID][]fiefs.FillID {
 	return out
 }
 
-// handOrderOf returns what i orders.
-func handOrderOf(i *execution.Intent) execution.HandOrder {
-	return execution.HandOrder{Intent: i.ID, Fief: i.Fief, Instrument: i.Instrument, Side: i.Side, Quantity: i.Quantity, Limit: i.Limit}
+// handOrderOf returns what is left of the order of i.
+func (b *handBook) handOrderOf(i *execution.Intent) execution.HandOrder {
+	return execution.HandOrder{Intent: i.ID, Fief: i.Fief, Instrument: i.Instrument, Side: i.Side, Quantity: left(b.fills, i), Limit: i.Limit}
+}
+
+// placedLate says whether the owner said of an intent that had ended that they had placed it by
+// hand all the same (PlacedAfterAll). One they cancelled since has an order with no fill.
+func (p *Placed) placedLate() bool {
+	return p.Intent.State == execution.StateReleased && p.Intent.Route == execution.RouteByHand && (p.Order == nil || len(p.Order.Fills) > 0)
 }
 
 // placeByHand routes the waiting intent of p as placed by hand, and returns its fief.

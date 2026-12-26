@@ -67,14 +67,17 @@ func TestOrderByHandInParts(t *testing.T) {
 	}
 }
 
-// TestPartsImportedBeforeTheMarking checks that the owner is shown every part first.
+// TestPartsImportedBeforeTheMarking checks that parts are held for an intent that waits, and that
+// the owner is shown every part before the marking makes them its fill.
 func TestPartsImportedBeforeTheMarking(t *testing.T) {
 	t.Parallel()
 	f := newHandFixture(t)
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
 	f.bought(t, "7", 3, 4, "396")
 	f.bought(t, "8", 3, 6, "600")
-	wantMatched(t, f.match(t), &executionapp.Matched{})
+	if got := f.match(t); len(got.Fills) > 0 || len(got.Held) != 2 {
+		t.Errorf("before the marking matched %+v, want both parts held", got)
+	}
 	shown, err := f.hand.Fitting(t.Context(), "buy-1", marchDay(t, 2))
 	noErr(t, "looking", err)
 	if len(shown.Fills) != 2 || len(shown.Held) > 0 {
@@ -226,8 +229,8 @@ func TestLostFillInOtherParts(t *testing.T) {
 	}
 }
 
-// TestPartsAskedAboutForAnotherFief checks that parts one of which the owner was asked about for
-// another fief's intent fill nothing before they answer.
+// TestPartsAskedAboutForAnotherFief checks that parts the owner was asked about for another fief's
+// intent, as the whole and as more than its order, fill nothing before they answer.
 func TestPartsAskedAboutForAnotherFief(t *testing.T) {
 	t.Parallel()
 	f := newHandFixture(t)
@@ -236,12 +239,168 @@ func TestPartsAskedAboutForAnotherFief(t *testing.T) {
 	f.bought(t, "7", 3, 4, "396")
 	f.bought(t, "8", 3, 6, "600")
 	f.match(t)
-	f.told(t, "by_hand.held", 1)
+	f.told(t, "by_hand.held", 2)
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
-	if got := f.mark(t, "buy-1"); len(got.Fills) > 0 || len(got.Held) != 3 {
-		t.Errorf("matched %+v, want both parts held, and one for the other fief as well", got)
+	if got := f.mark(t, "buy-1"); len(got.Fills) > 0 || len(got.Held) != 4 {
+		t.Errorf("matched %+v, want both parts held for either fief", got)
 	}
 	f.answer(t, execution.HandMatch{Intent: "buy-2", Trade: trade(t, "7")}, false)
+	f.fills(t, "0 0")
+	f.answer(t, execution.HandMatch{Intent: "buy-2", Trade: trade(t, "8")}, false)
 	f.fills(t, "2 2 10")
 	f.want(t, "buy-2", "awaiting_approval")
+}
+
+// TestYesToAPart checks that a part the owner says is the order's is a partial fill, of an order
+// they marked and of an intent that waited, that the rest keeps its reservation, that the owner is
+// told when it doesn't come, and that it is matched as an order is.
+func TestYesToAPart(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		marked bool
+		why    execution.HeldWhy
+	}{
+		"of a marked order": {true, execution.HeldPart}, "of an intent that waits": {false, execution.HeldWaitingPart},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newHandFixture(t)
+			f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+			if tt.marked {
+				f.mark(t, "buy-1")
+			}
+			f.partSaidYes(t, tt.why)
+			f.restComes(t)
+		})
+	}
+}
+
+// partSaidYes imports four of the ten units of buy-1, held for the reason why, and checks that the
+// owner's yes books them once and keeps the rest reserved.
+func (f *handFixture) partSaidYes(t *testing.T, why execution.HeldWhy) {
+	t.Helper()
+	f.bought(t, "7", 3, 4, "396")
+	wantMatched(t, f.match(t), &executionapp.Matched{Held: f.holds(first(t), why)})
+	for range 2 {
+		wantMatched(t, f.answer(t, first(t), true), &executionapp.Matched{})
+		f.want(t, "buy-1", "routed partially_filled 4 at 99 fee 1")
+	}
+	f.told(t, "intent.routed", 1)
+	f.state(t, "fief-1", fiefs.StateActive)
+	if n := f.reservations(t); n != 1 {
+		t.Errorf("%d reservations are left, want that of the rest", n)
+	}
+}
+
+// restComes checks that the owner is told once that the other six units of buy-1 are missing, and
+// that two parts of a later day then fill them.
+func (f *handFixture) restComes(t *testing.T) {
+	t.Helper()
+	noErr(t, "the import's later day", f.laterDay(t, 9))
+	for range 2 {
+		wantMatched(t, f.match(t), &executionapp.Matched{Missing: []executionapp.MissingTrade{{Intent: "buy-1"}}})
+	}
+	f.told(t, "by_hand.missing", 1)
+	f.bought(t, "8", 5, 2, "200")
+	f.bought(t, "9", 5, 4, "400")
+	if got := f.match(t); len(got.Fills) != 2 || len(got.Held)+len(got.Missing) > 0 {
+		t.Errorf("with the rest matched %+v, want its two parts", got)
+	}
+	f.fills(t, "3 3 10")
+	f.state(t, "fief-1", fiefs.StateActive)
+	if n := f.reservations(t); n != 0 {
+		t.Errorf("%d reservations are left, want none", n)
+	}
+}
+
+// reservations is how many reservations fief-1 has.
+func (f *handFixture) reservations(t *testing.T) int {
+	t.Helper()
+	r := f.get(t, "fief-1")
+	return len(r.Fief.Budget.Reservations())
+}
+
+// laterDay has the import say what cash there was on a day of March.
+func (f *handFixture) laterDay(t *testing.T, day int) error {
+	t.Helper()
+	_, err := f.imports.Import(t.Context(), nil, []ledger.BalanceAssertion{ledger.CashAssertion(manualAccount, marchDay(t, day), zloty(t, "0"))})
+	return err //nolint:wrapcheck // the test reads the use case's own error
+}
+
+// TestCancelOfTheRest checks that the owner can end what is left of an order filled in part, which
+// keeps the part, and that a transaction imported after that is their own.
+func TestCancelOfTheRest(t *testing.T) {
+	t.Parallel()
+	f := inParts(t)
+	f.bought(t, "7", 3, 4, "396")
+	f.match(t)
+	f.answer(t, first(t), true)
+	if _, err := f.hand.CorrectDay(t.Context(), "buy-1", marchDay(t, 1), ownerSessionID); !errors.Is(err, executionapp.ErrMatched) {
+		t.Errorf("correcting its day: %v, want ErrMatched", err)
+	}
+	noErr(t, "cancelling the rest", f.hand.Cancel(t.Context(), "buy-1", ownerSessionID))
+	f.want(t, "buy-1", "routed committed 4 at 99 fee 1")
+	if n := f.reservations(t); n != 0 {
+		t.Errorf("%d reservations are left, want none", n)
+	}
+	f.bought(t, "8", 3, 6, "600")
+	wantMatched(t, f.match(t), &executionapp.Matched{})
+	f.fills(t, "1 1 4")
+}
+
+// TestPartsOfAnIntentThatEnded checks that the owner can say yes to each part they were asked
+// about before a suspension ended the intent, and that all are booked.
+func TestPartsOfAnIntentThatEnded(t *testing.T) {
+	t.Parallel()
+	f := newHandFixture(t)
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	f.bought(t, "7", 3, 4, "396")
+	f.bought(t, "8", 4, 6, "600")
+	f.match(t)
+	f.told(t, "by_hand.held", 2)
+	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
+	noErr(t, "suspending", err)
+	f.want(t, "buy-1", "released")
+	wantMatched(t, f.answer(t, first(t), true), &executionapp.Matched{Held: f.holds(pair(t, "8"), execution.HeldWaiting)})
+	f.want(t, "buy-1", "released committed 4 at 99 fee 1")
+	f.bought(t, "9", 4, 6, "600")
+	wantMatched(t, f.answer(t, pair(t, "8"), true), &executionapp.Matched{})
+	f.fills(t, "2 2 10")
+	f.told(t, "by_hand.the_order_late", 2)
+	wantMatched(t, f.match(t), &executionapp.Matched{})
+}
+
+// TestYesToWhatIsNoFillOfTheOrder checks that a transaction of more units is booked, which
+// suspends the fief, and that one in another currency is kept for the owner.
+func TestYesToWhatIsNoFillOfTheOrder(t *testing.T) {
+	t.Parallel()
+	t.Run("more units", func(t *testing.T) {
+		t.Parallel()
+		f := inParts(t)
+		f.bought(t, "7", 3, 11, "1100")
+		wantMatched(t, f.match(t), &executionapp.Matched{Held: f.holds(first(t), execution.HeldMoreUnits)})
+		f.state(t, "fief-1", fiefs.StateActive)
+		f.answer(t, first(t), true)
+		f.want(t, "buy-1", "routed committed 11 at 100 fee 1")
+		f.state(t, "fief-1", fiefs.StateSuspended)
+	})
+	t.Run("another currency", func(t *testing.T) {
+		t.Parallel()
+		f := inParts(t)
+		eur, err := kernel.ParseCurrency("EUR")
+		noErr(t, "the currency", err)
+		euro := func(n int64) kernel.Money { return kernel.NewMoney(kernel.NewDecimal(n, 0), eur) }
+		tx, err := ledger.NewBuy(imported(t, "7", 3), f.in, quantity(10), euro(230), euro(1))
+		noErr(t, "the purchase", err)
+		f.imported(t, tx)
+		wantMatched(t, f.match(t), &executionapp.Matched{Held: f.holds(first(t), execution.HeldOtherCurrency)})
+		f.answer(t, first(t), true)
+		f.want(t, "buy-1", "routed")
+		f.fills(t, "1 0")
+		f.state(t, "fief-1", fiefs.StateSuspended)
+		_, err = f.ledger.NotTheFiefs(t.Context(), "fief-1", f.keptFor(t, "fief-1"), ownerSessionID)
+		noErr(t, "answering", err)
+		noErr(t, "cancelling", f.hand.Cancel(t.Context(), "buy-1", ownerSessionID))
+		f.want(t, "buy-1", "released cancelled")
+	})
 }

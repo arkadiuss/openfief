@@ -359208,8 +359208,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-core-hand-parts
       - type: implements
         target: REQ-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-part
   - id: SYM-gateway-execution-app-handbook-handorders-readwaiting
     title: HandOrders.readWaiting
     status: active
@@ -359224,20 +359228,6 @@ symbols:
         target: TEST-core-hand-orders
       - type: implements
         target: REQ-execution-hand-held
-  - id: SYM-gateway-execution-app-handbook-handorderof
-    title: handOrderOf
-    status: active
-    sourceFile: internal/execution/app/handbook.go
-    origin:
-      kind: agent
-      ref: Coordinator session's answers on matching orders placed by hand, 2026-12-25
-      recorded_at: 2026-12-25T15:57:41.002Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-hand-orders
-      - type: implements
-        target: REQ-execution-hand-match
   - id: SYM-gateway-execution-app-handbook-budgetledger-placebyhand
     title: BudgetLedger.placeByHand
     status: active
@@ -359489,6 +359479,8 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-core-hand-parts
       - type: implements
         target: REQ-execution-hand-cancel
   - id: SYM-gateway-execution-app-handorders-handorders-settle
@@ -359968,10 +359960,14 @@ symbols:
         target: TEST-core-hand-holds
       - type: covered_by
         target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-core-hand-parts
       - type: implements
         target: REQ-execution-hand-doubtful
       - type: implements
         target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-part
       - type: implements
         target: REQ-execution-hand-question
       - type: implements
@@ -360274,8 +360270,12 @@ symbols:
         target: TEST-core-hand-holds
       - type: covered_by
         target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-core-hand-parts
       - type: implements
         target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-part
       - type: implements
         target: REQ-execution-hand-question
   - id: SYM-gateway-execution-app-handorders-handorders-holds
@@ -360790,9 +360790,15 @@ symbols:
       - type: covered_by
         target: TEST-core-hand-orders
       - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
         target: TEST-execution-hand-match
       - type: implements
         target: REQ-execution-hand-doubtful
+      - type: implements
+        target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-part
   - id: SYM-gateway-execution-handbook-handbook-match
     title: HandBook.Match
     status: active
@@ -360989,9 +360995,13 @@ symbols:
       - type: covered_by
         target: TEST-core-hand-orders
       - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
         target: TEST-execution-hand-match
       - type: implements
         target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-part
   - id: SYM-gateway-execution-handbook-matching-fits
     title: matching.fits
     status: active
@@ -361007,27 +361017,15 @@ symbols:
       - type: covered_by
         target: TEST-core-hand-orders
       - type: covered_by
-        target: TEST-execution-hand-match
-      - type: implements
-        target: REQ-execution-hand-match
-  - id: SYM-gateway-execution-handbook-handorder-samekind
-    title: HandOrder.sameKind
-    status: active
-    sourceFile: internal/execution/handbook.go
-    origin:
-      kind: agent
-      ref: Coordinator session's review of the matching of orders placed by hand, 2026-12-25
-      recorded_at: 2026-12-25T21:27:31.761Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-hand-holds
-      - type: covered_by
-        target: TEST-core-hand-orders
+        target: TEST-core-hand-parts
       - type: covered_by
         target: TEST-execution-hand-match
       - type: implements
+        target: REQ-execution-hand-held
+      - type: implements
         target: REQ-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-part
   - id: SYM-gateway-execution-handbook-handorder-fitsmarked
     title: HandOrder.fitsMarked
     status: active
@@ -361043,29 +361041,15 @@ symbols:
       - type: covered_by
         target: TEST-core-hand-orders
       - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
         target: TEST-execution-hand-match
       - type: implements
         target: REQ-execution-hand-doubtful
       - type: implements
-        target: REQ-execution-hand-match
+        target: REQ-execution-hand-held
       - type: implements
-        target: REQ-execution-hand-part
-  - id: SYM-gateway-execution-handbook-partif
-    title: partIf
-    status: active
-    sourceFile: internal/execution/handbook.go
-    origin:
-      kind: agent
-      ref: Coordinator session's review of the matching of orders placed by hand, 2026-12-25
-      recorded_at: 2026-12-25T21:27:47.537Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-hand-holds
-      - type: covered_by
-        target: TEST-core-hand-orders
-      - type: covered_by
-        target: TEST-execution-hand-match
+        target: REQ-execution-hand-match
       - type: implements
         target: REQ-execution-hand-part
   - id: SYM-gateway-kernel-minorunit-currency-minorplaces
@@ -363510,3 +363494,185 @@ symbols:
         target: TEST-fiefs-order-fees-settled
       - type: implements
         target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-execution-handbook-handorder-maybe
+    title: HandOrder.mayBe
+    status: active
+    sourceFile: internal/execution/handbook.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:44:33.363Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-part
+  - id: SYM-approval-execution-handbook-heldwhy-unlikely
+    title: HeldWhy.unlikely
+    status: active
+    sourceFile: internal/execution/handbook.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:45:47.707Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: covered_by
+        target: TEST-execution-hand-parts
+      - type: implements
+        target: REQ-execution-hand-parts
+  - id: SYM-approval-execution-app-handbook-left
+    title: left
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:46:00.730Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: implements
+        target: REQ-execution-hand-cancel
+      - type: implements
+        target: REQ-execution-hand-part
+  - id: SYM-approval-execution-app-handbook-handbook-handorderof
+    title: handBook.handOrderOf
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:46:15.571Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: implements
+        target: REQ-execution-hand-cancel
+      - type: implements
+        target: REQ-execution-hand-part
+  - id: SYM-approval-execution-app-handbook-placed-placedlate
+    title: Placed.placedLate
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:46:34.467Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: implements
+        target: REQ-execution-hand-question
+  - id: SYM-approval-execution-app-handbook-handbook-waits
+    title: handBook.waits
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:46:50.815Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: implements
+        target: REQ-execution-hand-question
+  - id: SYM-approval-cmd-core-handparts-test-testyestoapart
+    title: TestYesToAPart
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:48:06.087Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-handfixture-reservations
+    title: handFixture.reservations
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:48:17.266Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-handfixture-laterday
+    title: handFixture.laterDay
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:48:30.385Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-testcanceloftherest
+    title: TestCancelOfTheRest
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:48:45.312Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-testpartsofanintentthatended
+    title: TestPartsOfAnIntentThatEnded
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:48:55.601Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-testyestowhatisnofilloftheorder
+    title: TestYesToWhatIsNoFillOfTheOrder
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T14:49:07.421Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-handfixture-partsaidyes
+    title: handFixture.partSaidYes
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T15:08:39.985Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-handfixture-restcomes
+    title: handFixture.restComes
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26 on a transaction that is a part of an order placed by hand, and the coordinator session's ruling that every other way of fitting is held
+      recorded_at: 2026-12-26T15:08:53.698Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts

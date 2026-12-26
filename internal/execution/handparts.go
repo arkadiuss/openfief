@@ -94,10 +94,13 @@ func (m *matching) pastTogether(o *HandOrder, of []int) bool {
 	return f.pastLimit(o.Side, o.Limit)
 }
 
-// others says whether t may belong to an order other than that of the intent id, in any way that
-// the owner would be asked about.
+// others says whether t may as well belong to an order other than that of the intent id: it is
+// likely that order's, or the owner was asked about it for one of another fief.
 func (m *matching) others(id IntentID, t *ImportedTrade) bool {
-	return slices.ContainsFunc(m.orders, func(o HandOrder) bool { return o.Intent != id && m.fits(&o, t) != fitsNot })
+	return slices.ContainsFunc(m.orders, func(o HandOrder) bool {
+		how := m.fits(&o, t)
+		return o.Intent != id && (!how.unlikely() || (how != fitsNot && o.asked(t)))
+	})
 }
 
 // fillOf returns the places in m.trades of the trades that can only be the fill of o: the

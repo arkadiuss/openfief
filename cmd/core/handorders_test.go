@@ -297,9 +297,8 @@ func TestMarkedOrderWaitsForItsTransaction(t *testing.T) {
 		})
 	}
 	f.told(t, "by_hand.missing", 1)
-	if _, err = f.hand.Answer(t.Context(), part[0].HandMatch, true, ownerSessionID); !errors.Is(err, executionapp.ErrPart) {
-		t.Errorf("answering that it is a part: %v, want ErrPart", err)
-	}
+	_, err = f.hand.Answer(t.Context(), part[0].HandMatch, false, ownerSessionID)
+	noErr(t, "answering that it is no part", err)
 	if got := f.usage(t, "fief-1"); got != "1002 0 0 0" {
 		t.Errorf("usage is %s, want the reservation kept", got)
 	}
