@@ -87,6 +87,18 @@ func refusals() []refused {
 	}
 }
 
+// DenialRules returns the rules that end a request, which the owner's page has words for. One
+// may be there more than once.
+func DenialRules() []string {
+	var out []string
+	for _, r := range refusals() {
+		if r.by.Reason == "" {
+			out = append(out, r.by.Rule)
+		}
+	}
+	return out
+}
+
 // RefusalOf returns the rule that err, a failure to take an approval, comes from. It
 // returns false for any other failure, such as a database that doesn't answer, after
 // which nothing is known of the change.

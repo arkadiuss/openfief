@@ -158,7 +158,7 @@ func everything(name string) *fakeTrading {
 		f.unstopped = append(f.unstopped, app.UnstoppedAgent{Fief: name + why, Agent: name, Since: at, Why: why})
 	}
 	f.failing = []app.FailingAgent{{Fief: name, Since: at}}
-	f.unwoken = []app.UnwokenAgent{{Fief: name, Planned: at}, {Fief: name + "1", Since: at}, {Fief: name + "2", Unreadable: true}}
+	f.unwoken = []app.UnwokenAgent{{Fief: name, Planned: at}, {Fief: name + "1", Since: at}, {Fief: name + "2", Unreadable: true}, {Fief: name + "3", Since: at, Unreached: true}}
 	f.lost = []app.LostAgent{{Account: "a", Fief: name, Agent: name, Active: true}, {Account: "a", Fief: name + "1", Agent: name, Gone: true}}
 	f.unvalued = []app.UnvaluedFief{{Account: "a", Fief: name, Since: at}}
 	for _, why := range []string{
@@ -257,11 +257,11 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 		"intents-stuck account-1/fief-1": `OpenFief can't read the rules of fief "fief-1", so orders that its agent asked for are neither sent nor ended, and the budget they reserve stays taken. ` +
 			"No order gets past the rules meanwhile. Check the database's health, or kill the agent, which ends them. This closes once the rules are read again.",
 		"fief-agent-lost account-1/fief-1": `The plugin of fief "fief-1"'s agent, "agent-1", was installed again since you approved the fief, so the fief has no agent now. ` +
-			"It keeps what it holds, and its orders stay as they are, but nobody looks after it. Stop it with a kill of its agent. " +
+			"It keeps what it holds, and its orders stay as they are, but nobody looks after it. Stop it with a kill of its agent, which suspends its other active fiefs too. " +
 			"Then approve it again for the agent that is installed, or revoke it.",
 		"fief-agent-lost account-1/fief-2": `The plugin of fief "fief-2"'s agent, "agent-1", isn't installed any more, so the fief has no agent now. ` +
 			"The fief doesn't start, and closes by itself seven days after you approved it. To let an agent you have installed again have it, end that approval: " +
-			"kill the agent and clear the kill, or take your approvals back as you sign out everywhere. The fief is then only proposed, and you can approve it again.",
+			"kill the agent, which suspends its other active fiefs too, and clear the kill, or take your approvals back as you sign out everywhere. The fief is then only proposed, and you can approve it again.",
 		"fief-not-started account-1/fief-1": `You approved fief "fief-1", but it hasn't started yet. It starts by itself once agents and trading are switched on and no kill stands over it. ` +
 			"After 2026-03-02 09:04 UTC it can't start any more: OpenFief then closes it, and its lease goes back to the sleeve.",
 		"fief-not-started account-1/fief-2": `You approved fief "fief-2", but it couldn't start before its approval ended at 2026-03-02 09:04 UTC, so OpenFief closed it. ` +

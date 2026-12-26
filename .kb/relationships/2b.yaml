@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad3f7543cef7
+  - type: implements
+    from: SYM-m1-cmd-core-wakeaudit-tradingaudit-recordchange
+    to: REQ-core-wakes-served
+    created_at: 2026-12-26T19:31:05.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66a15d6df22a
+  - type: covered_by
+    from: SYM-m1-cmd-core-wakeaudit-tradingaudit-recordchange
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:31:05.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffb0c1c9c459

@@ -1532,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a90e38200fc
+  - type: implements
+    from: SYM-m1-execution-app-askingorders-orderrefusals
+    to: REQ-ui-refused-request-says-why
+    created_at: 2026-12-26T19:39:53.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d970fd2c9f2a
+  - type: covered_by
+    from: SYM-m1-execution-app-askingorders-orderrefusals
+    to: TEST-ui-every-refusal-has-words
+    created_at: 2026-12-26T19:39:53.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bf163cc0450

@@ -1651,3 +1651,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0c4db56d7114
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeattention-unwoken-test-unknownagents
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-26T19:37:17.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa43520e7bfb

@@ -163,6 +163,7 @@ func tradingActionWords() map[identityv1.AuditAction]string {
 		identityv1.AuditAction_AUDIT_ACTION_KILL_CLEARED:        "Kill cleared",
 		identityv1.AuditAction_AUDIT_ACTION_BROKER_DIFFERENCE:   "Difference with the broker",
 		identityv1.AuditAction_AUDIT_ACTION_BROKER_REPORT_KEPT:  "Broker report kept aside",
+		identityv1.AuditAction_AUDIT_ACTION_WAKE_CHANGED:        "Agent's wake changed",
 	}
 }
 
@@ -321,6 +322,7 @@ func (n *auditNames) ref(r *identityv1.AuditRef) string {
 		identityv1.AuditRefKind_AUDIT_REF_KIND_ORDER,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_FILL,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_KILL,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_WAKE,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_POLICY_VERSION,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_RULE,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_RECONCILIATION,
@@ -368,6 +370,7 @@ func tradingRef(r *identityv1.AuditRef) string {
 		identityv1.AuditRefKind_AUDIT_REF_KIND_ORDER:          "Order ",
 		identityv1.AuditRefKind_AUDIT_REF_KIND_FILL:           "Fill ",
 		identityv1.AuditRefKind_AUDIT_REF_KIND_KILL:           "Kill ",
+		identityv1.AuditRefKind_AUDIT_REF_KIND_WAKE:           "Wake ",
 		identityv1.AuditRefKind_AUDIT_REF_KIND_POLICY_VERSION: "Rules version ",
 		identityv1.AuditRefKind_AUDIT_REF_KIND_RULE:           "Rule ",
 		identityv1.AuditRefKind_AUDIT_REF_KIND_RECONCILIATION: "Finding ",
@@ -436,6 +439,7 @@ func (n *auditNames) holderOrTarget(r *identityv1.AuditRef) string {
 		identityv1.AuditRefKind_AUDIT_REF_KIND_ORDER,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_FILL,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_KILL,
+		identityv1.AuditRefKind_AUDIT_REF_KIND_WAKE,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_POLICY_VERSION,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_RULE,
 		identityv1.AuditRefKind_AUDIT_REF_KIND_RECONCILIATION,

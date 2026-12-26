@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc7d00ed6961
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentwakes-test-startsafief
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:32:51.168Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b30fa25be461

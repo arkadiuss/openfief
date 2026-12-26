@@ -42,6 +42,9 @@ const (
 	ActionBrokerDifference AuditAction = "broker_difference"
 	// ActionBrokerReportKept is a report of the broker's that couldn't be booked.
 	ActionBrokerReportKept AuditAction = "broker_report_kept"
+	// ActionWakeChanged is a wake of a fief's agent being recorded, or coming to another state
+	// (D-260), with why it was recorded or what it failed for.
+	ActionWakeChanged AuditAction = "wake_changed"
 )
 
 // The actors of the trading entries besides the owner and the core.
@@ -72,6 +75,8 @@ const (
 	RefFill RefKind = "fill"
 	// RefKill is a kill, by its number.
 	RefKill RefKind = "kill"
+	// RefWake is a wake of a fief's agent, by its number.
+	RefWake RefKind = "wake"
 	// RefPolicyVersion is the version of the rules a decision was made with.
 	RefPolicyVersion RefKind = "policy_version"
 	// RefRule is a rule that denied an intent, by its name.
@@ -110,6 +115,7 @@ func tradingActionKinds() map[AuditAction][]RefKind {
 		ActionKillCleared:       {RefKill, RefAgent, RefSleeve, RefApproval},
 		ActionBrokerDifference:  of(RefIntent, RefReconciliation, RefCause),
 		ActionBrokerReportKept:  of(RefIntent, RefAccount, RefCause),
+		ActionWakeChanged:       of(RefWake, RefChange, RefCause),
 	}
 }
 
@@ -127,11 +133,12 @@ func tradingNeeds() map[AuditAction][]RefKind {
 		ActionKillCleared:       {RefKill, RefApproval},
 		ActionBrokerDifference:  {RefReconciliation, RefCause},
 		ActionBrokerReportKept:  {RefCause},
+		ActionWakeChanged:       {RefFief, RefWake, RefChange},
 	}
 }
 
 // ChangeWords are what a trading entry may say became of its record, a closed set: the
-// states of an intent and of an order, the steps an order takes between them, and the
+// states of an intent, of an order and of a wake, the steps an order takes between them, and the
 // steps of a fief.
 func ChangeWords() []string {
 	return []string{
@@ -143,13 +150,16 @@ func ChangeWords() []string {
 		// Of a fief.
 		"propose", "approve", "reject", "withdraw", "activate", "expire", "void_approval", "change_lease", "change_mode", "change_settings", "change_rules",
 		"suspend", "reapprove", "revoke", "hand_over", "close", "breach", "flow_valued",
+		"change_schedule", "change_event_wakes",
+		// Of a wake.
+		"recorded", "running", "done", "failed", "timed_out",
 	}
 }
 
 // CauseWords are why, a closed set: what suspended a fief or voided its approval, the
 // breach recorded, why a fill or a report of the broker was kept and what the owner said of
-// a kept one, what an order's cancel was asked for, and the kind of a difference with the
-// broker.
+// a kept one, what an order's cancel was asked for, the kind of a difference with the
+// broker, and why an agent was woken or its wake failed.
 func CauseWords() []string {
 	return []string{
 		// Of a suspension, a voided approval or a cancel.
@@ -162,6 +172,10 @@ func CauseWords() []string {
 		// Of a difference.
 		"unreported_fill", "missing_fill", "unreported_end", "overbooked", "unknown_order", "still_open", "other_terms", "duplicate_order",
 		"missing_units", "missing_cash", "other_units", "other_cash", "direct_order",
+		// Of a wake that was recorded, and of one that failed.
+		"schedule", "event", "activation",
+		"agent", "not_started", "core_lost", "core_stopped",
+		"unknown", "agents_off", "no_permissions", "fief_not_active", "fief_over", "agent_lost", "not_granted",
 	}
 }
 
@@ -232,7 +246,7 @@ func validTradingRef(r Ref) bool {
 		return isPlainRecordID(r.ID)
 	case RefPolicyVersion:
 		return isPolicyVersion(r.ID)
-	case RefKill:
+	case RefKill, RefWake:
 		return isPositiveDecimal(r.ID, maxReconciliationDigits)
 	case RefRule:
 		return isRuleName(r.ID)

@@ -31,8 +31,7 @@ type fiefScope interface {
 
 // fiefMarkets tell the agents' wakes when a fief's market closes and whether that day's
 // prices are there (D-260). The simulated venue is the only one with a calendar, so a fief
-// with any other instrument has none, and its agent isn't woken on a schedule. Nothing in
-// serve makes one yet (docs/concepts/wakes.md, "Not built yet").
+// with any other instrument has none, and its agent isn't woken on a schedule.
 type fiefMarkets struct {
 	fiefs  fiefScope
 	prices pricesBetween
@@ -145,7 +144,7 @@ type followableFiefs interface {
 }
 
 // followedFiefs tell the agents' wakes of the fiefs, each with the horizon of its thesis's
-// latest version (D-260). Like fiefMarkets, nothing in serve makes one yet.
+// latest version (D-260).
 type followedFiefs struct {
 	fiefs  followableFiefs
 	theses thesisReader

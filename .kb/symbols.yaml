@@ -367429,3 +367429,444 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-operator-name-taken
+  - id: SYM-m1-cmd-core-agentwakes-startsnobody
+    title: startsNobody
+    status: active
+    sourceFile: cmd/core/agentwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-served
+      - type: implements
+        target: REQ-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-agentwakes
+    title: agentWakes
+    status: active
+    sourceFile: cmd/core/agentwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-served
+      - type: implements
+        target: REQ-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-startsnobody-run
+    title: startsNobody.Run
+    status: active
+    sourceFile: cmd/core/agentwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-served
+      - type: implements
+        target: REQ-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-startsnobody-stop
+    title: startsNobody.Stop
+    status: active
+    sourceFile: cmd/core/agentwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-served
+      - type: implements
+        target: REQ-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-newagentwakes
+    title: newAgentWakes
+    status: active
+    sourceFile: cmd/core/agentwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-served
+      - type: implements
+        target: REQ-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-agentwakes-run
+    title: agentWakes.Run
+    status: active
+    sourceFile: cmd/core/agentwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-served
+      - type: implements
+        target: REQ-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-trading-jobs
+    title: trading.jobs
+    status: active
+    sourceFile: cmd/core/agentwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-served
+      - type: implements
+        target: REQ-core-wakes-served
+  - id: SYM-m1-cmd-core-wakeaudit-tradingaudit-recordchange
+    title: tradingAudit.RecordChange
+    status: active
+    sourceFile: cmd/core/wakeaudit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-served
+      - type: implements
+        target: REQ-core-wakes-served
+  - id: SYM-m1-cmd-core-wakeaudit-auditedchange
+    title: auditedChange
+    status: active
+    sourceFile: cmd/core/wakeaudit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-served
+      - type: implements
+        target: REQ-core-wakes-served
+  - id: SYM-m1-cmd-core-tradingaudit-tradingaudit-named
+    title: tradingAudit.named
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-served
+      - type: implements
+        target: REQ-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-test-theiragents
+    title: theirAgents
+    status: active
+    sourceFile: cmd/core/agentwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-test-theiragents-agentmayact
+    title: theirAgents.AgentMayAct
+    status: active
+    sourceFile: cmd/core/agentwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-test-builttrading-wakesof
+    title: builtTrading.wakesOf
+    status: active
+    sourceFile: cmd/core/agentwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-test-startsafief
+    title: startsAFief
+    status: active
+    sourceFile: cmd/core/agentwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-test-testthecorewakesagents
+    title: TestTheCoreWakesAgents
+    status: active
+    sourceFile: cmd/core/agentwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-test-wakeentries
+    title: wakeEntries
+    status: active
+    sourceFile: cmd/core/agentwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-test-testawakeneedsoneconnection
+    title: TestAWakeNeedsOneConnection
+    status: active
+    sourceFile: cmd/core/agentwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-served
+  - id: SYM-m1-cmd-core-agentwakes-test-testawakeendswiththecore
+    title: TestAWakeEndsWithTheCore
+    status: active
+    sourceFile: cmd/core/agentwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-served
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-unreadyet
+    title: fiefAttention.unreadYet
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-wakeattention-unwoken-test-unknownagents
+    title: unknownAgents
+    status: active
+    sourceFile: cmd/core/wakeattention_unwoken_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-attention-unwoken
+  - id: SYM-m1-cmd-core-wakeattention-unwoken-test-unknownagents-unwoken
+    title: unknownAgents.Unwoken
+    status: active
+    sourceFile: cmd/core/wakeattention_unwoken_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-attention-unwoken
+  - id: SYM-m1-cmd-core-wakeattention-unwoken-test-testarestartsaysnothingofunwokenagents
+    title: TestARestartSaysNothingOfUnwokenAgents
+    status: active
+    sourceFile: cmd/core/wakeattention_unwoken_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-attention-unwoken
+  - id: SYM-m1-fiefs-app-refusal-denialrules
+    title: DenialRules
+    status: active
+    sourceFile: internal/fiefs/app/refusal.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-every-refusal-has-words
+      - type: implements
+        target: REQ-ui-refused-request-says-why
+  - id: SYM-m1-execution-app-askingorders-orderrefusal
+    title: orderRefusal
+    status: active
+    sourceFile: internal/execution/app/askingorders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-every-refusal-has-words
+      - type: implements
+        target: REQ-ui-refused-request-says-why
+  - id: SYM-m1-execution-app-askingorders-orderrefusals
+    title: orderRefusals
+    status: active
+    sourceFile: internal/execution/app/askingorders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-every-refusal-has-words
+      - type: implements
+        target: REQ-ui-refused-request-says-why
+  - id: SYM-m1-execution-app-askingorders-orderdenialrules
+    title: OrderDenialRules
+    status: active
+    sourceFile: internal/execution/app/askingorders.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-every-refusal-has-words
+      - type: implements
+        target: REQ-ui-refused-request-says-why
+  - id: SYM-m1-views-app-answer-approvals-refusals-refusalrules
+    title: RefusalRules
+    status: active
+    sourceFile: internal/views/app/answer/approvals/refusals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-every-refusal-has-words
+      - type: implements
+        target: REQ-ui-refused-request-says-why
+  - id: SYM-m1-views-ui-approvals-refusalwords
+    title: refusalWords
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-every-refusal-has-words
+      - type: implements
+        target: REQ-ui-refused-request-says-why
+  - id: SYM-m1-views-ui-refusals-test-testeveryrefusalhaswords
+    title: TestEveryRefusalHasWords
+    status: active
+    sourceFile: internal/views/ui/refusals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-every-refusal-has-words
+  - id: SYM-m1-cmd-core-refusalrules-test-testtheuiknowseveryrefusal
+    title: TestTheUIKnowsEveryRefusal
+    status: active
+    sourceFile: cmd/core/refusalrules_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-every-refusal-has-words
+  - id: SYM-m1-cmd-core-serve-startondatabase
+    title: startOnDatabase
+    status: active
+    sourceFile: cmd/core/serve.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-core-serves-read-api
+  - id: SYM-m1-cmd-core-serve-untilready
+    title: untilReady
+    status: active
+    sourceFile: cmd/core/serve.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-core-serves-read-api
+  - id: SYM-m1-cmd-core-serve-sqlstate
+    title: sqlState
+    status: active
+    sourceFile: cmd/core/serve.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals
+      - type: implements
+        target: REQ-core-serves-read-api
+  - id: SYM-m1-cmd-core-approvals-test-testservewaitsforitsdatabase
+    title: TestServeWaitsForItsDatabase
+    status: active
+    sourceFile: cmd/core/approvals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T19:28:30.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals

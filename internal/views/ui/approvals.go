@@ -504,34 +504,48 @@ func (s *server) approvalFinish(w http.ResponseWriter, r *http.Request, sess ses
 	s.jsonRedirect(w, r, approvalPath(got.Msg.GetApproval().GetId()))
 }
 
+// ruleKill is the rule of a kill that stands.
+const ruleKill = "kill"
+
 // refusedWords says what it means that the rule refused a request the owner signed, and what
 // they can do.
 func refusedWords(rule string) string {
-	switch rule {
-	case "changed_since":
-		return "Something this request names changed after you were asked, such as the fief itself or what you settled by hand. Nothing was done. Look at it as it is now, and ask again."
-	case "agent_installed":
-		return "The fief's agent isn't installed, so nobody would be there to use its money. Nothing was done. Install the agent's plugin, and ask again."
-	case "agent_replaced":
-		return "The plugin of the fief's agent was installed again, so it is another agent than the one you were asked about, or the one the fief is leased to. " +
-			"Nothing was done. The new one can do nothing with the fief unless you approve a request that names it. " +
-			"If the fief is active, kill the agent, clear the kill, and make the fief active again: that request names the new one."
-	case "too_much_by_hand":
-		return "One request can't name every order and fill you have to judge, so this fief can't be made active again. " +
-			"Either you settled too much by hand since you last approved it, or the name that an agent or a broker gave an order or a fill is too long. Nothing was done. " +
-			"What is left is to revoke the fief, take over what it holds, and lease a new one."
-	case "too_many_rules":
-		return "The rules name more instruments than one request can hold. Nothing was done. Ask again with fewer."
-	case "rule_set":
-		return "The fief has no rules that hold, so nothing its agent sends could be checked. Nothing was done. Ask again with new rules."
-	case "rule_set_expired":
-		return "The rules had ended by the time you approved, so they would allow nothing. Nothing was done. Ask again with a later end."
-	case "kept_fill":
-		return "The broker reported a fill that the fief's books lack. Nothing was done. Say whether it is the fief's, and then ask again."
-	case "drawdown_limit":
-		return "The fief is too far below its highest value for this drawdown limit. Nothing was done. Ask again with a wider limit, or once it has recovered."
+	if words, ok := refusalWords()[rule]; ok {
+		return words
 	}
 	return refusedOrderWords(rule)
+}
+
+// refusalWords are the words for each rule that refuses a request about a fief, or one about
+// an order before its fief's own rules are asked (approvals.RefusalRules).
+func refusalWords() map[string]string {
+	return map[string]string{
+		"changed_since":   "Something this request names changed after you were asked, such as the fief itself or what you settled by hand. Nothing was done. Look at it as it is now, and ask again.",
+		"agent_installed": "The fief's agent isn't installed, so nobody would be there to use its money. Nothing was done. Install the agent's plugin, and ask again.",
+		"agent_replaced": "The plugin of the fief's agent was installed again, so it is another agent than the one you were asked about, or the one the fief is leased to. " +
+			"Nothing was done. The new one can do nothing with the fief unless you approve a request that names it. " +
+			"If the fief is active, kill the agent, clear the kill, and make the fief active again: that request names the new one.",
+		"too_much_by_hand": "One request can't name every order and fill you have to judge, so this fief can't be made active again. " +
+			"Either you settled too much by hand since you last approved it, or the name that an agent or a broker gave an order or a fill is too long. Nothing was done. " +
+			"What is left is to revoke the fief, take over what it holds, and lease a new one.",
+		"too_many_rules":     "The rules name more instruments than one request can hold. Nothing was done. Ask again with fewer.",
+		"rule_set":           "The fief has no rules that hold, so nothing its agent sends could be checked. Nothing was done. Ask again with new rules.",
+		"rule_set_expired":   "The rules had ended by the time you approved, so they would allow nothing. Nothing was done. Ask again with a later end.",
+		"kept_fill":          "The broker reported a fill that the fief's books lack. Nothing was done. Say whether it is the fief's, and then ask again.",
+		"drawdown_limit":     "The fief is too far below its highest value for this drawdown limit. Nothing was done. Ask again with a wider limit, or once it has recovered.",
+		ruleKill:             "A kill stands over the fief, so its agent can be given nothing. Nothing was done. Clear the kill first, and then ask again.",
+		"thesis_version":     "The version of the thesis that this request names isn't there any more. Nothing was done. Ask again with the thesis as it is now.",
+		"sleeve_cash":        "With this, the sleeve's leases would be more than its cash. Nothing was done. Ask again for less, or once the sleeve has more cash.",
+		"account_cash":       "With this, the account's fiefs would have more left to spend than the account has cash. Nothing was done. Ask again for less, or once the account has more cash.",
+		"account":            "The fief can't use the account this request names: it isn't in the fief's sleeve, or the fief has another one already. Nothing was done. Ask again with an account it can use.",
+		"account_connection": "The account's connection to its broker doesn't allow the mode this request asks for. Nothing was done. Ask again with a mode it allows.",
+		"lease_ceiling":      "This is more than the ceiling you set for the fief's lease. Nothing was done. Ask again for less, or raise the ceiling with it.",
+		"lease_usage":        "The fief already uses more than this would leave it. Nothing was done. Ask again with a larger lease, or once the fief has sold something.",
+		"open_orders":        "The fief still has orders that aren't settled. Nothing was done. Wait until each of them is, and then ask again.",
+		"exit_reserve":       "The lease doesn't cover the fees for selling what the fief holds. Nothing was done. Ask again with a larger lease.",
+		"fief_value":         "What the fief is worth doesn't allow this: one that is worth nothing takes no money, and you can't take out all that it is worth. Nothing was done. Ask again for another amount.",
+		"fief_state":         "The fief's state doesn't allow this any more, as when it was suspended or closed since you were asked. Nothing was done. Look at the fief as it is now, and ask again if you still want it.",
+	}
 }
 
 // refusedOrderWords is refusedWords for an order.
@@ -567,7 +581,7 @@ func notTakenWords(why *identityv1.ApprovalNotTaken) string {
 		return "Not approved: the fief has orders that wait for your decision. Decide on each of those first, and then approve this request again. " +
 			"Nothing was done and your signature was dropped."
 	}
-	if why.GetRule() == "kill" && why.GetReason() == "unfinished" {
+	if why.GetRule() == ruleKill && why.GetReason() == "unfinished" {
 		return "Not approved: the kill hasn't stopped every fief it reaches yet. It goes on by itself, so approve this request again a little later. " +
 			"Nothing was done and your signature was dropped."
 	}

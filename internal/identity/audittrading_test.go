@@ -69,6 +69,11 @@ func TestTradingEntriesNameTheirRecords(t *testing.T) {
 		{identity.ActionBrokerDifference, identity.OutcomeOK, leased + "reconciliation=12 cause=missing_cash", true},
 		{identity.ActionBrokerReportKept, identity.OutcomeOK, "account=ibkr-main cause=unreadable", false},
 		{identity.ActionBrokerReportKept, identity.OutcomeOK, "account=ibkr-main", true},
+		{identity.ActionWakeChanged, identity.OutcomeOK, leased + "wake=12 change=failed cause=not_started", false},
+		{identity.ActionWakeChanged, identity.OutcomeOK, leased + "wake=12 change=done", false},
+		{identity.ActionWakeChanged, identity.OutcomeOK, leased + "wake=0 change=done", true},
+		{identity.ActionWakeChanged, identity.OutcomeOK, leased + "change=done", true},
+		{identity.ActionWakeChanged, identity.OutcomeOK, "wake=12 change=done", true},
 	} {
 		broker := identity.Actor{Kind: identity.ActorBroker, ID: identity.BrokerActorID}
 		_, err := identity.NewAuditEntry(auditAt(), broker, tt.action, tt.outcome, refsOf(tt.refs)...)

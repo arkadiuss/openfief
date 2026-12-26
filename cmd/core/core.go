@@ -223,13 +223,13 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	if err != nil {
 		return nil, err
 	}
-	agentTrading, tradingItems, tradingErr := buildTrading(pool, cfg, l, changes, &acc, now, log)
+	agentTrading, tradingItems, tradingErr := buildTrading(ctx, pool, cfg, l, changes, &acc, now, log)
 	agents, attn, err := newAgentsAndAttention(pool, changes, auth, cfg.Auth.Origins, l, vstore, checks, now, log,
 		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location, demo: cfg.Auth.DemoSessions}, append(append(tradingItems, syncChecks(ingestpg.New(joined(pool)), installed)...), ungrantedViewPluginsIn(installed, acc.grants))...)
 	if failed := errors.Join(tradingErr, err); failed != nil {
 		return nil, failed
 	}
-	rv, err := newRevaluation(pool, vstore, cfg, valuationAttention{items: attn.items}, now, log, acc.fiefJobs()...)
+	rv, err := newRevaluation(pool, vstore, cfg, valuationAttention{items: attn.items}, now, log, append(acc.fiefJobs(), agentTrading.jobs()...)...)
 	if err != nil {
 		return nil, err
 	}

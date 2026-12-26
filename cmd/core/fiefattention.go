@@ -346,11 +346,11 @@ func (f *fiefAttention) IdleFiefs(ctx context.Context) ([]attentionapp.IdleFief,
 func (f *fiefAttention) UnwokenAgents(ctx context.Context) ([]attentionapp.UnwokenAgent, error) {
 	found, err := f.wakes.Unwoken(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("reading the agents that weren't woken: %w", err)
+		return nil, fmt.Errorf("reading the agents that weren't woken: %w", f.unreadYet(err))
 	}
 	out := make([]attentionapp.UnwokenAgent, 0, len(found))
 	for _, u := range found {
-		out = append(out, attentionapp.UnwokenAgent{Fief: string(u.Fief), Planned: u.Planned, Since: u.Since, Unreadable: u.Unreadable})
+		out = append(out, attentionapp.UnwokenAgent{Fief: string(u.Fief), Planned: u.Planned, Since: u.Since, Unreached: u.Unreached, Unreadable: u.Unreadable})
 	}
 	return out, nil
 }
@@ -411,10 +411,16 @@ func (f *fiefAttention) EventsSetAside(ctx context.Context) ([]attentionapp.Even
 // installed plugins aren't known and this core started less than pluginsWithin ago.
 func (f *fiefAttention) strangers(ctx context.Context) ([]attentionapp.LostAgent, error) {
 	lost, err := f.activation.strangers(ctx)
+	return lost, f.unreadYet(err)
+}
+
+// unreadYet returns err, or errPluginsUnread when that is all it says: the installed plugins
+// aren't known, and this core started less than pluginsWithin ago.
+func (f *fiefAttention) unreadYet(err error) error {
 	if errors.Is(err, fiefsapp.ErrAgentUnknown) && f.now().Sub(f.started) < pluginsWithin {
-		return nil, errPluginsUnread
+		return errPluginsUnread
 	}
-	return lost, err
+	return err
 }
 
 // unless returns off, which says that trading is off and what a check then can't say, or nil when

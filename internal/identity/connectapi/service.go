@@ -432,6 +432,7 @@ func pbTradingActions() map[identity.AuditAction]identityv1.AuditAction {
 		identity.ActionKillCleared:       identityv1.AuditAction_AUDIT_ACTION_KILL_CLEARED,
 		identity.ActionBrokerDifference:  identityv1.AuditAction_AUDIT_ACTION_BROKER_DIFFERENCE,
 		identity.ActionBrokerReportKept:  identityv1.AuditAction_AUDIT_ACTION_BROKER_REPORT_KEPT,
+		identity.ActionWakeChanged:       identityv1.AuditAction_AUDIT_ACTION_WAKE_CHANGED,
 	}
 }
 
@@ -481,6 +482,7 @@ func pbRefKinds() map[identity.RefKind]identityv1.AuditRefKind {
 		identity.RefIntent:           identityv1.AuditRefKind_AUDIT_REF_KIND_INTENT,
 		identity.RefFill:             identityv1.AuditRefKind_AUDIT_REF_KIND_FILL,
 		identity.RefKill:             identityv1.AuditRefKind_AUDIT_REF_KIND_KILL,
+		identity.RefWake:             identityv1.AuditRefKind_AUDIT_REF_KIND_WAKE,
 		identity.RefPolicyVersion:    identityv1.AuditRefKind_AUDIT_REF_KIND_POLICY_VERSION,
 		identity.RefRule:             identityv1.AuditRefKind_AUDIT_REF_KIND_RULE,
 		identity.RefReconciliation:   identityv1.AuditRefKind_AUDIT_REF_KIND_RECONCILIATION,

@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4926ac3f0883
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentwakes-test-testthecorewakesagents
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:33:11.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04cc47bf69de

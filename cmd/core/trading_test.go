@@ -71,11 +71,11 @@ func buildTradingOn(t *testing.T) *builtTrading {
 		Instance: "agent-1", UID: "uid-one", Image: "registry.example/agent:1", CreatedAt: time.Now().UTC().Truncate(time.Second),
 	}}}}
 	b.access = &access{
-		authorization: authorization{authorizer: fiefKnower{}, syncer: spicedb.NewSyncer(b.model)},
+		authorization: authorization{authorizer: theirAgents{}, syncer: spicedb.NewSyncer(b.model)},
 		fiefs:         fiefAccess{store: fiefspg.New(joined(pool)), theses: thesispg.New(joined(pool)), agents: b.agents, log: quiet()},
 	}
 	b.owner = ownerOf(t, pool, &cfg.Auth)
-	b.trading, _, err = buildTrading(pool, cfg, books, entries, b.access, time.Now, quiet())
+	b.trading, _, err = buildTrading(t.Context(), pool, cfg, books, entries, b.access, time.Now, quiet())
 	noErr(t, "the trading", err)
 	b.asking = cfg.Trading.Approvals.fiefs.asking
 	b.switches(t, true)

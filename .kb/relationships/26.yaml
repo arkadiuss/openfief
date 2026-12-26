@@ -1791,3 +1791,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-41589836724c
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentwakes-test-testawakeneedsoneconnection
+    to: TEST-core-wakes-served
+    created_at: 2026-12-26T19:34:11.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db819c99534c

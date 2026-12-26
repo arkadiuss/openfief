@@ -561,6 +561,9 @@ const (
 	AuditAction_AUDIT_ACTION_BROKER_DIFFERENCE AuditAction = 88
 	// A report of the broker's that couldn't be booked.
 	AuditAction_AUDIT_ACTION_BROKER_REPORT_KEPT AuditAction = 89
+	// A wake of a fief's agent was recorded or came to another state, which the
+	// entry names, with why it was recorded or what it failed for.
+	AuditAction_AUDIT_ACTION_WAKE_CHANGED AuditAction = 90
 )
 
 // Enum value maps for AuditAction.
@@ -643,6 +646,7 @@ var (
 		87: "AUDIT_ACTION_KILL_CLEARED",
 		88: "AUDIT_ACTION_BROKER_DIFFERENCE",
 		89: "AUDIT_ACTION_BROKER_REPORT_KEPT",
+		90: "AUDIT_ACTION_WAKE_CHANGED",
 	}
 	AuditAction_value = map[string]int32{
 		"AUDIT_ACTION_UNSPECIFIED":                   0,
@@ -722,6 +726,7 @@ var (
 		"AUDIT_ACTION_KILL_CLEARED":                  87,
 		"AUDIT_ACTION_BROKER_DIFFERENCE":             88,
 		"AUDIT_ACTION_BROKER_REPORT_KEPT":            89,
+		"AUDIT_ACTION_WAKE_CHANGED":                  90,
 	}
 )
 
@@ -898,6 +903,8 @@ const (
 	AuditRefKind_AUDIT_REF_KIND_CAUSE AuditRefKind = 54
 	// An order whose intent isn't known, by OpenFief's reference of it at the broker.
 	AuditRefKind_AUDIT_REF_KIND_ORDER AuditRefKind = 55
+	// A wake of a fief's agent, by its number.
+	AuditRefKind_AUDIT_REF_KIND_WAKE AuditRefKind = 56
 )
 
 // Enum value maps for AuditRefKind.
@@ -943,6 +950,7 @@ var (
 		53: "AUDIT_REF_KIND_CHANGE",
 		54: "AUDIT_REF_KIND_CAUSE",
 		55: "AUDIT_REF_KIND_ORDER",
+		56: "AUDIT_REF_KIND_WAKE",
 	}
 	AuditRefKind_value = map[string]int32{
 		"AUDIT_REF_KIND_UNSPECIFIED":       0,
@@ -985,6 +993,7 @@ var (
 		"AUDIT_REF_KIND_CHANGE":            53,
 		"AUDIT_REF_KIND_CAUSE":             54,
 		"AUDIT_REF_KIND_ORDER":             55,
+		"AUDIT_REF_KIND_WAKE":              56,
 	}
 )
 
@@ -7014,7 +7023,7 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1dAUDIT_ACTOR_KIND_SCRIPT_TOKEN\x10\b\x12\x1a\n" +
 	"\x16AUDIT_ACTOR_KIND_AGENT\x10\t\x12\x1b\n" +
 	"\x17AUDIT_ACTOR_KIND_BROKER\x10\n" +
-	"*\xb5\x15\n" +
+	"*\xd4\x15\n" +
 	"\vAuditAction\x12\x1c\n" +
 	"\x18AUDIT_ACTION_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14AUDIT_ACTION_SIGN_IN\x10\x01\x12\x19\n" +
@@ -7093,13 +7102,14 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1aAUDIT_ACTION_KILL_RECORDED\x10V\x12\x1d\n" +
 	"\x19AUDIT_ACTION_KILL_CLEARED\x10W\x12\"\n" +
 	"\x1eAUDIT_ACTION_BROKER_DIFFERENCE\x10X\x12#\n" +
-	"\x1fAUDIT_ACTION_BROKER_REPORT_KEPT\x10Y*\x90\x01\n" +
+	"\x1fAUDIT_ACTION_BROKER_REPORT_KEPT\x10Y\x12\x1d\n" +
+	"\x19AUDIT_ACTION_WAKE_CHANGED\x10Z*\x90\x01\n" +
 	"\fAuditOutcome\x12\x1d\n" +
 	"\x19AUDIT_OUTCOME_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10AUDIT_OUTCOME_OK\x10\x01\x12\x19\n" +
 	"\x15AUDIT_OUTCOME_REFUSED\x10\x02\x12\x18\n" +
 	"\x14AUDIT_OUTCOME_FAILED\x10\x03\x12\x16\n" +
-	"\x12AUDIT_OUTCOME_SENT\x10\x04*\xba\t\n" +
+	"\x12AUDIT_OUTCOME_SENT\x10\x04*\xd3\t\n" +
 	"\fAuditRefKind\x12\x1e\n" +
 	"\x1aAUDIT_REF_KIND_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16AUDIT_REF_KIND_SESSION\x10\x01\x12\x1a\n" +
@@ -7141,7 +7151,8 @@ const file_openfief_identity_v1_auth_proto_rawDesc = "" +
 	"\x1dAUDIT_REF_KIND_RECONCILIATION\x104\x12\x19\n" +
 	"\x15AUDIT_REF_KIND_CHANGE\x105\x12\x18\n" +
 	"\x14AUDIT_REF_KIND_CAUSE\x106\x12\x18\n" +
-	"\x14AUDIT_REF_KIND_ORDER\x107*\x99\x01\n" +
+	"\x14AUDIT_REF_KIND_ORDER\x107\x12\x17\n" +
+	"\x13AUDIT_REF_KIND_WAKE\x108*\x99\x01\n" +
 	"\x0fGrantHolderKind\x12!\n" +
 	"\x1dGRANT_HOLDER_KIND_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18GRANT_HOLDER_KIND_PERSON\x10\x01\x12\"\n" +

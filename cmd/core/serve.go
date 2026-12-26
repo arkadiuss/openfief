@@ -8,10 +8,13 @@ import (
 	"net"
 	"net/http"
 	"sync/atomic"
+	"syscall"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/plugins"
 	"github.com/arkadiuss/openfief/internal/views/connectapi"
 	viewskube "github.com/arkadiuss/openfief/internal/views/kube"
@@ -224,7 +227,7 @@ func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.
 	// A port that fails stops the core's loops as the end of ctx does.
 	running, stop := context.WithCancel(ctx)
 	defer stop()
-	c, startErr := start(running, pool, cfg, now, log, clusterOrNil(log))
+	c, startErr := startOnDatabase(running, pool, cfg, now, log)
 	if startErr == nil {
 		s.ready(c)
 		log.Info("ready")
@@ -249,8 +252,7 @@ func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.
 }
 
 // openPools opens the core's pool over dsn, and the owner's side's own, which it sets
-// in auth, and returns the core's and what closes both. It fails when kinds of
-// approval are configured on a database too old for them.
+// in auth, and returns the core's and what closes both. The database needn't be there yet.
 func openPools(ctx context.Context, dsn string, auth *authConfig) (*pgxpool.Pool, func(), error) {
 	pool, err := newCorePool(ctx, dsn, len(auth.ApprovalKinds))
 	if err != nil {
@@ -262,10 +264,6 @@ func openPools(ctx context.Context, dsn string, auth *authConfig) (*pgxpool.Pool
 		return nil, nil, err
 	}
 	closeBoth := func() { owner.Close(); pool.Close() }
-	if err := checkApprovalsDatabase(ctx, pool, len(auth.ApprovalKinds)); err != nil {
-		closeBoth()
-		return nil, nil, err
-	}
 	auth.Pool = owner
 	return pool, closeBoth, nil
 }
@@ -312,6 +310,44 @@ func closeAll(servers []*http.Server) error {
 	return errors.Join(errs...)
 }
 
+// startOnDatabase starts the core once its database is there and can serve the approvals that
+// cfg asks for.
+func startOnDatabase(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func() time.Time, log *slog.Logger) (*core, error) {
+	err := untilReady(ctx, log, func(ctx context.Context) error {
+		return checkApprovalsDatabase(ctx, pool, len(cfg.Auth.ApprovalKinds))
+	})
+	if err != nil {
+		return nil, err
+	}
+	return start(ctx, pool, cfg, now, log, clusterOrNil(log))
+}
+
+// untilReady does what needs the database, again and again until it succeeds or ctx ends: the
+// database may start after the core. One that is too old stays so, and isn't asked again.
+func untilReady(ctx context.Context, log *slog.Logger, do func(context.Context) error) error {
+	for {
+		err := do(ctx)
+		if err == nil || errors.Is(err, errOldDatabase) {
+			return err
+		}
+		log.Warn("database not ready; retrying", "error", kernel.LogSafe(err, syscall.ECONNREFUSED, context.DeadlineExceeded), "sqlstate", sqlState(err))
+		select {
+		case <-ctx.Done():
+			return fmt.Errorf("starting: %w", ctx.Err())
+		case <-time.After(retryEvery):
+		}
+	}
+}
+
+// sqlState returns the code PostgreSQL answered with, such as 28P01 for a wrong password, and
+// nothing when the failure isn't an answer of its.
+func sqlState(err error) string {
+	if answer, ok := errors.AsType[*pgconn.PgError](err); ok {
+		return answer.Code
+	}
+	return ""
+}
+
 // start migrates the database, retrying until it is reachable or ctx ends,
 // wires the core and starts its revaluation workers and, in the
 // background, the attention checks and outbox relay (D-130) and the sweep of
@@ -321,17 +357,8 @@ func closeAll(servers []*http.Server) error {
 // scheduler in the background, which can't fail the start, so the read API
 // serves whatever the cluster does.
 func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func() time.Time, log *slog.Logger, cl *cluster) (*core, error) {
-	for {
-		err := migrate(ctx, pool)
-		if err == nil {
-			break
-		}
-		log.Warn("database not ready; retrying", "error", err)
-		select {
-		case <-ctx.Done():
-			return nil, fmt.Errorf("starting: %w", ctx.Err())
-		case <-time.After(retryEvery):
-		}
+	if err := untilReady(ctx, log, func(ctx context.Context) error { return migrate(ctx, pool) }); err != nil {
+		return nil, err
 	}
 	var installed *viewskube.Plugins
 	if cl != nil {

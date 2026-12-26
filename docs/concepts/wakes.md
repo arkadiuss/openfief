@@ -5,11 +5,13 @@ covers:
   - internal/orchestration/**
   - cmd/core/fiefwakes.go
   - cmd/core/wakeevents.go
+  - cmd/core/agentwakes.go
+  - cmd/core/wakeaudit.go
 ---
 
 An [agent](../glossary.md) doesn't run all the time. It is woken, works through what it is told, and stops. A [wake](../glossary.md) is one such run, for one [fief](fiefs.md), and the `orchestration` context decides when there is one (D-260).
 
-**Nothing in the product calls this code yet.** No agent runs: what would start one is a port, `app.Runner`, and only a scripted one in the tests stands behind it. [Not built yet](#not-built-yet) lists what is missing.
+**The core decides on wakes and starts no agent yet.** With [`--trading=simulated`](fiefs.md#the-cores-trading) it runs all of this ([agentwakes.go](../../cmd/core/agentwakes.go)). What would start an agent is a port, `app.Runner`, and the one behind it in the product, `startsNobody`, fails each time. So a wake ends as `not_started`, is tried again like any other, and after three the owner has one [item](attention.md#agent-trading) that says so. With trading off nothing here runs. [Not built yet](#not-built-yet) lists what is missing.
 
 ## Concepts
 
@@ -75,7 +77,7 @@ stateDiagram-v2
 - The events of a wake that didn't end as done are held for the next one, so an agent may be told of an event twice. An event that three wakes failed or timed out with is set aside: it stays stored, and no wake takes it any more, since it may be what breaks the agent.
 - A new schedule wakes nobody for a time that has passed. A wake that was due under the last one and still waits is kept, so the change fails with `ErrNoCalendar` while the trading calendar can't be read.
 
-**What was planned.** Each look stores when the fief's next scheduled wake is due. That time stands until an agent was reached or the wake was skipped for something known, a kill or a switch that is off, so a wake that nothing deals with shows, whatever the reason is: no worker, a switch or a calendar that can't be read, or no agent that starts in any of its tries. `Wakes.Unwoken` names the fief once that is longer ago than a wake may take, or once three wakes in a row, planned or not, reached nobody. That is one thing for the owner to know, however it shows. A fief whose agent isn't the one it is leased to is left out, since the owner is told of that apart (`fief-agent-lost`). A new schedule doesn't end it, since no agent was reached by that. A planned time that the calendar has no close at any more, as after a holiday was added, is dropped.
+**What was planned.** Each look stores when the fief's next scheduled wake is due. That time stands until an agent was reached or the wake was skipped for something known, a kill or a switch that is off, so a wake that nothing deals with shows, whatever the reason is: no worker, a switch or a calendar that can't be read, or no agent that starts in any of its tries. `Wakes.Unwoken` names the fief once that is longer ago than a wake may take, or once three wakes in a row, planned or not, reached nobody. That is one thing for the owner to know, however it shows. A fief whose agent isn't the one it is leased to is left out, since the owner is told of that apart (`fief-agent-lost`). A new schedule doesn't end it, since no agent was reached by that. Once three wakes failed it says since when, and that stays the same from one planned wake to the next: the owner is told once and not with every schedule. A planned time that the calendar has no close at any more, as after a holiday was added, is dropped.
 
 **Several replicas and crashes.** Every decision on a fief is made holding its row, and a unique index allows one open wake per fief. Only the caller that moves a wake from recorded to running runs it. Each open wake has a time by which it should have gone on. After it, any replica asks again for a wake that never started. One that was running is taken for crashed: the runner first makes sure that nothing of it runs any more (`Runner.Stop`), and only then is it ended and the fief free. While that fails, the fief gets no second wake.
 
@@ -87,15 +89,17 @@ stateDiagram-v2
 
 **What agents are told of.** `wakeEvents` ([wakeevents.go](../../cmd/core/wakeevents.go)) makes an event of what the fiefs and the order gateway publish, in the transaction that publishes it: a fief that became active, by the ID of the approval that did it, a fill, an intent a rule denied, the owner's answer to an intent, a suspension for a breach or at the drawdown limit, and a kill, for every fief it reaches. An intent that ended with another decision of the owner's, such as a lower mode, tells the agent nothing, and neither does the owner's own sale.
 
-**River.** `internal/orchestration/jobs` has the five jobs: the tick every minute, the look at one fief, the run of one wake on a queue of its own, whose workers are how many agents are awake at once, the stop of one wake on another, and the forgetting once a day. None is tried again by River, since the next look does that.
+**River.** `internal/orchestration/jobs` has the five jobs: the tick every minute, the look at one fief, the run of one wake on a queue of its own, whose workers are how many agents are awake at once, the stop of one wake on another, and the forgetting once a day. None is tried again by River, since the next look does that. The core looks at one fief at a time, and has two agents awake at once at most. Each step holds one connection to the database at most and none while an agent runs, so no number of wakes can use up the pool and wait for itself.
 
-**Changes.** Each state of a wake and each setting of the owner's is written to the audit log in the transaction that stores it (D-211), and a change whose entry can't be written isn't made. The owner sets the schedule and the cap in their own session.
+**A shutdown.** A wake may last longer than the core has to stop. So it ends as `core_stopped` as soon as the core begins to stop, and is tried again by the next core unless its agent was awake.
+
+**Changes.** Each state of a wake and each setting of the owner's is written to the audit log in the transaction that stores it (D-211), and a change whose entry can't be written isn't made ([wakeaudit.go](../../cmd/core/wakeaudit.go)). A wake's entry, `wake_changed`, says why it was recorded or what it failed for, and a setting is a `fief_changed` in the owner's name. The owner sets the schedule and the cap in their own session.
 
 **What is forgotten.** `Wakes.Forget` deletes an event 90 days after the last wake that took it ended, and a wake after a year. The audit log keeps the states of each. An event the agent hasn't been told of stays, and so does one that was set aside, until the owner has seen it. An event delivered again after it was forgotten counts as new.
 
 ## Settings
 
-These are settings of the install, `orchestration.Limits`. `Limits.Check` refuses values that make no sense before anything starts. **`serve` doesn't read them yet**, since it doesn't run this context: they have no environment variables, and `orchestration.DefaultLimits` has the defaults.
+These are settings of the install, `orchestration.Limits`. `Limits.Check` refuses values that make no sense before anything starts. **They can't be set yet**: they have no environment variables, and the core takes the defaults of `orchestration.DefaultLimits`.
 
 | Setting | Default | What it is | Allowed |
 |---|---|---|---|
@@ -121,6 +125,7 @@ Some of this is how the design reads D-260 and D-212, and not the author's words
 - [wakes_blame_test.go](../../cmd/core/wakes_blame_test.go) covers what a failed wake is held against, a kill that was cleared before anybody looked, and a fief that is over.
 - [wakes_activation_test.go](../../cmd/core/wakes_activation_test.go) has a fief become active, for the first time and again after a kill, over the cap, and with a kill that comes first.
 - [wakes_repeat_test.go](../../cmd/core/wakes_repeat_test.go) has a wake reach nobody: its next tries, what ends them, what the cap counts, a stop that takes all its time, and a wake that starts between a kill and its event.
+- [agentwakes_test.go](../../cmd/core/agentwakes_test.go) runs the wakes over the parts the core makes, with River and with one connection to the database, and has the core stop while an agent is awake.
 - [fiefwakes_test.go](../../cmd/core/fiefwakes_test.go) has the simulated market's closes around a weekend and a change of the clocks, a day's prices arriving one by one, and fiefs with an instrument from elsewhere.
 - [wakes_forget_test.go](../../cmd/core/wakes_forget_test.go) has events and wakes grow old, one of them still open, set aside or waiting.
 - [wakes_stop_test.go](../../cmd/core/wakes_stop_test.go) covers what goes wrong beside that: agents switched off while one runs, a paused core, a stop that fails, a flood of events, an event that breaks the agent, a schedule changed while a wake waits, and each promise of the runner's, kept and broken.
@@ -128,9 +133,9 @@ Some of this is how the design reads D-260 and D-212, and not the author's words
 ## Not built yet
 
 - What really wakes an agent: the pods, the API an agent calls, and its model access and spend.
-- The [attention items](attention.md#agent-trading) in the running core. Their checks exist for an agent that no wake reaches (`Wakes.Unwoken`), one that keeps failing, one that still runs five minutes after it was told to stop (`Wakes.Unstopped`), and events that were set aside (`Wakes.SetAside`).
 - What serves an agent's calls, and so passes them through `Wakes.Call`. Only the gateway's own check of intents exists. Each call has to check for itself that agents may run, that the fief is active, and that the calling pod is of the install the fief is leased to: after an outage SpiceDB can let an agent act for up to a minute on a fief it has lost.
 - An owner's action that brings an event back that was set aside. It is built with the page that shows such events.
-- The sources of the events. `serve` runs no wakes, so nothing hands the fiefs' events on to them ([wakeevents.go](../../cmd/core/wakeevents.go) does so where it is given to `tradingAudit`), and there are no price triggers and no reader.
+- Price triggers and the reader's notes, two kinds of event that nothing sends.
 - A trading calendar of a real exchange.
-- The wiring into the core, and the pages where the owner sees and sets a schedule.
+- The pages where the owner sees and sets a schedule.
+- A grace period of the core's that is longer than the time to stop an agent (`Limits.Stop`). The core has 25 seconds to stop, and stopping an agent may take a minute: a wake it couldn't end by then stays running until it is overdue, and its fief waits. That has to change before a runner starts agents.

@@ -87,8 +87,12 @@ func warnOfOpenOrders(ctx context.Context, orders executionapp.NeedsOwner, log *
 func tradingChecks(pool *pgxpool.Pool, books accountLister, t *trading, params executionapp.GatewayParams, now func() time.Time) []attentionapp.Check {
 	fitting, _ := params.Fit()
 	db := joined(pool)
+	wakes := wakeTroubles(noWakes{})
+	if t.wakes != nil {
+		wakes = t.wakes
+	}
 	return attentionapp.TradingChecks(&fiefAttention{
-		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noWakes{}, limits: t.limits, driver: t.driver, activation: t.activation, gateway: t.gateway, books: books, trading: t.connections,
+		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: wakes, limits: t.limits, driver: t.driver, activation: t.activation, gateway: t.gateway, books: books, trading: t.connections,
 		stale: fitting.Stale, now: now, started: now(),
 	})
 }

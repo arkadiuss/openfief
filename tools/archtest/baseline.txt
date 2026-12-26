@@ -47,7 +47,6 @@ plugins | plugins/xtb -> internal/ingest/xtb | built on internal/ before the rul
 privacy | cmd/core clusterOrNil logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/core main logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/core runConnectors logs an error | logs an error raw: pass it through kernel.LogSafe
-privacy | cmd/core start logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/core startCluster logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/demo-seed fxRates logs an error | logs an error raw: pass it through kernel.LogSafe
 privacy | cmd/demo-seed main logs an error | logs an error raw: pass it through kernel.LogSafe

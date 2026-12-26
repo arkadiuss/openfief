@@ -16,6 +16,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"connectrpc.com/connect"
@@ -424,30 +425,52 @@ func TestApprovalsNeedANewDatabase(t *testing.T) {
 	}
 }
 
-// TestServeRefusesApprovalsOnAnOldDatabase checks that what serve connects with
-// asks the real server, which is 16 or 18 in CI.
+// TestServeRefusesApprovalsOnAnOldDatabase checks that what serve asks for asks the
+// real server, which is 16 or 18 in CI.
 func TestServeRefusesApprovalsOnAnOldDatabase(t *testing.T) {
 	t.Parallel()
 	dsn := emptyDatabase(t)
-	open := func(auth *authConfig) (*pgxpool.Pool, error) {
-		pool, closePools, err := openPools(t.Context(), dsn, auth)
-		if err == nil {
-			t.Cleanup(closePools)
-		}
-		return pool, err
-	}
-	pool, err := open(&authConfig{})
+	pool, closePools, err := openPools(t.Context(), dsn, &authConfig{})
 	if err != nil {
-		t.Fatalf("openPools with no kind of approval: %v", err)
+		t.Fatalf("openPools: %v", err)
+	}
+	t.Cleanup(closePools)
+	if none := checkApprovalsDatabase(t.Context(), pool, 0); none != nil {
+		t.Errorf("with no kind of approval: %v", none)
 	}
 	var modern bool
 	if scanErr := pool.QueryRow(t.Context(), `SELECT EXISTS (SELECT FROM pg_settings WHERE name = 'transaction_timeout')`).Scan(&modern); scanErr != nil {
 		t.Fatalf("asking for transaction_timeout: %v", scanErr)
 	}
-	_, err = open(&authConfig{ApprovalKinds: identityapp.ApprovalKinds{"test.change": {Lifetime: time.Hour}}})
+	err = checkApprovalsDatabase(t.Context(), pool, 1)
 	if refused := errors.Is(err, errOldDatabase); refused == modern || (err != nil && !refused) {
-		t.Errorf("openPools with a kind of approval = %v, on a server that limits transactions: %t", err, modern)
+		t.Errorf("with a kind of approval = %v, on a server that limits transactions: %t", err, modern)
 	}
+}
+
+// TestServeWaitsForItsDatabase checks that a core whose database isn't there yet asks again,
+// whether it serves approvals or not, that one too old ends the start at once, and that the
+// pools open without a database.
+func TestServeWaitsForItsDatabase(t *testing.T) {
+	t.Parallel()
+	_, closePools, err := openPools(t.Context(), "postgres://nobody@127.0.0.1:1/none", &authConfig{
+		ApprovalKinds: identityapp.ApprovalKinds{"test.change": {Lifetime: time.Hour}},
+	})
+	if err != nil {
+		t.Fatalf("openPools without a database: %v", err)
+	}
+	closePools()
+	synctest.Test(t, func(t *testing.T) {
+		answers := []error{errSourceDown, errSourceDown, nil}
+		asked := 0
+		began := time.Now()
+		if err := untilReady(t.Context(), quiet(), func(context.Context) error { asked++; return answers[asked-1] }); err != nil || asked != 3 || time.Since(began) != 2*retryEvery {
+			t.Errorf("a database that comes late: %v after %d tries and %s", err, asked, time.Since(began))
+		}
+		if err := untilReady(t.Context(), quiet(), func(context.Context) error { return errOldDatabase }); !errors.Is(err, errOldDatabase) {
+			t.Errorf("a database that is too old: %v, want errOldDatabase", err)
+		}
+	})
 }
 
 // TestDatabaseManifestsPinTheMajor checks that every database cluster we ship or

@@ -299,6 +299,34 @@ func (a *OrderAsking) readMarket(ctx context.Context, i *execution.Intent) (*rul
 // ruleOrderState names the rule that an order has to wait for the approval.
 const ruleOrderState = "order_state"
 
+// orderRefusal is a failure of TakeOrder with the rule it comes from.
+type orderRefusal struct {
+	err error
+	by  fiefsapp.Refusal
+}
+
+// orderRefusals say which rule each failure that only an order has comes from.
+func orderRefusals() []orderRefusal {
+	return []orderRefusal{
+		{ErrNotAsked, fiefsapp.Refusal{Rule: ruleOrderState}},
+		{ErrUnavailable, fiefsapp.Refusal{Rule: "pre_trade_rules", Reason: "unavailable"}},
+		{fiefs.ErrNotActive, fiefsapp.Refusal{Rule: "fief_state", Reason: "not_active"}},
+		{ErrExpired, fiefsapp.Refusal{Rule: "order_expired"}},
+	}
+}
+
+// OrderDenialRules returns the rules that end a request about an order and none about a fief,
+// but for the pre-trade rules it is checked against (fiefsapp.DenialRules).
+func OrderDenialRules() []string {
+	var out []string
+	for _, r := range orderRefusals() {
+		if r.by.Reason == "" {
+			out = append(out, r.by.Rule)
+		}
+	}
+	return out
+}
+
 // OrderRefusalOf returns the rule that err, a failure of TakeOrder, comes from, as
 // fiefsapp.RefusalOf does. While the fief isn't active the request waits: the owner may make
 // it active again before the intent expires.
@@ -306,15 +334,7 @@ func OrderRefusalOf(err error) (fiefsapp.Refusal, bool) {
 	if _, wrong := errors.AsType[*execution.TransitionError](err); wrong {
 		return fiefsapp.Refusal{Rule: ruleOrderState}, true
 	}
-	for _, r := range []struct {
-		err error
-		by  fiefsapp.Refusal
-	}{
-		{ErrNotAsked, fiefsapp.Refusal{Rule: ruleOrderState}},
-		{ErrUnavailable, fiefsapp.Refusal{Rule: "pre_trade_rules", Reason: "unavailable"}},
-		{fiefs.ErrNotActive, fiefsapp.Refusal{Rule: "fief_state", Reason: "not_active"}},
-		{ErrExpired, fiefsapp.Refusal{Rule: "order_expired"}},
-	} {
+	for _, r := range orderRefusals() {
 		if errors.Is(err, r.err) {
 			return r.by, true
 		}
