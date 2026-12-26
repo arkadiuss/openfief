@@ -4,40 +4,50 @@ status: open
 firmness: exploratory
 tags:
   - plugins
-semantic_text: The core must ask a market-data connector that may be told what fiefs may trade, and no other, for the closes of the instruments on the latest lists of the approved, active and suspended fiefs; it must not ask for a proposed, closed or revoked fief's, nor for a list whose approval was voided.
+semantic_text: The core must ask a market-data connector that may be told what fiefs may trade, and no other, for the closes of the instruments on the latest lists of the approved, active and suspended fiefs, and of those in each request to approve a new fief that still waits for the owner; it must not ask for those of a proposed fief that no such request is about, of a closed or a revoked one, or of a list whose approval was voided, and a request that can't be read must not keep the others from it.
 origin:
   kind: agent
   ref: D-93 and D-123 in the longer texts that the coordinator session reports as approved, 2026-12-25
   recorded_at: '2026-12-25T19:31:11.464Z'
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: aaeed3c0005a8a7a0841115eec2a9a8268cb2da5ad82d664bb1ebb984b601ab5
+semantic_source_hash: 147f1b533241287e138f917b5d88b865329e5ba70f64fefe355bf5f1d3e25947
 semantic_inventory:
-  - claim_key: CLAIM-95D2B87942EAD959
-    claim_text: The core must ask a market-data connector that may be told what fiefs may trade, and no other, for the closes of the instruments on the latest lists of the approved, active and suspended fiefs
+  - claim_key: CLAIM-DB7047E74A176519
+    claim_text: The core must ask a market-data connector that may be told what fiefs may trade, and no other, for the closes of the instruments on the latest lists of the approved, active and suspended fiefs, and of those in each request to approve a new fief that still waits for the owner
     role: normative
-    status: missing
+    status: ontology_gap
     span:
       start: 0
-      end: 192
+      end: 275
     subjects:
       - ingest.fief_instrument_requests
-  - claim_key: CLAIM-D419332668A2A2A7
-    claim_text: it must not ask for a proposed, closed or revoked fief's, nor for a list whose approval was voided
+  - claim_key: CLAIM-5E1325F24E82BFD1
+    claim_text: it must not ask for those of a proposed fief that no such request is about, of a closed or a revoked one, or of a list whose approval was voided
     role: normative
     status: missing
     span:
-      start: 194
-      end: 292
+      start: 277
+      end: 421
+    subjects:
+      - ingest.fief_instrument_requests
+  - claim_key: CLAIM-338257C265E88708
+    claim_text: a request that can't be read must not keep the others from it
+    role: normative
+    status: missing
+    span:
+      start: 427
+      end: 488
     subjects:
       - ingest.fief_instrument_requests
 logic_claims:
-  - CLAIM-95D2B87942EAD959
-  - CLAIM-D419332668A2A2A7
+  - CLAIM-DB7047E74A176519
+  - CLAIM-5E1325F24E82BFD1
+  - CLAIM-338257C265E88708
 id: REQ-ingest-fief-instruments
 type: req
 ---
-The core must ask a market-data connector that may be told what fiefs may trade, and no other, for the closes of the instruments on the latest lists of the approved, active and suspended fiefs; it must not ask for a proposed, closed or revoked fief's, nor for a list whose approval was voided.
+The core must ask a market-data connector that may be told what fiefs may trade, and no other, for the closes of the instruments on the latest lists of the approved, active and suspended fiefs, and of those in each request to approve a new fief that still waits for the owner; it must not ask for those of a proposed fief that no such request is about, of a closed or a revoked one, or of a list whose approval was voided, and a request that can't be read must not keep the others from it.
 
 ## Context
 

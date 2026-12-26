@@ -242,7 +242,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	deps := &connectorDeps{
 		pool: pool, outbox: changes, ledger: l, sleeves: acc.sleeves, recorder: recorder, crossChecks: checks, now: now, log: log,
 		today:   valuationpg.TodayIn(cfg.EndOfDay.Location, now),
-		entries: entries, syncs: &syncTrigger{}, bonds: vstore, closes: pricedCloses{prices: vstore}, fiefs: fiefspg.New(joined(pool)), model: models, wrappers: vstore,
+		entries: entries, syncs: &syncTrigger{}, bonds: vstore, closes: pricedCloses{prices: vstore}, fiefs: newPricedForFiefs(pool, now, log), model: models, wrappers: vstore,
 		rankings:  newRankings(pool, l, vstore, valuationOwners(auth, cfg.Auth.Origins)),
 		attention: attn.items, names: names, rekeyers: rekeyers(vstore, portfoliopg.New(joined(pool)), names, l),
 		providers: agents.providers,

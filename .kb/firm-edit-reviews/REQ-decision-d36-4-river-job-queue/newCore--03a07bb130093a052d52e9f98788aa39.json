@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: revaluations still run through the River client that newRevaluation returns. The merge puts the fief pages' dependencies and the price checks of one branch beside the other's gate for view plugins. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: only where the fiefs' instruments for the market-data sync come from changed, now with those of open requests; the River client, its queues and its jobs are made as before. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:33cabbbd15f48479b4d1f80883482ff15af893c489e6c4a6a48465b49f5fae29",
+  "codeHash": "sha256:1094257d974a6071f903d7ccf61a2132f0dce556000959677c3efb6997383341",
   "startLine": 198,
   "endLine": 260,
-  "recordedAt": "2026-12-26T01:51:17.271Z"
+  "recordedAt": "2026-12-26T06:34:20.937Z"
 }

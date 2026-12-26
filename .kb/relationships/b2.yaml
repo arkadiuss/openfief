@@ -1574,3 +1574,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c587ce971e38
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-listed
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-26T03:29:36.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27208883b2a6
+  - type: implements
+    from: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-listed
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-26T03:29:36.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-122cb268a2be

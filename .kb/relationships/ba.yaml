@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dbf607cac65f
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieftradable-test-testinstrumentsofarequestedfiefarepriced
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-26T03:29:47.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd40ebadf01c

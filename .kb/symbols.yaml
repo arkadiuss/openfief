@@ -358489,6 +358489,117 @@ symbols:
         target: TEST-core-fief-approvals
       - type: implements
         target: REQ-fiefs-event-names-thesis
+  - id: SYM-approval-cmd-core-fiefrequested-pricedforfiefs
+    title: pricedForFiefs
+    status: active
+    sourceFile: cmd/core/fiefrequested.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T03:28:40.944Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-approval-cmd-core-fiefrequested-pendingrequests
+    title: pendingRequests
+    status: active
+    sourceFile: cmd/core/fiefrequested.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T03:28:49.799Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-approval-cmd-core-fiefrequested-newpricedforfiefs
+    title: newPricedForFiefs
+    status: active
+    sourceFile: cmd/core/fiefrequested.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T03:28:58.677Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-tradableinstruments
+    title: pricedForFiefs.TradableInstruments
+    status: active
+    sourceFile: cmd/core/fiefrequested.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T03:29:07.924Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-requested
+    title: pricedForFiefs.requested
+    status: active
+    sourceFile: cmd/core/fiefrequested.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T03:29:18.664Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-listed
+    title: pricedForFiefs.listed
+    status: active
+    sourceFile: cmd/core/fiefrequested.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T03:29:30.111Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ingest-fief-instruments
+  - id: SYM-approval-cmd-core-fieftradable-test-testinstrumentsofarequestedfiefarepriced
+    title: TestInstrumentsOfARequestedFiefArePriced
+    status: active
+    sourceFile: cmd/core/fieftradable_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T03:29:41.244Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-tradable
+  - id: SYM-approval-cmd-core-fiefrequested-listof
+    title: listOf
+    status: active
+    sourceFile: cmd/core/fiefrequested.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T03:40:42.138Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-tradable
+      - type: implements
+        target: REQ-ingest-fief-instruments
   - id: SYM-approval-execution-app-control-budgetledger-trusts
     title: BudgetLedger.trusts
     status: active
