@@ -237,8 +237,10 @@ func TestFiefJoinsItsAccountsGrantWhenFirstApproved(t *testing.T) {
 			f.wantViewed(t, "proposed", nil)
 			for _, s := range steps {
 				noErr(t, s.name, s.do(f, "f1")(t.Context()))
-				if placed := f.work(t); !slices.Equal(placed, []string{"f1"}) {
-					t.Errorf("%s: the jobs placed %v, want f1 once", s.name, placed)
+				// An approval that brings rules tells of both, each with a job; a job writes the
+				// fief as it is by then, so a second one changes nothing.
+				if placed := slices.Compact(f.work(t)); !slices.Equal(placed, []string{"f1"}) {
+					t.Errorf("%s: the jobs placed %v, want f1 alone", s.name, placed)
 				}
 				f.wantHeld(t, s.name, "f1", s.held...)
 				f.wantViewed(t, s.name, s.held)

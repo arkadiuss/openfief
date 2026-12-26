@@ -187,6 +187,7 @@ func TestContractASweepBeforeTheSchemaLeavesTheReconcileFree(t *testing.T) {
 	}
 	syncer := spicedb.NewSyncer(client.PermissionsServiceClient, spicedb.WithSchema(client.SchemaServiceClient, string(model)))
 	table := &oneGrant{grant: viewerGrant(identity.GrantHolderViewPlugin, "ui", identity.GrantTarget{Kind: identity.GrantTargetSleeve, ID: "core"})}
+	table.grant.HolderUID = "uid" // the installed plugin's own, so it ends for its sleeve alone
 	grants := app.NewGrants(table, nil, noTargets{}, syncer, contractAt)
 	n, err := grants.Sweep(t.Context(), identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID})
 	if n != 1 || !errors.Is(err, app.ErrGrantNotProjected) || table.grant.Active() {
