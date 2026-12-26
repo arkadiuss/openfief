@@ -345234,3 +345234,94 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-trading-audit-rebuild
+  - id: SYM-m1-attention-app-tradingdays-count-at
+    title: count.at
+    status: active
+    sourceFile: internal/attention/app/tradingdays.go
+    origin:
+      kind: agent
+      ref: Author decision D-281 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on the shared item of direct trades, 2026-12-25
+      recorded_at: 2026-12-26T00:31:39.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-tradingdays
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-m1-attention-app-tradingdays-test-newfullday
+    title: newFullDay
+    status: active
+    sourceFile: internal/attention/app/tradingdays_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-281 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on the shared item of direct trades, 2026-12-25
+      recorded_at: 2026-12-26T00:31:39.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-tradingdays
+  - id: SYM-m1-attention-app-tradingdays-test-tradesswept-open
+    title: tradesSwept.open
+    status: active
+    sourceFile: internal/attention/app/tradingdays_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-281 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on the shared item of direct trades, 2026-12-25
+      recorded_at: 2026-12-26T00:31:39.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-tradingdays
+  - id: SYM-m1-attention-app-tradingdays-test-tradesswept-changed
+    title: tradesSwept.changed
+    status: active
+    sourceFile: internal/attention/app/tradingdays_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-281 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on the shared item of direct trades, 2026-12-25
+      recorded_at: 2026-12-26T00:31:39.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-tradingdays
+  - id: SYM-m1-attention-app-tradingdays-test-tradesswept-says
+    title: tradesSwept.says
+    status: active
+    sourceFile: internal/attention/app/tradingdays_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-281 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on the shared item of direct trades, 2026-12-25
+      recorded_at: 2026-12-26T00:31:39.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-tradingdays
+  - id: SYM-m1-attention-app-tradingdays-test-testanewsymbolisalwaysnamed
+    title: TestANewSymbolIsAlwaysNamed
+    status: active
+    sourceFile: internal/attention/app/tradingdays_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-281 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on the shared item of direct trades, 2026-12-25
+      recorded_at: 2026-12-26T00:31:39.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-tradingdays
+  - id: SYM-m1-attention-app-tradingdays-test-testtheshareditemsayshowmanymore
+    title: TestTheSharedItemSaysHowManyMore
+    status: active
+    sourceFile: internal/attention/app/tradingdays_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-281 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on the shared item of direct trades, 2026-12-25
+      recorded_at: 2026-12-26T00:31:39.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-tradingdays
+  - id: SYM-m1-attention-app-tradingdays-test-noon
+    title: noon
+    status: active
+    sourceFile: internal/attention/app/tradingdays_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-281 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on the shared item of direct trades, 2026-12-25
+      recorded_at: 2026-12-26T00:41:23.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-tradingdays

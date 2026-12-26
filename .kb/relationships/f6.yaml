@@ -1532,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19fef240fce7
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingdays-test-tradesswept-changed
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-26T00:32:49.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1ba85d9de8f

@@ -1980,3 +1980,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-53706f5e1536
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-count-at
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-26T00:32:02.808Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb76c44fb913
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-count-at
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-26T00:32:02.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f6c538d6dbc

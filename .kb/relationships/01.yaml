@@ -1784,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ebe71a3d346
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingdays-test-newfullday
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-26T00:32:17.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df82de98361a
