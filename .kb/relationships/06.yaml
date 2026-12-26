@@ -1665,6 +1665,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ed5e308cd228
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingdays-test-noon
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-26T00:41:31.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59bc1f45b164
   - type: verified_by
     from: SCEN-plugins-eodhd-holdings-all-day
     to: TEST-plugins-eodhd-later

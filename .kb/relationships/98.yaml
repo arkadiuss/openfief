@@ -1532,6 +1532,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7082b2f9ca0a
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakes-fiefmarkets-instruments
+    to: REQ-core-fief-market-days
+    created_at: 2026-12-25T10:56:59.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5da0e178809d
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakes-fiefmarkets-instruments
+    to: TEST-core-fief-markets
+    created_at: 2026-12-25T10:56:59.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a98d8db5d8d
   - type: covered_by
     from: SYM-approval-tools-archtest-approvals-aboutfiefs
     to: TEST-tooling-archtest-rules

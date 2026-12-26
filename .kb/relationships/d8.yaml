@@ -1476,6 +1476,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a093a13923f
+  - type: implements
+    from: SYM-m1-execution-app-selling-budgetledger-sellall-once
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-25T07:09:21.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-985b13878403
+  - type: covered_by
+    from: SYM-m1-execution-app-selling-budgetledger-sellall-once
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:09:21.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffb4c03ee3fe
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-refusedas
     to: TEST-core-order-approval
@@ -1546,6 +1560,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e27f5da0b35
+  - type: implements
+    from: SYM-m1-cmd-core-wakeevents-toldintents
+    to: REQ-core-agents-told
+    created_at: 2026-12-26T03:42:56.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91446c282cf9
+  - type: covered_by
+    from: SYM-m1-cmd-core-wakeevents-toldintents
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:42:56.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bf103b5dd84
   - type: covered_by
     from: SYM-rights-internal-identity-grant-plugininstall
     to: TEST-identity-grants-end-with-install

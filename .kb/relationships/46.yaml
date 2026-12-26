@@ -1519,6 +1519,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-2b7b5b00d9ff
   - type: executable_for
+    from: SYM-m1-cmd-core-wakeevents-test-testagentsaretoldofwhathappens
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:44:59.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ef727be0aa0
+  - type: executable_for
     from: SYM-approval-identity-app-approvalstore-test-memauthstore-usedwhere
     to: TEST-identity-approval-voiding-app
     created_at: 2026-12-26T01:18:47.104Z

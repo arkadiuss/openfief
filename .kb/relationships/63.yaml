@@ -1225,6 +1225,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c764fd80dde3
   - type: implements
+    from: SYM-m1-fiefs-postgres-store-store-cost
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:53:15.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e78a2e5498f5
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-store-store-cost
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:53:15.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7656c8993ebc
+  - type: implements
     from: SYM-tradeatt-internal-attention-app-trading-trading
     to: REQ-attention-agent-trading
     created_at: 2026-12-24T19:33:03.524Z

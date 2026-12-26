@@ -1455,6 +1455,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-08331ea99215
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsale-test-testrefusedsalestoresnothing
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:08:18.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17edbf50eb8f
   - type: covered_by
     from: SYM-approval-views-ui-approvalprices-server-pricesof
     to: TEST-ui-approval-prices

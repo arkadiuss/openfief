@@ -17,6 +17,9 @@ const (
 	IBKRAccount  ledger.AccountID = "demo-ibkr"
 	XTBAccount   ledger.AccountID = "demo-xtb"
 	BondsAccount ledger.AccountID = "demo-bonds-ike"
+	// AgentsAccount is the account kept for agents, at the simulated broker (D-300). The
+	// dataset doesn't have it yet.
+	AgentsAccount ledger.AccountID = "demo-agents"
 
 	// IBKRFlexAccount is the IBKR account number in the demo's Flex
 	// statements: the all-zero placeholder the ibkrflex tests use too.
@@ -56,6 +59,22 @@ const (
 	xtbSource   = "demo-xtb:" + string(XTBAccount)
 	bondsSource = "demo-bonds:" + string(BondsAccount)
 )
+
+// The cash that AgentsAccount opens with at the simulated broker, and the flat fee of each of
+// its orders, in PLN.
+const (
+	agentsCash = 100_000
+	agentsFee  = 5
+)
+
+// AgentsTerms returns the cash that AgentsAccount opens with, and then the fee of each order.
+func AgentsTerms() (kernel.Money, kernel.Money, error) { //nolint:gocritic // the comment names them
+	c, err := kernel.ParseCurrency(codePLN)
+	if err != nil {
+		return kernel.Money{}, kernel.Money{}, fmt.Errorf("the currency of %s: %w", AgentsAccount, err)
+	}
+	return kernel.NewMoney(kernel.NewDecimal(agentsCash, 0), c), kernel.NewMoney(kernel.NewDecimal(agentsFee, 0), c), nil
+}
 
 // Instrument is one synthetic instrument of the demo, traded at a market
 // price, with what its price path starts from.

@@ -58,7 +58,8 @@ func defaultServe(t *testing.T) serveConfig {
 		Auth:  authConfig{Origins: mustOrigins(t, "http://localhost:8080"), Sessions: identity.DefaultSessionPolicy()},
 		Authz: authzConfig{Mode: authzPolicy, KeyFile: defaultSpiceDBKeyFile, Timeout: defaultSpiceDBTimeout},
 		// D-208's guards are all off by default, an installation that sets none is limited by none.
-		Guards: guardConfig{Question: ask.DefaultLimits(), QueueWait: modelsapp.DefaultQueueWait, ViewerQuestionsPerHour: 10, ViewerQuestionsPerDay: 30},
+		Trading: tradingConfig{Mode: tradingOff},
+		Guards:  guardConfig{Question: ask.DefaultLimits(), QueueWait: modelsapp.DefaultQueueWait, ViewerQuestionsPerHour: 10, ViewerQuestionsPerDay: 30},
 	}
 }
 
@@ -114,6 +115,8 @@ func TestParseArgs(t *testing.T) {
 		Policy:  ingest.SyncPolicy{Interval: time.Hour, Jitter: 0, RetryFirst: time.Minute, RetryMax: 2 * time.Minute},
 		Timeout: time.Minute, DeliveryTimeout: 10 * time.Minute, Workers: 3, ServiceAccount: "core-sa",
 	}
+	simulating := def
+	simulating.Trading.Mode = tradingSimulated
 	authed := def
 	authed.Auth = authConfig{
 		Origins:      mustOrigins(t, "https://dev.example.com", "http://localhost:9000"),
@@ -140,6 +143,9 @@ func TestParseArgs(t *testing.T) {
 			},
 			dsn: testDSN, want: command{Name: cmdServe, DSN: testDSN, Serve: utc},
 		},
+		{name: "trading at the simulated broker", args: []string{"--trading=simulated"}, dsn: testDSN, want: command{Name: cmdServe, DSN: testDSN, Serve: simulating}},
+		{name: "trading at a broker there isn't", args: []string{"--trading=ibkr"}, dsn: testDSN, wantErr: errBadTrading},
+		{name: "trading at none", args: []string{"--trading="}, dsn: testDSN, wantErr: errBadTrading},
 		{name: "audit verify", args: []string{"audit", "verify"}, dsn: testDSN, want: command{Name: cmdAuditVerify, DSN: testDSN}},
 		{
 			name: "audit verify with a kept head", args: []string{"audit", "verify", "--expect-head", "12:" + strings.Repeat("0a", 32)}, dsn: testDSN,

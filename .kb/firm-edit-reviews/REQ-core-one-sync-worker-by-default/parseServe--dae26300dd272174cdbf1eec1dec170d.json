@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-core-one-sync-worker-by-default",
+  "sourceFile": "cmd/core/config.go",
+  "symbol": "parseServe",
+  "verdict": "keeps",
+  "note": "Keeps: the sync flags, their default of one worker and their check are untouched; the change adds the flag --trading, off by default, and checks it. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:4c14f04ce5fef206bea322df59debe073b88631a40f2f6c4e6fee2bc27b92664",
+  "codeHash": "sha256:05d31b819f3bcd2c54056a38fcd45676e0774d3204062c2053212d149cb37d81",
+  "startLine": 291,
+  "endLine": 339,
+  "recordedAt": "2026-12-26T01:41:23.793Z"
+}

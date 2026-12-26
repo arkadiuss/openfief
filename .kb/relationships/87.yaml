@@ -1616,6 +1616,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40b66fe9da7b
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-unwatchedorders
+    to: REQ-attention-orders-unwatched
+    created_at: 2026-12-26T02:36:29.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c90a38717ce4
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-unwatchedorders
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-26T02:36:30.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42b91f9524dc
   - type: executable_for
     from: SYM-gateway-cmd-core-handparts-test-inparts
     to: TEST-core-hand-parts

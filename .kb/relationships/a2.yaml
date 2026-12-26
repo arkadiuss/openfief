@@ -1546,6 +1546,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-211aaa3314e4
+  - type: specified_by
+    from: REQ-core-trading-loops
+    to: SCEN-core-trading-loops
+    created_at: 2026-12-26T02:49:25.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-461214052995
   - type: implements
     from: SYM-fp-fiefs-store-tradableinstruments
     to: REQ-ingest-fief-instruments
@@ -1560,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b0877c6890a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivationraces-test-movingcluster
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:38:21.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d436c504b3c

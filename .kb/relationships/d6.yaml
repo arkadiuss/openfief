@@ -2008,6 +2008,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35ff64ffcf9f
+  - type: implements
+    from: SYM-m1-execution-app-router-router-due
+    to: REQ-execution-routed-once-reserved
+    created_at: 2026-12-25T07:03:20.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cb2b3d1d224
+  - type: covered_by
+    from: SYM-m1-execution-app-router-router-due
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:03:20.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-741ce21ec463
   - type: covered_by
     from: SYM-approval-fiefs-app-asked-rulechange
     to: TEST-core-fief-rule-approval
@@ -2099,6 +2113,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11290539a451
+  - type: verified_by
+    from: SCEN-core-trading-switch
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:07:35.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6c3ac63b170
+  - type: verified_by
+    from: SCEN-core-trading-switch
+    to: TEST-core-unit
+    created_at: 2026-12-26T01:07:35.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e016525a435b
   - type: executable_for
     from: SYM-fp-test-plugins-testfiefinstruments
     to: TEST-plugins-fief-instruments
@@ -2106,3 +2134,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f321eb8a0fa1
+  - type: implements
+    from: SYM-m1-attention-app-trading-idlefief
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:40:59.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e220c088cf5
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-idlefief
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:40:59.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a44fa20a4141

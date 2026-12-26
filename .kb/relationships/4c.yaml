@@ -1686,6 +1686,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bde77346266e
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefcash-test-cashfixture-header
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:54:04.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a6f3ca9b1b1
   - type: covered_by
     from: SYM-rights-cmd-core-thesisaccess-access-starttheses
     to: TEST-core-thesis-grants-end

@@ -1574,6 +1574,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-879886088463
+  - type: implements
+    from: SYM-m1-cmd-core-fiefconnections-fieffees-fees
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:52:42.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbda34e16316
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefconnections-fieffees-fees
+    to: TEST-core-fief-connections
+    created_at: 2026-12-25T06:52:42.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1ce6cb885ee
+  - type: verified_by
+    from: SCEN-execution-routed-once-reserved
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:02:01.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4421f2fadeb9
   - type: covered_by
     from: SYM-approval-cmd-core-fiefruleapproval-signedrulechange
     to: TEST-core-fief-rule-approval
@@ -1665,6 +1686,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af915a027f72
+  - type: implements
+    from: SYM-m1-execution-app-router-over
+    to: REQ-execution-routed-once-reserved
+    created_at: 2026-12-25T23:58:31.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5619bd93dcb5
+  - type: covered_by
+    from: SYM-m1-execution-app-router-over
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T23:58:31.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf50ff6a2352
+  - type: implements
+    from: SYM-m1-cmd-core-intentdriver-intentdriver-keep
+    to: REQ-attention-intents-stuck
+    created_at: 2026-12-26T03:25:32.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78595acafadd
+  - type: covered_by
+    from: SYM-m1-cmd-core-intentdriver-intentdriver-keep
+    to: TEST-core-intent-driver
+    created_at: 2026-12-26T03:25:32.936Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2d321b081ae
   - type: covered_by
     from: SYM-rights-internal-identity-grant-isinstalluid
     to: TEST-identity-grants-end-with-install

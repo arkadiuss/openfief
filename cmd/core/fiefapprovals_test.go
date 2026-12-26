@@ -10,6 +10,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgxpool"
+
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
@@ -80,19 +82,26 @@ func newFiefApprovalWorldWith(t *testing.T, others identityapp.ApprovalKinds) *f
 // enroll gives the world an owner with a passkey and a session.
 func (w *fiefApprovalWorld) enroll(t *testing.T, origins identity.Origins) {
 	t.Helper()
+	o := enrolled(t, w.pool, w.auth, w.at, origins)
+	w.dev, w.session = o.dev, o.session
+}
+
+// enrolled gives the owner served by auth a passkey and a session.
+func enrolled(t *testing.T, pool *pgxpool.Pool, auth *identityapp.Auth, now time.Time, origins identity.Origins) *signingOwner {
+	t.Helper()
 	at, err := identity.ParseOrigin(localUI)
 	noErr(t, "the origin", err)
-	link, err := identityapp.IssueEnrollmentLink(t.Context(), identitypg.New(w.pool), nil, w.at, origins, at, 0, identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID})
+	link, err := identityapp.IssueEnrollmentLink(t.Context(), identitypg.New(pool), nil, now, origins, at, 0, identity.Actor{Kind: identity.ActorSystem, ID: identity.SystemActorID})
 	noErr(t, "the link", err)
-	w.dev, err = virtual.New(nil)
+	dev, err := virtual.New(nil)
 	noErr(t, "the passkey", err)
-	st, err := w.auth.BeginRegistration(t.Context(), localUI, identityapp.RegistrationGrant{EnrollmentCode: link.URL[len(localUI+identity.EnrollPath+"#code="):]})
+	st, err := auth.BeginRegistration(t.Context(), localUI, identityapp.RegistrationGrant{EnrollmentCode: link.URL[len(localUI+identity.EnrollPath+"#code="):]})
 	noErr(t, "beginning to enroll", err)
-	cred, err := w.dev.Create(st.Options, localUI)
+	cred, err := dev.Create(st.Options, localUI)
 	noErr(t, "creating the passkey", err)
-	r, err := w.auth.FinishRegistration(t.Context(), localUI, st.CeremonyID, cred, "laptop")
+	r, err := auth.FinishRegistration(t.Context(), localUI, st.CeremonyID, cred, "laptop")
 	noErr(t, "enrolling", err)
-	w.session = r.Session.Token
+	return &signingOwner{auth: auth, dev: dev, session: r.Session.Token}
 }
 
 // proposeFor proposes fief-1 with 5,000 PLN for the test's thesis.

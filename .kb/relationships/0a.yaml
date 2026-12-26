@@ -1945,6 +1945,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-624705b7c8f5
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcash-fiefcash-accountcash
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:50:38.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09d130f656e5
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcash-fiefcash-accountcash
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:50:39.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea6e4c352327
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakes-followablefiefs
+    to: REQ-core-fiefs-followed
+    created_at: 2026-12-25T12:48:12.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4050404ba010
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefwakes-followablefiefs
+    to: TEST-core-fiefs-followed
+    created_at: 2026-12-25T12:48:12.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48393307ac1d
   - type: covered_by
     from: SYM-approval-cmd-core-fiefruleapproval-looserrulesof
     to: TEST-core-fief-rule-approval

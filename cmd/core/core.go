@@ -27,6 +27,7 @@ import (
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	ledgerpg "github.com/arkadiuss/openfief/internal/ledger/postgres"
 	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
+	orchestrationpg "github.com/arkadiuss/openfief/internal/orchestration/postgres"
 	portfolioapp "github.com/arkadiuss/openfief/internal/portfolio/app"
 	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
 	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
@@ -58,7 +59,7 @@ func withPool(ctx context.Context, dsn string, fn func(d *deps) error) error {
 func migrate(ctx context.Context, pool *pgxpool.Pool) error {
 	for _, one := range []func(context.Context, *pgxpool.Pool) error{
 		ledgerpg.Migrate, valuationpg.Migrate, identitypg.Migrate, ingestpg.Migrate, portfoliopg.Migrate, attentionpg.Migrate, modelspg.Migrate, thesispg.Migrate,
-		fiefspg.Migrate, executionpg.Migrate,
+		fiefspg.Migrate, executionpg.Migrate, orchestrationpg.Migrate,
 	} {
 		if err := one(ctx, pool); err != nil {
 			return fmt.Errorf("migrating: %w", err)
@@ -112,6 +113,8 @@ type core struct {
 	// connectors is closed when the connector scheduler has stopped; nil
 	// when it doesn't run.
 	connectors chan struct{}
+	// tradingDone is closed when the trading's loops have stopped; nil when none runs.
+	tradingDone chan struct{}
 	// plugins reads the installed plugins for the read API (D-46, D-58);
 	// nil outside a cluster.
 	plugins *viewskube.Plugins
@@ -123,6 +126,8 @@ type core struct {
 	attention *attention
 	// agents holds the models settings and the model router (D-205, D-212).
 	agents *agentModels
+	// trading are the parts of the agents' trading; nil while --trading is off.
+	trading *trading
 	// authz is the connection to SpiceDB, closed on shutdown; nil with the
 	// authorization policy.
 	authz io.Closer
@@ -218,12 +223,13 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	if err != nil {
 		return nil, err
 	}
+	agentTrading, tradingItems, tradingErr := buildTrading(pool, cfg, l, changes, &acc, now, log)
 	agents, attn, err := newAgentsAndAttention(pool, changes, auth, cfg.Auth.Origins, l, vstore, checks, now, log,
-		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location, demo: cfg.Auth.DemoSessions}, append(syncChecks(ingestpg.New(joined(pool)), installed), ungrantedViewPluginsIn(installed, acc.grants))...)
-	if err != nil {
-		return nil, err
+		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location, demo: cfg.Auth.DemoSessions}, append(append(tradingItems, syncChecks(ingestpg.New(joined(pool)), installed)...), ungrantedViewPluginsIn(installed, acc.grants))...)
+	if failed := errors.Join(tradingErr, err); failed != nil {
+		return nil, failed
 	}
-	rv, err := newRevaluation(pool, vstore, cfg, valuationAttention{items: attn.items}, now, log)
+	rv, err := newRevaluation(pool, vstore, cfg, valuationAttention{items: attn.items}, now, log, acc.fiefJobs()...)
 	if err != nil {
 		return nil, err
 	}
@@ -249,14 +255,13 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	}
 	plugin, owners := withPortfolioServices(withApprovalService(withAuthService(apis.plugin, auth, callers, log), auth, askCallers, log), models, newMaintainer(pool, rv, agents, attn, views, auth, cfg.Auth.Origins, l, authz, now), callers, log), ingestOwners(auth, cfg.Auth.Origins, authz)
 	plugin = withIngestServices(plugin, deps, owners, callers, log)
-	plugin = withOnboardingServices(plugin, newSleeves(acc.sleeves, auth, cfg.Auth.Origins),
-		newAccounts(deps, owners, accountTerms{recorder, vstore}), auth, callers, log)
+	plugin = withOnboardingServices(plugin, newSleeves(acc.sleeves, auth, cfg.Auth.Origins), newAccounts(deps, owners, accountTerms{recorder, vstore}), auth, callers, log)
 	plugin = withSettingsService(withAskModelService(withModelSettingsService(plugin, agents.settings, callers, log), apis.asker, askCallers, log),
 		newSettings(recorder, vstore, valuationOwners(auth, cfg.Auth.Origins), cfg),
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
-		newTheses(pool, changes, auth, cfg.Auth.Origins, now), callers, log), callers, log)
-	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc}, nil
+		newTheses(pool, changes, &acc, auth, cfg.Auth.Origins, now), callers, log), callers, log)
+	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc, trading: agentTrading}, nil
 }
 
 // newViews returns the views over the ledger l and vstore with opts, and the
@@ -302,6 +307,8 @@ type access struct {
 	theses *identityapp.ThesisGrants
 	// reconcile makes SpiceDB hold what the core owns; nil with the policy.
 	reconcile func(context.Context) error
+	// fiefs says whose each fief is.
+	fiefs fiefAccess
 	// swept keeps view plugins out until the start has swept their grants.
 	swept *grantsSwept
 }
@@ -312,8 +319,8 @@ type access struct {
 // with SpiceDB, reconciles its relationships with the accounts, sleeves and
 // grants stored. The grants' directory reads the installed plugins, which are
 // nil outside a cluster. The deletion of an account or a sleeve ends its
-// grants, and the deletion of a plugin instance ends its, when installed
-// reports it.
+// grants, and the deletion of a plugin instance ends its and takes its fiefs,
+// when installed reports it.
 func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *ledgerapp.Ledger, installed *viewskube.Plugins, now func() time.Time, log *slog.Logger) (access, error) {
 	az, err := serveAuthorization(ctx, &cfg.Authz, log)
 	if err != nil {
@@ -341,9 +348,9 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if defErr := ensureDefaults(ctx, sleeves, cfg); defErr != nil {
 		return access{}, defErr
 	}
-	acc := access{authorization: az, sleeves: sleeves, grants: grants, theses: theses, swept: new(grantsSwept)}
+	acc := access{authorization: az, sleeves: sleeves, grants: grants, theses: theses, fiefs: newFiefAccess(pool, installed, log), swept: new(grantsSwept)}
 	acc.follow(ctx, desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions), cfg.Auth.DemoSessions, log)
-	if err := endOnUninstall(ctx, installed, log, grants, theses); err != nil {
+	if err := errors.Join(endOnUninstall(ctx, installed, log, grants, theses), acc.followFiefs(ctx, installed)); err != nil {
 		return access{}, err
 	}
 	return acc, nil

@@ -103,6 +103,21 @@ func (b Block) SkipsAtOnce() bool {
 	return false
 }
 
+// Holds says whether an event of the kind that waits is held once the block is known, so that
+// it causes no wake after it. That a fief became active isn't while agents are off or their
+// permissions aren't enforced: its agent wakes once either is over, as D-260 has it wake at
+// once.
+func (b Block) Holds(k EventKind) bool {
+	switch b {
+	case BlockAgentsOff, BlockNoPermissions:
+		return k != EventActivated
+	case BlockKill, BlockFiefNotActive, BlockFiefOver:
+		return true
+	case BlockNone, BlockUnknown:
+	}
+	return false
+}
+
 // Readiness returns why the agent can't be woken, BlockNone when it can. What is
 // known to be in the way counts before what isn't known.
 func (a Authority) Readiness() Block {
@@ -179,7 +194,8 @@ type Decision struct {
 	// Wake is the cause of the wake to start, empty for none. It takes the events of the
 	// fief that no wake has taken, the held ones too, up to MaxEventsPerWake.
 	Wake Cause
-	// Hold says that the waiting events are held: they go with the next wake and
+	// Hold says that the waiting events are held, those that a block holds if one is known
+	// (Block.Holds): they go with the next wake and
 	// cause none themselves.
 	Hold bool
 	// PassDue says that every scheduled wake due until now is dealt with: by the wake
@@ -200,8 +216,8 @@ type Decision struct {
 // Decide returns what a situation calls for:
 //
 //   - While the agent can't be woken, nothing starts: scheduled wakes are skipped, at
-//     once or when they are late (Block.SkipsAtOnce), and the events are held, so what
-//     piled up starts no agent once a kill is cleared. An agent that runs is stopped when
+//     once or when they are late (Block.SkipsAtOnce), and the events are held (Block.Holds), so
+//     what piled up starts no agent once a kill is cleared. An agent that runs is stopped when
 //     the block does that (Block.StopsRunning).
 //   - A kill that came while the agent ran stops it also when the owner has cleared it
 //     by now: its event tells of it.
@@ -259,7 +275,7 @@ func (s *Situation) next() Decision {
 
 // blocked returns what the situation calls for while the block is known to be in the way.
 func (s *Situation) blocked(block Block) Decision {
-	d := Decision{Hold: len(s.Waiting) > 0, PassDue: block.SkipsAtOnce(), PassLate: !block.SkipsAtOnce(), GiveUp: s.Repeat != ""}
+	d := Decision{Hold: slices.ContainsFunc(s.Waiting, block.Holds), PassDue: block.SkipsAtOnce(), PassLate: !block.SkipsAtOnce(), GiveUp: s.Repeat != ""}
 	if s.Running && block.StopsRunning() {
 		d.Stop = block
 	} else {

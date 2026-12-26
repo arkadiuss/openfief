@@ -1518,6 +1518,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-425e74ba136a
+  - type: implements
+    from: SYM-m1-execution-postgres-needsowner-store-openordersbyaccount
+    to: REQ-attention-orders-unwatched
+    created_at: 2026-12-26T02:36:13.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33067a863d4a
+  - type: covered_by
+    from: SYM-m1-execution-postgres-needsowner-store-openordersbyaccount
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-26T02:36:14.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57905706468d
+  - type: executable_for
+    from: SYM-m1-cmd-core-drawdownwatch-test-testthewatchtellsofanoutageonce
+    to: TEST-core-drawdown-watch
+    created_at: 2026-12-26T03:17:12.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25da32c1c37e
   - type: executable_for
     from: SYM-rights-internal-identity-app-reinstalled-test-testthecutovernamestheinstall
     to: TEST-identity-grants-end-with-install

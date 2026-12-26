@@ -1365,6 +1365,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7c9dbeb222b3
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefwakes-test-testafiefwhoserowsmakenosenseistoldapart
+    to: TEST-core-fiefs-followed
+    created_at: 2026-12-26T00:49:39.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a61f276b99af
+  - type: executable_for
     from: SYM-fp-test-ledger-endedholdingson
     to: TEST-ledger-ended-holdings
     created_at: 2026-12-25T18:52:56.756Z
@@ -1385,3 +1392,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d9cf756d450
+  - type: implements
+    from: SYM-m1-cmd-core-fiefaccess-access-telling
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-26T04:48:55.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-616324505d1e
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefaccess-access-telling
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T04:48:55.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c9e2582fc76

@@ -1525,6 +1525,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7f48d777cc8
+  - type: specified_by
+    from: REQ-core-fief-account-money
+    to: SCEN-core-fief-account-money
+    created_at: 2026-12-25T06:49:13.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-494a8d5674c6
+  - type: implements
+    from: SYM-m1-cmd-core-fiefconnections-fieffees
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:52:30.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1677d77223f
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefconnections-fieffees
+    to: TEST-core-fief-connections
+    created_at: 2026-12-25T06:52:30.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19927fcda2cd
   - type: executable_for
     from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-sellhalf
     to: TEST-core-fief-value
@@ -1560,6 +1581,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5b0ad4f80a4
+  - type: implements
+    from: SYM-m1-cmd-core-trading-openservepools
+    to: REQ-core-trading-switch
+    created_at: 2026-12-26T01:08:21.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3b9f019380b
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-openservepools
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:08:21.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31d779841ae0
   - type: covered_by
     from: SYM-approval-execution-app-judged-judgeddifference
     to: TEST-core-fief-reapproval

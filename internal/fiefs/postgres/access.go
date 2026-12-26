@@ -3,6 +3,7 @@ package postgres
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 
@@ -22,7 +23,11 @@ const readAccess = `
 		CASE WHEN f.state = 'proposed' THEN 0 ELSE COALESCE(f.thesis_version, 0) END,
 		ARRAY(SELECT DISTINCT d.thesis_version FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.thesis_version IS NOT NULL ORDER BY 1),
 		COALESCE((SELECT max(d.decided_at) FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.event IN ('approve', 'reapprove')), '0001-01-01 00:00:00+00'),
-		COALESCE((SELECT d.agent_uid FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.event IN ('approve', 'reapprove') ORDER BY d.decision_id DESC LIMIT 1), '')
+		COALESCE((SELECT d.agent_uid FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.event IN ('approve', 'reapprove') ORDER BY d.decision_id DESC LIMIT 1), ''),
+		ARRAY(SELECT t.at FROM fiefs.transition t WHERE t.fief_id = f.fief_id AND t.to_state IN ('approved', 'active', 'suspended') ORDER BY t.transition_id),
+		ARRAY(SELECT n.until FROM (
+			SELECT t.transition_id, t.to_state, lead(t.at) OVER (ORDER BY t.transition_id) AS until FROM fiefs.transition t WHERE t.fief_id = f.fief_id) n
+			WHERE n.to_state IN ('approved', 'active', 'suspended') ORDER BY n.transition_id)
 	FROM fiefs.fief f`
 
 // AccessOf implements app.AccessStore.
@@ -65,9 +70,29 @@ func (s *Store) access(ctx context.Context, which string, args ...any) ([]app.Ac
 	if err != nil {
 		return nil, fmt.Errorf("reading who may reach the fiefs: %w", err)
 	}
-	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[app.Access])
+	out, err := pgx.CollectRows(rows, scanAccess)
 	if err != nil {
 		return nil, fmt.Errorf("reading who may reach the fiefs: %w", err)
 	}
 	return out, nil
+}
+
+// scanAccess reads one row of readAccess.
+func scanAccess(row pgx.CollectableRow) (app.Access, error) {
+	var (
+		a     app.Access
+		from  []time.Time
+		until []*time.Time
+	)
+	if err := row.Scan(&a.ID, &a.Agent, &a.Thesis, &a.Account, &a.State, &a.Version, &a.Followed, &a.ApprovedAt, &a.AgentUID, &from, &until); err != nil {
+		return app.Access{}, fmt.Errorf("scanning a fief: %w", err)
+	}
+	for i := range from {
+		s := app.Span{From: from[i]}
+		if until[i] != nil {
+			s.Until = *until[i]
+		}
+		a.Leases = append(a.Leases, s)
+	}
+	return a, nil
 }

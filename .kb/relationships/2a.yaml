@@ -1693,6 +1693,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c07e065886bc
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcash-postedto
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:51:26.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7feee345b34
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcash-postedto
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:51:26.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2e779e51e6e
   - type: covered_by
     from: SYM-approval-views-app-answer-approvals-rules-readruleset
     to: TEST-approval-rule-text
@@ -1742,6 +1756,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2240e3599752
+  - type: implements
+    from: SYM-m1-cmd-core-wakeevents-wakeevents
+    to: REQ-core-agents-told
+    created_at: 2026-12-26T03:43:09.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0211010b7f80
+  - type: covered_by
+    from: SYM-m1-cmd-core-wakeevents-wakeevents
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:43:09.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db23fb5f0c20
   - type: relates_to
     from: REQ-ingest-missing-prices
     to: REQ-ingest-secondary-missing-prices
@@ -1749,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b1330c801d0
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-fiefactivation-run
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:36:12.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-653ff1b7e247
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefactivation-fiefactivation-run
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:36:12.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb88fcb31948

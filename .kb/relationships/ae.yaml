@@ -1728,6 +1728,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f433f928874
+  - type: implements
+    from: SYM-m1-fiefs-postgres-listing-store-followable
+    to: REQ-core-fiefs-followed
+    created_at: 2026-12-25T12:49:18.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-629e3f9e292b
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-listing-store-followable
+    to: TEST-core-fiefs-followed
+    created_at: 2026-12-25T12:49:18.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02ed81778e80
   - type: executable_for
     from: SYM-approval-views-ui-approvalprices-test-askednewfief
     to: TEST-ui-approval-prices
@@ -1770,6 +1784,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-623b6654d280
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingdays-test-tradesswept-says
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-26T00:33:04.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6288cd4bc35d
   - type: covered_by
     from: SYM-approval-fiefs-app-access-fiefaccess
     to: TEST-core-fief-approvals

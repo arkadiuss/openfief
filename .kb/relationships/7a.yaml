@@ -1757,6 +1757,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a90b712b572f
   - type: implements
+    from: SYM-m1-execution-app-router-router-tried
+    to: REQ-execution-routed-once-reserved
+    created_at: 2026-12-25T07:03:29.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-169fc8b76a17
+  - type: covered_by
+    from: SYM-m1-execution-app-router-router-tried
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:03:29.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-902710be050e
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsale-test-quotesof
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:07:08.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcb88c0695ab
+  - type: implements
     from: SYM-m1-execution-postgres-attempts-door
     to: REQ-decision-d250-3-refused-submission-is-not-recorded
     created_at: 2026-12-25T09:08:35.457Z
@@ -1777,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8ce0d1b7ee5
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsync-test-nothingkept-recordchange
+    to: TEST-core-thesis-edit-rights
+    created_at: 2026-12-26T07:54:33.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-baf1418fcd24

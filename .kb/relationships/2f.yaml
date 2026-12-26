@@ -1399,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-57822ee53cb3
+  - type: implements
+    from: SYM-m1-attention-app-trading-lostagent
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:40:43.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d052f4c05267
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-lostagent
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:40:43.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80e61bf627bc

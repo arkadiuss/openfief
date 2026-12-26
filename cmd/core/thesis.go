@@ -47,10 +47,11 @@ func (a thesisAudit) RecordChange(ctx context.Context, c *thesisapp.Change) erro
 }
 
 // newTheses wires the thesis context over pool: the drafts in the thesis
-// schema, owner-only (D-229), every save and edit audited in its transaction.
-func newTheses(pool *pgxpool.Pool, out *outbox, auth *identityapp.Auth, origins identity.Origins, now func() time.Time) *thesisapp.Theses {
+// schema, owner-only (D-229), every save and edit audited in its transaction,
+// and acc told of the edits.
+func newTheses(pool *pgxpool.Pool, out *outbox, acc *access, auth *identityapp.Auth, origins identity.Origins, now func() time.Time) *thesisapp.Theses {
 	owners := &ownerSessions{auth: auth, origins: origins, noSession: thesisapp.ErrNoSession, notOwner: thesisapp.ErrNotOwner}
-	return thesisapp.New(thesispg.New(joined(pool)), owners, thesisAudit{out: out}, newCallID, now)
+	return thesisapp.New(thesispg.New(joined(pool)), owners, acc.tellingEdits(thesisAudit{out: out}, out.insert), newCallID, now)
 }
 
 // withThesisService returns h with the ThesisService mounted next to it

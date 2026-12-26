@@ -26,6 +26,7 @@ const (
 	RulePluginOTLP   = "plugin-otlp"
 	RuleFiefsTaken   = "fief-approvals-taken"
 	RuleTestBroker   = "test-broker"
+	RuleTrading      = "trading"
 )
 
 // Violation is one break of a rule. Key identifies it stably across edits
@@ -62,6 +63,7 @@ func ruleTitle(rule string) string {
 		RulePluginOTLP:   "No OTLP exporter in a plugin",
 		RuleFiefsTaken:   "Approvals of a fief are taken",
 		RuleTestBroker:   "Test broker",
+		RuleTrading:      "One place for trading",
 	}
 	if title, ok := titles[rule]; ok {
 		return title

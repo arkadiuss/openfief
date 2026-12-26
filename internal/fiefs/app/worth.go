@@ -94,9 +94,11 @@ type survey struct {
 	added  []DayValue
 	missed []MissedDay
 	// value is what the fief is worth at the moment asked for, or unknown why it isn't
-	// known.
+	// known, by closes that aren't too old.
 	value   kernel.Money
 	unknown *fiefs.ValueUnknownError
+	// closes are those of that moment.
+	closes map[ledger.Instrument]fiefs.Close
 	// oldest is the day of the oldest close behind the value.
 	oldest kernel.Date
 }
@@ -140,7 +142,8 @@ type Look struct {
 	// and then its value now, if that is known. The days are those that got their value by
 	// this look and every later one, since a value that came late may have raised the peak
 	// they are measured from; none is from before the fief last became active, as the owner
-	// judged it then.
+	// judged it then. The value now is by the latest closes, however old they are
+	// (fiefs.Book.LatestValue).
 	Found []fiefs.Valuation
 	// Unknown is why the value now isn't known, nil when it is.
 	Unknown *fiefs.ValueUnknownError
@@ -171,7 +174,8 @@ func (w *Worth) Look(ctx context.Context, r *Record) (Look, error) {
 	if err != nil {
 		return Look{}, fmt.Errorf("reading the time: %w", err)
 	}
-	s, err := w.survey(ctx, r, &StoredBook{Book: r.Fief.Budget.Book(), At: at})
+	book := &StoredBook{Book: r.Fief.Budget.Book(), At: at}
+	s, err := w.survey(ctx, r, book)
 	if unknown, ok := errors.AsType[*fiefs.ValueUnknownError](err); ok {
 		return Look{Unknown: unknown}, nil
 	}
@@ -183,18 +187,48 @@ func (w *Worth) Look(ctx context.Context, r *Record) (Look, error) {
 			return Look{}, fmt.Errorf("storing the days' values: %w", err)
 		}
 	}
-	return s.look(at, w.loc)
+	return s.look(book, w.loc)
 }
 
-// look returns what the survey, made at the time at, found.
-func (s *survey) look(at time.Time, loc *time.Location) (Look, error) {
-	peak, found, err := s.history.follow(at, 0, loc)
+// look returns what the survey, made of the fief as it is now, found.
+func (s *survey) look(now *StoredBook, loc *time.Location) (Look, error) {
+	peak, found, err := s.history.follow(now.At, 0, loc)
 	if err != nil {
 		return Look{}, err
 	}
-	out := Look{Unknown: s.unknown, Missed: s.missed, Found: s.judged(found, loc)}
-	if s.unknown == nil {
-		out.Found = append(out.Found, fiefs.Valuation{Peak: peak, Value: s.value})
+	bought, err := s.history.bought(loc)
+	if err != nil {
+		return Look{}, err
+	}
+	out := Look{Missed: s.missed, Found: s.judged(found, loc)}
+	value, err := now.LatestValue(s.closes, bought)
+	if unknown, ok := errors.AsType[*fiefs.ValueUnknownError](err); ok {
+		out.Unknown = unknown
+		return out, nil
+	}
+	if err != nil {
+		return Look{}, fmt.Errorf("the value now: %w", err)
+	}
+	out.Found = append(out.Found, fiefs.Valuation{Peak: peak, Value: value})
+	return out, nil
+}
+
+// bought returns the day the fief last bought each instrument.
+func (h *ValueHistory) bought(loc *time.Location) (map[ledger.Instrument]kernel.Date, error) {
+	out := map[ledger.Instrument]kernel.Date{}
+	var before map[ledger.Instrument]kernel.Quantity
+	for i := range h.Books {
+		b := &h.Books[i]
+		day, err := dayOf(b.At, loc)
+		if err != nil {
+			return nil, err
+		}
+		for in, units := range b.Units {
+			if units.Decimal().Cmp(before[in].Decimal()) > 0 {
+				out[in] = day
+			}
+		}
+		before = b.Units
 	}
 	return out, nil
 }
@@ -308,8 +342,8 @@ func (w *Worth) survey(ctx context.Context, r *Record, book *StoredBook) (*surve
 	if len(closes) != len(moments) {
 		return nil, errClosesShort
 	}
-	s := &survey{history: h}
-	s.value, err = book.Value(closes[len(days)])
+	s := &survey{history: h, closes: closes[len(days)]}
+	s.value, err = book.Value(s.closes)
 	s.unknown, _ = errors.AsType[*fiefs.ValueUnknownError](err)
 	s.oldest = book.OldestClose(closes[len(days)])
 	// Whether a close is final depends on what the fief has now, also before a past flow.

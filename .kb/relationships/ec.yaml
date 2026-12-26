@@ -1973,6 +1973,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-385f45c4e8d5
+  - type: implements
+    from: SYM-m1-execution-app-selling-budgetledger-soldbefore
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-25T07:06:08.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2091f740dbf3
+  - type: covered_by
+    from: SYM-m1-execution-app-selling-budgetledger-soldbefore
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:06:08.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5cb23f5d93c
   - type: verified_by
     from: SCEN-attention-agent-trading-groups
     to: TEST-attention-trading-kinds
@@ -2022,3 +2036,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-16be56598b4b
+  - type: executable_for
+    from: SYM-m1-cmd-core-trading-test-ownerof
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T06:47:52.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fffdd37c5812

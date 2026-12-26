@@ -27,9 +27,7 @@ type turnoverDays interface {
 }
 
 // storedTurnovers tell the fiefs' minimum-liquidity rule what an instrument traded
-// (D-273), from the closes and volumes the market-data connectors delivered. Like
-// connectorPrices, nothing in serve makes one yet (docs/concepts/fiefs.md, "Not built
-// yet").
+// (D-273), from the closes and volumes the market-data connectors delivered.
 type storedTurnovers struct {
 	prices pricesBetween
 	days   turnoverDays

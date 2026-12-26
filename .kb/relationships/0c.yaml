@@ -1196,6 +1196,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d072536ffdee
+  - type: implements
+    from: SYM-m1-cmd-core-fiefprices-storedlatest
+    to: REQ-core-demo-latest-price
+    created_at: 2026-12-25T06:53:26.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10de5c7c6760
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefprices-storedlatest
+    to: TEST-core-stored-latest-price
+    created_at: 2026-12-25T06:53:26.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f0b77da916e
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsale-test-testoneapprovalsellsonce
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:08:40.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1094e019f218
   - type: executable_for
     from: SYM-approval-views-ui-fiefruleapproval-test-signedruleset
     to: TEST-ui-fief-rule-approval
@@ -1378,3 +1399,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26d6e1f74414
+  - type: implements
+    from: SYM-m1-cmd-core-fiefaccess-savedversions
+    to: REQ-core-thesis-edit-rights
+    created_at: 2026-12-26T07:53:02.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e65aa23691b
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefaccess-savedversions
+    to: TEST-core-thesis-edit-rights
+    created_at: 2026-12-26T07:53:02.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f783efc9e5fa

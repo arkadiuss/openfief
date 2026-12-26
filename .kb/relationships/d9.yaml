@@ -1533,6 +1533,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-79526c75427f
   - type: executable_for
+    from: SYM-m1-attention-app-tradingdays-test-testanewsymbolisalwaysnamed
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-26T00:33:16.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18a751e6f78e
+  - type: executable_for
     from: SYM-approval-cmd-core-killapproval-test-testkillclearlosesnothing
     to: TEST-core-kill-clear-approval
     created_at: 2026-12-25T12:14:03.642Z

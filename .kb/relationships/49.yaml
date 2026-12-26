@@ -1364,6 +1364,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-03bc1939a7c3
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcash-bookedfills
+    to: REQ-core-fief-account-money
+    created_at: 2026-12-25T06:49:35.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2539161be3f3
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcash-bookedfills
+    to: TEST-core-fief-cash
+    created_at: 2026-12-25T06:49:36.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e4a718761a7
   - type: executable_for
     from: SYM-approval-identity-postgres-approvalsigner-test-testholdsigner
     to: TEST-identity-approval-signer
@@ -1441,3 +1455,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f8c49f9b827
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefattention-test-told-comparedby
+    to: TEST-core-fief-attention
+    created_at: 2026-12-26T05:46:31.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e10bf4054eb7

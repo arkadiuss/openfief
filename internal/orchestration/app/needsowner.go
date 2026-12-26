@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"slices"
 	"time"
@@ -16,7 +17,7 @@ const StopOverdue = 5 * time.Minute
 
 // Unwoken is an active fief whose agent should have been reached long ago: by the wake planned
 // for then, or, when Planned is zero, by any at all since Since, as no wake could be planned
-// since then or none reached it. Unreadable says that what is stored of the fief can't be read, so
+// since then or none reached it. Unreadable says that what is stored of the fief makes no sense, so
 // that nothing wakes its agent and nobody can say since when.
 type Unwoken struct {
 	Fief           fiefs.ID
@@ -118,7 +119,8 @@ func (s *Wakes) SetAside(ctx context.Context) ([]SetAside, error) {
 // read, or a runner that starts none. With them are those of Unreached, whose wakes in a row
 // reached nobody, also when none of them was planned: to the owner both are one thing. It says
 // none while agents are known to be off, or their permissions not to be enforced: then none
-// is to be woken. A fief that can't be read is one of them, and keeps no other from being told of.
+// is to be woken. A fief whose records make no sense (ErrUnreadable) is one of them, and keeps no other from being told
+// of. Any other error fails, since it says nothing of the fief.
 func (s *Wakes) Unwoken(ctx context.Context) ([]Unwoken, error) {
 	if s.asleep(ctx) {
 		return nil, nil
@@ -136,10 +138,10 @@ func (s *Wakes) Unwoken(ctx context.Context) ([]Unwoken, error) {
 	for _, id := range followable {
 		u, late, err := s.waits(ctx, id, now)
 		switch {
-		case err != nil && ctx.Err() != nil:
-			return nil, fmt.Errorf("looking for agents that weren't woken: %w", err)
-		case err != nil:
+		case errors.Is(err, ErrUnreadable):
 			out = append(out, Unwoken{Fief: id, Unreadable: true})
+		case err != nil:
+			return nil, fmt.Errorf("looking for agents that weren't woken: %w", err)
 		case late || u.among(unreached, now):
 			out = append(out, u)
 		}

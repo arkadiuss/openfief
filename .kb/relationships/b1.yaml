@@ -1329,6 +1329,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-95c8420c1cbb
+  - type: implements
+    from: SYM-m1-cmd-core-trading-newdemomarket
+    to: REQ-core-trading-switch
+    created_at: 2026-12-26T01:10:25.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6136bec7d9cf
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-newdemomarket
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:10:25.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64064dbb027f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefattention-test-heldaccounts-accounts
+    to: TEST-core-fief-attention
+    created_at: 2026-12-26T05:46:22.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fc7277b75eb
   - type: executable_for
     from: SYM-gateway-cmd-core-handparts-test-testorderbyhandinparts
     to: TEST-core-hand-parts

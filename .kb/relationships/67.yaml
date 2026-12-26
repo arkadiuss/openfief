@@ -1841,6 +1841,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b35737fa0c32
   - type: implements
+    from: SYM-m1-attention-app-trading-whynovalue
+    to: REQ-attention-limits-unwatched
+    created_at: 2026-12-26T03:16:23.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95904dc94a0a
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-whynovalue
+    to: TEST-attention-app-trading
+    created_at: 2026-12-26T03:16:23.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfca822d86dc
+  - type: implements
     from: SYM-fp-eodhd-tally
     to: REQ-plugins-eodhd-holdings-first
     created_at: 2026-12-25T17:14:28.147Z
@@ -1868,3 +1882,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-16d9a5fb2c71
+  - type: implements
+    from: SYM-m1-execution-app-gateway-gateway-tried
+    to: REQ-attention-undecided-check
+    created_at: 2026-12-26T05:46:04.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a75963b9fc5c
+  - type: covered_by
+    from: SYM-m1-execution-app-gateway-gateway-tried
+    to: TEST-core-fief-attention
+    created_at: 2026-12-26T05:46:04.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e9daaeb116e

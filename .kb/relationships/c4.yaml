@@ -1742,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcd7c88bbb5b
+  - type: specified_by
+    from: REQ-attention-undecided-check
+    to: SCEN-attention-undecided-check
+    created_at: 2026-12-26T05:45:34.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ef3c9789e4b

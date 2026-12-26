@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/attention"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -18,6 +19,7 @@ import (
 type Trading interface {
 	TradingReports
 	TradingAgents
+	TradingGaps
 
 	// SuspendedFiefs returns the suspended fiefs, but for those a kill that stands
 	// suspended: the kill's item says it.
@@ -26,9 +28,6 @@ type Trading interface {
 	UnaccountedOrders(ctx context.Context) ([]UnaccountedOrder, error)
 	// KeptFills returns the fills that are kept and hold a fief back (D-294).
 	KeptFills(ctx context.Context) ([]KeptFill, error)
-	// LateComparisons returns the accounts whose last completed comparison with the
-	// broker is older than one is good for (D-286).
-	LateComparisons(ctx context.Context) ([]LateComparison, error)
 	// BrokerDifferences returns what the last completed comparisons confirmed to differ,
 	// but for what the other methods return, in the accounts that are compared.
 	BrokerDifferences(ctx context.Context) ([]BrokerDifference, error)
@@ -52,6 +51,29 @@ type TradingAgents interface {
 	// UnwokenAgents returns the active fiefs whose planned wake is long overdue, or whose
 	// wakes reached nobody too many times in a row.
 	UnwokenAgents(ctx context.Context) ([]UnwokenAgent, error)
+	// LostAgents returns the approved and the active fiefs that no agent holds, since its
+	// plugin isn't the install the owner leased the fief to.
+	LostAgents(ctx context.Context) ([]LostAgent, error)
+	// IdleFiefs returns the fiefs approved some minutes ago that aren't active, but for those
+	// LostAgents tells of, and the fiefs closed because they never were.
+	IdleFiefs(ctx context.Context) ([]IdleFief, error)
+}
+
+// TradingGaps reads what of agent trading the core can't see, check or end.
+type TradingGaps interface {
+	// LateComparisons returns the accounts whose last completed comparison with the
+	// broker is older than one is good for (D-286).
+	LateComparisons(ctx context.Context) ([]LateComparison, error)
+	// UnwatchedOrders returns the accounts with orders that may be open at a broker the core
+	// has no trading connection to.
+	UnwatchedOrders(ctx context.Context) ([]UnwatchedOrders, error)
+	// StuckIntents returns the fiefs whose agents' waiting intents nothing can route or end.
+	StuckIntents(ctx context.Context) ([]StuckIntents, error)
+	// UnwatchedFiefs returns the active fiefs whose drawdown limit can't be checked now, but
+	// for those UnvaluedFiefs is to tell of (D-246).
+	UnwatchedFiefs(ctx context.Context) ([]UnwatchedFief, error)
+	// UnjudgedDays returns the past days on which a fief had no value, each gap once.
+	UnjudgedDays(ctx context.Context) ([]UnjudgedDays, error)
 }
 
 // TradingReports reads what the broker reported that is no fief's. All of it stays.
@@ -112,10 +134,25 @@ type UnbookedReport struct {
 }
 
 // LateComparison is an account that wasn't compared lately. Last is when the last
-// completed comparison began, zero for never.
+// completed comparison began, zero for never. Missing says that the ledger has no such account.
 type LateComparison struct {
 	Account ledger.AccountID
 	Last    time.Time
+	Missing bool
+}
+
+// StuckIntents is how many intents of a fief's agent wait while its rules can't be read.
+type StuckIntents struct {
+	Account ledger.AccountID
+	Fief    string
+	Intents int
+}
+
+// UnwatchedOrders is how many orders of an account may still be open at its broker, where
+// OpenFief doesn't look.
+type UnwatchedOrders struct {
+	Account ledger.AccountID
+	Orders  int
 }
 
 // BrokerDifference is what differs between the broker and OpenFief's books in an account:
@@ -168,12 +205,47 @@ type UnwokenAgent struct {
 	Unreadable bool
 }
 
+// LostAgent is a fief whose agent isn't the one the owner leased it to: Gone says that none of
+// its name is installed, and Active that the fief trades already.
+type LostAgent struct {
+	Account      ledger.AccountID
+	Fief, Agent  string
+	Gone, Active bool
+}
+
+// IdleFief is a fief that was approved and never became active. It can until Until, unless it is
+// Closed, as it is after that.
+type IdleFief struct {
+	Account ledger.AccountID
+	Fief    string
+	Until   time.Time
+	Closed  bool
+}
+
 // UnvaluedFief is a fief whose value isn't known around a flow of cash at Since, the first
 // of them.
 type UnvaluedFief struct {
 	Account ledger.AccountID
 	Fief    string
 	Since   time.Time
+}
+
+// UnwatchedFief is a fief whose drawdown limit is checked against nothing. Why is the reason
+// as the fiefs' records name it, empty when the check itself fails, and Symbol the
+// instrument's it is about, if any.
+type UnwatchedFief struct {
+	Account     ledger.AccountID
+	Fief        string
+	Why, Symbol string
+}
+
+// UnjudgedDays are the days from From on that follow each other and have no value, with the
+// reason of the first.
+type UnjudgedDays struct {
+	Account     ledger.AccountID
+	Fief        string
+	From        kernel.Date
+	Why, Symbol string
 }
 
 // TradingChecks are the checks of what agent trading needs the owner for: that nothing
@@ -188,6 +260,8 @@ func TradingChecks(t Trading) []Check {
 		tradingCheck(attention.KindOrderUnaccounted, t.UnaccountedOrders, sayUnaccounted),
 		tradingCheck(attention.KindFillKept, t.KeptFills, sayKept),
 		tradingCheck(attention.KindComparisonLate, t.LateComparisons, sayLate),
+		tradingCheck(attention.KindOrdersUnwatched, t.UnwatchedOrders, sayUnwatched),
+		tradingCheck(attention.KindIntentsStuck, t.StuckIntents, sayStuck),
 		tradingCheck(attention.KindBrokerDifference, t.BrokerDifferences, sayDifference),
 		tradingCheck(attention.KindBrokerDifferenceLeft, t.LeftDifferences, sayLeft),
 		tradingCheck(attention.KindKillStands, t.StandingKills, sayKill),
@@ -195,7 +269,11 @@ func TradingChecks(t Trading) []Check {
 		tradingCheck(attention.KindAgentEventsSetAside, t.EventsSetAside, saySetAside),
 		tradingCheck(attention.KindAgentFailing, t.FailingAgents, sayFailing),
 		tradingCheck(attention.KindAgentNotWoken, t.UnwokenAgents, sayUnwoken),
+		tradingCheck(attention.KindFiefAgentLost, t.LostAgents, sayLostAgent),
+		tradingCheck(attention.KindFiefNotStarted, t.IdleFiefs, sayIdle),
 		tradingCheck(attention.KindFiefUnvalued, t.UnvaluedFiefs, sayUnvalued),
+		tradingCheck(attention.KindFiefUnwatched, t.UnwatchedFiefs, sayUnwatchedFief),
+		tradingCheck(attention.KindFiefUnjudged, t.UnjudgedDays, sayUnjudged),
 	}
 }
 
@@ -367,6 +445,10 @@ func sayKept(f *KeptFill) saying {
 }
 
 func sayLate(c *LateComparison) saying {
+	if c.Missing {
+		return saying{string(c.Account), "A fief trades on this account, but OpenFief's ledger has no such account, so it can't be compared with the broker. Until it can, no agent's order is sent from it." +
+			" Orders already at the broker stay there. Add the account again, or revoke the fief."}
+	}
 	// It doesn't say which side failed last: when both do in turn, that would open the item again.
 	since := "has never compared this account with the broker"
 	if !c.Last.IsZero() {
@@ -374,6 +456,21 @@ func sayLate(c *LateComparison) saying {
 	}
 	return saying{string(c.Account), "OpenFief " + since + ". Until it can, no agent's order is sent from it, and a trade somebody else makes there may go unseen." +
 		" Orders already at the broker stay there. Check that the trading connection is up and signed in, and the database's health."}
+}
+
+func sayUnwatched(u *UnwatchedOrders) saying {
+	orders, them := "An order", "it"
+	if u.Orders != 1 {
+		orders, them = fmt.Sprintf("%d orders", u.Orders), "them"
+	}
+	return saying{string(u.Account), fmt.Sprintf("%s of this account may still be open at the broker, and OpenFief has no trading connection to it, so it neither cancels %s, not even for a kill, nor books what fills. "+
+		"Cancel %s at the broker, or start OpenFief with trading switched on again. This closes once it is, and has seen how each order ended.", orders, them, them)}
+}
+
+// sayStuck gives no number, which would open the item again with each new one.
+func sayStuck(s *StuckIntents) saying {
+	return saying{subjectOf(s.Account, s.Fief), fmt.Sprintf("OpenFief can't read the rules of fief %q, so orders that its agent asked for are neither sent nor ended, and the budget they reserve stays taken. "+
+		"No order gets past the rules meanwhile. Check the database's health, or kill the agent, which ends them. This closes once the rules are read again.", cut(s.Fief, maxNameInText))}
 }
 
 // subject names the account and what of it differs.
@@ -503,9 +600,81 @@ func sayUnwoken(u *UnwokenAgent) saying {
 		cut(u.Fief, maxNameInText), what)}
 }
 
+func sayLostAgent(l *LostAgent) saying {
+	what := "was installed again since you approved the fief"
+	if l.Gone {
+		what = "isn't installed any more"
+	}
+	then := "The fief doesn't start, and closes by itself seven days after you approved it. Propose a new one if the agent that is installed may have the money."
+	if l.Active {
+		then = "It keeps what it holds, and its orders stay as they are, but nobody looks after it. Stop it with a kill of its agent. Then approve it again for the agent that is installed, or revoke it."
+	}
+	return saying{subjectOf(l.Account, l.Fief), fmt.Sprintf("The plugin of fief %q's agent, %q, %s, so the fief has no agent now. %s",
+		cut(l.Fief, maxNameInText), cut(l.Agent, maxNameInText), what, then)}
+}
+
+func sayIdle(f *IdleFief) saying {
+	if f.Closed {
+		return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("You approved fief %q, but it couldn't start before its approval ended at %s, so OpenFief closed it. "+
+			"It never traded, and its lease is back in the sleeve. Propose a new fief if you still want it.", cut(f.Fief, maxNameInText), atText(f.Until))}
+	}
+	return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("You approved fief %q, but it hasn't started yet. "+
+		"It starts by itself once agents and trading are switched on and no kill stands over it. "+
+		"After %s it can't start any more: OpenFief then closes it, and its lease goes back to the sleeve.", cut(f.Fief, maxNameInText), atText(f.Until))}
+}
+
 func sayUnvalued(f *UnvaluedFief) saying {
 	return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("Cash left fief %q at %s, and OpenFief doesn't know what the fief was worth then. "+
 		"So its highest value isn't known either: its drawdown limit can't be measured, and nothing suspends it for falling too far. "+
 		"Check that prices arrive for everything it holds, and suspend it yourself if you don't want to wait. This closes once its value is known.",
 		cut(f.Fief, maxNameInText), atText(f.Since))}
+}
+
+func sayUnwatchedFief(f *UnwatchedFief) saying {
+	return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("Fief %q trades while its drawdown limit can't be checked: %s. "+
+		"Nothing suspends it for falling too far meanwhile. %s Kill its agent if you don't want to wait. This closes once the limit is checked again.",
+		cut(f.Fief, maxNameInText), whyNoValue(f.Why, f.Symbol), afterNoValue(f.Why))}
+}
+
+// sayUnjudged names the first day alone: the last one moves on while the gap lasts, and each
+// new detail would tell the owner again.
+func sayUnjudged(d *UnjudgedDays) saying {
+	return saying{subjectOf(d.Account, d.Fief, d.From.String()), fmt.Sprintf("OpenFief doesn't know what fief %q was worth at the end of %s, nor of the days that follow it here without a value: %s. "+
+		"OpenFief checked its drawdown limit by the latest prices it had, if at all, so a fall past it then may have gone unseen. %s Look at what it holds and decide whether it goes on. This closes once the days have their values.",
+		cut(d.Fief, maxNameInText), d.From, whyNoValue(d.Why, d.Symbol), afterNoValue(d.Why))}
+}
+
+// whyNoValue says why a fief's value isn't known.
+func whyNoValue(why, symbol string) string {
+	of := cut(symbol, maxNameInText)
+	said, known := map[string]string{
+		"":                  "the check fails",
+		"no_price":          "no recent price of " + of + " is stored",
+		"price_too_old":     "the latest price of " + of + " is too old",
+		"price_before_buy":  "the latest price of " + of + " is from before the fief last bought it, so it may show a loss there isn't",
+		"other_currency":    "the price of " + of + " is in another currency than the fief's lease",
+		"no_calendar":       "OpenFief doesn't know the trading days of " + of,
+		"price_disputed":    "two sources disagree on the price of " + of,
+		"close_unconfirmed": "the latest price of " + of + " may still be corrected, and nothing newer came",
+		"close_missing":     "a day's price of " + of + " never came",
+		"no_history":        "what the fief held then was never stored",
+		"flow_unvalued":     "cash left the fief, and what it was worth then isn't known",
+	}[why]
+	if !known {
+		return "its value can't be worked out"
+	}
+	return said
+}
+
+// afterNoValue says what the owner can do about it.
+func afterNoValue(why string) string {
+	switch why {
+	case "":
+		return "Check the database's health."
+	case "price_disputed":
+		return "Compare the two prices and acknowledge the right one."
+	case "no_price", "price_too_old", "price_before_buy", "close_unconfirmed", "close_missing":
+		return "Check that prices arrive for everything it holds."
+	}
+	return "Look at the account at the broker."
 }

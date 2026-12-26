@@ -1511,6 +1511,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-54d44f49f407
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrouter-test-ledgerfixture-state
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:04:00.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f96fcd44543
   - type: covered_by
     from: SYM-approval-cmd-core-fiefreapproval-reapprovalformat
     to: TEST-core-fief-reapproval
@@ -1574,6 +1581,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9edbf35d044e
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-activation-test-testafiefactivewhileagentsareoffwakesitsagentlater
+    to: TEST-core-wakes-activation
+    created_at: 2026-12-26T03:34:31.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab4a53be6de8
   - type: executable_for
     from: SYM-approval-cmd-core-orderfees-test-lostonce-fief
     to: TEST-core-order-fees
@@ -1644,3 +1658,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a72b4564e836
+  - type: executable_for
+    from: SYM-m1-attention-app-trading-test-faketrading-idlefiefs
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:41:53.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30fe8863c81f

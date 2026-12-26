@@ -7,7 +7,6 @@ import (
 	"time"
 
 	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
-	"github.com/arkadiuss/openfief/internal/ledger"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 	orchestrationpg "github.com/arkadiuss/openfief/internal/orchestration/postgres"
@@ -20,7 +19,7 @@ import (
 func newToldWakes(t *testing.T) (*wakesFixture, notices) {
 	t.Helper()
 	f := newWakesFixture(t)
-	return f, noticesOf(t, f.ledgerFixture, func() []ledger.AccountID { return nil }, f.wakes, func() time.Time { return f.at },
+	return f, noticesOf(t, f.ledgerFixture, nil, f.wakes, func() time.Time { return f.at },
 		attentiondomain.KindAgentNotStopped, attentiondomain.KindAgentEventsSetAside, attentiondomain.KindAgentFailing, attentiondomain.KindAgentNotWoken)
 }
 

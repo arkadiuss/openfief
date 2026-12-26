@@ -1609,6 +1609,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a5e4cf024fc
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefwakes-test-testsessionsofafiefsmarket
+    to: TEST-core-fief-markets
+    created_at: 2026-12-25T10:58:15.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9600b33e170
+  - type: executable_for
+    from: SYM-m1-cmd-core-trading-test-demobank
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:14:03.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecdc1f6de442
+  - type: implements
+    from: SYM-m1-attention-app-trading-sayunwatchedfief
+    to: REQ-attention-limits-unwatched
+    created_at: 2026-12-26T03:15:59.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98d915e9f27e
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-sayunwatchedfief
+    to: TEST-attention-app-trading
+    created_at: 2026-12-26T03:15:59.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2dd9f022549
   - type: covered_by
     from: SYM-approval-cmd-core-fiefreapproval-parts
     to: TEST-core-fief-reapproval
@@ -1665,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9935ae81f47
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivationraces-test-crossing
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:38:47.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-812909fe272b

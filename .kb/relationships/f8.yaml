@@ -1602,6 +1602,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33a7db13c745
+  - type: implements
+    from: SYM-m1-execution-app-selling-budgetledger-pricesale
+    to: REQ-execution-owner-sale
+    created_at: 2026-12-25T07:05:52.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee09b37d382f
+  - type: covered_by
+    from: SYM-m1-execution-app-selling-budgetledger-pricesale
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:05:52.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5eb07617f710
   - type: executable_for
     from: SYM-approval-cmd-core-fiefruleapproval-test-tightens
     to: TEST-core-fief-rule-approval
@@ -1658,3 +1672,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bfa42b837995
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-fiefactivation-strangers
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:36:56.301Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf50fb5175b4
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefactivation-fiefactivation-strangers
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:36:56.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71a914377926

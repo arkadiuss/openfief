@@ -1,6 +1,7 @@
 package app_test
 
 import (
+	"slices"
 	"testing"
 	"time"
 
@@ -57,6 +58,47 @@ func TestTheAgentOfAReinstalledPlugin(t *testing.T) {
 		a := app.Access{Agent: "agent-one", State: fiefs.StateActive, AgentUID: tt.approved}
 		if got := a.ActingAgent(tt.installed); got != tt.want {
 			t.Errorf("%s: %q acts, want %q", name, got, tt.want)
+		}
+	}
+}
+
+// TestFollow checks which versions of its thesis a fief follows and followed, by when it was
+// leased and when each version was saved.
+func TestFollow(t *testing.T) {
+	t.Parallel()
+	at := func(day int) time.Time { return time.Date(2026, 11, day, 8, 0, 0, 0, time.UTC) }
+	span := func(from, until int) app.Span {
+		s := app.Span{From: at(from)}
+		if until > 0 {
+			s.Until = at(until)
+		}
+		return s
+	}
+	saved := []time.Time{at(1), at(5), at(10), at(15)}
+	for name, tt := range map[string]struct {
+		state    fiefs.State
+		version  int
+		approved []int
+		leases   []app.Span
+		saved    []time.Time
+		now      int
+		followed []int
+	}{
+		"leased since the first":            {fiefs.StateActive, 1, []int{1}, []app.Span{span(2, 0)}, saved, 4, []int{1, 2, 3, 4}},
+		"leased since a later one":          {fiefs.StateSuspended, 3, []int{3}, []app.Span{span(11, 12), span(12, 0)}, saved, 4, []int{3, 4}},
+		"approved on the latest":            {fiefs.StateApproved, 4, []int{4}, []app.Span{span(16, 0)}, saved, 4, []int{4}},
+		"over before an edit":               {fiefs.StateRevoked, 1, []int{1}, []app.Span{span(2, 6)}, saved, 0, []int{1, 2}},
+		"over at the moment of an edit":     {fiefs.StateClosed, 1, []int{1}, []app.Span{span(2, 5)}, saved, 0, []int{1}},
+		"not leased between":                {fiefs.StateActive, 4, []int{1, 4}, []app.Span{span(2, 3), span(16, 0)}, saved, 4, []int{1, 4}},
+		"voided":                            {fiefs.StateProposed, 0, []int{1}, []app.Span{span(2, 3)}, saved, 0, []int{1}},
+		"never approved":                    {fiefs.StateProposed, 0, nil, nil, saved, 0, nil},
+		"an edit just before its approval":  {fiefs.StateActive, 2, []int{2}, []app.Span{span(4, 0)}, saved, 4, []int{2, 3, 4}},
+		"a thesis of which nothing is kept": {fiefs.StateActive, 2, []int{1, 2}, []app.Span{span(2, 0)}, nil, 2, []int{1, 2}},
+	} {
+		a := app.Access{State: tt.state, Version: tt.version, Followed: slices.Clone(tt.approved), Leases: tt.leases}
+		a.Follow(tt.saved)
+		if a.Version != tt.now || !slices.Equal(a.Followed, tt.followed) {
+			t.Errorf("%s: follows %d and followed %v, want %d and %v", name, a.Version, a.Followed, tt.now, tt.followed)
 		}
 	}
 }

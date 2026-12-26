@@ -64,10 +64,10 @@ func TestWhatDiffersOutlivesItsFief(t *testing.T) {
 	_, err := f.pool.Exec(t.Context(), `INSERT INTO execution.difference (reconciliation_id, seq, kind, client_ref, isin, symbol, ledger_has, broker_has, since, confirmed)
 		SELECT max(reconciliation_id), 99, 'other_units', '', 'IE00TEST0001', 'ETF1', 2, 1, now(), true FROM execution.reconciliation WHERE failed = ''`)
 	noErr(t, "a difference", err)
-	delete(f.brokers, gatewayAccount)
+	f.notices = noticesOf(t, f.ledgerFixture, nil, noTroubles{}, f.clock.now) // the core started again without it
 	_, err = f.pool.Exec(t.Context(), "UPDATE fiefs.fief SET state = 'revoked', suspension = '', reserved = 0, cost = 0, exit_reserve = 0, handed_over_at = now(), handed_over_cost = 0, handed_over_exit = 0 WHERE fief_id = 'fief-1'")
 	noErr(t, "handing the fief over", err)
-	f.wantOpen(t, "broker-difference-left account-1/units/IE00TEST0001/ETF1", "order-unaccounted account-1/buy-1", "order-unaccounted account-1/sell-1")
+	f.wantOpen(t, "broker-difference-left account-1/units/IE00TEST0001/ETF1", "order-unaccounted account-1/buy-1", "order-unaccounted account-1/sell-1", "orders-unwatched account-1")
 }
 
 // TestOwnerIsToldOfAFiefWithNoValue has a gain swept out of a fief that can't be valued then:

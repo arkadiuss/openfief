@@ -58,12 +58,13 @@ func (s *Store) BookOutside(ctx context.Context, f *app.OutsideFill, at time.Tim
 }
 
 // changes selects what each fill on the account $1 changed in it, those of our orders and
-// those outside any fief: units of an instrument, and cash in the currency of the price
+// those outside any fief, but not of an order the owner placed by hand, which the
+// account's import brings: units of an instrument, and cash in the currency of the price
 // and in that of the fee. ours is false for the latter.
 const changes = `(
 	SELECT f.execution_id, true AS ours, f.booked_at, i.isin, i.symbol, CASE i.side WHEN 'sell' THEN -f.units ELSE f.units END AS units,
 		i.currency, COALESCE(f.total, f.units * f.price) * CASE i.side WHEN 'sell' THEN 1 ELSE -1 END AS cash, i.currency AS fee_currency, f.fee
-	FROM execution.fill f JOIN execution.intent i USING (intent_id) WHERE f.account_id = $1
+	FROM execution.fill f JOIN execution.intent i USING (intent_id) WHERE f.account_id = $1 AND i.route <> 'by_hand'
 	UNION ALL
 	SELECT execution_id, false, booked_at, isin, symbol, CASE side WHEN 'sell' THEN -units ELSE units END,
 		currency, COALESCE(total, units * price) * CASE side WHEN 'sell' THEN 1 ELSE -1 END, fee_currency, fee

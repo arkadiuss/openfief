@@ -56,6 +56,51 @@ func (c *connectorPrices) LatestPrice(ctx context.Context, in ledger.Instrument)
 	return &execution.LatestPrice{Instrument: listing, Price: latest.Close, Session: latest.Date, Source: answer.Source}, nil
 }
 
+// storedDays is how many days back a stored close is still a latest price. How old one may
+// be for an intent is the price band's to say; this only bounds what is read.
+const storedDays = 28
+
+// storedLatest tells the latest close that is stored of an instrument. It is for the demo
+// alone, whose made-up instruments no market-data connector lists: with real ones the owner's
+// connector is asked (connectorPrices, D-243).
+type storedLatest struct {
+	prices pricesBetween
+	// lists are the demo's instruments, those its simulated broker trades.
+	lists []ledger.Instrument
+	// today is the date of a question, in the install's time zone.
+	today func() kernel.Date
+}
+
+var _ executionapp.LatestPrices = (*storedLatest)(nil)
+
+// LatestPrice returns the latest stored close of the instrument that isn't after today, with
+// no tick, and nil when there is none in the last storedDays days.
+func (s *storedLatest) LatestPrice(ctx context.Context, in ledger.Instrument) (*execution.LatestPrice, error) {
+	today := s.today()
+	stored, err := s.prices.PricesBetween(ctx, in.String(), today.AddDays(-storedDays), today)
+	if err != nil {
+		return nil, fmt.Errorf("the stored prices: %w", err)
+	}
+	if len(stored) == 0 {
+		return nil, nil //nolint:nilnil // the port says nil for none
+	}
+	p := &stored[len(stored)-1]
+	return &execution.LatestPrice{Instrument: in, Price: p.Close, Session: p.Date, Source: p.Source}, nil
+}
+
+// Symbols returns the symbols the demo's instruments have for the ISIN, none for any other
+// (execution/app.Sources.Symbols). It reads neither the ledger nor the stored prices, which
+// know what the owner holds.
+func (s *storedLatest) Symbols(_ context.Context, isin ledger.ISIN) ([]string, error) {
+	var out []string
+	for _, in := range s.lists {
+		if in.ISIN == isin && in.Symbol != "" {
+			out = append(out, in.Symbol)
+		}
+	}
+	return out, nil
+}
+
 // Symbols returns the symbol of the listing that the connector answers the ISIN with, none
 // when it knows no listing or answers for another ISIN, and an error when it can't be asked
 // (execution/app.Sources.Symbols). It never says what the owner's ledger calls the

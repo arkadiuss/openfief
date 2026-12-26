@@ -59,6 +59,12 @@ func tradingSchemasToMigrate(ctx context.Context, tx pgx.Tx, action demo.LoadAct
 // that the database had bare: whatever becomes of this loader, the next one then knows
 // that a core uses them.
 func dropAll(ctx context.Context, tx pgx.Tx, had []tradingSchema) error {
+	// The simulated broker of a running core locks the marker's row before its own tables, so
+	// the reset locks the marker first too: the other way round, each could wait for the other.
+	// It takes the whole table, since writing the marker may change that.
+	if _, err := tx.Exec(ctx, "LOCK TABLE demo.marker IN ACCESS EXCLUSIVE MODE"); err != nil {
+		return fmt.Errorf("locking the demo marker: %w", err)
+	}
 	if _, err := tx.Exec(ctx, resetSQL); err != nil {
 		return fmt.Errorf("resetting the demo database: %w", err)
 	}

@@ -2051,6 +2051,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d283306a30c9
   - type: executable_for
+    from: SYM-m1-cmd-core-tradingloop-test-testowneristoldofordersnobodywatches
+    to: TEST-core-trading-loops
+    created_at: 2026-12-26T02:52:34.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1684ef9cec6
+  - type: executable_for
     from: SYM-fp-test-eodhd-testakeptlistingsavesarequest
     to: TEST-plugins-eodhd-listings
     created_at: 2026-12-25T17:11:01.555Z

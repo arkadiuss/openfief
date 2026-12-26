@@ -1756,6 +1756,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3aae7cab3c4f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsale-test-salefixture-wantsale
+    to: TEST-core-fief-sale
+    created_at: 2026-12-25T07:08:08.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0df982cb2a5
   - type: specified_by
     from: REQ-fiefs-signed-rules
     to: SCEN-fiefs-signed-rules
@@ -1784,6 +1791,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-34f97d2d8dc8
+  - type: implements
+    from: SYM-m1-cmd-core-tradingloop-nowakes-setaside
+    to: REQ-core-trading-loops
+    created_at: 2026-12-26T02:50:42.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25394dd7ba93
+  - type: covered_by
+    from: SYM-m1-cmd-core-tradingloop-nowakes-setaside
+    to: TEST-core-trading-loops
+    created_at: 2026-12-26T02:50:42.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0954a9fb6d7c
   - type: executable_for
     from: SYM-rights-cmd-core-viewplugingate-test-failingrevokes
     to: TEST-core-grants-repair-with-policy
@@ -1826,3 +1847,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ecdd39744552
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefwakes-test-scriptedrights-agentmayact
+    to: TEST-core-fief-wakes-gate
+    created_at: 2026-12-26T07:41:27.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcd9ff1be2b8

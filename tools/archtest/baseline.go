@@ -56,6 +56,7 @@ func Rules() []string {
 	return []string{
 		RuleContextMap, RuleLayering, RulePlugins, RuleSchemas, RuleMoney, RulePureDomain,
 		RulePrivacy, RuleFiefsTaken, RuleBanned, RuleStableTests, RuleCatalogTests, RuleNoNetwork, RuleBench, RuleCoreNoUI, RulePluginOTLP, RuleTestBroker,
+		RuleTrading,
 	}
 }
 
@@ -65,6 +66,7 @@ func Check(r *Repo, digests []string) []Violation {
 	out := slices.Concat(
 		ContextMap(r), Layering(r), Plugins(r), Schemas(r), Money(r), PureDomain(r),
 		Privacy(r), FiefApprovalsTaken(r), Banned(r), StableTests(r), CatalogTests(r, digests), NoNetworkInTransactions(r), Bench(r), CoreNoUI(r), PluginOTLP(r), TestBroker(r),
+		Trading(r),
 	)
 	slices.SortFunc(out, func(a, b Violation) int {
 		return cmp.Or(cmp.Compare(a.Rule, b.Rule), cmp.Compare(a.Key, b.Key))

@@ -1616,6 +1616,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ad648d440c39
+  - type: implements
+    from: SYM-m1-cmd-core-tradingloop-nowakes-unwoken
+    to: REQ-core-trading-loops
+    created_at: 2026-12-26T02:51:05.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b87b5d348677
+  - type: covered_by
+    from: SYM-m1-cmd-core-tradingloop-nowakes-unwoken
+    to: TEST-core-trading-loops
+    created_at: 2026-12-26T02:51:05.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-654cf43b18a7
+  - type: verified_by
+    from: SCEN-core-intents-driven
+    to: TEST-core-intent-driver
+    created_at: 2026-12-26T03:25:12.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d74bbb42924c
+  - type: verified_by
+    from: SCEN-core-intents-driven
+    to: TEST-core-fief-router
+    created_at: 2026-12-26T03:25:12.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71bd082ee9b9
   - type: specified_by
     from: REQ-fiefs-too-many-rules
     to: SCEN-fiefs-too-many-rules
