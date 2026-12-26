@@ -346,6 +346,8 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 		market: executionapp.Market{
 			Quote:    &fiefs.Quote{Price: zloty(t, "100"), Basis: fiefs.QuoteSession},
 			Turnover: tradedDaily(t, f.at, 10000),
+			// Later than any test goes, but the ones of the close.
+			Closes: time.Date(2037, time.January, 1, 0, 0, 0, 0, time.UTC),
 		},
 		params: map[execution.RuleID]execution.RuleParams{
 			execution.RuleScopeSide:        {execution.ParamSides: "buy,sell"},

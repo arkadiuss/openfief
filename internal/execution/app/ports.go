@@ -72,7 +72,7 @@ var (
 type Placed struct {
 	Intent execution.Intent
 	Order  *execution.Order
-	// ExpiresAt is the intent's own expiry (NewIntent), zero for none.
+	// ExpiresAt is the intent's end (NewIntent), zero for none.
 	ExpiresAt time.Time
 	// Approval is the owner's approval that the routing decision was made on, empty
 	// without one.
@@ -82,8 +82,9 @@ type Placed struct {
 // NewIntent is an intent to store for the first time.
 type NewIntent struct {
 	Intent execution.Intent
-	// ExpiresAt is its own expiry, zero for none and never its rule set's, and MaxFee the
-	// fee its agent expects, zero for the owner's own.
+	// ExpiresAt is its own expiry, or the end of the session it was meant for when its agent
+	// gave none (judge.ends), and never its rule set's. It is zero for one that has no end.
+	// MaxFee is the fee its agent expects, zero for the owner's own.
 	ExpiresAt time.Time
 	MaxFee    kernel.Money
 }
@@ -361,6 +362,9 @@ type Market struct {
 	Turnover *execution.Turnover
 	// Source is the connector instance the quote is from, empty with no quote.
 	Source string
+	// Closes is the end of the session that an order sent now would trade in, zero with no
+	// quote.
+	Closes time.Time
 }
 
 // Sources tells what an intent is checked against. Every method but PolicyVersion

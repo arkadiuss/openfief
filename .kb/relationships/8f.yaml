@@ -1518,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b5a6d24d3e6e
+  - type: executable_for
+    from: SYM-gateway-cmd-core-fiefclose-test-testwhenanintentends
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:10:56.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b61e3404ba05

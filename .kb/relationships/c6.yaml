@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-917d6a5d184d
+  - type: covered_by
+    from: SYM-gateway-cmd-core-fiefcalendar-simulatedvenue-nextclose
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:09:18.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a85d8ee731c1
+  - type: implements
+    from: SYM-gateway-cmd-core-fiefcalendar-simulatedvenue-nextclose
+    to: REQ-execution-intent-session-close
+    created_at: 2026-12-26T02:09:18.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bd914d97bda

@@ -266298,6 +266298,10 @@ symbols:
         target: TEST-core-budget-ledger
       - type: covered_by
         target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-intent-close
+      - type: implements
+        target: REQ-execution-intent-session-close
       - type: implements
         target: REQ-fiefs-reservation-atomic
   - id: SYM-m1-execution-app-submit-budgetledger-submit
@@ -266428,6 +266432,10 @@ symbols:
         target: TEST-core-budget-ledger
       - type: covered_by
         target: TEST-core-budget-ledger-races
+      - type: covered_by
+        target: TEST-core-intent-close
+      - type: implements
+        target: REQ-execution-intent-session-close
       - type: implements
         target: REQ-fiefs-reservation-atomic
   - id: SYM-m1-execution-app-submit-budgetledger-rule
@@ -306884,7 +306892,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-intent-close
+      - type: covered_by
         target: TEST-execution-market-data
+      - type: implements
+        target: REQ-execution-intent-session-close
       - type: implements
         target: REQ-execution-latest-price
   - id: SYM-m1-execution-latestprice-test-day
@@ -346569,3 +346581,102 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-execution-hand-parts
+  - id: SYM-gateway-cmd-core-fiefcalendar-simulatedvenue-nextclose
+    title: simulatedVenue.NextClose
+    status: active
+    sourceFile: cmd/core/fiefcalendar.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the end of an agent's order without an end date, 2026-12-26
+      recorded_at: 2026-12-26T02:09:13.424Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-close
+      - type: implements
+        target: REQ-execution-intent-session-close
+  - id: SYM-gateway-execution-app-fiefrules-test-market-nextclose
+    title: market.NextClose
+    status: active
+    sourceFile: internal/execution/app/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the end of an agent's order without an end date, 2026-12-26
+      recorded_at: 2026-12-26T02:09:22.476Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-close
+  - id: SYM-gateway-execution-app-submit-judge-ends
+    title: judge.ends
+    status: active
+    sourceFile: internal/execution/app/submit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the end of an agent's order without an end date, 2026-12-26
+      recorded_at: 2026-12-26T02:09:41.486Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-close
+      - type: implements
+        target: REQ-execution-intent-session-close
+  - id: SYM-gateway-execution-simulatedvenue-simulatedclose
+    title: SimulatedClose
+    status: active
+    sourceFile: internal/execution/simulatedvenue.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the end of an agent's order without an end date, 2026-12-26
+      recorded_at: 2026-12-26T02:09:59.608Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-close
+      - type: covered_by
+        target: TEST-execution-simulated-close
+      - type: implements
+        target: REQ-execution-intent-session-close
+  - id: SYM-gateway-execution-simulatedvenue-test-testsimulatedclose
+    title: TestSimulatedClose
+    status: active
+    sourceFile: internal/execution/simulatedvenue_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the end of an agent's order without an end date, 2026-12-26
+      recorded_at: 2026-12-26T02:10:15.882Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-simulated-close
+  - id: SYM-gateway-cmd-core-fiefclose-test-testanorderwithoutanendgoesoutinitssessionalone
+    title: TestAnOrderWithoutAnEndGoesOutInItsSessionAlone
+    status: active
+    sourceFile: cmd/core/fiefclose_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the end of an agent's order without an end date, 2026-12-26
+      recorded_at: 2026-12-26T02:10:32.397Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-close
+  - id: SYM-gateway-cmd-core-fiefclose-test-testwhenanintentends
+    title: TestWhenAnIntentEnds
+    status: active
+    sourceFile: cmd/core/fiefclose_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the end of an agent's order without an end date, 2026-12-26
+      recorded_at: 2026-12-26T02:10:47.363Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-close
+  - id: SYM-gateway-cmd-core-fiefclose-test-testwithouttheclosenointentistaken
+    title: TestWithoutTheCloseNoIntentIsTaken
+    status: active
+    sourceFile: cmd/core/fiefclose_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief for the end of an agent's order without an end date, 2026-12-26
+      recorded_at: 2026-12-26T02:11:03.555Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-close

@@ -1385,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7edd0f09a37c
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-marketdata-market
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:12:04.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ad23a8f18a5
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-marketdata-market
+    to: REQ-execution-intent-session-close
+    created_at: 2026-12-26T02:12:04.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-629ed7cd0960

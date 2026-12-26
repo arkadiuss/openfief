@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4ba80c0ae8e0
+  - type: specified_by
+    from: REQ-execution-intent-session-close
+    to: SCEN-execution-intent-session-close
+    created_at: 2026-12-26T02:09:00.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07f867891233
