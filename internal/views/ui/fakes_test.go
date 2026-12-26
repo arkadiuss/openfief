@@ -88,6 +88,8 @@ type fakeAuth struct {
 	checks []string
 	// everywhere are the sessions that signed out everywhere.
 	everywhere []string
+	// tookBack says for each of them whether it took the approvals back.
+	tookBack []string
 	// ownPasskey makes RemovePasskey say the caller's own session was
 	// signed out with it.
 	ownPasskey bool
@@ -555,6 +557,9 @@ type fakeRead struct {
 	// pluginsUnavailable makes ListPlugins answer UNAVAILABLE, as a core
 	// that can't read its cluster does.
 	pluginsUnavailable bool
+	// pricesOf answers ListInstrumentPrices for an ISIN; nil answers with the synthetic
+	// instrument's.
+	pricesOf func(isin string) ([]*viewsv1.InstrumentPrice, error)
 	// noMarketData leaves the market-data connectors out of ListPlugins.
 	noMarketData bool
 	// noAccounts makes ListAccounts list none, as on a fresh install.

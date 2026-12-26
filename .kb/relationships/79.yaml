@@ -1630,6 +1630,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01b5a3548f15
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalthesis-shownthesis
+    to: TEST-ui-approval-thesis
+    created_at: 2026-12-24T18:53:02.469Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21c43aa3f05f
+  - type: implements
+    from: SYM-approval-views-ui-approvalthesis-shownthesis
+    to: REQ-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T18:53:02.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b99497e99830
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-newfiefservicehandler
     to: REQ-views-fiefs-owner-only
@@ -1735,6 +1749,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75df4c0b2251
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-waits
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T02:37:58.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-340e52c4ec5a
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-testdamagedrulesarereplaced
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:30:41.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8635af74bb08
+  - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderasking-unsent
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:25:55.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a84ac932b720
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderasking-unsent
+    to: REQ-identity-removal-owes-unacted
+    created_at: 2026-12-25T17:25:55.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bb62deab200
   - type: executable_for
     from: SYM-rights-cmd-core-authz-test-testnewauthorizationspicedb
     to: TEST-core-authz-flags

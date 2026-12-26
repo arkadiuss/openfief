@@ -295,7 +295,7 @@ func (s *simulated) restart(t *testing.T) {
 	accounts, err := executionapp.NewStoredAccounts(r.fiefStore, s.tradingAccounts)
 	noErr(t, "the fiefs' accounts", err)
 	r.gateway = executionapp.NewGateway(&executionapp.GatewayDeps{
-		Ledger: r.ledger, Fiefs: r.fiefStore, Intents: r.gatewayStore.Store, Store: r.gatewayStore, Broker: s.lossy, Accounts: accounts, Books: s.sources,
+		Ledger: r.ledger, Fiefs: r.fiefStore, Intents: r.gatewayStore.Store, Store: r.gatewayStore, Broker: s.lossy, Accounts: accounts, Books: s.sources, Signers: s.sources,
 		Outbox: s.outbox, Now: s.clock.now,
 	}, s.params)
 	s.replica = r

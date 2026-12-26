@@ -61,6 +61,10 @@ func (f *fakeRead) ListInstrumentPrices(_ context.Context, r *connect.Request[vi
 		return nil, err
 	}
 	f.locked(func() { f.dates = append(f.dates, r.Msg.GetFrom()+".."+r.Msg.GetTo()) })
+	if f.pricesOf != nil {
+		prices, err := f.pricesOf(r.Msg.GetIsin())
+		return connect.NewResponse(&viewsv1.ListInstrumentPricesResponse{Isin: r.Msg.GetIsin(), Prices: prices}), err
+	}
 	price := func(day, amount, source string, primary bool) *viewsv1.InstrumentPrice {
 		return &viewsv1.InstrumentPrice{
 			Instrument: syntheticInstrument(), Date: day, Close: &viewsv1.Money{Amount: amount, Currency: "EUR"}, Source: source, Primary: primary,

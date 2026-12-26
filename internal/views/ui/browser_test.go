@@ -122,7 +122,7 @@ func browserTheses(h *harness) {
 }
 
 // browserHarness is the UI a browser sees, over a core that asks for approvals of the
-// test-only kind (D-244). With OPENFIEF_UI_TURNSTILE it is over one that asks for
+// test-only kind and one for a new fief (D-244). With OPENFIEF_UI_TURNSTILE it is over one that asks for
 // none, and the Ask box has Turnstile in front of its model (D-208), checked by a fake
 // Cloudflare that takes the tokens a fake widget makes ("ok-...").
 func browserHarness(t *testing.T, clock *browserClock) *harness {
@@ -131,7 +131,7 @@ func browserHarness(t *testing.T, clock *browserClock) *harness {
 		cloudflare := newFakeSiteverify(t)
 		return newHarnessWith(t, nil, func(c *Config) { c.Turnstile, c.Now = cloudflare.config(), clock.now })
 	}
-	h := newHarnessWith(t, nil, func(c *Config) { c.ApprovalViews = []ApprovalView{testApprovalView()} })
+	h := newHarnessWith(t, nil, func(c *Config) { c.ApprovalViews = append(FiefApprovalViews(), testApprovalView()) })
 	browserApprovals(h)
 	return h
 }
@@ -157,6 +157,8 @@ func TestServeForBrowser(t *testing.T) {
 	browserInboxItems(h)
 	browserTheses(h)
 	h.fiefs.useFiefs()
+	// The fief of the reapproval that waits.
+	h.fiefs.unlisted = []*viewsv1.Fief{{Id: signedReapproval().Fief, Value: &viewsv1.FiefValue{Value: eur("4200.00"), Peak: eur("5600.00"), FallPercentOfPeak: "25"}}}
 	mux := http.NewServeMux()
 	mux.Handle("/", h.handler)
 	// The browser signs in here instead of with a passkey: the cookie comes

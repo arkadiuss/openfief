@@ -20,6 +20,8 @@ func TestRefusalOf(t *testing.T) {
 		ok   bool
 	}{
 		{app.ErrKilled, app.Refusal{Rule: "kill"}, true},
+		{app.ErrKillUnfinished, app.Refusal{Rule: "kill", Reason: "unfinished"}, true},
+		{app.ErrKillChanged, app.Refusal{Rule: "changed_since"}, true},
 		{fmt.Errorf("taking it: %w", app.ErrSleeveCash), app.Refusal{Rule: "sleeve_cash"}, true},
 		{app.ErrSleeveBusy, app.Refusal{Rule: "sleeve_cash", Reason: "busy"}, true},
 		{fiefs.ErrAboveCeiling, app.Refusal{Rule: "lease_ceiling"}, true},
@@ -27,9 +29,14 @@ func TestRefusalOf(t *testing.T) {
 		{fiefs.ErrNoValue, app.Refusal{Rule: "fief_value"}, true},
 		{fmt.Errorf("lowering: %w", fiefs.ErrAboveValue), app.Refusal{Rule: "fief_value"}, true},
 		{app.ErrIntentsWait, app.Refusal{Rule: "waiting_intents", Reason: "undecided"}, true},
+		{fmt.Errorf("again: %w", app.ErrFillKept), app.Refusal{Rule: "kept_fill"}, true},
+		{fiefs.ErrNotSettled, app.Refusal{Rule: "open_orders"}, true},
+		{fiefs.ErrLimitNotWider, app.Refusal{Rule: "drawdown_limit"}, true},
+		{fiefs.ErrExitUncovered, app.Refusal{Rule: "exit_reserve"}, true},
 		{fmt.Errorf("activating: %w", app.ErrAgentsOff), app.Refusal{Rule: "agents", Reason: "off"}, true},
 		{app.ErrAgentNotInstalled, app.Refusal{Rule: "agent_installed"}, true},
 		{fmt.Errorf("naming the agent: %w", app.ErrAgentUnknown), app.Refusal{Rule: "agent_installed", Reason: "unknown"}, true},
+		{app.ErrAgentReplaced, app.Refusal{Rule: "agent_replaced"}, true},
 		{app.ErrFlowUnvalued, app.Refusal{Rule: "fief_value", Reason: "unvalued"}, true},
 		{&fiefs.TransitionError{}, app.Refusal{Rule: "fief_state"}, true},
 		// Waiting for a lock too long is no denial, whatever the change would have said.

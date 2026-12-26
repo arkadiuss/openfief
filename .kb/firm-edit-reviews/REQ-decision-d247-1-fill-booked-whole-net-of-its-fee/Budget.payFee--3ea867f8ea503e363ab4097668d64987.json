@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fill.go",
   "symbol": "Budget.payFee",
   "verdict": "keeps",
-  "note": "Every fill is booked whole with its fee as before; one with no reservation left or no readable fee schedule now is too, instead of being refused.",
+  "note": "Keeps: only the call that judges the fee changed: it now also sees the order's earlier fills. What the sale's fee takes from the exit reserve, its own fee and the proceeds is unchanged. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:2cd5ec7769a837a10990ceca24a0e6fc361732e04d49b53fee087ecba6921fc6",
-  "codeHash": "sha256:3f87276177e9371bb47d90ed63629460d517301db26937f807959b3722d22486",
-  "startLine": 427,
-  "endLine": 439,
-  "recordedAt": "2026-12-23T14:10:11.412Z"
+  "codeHash": "sha256:ab532db494cdf15a7ce8190f5d264090f69213f5d5c2234c6498ffb1bd95fb9b",
+  "startLine": 461,
+  "endLine": 473,
+  "recordedAt": "2026-12-25T19:12:55.690Z"
 }

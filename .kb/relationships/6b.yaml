@@ -1630,6 +1630,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-301b5578aef7
+  - type: verified_by
+    from: SCEN-ui-refused-request-says-why
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:07:50.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40d464f9a4d0
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-ledger
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:12:58.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11f7b1df10f1
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-ledger
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:12:58.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b016963e797
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-reactivator
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:13:39.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-051b525f58f1
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-reactivator
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:13:39.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fcd40197638
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-reactivator
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:13:39.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bcebf6c180fb
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-settledorder-same
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:15:23.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e61b5a201cae
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-settledorder-same
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:15:23.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c873c636d38a
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-settledorder-same
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:15:23.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d3b60460b80
   - type: covered_by
     from: SYM-gateway-identity-postgres-audit-store-appendauditbatch
     to: TEST-core-audit-writer
@@ -1791,6 +1854,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6774971f212e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefkillrequests-test-fiefapprovalworld-killsandclears
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:30:46.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0bb0488737d
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractareplacedschemaiswrittenagain
     to: TEST-identity-schema-restored

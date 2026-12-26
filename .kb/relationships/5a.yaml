@@ -244,6 +244,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4e0c80029f69
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalnameswhatstilldiffers
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:37:14.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c7ea5b5562d
   - type: implements
     from: SYM-views-pb-list-cash-request-get-date
     to: REQ-views-api-contract

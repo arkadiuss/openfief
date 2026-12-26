@@ -109,9 +109,10 @@ func TestTheWatchTellsOfAnOutageOnce(t *testing.T) {
 	watch, owner := f.watchedBy(t)
 	f.holding(t)
 	f.closeOf(t, "2026-03-03", "100")
-	if err := owner.items.Sweep(t.Context()); !errors.Is(err, errNotWatched) {
-		t.Errorf("a sweep before the first round: %v, want errNotWatched", err)
+	if _, err := watch.unjudged(); !errors.Is(err, errNotWatched) {
+		t.Errorf("before the first round: %v, want errNotWatched", err)
 	}
+	owner.wantOpen(t)
 	f.on(t, "2026-03-04")
 	watch.round(t.Context())
 	owner.wantOpen(t)
@@ -123,6 +124,8 @@ func TestTheWatchTellsOfAnOutageOnce(t *testing.T) {
 			t.Errorf("on %s the item has %d changes, want it raised and nothing more", day, n)
 		}
 	}
+	// A core without trading looks at no fief, and the days are unjudged all the same.
+	noticesOf(t, f.ledgerFixture, nil, noTroubles{}, func() time.Time { return f.at }, attentiondomain.KindFiefUnjudged).wantOpen(t, unjudged)
 	f.buy(t, "fief-1", "buy-2", 5)
 	watch.round(t.Context())
 	says(t, owner.wantOpen(t, unjudged, unchecked), unchecked, "the latest price of "+f.in.Symbol+" is from before the fief last bought it")

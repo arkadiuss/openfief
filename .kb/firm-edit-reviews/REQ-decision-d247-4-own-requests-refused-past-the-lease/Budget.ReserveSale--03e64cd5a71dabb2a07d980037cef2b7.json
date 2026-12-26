@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-4-own-requests-refused-past-the-lease",
+  "sourceFile": "internal/fiefs/lease.go",
+  "symbol": "Budget.ReserveSale",
+  "verdict": "keeps",
+  "note": "Keeps: only the share it claims of the holding's exit-fee reserve is now rounded up to the smallest unit, never above that reserve; a sale whose fee passes the lease is still refused. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:42a44c448710a0b338353aa8b97bf2ee05c5bf80750946c00698232219e39605",
+  "codeHash": "sha256:be879c5a2031941ddd546bd5e520b43a6b7406e20cc8d8401c1c2a8363d17b6c",
+  "startLine": 363,
+  "endLine": 396,
+  "recordedAt": "2026-12-26T06:14:31.407Z"
+}

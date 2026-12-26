@@ -1700,6 +1700,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7de3b9b4fb85
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieflapsing-test-testlapsedfiefsareclosedonce
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:34:09.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ab7b044dc4c
+  - type: executable_for
+    from: SYM-approval-attention-app-unaskedorders-test-unaskedorders-fiefsnotasked
+    to: TEST-attention-order-not-asked
+    created_at: 2026-12-25T17:29:12.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-210559c0b0c8
   - type: covered_by
     from: SYM-gateway-execution-app-handorders-handorders-claim
     to: TEST-core-hand-orders

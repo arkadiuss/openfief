@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
@@ -25,26 +26,37 @@ const (
 // the content holds (GR-12).
 var ErrContent = errors.New("not a content of its format")
 
-// MaxContent is how many bytes a content has at most: far more than its IDs and numbers
-// take.
+// ErrTooLong reports a content that says more than an approval can hold. It is an ErrContent too.
+var ErrTooLong = errors.New("it is too long")
+
+// MaxContent is how many bytes the content of a lease change, of a mode change, of a kill's
+// clearing and of an order has at most: far more than its IDs and numbers take.
 const MaxContent = 4096
+
+// MaxListing is how many bytes every other content has at most, as many as an approval can
+// hold. It lists the instruments of a rule set, and a Reapproval names every order and every
+// fill that the owner settled by hand as well.
+const MaxListing = 65536
 
 // NewFief is a new fief as the owner approves it: whose it is, the text of the thesis it
 // is for, and every term of its lease.
 type NewFief struct {
-	Fief    string `json:"fief"`
-	Agent   string `json:"agent"`
-	Sleeve  string `json:"sleeve"`
-	Thesis  Thesis `json:"thesis"`
-	Account string `json:"account"`
-	Lease   Amount `json:"lease"`
-	Mode    string `json:"mode"`
-	Gains   string `json:"gains"`
+	Fief    string      `json:"fief"`
+	Agent   string      `json:"agent"`
+	Plugin  AgentPlugin `json:"agentPlugin"`
+	Sleeve  string      `json:"sleeve"`
+	Thesis  Thesis      `json:"thesis"`
+	Account string      `json:"account"`
+	Lease   Amount      `json:"lease"`
+	Mode    string      `json:"mode"`
+	Gains   string      `json:"gains"`
 	// Ceiling is the most the lease may grow to, nil for a fief whose gains don't
 	// compound.
 	Ceiling *Amount `json:"ceiling"`
 	// DrawdownLimit is a percentage.
 	DrawdownLimit string `json:"drawdownLimitPercent"`
+	// RuleSet is the text of its rule set (ReadRuleSet).
+	RuleSet string `json:"ruleSet"`
 }
 
 // LeaseChange is a change of a fief's lease, from what it is to what it becomes, with
@@ -81,6 +93,33 @@ type ModeChange struct {
 	Ceiling *Amount `json:"ceiling"`
 }
 
+// AgentPlugin is the install of an agent's plugin that a fief is leased to: another one of
+// the same name isn't what the owner approved. The image is compared only until the approval
+// is taken: a later upgrade of the same install runs another one and keeps the fief.
+type AgentPlugin struct {
+	UID string `json:"uid"`
+	// Image is what it runs, quoted (Quote).
+	Image string `json:"imageQuoted"`
+	// Installed is when it was installed, in UTC as RFC 3339 to the second.
+	Installed string `json:"installedAt"`
+}
+
+// check fails with ErrContent unless every part of p says something in its one form.
+func (p *AgentPlugin) check() error {
+	if image, err := Unquote(p.Image); err != nil || image == "" || !kernel.IsRecordID(p.UID) {
+		return fmt.Errorf("%w: it doesn't say which plugin the agent is", ErrContent)
+	}
+	return checkTime(p.Installed)
+}
+
+// checkTime fails with ErrContent unless s is a time in UTC as RFC 3339 to the second.
+func checkTime(s string) error {
+	if at, err := time.Parse(time.RFC3339, s); err != nil || at.IsZero() || at.UTC().Format(time.RFC3339) != s {
+		return fmt.Errorf("%w: a time is not written as one", ErrContent)
+	}
+	return nil
+}
+
 // Thesis is one version of a thesis: its ID, the version's number and the SHA-256 of
 // the version's text in lower-case hexadecimal.
 type Thesis struct {
@@ -97,22 +136,31 @@ type Amount struct {
 
 // Content is one of the contents.
 type Content interface {
-	NewFief | LeaseChange | ModeChange
+	NewFief | LeaseChange | ModeChange | RuleChange | Reapproval | KillClear | Order
 }
 
 // Encode returns v in the one form its format has.
 func Encode[T Content](v T) ([]byte, error) {
-	if err := check(any(v)); err != nil {
+	if err := checkAny(any(v)); err != nil {
 		return nil, err
 	}
 	out, err := json.Marshal(v)
 	if err != nil {
 		return nil, fmt.Errorf("%w: it can't be written", ErrContent)
 	}
-	if len(out) > MaxContent {
-		return nil, fmt.Errorf("%w: it is too long", ErrContent)
+	if len(out) > maxOf(any(v)) {
+		return nil, fmt.Errorf("%w: %w", ErrContent, ErrTooLong)
 	}
 	return out, nil
+}
+
+// maxOf returns how many bytes the content v has at most.
+func maxOf(v any) int {
+	switch v.(type) {
+	case LeaseChange, ModeChange, KillClear, Order:
+		return MaxContent
+	}
+	return MaxListing
 }
 
 // Decode reads a content that Encode wrote, and fails with ErrContent for any other: one
@@ -132,6 +180,21 @@ func Decode[T Content](content []byte) (T, error) { //nolint:ireturn // T is one
 	return out, nil
 }
 
+// checkAny is check for each of the contents.
+func checkAny(v any) error {
+	switch v := v.(type) {
+	case Reapproval:
+		return v.check()
+	case RuleChange:
+		return v.check()
+	case KillClear:
+		return v.check()
+	case Order:
+		return v.check()
+	}
+	return check(v)
+}
+
 // check fails with ErrContent unless every part of v says something, and each ID and
 // word of it is plain (kernel.IsRecordID): the owner reads them on the page they sign on,
 // so none may break a line there or hide a character.
@@ -143,11 +206,11 @@ func check(v any) error {
 	)
 	switch v := v.(type) {
 	case NewFief:
-		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis
-		amounts = given(&v.Lease, v.Ceiling)
-		if err := checkNumber(v.DrawdownLimit); err != nil {
+		if err := errors.Join(checkNumber(v.DrawdownLimit), checkRuleSet(v.RuleSet), v.Plugin.check()); err != nil {
 			return err
 		}
+		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis
+		amounts = given(&v.Lease, v.Ceiling)
 	case LeaseChange:
 		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis
 		amounts = given(&v.From, &v.To, v.Ceiling)

@@ -37,6 +37,10 @@ func (m *market) Sessions(context.Context, ledger.Instrument, *execution.LatestP
 	return execution.Calendar{Sessions: m.sessions, Until: m.until}, m.fail("sessions")
 }
 
+func (m *market) NextClose(_ context.Context, _ ledger.Instrument, at time.Time) (time.Time, error) {
+	return at.Add(time.Hour), m.fail("close")
+}
+
 func (m *market) Turnover(context.Context, ledger.Instrument) (execution.Turnover, error) {
 	return execution.Turnover{}, m.fail("turnover")
 }
@@ -98,6 +102,7 @@ func TestMarketDataNeverGuesses(t *testing.T) {
 		"the turnover down":     {price: price, down: "turnover", quote: true},
 		"the prices down":       {price: price, down: "price", bad: true},
 		"the calendar down":     {price: price, down: "sessions", bad: true},
+		"the close down":        {price: price, down: "close", bad: true},
 		"the time down":         {price: price, down: "time", bad: true},
 		"another listing":       {price: &elsewhere, turnover: true},
 		"a calendar that ended": {price: price, ended: time.Minute, bad: true},
@@ -115,8 +120,8 @@ func TestMarketDataNeverGuesses(t *testing.T) {
 			if (err != nil) != tt.bad || (got.Quote != nil) != tt.quote || (got.Turnover != nil) != tt.turnover {
 				t.Fatalf("Market = %+v, %v", got, err)
 			}
-			if (got.Source == "market-1") != tt.quote {
-				t.Errorf("the quote is from %q", got.Source)
+			if (got.Source == "market-1") != tt.quote || got.Closes.IsZero() == tt.quote {
+				t.Errorf("the quote is from %q, in a session that closes at %s", got.Source, got.Closes)
 			}
 			if tt.quote && got.Quote.Basis != fiefs.QuoteSession {
 				t.Errorf("the quote is a %s", got.Quote.Basis)

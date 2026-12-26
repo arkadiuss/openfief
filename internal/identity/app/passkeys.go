@@ -405,8 +405,9 @@ func (a *Auth) Passkeys(ctx context.Context, origin, token string) ([]identity.P
 // session that passkey signed in, so a session opened with a lost or stolen
 // passkey ends with it. It cancels the unused links that passkey, or whoever held
 // it, could have issued to come back in (endLinks), and takes back every approval
-// it signed and nothing used yet (D-276), all in one transaction. The contexts that asked
-// for those let go of what they hold afterwards, and whatever they do, the
+// it signed and nothing used yet (D-276), all in one transaction, which also notes the used
+// ones that may not have been acted on (oweVoids). The contexts that asked let go of what they
+// hold for the first and take back the others afterwards, and whatever they do, the
 // passkey is gone. The last passkey can't be
 // removed. It reports whether the session of token was among those revoked.
 func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (bool, error) {
@@ -418,6 +419,7 @@ func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (boo
 	if err != nil {
 		return false, fmt.Errorf("%w: %w", ErrInvalidRequest, err)
 	}
+	var voids []identity.ApprovalID
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		if deleteErr := a.store.DeletePasskey(ctx, credID, a.now().UTC()); deleteErr != nil {
 			return fmt.Errorf("deleting the passkey: %w", deleteErr)
@@ -425,7 +427,12 @@ func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (boo
 		if recordErr := a.record(ctx, ownerActor(&s), identity.ActionPasskeyRemoved, identity.OutcomeOK, identity.Ref{Kind: identity.RefPasskey, ID: id}); recordErr != nil {
 			return recordErr
 		}
-		return a.endLinks(ctx, &s, credID)
+		if linksErr := a.endLinks(ctx, &s, credID); linksErr != nil {
+			return linksErr
+		}
+		var voidErr error
+		voids, voidErr = a.oweVoids(ctx, credID)
+		return voidErr
 	})
 	switch {
 	case errors.Is(err, ErrUnknownPasskey):
@@ -433,6 +440,7 @@ func (a *Auth) RemovePasskey(ctx context.Context, origin, token, id string) (boo
 	case err != nil:
 		return false, fmt.Errorf("removing a passkey: %w", err)
 	}
+	a.letGoSoon(ctx, voids...)
 	a.withdrawVoidSoon(ctx, ownerActor(&s))
 	return s.SignedInBy(credID), nil
 }

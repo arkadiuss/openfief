@@ -1197,6 +1197,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3e494afaa2a6
   - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalisforthefieftheownersaw
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:11:54.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fb9a0939dd1
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovaltoolongtosign
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:37:27.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c2ec99930f3
+  - type: executable_for
+    from: SYM-approval-cmd-core-budgetledger-test-ledgersources-voidorders
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:29:57.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bdb1daa74b4
+  - type: executable_for
     from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt
     to: TEST-core-trading-audit-rebuild
     created_at: 2026-12-24T20:21:47.926Z
@@ -1280,3 +1301,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af20f16c3e43
+  - type: covered_by
+    from: SYM-approval-execution-app-control-budgetledger-connectionfor
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-26T04:38:27.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae98252bfc4a
+  - type: implements
+    from: SYM-approval-execution-app-control-budgetledger-connectionfor
+    to: REQ-execution-stop-releases-intents
+    created_at: 2026-12-26T04:38:27.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2259eca0a077
+  - type: executable_for
+    from: SYM-m1-cmd-core-trading-test-signingowner
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T06:47:39.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a19483728f5

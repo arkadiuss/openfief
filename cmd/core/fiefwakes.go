@@ -10,6 +10,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 	"github.com/arkadiuss/openfief/internal/orchestration"
@@ -148,6 +149,25 @@ type followableFiefs interface {
 type followedFiefs struct {
 	fiefs  followableFiefs
 	theses thesisReader
+	// agents says whether the agent installed now is the one the fief is leased to:
+	// *fiefsapp.Fiefs.
+	agents agentLeases
+	// rights say whether SpiceDB lets the agent act on its fief: identityapp.FiefAuthorizer.
+	rights agentRights
+}
+
+// errNoRights reports an active fief that SpiceDB doesn't give its agent, as before the job
+// that places it has run.
+var errNoRights = errors.New("the agent may not act on its fief yet")
+
+// agentRights answers whether an agent may act on its fief.
+type agentRights interface {
+	AgentMayAct(ctx context.Context, agent identity.AgentID, r identity.FiefRecord) (bool, error)
+}
+
+// agentLeases fails unless the agent of the fief r is the one the owner leased it to.
+type agentLeases interface {
+	SameAgent(ctx context.Context, r *fiefsapp.Record) error
 }
 
 var _ orchestrationapp.Fiefs = (*followedFiefs)(nil)
@@ -172,7 +192,8 @@ func (f *followedFiefs) Followable(ctx context.Context) ([]fiefs.ID, error) {
 	return ids, nil
 }
 
-// View returns the fief as orchestration reads it. An active fief whose thesis can't be read
+// View returns the fief as orchestration reads it. One that is active fails unless its agent is
+// the one it is leased to and may act on it, so that no other is woken with its money. An active fief whose thesis can't be read
 // fails, so its agent isn't woken for a text nobody can give it. Any other is told without a
 // horizon then: nobody wakes its agent, and one that still runs is stopped for what the fief's
 // state says.
@@ -188,6 +209,9 @@ func (f *followedFiefs) View(ctx context.Context, fief fiefs.ID) (orchestrationa
 			return orchestrationapp.FiefView{}, fmt.Errorf("since when the fief is active: %w", listErr)
 		}
 		view.ActiveSince = listed.Since
+		if other := f.holds(ctx, &r); other != nil {
+			return orchestrationapp.FiefView{}, fmt.Errorf("the agent of the fief to be woken: %w", other)
+		}
 	}
 	followed, err := f.theses.Get(ctx, r.Thesis)
 	switch {
@@ -197,4 +221,20 @@ func (f *followedFiefs) View(ctx context.Context, fief fiefs.ID) (orchestrationa
 		return orchestrationapp.FiefView{}, fmt.Errorf("the thesis of the fief whose agent is woken: %w", unreadable(err))
 	}
 	return view, nil
+}
+
+// holds fails unless the agent of the fief r is the one it is leased to and SpiceDB lets it
+// act. The state alone doesn't say so: a fief can be active before SpiceDB has it.
+func (f *followedFiefs) holds(ctx context.Context, r *fiefsapp.Record) error {
+	if err := f.agents.SameAgent(ctx, r); err != nil {
+		return err //nolint:wrapcheck // the caller says which agent
+	}
+	may, err := f.rights.AgentMayAct(ctx, identity.AgentID(r.Agent), identity.FiefRecord{Kind: identity.FiefRecordFief, ID: string(r.Fief.ID)})
+	if err != nil {
+		return fmt.Errorf("whether it may act on the fief: %w", err)
+	}
+	if !may {
+		return errNoRights
+	}
+	return nil
 }

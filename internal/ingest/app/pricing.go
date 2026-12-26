@@ -53,11 +53,11 @@ type ModelTargets interface {
 }
 
 // FiefInstruments reads what the owner's fiefs may trade; an adapter over the
-// fiefs' store implements it.
+// fiefs' store and the requests for approval implement it.
 type FiefInstruments interface {
 	// TradableInstruments returns the instruments on the lists of the fiefs
-	// that are approved and neither closed nor revoked, never one that only a
-	// thesis names.
+	// that are approved and neither closed nor revoked, and of the new fiefs
+	// that wait for the owner's approval, never one that only a thesis names.
 	TradableInstruments(ctx context.Context) ([]ledger.Instrument, error)
 }
 

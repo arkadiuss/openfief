@@ -29,8 +29,8 @@ const maxDigits = 40
 type Submission struct {
 	Request execution.Request
 	MaxFee  kernel.Money
-	// ExpiresAt is when the intent is too late to be routed, or to be sent once it is, zero
-	// for never. The expiry of the fief's scope is a rule's (execution.RuleScopeExpiry), which
+	// ExpiresAt is when the intent is too late to be routed, or to be sent once it is. Zero
+	// is the close of the trading session it is meant for. The expiry of the fief's scope is a rule's (execution.RuleScopeExpiry), which
 	// is checked when the intent is sent and when it is routed, and not after that.
 	ExpiresAt time.Time
 }
@@ -486,17 +486,36 @@ func (l *BudgetLedger) insert(ctx context.Context, j *judge, r *ruling) error {
 	if err != nil {
 		return err
 	}
-	if err := l.stillHolds(ctx, j.rulebook, r.intent.Fief, at); err != nil {
+	err = l.stillHolds(ctx, j.rulebook, r.intent.Fief, at)
+	if err != nil {
 		return err
 	}
-	n := &NewIntent{Intent: r.intent, ExpiresAt: j.submission.ExpiresAt, MaxFee: j.submission.MaxFee}
-	if err := l.store.Insert(ctx, n, r.at); err != nil {
+	ends, err := j.ends(r, at)
+	if err != nil {
+		return err
+	}
+	n := &NewIntent{Intent: r.intent, ExpiresAt: ends, MaxFee: j.submission.MaxFee}
+	if err = l.store.Insert(ctx, n, r.at); err != nil {
 		return fmt.Errorf("storing the intent: %w", err)
 	}
 	e := (&Placed{Intent: r.intent}).event("")
 	e.Fief, e.At, e.By = r.intent.Fief, r.at, fiefsapp.PartyAgent
 	judged(&e, &r.intent.Decision)
 	return l.publish(ctx, []fiefsapp.Event{e})
+}
+
+// ends returns when the intent of r is too late: its own expiry, or without one the close of
+// the trading session it is meant for, so that no order goes out at an old limit after an
+// outage. One that was rejected waits for nothing. It fails with ErrUnavailable when the close isn't known, or has
+// come since it was read: sent again, the intent is meant for the next session.
+func (j *judge) ends(r *ruling, at time.Time) (time.Time, error) {
+	if e := j.submission.ExpiresAt; !e.IsZero() || r.intent.State == execution.StateRejected {
+		return e, nil
+	}
+	if c := j.market.Closes; at.Before(c) {
+		return c, nil
+	}
+	return time.Time{}, fmt.Errorf("%w: the end of the trading session isn't known", ErrUnavailable)
 }
 
 // errStore marks a failure of the store while an intent is judged, which the

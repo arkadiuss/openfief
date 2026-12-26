@@ -3488,9 +3488,10 @@ type SignOutEverywhereRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
 	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
-	// Also takes back every approval the owner gave that wasn't used yet, in the
-	// same step (ApprovalService.WithdrawApproval, D-244): the end of a session
-	// leaves what was approved in it.
+	// Also takes the approvals back, in the same step (D-276): every request that
+	// waits for the owner ends, no approval given and not used yet can be, and
+	// what a used one did is undone as far as nothing acted on it, such as a fief
+	// approved and not active. The end of a session alone leaves all of these.
 	WithdrawApprovals bool `protobuf:"varint,3,opt,name=withdraw_approvals,json=withdrawApprovals,proto3" json:"withdraw_approvals,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
@@ -3551,7 +3552,8 @@ type SignOutEverywhereResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// How many sessions were revoked, the caller's own included.
 	RevokedSessions int64 `protobuf:"varint,1,opt,name=revoked_sessions,json=revokedSessions,proto3" json:"revoked_sessions,omitempty"`
-	// How many approvals were taken back; zero unless withdraw_approvals.
+	// How many approvals not used yet were taken back and requests ended; zero
+	// unless withdraw_approvals.
 	WithdrawnApprovals int64 `protobuf:"varint,2,opt,name=withdrawn_approvals,json=withdrawnApprovals,proto3" json:"withdrawn_approvals,omitempty"`
 	// How many invitations of viewers can still be used: signing out everywhere
 	// leaves them (InviteViewer).

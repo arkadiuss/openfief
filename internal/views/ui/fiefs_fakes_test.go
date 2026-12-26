@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"slices"
 	"strconv"
 	"sync"
 	"time"
@@ -41,6 +42,8 @@ type fakeFiefs struct {
 	history map[string][]*viewsv1.FiefHistoryEntry
 	// waits is what else of each fief waits for the owner; nothing without one.
 	waits map[string]*viewsv1.GetFiefWaitingResponse
+	// unlisted are fiefs that GetFief gives and no list has.
+	unlisted []*viewsv1.Fief
 	// page is how many rows a page has; 0 is as many as are asked for.
 	page int
 	// hasErr, listErr, ordersErr, historyErr and waitsErr are what the calls answer when set.
@@ -96,7 +99,7 @@ func (f *fakeFiefs) GetFief(_ context.Context, r *connect.Request[viewsv1.GetFie
 	if err := f.admit("GetFief", r.Header(), r.Msg.GetSessionToken()); err != nil {
 		return nil, err
 	}
-	for _, fief := range f.fiefs {
+	for _, fief := range slices.Concat(f.fiefs, f.unlisted) {
 		if fief.GetId() == r.Msg.GetFiefId() {
 			return connect.NewResponse(&viewsv1.GetFiefResponse{Fief: fief}), nil
 		}
@@ -205,7 +208,7 @@ func madeUpThesis(statement string) *viewsv1.FiefThesis {
 // can't be read.
 func (f *fakeFiefs) useFiefs() {
 	thesis := madeUpThesis("Synthetic Fund keeps compounding, and its fees stay low.")
-	thesis.ApprovedVersion, thesis.LatestVersion = 1, 2
+	thesis.ApprovedVersion, thesis.Version, thesis.LatestVersion = 1, 2, 2
 	f.fiefs = []*viewsv1.Fief{
 		{
 			Id: activeFiefID, State: viewsv1.FiefState_FIEF_STATE_ACTIVE, StateSince: fiefTime(30), AgentId: "agent-forest",

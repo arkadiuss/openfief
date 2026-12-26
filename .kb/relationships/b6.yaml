@@ -1295,6 +1295,69 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ea9985cffc44
   - type: covered_by
+    from: SYM-approval-execution-app-judged-judgedreader
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:12:32.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05c787f63d48
+  - type: implements
+    from: SYM-approval-execution-app-judged-judgedreader
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-24T23:12:32.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0768c59edea
+  - type: implements
+    from: SYM-approval-execution-app-judged-judgedreader
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:12:32.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89b3e228308a
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-autonomy
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:16:29.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4b8760ab431
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-autonomy
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:16:29.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28abddf22612
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-rulechange
+    to: TEST-approval-formats
+    created_at: 2026-12-25T06:50:47.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9358bf4854d
+  - type: specified_by
+    from: REQ-tooling-archtest-fief-approvals-taken
+    to: SCEN-tooling-fief-approvals-taken
+    created_at: 2026-12-25T12:05:28.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92474963c164
+  - type: covered_by
+    from: SYM-approval-execution-app-unasked-orderasking-asks
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:24:20.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ad8879f55a0
+  - type: implements
+    from: SYM-approval-execution-app-unasked-orderasking-asks
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T17:24:20.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddfa819b5386
+  - type: covered_by
     from: SYM-gateway-execution-app-brokerids-shortid
     to: TEST-core-gateway-long-ids
     created_at: 2026-12-25T13:26:27.039Z

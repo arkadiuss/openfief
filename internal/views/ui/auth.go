@@ -282,7 +282,8 @@ func (s *server) jsonFailed(w http.ResponseWriter, r *http.Request, method strin
 }
 
 // signOutEverywhere revokes every session at the core (SignOutEverywhere,
-// D-183), on every host and of either scope, this one included, then drops
+// D-183), on every host and of either scope, this one included, and takes the
+// approvals back when the owner chose that (D-276), then drops
 // the cookie and opens the login page. Unlike a plain sign-out, a failure
 // is shown and the cookie kept, so the owner never believes other sessions
 // ended when they didn't; an invalid session goes to the login page. When viewers'
@@ -291,7 +292,7 @@ func (s *server) jsonFailed(w http.ResponseWriter, r *http.Request, method strin
 // they are in no address that could be kept.
 func (s *server) signOutEverywhere(w http.ResponseWriter, r *http.Request) {
 	resp, err := s.auth.SignOutEverywhere(r.Context(), connect.NewRequest(&identityv1.SignOutEverywhereRequest{
-		Origin: requestOrigin(r), SessionToken: sessionToken(r),
+		Origin: requestOrigin(r), SessionToken: sessionToken(r), WithdrawApprovals: r.PostFormValue("approvals") == "take-back",
 	}))
 	if err != nil {
 		s.coreFailed(w, r, "SignOutEverywhere", err)

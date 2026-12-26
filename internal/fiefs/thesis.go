@@ -8,7 +8,7 @@ import (
 
 // ThesisVersion is the text of a thesis a fief is approved with: its version's number
 // and the hash of its text, which the owner signs with the rest (D-244). The fief keeps
-// both and never follows a newer version by itself.
+// both as what the owner read, and follows the thesis as it is now.
 type ThesisVersion struct {
 	// Number is the version's number, from 1.
 	Number int

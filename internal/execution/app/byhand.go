@@ -42,6 +42,7 @@ type SettledByHand struct {
 type OwnersWords interface {
 	OutsideBooking
 	SaleApprovals
+	JudgedReader
 
 	// HeldByHand says whether a transaction is held for the intent that the owner hasn't
 	// answered for (HandOrders).

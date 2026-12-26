@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"errors"
 	"slices"
 	"strings"
@@ -68,7 +69,8 @@ func TestNoChangeUndoesATighteningUnseen(t *testing.T) {
 }
 
 // TestAnIntentKeepsItsOwnExpiry checks the expiry stored with an intent, which the gateway
-// sends no order after: its own and none else, however soon the rule set expires.
+// sends no order after: its own, or its session's close without one, however soon the rule set
+// expires.
 func TestAnIntentKeepsItsOwnExpiry(t *testing.T) {
 	t.Parallel()
 	f := newRuledFixture(t)
@@ -79,7 +81,7 @@ func TestAnIntentKeepsItsOwnExpiry(t *testing.T) {
 		s.ExpiresAt = own
 		_, err := f.ledger.Submit(t.Context(), s)
 		noErr(t, "submitting", err)
-		if got := one[*time.Time](t, f, "SELECT expires_at FROM execution.intent WHERE intent_id = '"+id+"'"); own.IsZero() != (got == nil) || got != nil && !got.Equal(own) {
+		if got := one[*time.Time](t, f, "SELECT expires_at FROM execution.intent WHERE intent_id = '"+id+"'"); got == nil || !got.Equal(cmp.Or(own, f.sources.market.Closes)) {
 			t.Errorf("an intent whose own expiry is %s (%s) is stored with %v", id, own, got)
 		}
 	}

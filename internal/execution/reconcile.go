@@ -139,6 +139,12 @@ func (k DifferenceKind) Explained() bool {
 	return k == DiffUnreportedFill || k == DiffMissingFill || k == DiffUnreportedEnd
 }
 
+// OfOrder says whether what differs is the order itself, whether the broker has it, as what
+// and how often, so that Ledger and Broker say nothing of the difference.
+func (k DifferenceKind) OfOrder() bool {
+	return k == DiffUnknownOrder || k == DiffStillOpen || k == DiffOtherTerms || k == DiffDuplicateOrder
+}
+
 // ofAccount says whether the kind is of what the account has, not of one order.
 func (k DifferenceKind) ofAccount() bool {
 	return k == DiffMissingUnits || k == DiffMissingCash || k == DiffOtherUnits || k == DiffOtherCash

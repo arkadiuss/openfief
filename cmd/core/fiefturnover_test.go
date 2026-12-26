@@ -107,8 +107,8 @@ func TestOnlyTheSimulatedVenueHasACalendar(t *testing.T) {
 		t.Errorf("Market of a real exchange's instrument = %+v, %v; want errNoCalendar and no quote", got, gotErr)
 	}
 	got, err := market.Market(t.Context(), in)
-	if err != nil || got.Quote == nil || got.Quote.AgeTradingDays != 1 {
-		t.Errorf("Market = %+v, %v; want Friday's quote, one trading day old", got, err)
+	if err != nil || got.Quote == nil || got.Quote.AgeTradingDays != 1 || !got.Closes.Equal(now.Add(12*time.Hour)) {
+		t.Errorf("Market = %+v, %v; want Friday's quote, one trading day old, and the close of the day", got, err)
 	}
 	price.price.Session = kernel.Date{}
 	if _, err = market.Market(t.Context(), in); !errors.Is(err, execution.ErrUnusablePrice) {

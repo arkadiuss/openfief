@@ -1456,6 +1456,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e56c9eb6b5bf
   - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-askagainwith
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:28:54.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e58fae8a407e
+  - type: executable_for
     from: SYM-m1-cmd-core-simbrokerdatabase-test-everyday-closes
     to: TEST-core-simulated-broker-database
     created_at: 2026-12-25T01:05:49.970Z
@@ -1490,3 +1497,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-016dfc3bab7a
+  - type: executable_for
+    from: SYM-m1-cmd-core-trading-test-builttrading-approves
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T04:50:22.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26b67a82711f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivationraces-test-movingcluster-agentinstall
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:38:39.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8be4b6fbaf90

@@ -1589,6 +1589,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9ecd04f76997
   - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-checknumbers
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:17:22.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d2c206260ea
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-checknumbers
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:17:22.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d15d207986eb
+  - type: covered_by
     from: SYM-gateway-execution-app-gateway-freshness-reconciled
     to: TEST-core-gateway-settings
     created_at: 2026-12-25T02:27:10.573Z
@@ -1665,6 +1679,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2e4b2f207f16
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-fiefapprovals-requestrulechange
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:23:41.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ddb7317c9f1
+  - type: implements
+    from: SYM-approval-cmd-core-fiefruleapproval-fiefapprovals-requestrulechange
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:23:42.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a67a2bbbe095
+  - type: implements
+    from: SYM-approval-cmd-core-fiefruleapproval-fiefapprovals-requestrulechange
+    to: REQ-fiefs-too-many-rules
+    created_at: 2026-12-25T06:23:42.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f28c98b217b9
+  - type: covered_by
+    from: SYM-approval-execution-app-placing-gateway-voidlocked
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:01:34.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-480cfdcb5094
+  - type: implements
+    from: SYM-approval-execution-app-placing-gateway-voidlocked
+    to: REQ-execution-order-approval-void
+    created_at: 2026-12-25T14:01:34.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dfa89245dfc
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-testremovedpasskeystopsanunsentorder
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:10:29.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3203ba05db0e
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testownerisaskedabouttenordersatmost
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:41:48.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79af938c582a
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-endingsubjects
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T18:57:00.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc021a0ff303
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-endingsubjects
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T18:57:00.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ffdc2e2a84a
   - type: verified_by
     from: SCEN-fiefs-activation-needs-agents-on
     to: TEST-core-activation-switch

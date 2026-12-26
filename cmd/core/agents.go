@@ -18,6 +18,9 @@ var (
 	errAgentsSwitchOff = errors.New("agents and models are switched off in Settings")
 	// errAgentsToggleOff reports the Agents toggle under it off.
 	errAgentsToggleOff = errors.New("the Agents toggle in Settings is off")
+	// errAgentsNotKnown reports that the installed plugins aren't read yet, or can't be, so
+	// that nobody knows which agent is the one a fief is leased to.
+	errAgentsNotKnown = errors.New("the installed agents aren't known")
 )
 
 // agentGate says whether agents may run at all, and if not, why (D-212, D-261).
@@ -27,22 +30,31 @@ var (
 type agentGate struct {
 	settings mcpSettings
 	rights   identityapp.FiefAuthorizer
+	// agents are the installed plugins, nil outside a cluster, where no agent runs.
+	agents installedPlugins
 }
 
 var _ fiefsapp.AgentSwitch = agentGate{}
 
-// newAgentGate returns the gate over the owner's settings and the authorizer
-// every read path asks.
-func newAgentGate(settings mcpSettings, a identityapp.Authorizer) agentGate {
-	return agentGate{settings: settings, rights: identityapp.FiefRights(a)}
+// newAgentGate returns the gate over the owner's settings, the authorizer
+// every read path asks and the installed plugins.
+func newAgentGate(settings mcpSettings, a identityapp.Authorizer, agents installedPlugins) agentGate {
+	return agentGate{settings: settings, rights: identityapp.FiefRights(a), agents: agents}
 }
 
 // MayRun returns nil when agents may run now. Otherwise the error says why not:
 // errAgentsSwitchOff or errAgentsToggleOff, identityapp.ErrAgentsNeedSpiceDB on
-// a core over the grants table, or what kept it from telling.
+// a core over the grants table, errAgentsNotKnown while the installed plugins aren't
+// read, or what kept it from telling.
 func (g agentGate) MayRun(ctx context.Context) error {
 	if err := g.toggled(ctx); err != nil {
 		return err
+	}
+	if g.agents == nil {
+		return errAgentsNotKnown
+	}
+	if _, err := g.agents.InstalledPlugins(ctx); err != nil {
+		return fmt.Errorf("%w: %w", errAgentsNotKnown, err)
 	}
 	return g.enforced(ctx)
 }

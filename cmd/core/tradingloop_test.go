@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"strings"
 	"testing"
@@ -14,6 +15,7 @@ import (
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 )
 
 // TestServeRunsTheGateway starts the core with --trading=simulated on a database that the
@@ -113,6 +115,11 @@ func TestAFailureThatGoesOnIsLoggedOnce(t *testing.T) {
 	}
 	if got := strings.Count(log.String(), "level=WARN"); got != 3 {
 		t.Errorf("%d lines, want 3:\n%s", got, log)
+	}
+	// A demo without the account for agents.
+	quiet.failed(t.Context(), "the gateway failed", fmt.Errorf("reading: %w: demo-agents", ledgerapp.ErrUnknownAccount))
+	if !strings.Contains(log.String(), `why="unknown account"`) {
+		t.Errorf("the log doesn't say that the ledger lacks the account:\n%s", log)
 	}
 	if strings.Contains(log.String(), "PLN") {
 		t.Errorf("the log has the failure's text:\n%s", log)

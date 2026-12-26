@@ -1,13 +1,16 @@
 package main
 
 import (
+	"log/slog"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/ledger"
 	"github.com/arkadiuss/openfief/internal/valuation"
 	"github.com/arkadiuss/openfief/internal/views"
@@ -84,5 +87,56 @@ func TestAFiefsPageHasWhatItMayTrade(t *testing.T) {
 	}
 	if got, err = pages.Fief(t.Context(), "fief-2"); err != nil || got.Tradable != nil {
 		t.Errorf("a proposed fief may trade %v, %v; want nothing", got.Tradable, err)
+	}
+}
+
+// TestInstrumentsOfARequestedFiefArePriced follows the request to approve a new fief: what the
+// fief would trade is asked prices for while the owner can still answer, and never before they
+// were asked, once they denied it or once it ran out (D-93). A request that can't be read
+// keeps no other from its prices.
+func TestInstrumentsOfARequestedFiefArePriced(t *testing.T) {
+	t.Parallel()
+	for name, ends := range map[string]func(t *testing.T, w *fiefApprovalWorld, id fiefsapp.RequestID) []ledger.Instrument{
+		"it waits": func(_ *testing.T, w *fiefApprovalWorld, _ fiefsapp.RequestID) []ledger.Instrument {
+			return []ledger.Instrument{w.in}
+		},
+		"approved": func(t *testing.T, w *fiefApprovalWorld, id fiefsapp.RequestID) []ledger.Instrument { //nolint:thelper // a case
+			_, err := w.approve(t, id)
+			noErr(t, "approving", err)
+			return []ledger.Instrument{w.in}
+		},
+		"denied": func(t *testing.T, w *fiefApprovalWorld, id fiefsapp.RequestID) []ledger.Instrument { //nolint:thelper // a case
+			_, err := w.auth.DenyApproval(t.Context(), localUI, w.session, identity.ApprovalID(id))
+			noErr(t, "denying", err)
+			return nil
+		},
+		"run out": func(_ *testing.T, w *fiefApprovalWorld, _ fiefsapp.RequestID) []ledger.Instrument {
+			w.at = w.at.Add(fiefApprovalLifetime)
+			return nil
+		},
+		"unreadable": func(t *testing.T, w *fiefApprovalWorld, id fiefsapp.RequestID) []ledger.Instrument { //nolint:thelper // a case
+			w.exec(t, "ALTER TABLE identity.approvals DISABLE TRIGGER USER", "UPDATE identity.approvals SET content = '{}' WHERE id = '"+string(id)+"'")
+			return nil
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			w := newFiefApprovalWorld(t)
+			prices := newPricedForFiefs(w.pool, func() time.Time { return w.at }, slog.New(slog.DiscardHandler))
+			want := func(when string, instruments []ledger.Instrument) {
+				t.Helper()
+				got, err := prices.TradableInstruments(t.Context())
+				noErr(t, "reading what to price", err)
+				if diff := cmp.Diff(instruments, got, asViews(), cmpopts.EquateEmpty()); diff != "" {
+					t.Errorf("%s (-want +got):\n%s", when, diff)
+				}
+			}
+			w.proposeFor(t)
+			want("proposed", nil)
+			id, err := askNew(fiefTerms(1))(t, w)
+			noErr(t, "asking", err)
+			want("asked", []ledger.Instrument{w.in})
+			want(name, ends(t, w, id))
+		})
 	}
 }

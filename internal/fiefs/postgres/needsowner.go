@@ -7,6 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/fiefs/app"
 )
 
@@ -74,4 +75,37 @@ func (s *Store) UnvaluedFiefs(ctx context.Context, before time.Time) ([]app.Unva
 		return nil, fmt.Errorf("listing the fiefs with no value: %w", err)
 	}
 	return out, nil
+}
+
+// NotStarted reads the fiefs that are approved, and those that went from approved to closed,
+// which only an approval that lapsed does.
+func (s *Store) NotStarted(ctx context.Context, before time.Time) ([]app.NotStarted, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT f.account_id, f.fief_id, a.at, f.state = 'closed'
+		FROM fiefs.fief f CROSS JOIN LATERAL (
+			SELECT max(d.decided_at) AS at FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.event = 'approve') a
+		WHERE a.at <= $1 AND (f.state = 'approved' OR f.state = 'closed' AND EXISTS (
+			SELECT FROM fiefs.transition t WHERE t.fief_id = f.fief_id AND t.from_state = 'approved' AND t.to_state = 'closed'))
+		ORDER BY f.fief_id`, before)
+	if err != nil {
+		return nil, fmt.Errorf("listing the fiefs that didn't start: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (app.NotStarted, error) {
+		n, scanErr := pgx.RowToStructByPos[app.NotStarted](row)
+		n.Approved = n.Approved.UTC()
+		return n, scanErr
+	})
+	if err != nil {
+		return nil, fmt.Errorf("listing the fiefs that didn't start: %w", err)
+	}
+	return out, nil
+}
+
+// AnyIn reads the fiefs' states alone.
+func (s *Store) AnyIn(ctx context.Context, states ...fiefs.State) (bool, error) {
+	var found bool
+	if err := s.db.QueryRow(ctx, "SELECT EXISTS (SELECT FROM fiefs.fief WHERE state = ANY ($1))", states).Scan(&found); err != nil {
+		return false, fmt.Errorf("looking for fiefs by their state: %w", err)
+	}
+	return found, nil
 }

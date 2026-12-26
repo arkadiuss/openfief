@@ -5,6 +5,9 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"slices"
+	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -80,6 +83,7 @@ func (f *fakeAuth) SignOutEverywhere(_ context.Context, r *connect.Request[ident
 	}
 	f.mu.Lock()
 	f.everywhere = append(f.everywhere, r.Msg.GetSessionToken())
+	f.tookBack = append(f.tookBack, strconv.FormatBool(r.Msg.GetWithdrawApprovals()))
 	f.mu.Unlock()
 	left := invitesLeft(f)
 	return connect.NewResponse(&identityv1.SignOutEverywhereResponse{RevokedSessions: 3, PendingInvites: int64(len(left)), Invites: left}), nil
@@ -193,6 +197,29 @@ func TestSignOutEverywhere(t *testing.T) {
 	wantStatus(t, rec, http.StatusForbidden)
 	if c := responseCookie(rec); c != nil {
 		t.Errorf("a refused sign-out everywhere dropped the cookie: %v", c)
+	}
+}
+
+// TestSignOutTakesApprovalsBack checks that the owner can choose to take their approvals back as
+// they sign out everywhere (D-276): only then does the core do it, nothing is chosen for them,
+// and the choice isn't there while the core serves no approvals.
+func TestSignOutTakesApprovalsBack(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	h.auth.cancelledInvites = []string{pendingInvite}
+	const choice = `<input type="checkbox" name="approvals" value="take-back" aria-describedby="take-back-help">`
+	for _, served := range []bool{false, true} {
+		h.approvals.locked(func() { h.approvals.served = served })
+		body := h.serve(t, withSession(request(http.MethodGet, "/settings", ""), ownerSession)).Body.String()
+		if strings.Contains(body, choice) != served {
+			t.Errorf("with approvals served %t, the choice is there: %t", served, !served)
+		}
+	}
+	for _, sent := range []string{"everywhere=yes", "everywhere=yes&approvals=take-back"} {
+		wantStatus(t, h.serve(t, withSession(form("/logout", sent), ownerSession)), http.StatusSeeOther)
+	}
+	if got := seen(h.auth, func() []string { return h.auth.tookBack }); !slices.Equal(got, []string{"false", "true"}) {
+		t.Errorf("took the approvals back %v, want only when chosen", got)
 	}
 }
 

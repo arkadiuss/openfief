@@ -30,6 +30,9 @@ type wakeTroubles interface {
 	Unwoken(ctx context.Context) ([]orchestrationapp.Unwoken, error)
 }
 
+// errNotCompared reports an account this core hasn't tried to compare with its broker yet.
+var errNotCompared = fmt.Errorf("%w: the accounts weren't compared with their brokers yet", attentionapp.ErrUndecided)
+
 // fiefAttention has the attention checks of agent trading read the fiefs' and the
 // orders' records (attentionapp.Trading), so that none of the three contexts knows
 // another for it.
@@ -41,6 +44,11 @@ type fiefAttention struct {
 	limits *drawdownWatch
 	// driver knows the intents that nothing can end; nil while trading is off.
 	driver *intentDriver
+	// gateway knows which accounts this core has tried to compare; nil while trading is off.
+	gateway *executionapp.Gateway
+	books   accountLister
+	// activation knows the fiefs whose agent isn't theirs; nil while trading is off.
+	activation *fiefActivation
 	// trading are the trading connections the core is configured with, up or not: an item
 	// about an account stays while its broker is away.
 	trading tradingConnections
@@ -165,17 +173,11 @@ func (f *fiefAttention) LateComparisons(ctx context.Context) ([]attentionapp.Lat
 	if err != nil {
 		return nil, fmt.Errorf("reading the comparisons: %w", err)
 	}
-	var out []attentionapp.LateComparison
-	for i := range found {
-		c := &found[i]
-		if !c.Complete.IsZero() && f.now().Sub(c.Complete) <= f.stale {
-			continue
-		}
-		out = append(out, attentionapp.LateComparison{
-			Account: c.Account, Last: c.Complete,
-		})
+	found = slices.DeleteFunc(found, func(c executionapp.Compared) bool { return !c.Complete.IsZero() && f.now().Sub(c.Complete) <= f.stale })
+	if len(found) == 0 {
+		return nil, nil
 	}
-	return out, nil
+	return f.late(ctx, found)
 }
 
 // UnwatchedOrders returns the accounts with orders that may be open at a broker the core isn't
@@ -259,29 +261,73 @@ func (f *fiefAttention) UnvaluedFiefs(ctx context.Context) ([]attentionapp.Unval
 	return out, nil
 }
 
-// UnwatchedFiefs returns the fiefs whose drawdown limit can't be checked, none while trading is off.
-func (f *fiefAttention) UnwatchedFiefs(context.Context) ([]attentionapp.UnwatchedFief, error) {
+// UnwatchedFiefs returns the fiefs whose drawdown limit can't be checked. It fails with
+// errNotWatched while trading is off and a fief is active: nothing checks its limit then either.
+func (f *fiefAttention) UnwatchedFiefs(ctx context.Context) ([]attentionapp.UnwatchedFief, error) {
 	if f.limits == nil {
-		return nil, nil
+		return nil, f.unless(ctx, errNotWatched, fiefs.StateActive)
 	}
 	return f.limits.unwatched()
 }
 
-// UnjudgedDays returns the days on which the fiefs had no value, none while trading is off.
-func (f *fiefAttention) UnjudgedDays(context.Context) ([]attentionapp.UnjudgedDays, error) {
+// UnjudgedDays returns the days on which the fiefs had no value. It fails with errNotWatched
+// while trading is off and a fief isn't over: nothing looks at them then, and the days stay
+// without a value.
+func (f *fiefAttention) UnjudgedDays(ctx context.Context) ([]attentionapp.UnjudgedDays, error) {
 	if f.limits == nil {
-		return nil, nil
+		return nil, f.unless(ctx, errNotWatched, fiefs.StateActive, fiefs.StateSuspended)
 	}
 	return f.limits.unjudged()
 }
 
-// StuckIntents returns the fiefs whose agents' intents nothing can route or end, none while
-// trading is off.
+// StuckIntents returns the fiefs whose agents' intents nothing can route or end. It fails with
+// errNotDriven while trading is off, since they wait on.
 func (f *fiefAttention) StuckIntents(context.Context) ([]attentionapp.StuckIntents, error) {
 	if f.driver == nil {
-		return nil, nil
+		return nil, errNotDriven
 	}
 	return f.driver.stuckLong()
+}
+
+// errAgentsUnread reports that nothing looks at which agents are installed.
+var errAgentsUnread = fmt.Errorf("%w: trading is off, so no fief's agent is looked for", attentionapp.ErrUndecided)
+
+// LostAgents returns the fiefs whose agent isn't the one they are leased to. It fails with
+// errAgentsUnread while trading is off and a fief is approved or active.
+func (f *fiefAttention) LostAgents(ctx context.Context) ([]attentionapp.LostAgent, error) {
+	if f.activation == nil {
+		return nil, f.unless(ctx, errAgentsUnread, fiefs.StateApproved, fiefs.StateActive)
+	}
+	return f.activation.strangers(ctx)
+}
+
+// idleAfter is how long an approved fief may not be active before the owner is told: making it
+// active takes seconds.
+const idleAfter = 15 * time.Minute
+
+// IdleFiefs returns the approved fiefs that aren't active for longer than that takes, and those
+// closed for it. One whose agent is lost has an item that says so. While it can't be told
+// whose is, as before the installed plugins are read, none is left out.
+func (f *fiefAttention) IdleFiefs(ctx context.Context) ([]attentionapp.IdleFief, error) {
+	found, err := f.fiefs.NotStarted(ctx, f.now().Add(-idleAfter))
+	if err != nil {
+		return nil, fmt.Errorf("reading the fiefs that didn't start: %w", err)
+	}
+	var lost []attentionapp.LostAgent
+	if len(found) > 0 && f.activation != nil {
+		if lost, err = f.activation.strangers(ctx); err != nil {
+			lost = nil
+		}
+	}
+	out := make([]attentionapp.IdleFief, 0, len(found))
+	for i := range found {
+		n := &found[i]
+		if slices.ContainsFunc(lost, func(l attentionapp.LostAgent) bool { return l.Fief == string(n.Fief) }) {
+			continue
+		}
+		out = append(out, attentionapp.IdleFief{Account: n.Account, Fief: string(n.Fief), Until: n.Until(), Closed: n.Lapsed})
+	}
+	return out, nil
 }
 
 // UnwokenAgents returns the agents whose planned wake is long overdue.
@@ -349,6 +395,19 @@ func (f *fiefAttention) EventsSetAside(ctx context.Context) ([]attentionapp.Even
 	return out, nil
 }
 
+// unless returns off, which says that trading is off and what a check then can't say, or nil when
+// no fief is in one of the states, so that there is nothing to say.
+func (f *fiefAttention) unless(ctx context.Context, off error, states ...fiefs.State) error {
+	some, err := f.fiefs.AnyIn(ctx, states...)
+	if err != nil {
+		return fmt.Errorf("whether there are such fiefs: %w", err)
+	}
+	if some {
+		return off
+	}
+	return nil
+}
+
 // differences returns what differs in the accounts.
 func (f *fiefAttention) differences(ctx context.Context, accounts []ledger.AccountID) ([]attentionapp.BrokerDifference, error) {
 	found, err := f.orders.StandingDifferences(ctx, accounts)
@@ -361,6 +420,33 @@ func (f *fiefAttention) differences(ctx context.Context, accounts []ledger.Accou
 		out = append(out, attentionapp.BrokerDifference{
 			Account: d.Account, Kind: string(d.Kind), Order: string(d.Ref), ISIN: d.ISIN, Symbol: d.Symbol, Currency: d.Currency,
 		})
+	}
+	return out, nil
+}
+
+// late returns those of the accounts, whose last comparison is too old, that the owner is told
+// of. It fails with errNotCompared while this core hasn't tried to compare one: after a time in
+// which none ran, every comparison is old.
+func (f *fiefAttention) late(ctx context.Context, old []executionapp.Compared) ([]attentionapp.LateComparison, error) {
+	known, err := f.books.Accounts(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the ledger's accounts: %w", err)
+	}
+	used, err := f.fiefs.AccountsInUse(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the fiefs' accounts: %w", err)
+	}
+	var out []attentionapp.LateComparison
+	for i := range old {
+		c := &old[i]
+		missing := !slices.ContainsFunc(known, func(a ledger.Account) bool { return a.ID == c.Account })
+		if missing && !slices.ContainsFunc(used, func(u fiefsapp.AccountInUse) bool { return u.Account == c.Account && u.Trades }) {
+			continue // the connection is to an account the owner doesn't have, and no fief trades there
+		}
+		if f.gateway != nil && f.trading.has(c.Account) && !f.gateway.Tried(c.Account) {
+			return nil, errNotCompared
+		}
+		out = append(out, attentionapp.LateComparison{Account: c.Account, Last: c.Complete, Missing: missing})
 	}
 	return out, nil
 }

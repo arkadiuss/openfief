@@ -14,8 +14,8 @@ import (
 // once and stays so is the owner's to resolve.
 func TestTradingKinds(t *testing.T) {
 	t.Parallel()
-	byHand := map[attention.Kind]bool{attention.KindDirectTrade: true, attention.KindOutsideFiefFill: true, attention.KindBrokerReportUnbooked: true, attention.KindAgentEventsSetAside: true, attention.KindBrokerDifferenceLeft: true}
-	noAccount := []attention.Kind{attention.KindKillStands, attention.KindAgentNotStopped, attention.KindAgentEventsSetAside, attention.KindAgentFailing, attention.KindAgentNotWoken}
+	byHand := map[attention.Kind]bool{attention.KindDirectTrade: true, attention.KindOutsideFiefFill: true, attention.KindBrokerReportUnbooked: true, attention.KindAgentEventsSetAside: true, attention.KindBrokerDifferenceLeft: true, attention.KindFiefNotStarted: true}
+	noAccount := []attention.Kind{attention.KindKillStands, attention.KindAgentNotStopped, attention.KindAgentEventsSetAside, attention.KindAgentFailing, attention.KindAgentNotWoken, attention.KindOrderNotAsked}
 	groups := map[attention.Kind]attention.Group{
 		attention.KindComparisonLate:   attention.GroupDataComingIn,
 		attention.KindBrokerDifference: attention.GroupNumbersToCheck, attention.KindBrokerDifferenceLeft: attention.GroupNumbersToCheck,
@@ -41,8 +41,8 @@ func TestTradingKinds(t *testing.T) {
 			t.Errorf("%s is tied to account %q, and part of it to %q, want %q", k, whole.Account, part.Account, want)
 		}
 	}
-	if len(seen) != 19 {
-		t.Errorf("%d kinds are listed, want 19", len(seen))
+	if len(seen) != 22 {
+		t.Errorf("%d kinds are listed, want 22", len(seen))
 	}
 }
 
@@ -61,6 +61,9 @@ func TestEachTradingItemNamesItsFief(t *testing.T) {
 	}{
 		attention.KindFiefSuspended:        {"account-1/fief-1", fief},
 		attention.KindIntentsStuck:         {"account-1/fief-1", fief},
+		attention.KindFiefAgentLost:        {"account-1/fief-1", fief},
+		attention.KindFiefNotStarted:       {"account-1/fief-1", fief},
+		attention.KindOrderNotAsked:        {"fief-1", fief},
 		attention.KindFiefUnvalued:         {"account-1/fief-1", fief},
 		attention.KindFiefUnwatched:        {"account-1/fief-1", fief},
 		attention.KindFiefUnjudged:         {"account-1/fief-1/2026-03-02", fief},

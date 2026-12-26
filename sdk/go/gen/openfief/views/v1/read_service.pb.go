@@ -8333,7 +8333,10 @@ type InstrumentPrice struct {
 	Source string `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
 	// True when its source is the one the listing is valued at; another
 	// source's price only cross-checks it (D-22, D-94).
-	Primary       bool `protobuf:"varint,5,opt,name=primary,proto3" json:"primary,omitempty"`
+	Primary bool `protobuf:"varint,5,opt,name=primary,proto3" json:"primary,omitempty"`
+	// How many units were traded that day, a decimal string (D-273); empty when
+	// the source gave no volume, which isn't zero.
+	Volume        string `protobuf:"bytes,6,opt,name=volume,proto3" json:"volume,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8401,6 +8404,13 @@ func (x *InstrumentPrice) GetPrimary() bool {
 		return x.Primary
 	}
 	return false
+}
+
+func (x *InstrumentPrice) GetVolume() string {
+	if x != nil {
+		return x.Volume
+	}
+	return ""
 }
 
 // InstrumentListing is one listing an instrument is held or traded under.
@@ -10278,7 +10288,7 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x18ListSyncAttemptsResponse\x125\n" +
 	"\x06status\x18\x01 \x01(\v2\x1d.openfief.views.v1.SyncStatusR\x06status\x12:\n" +
 	"\battempts\x18\x02 \x03(\v2\x1e.openfief.views.v1.SyncAttemptR\battempts\x12&\n" +
-	"\x0fnext_page_token\x18\x03 \x01(\tR\rnextPageToken\"\xc6\x01\n" +
+	"\x0fnext_page_token\x18\x03 \x01(\tR\rnextPageToken\"\xde\x01\n" +
 	"\x0fInstrumentPrice\x12=\n" +
 	"\n" +
 	"instrument\x18\x01 \x01(\v2\x1d.openfief.views.v1.InstrumentR\n" +
@@ -10286,7 +10296,8 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x04date\x18\x02 \x01(\tR\x04date\x12.\n" +
 	"\x05close\x18\x03 \x01(\v2\x18.openfief.views.v1.MoneyR\x05close\x12\x16\n" +
 	"\x06source\x18\x04 \x01(\tR\x06source\x12\x18\n" +
-	"\aprimary\x18\x05 \x01(\bR\aprimary\"\xbc\x01\n" +
+	"\aprimary\x18\x05 \x01(\bR\aprimary\x12\x16\n" +
+	"\x06volume\x18\x06 \x01(\tR\x06volume\"\xbc\x01\n" +
 	"\x11InstrumentListing\x12=\n" +
 	"\n" +
 	"instrument\x18\x01 \x01(\v2\x1d.openfief.views.v1.InstrumentR\n" +

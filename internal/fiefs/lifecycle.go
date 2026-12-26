@@ -130,10 +130,12 @@ const (
 	VoidingKill Voiding = "kill"
 	// VoidingPasskeyRemoved: the passkey that signed the approval was removed.
 	VoidingPasskeyRemoved Voiding = "passkey_removed"
+	// VoidingTakenBack: the owner took their approvals back as they signed out everywhere.
+	VoidingTakenBack Voiding = "taken_back"
 )
 
 // Voidings returns every cause of a voiding.
-func Voidings() []Voiding { return []Voiding{VoidingKill, VoidingPasskeyRemoved} }
+func Voidings() []Voiding { return []Voiding{VoidingKill, VoidingPasskeyRemoved, VoidingTakenBack} }
 
 // TransitionError is an event the lifecycle does not allow in a state. It
 // wraps ErrTransition.

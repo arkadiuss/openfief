@@ -1490,6 +1490,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75cf18c647ea
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-suspended
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:10:36.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-340f9c825c7b
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-autonomy
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:13:13.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5801ef40e3f
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-autonomy
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:13:13.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bef5ed0d1c1
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-autonomy
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:13:13.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26afb6ad8cda
   - type: covered_by
     from: SYM-gateway-views-ui-audit-tradingactorwords
     to: TEST-ui-audit-names-changes
@@ -1714,6 +1742,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02ed81778e80
+  - type: executable_for
+    from: SYM-approval-views-ui-approvalprices-test-askednewfief
+    to: TEST-ui-approval-prices
+    created_at: 2026-12-25T07:49:52.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07bc4d36f6ac
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-testorderischeckedasitisapproved
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:09:37.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a04bce4e7c8
   - type: implements
     from: SYM-mp-views-api-pbmissingprices
     to: REQ-ingest-missing-prices
@@ -1749,6 +1791,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6288cd4bc35d
+  - type: covered_by
+    from: SYM-approval-fiefs-app-access-fiefaccess
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:24:50.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b107564c15cc
+  - type: implements
+    from: SYM-approval-fiefs-app-access-fiefaccess
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:24:50.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7c6168184c3
   - type: verified_by
     from: SCEN-ui-fief-without-price
     to: TEST-ui-fief-prices

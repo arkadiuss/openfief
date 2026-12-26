@@ -106,8 +106,9 @@ func (s *Store) InTx(ctx context.Context, fn func(ctx context.Context) error) er
 	})
 }
 
-// InTxWaiting is InTx with no statement waiting longer than wait for a lock, whatever the
-// connection or the transaction around it says.
+// InTxWaiting is InTx with no wait for any one lock longer than wait, whatever the
+// connection or the transaction around it says. After fn succeeds that holds until the
+// transaction ends, which is the caller's when ctx carries one.
 func (s *Store) InTxWaiting(ctx context.Context, wait time.Duration, fn func(ctx context.Context) error) error {
 	return s.inTx(ctx, s.db, func(ctx context.Context) error {
 		if _, err := s.db.Exec(ctx, "SELECT set_config('lock_timeout', $1, true)", milliseconds(wait)); err != nil {
@@ -318,6 +319,21 @@ func (s *Store) InScope(ctx context.Context, scope app.Scope) ([]fiefs.ID, error
 	ids, err := pgx.CollectRows(rows, pgx.RowTo[fiefs.ID])
 	if err != nil {
 		return nil, fmt.Errorf("listing the fiefs in scope: %w", err)
+	}
+	return ids, nil
+}
+
+// Proposed returns the fiefs of scope that are only proposed, by ID.
+func (s *Store) Proposed(ctx context.Context, scope app.Scope) ([]fiefs.ID, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT fief_id FROM fiefs.fief WHERE state = 'proposed' AND ($1 = '' OR agent_id = $1) AND ($2 = '' OR sleeve_id = $2)
+		ORDER BY fief_id`, string(scope.Agent), string(scope.Sleeve))
+	if err != nil {
+		return nil, fmt.Errorf("listing the proposed fiefs: %w", err)
+	}
+	ids, err := pgx.CollectRows(rows, pgx.RowTo[fiefs.ID])
+	if err != nil {
+		return nil, fmt.Errorf("listing the proposed fiefs: %w", err)
 	}
 	return ids, nil
 }

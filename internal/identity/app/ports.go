@@ -160,8 +160,10 @@ type SessionStore interface {
 	// PasskeyCheckSession stores at as the session's last passkey check
 	// (D-183), never moving it back.
 	PasskeyCheckSession(ctx context.Context, id identity.SessionID, at time.Time) error
-	// EndApprovalRound has no approval given before be used any more, without
-	// waiting for whoever is using one (ApprovalLists.ApprovalStands).
+	// EndApprovalRound has no approval given before be used any more, and no request
+	// that is open be approved, without waiting for whoever is using or holding one
+	// (ApprovalLists.ApprovalStands). It waits only for who acts on a used one at that
+	// moment (ApprovalLists.HoldSigner).
 	EndApprovalRound(ctx context.Context) error
 	// HoldSession has any revocation of the session wait until the transaction
 	// ctx carries ends, or fails with an error wrapping ErrUnknownSession when

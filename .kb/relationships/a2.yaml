@@ -1329,6 +1329,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a9464a73f32
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefsigner-test-testnoactivationwhilethevoidingfails
+    to: TEST-core-fief-signer
+    created_at: 2026-12-25T10:25:12.482Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12e238e3f5b6
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalthesisnow-writtenunder
+    to: TEST-ui-order-thesis-since
+    created_at: 2026-12-25T15:37:19.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed140e8b33ff
+  - type: implements
+    from: SYM-approval-views-ui-approvalthesisnow-writtenunder
+    to: REQ-ui-order-thesis-since
+    created_at: 2026-12-25T15:37:19.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ab8a16fa577
   - type: specified_by
     from: REQ-identity-thesis-grant-ends
     to: SCEN-identity-thesis-grant-ends
@@ -1553,3 +1574,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e71ed5260534
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivationraces-test-movingcluster
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:38:21.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d436c504b3c

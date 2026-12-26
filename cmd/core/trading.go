@@ -12,18 +12,20 @@ import (
 
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/demo"
-	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/app/simbroker"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
-	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
+	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
+	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
 	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
+	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
 
@@ -83,18 +85,18 @@ func (c *tradingConfig) open(ctx context.Context, dsn string) error {
 
 // buildTrading returns the parts of the agents' trading, nil while it is off, and the
 // attention checks of agent trading.
-func buildTrading(pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger, entries identityapp.EntryQueue, now func() time.Time, log *slog.Logger) (*trading, []attentionapp.Check, error) {
+func buildTrading(pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger, changes *outbox, acc *access, now func() time.Time, log *slog.Logger) (*trading, []attentionapp.Check, error) {
 	params := tradingParams()
 	if cfg.Trading.Mode != tradingSimulated {
-		return nil, tradingChecks(pool, &trading{}, params, now), nil
+		return nil, tradingChecks(pool, books, &trading{}, params, now), nil
 	}
 	t, err := newTrading(&tradingDeps{
-		pool: pool, pools: cfg.Trading.Pools, books: books, entries: entries, params: params, loc: cfg.EndOfDay.Location, now: now, log: log,
+		pool: pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log,
 	})
 	if err != nil {
 		return nil, nil, err
 	}
-	return t, tradingChecks(pool, t, params, now), nil
+	return t, tradingChecks(pool, books, t, params, now), nil
 }
 
 // simulatedLag is how long the simulated broker's orders, holdings and cash take to show what
@@ -139,13 +141,15 @@ type tradingDeps struct {
 	pool  *pgxpool.Pool
 	pools *tradingPools
 	books *ledgerapp.Ledger
-	// entries takes the audit entries of what happens (D-250). There is no trading without
-	// one: nobody could say afterwards what an agent did.
-	entries identityapp.EntryQueue
-	params  executionapp.GatewayParams
-	loc     *time.Location
-	now     func() time.Time
-	log     *slog.Logger
+	// changes takes the audit entries of what happens (D-250). There is no trading without
+	// them: nobody could say afterwards what an agent did.
+	changes *outbox
+	// access says which agents are installed and may work, and tells SpiceDB of the fiefs.
+	access *access
+	params executionapp.GatewayParams
+	loc    *time.Location
+	now    func() time.Time
+	log    *slog.Logger
 }
 
 // trading are the parts of the agents' trading, made together over one set of stores. The
@@ -165,6 +169,8 @@ type trading struct {
 	limits *drawdownWatch
 	// driver moves the intents on that wait.
 	driver *intentDriver
+	// activation makes the approved fiefs active.
+	activation *fiefActivation
 }
 
 // tradingSources are what the budget ledger asks before it takes or sends anything
@@ -197,33 +203,41 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	cash := &fiefCash{
 		ledger: d.books, fills: intents, spent: store, sleeves: portfoliopg.New(db), connections: connections, today: valuationpg.TodayIn(d.loc, d.now),
 	}
-	outbox := &tradingAudit{queue: d.entries, fiefs: store}
+	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store, theses: thesispg.New(db)}, d.changes.insert)
 	worth := fiefsapp.NewWorth(store, market.closes, d.loc)
-	f := fiefsapp.New(store, cash, cash, worth, intents, outbox)
+	asked, err := newApprovals(d.pool, nil, nil, d.now)
+	if err != nil {
+		return nil, err
+	}
+	signed := &fiefApprovals{approvals: asked}
+	gate := newAgentGate(modelsapp.NewSettings(modelspg.New(db), nil), d.access.authorizer, d.access.fiefs.agents)
+	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).WithAgentSwitch(gate)
 	l := executionapp.New(store, intents, &tradingSources{
 		FiefRules: executionapp.NewFiefRules(store), MarketData: market.data, fiefFees: &fiefFees{fiefs: store, connections: connections},
 		Freshness:    executionapp.NewFreshness(accounts, intents, d.params, d.now),
 		auditStopped: &auditStopped{jobs: market.prices, log: identitypg.New(d.pool)},
-	}, f, outbox)
+	}, f, signed, outbox)
 	router := executionapp.NewRouter(l, unrouted(d.log))
 	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc}
 	return &trading{
-		worth:  worth,
-		limits: &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
-		driver: &intentDriver{rounds: router, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
-		broker: broker, connections: connections, fiefs: f, ledger: l, router: router, intents: &unnamedIntents{next: router, log: d.log},
+		worth:      worth,
+		limits:     &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
+		driver:     &intentDriver{rounds: router, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
+		activation: &fiefActivation{fiefs: f, leased: store, mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},
+		broker:     broker, connections: connections, fiefs: f, ledger: l, router: router, intents: &unnamedIntents{next: router, log: d.log},
 		gateway: executionapp.NewGateway(&executionapp.GatewayDeps{
-			Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Outbox: outbox, Now: d.now,
+			Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Signers: signed, Outbox: outbox, Now: d.now,
 			Broker: broker,
 		}, d.params),
 	}, nil
 }
 
-// unrouted returns what logs that an intent was taken and not routed.
-func unrouted(log *slog.Logger) func(context.Context, execution.IntentID, error) {
-	return func(ctx context.Context, id execution.IntentID, err error) {
+// unrouted returns what logs that an intent was taken and not routed, by its fief: the
+// intent's own ID is the agent's text, which may be an ISIN or an amount (GR-12).
+func unrouted(log *slog.Logger) func(context.Context, fiefs.ID, error) {
+	return func(ctx context.Context, fief fiefs.ID, err error) {
 		log.LogAttrs(ctx, slog.LevelWarn, "an intent was taken and not routed; it is tried again",
-			slog.String("intent", string(id)), slog.String("why", kernel.LogSafe(err, executionapp.ErrUnavailable, context.DeadlineExceeded)))
+			slog.String("fief", string(fief)), slog.String("why", kernel.LogSafe(err, executionapp.ErrUnavailable, context.DeadlineExceeded)))
 	}
 }
 

@@ -46,6 +46,15 @@ func (v *simulatedVenue) Sessions(_ context.Context, in ledger.Instrument, p *ex
 	return execution.Calendar{Sessions: sessions, Until: at}, nil
 }
 
+// NextClose returns the end of the session that an order for the instrument sent at the time
+// at would trade in, and errNoCalendar for one the venue doesn't trade.
+func (v *simulatedVenue) NextClose(_ context.Context, in ledger.Instrument, at time.Time) (time.Time, error) {
+	if !slices.Contains(v.trades, in) {
+		return time.Time{}, fmt.Errorf("%w: %s", errNoCalendar, in)
+	}
+	return execution.SimulatedClose(at, v.loc) //nolint:wrapcheck // it says what failed
+}
+
 // TurnoverDays returns the completed trading days a turnover asked for today is of, and
 // errNoCalendar for an instrument the venue doesn't trade.
 func (v *simulatedVenue) TurnoverDays(in ledger.Instrument, today kernel.Date) ([]kernel.Date, error) {

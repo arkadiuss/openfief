@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newAccess",
   "verdict": "keeps",
-  "note": "Keeps: who can be granted is unchanged; view plugins are kept out until the start's sweeps succeeded. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: viewers, tokens and view plugins still get their grants from the same table, reconciled and ended as before; beside that SpiceDB is now kept in step with the fiefs. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:326d4e28f3bec68cd5ed0f8bea845b0742d7884eb13f0cf56a3808457520b265",
-  "startLine": 317,
-  "endLine": 350,
-  "recordedAt": "2026-12-26T00:03:39.328Z"
+  "codeHash": "sha256:2d43da0a179557eb0d05755aac02e50f27cacc01130ae9e1e4007a99d144e2cc",
+  "startLine": 324,
+  "endLine": 357,
+  "recordedAt": "2026-12-26T04:54:11.766Z"
 }

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d241-4-sell-reserves-its-units",
+  "sourceFile": "internal/fiefs/lease.go",
+  "symbol": "Budget.ReserveSale",
+  "verdict": "keeps",
+  "note": "Keeps: only the share it claims of the holding's exit-fee reserve is now rounded up to the smallest unit, never above that reserve; the units are reserved as before. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:596afa94fc42aa307bd8be0d89be85ee37c60a2a920e36866e2071ae0c055d49",
+  "codeHash": "sha256:be879c5a2031941ddd546bd5e520b43a6b7406e20cc8d8401c1c2a8363d17b6c",
+  "startLine": 363,
+  "endLine": 396,
+  "recordedAt": "2026-12-26T06:14:31.407Z"
+}

@@ -1651,6 +1651,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5cfa1d7b193
+  - type: verified_by
+    from: SCEN-fiefs-activation-signer
+    to: TEST-core-fief-signer
+    created_at: 2026-12-25T10:22:39.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5b99b3602f6
+  - type: verified_by
+    from: SCEN-fiefs-activation-signer
+    to: TEST-identity-approval-signer
+    created_at: 2026-12-25T10:22:39.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2308b8eb6253
+  - type: covered_by
+    from: SYM-approval-fiefs-app-askingkills-killclearer
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:06:47.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23dc0b10a339
+  - type: implements
+    from: SYM-approval-fiefs-app-askingkills-killclearer
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:06:47.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-632aed599a96
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidrequests
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:30:15.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ce2607a8fe7
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidrequests
+    to: REQ-fiefs-kill-ends-requests
+    created_at: 2026-12-25T16:30:15.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69599a33d152
   - type: implements
     from: SYM-fq-eodhd-latermarks-next
     to: REQ-plugins-eodhd-holdings-all-day

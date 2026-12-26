@@ -536,6 +536,7 @@ textarea {
 .approvals > li:last-child { border-bottom: 0; }
 .approvals h3 { margin: var(--space-2) 0; }
 .shown-text { display: block; width: fit-content; max-width: 100%; padding: var(--space-1) var(--space-2); background: var(--sunken); border: 1px solid var(--border-strong); border-radius: var(--radius-input); }
+.shown-text + .shown-text { margin-top: var(--space-1); }
 .shown-content .shown-text { width: auto; padding: 0; background: none; border: 0; }
 .shown-line { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
 .shown-sign { color: var(--warn-text); background: var(--warn-soft); border-radius: var(--radius-input); font-family: var(--font-mono); font-size: 0.85em; }

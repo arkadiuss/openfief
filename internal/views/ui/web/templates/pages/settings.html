@@ -96,6 +96,10 @@
   <p class="muted">Signs out every browser and device, on every host, this one included, and cancels your unused enrollment links. Viewers' invitations stay. Script tokens keep working: revoke them on the <a href="/access#tokens-title">Access page</a>.</p>
   <form method="post" action="/logout">
     <input type="hidden" name="everywhere" value="yes">
+    {{if .Approvals}}
+    <label class="check"><input type="checkbox" name="approvals" value="take-back" aria-describedby="take-back-help"> Also take my approvals back</label>
+    <p class="help" id="take-back-help">Ends every request that waits for you, and voids each approval nothing has acted on yet, whichever passkey signed it: a fief you approved that isn't active yet needs your approval again, and an order you approved that wasn't sent isn't sent. What was done already stands.</p>
+    {{end}}
     <div class="actions"><button type="submit" class="danger">Sign out everywhere</button></div>
   </form>
 </section>

@@ -232,7 +232,8 @@ type LateFills struct {
 	Value kernel.Decimal
 }
 
-// Traded is what every fill booked on an account changed in it, and how many there are.
+// Traded is what every fill that the broker reported and that is booked on an account changed
+// in it, and how many there are.
 type Traded struct {
 	execution.Amounts
 
@@ -277,7 +278,8 @@ type Outside interface {
 	OutsideBooking
 
 	// Traded returns what the account's fills changed in it, those of the fiefs' orders
-	// and those outside them.
+	// and those outside them. Those of orders placed by hand are left out: they are from the
+	// account's ledger, which has them already.
 	Traded(ctx context.Context, account ledger.AccountID) (Traded, error)
 	// LateOutside returns what each fill booked outside any fief at since or after
 	// changed.

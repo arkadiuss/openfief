@@ -1378,6 +1378,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07add8483bd2
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-toolong
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:23:51.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34e72a8847ae
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-toolong
+    to: REQ-fiefs-too-many-rules
+    created_at: 2026-12-25T06:23:51.458Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aaad862768f6
   - type: executable_for
     from: SYM-m1-cmd-core-fiefrateflood-test-testanoutagekeepsnorejectionfromtheowner
     to: TEST-core-fief-rate-flood

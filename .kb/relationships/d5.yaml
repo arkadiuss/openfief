@@ -1301,6 +1301,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-acefa98830c3
+  - type: verified_by
+    from: SCEN-fiefs-kill-clear-approval
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:05:07.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad40721cfcc4
+  - type: verified_by
+    from: SCEN-fiefs-kill-clear-approval
+    to: TEST-approval-kill-clear-format
+    created_at: 2026-12-25T12:05:07.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c377a59b73ad
+  - type: verified_by
+    from: SCEN-fiefs-kill-clear-approval
+    to: TEST-ui-kill-clear
+    created_at: 2026-12-25T12:05:07.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cb3f503c1a5
   - type: covered_by
     from: SYM-rights-internal-fiefs-postgres-access-store-access
     to: TEST-core-fief-projection
@@ -1378,3 +1399,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1d105ed0eb9
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-maybe
+    to: TEST-execution-hand-match
+    created_at: 2026-12-26T02:27:48.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53e8ceaf8cd2
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-maybe
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:27:49.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-508bcc46b7d7
+  - type: implements
+    from: SYM-gateway-execution-handmatch-importedtrade-maybe
+    to: REQ-execution-hand-returned
+    created_at: 2026-12-26T02:27:49.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d278c1017c2
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivationraces-test-movingcluster-mayactivate
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:38:30.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fafb2a3ec85

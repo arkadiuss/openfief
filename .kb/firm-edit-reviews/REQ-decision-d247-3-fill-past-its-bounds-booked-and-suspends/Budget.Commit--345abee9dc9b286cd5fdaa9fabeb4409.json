@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fill.go",
   "symbol": "Budget.Commit",
   "verdict": "keeps",
-  "note": "A fill past its reservation is still booked and suspends an active fief; it now reserves its units' exit fee too, and may raise fee_not_checked or past_lease for it.",
+  "note": "Keeps: only the call that judges the fee changed: it now also sees the order's earlier fills. A fill past its limit, order, reservation or holdings is still booked and raises its breach. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:7e2bec78880c002942f2c805dd9e426d2ddf63b454494f1c0e7620d46226ca91",
-  "codeHash": "sha256:2148c98cbf6321699fa6a8df2776c46f9f2fe52ff5c7cb4152a4100610d599ce",
-  "startLine": 238,
-  "endLine": 272,
-  "recordedAt": "2026-12-23T15:14:28.300Z"
+  "codeHash": "sha256:7d7b33851fc90fcfa8cf409339d1c7693f6c266c3b42e802446994c677c671ce",
+  "startLine": 242,
+  "endLine": 276,
+  "recordedAt": "2026-12-25T19:12:55.690Z"
 }

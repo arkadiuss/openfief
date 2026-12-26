@@ -221,7 +221,10 @@ func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.
 	if err != nil {
 		return err
 	}
-	c, startErr := start(ctx, pool, cfg, now, log, clusterOrNil(log))
+	// A port that fails stops the core's loops as the end of ctx does.
+	running, stop := context.WithCancel(ctx)
+	defer stop()
+	c, startErr := start(running, pool, cfg, now, log, clusterOrNil(log))
 	if startErr == nil {
 		s.ready(c)
 		log.Info("ready")
@@ -234,6 +237,7 @@ func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.
 		}
 	}
 	log.Info("shutting down")
+	stop()
 	stopErr := shutdown(ctx, s, c, cfg.ShutdownTimeout, servers...)
 	if errors.Is(startErr, context.Canceled) && ctx.Err() != nil {
 		startErr = nil // stopped while starting

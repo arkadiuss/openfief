@@ -1,12 +1,12 @@
 ---
-title: Drawdown Latest Prices
+title: Fall By Old Closes
 status: active
 fact_kind: subject
-subject_key: execution.drawdown_latest_prices
+subject_key: execution.fall_by_old_closes
 origin:
   kind: agent
   ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
-  recorded_at: '2026-12-26T04:10:02.509Z'
+  recorded_at: '2026-12-26T05:44:39.000Z'
 id: FACT-SUBJECT-EXECUTION-DRAWDOWN-LATEST-PRICES
 type: fact
 ---

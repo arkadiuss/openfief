@@ -10,4 +10,4 @@ origin:
 id: TEST-identity-approval-list-app
 type: test
 ---
-Over an in-memory store: pages give every pending approval once in the order of expiry; a kind over its bound is refused with nothing changed, its own or the default, but not a request that takes another's place; the owner withdraws an approved, unused approval and nothing else, one by one or as they sign out everywhere; and an approval of a kind no longer served makes no change.
+Over an in-memory store: pages give every pending approval once in the order of expiry; a kind over its bound is refused with nothing changed, its own or the default, but not a request that takes another's place; the owner withdraws an approved, unused approval and nothing else, one by one, or with every open request as they sign out everywhere; and an approval of a kind no longer served makes no change.

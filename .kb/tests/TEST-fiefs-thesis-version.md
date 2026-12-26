@@ -10,4 +10,4 @@ origin:
 id: TEST-fiefs-thesis-version
 type: test
 ---
-The owner signs the version of the thesis the agent will act on, so an approval has to name one. A table of terms: with no version, a version below one, no hash and a damaged hash, each refused, and one whole version, taken.
+The approval names the version of the thesis the owner read, so it has to name one. A table of terms: with no version, a version below one, no hash and a damaged hash, each refused, and one whole version, taken.

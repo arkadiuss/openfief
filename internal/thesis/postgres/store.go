@@ -137,6 +137,33 @@ func (s *Store) Get(ctx context.Context, id string) (thesis.Thesis, error) {
 	return thesis.Thesis{ID: id, Versions: versions}, nil
 }
 
+// LatestVersion returns the number of the latest version of thesis id, or fails with
+// thesis.ErrNotFound when it has none.
+func (s *Store) LatestVersion(ctx context.Context, id string) (int, error) {
+	var latest *int32
+	if err := s.pool.QueryRow(ctx, "SELECT max(version) FROM thesis.thesis WHERE thesis_id = $1", id).Scan(&latest); err != nil {
+		return 0, fmt.Errorf("reading the latest version: %w", err)
+	}
+	if latest == nil {
+		return 0, thesis.ErrNotFound
+	}
+	return int(*latest), nil
+}
+
+// SavedAt returns when each version of thesis id was saved, version 1 first, and nothing when
+// there is no such thesis. It reads no text.
+func (s *Store) SavedAt(ctx context.Context, id string) ([]time.Time, error) {
+	rows, err := s.pool.Query(ctx, "SELECT saved_at FROM thesis.thesis WHERE thesis_id = $1 ORDER BY version", id)
+	if err != nil {
+		return nil, fmt.Errorf("reading when a thesis was saved: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, pgx.RowTo[time.Time])
+	if err != nil {
+		return nil, fmt.Errorf("reading when a thesis was saved: %w", err)
+	}
+	return out, nil
+}
+
 // List returns every thesis as its latest version, with when its first one
 // was saved, the most recently changed first.
 func (s *Store) List(ctx context.Context) ([]thesis.Summary, error) {

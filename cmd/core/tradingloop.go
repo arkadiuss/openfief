@@ -15,6 +15,7 @@ import (
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 )
 
@@ -24,7 +25,7 @@ const gatewayEvery = time.Second
 // sameFailureEvery is how often a failure that goes on is logged again.
 const sameFailureEvery = 5 * time.Minute
 
-// run has the gateway work, the waiting intents moved on and the drawdown limits checked until ctx ends, and returns once
+// run has the gateway work, the waiting intents moved on, the approved fiefs made active and the drawdown limits checked until ctx ends, and returns once
 // every call they made has. What they left is stored, so the next core goes on with it.
 func (t *trading) run(ctx context.Context, log *slog.Logger) {
 	var loops sync.WaitGroup
@@ -34,6 +35,7 @@ func (t *trading) run(ctx context.Context, log *slog.Logger) {
 		t.gateway.Serve(ctx, gatewayEvery, func(err error) { quiet.failed(ctx, "the order gateway failed and tries again", err) })
 	})
 	loops.Go(func() { t.driver.run(ctx) })
+	loops.Go(func() { t.activation.run(ctx) })
 	loops.Wait()
 }
 
@@ -76,11 +78,12 @@ func warnOfOpenOrders(ctx context.Context, orders executionapp.NeedsOwner, log *
 
 // tradingChecks are the attention checks of agent trading, also while it is off: what is
 // stored of it still needs the owner. Without the agents' wakes nothing is said of those.
-func tradingChecks(pool *pgxpool.Pool, t *trading, params executionapp.GatewayParams, now func() time.Time) []attentionapp.Check {
+func tradingChecks(pool *pgxpool.Pool, books accountLister, t *trading, params executionapp.GatewayParams, now func() time.Time) []attentionapp.Check {
 	fitting, _ := params.Fit()
 	db := joined(pool)
 	return attentionapp.TradingChecks(&fiefAttention{
-		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noWakes{}, limits: t.limits, driver: t.driver, trading: t.connections, stale: fitting.Stale, now: now,
+		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noWakes{}, limits: t.limits, driver: t.driver, activation: t.activation, gateway: t.gateway, books: books, trading: t.connections,
+		stale: fitting.Stale, now: now,
 	})
 }
 
@@ -119,7 +122,8 @@ func newQuietFailures(log *slog.Logger, now func() time.Time) *quietFailures {
 // failed logs that what failed by the failure's kinds only, never its text, which may name an
 // ISIN or an amount (GR-12).
 func (r *quietFailures) failed(ctx context.Context, what string, err error) {
-	why := kernel.LogSafe(err, simbrokerpg.ErrNotDemo, executionapp.ErrSettings, executionapp.ErrUnavailable, fiefsapp.ErrBusy, context.DeadlineExceeded)
+	why := kernel.LogSafe(err, simbrokerpg.ErrNotDemo, executionapp.ErrSettings, executionapp.ErrUnavailable, fiefsapp.ErrBusy,
+		ledgerapp.ErrUnknownAccount, context.DeadlineExceeded)
 	r.say(ctx, what, why, slog.String("why", why))
 }
 

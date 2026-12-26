@@ -236,6 +236,8 @@ Don't create code for these before their milestone.
 | Direct trade | An order or a fill on an agents' account that doesn't carry OpenFief's reference: the owner's or an intruder's, never an agent's (D-281). |
 | Unaccounted order | An order whose placing call went unanswered and that the broker can no longer be asked about, so nobody can say whether it was ever taken (D-292). |
 | Kept fill | A fill the ledger can't book: it is kept, its fief is suspended, and the owner resolves it (D-294), so far by saying that it isn't the fief's (`BudgetLedger.NotTheFiefs`). |
+| Review | What an agent writes about its fief at the end of each wake: whether the thesis holds, what changed, what it holds and what it intends next (D-298). |
+| Conversation | The owner's talk with a fief's agent on the fief's page: a wake that stays open for its turns and ends in a review (D-299). |
 | External agent, core-routed agent | An agent that brings its own model, or one whose every model call goes through the core (D-254). |
 
 ### Rules

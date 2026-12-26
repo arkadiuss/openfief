@@ -93,17 +93,62 @@ func (m *memAuthStore) ApprovalStands(ctx context.Context, id identity.ApprovalI
 	return err == nil && m.stands(&a), err
 }
 
+func (m *memAuthStore) HoldSigner(ctx context.Context, id identity.ApprovalID) error {
+	a, err := m.Approval(ctx, id)
+	if err != nil || a.State != identity.ApprovalUsed {
+		return app.ErrUnknownPasskey
+	}
+	if err := m.HoldPasskey(ctx, a.Signature.CredentialID); err != nil {
+		return err
+	}
+	if back, err := m.TakenBack(ctx, id); err != nil || back {
+		return app.ErrTakenBack
+	}
+	return nil
+}
+
 func (m *memAuthStore) VoidApprovals(context.Context) ([]identity.Approval, error) {
-	approved := m.approvalsWhere(func(a *identity.Approval) bool {
-		return a.State == identity.ApprovalApproved && !m.held[a.Request.ID]
+	pending := m.approvalsWhere(func(a *identity.Approval) bool {
+		return !m.held[a.Request.ID] && (a.State == identity.ApprovalApproved || (a.State == identity.ApprovalOpen && m.voided[a.Request.ID]))
 	})
-	return slices.DeleteFunc(approved, func(a identity.Approval) bool { return m.stands(&a) }), nil
+	return slices.DeleteFunc(pending, func(a identity.Approval) bool { return a.State == identity.ApprovalApproved && m.stands(&a) }), nil
+}
+
+func (m *memAuthStore) UsedApprovals(_ context.Context, credentialID []byte) ([]identity.ApprovalSummary, error) {
+	return m.usedWhere(func(a *identity.Approval) bool { return bytes.Equal(a.Signature.CredentialID, credentialID) }), nil
+}
+
+func (m *memAuthStore) UsedInEndedRound(context.Context) ([]identity.ApprovalSummary, error) {
+	return m.usedWhere(func(a *identity.Approval) bool { return m.rounds[a.Request.ID] == m.round-1 }), nil
+}
+
+func (m *memAuthStore) TakenBack(_ context.Context, id identity.ApprovalID) (bool, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.rounds[id] != m.round, nil
+}
+
+// usedWhere returns the used approvals keep picks whose end isn't owed.
+func (m *memAuthStore) usedWhere(keep func(*identity.Approval) bool) []identity.ApprovalSummary {
+	used := m.approvalsWhere(func(a *identity.Approval) bool {
+		_, owed := m.owed[a.Request.ID]
+		return a.State == identity.ApprovalUsed && !owed && keep(a)
+	})
+	out := make([]identity.ApprovalSummary, 0, len(used))
+	for i := range used {
+		out = append(out, used[i].Summary())
+	}
+	return out
 }
 
 func (m *memAuthStore) EndApprovalRound(context.Context) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.round++
+	m.voided = map[identity.ApprovalID]bool{}
+	for id := range m.approvals {
+		m.voided[id] = m.approvals[id].State == identity.ApprovalOpen
+	}
 	return nil
 }
 
@@ -167,6 +212,16 @@ func (m *memAuthStore) OwedEndsOf(ctx context.Context, kind identity.ApprovalKin
 	for _, o := range m.allOwed() {
 		if a, err := m.Approval(ctx, o.ID); err == nil && a.Request.Item.Kind == kind && a.Request.Item.Subject == subject {
 			out = append(out, o.ID)
+		}
+	}
+	return out, nil
+}
+
+func (m *memAuthStore) EndingSubjects(ctx context.Context, kind identity.ApprovalKind, since, _ time.Time) ([]string, error) {
+	var out []string
+	for _, o := range m.allOwed() {
+		if a, err := m.Approval(ctx, o.ID); err == nil && a.Request.Item.Kind == kind && o.Since.After(since) {
+			out = append(out, a.Request.Item.Subject)
 		}
 	}
 	return out, nil

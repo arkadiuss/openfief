@@ -1434,6 +1434,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6dc69b3081f7
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-worth
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:14:30.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d3eda9e6a71
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-worth
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:14:30.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33b51357cc61
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-asking-worth
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:14:30.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbbeb89e1cd1
   - type: executable_for
     from: SYM-gateway-execution-handmatch-test-testmatchbyhand
     to: TEST-execution-hand-match
@@ -1490,6 +1511,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-389a15a9ae95
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testowneristoldofordersnotasked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:28:16.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51b1a941b4c1
   - type: covered_by
     from: SYM-rights-cmd-core-authzwait-repairtimer
     to: TEST-core-follows-tables
@@ -1518,3 +1546,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4894b9cf1f76
+  - type: implements
+    from: SYM-m1-fiefs-app-needsowner-notstarted-until
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:39:39.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bca10afe258d
+  - type: covered_by
+    from: SYM-m1-fiefs-app-needsowner-notstarted-until
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:39:39.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6788d8cd9232
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-idlefiefs
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:40:07.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-948eaf7f799d
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-idlefiefs
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:40:07.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a12fe1a239b

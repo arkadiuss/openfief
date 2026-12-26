@@ -619,16 +619,18 @@ message FinishPasskeyCheckResponse {
 message SignOutEverywhereRequest {
   string origin = 1;
   string session_token = 2;
-  // Also takes back every approval the owner gave that wasn't used yet, in the
-  // same step (ApprovalService.WithdrawApproval, D-244): the end of a session
-  // leaves what was approved in it.
+  // Also takes the approvals back, in the same step (D-276): every request that
+  // waits for the owner ends, no approval given and not used yet can be, and
+  // what a used one did is undone as far as nothing acted on it, such as a fief
+  // approved and not active. The end of a session alone leaves all of these.
   bool withdraw_approvals = 3;
 }
 
 message SignOutEverywhereResponse {
   // How many sessions were revoked, the caller's own included.
   int64 revoked_sessions = 1;
-  // How many approvals were taken back; zero unless withdraw_approvals.
+  // How many approvals not used yet were taken back and requests ended; zero
+  // unless withdraw_approvals.
   int64 withdrawn_approvals = 2;
   // How many invitations of viewers can still be used: signing out everywhere
   // leaves them (InviteViewer).

@@ -269,7 +269,8 @@ func (a *Auth) Identify(ctx context.Context, origin, token string) (identity.Own
 type SignedOut struct {
 	// Sessions is how many sessions it revoked.
 	Sessions int
-	// Approvals is how many approvals it took back.
+	// Approvals is how many approvals it took back that nothing had used, and requests it
+	// ended.
 	Approvals int
 	// Invites are the invitations of viewers it left that can still be used, oldest
 	// first.
@@ -278,9 +279,10 @@ type SignedOut struct {
 
 // SignOutEverywhere revokes every session, on every host and of either
 // scope, the owner session of token among them (D-183), and returns how
-// many it revoked. With withdraw it also takes back every approval the owner
-// gave that wasn't used yet (WithdrawApproval), which a session that ends does
-// not. The owner's own unused links that a session issued are cancelled with them
+// many it revoked. With withdraw it also takes the approvals back (D-276), which a
+// session that ends does not: every open request ends, no approval that wasn't used
+// yet can be, and what a used one did is undone as far as nothing acted on it
+// (ApprovalRules.Voider), whichever passkey signed it. The owner's own unused links that a session issued are cancelled with them
 // (endLinks): each is a way back in. Viewers' invitations stay, and it returns those
 // that can still be used. It needs an owner session but no recent
 // passkey check: it only takes ways in away.
@@ -289,15 +291,19 @@ func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, with
 	if err != nil {
 		return SignedOut{}, err
 	}
-	var out SignedOut
+	var (
+		out   SignedOut
+		voids []identity.ApprovalID
+	)
 	err = within(ctx, a.store, func(ctx context.Context) error {
 		var revokeErr error
 		if out.Sessions, revokeErr = a.store.RevokeSessions(ctx, a.now().UTC()); revokeErr != nil {
 			return fmt.Errorf("revoking every session: %w", revokeErr)
 		}
 		if withdraw {
-			if endErr := a.store.EndApprovalRound(ctx); endErr != nil {
-				return fmt.Errorf("taking every approval back: %w", endErr)
+			var endErr error
+			if voids, endErr = a.endRound(ctx); endErr != nil {
+				return endErr
 			}
 		}
 		if recordErr := a.record(ctx, ownerActor(&s), identity.ActionSignOutEverywhere, identity.OutcomeOK); recordErr != nil {
@@ -314,6 +320,7 @@ func (a *Auth) SignOutEverywhere(ctx context.Context, origin, token string, with
 		return SignedOut{}, fmt.Errorf("signing out everywhere: %w", err)
 	}
 	if withdraw {
+		a.letGoSoon(ctx, voids...)
 		out.Approvals = a.withdrawVoidSoon(ctx, ownerActor(&s))
 	}
 	return out, nil

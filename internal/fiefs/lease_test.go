@@ -306,7 +306,7 @@ func buyWith(t *testing.T, b *fiefs.Budget, n int64, cost, fee string, fees fief
 	id := fiefs.ReservationID("buy-" + cost + "-" + fee + "-" + b.Used().Amount().String())
 	r := &fiefs.BuyReservation{Instrument: testa(t), Units: units(n), Limit: limitOf(t, n, cost), Fee: pln(t, fee)}
 	out := must(t)(b.Reserve(id, r, fees))
-	out, booking := mustBook(t)(out.Commit(id, purchase(t, n, cost, fee), minFee()))
+	out, booking := mustBook(t)(out.Commit(id, purchase(t, n, cost, fee), flatFee(t, fee)))
 	if booking.Breached() {
 		t.Fatalf("buying: %v", booking.Breaches)
 	}
@@ -320,7 +320,7 @@ func sell(t *testing.T, b *fiefs.Budget, n int64, lotsCost, proceeds, fee string
 	t.Helper()
 	id := fiefs.ReservationID("sell-" + lotsCost + "-" + proceeds + "-" + b.Used().Amount().String())
 	out := must(t)(b.ReserveSale(id, saleReservation(t, n, "0.01", fee), noFees()))
-	out, booking := mustBook(t)(out.Sell(id, sale(t, n, lotsCost, proceeds, fee), noFees()))
+	out, booking := mustBook(t)(out.Sell(id, sale(t, n, lotsCost, proceeds, fee), flatFee(t, fee)))
 	if booking.Breached() {
 		t.Fatalf("selling: %v", booking.Breaches)
 	}
@@ -364,7 +364,7 @@ func TestBudgetBooksBreaches(t *testing.T) {
 			t.Helper()
 			b = buy(t, &b, 10, "1000", "0")
 			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 5, "100", "1"), noFees()))
-			return mustBook(t)(b.Sell("s-1", sale(t, 7, "700", "700", "1"), noFees()))
+			return mustBook(t)(b.Sell("s-1", sale(t, 7, "700", "700", "1"), flatFee(t, "1")))
 		}, []fiefs.Breach{fiefs.BreachPastReservation}, "301"},
 		{"a sale whose fee passes its reservation and the fee schedule", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
@@ -399,8 +399,27 @@ func TestBudgetBooksBreaches(t *testing.T) {
 		{"a buy filled under its limit nets its larger fee against its cost", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", notional(t, "100"), noFees()))
-			return mustBook(t)(b.Commit("i-1", purchase(t, 1, "90", "10"), noFees()))
+			return mustBook(t)(b.Commit("i-1", purchase(t, 1, "90", "10"), minFee()))
 		}, nil, "100"},
+		{"a buy's fee past the fee schedule, within what the agent had it reserve", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			// The agent expects a fee of 500 PLN where the schedule charges
+			// 10, and the broker takes them: the reservation covers it, and
+			// the owner hears of it all the same.
+			b = must(t)(b.Reserve("i-1", buyReservation(t, 2, "100", "500"), minFee()))
+			return mustBook(t)(b.Commit("i-1", purchase(t, 2, "200", "500"), minFee()))
+		}, []fiefs.Breach{fiefs.BreachPastFeeSchedule}, "710"},
+		{"a sale's fee past the fee schedule, within what the agent had it reserve", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = buy(t, &b, 10, "1000", "0")
+			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "100", "500"), minFee()))
+			return mustBook(t)(b.Sell("s-1", sale(t, 10, "1000", "1000", "500"), minFee()))
+		}, []fiefs.Breach{fiefs.BreachPastFeeSchedule}, "500"},
+		{"a buy's fee past the fee schedule that a better price pays for", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = must(t)(b.Reserve("i-1", notional(t, "100"), noFees()))
+			return mustBook(t)(b.Commit("i-1", purchase(t, 1, "50", "30"), minFee()))
+		}, []fiefs.Breach{fiefs.BreachPastFeeSchedule}, "100"},
 		{"a buy whose fee passes its reservation and the fee schedule", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", notional(t, "100"), noFees()))
@@ -426,7 +445,7 @@ func TestBudgetBooksBreaches(t *testing.T) {
 			t.Helper()
 			b = buy(t, &b, 10, "1000", "0")
 			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "100", "1"), noFees()))
-			return mustBook(t)(b.Sell("s-1", sale(t, 12, "1000", "1200", "1"), noFees()))
+			return mustBook(t)(b.Sell("s-1", sale(t, 12, "1000", "1200", "1"), flatFee(t, "1")))
 		}, []fiefs.Breach{fiefs.BreachPastHoldings, fiefs.BreachPastReservation}, "1"},
 		{"a fee no exit-fee reserve covers takes a whole lease past it", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
@@ -660,8 +679,8 @@ func TestFiefCannotUseItsWholeLeaseWithoutItsExit(t *testing.T) {
 
 // TestExitFeeReserveIsHeldPerHolding checks that the exit-fee reserve moves
 // pro rata: a buy's partial fills move their units' share to the holding, a
-// sale claims its units' share of what no other sale claimed, rounded once,
-// down, to 8 places, the rest staying exactly, and a sale of the last units
+// sale claims its units' share of what no other sale claimed, rounded up to the
+// smallest unit of the currency, the rest staying exactly, and a sale of the last units
 // releases what is left.
 func TestExitFeeReserveIsHeldPerHolding(t *testing.T) {
 	t.Parallel()
@@ -676,11 +695,11 @@ func TestExitFeeReserveIsHeldPerHolding(t *testing.T) {
 
 	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 1, "100", "0"), noFees()))
 	r, _ := b.Reservation("s-1")
-	equalMoney(t, "claimed for one unit", r.Exit, pln(t, "3.33333333"))
-	equalMoney(t, "left for two", b.ExitReserve(testa(t)), pln(t, "6.66666667"))
+	equalMoney(t, "claimed for one unit", r.Exit, pln(t, "3.34"))
+	equalMoney(t, "left for two", b.ExitReserve(testa(t)), pln(t, "6.66"))
 	b = must(t)(b.ReserveSale("s-2", saleReservation(t, 2, "100", "0"), noFees()))
 	r, _ = b.Reservation("s-2")
-	equalMoney(t, "claimed for the other two", r.Exit, pln(t, "6.66666667"))
+	equalMoney(t, "claimed for the other two", r.Exit, pln(t, "6.66"))
 	equalMoney(t, "left", b.ExitReserve(testa(t)), pln(t, "0"))
 
 	b, _ = mustBook(t)(b.Sell("s-1", sale(t, 1, "100", "100", "1"), noFees()))
@@ -688,13 +707,13 @@ func TestExitFeeReserveIsHeldPerHolding(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	equalMoney(t, "released with the sold unit", released.Exit, pln(t, "2.33333333"))
+	equalMoney(t, "released with the sold unit", released.Exit, pln(t, "2.34"))
 	b, released, err = b.Release("s-2")
 	if err != nil {
 		t.Fatal(err)
 	}
-	equalMoney(t, "returned with the unsold units", released.Returned, pln(t, "6.66666667"))
-	equalMoney(t, "holding", b.ExitReserve(testa(t)), pln(t, "6.66666667"))
+	equalMoney(t, "returned with the unsold units", released.Returned, pln(t, "6.66"))
+	equalMoney(t, "holding", b.ExitReserve(testa(t)), pln(t, "6.66"))
 	b, _ = sellAll(t, &b)
 	if !b.ExitReserve(testa(t)).IsZero() || !b.Settled() {
 		t.Errorf("a holding sold to none keeps %s of exit-fee reserve", b.ExitReserve(testa(t)))
@@ -1215,7 +1234,7 @@ func TestRestoreExitReserveNeedsSettledBooks(t *testing.T) {
 
 // TestExitShortfallsHaveNoRoundingDust checks that a holding whose sales paid
 // no fee from its exit-fee reserve lacks nothing, however its shares were
-// rounded: 10 PLN for 3 units, claimed 6.66666666 PLN for 2 and the rest for
+// rounded: 10 PLN for 3 units, claimed 6.67 PLN for 2 and the rest for
 // 1, which sells, and then for the other 2, which are cancelled.
 func TestExitShortfallsHaveNoRoundingDust(t *testing.T) {
 	t.Parallel()
@@ -1230,14 +1249,13 @@ func TestExitShortfallsHaveNoRoundingDust(t *testing.T) {
 	if gaps := b.ExitShortfalls(); len(gaps) != 0 {
 		t.Errorf("ExitShortfalls = %+v; want none", gaps)
 	}
-	equalMoney(t, "exit-fee reserve", b.ExitReserve(testa(t)), pln(t, "6.66666666"))
+	equalMoney(t, "exit-fee reserve", b.ExitReserve(testa(t)), pln(t, "6.67"))
 }
 
 // TestFillWithoutAFeeSchedule checks that a fill past its reservation is booked
 // with the broker's fee when the fee schedule can't be read (D-247), a buy's and
 // a sale's alike, with fee_not_checked, and with past_reservation too for what
-// even its whole fee doesn't explain. One within its reservation asks no
-// schedule and raises nothing.
+// even its whole fee doesn't explain. One within its reservation raises nothing.
 func TestFillWithoutAFeeSchedule(t *testing.T) {
 	t.Parallel()
 	unchecked, past := fiefs.BreachFeeNotChecked, fiefs.BreachPastReservation
@@ -1288,5 +1306,115 @@ func sellUnscheduled(fee string) func(*testing.T, *fiefs.Budget) (fiefs.Budget, 
 		t.Helper()
 		held := must(t)(b.ReserveSale("s-1", saleReservation(t, 1, "100", "1"), noFees()))
 		return held.Sell("s-1", sale(t, 1, "100", "100", fee), failingFees{})
+	}
+}
+
+// TestFeesOfAnOrderAreJudgedTogether books the fills of one order, a buy's and a sale's, whose
+// fees the broker splits as it likes: only what the fees come to beyond the schedule's fee for
+// the whole order, and beyond its fees for the fills so far, is a breach, and once.
+func TestFeesOfAnOrderAreJudgedTogether(t *testing.T) {
+	t.Parallel()
+	const past = fiefs.BreachPastFeeSchedule
+	type chargedFill struct {
+		units int64
+		price string
+		fee   string
+		want  []fiefs.Breach
+	}
+	for name, tt := range map[string]struct {
+		fees  feeTable
+		units int64
+		sale  bool
+		fills []chargedFill
+	}{
+		"the whole order's fee with a buy's first fill": {percentFee(), 10, false, []chargedFill{{4, "100", "10", nil}, {6, "100", "0", nil}}},
+		"the whole order's fee with a sale's first":     {percentFee(), 10, true, []chargedFill{{4, "100", "10", nil}, {6, "100", "0", nil}}},
+		"a sale's at a price above its limit":           {percentFee(), 10, true, []chargedFill{{4, "110", "11", nil}, {6, "110", "0", nil}}},
+		"a fee rounded up":                              {feeTable{rate: kernel.NewDecimal(1234, -6)}, 10, false, []chargedFill{{10, "100", "1.24", nil}}},
+		"a flat minimum with the first fill":            {minFee(), 10, false, []chargedFill{{1, "100", "10", nil}, {9, "100", "0", nil}}},
+		// The reservation holds one minimum, so what the second takes past it is its bug signal.
+		"a minimum with every fill":          {minFee(), 10, false, []chargedFill{{5, "100", "10", nil}, {5, "100", "10", []fiefs.Breach{fiefs.BreachPastReservation}}}},
+		"a charge past all of it":            {percentFee(), 10, false, []chargedFill{{4, "100", "10.01", []fiefs.Breach{past}}}},
+		"a second fee after the whole one":   {percentFee(), 10, false, []chargedFill{{4, "90", "10", nil}, {6, "90", "6", []fiefs.Breach{past}}}},
+		"a fill after a charge told of once": {percentFee(), 10, false, []chargedFill{{4, "90", "12", []fiefs.Breach{past}}, {6, "90", "0", nil}}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			b := newBudget(t)
+			if tt.sale {
+				b = buyWith(t, &b, tt.units, "1000", "0", tt.fees)
+				b = must(t)(b.ReserveSale("i-1", saleReservation(t, tt.units, "100", "0"), tt.fees))
+			} else {
+				b = must(t)(b.Reserve("i-1", buyReservation(t, tt.units, "100", "0"), tt.fees))
+			}
+			order := fiefs.OrderFees{Units: units(tt.units), Limit: pln(t, "100")}
+			for i, f := range tt.fills {
+				var got []fiefs.Breach
+				b, got = bookOf(t, &b, &order, tt.sale, tt.fees, f.units, f.price, f.fee)
+				if !slices.Equal(got, f.want) {
+					t.Errorf("fill %d: breaches = %v; want %v", i+1, got, f.want)
+				}
+			}
+		})
+	}
+}
+
+// bookOf books the next fill of the reservation i-1, a buy's, or a sale's of units that cost 100
+// PLN each, adds it to order's fills and returns its breaches.
+func bookOf(t *testing.T, b *fiefs.Budget, order *fiefs.OrderFees, sells bool, fees fiefs.FeeSchedule, n int64, price, fee string) (fiefs.Budget, []fiefs.Breach) {
+	t.Helper()
+	worth := func(price string) string { return pln(t, price).Mul(units(n).Decimal()).Amount().String() }
+	var (
+		out     fiefs.Budget
+		booking fiefs.Booking
+	)
+	if sells {
+		s := sale(t, n, worth("100"), worth(price), fee)
+		s.Order = *order
+		out, booking = mustBook(t)(b.Sell("i-1", s, fees))
+	} else {
+		p := purchase(t, n, worth(price), fee)
+		p.Order = *order
+		out, booking = mustBook(t)(b.Commit("i-1", p, fees))
+	}
+	order.Earlier = append(order.Earlier, fiefs.Filled{Units: units(n), Price: pln(t, price), Fee: pln(t, fee)})
+	return out, booking.Breaches
+}
+
+// TestOrderFeeIsWhatIsReservedForIt checks what a reservation holds for its order's own fee,
+// which the owner signs: the larger of the agent's estimate and the schedule's fee, without the
+// exit-fee reserve a buy holds besides, and for a sale what its holding's reserve pays of it too.
+func TestOrderFeeIsWhatIsReservedForIt(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		reserve func(b *fiefs.Budget) (fiefs.Budget, error)
+		want    string
+	}{
+		"a buy by the schedule": {func(b *fiefs.Budget) (fiefs.Budget, error) {
+			return b.Reserve("i-1", buyReservation(t, 2, "100", "1"), minFee())
+		}, "10"},
+		"a buy by the agent's estimate": {func(b *fiefs.Budget) (fiefs.Budget, error) {
+			return b.Reserve("i-1", buyReservation(t, 2, "100", "500"), minFee())
+		}, "500"},
+		"a sale its reserve pays": {func(b *fiefs.Budget) (fiefs.Budget, error) {
+			return b.ReserveSale("i-1", saleReservation(t, 20, "100", "0"), minFee())
+		}, "10"},
+		"a sale by the agent's estimate": {
+			func(b *fiefs.Budget) (fiefs.Budget, error) {
+				return b.ReserveSale("i-1", saleReservation(t, 5, "100", "500"), minFee())
+			}, "500",
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			b := newBudget(t)
+			b = buyWith(t, &b, 20, "2000", "0", minFee())
+			got := must(t)(tt.reserve(&b))
+			r, ok := got.Reservation("i-1")
+			if !ok {
+				t.Fatal("nothing is reserved")
+			}
+			equalMoney(t, "the fee", r.OrderFee(), pln(t, tt.want))
+		})
 	}
 }

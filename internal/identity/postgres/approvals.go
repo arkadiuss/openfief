@@ -87,17 +87,24 @@ func NewJoinedTaker(db DB, taker app.ApprovalTaker) *JoinedTaker {
 }
 
 // JoinedKinds returns kinds for the owner's side (app.WithApprovalKinds over this
-// package's Store): each taker and ender with the Store's transaction joined on
-// db. The consumers' side (NewApprovals over db) is given kinds as they are,
+// package's Store): each taker, ender and voider, and Unacted, with the Store's transaction
+// joined on db. The consumers' side (NewApprovals over db) is given kinds as they are,
 // since its transactions are on db already.
 func JoinedKinds(db DB, kinds app.ApprovalKinds) app.ApprovalKinds {
 	out := make(app.ApprovalKinds, len(kinds))
-	for kind, rules := range kinds {
+	for kind := range kinds {
+		rules := kinds[kind]
 		if rules.Taker != nil {
 			rules.Taker = NewJoinedTaker(db, rules.Taker)
 		}
 		if rules.Ender != nil {
 			rules.Ender = &joinedEnder{db: db, next: rules.Ender}
+		}
+		if rules.Voider != nil {
+			rules.Voider = &joinedEnder{db: db, next: rules.Voider}
+		}
+		if rules.Unacted != nil {
+			rules.Unacted = joinedUnacted(db, rules.Unacted)
 		}
 		out[kind] = rules
 	}
@@ -120,6 +127,17 @@ func (j *joinedEnder) ApprovalEnded(ctx context.Context, ended *identity.Approva
 		return fmt.Errorf("in the transaction that ends the approval: %w", err)
 	}
 	return nil
+}
+
+// joinedUnacted has unacted read in the transaction ctx carries.
+func joinedUnacted(db DB, unacted func(context.Context) ([]identity.ApprovalID, error)) func(context.Context) ([]identity.ApprovalID, error) {
+	return func(ctx context.Context) ([]identity.ApprovalID, error) {
+		c, ok := ctx.Value(txKey{}).(*change)
+		if !ok {
+			return nil, errNoTransaction
+		}
+		return unacted(db.Join(ctx, c))
+	}
 }
 
 // errNoTransaction reports a taker or an ender called outside the store's transaction.
@@ -241,17 +259,9 @@ const pendingAt = `state IN ('open', 'approved') AND expires_at > $1`
 // PendingApprovals returns up to limit approvals that are pending at at, in the
 // order of their cursors, from the one that follows after. It reads no content.
 func (t approvalTable) PendingApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.ApprovalSummary, error) {
-	rows, err := t.on(ctx).Query(ctx, `SELECT id, kind, subject, content_format, requested_at, expires_at, state, decided_at FROM identity.approvals
+	return t.summaries(ctx, `SELECT `+summaryColumns+` FROM identity.approvals
 		WHERE `+pendingAt+` AND (expires_at, id) > ($2, $3) ORDER BY expires_at, id LIMIT $4`,
 		at, after.ExpiresAt, string(after.ID), limit)
-	if err != nil {
-		return nil, fmt.Errorf("listing approvals: %w", err)
-	}
-	found, err := pgx.CollectRows(rows, scanSummary)
-	if err != nil {
-		return nil, fmt.Errorf("listing approvals: %w", err)
-	}
-	return found, nil
 }
 
 // CountPendingApprovals returns how many approvals of kind are pending at at.
@@ -291,11 +301,65 @@ func (t approvalTable) ApprovalStands(ctx context.Context, id identity.ApprovalI
 }
 
 // VoidApprovals returns every approval approved and not used that no longer
-// stands, whatever its expiry, and locks it. It passes over one that another
-// transaction holds.
+// stands, and every open request that waited as the last round ended, whatever
+// its expiry, and locks it. It passes over one that another transaction holds.
 func (t approvalTable) VoidApprovals(ctx context.Context) ([]identity.Approval, error) {
 	return t.many(ctx, `SELECT `+approvalColumns+` FROM identity.approvals a
-		WHERE state = 'approved' AND NOT (`+standing+`) ORDER BY kind, subject FOR NO KEY UPDATE OF a SKIP LOCKED`)
+		WHERE (state = 'approved' AND NOT (`+standing+`))
+			OR (state = 'open' AND EXISTS (SELECT FROM identity.approval_requests_void v WHERE v.approval_id = a.id))
+		ORDER BY kind, subject FOR NO KEY UPDATE OF a SKIP LOCKED`)
+}
+
+// UsedApprovals returns every used approval that the passkey credentialID signed and whose
+// end isn't owed, by kind and subject. It reads no content and locks nothing.
+func (t approvalTable) UsedApprovals(ctx context.Context, credentialID []byte) ([]identity.ApprovalSummary, error) {
+	return t.summaries(ctx, `SELECT `+summaryColumns+` FROM identity.approvals
+		WHERE state = 'used' AND credential_id = $1 AND NOT EXISTS (SELECT FROM identity.approval_ends_owed WHERE approval_id = id)
+		ORDER BY kind, subject, decided_at`, credentialID)
+}
+
+// UsedInEndedRound returns every used approval given in the round that ended last and whose
+// end isn't owed, by kind and subject. It reads no content and locks nothing.
+func (t approvalTable) UsedInEndedRound(ctx context.Context) ([]identity.ApprovalSummary, error) {
+	return t.summaries(ctx, `SELECT `+summaryColumns+` FROM identity.approvals
+		WHERE state = 'used' AND round = (SELECT round - 1 FROM identity.approval_round)
+			AND NOT EXISTS (SELECT FROM identity.approval_ends_owed WHERE approval_id = id)
+		ORDER BY kind, subject, decided_at`)
+}
+
+// TakenBack reports whether the round that the approval id was given in ended while the
+// passkey that signed it still works. It locks nothing.
+func (t approvalTable) TakenBack(ctx context.Context, id identity.ApprovalID) (bool, error) {
+	var back bool
+	err := t.on(ctx).QueryRow(ctx, `SELECT EXISTS (SELECT FROM identity.approvals a WHERE a.id = $1 AND a.round <> (SELECT round FROM identity.approval_round)
+		AND EXISTS (SELECT FROM identity.passkeys p WHERE p.credential_id = a.credential_id AND p.disabled_at IS NULL))`, string(id)).Scan(&back)
+	if err != nil {
+		return false, fmt.Errorf("checking whether approval %s was taken back: %w", id, err)
+	}
+	return back, nil
+}
+
+// HoldSigner locks the row of the passkey that signed the used approval id against its
+// removal until the transaction ends, or fails with an error wrapping app.ErrUnknownPasskey
+// when it is gone or disabled, or there is no such approval. After it the round that the
+// approval was given in is locked against its end, or it fails with app.ErrTakenBack.
+func (t approvalTable) HoldSigner(ctx context.Context, id identity.ApprovalID) error {
+	tag, err := t.on(ctx).Exec(ctx, `SELECT FROM identity.passkeys WHERE disabled_at IS NULL
+		AND credential_id = (SELECT credential_id FROM identity.approvals WHERE id = $1 AND state = 'used') FOR SHARE`, string(id))
+	if err != nil {
+		return fmt.Errorf("holding a passkey: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return app.ErrUnknownPasskey
+	}
+	tag, err = t.on(ctx).Exec(ctx, `SELECT FROM identity.approval_round WHERE round = (SELECT round FROM identity.approvals WHERE id = $1) FOR SHARE`, string(id))
+	if err != nil {
+		return fmt.Errorf("holding the round of approvals: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return app.ErrTakenBack
+	}
+	return nil
 }
 
 // DueApprovals returns up to limit pending approvals whose expiry has come by
@@ -304,6 +368,22 @@ func (t approvalTable) DueApprovals(ctx context.Context, at time.Time, after ide
 	return t.many(ctx, `SELECT `+approvalColumns+` FROM identity.approvals
 		WHERE state IN ('open', 'approved') AND expires_at <= $1 AND (expires_at, id) > ($2, $3) ORDER BY expires_at, id LIMIT $4`,
 		at, after.ExpiresAt, string(after.ID), limit)
+}
+
+// summaryColumns are what scanSummary reads.
+const summaryColumns = `id, kind, subject, content_format, requested_at, expires_at, state, decided_at`
+
+// summaries returns the approvals that sql, which selects summaryColumns, finds.
+func (t approvalTable) summaries(ctx context.Context, sql string, args ...any) ([]identity.ApprovalSummary, error) {
+	rows, err := t.on(ctx).Query(ctx, sql, args...)
+	if err != nil {
+		return nil, fmt.Errorf("listing approvals: %w", err)
+	}
+	found, err := pgx.CollectRows(rows, scanSummary)
+	if err != nil {
+		return nil, fmt.Errorf("listing approvals: %w", err)
+	}
+	return found, nil
 }
 
 // one returns the approval sql finds, or an error wrapping
@@ -394,7 +474,7 @@ func scanApproval(row pgx.CollectableRow) (identity.Approval, error) {
 	return a, nil
 }
 
-// scanSummary reads a row of PendingApprovals.
+// scanSummary reads a row of summaryColumns.
 func scanSummary(row pgx.CollectableRow) (identity.ApprovalSummary, error) {
 	var (
 		s       identity.ApprovalSummary
@@ -448,10 +528,14 @@ func (s *Store) UsePasskey(ctx context.Context, was, used *identity.Passkey) err
 }
 
 // EndApprovalRound ends the round of approvals: none given before and not used
-// by then can be used any more.
+// by then can be used any more, and no request that is open can be approved.
 func (s *Store) EndApprovalRound(ctx context.Context) error {
 	if _, err := s.db(ctx).Exec(ctx, `UPDATE identity.approval_round SET round = round + 1`); err != nil {
 		return fmt.Errorf("ending the round of approvals: %w", err)
+	}
+	if _, err := s.db(ctx).Exec(ctx, `INSERT INTO identity.approval_requests_void (approval_id)
+		SELECT id FROM identity.approvals WHERE state = 'open' ON CONFLICT DO NOTHING`); err != nil {
+		return fmt.Errorf("ending the open requests: %w", err)
 	}
 	return nil
 }

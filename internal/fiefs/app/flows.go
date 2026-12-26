@@ -98,8 +98,9 @@ func ValueAround(before, after *fiefs.Valuation) *FlowValue {
 // the highest value since r.Peak, the one its last flow left, and its value.
 type Valuer interface {
 	// Valuation returns the fief's peak and value now. It is asked inside a
-	// transaction, so it makes no network call.
-	Valuation(ctx context.Context, r *Record) (fiefs.Valuation, error)
+	// transaction, so it makes no network call. A value it can't tell from prices that are
+	// recent enough is an error, never an old one.
+	Valuation(ctx context.Context, r *Record) (Valued, error)
 	// BeforeFlow returns the fief's peak and value just before the flow f, which
 	// is stored already: a sweep's with its fill booked and the gain still in the
 	// fief. r is the fief as it is now. It is asked outside any transaction.
@@ -110,17 +111,8 @@ type Valuer interface {
 // or moves its peak needs. It fails with ErrFlowUnvalued while a flow of the
 // fief has no value, since the peak isn't moved for it yet.
 func (s *Fiefs) Valuation(ctx context.Context, r *Record) (fiefs.Valuation, error) {
-	if r.Unvalued {
-		return fiefs.Valuation{}, fmt.Errorf("%w: an earlier one", ErrFlowUnvalued)
-	}
-	now, err := s.valuer.Valuation(ctx, r)
-	if err != nil {
-		return fiefs.Valuation{}, fmt.Errorf("%w: %w", ErrFlowUnvalued, err)
-	}
-	if err := r.checkPeak(&now); err != nil {
-		return fiefs.Valuation{}, err
-	}
-	return now, nil
+	now, err := s.Valued(ctx, r)
+	return now.Valuation, err
 }
 
 // checkPeak fails with ErrPeakLowered when the peak of v is below the one the

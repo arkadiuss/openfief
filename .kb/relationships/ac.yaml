@@ -1462,6 +1462,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4a25f7bfd9cb
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-short
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:37:01.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-666f20e35a51
   - type: covered_by
     from: SYM-gateway-execution-app-asking-asked-cause
     to: TEST-core-trading-audit

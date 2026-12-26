@@ -1764,6 +1764,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1dad8ea1fd88
   - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-orderworld-requests
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:08:31.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04b6abaf1de4
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-closesafter
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T18:57:46.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-327bc5ed93c6
+  - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-objectof
     to: TEST-identity-fief-sight
     created_at: 2026-12-25T11:53:52.655Z
@@ -1826,3 +1840,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2280af2ba8c8
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-unless
+    to: REQ-attention-undecided-check
+    created_at: 2026-12-26T07:30:00.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28ce0cc28475
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-unless
+    to: TEST-core-fief-attention
+    created_at: 2026-12-26T07:30:01.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b243d706af03

@@ -64,6 +64,14 @@ func ownerEnds() []end {
 			}
 			return wrap(err)
 		}},
+		{name: "asked, and signed out everywhere", state: identity.ApprovalWithdrawn, do: func(t *testing.T, f *approvalFixture, _ identity.ApprovalID) error {
+			t.Helper()
+			out, err := f.auth.SignOutEverywhere(t.Context(), local, f.token, true)
+			if err == nil && out.Approvals != 1 {
+				t.Errorf("signing out ended %d requests, want 1", out.Approvals)
+			}
+			return wrap(err)
+		}},
 		{name: "its passkey removed", approved: true, state: identity.ApprovalWithdrawn, do: func(t *testing.T, f *approvalFixture, _ identity.ApprovalID) error {
 			t.Helper()
 			if _, _, err := f.addPasskey(t, f.token); err != nil {

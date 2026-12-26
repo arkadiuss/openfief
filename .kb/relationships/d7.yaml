@@ -1448,6 +1448,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-53d33b57c763
+  - type: specified_by
+    from: REQ-identity-approvals-taken-back
+    to: SCEN-identity-approvals-taken-back
+    created_at: 2026-12-26T01:17:07.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58f1c4c35411
   - type: executable_for
     from: SYM-fp-test-cli-renderfiefinstruments
     to: TEST-plugins-cli-render

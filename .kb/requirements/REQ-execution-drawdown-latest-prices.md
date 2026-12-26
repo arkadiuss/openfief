@@ -21,7 +21,7 @@ semantic_inventory:
       start: 0
       end: 168
     subjects:
-      - execution.drawdown_latest_prices
+      - execution.fall_by_old_closes
   - claim_key: CLAIM-37339DC4ABCC94B1
     claim_text: a fief suspended by such a value stays suspended when a later or corrected price shows a smaller fall
     role: normative
@@ -30,7 +30,7 @@ semantic_inventory:
       start: 170
       end: 271
     subjects:
-      - execution.drawdown_latest_prices
+      - execution.fall_by_old_closes
   - claim_key: CLAIM-4EB414FCEB1DE255
     claim_text: such a value changes neither the fief's peak nor the value of a day or of a cash flow
     role: descriptive
@@ -39,7 +39,7 @@ semantic_inventory:
       start: 273
       end: 358
     subjects:
-      - execution.drawdown_latest_prices
+      - execution.fall_by_old_closes
   - claim_key: CLAIM-A9F5FAB3FD0A472E
     claim_text: the value is unknown when the fief bought more of a holding after a close that is too old or of unknown age
     role: normative
@@ -48,7 +48,7 @@ semantic_inventory:
       start: 360
       end: 467
     subjects:
-      - execution.drawdown_latest_prices
+      - execution.fall_by_old_closes
   - claim_key: CLAIM-81E36EE3D2251510
     claim_text: the value is unknown while a holding's latest close is disputed
     role: descriptive
@@ -57,7 +57,7 @@ semantic_inventory:
       start: 469
       end: 532
     subjects:
-      - execution.drawdown_latest_prices
+      - execution.fall_by_old_closes
   - claim_key: CLAIM-A2AF11F17228A58A
     claim_text: the owner is told of a limit that is unwatched for either reason and which one it is
     role: descriptive
@@ -66,7 +66,7 @@ semantic_inventory:
       start: 534
       end: 618
     subjects:
-      - execution.drawdown_latest_prices
+      - execution.fall_by_old_closes
 logic_claims:
   - CLAIM-A4CBB407875B41B6
   - CLAIM-37339DC4ABCC94B1
@@ -77,7 +77,7 @@ logic_claims:
 origin:
   kind: agent
   ref: The author's decision of 2026-12-25 on D-246, to judge a fief's fall also by the latest prices there are, with D-267 and D-272 in section 4 of docs/DESIGN.md and the coordinator session's brief on it
-  recorded_at: '2026-12-26T04:02:25.691Z'
+  recorded_at: '2026-12-26T05:44:39.000Z'
 id: REQ-execution-drawdown-latest-prices
 type: req
 ---

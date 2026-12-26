@@ -54,6 +54,9 @@ type settingsData struct {
 	// ClientEvents is whether the pages report client events about themselves
 	// (D-227).
 	ClientEvents *clientEventsSetting
+	// Approvals says that the core serves approvals, so that signing out everywhere can
+	// take them back (D-276).
+	Approvals bool
 }
 
 // settingsPage shows the owner's settings.
@@ -99,7 +102,7 @@ func (s *server) renderSettings(w http.ResponseWriter, r *http.Request, sess ses
 		}
 		data.Model = form.withBlankRows()
 	}
-	data.Origin = sess.Origin
+	data.Origin, data.Approvals = sess.Origin, sess.Inbox != nil && sess.Inbox.Approvals.Served
 	s.show(w, r, status, "settings", page{Title: "Settings", Session: &sess, Data: data})
 }
 

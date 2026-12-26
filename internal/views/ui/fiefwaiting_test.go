@@ -313,6 +313,7 @@ func TestWhatTheOwnersWordEnded(t *testing.T) {
 		"by hand, filled":                 {&viewsv1.FiefOrder{Status: committed, ByHand: true, Fills: fills}, "Booked"},
 		"by hand, without a fill":         {&viewsv1.FiefOrder{Status: committed, ByHand: true}, "Cancelled by you"},
 		"cancelled at a broker":           {&viewsv1.FiefOrder{Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_CANCELLED}, "Cancelled"},
+		"by hand, partly filled":          {&viewsv1.FiefOrder{Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_PARTIALLY_FILLED, ByHand: true, Fills: fills}, "Partly filled"},
 		"by hand, placed":                 {&viewsv1.FiefOrder{Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_ROUTED, ByHand: true}, "Placed by hand"},
 		"lost, as this UI doesn't know":   {&viewsv1.FiefOrder{Status: committed, Unaccounted: 99}, "Unaccounted for"},
 		"at a broker and never confirmed": {&viewsv1.FiefOrder{Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_ROUTED}, "On its way"},

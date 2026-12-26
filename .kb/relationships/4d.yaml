@@ -1721,6 +1721,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26e8b16b44ce
+  - type: verified_by
+    from: SCEN-ui-approval-worth
+    to: TEST-ui-approval-worth
+    created_at: 2026-12-25T04:26:15.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-473bc5a3355f
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-kill-readmoment
+    to: TEST-approval-kill-clear-format
+    created_at: 2026-12-25T12:10:56.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df41bd2ceae1
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-kill-readmoment
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:10:56.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e09f6513143
+  - type: covered_by
+    from: SYM-approval-views-ui-orderapproval-ordertotal
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T14:06:53.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f26b1f6af5b
+  - type: implements
+    from: SYM-approval-views-ui-orderapproval-ordertotal
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:06:53.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8963cc3d6e53
   - type: covered_by
     from: SYM-rights-cmd-core-fiefaccess-fiefaccess-links
     to: TEST-core-fief-projection

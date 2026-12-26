@@ -1841,6 +1841,76 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7ed612ba97b0
   - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-suspension
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:16:21.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a70686150ad
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-suspension
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:16:21.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20517e9445b1
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefvoiding-test-testvoidsonlywhattheapprovaldecided
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:30:22.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1132561dcc2e
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefreapproval-differencewords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T02:36:36.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3097e24d13dc
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-differencewords
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:36:37.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-264116890925
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-fiefapprovalworld-wantsigned
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:29:21.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bce55702329
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-orderworld
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:07:38.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b17b2adcd06
+  - type: verified_by
+    from: SCEN-fiefs-fee-breach-one-rule
+    to: TEST-core-order-fees
+    created_at: 2026-12-25T18:53:27.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c9a09e8f176
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-endingsubjects
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T18:57:10.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4537dd87df1e
+  - type: implements
+    from: SYM-approval-identity-postgres-approvalends-approvaltable-endingsubjects
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T18:57:10.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8491daa79789
+  - type: covered_by
     from: SYM-gateway-execution-app-asking-stopped
     to: TEST-core-trading-audit
     created_at: 2026-12-24T20:25:23.179Z

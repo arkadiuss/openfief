@@ -56,6 +56,23 @@ func TestSimulatedSessionsAgeAPrice(t *testing.T) {
 	}
 }
 
+// TestSimulatedClose checks which session an order would trade in: today's until midnight in
+// the install's time zone, and the next trading day's after that and on a weekend.
+func TestSimulatedClose(t *testing.T) {
+	t.Parallel()
+	warsaw := time.FixedZone("UTC+1", 3600)
+	for name, tt := range map[string]struct{ now, want time.Time }{
+		"as Friday begins":     {at(3, 23), at(4, 23)},
+		"at the end of Friday": {at(4, 22), at(4, 23)},
+		"as Friday ends":       {at(4, 23), at(7, 23)},
+		"on Sunday":            {at(6, 12), at(7, 23)},
+	} {
+		if got, err := execution.SimulatedClose(tt.now, warsaw); err != nil || !got.Equal(tt.want) {
+			t.Errorf("%s: SimulatedClose = %s, %v; want %s", name, got, err, tt.want)
+		}
+	}
+}
+
 // TestSimulatedSessionsWhenTheClocksChange checks that the day the clocks go back lasts
 // 25 hours, and that the sessions of a week leave no gap between its days.
 func TestSimulatedSessionsWhenTheClocksChange(t *testing.T) {

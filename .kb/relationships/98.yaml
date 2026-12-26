@@ -1392,6 +1392,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4ee74afbb60
+  - type: covered_by
+    from: SYM-approval-fiefs-app-valued-valued
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:34:32.077Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d543d8c6e3f
+  - type: implements
+    from: SYM-approval-fiefs-app-valued-valued
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:34:32.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d80a2fffed6a
   - type: specified_by
     from: REQ-identity-audit-log-in-order
     to: SCEN-identity-audit-log-catches-up
@@ -1533,6 +1547,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8a98d8db5d8d
   - type: covered_by
+    from: SYM-approval-tools-archtest-approvals-aboutfiefs
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-25T12:11:53.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d2ddfac7581
+  - type: implements
+    from: SYM-approval-tools-archtest-approvals-aboutfiefs
+    to: REQ-tooling-archtest-fief-approvals-taken
+    created_at: 2026-12-25T12:11:53.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab30f0dc77a1
+  - type: covered_by
     from: SYM-rights-cmd-core-fiefaccess-fiefaccess-fiefsholding
     to: TEST-core-fief-projection
     created_at: 2026-12-25T15:30:10.875Z
@@ -1553,6 +1581,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05f9de407ebe
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-auth-endround
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-26T01:17:24.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ac5ada810e2
+  - type: covered_by
+    from: SYM-approval-identity-app-approvalends-auth-endround
+    to: TEST-core-approvals-taken-back
+    created_at: 2026-12-26T01:17:24.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c121d3ef355d
+  - type: implements
+    from: SYM-approval-identity-app-approvalends-auth-endround
+    to: REQ-identity-approvals-taken-back
+    created_at: 2026-12-26T01:17:24.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3aaaebf7c38
   - type: implements
     from: SYM-fq-ui-fiefpricegap
     to: REQ-ui-fief-without-price

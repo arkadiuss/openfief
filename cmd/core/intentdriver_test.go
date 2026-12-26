@@ -11,6 +11,7 @@ import (
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 )
 
 // TestTheDriverMovesOnWhatWaits leaves an intent reserved, as a core that died before it
@@ -21,7 +22,7 @@ func TestTheDriverMovesOnWhatWaits(t *testing.T) {
 	f := newRuledFixture(t)
 	ends := f.awaiting(t)
 	d := &intentDriver{
-		rounds:  executionapp.NewRouter(f.ledger, func(context.Context, execution.IntentID, error) {}),
+		rounds:  executionapp.NewRouter(f.ledger, func(context.Context, fiefs.ID, error) {}),
 		waiting: f.ledger, fiefs: f.store, now: func() time.Time { return f.at }, log: newQuietFailures(quiet(), time.Now),
 	}
 	d.round(t.Context())

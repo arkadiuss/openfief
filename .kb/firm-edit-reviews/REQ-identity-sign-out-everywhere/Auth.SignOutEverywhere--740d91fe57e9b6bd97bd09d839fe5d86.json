@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/auth.go",
   "symbol": "Auth.SignOutEverywhere",
   "verdict": "keeps",
-  "note": "It still revokes every session in one step and cancels the owner's unused links. It now returns the viewers' invitations it leaves, not only their number. Agent's review, not shown to the author.",
+  "note": "Keeps: it still revokes every session, on every host and of either scope, in one transaction; what the owner may choose beside it takes back more of their approvals, and never fewer sessions. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
-  "codeHash": "sha256:b07f409a445176b64f2e5ad75ff76c675049874543cfb139da5e6a769f2bc8b8",
-  "startLine": 287,
-  "endLine": 320,
-  "recordedAt": "2026-12-24T08:30:52.359Z"
+  "codeHash": "sha256:3a9b85d650d045378a2e9c43d8a9397fca4047ec549f96771c126570f472ee9d",
+  "startLine": 289,
+  "endLine": 327,
+  "recordedAt": "2026-12-26T05:53:48.965Z"
 }

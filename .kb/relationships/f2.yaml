@@ -1357,3 +1357,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-08f13b29c655
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefreapproval-test-standingwords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T11:08:40.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35bbf5ad133d
+  - type: specified_by
+    from: REQ-ui-order-thesis-since
+    to: SCEN-ui-order-thesis-since
+    created_at: 2026-12-25T15:37:01.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-989c292c1de3
+  - type: covered_by
+    from: SYM-approval-execution-app-unasked-orderasking-requested
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T19:03:14.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f06fbbb7c398
+  - type: implements
+    from: SYM-approval-execution-app-unasked-orderasking-requested
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T19:03:14.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-741ae2d52f78

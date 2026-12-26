@@ -1574,6 +1574,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c8319ff40e2e
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-checkany
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:15:57.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be13773e10a8
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-checkany
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:15:57.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d86a9102c9c7
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-usedapprovals
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:31:52.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15fc366176bb
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-usedapprovals
+    to: REQ-fiefs-removed-passkey-voids
+    created_at: 2026-12-25T01:31:53.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31a835cb3703
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefreapproval-test-teststandingdifferencesinwords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T02:37:39.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b0ea17b03cf
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-grants-contract-test-testcontractagrantthatendedtwiceisrevokedagain
     to: TEST-identity-grants-contract
@@ -1609,6 +1644,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71bd082ee9b9
+  - type: specified_by
+    from: REQ-fiefs-too-many-rules
+    to: SCEN-fiefs-too-many-rules
+    created_at: 2026-12-25T06:21:34.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0953df8ea695
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-sightrecords
     to: TEST-identity-fief-sight

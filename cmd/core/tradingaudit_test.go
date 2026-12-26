@@ -66,6 +66,11 @@ func TestEveryTradingEventHasItsEntry(t *testing.T) {
 			t.Errorf("the entry of %s: %v, %v", kind, e, err)
 		}
 	}
+	for _, why := range fiefs.Voidings() {
+		if _, err := tradingEntry(&fiefsapp.Event{Kind: "fief.void_approval", Fief: "fief-1", Voiding: why, At: eventOf("fief.void_approval").At}, namesOfFief()); err != nil {
+			t.Errorf("the entry of an approval voided for %s: %v", why, err)
+		}
+	}
 	for _, kind := range []string{"", "fief", "fief.unheard_of", "order.unheard_of", "intent.", "kill.unheard_of", "fill.unheard_of", "breach.unheard_of"} {
 		if e, err := tradingEntry(eventOf(kind), namesOfFief()); err == nil {
 			t.Errorf("the entry of the unknown kind %q: %v, want an error", kind, e)

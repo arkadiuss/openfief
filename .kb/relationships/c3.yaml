@@ -1456,6 +1456,90 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7d8bdfe739ba
   - type: covered_by
+    from: SYM-approval-fiefs-app-asked-requests
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:39:40.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58c58538c7e1
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-requests
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:39:40.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f148a7d0d414
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-gainswords
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:46:52.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2de40823270
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-gainswords
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-24T14:46:52.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f53b8f621c85
+  - type: covered_by
+    from: SYM-gateway-execution-app-orders-budgetledger-endrejected
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:44.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d2880dc3e6b
+  - type: covered_by
+    from: SYM-gateway-execution-app-orders-budgetledger-endrejected
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T20:17:44.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f20a0f35be7
+  - type: implements
+    from: SYM-gateway-execution-app-orders-budgetledger-endrejected
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:17:44.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-405838078cce
+  - type: verified_by
+    from: SCEN-execution-hand-rounding
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:13:11.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ccebb3481b8
+  - type: verified_by
+    from: SCEN-execution-hand-rounding
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:13:12.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea23575c977e
+  - type: covered_by
+    from: SYM-gateway-execution-intent-intent-placedafterall
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:21:27.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75793e21ab38
+  - type: covered_by
+    from: SYM-gateway-execution-intent-intent-placedafterall
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:21:27.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b13526aafb2c
+  - type: implements
+    from: SYM-gateway-execution-intent-intent-placedafterall
+    to: REQ-execution-hand-question
+    created_at: 2026-12-25T21:21:27.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccbe443dea37
+  - type: covered_by
     from: SYM-m1-fiefs-ruleset-ruleset-equal
     to: TEST-fiefs-rule-set
     created_at: 2026-12-24T16:04:36.026Z
@@ -1616,90 +1700,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63583f208f74
-  - type: covered_by
-    from: SYM-approval-fiefs-app-asked-requests
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:39:40.770Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-58c58538c7e1
-  - type: implements
-    from: SYM-approval-fiefs-app-asked-requests
-    to: REQ-fiefs-asked-change-exact
-    created_at: 2026-12-24T14:39:40.860Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f148a7d0d414
-  - type: covered_by
-    from: SYM-approval-views-ui-fiefapprovals-gainswords
-    to: TEST-ui-fief-approvals
-    created_at: 2026-12-24T14:46:52.535Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e2de40823270
-  - type: implements
-    from: SYM-approval-views-ui-fiefapprovals-gainswords
-    to: REQ-ui-fief-approval-words
-    created_at: 2026-12-24T14:46:52.616Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f53b8f621c85
-  - type: covered_by
-    from: SYM-gateway-execution-app-orders-budgetledger-endrejected
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:17:44.042Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2d2880dc3e6b
-  - type: covered_by
-    from: SYM-gateway-execution-app-orders-budgetledger-endrejected
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-24T20:17:44.084Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2f20a0f35be7
-  - type: implements
-    from: SYM-gateway-execution-app-orders-budgetledger-endrejected
-    to: REQ-core-trading-audit-actors
-    created_at: 2026-12-24T20:17:44.143Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-405838078cce
-  - type: verified_by
-    from: SCEN-execution-hand-rounding
-    to: TEST-core-hand-holds
-    created_at: 2026-12-25T21:13:11.925Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9ccebb3481b8
-  - type: verified_by
-    from: SCEN-execution-hand-rounding
-    to: TEST-execution-hand-match
-    created_at: 2026-12-25T21:13:12.088Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ea23575c977e
-  - type: covered_by
-    from: SYM-gateway-execution-intent-intent-placedafterall
-    to: TEST-core-hand-orders
-    created_at: 2026-12-25T21:21:27.227Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-75793e21ab38
-  - type: covered_by
-    from: SYM-gateway-execution-intent-intent-placedafterall
-    to: TEST-core-hand-holds
-    created_at: 2026-12-25T21:21:27.364Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b13526aafb2c
-  - type: implements
-    from: SYM-gateway-execution-intent-intent-placedafterall
-    to: REQ-execution-hand-question
-    created_at: 2026-12-25T21:21:27.463Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ccbe443dea37
   - type: executable_for
     from: SYM-m1-cmd-core-fiefrateflood-test-ledgerfixture-fillstables
     to: TEST-core-fief-rate-flood
@@ -1707,6 +1707,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-008415c48696
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-budget-pastschedule
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T18:55:42.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-182ef2f789e6
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-budget-pastschedule
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-25T18:55:42.817Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d3f815951ac
   - type: implements
     from: SYM-mp-attention-condition-alreadyin
     to: REQ-attention-missing-prices-item

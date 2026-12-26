@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d295-1-open-invitations-shown",
+  "sourceFile": "internal/views/ui/auth.go",
+  "symbol": "server.signOutEverywhere",
+  "verdict": "keeps",
+  "note": "Keeps: the invitations still open are shown as before; only the choice about approvals is passed on. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:6ff7f980d0adec83aef0825d29cab2c0cfadc4620c80403703cc109e5c45b7a6",
+  "codeHash": "sha256:85e8954829ffb812ae8ed776b260885aeb40138176b70066da20520a81d6a507",
+  "startLine": 293,
+  "endLine": 307,
+  "recordedAt": "2026-12-26T05:53:48.965Z"
+}

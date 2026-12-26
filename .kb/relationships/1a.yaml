@@ -1490,6 +1490,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76e025dc96ac
+  - type: verified_by
+    from: SCEN-fiefs-too-many-rules
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:21:26.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c02a2c0c9661
+  - type: verified_by
+    from: SCEN-fiefs-too-many-rules
+    to: TEST-ui-fief-rule-approval
+    created_at: 2026-12-25T06:21:26.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85f1aaffbde7
+  - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderrequests
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T13:56:19.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e976d4019f37
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderrequests
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T13:56:19.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-895683594404
   - type: implements
     from: SYM-connector-gen-pb-missing-prices-kind-enum-descriptor
     to: REQ-ingest-missing-prices
@@ -1581,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33d5d8faf22d
+  - type: specified_by
+    from: REQ-execution-intent-session-close
+    to: SCEN-execution-intent-session-close
+    created_at: 2026-12-26T02:09:00.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07f867891233

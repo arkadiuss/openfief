@@ -134,7 +134,7 @@ func TestAFiefsPageShowsItsTermsThesisBudgetOrdersAndHistory(t *testing.T) {
 	wantBody(t, rec,
 		"Waits for you", "It holds its part of the lease until you decide or it ends.",
 		"Compound", "1\u202f500,00 EUR", "Every order waits for your approval.", "Offensive",
-		"You approved version 1. A newer version exists, version 2. It changes nothing for this fief.", "Wrong if", "Its fees double.", "The show card for Synthetic Fund.",
+		"You read version 1 when you approved this fief. The text has changed since: this is version 2, which the fief follows now.", "Wrong if", "Its fees double.", "The show card for Synthetic Fund.",
 		"Text in a frame is the agent's own.",
 		"Holdings, at cost", "15,05%", "Kept for the fees of selling", "Losses and fees not won back", "Reservations", "150,50 EUR",
 		"Denied", `title="price-band">Price band`, "<code>house.made-up-rule</code>",

@@ -1420,6 +1420,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7de2497f5e2d
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-quote
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:18:23.430Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1de497826566
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-quote
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:18:23.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2218939ef736
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-differencekinds
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-25T02:35:31.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-873e667c30d9
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-differencekinds
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:35:31.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e40a8af95d41
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-differencekinds
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:35:32.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fd35b784eb2
   - type: executable_for
     from: SYM-gateway-execution-unbooked-test-testshortagewaitsforafillonitsway
     to: TEST-execution-unbooked-orders
@@ -1602,6 +1637,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6aa874012600
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-samerulechange
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:22:03.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01bddce38898
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-samerulechange
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T06:22:03.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2b871fe4f96
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-samerulechange
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:22:03.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3bf9cb7b776
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-rulesetrules
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:29:55.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca542af344f0
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-order-order-checknames
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T17:41:05.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9d4e77de726
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-order-order-checknames
+    to: REQ-execution-order-fee-signed
+    created_at: 2026-12-25T17:41:05.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fabc70cb04c5
   - type: implements
     from: SYM-mp-ingest-missingpriceskind
     to: REQ-ingest-missing-prices

@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fief.go",
   "symbol": "Reactivation",
   "verdict": "keeps",
-  "note": "Only the field Rules is added. The limit and the value now are as before. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: one field is new, the agent's install the owner signed for; the approval, the mode and the settings with the limit are as they were. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:a0e3969343a4c21f598b413e07872ced0d52d018e33345dca3a29ba3063eb578",
-  "codeHash": "sha256:0e71273ed05a38fac9a39c001727dc676e5f5d1be9eb316db32083f8944b3694",
+  "codeHash": "sha256:7c15958ef6f77976a97e49d2ecf0bb56e347c458107a5ba768c409b4112d3049",
   "startLine": 283,
-  "endLine": 317,
-  "recordedAt": "2026-12-25T01:15:35.229Z"
+  "endLine": 319,
+  "recordedAt": "2026-12-26T06:14:31.407Z"
 }

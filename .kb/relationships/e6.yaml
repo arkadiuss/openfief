@@ -1700,6 +1700,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdb2ac4769a3
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefreapproval-sentwords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T11:08:05.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d8da5a2879c
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-sentwords
+    to: REQ-fiefs-order-difference
+    created_at: 2026-12-25T11:08:05.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec74eb17a9d6
   - type: executable_for
     from: SYM-rights-cmd-core-thesisaccess-test-testadeletedsleevetakesitsthesisgrants
     to: TEST-core-thesis-grants-end
@@ -1763,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-55d33c221193
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-whynoagent
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:36:47.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b212e8ed9090
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefactivation-whynoagent
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:36:47.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9baf46a5fcca
