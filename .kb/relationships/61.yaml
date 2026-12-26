@@ -1546,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66e3ff353674
+  - type: implements
+    from: SYM-m1-cmd-core-tradingloop-newquietfailures
+    to: REQ-core-trading-loops
+    created_at: 2026-12-26T02:51:30.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e84fddab0efd
+  - type: covered_by
+    from: SYM-m1-cmd-core-tradingloop-newquietfailures
+    to: TEST-core-trading-loops
+    created_at: 2026-12-26T02:51:30.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd60196c2692

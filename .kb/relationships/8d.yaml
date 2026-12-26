@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dee6ae25aee3
+  - type: implements
+    from: SYM-m1-cmd-core-tradingloop-tradingchecks
+    to: REQ-core-trading-loops
+    created_at: 2026-12-26T02:50:09.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac6329a8b84c
+  - type: covered_by
+    from: SYM-m1-cmd-core-tradingloop-tradingchecks
+    to: TEST-core-trading-loops
+    created_at: 2026-12-26T02:50:09.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21ea6e8918c9

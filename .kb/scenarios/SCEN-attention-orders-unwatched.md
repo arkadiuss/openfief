@@ -3,8 +3,8 @@ title: Given an order that may be open at a broker, when the core has no trading
 status: active
 origin:
   kind: agent
-  ref: Author decisions D-245, D-247 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a core that starts with trading off while orders are open, 2026-12-26
-  recorded_at: '2026-12-26T02:35:05.000Z'
+  ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+  recorded_at: '2026-12-26T02:49:16.000Z'
 id: SCEN-attention-orders-unwatched
 type: scenario
 ---

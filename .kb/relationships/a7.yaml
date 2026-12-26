@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-581a70d0ceac
+  - type: implements
+    from: SYM-m1-cmd-core-tradingloop-trading-run
+    to: REQ-core-trading-loops
+    created_at: 2026-12-26T02:49:46.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92b6e9751ca1
+  - type: covered_by
+    from: SYM-m1-cmd-core-tradingloop-trading-run
+    to: TEST-core-trading-loops
+    created_at: 2026-12-26T02:49:46.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2291c2cc79a

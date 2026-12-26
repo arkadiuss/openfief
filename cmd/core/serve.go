@@ -341,13 +341,14 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 	if err != nil {
 		return nil, err
 	}
-	if err := errors.Join(c.buildTrading(pool, cfg, now, log), c.mountBrowserPort(pool, cl, cfg, now, log)); err != nil {
+	if err := c.mountBrowserPort(pool, cl, cfg, now, log); err != nil {
 		return nil, err
 	}
 	// The workers outlive ctx: shutdown stops them gracefully.
 	if err := c.river.Start(context.WithoutCancel(ctx)); err != nil {
 		return nil, fmt.Errorf("starting the revaluation workers: %w", err)
 	}
+	c.startTrading(ctx, pool, log)
 	go c.audit.run(ctx)
 	go c.attention.run(ctx, attentionEvery, log)
 	// The cutover waits for the installed plugins to be read, so it runs in the background: until it has,
@@ -429,9 +430,13 @@ func shutdown(ctx context.Context, s *server, c *core, timeout time.Duration, se
 	if c == nil {
 		return errors.Join(errs...)
 	}
-	if c.connectors != nil {
-		select { // the scheduler stops with ctx and records its attempts
-		case <-c.connectors:
+	// Both stop with ctx: the scheduler records its attempts, and the gateway what its calls came to.
+	for _, stopped := range []chan struct{}{c.connectors, c.tradingDone} {
+		if stopped == nil {
+			continue
+		}
+		select {
+		case <-stopped:
 		case <-sctx.Done():
 		}
 	}

@@ -1504,3 +1504,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-211aaa3314e4
+  - type: specified_by
+    from: REQ-core-trading-loops
+    to: SCEN-core-trading-loops
+    created_at: 2026-12-26T02:49:25.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-461214052995

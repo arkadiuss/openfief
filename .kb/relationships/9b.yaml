@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b3d80cf5f35
+  - type: verified_by
+    from: SCEN-core-trading-loops
+    to: TEST-core-trading-loops
+    created_at: 2026-12-26T02:49:22.576Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27f06bddc65c
+  - type: executable_for
+    from: SYM-m1-cmd-core-tradingloop-test-testafailurethatgoesonisloggedonce
+    to: TEST-core-trading-loops
+    created_at: 2026-12-26T02:52:46.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb1b8e295fb8

@@ -50,9 +50,9 @@ func buildTradingOn(t *testing.T) *builtTrading {
 	entries, err := newOutbox(pool, time.Now)
 	noErr(t, "the audit outbox", err)
 	books := ledgerapp.New(ledgerpg.New(joined(pool)))
-	c := &core{deps: &connectorDeps{ledger: books, outbox: entries}}
-	noErr(t, "the trading", c.buildTrading(pool, cfg, time.Now, slog.New(slog.DiscardHandler)))
-	return &builtTrading{trading: c.trading, pool: pool, books: books}
+	made, _, err := buildTrading(pool, cfg, books, entries, time.Now, slog.New(slog.DiscardHandler))
+	noErr(t, "the trading", err)
+	return &builtTrading{trading: made, pool: pool, books: books}
 }
 
 // loads puts the marker, the account for agents and three months of prices in the database.

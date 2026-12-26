@@ -1,0 +1,124 @@
+package main
+
+import (
+	"context"
+	"log/slog"
+	"sync"
+	"time"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
+	simbrokerpg "github.com/arkadiuss/openfief/internal/execution/simbroker/postgres"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
+)
+
+// gatewayEvery is how long each of the gateway's loops waits after a pass.
+const gatewayEvery = time.Second
+
+// sameFailureEvery is how often a failure that goes on is logged again.
+const sameFailureEvery = 5 * time.Minute
+
+// run has the gateway work until ctx ends, and returns once every call it made has. What it
+// left is stored, so the next core goes on with it.
+func (t *trading) run(ctx context.Context, log *slog.Logger) {
+	quiet := newQuietFailures(log, time.Now)
+	t.gateway.Serve(ctx, gatewayEvery, func(err error) { quiet.failed(ctx, "the order gateway failed and tries again", err) })
+}
+
+// startTrading runs the gateway in the background, or says what trading that is off leaves
+// open at a broker.
+func (c *core) startTrading(ctx context.Context, pool *pgxpool.Pool, log *slog.Logger) {
+	if c.trading == nil {
+		warnOfOpenOrders(ctx, executionpg.New(joined(pool)), log)
+		return
+	}
+	log.Info("trading at the simulated broker")
+	for _, conflict := range c.trading.gateway.Conflicts() {
+		log.Error("the order gateway's settings conflict, so no new order is taken or sent", slog.String("setting", conflict.String()))
+	}
+	c.tradingDone = make(chan struct{})
+	go func() {
+		defer close(c.tradingDone)
+		c.trading.run(ctx, log)
+	}()
+}
+
+// warnOfOpenOrders logs the orders that may be open at a broker while trading is off. It
+// never fails the start: the owner needs the core to see what is there. The attention item
+// orders-unwatched tells the owner of the same.
+func warnOfOpenOrders(ctx context.Context, orders executionapp.NeedsOwner, log *slog.Logger) {
+	open, err := orders.OpenOrdersByAccount(ctx)
+	if err != nil {
+		log.Warn("trading is off, and whether orders are still open couldn't be read", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded))
+		return
+	}
+	n := 0
+	for _, o := range open {
+		n += o.Orders
+	}
+	if n > 0 {
+		log.Warn("trading is off while orders may still be open at the broker: nothing cancels them or books what fills",
+			slog.Int("orders", n), slog.Int("accounts", len(open)))
+	}
+}
+
+// tradingChecks are the attention checks of agent trading, also while it is off: what is
+// stored of it still needs the owner. Without the agents' wakes nothing is said of those.
+func tradingChecks(pool *pgxpool.Pool, t *trading, params executionapp.GatewayParams, now func() time.Time) []attentionapp.Check {
+	fitting, _ := params.Fit()
+	db := joined(pool)
+	return attentionapp.TradingChecks(&fiefAttention{
+		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noWakes{}, trading: t.connections, stale: fitting.Stale, now: now,
+	})
+}
+
+// noWakes are the wakes of a core that wakes no agent.
+type noWakes struct{}
+
+var _ wakeTroubles = noWakes{}
+
+// Unstopped returns none.
+func (noWakes) Unstopped(context.Context) ([]orchestrationapp.Unstopped, error) { return nil, nil }
+
+// SetAside returns none.
+func (noWakes) SetAside(context.Context) ([]orchestrationapp.SetAside, error) { return nil, nil }
+
+// Failing returns none.
+func (noWakes) Failing(context.Context) ([]orchestrationapp.Failing, error) { return nil, nil }
+
+// Unwoken returns none.
+func (noWakes) Unwoken(context.Context) ([]orchestrationapp.Unwoken, error) { return nil, nil }
+
+// quietFailures logs failures of loops that try again each second: one that goes on is logged
+// when it starts and then every sameFailureEvery.
+type quietFailures struct {
+	log *slog.Logger
+	now func() time.Time
+
+	mu sync.Mutex
+	// last is when each kind of failure was last logged.
+	last map[string]time.Time
+}
+
+func newQuietFailures(log *slog.Logger, now func() time.Time) *quietFailures {
+	return &quietFailures{log: log, now: now, last: map[string]time.Time{}}
+}
+
+// failed logs that what failed by the failure's kinds only, never its text, which may name an
+// ISIN or an amount (GR-12).
+func (r *quietFailures) failed(ctx context.Context, what string, err error) {
+	why := kernel.LogSafe(err, simbrokerpg.ErrNotDemo, executionapp.ErrSettings, executionapp.ErrUnavailable, context.DeadlineExceeded)
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	at := r.now()
+	if before, there := r.last[why]; there && at.Sub(before) < sameFailureEvery {
+		return
+	}
+	r.last[why] = at
+	r.log.LogAttrs(ctx, slog.LevelWarn, what, slog.String("why", why))
+}

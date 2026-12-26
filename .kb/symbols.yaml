@@ -345422,20 +345422,6 @@ symbols:
         target: TEST-core-trading-join
       - type: implements
         target: REQ-core-trading-switch
-  - id: SYM-m1-cmd-core-trading-core-buildtrading
-    title: core.buildTrading
-    status: active
-    sourceFile: cmd/core/trading.go
-    origin:
-      kind: agent
-      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
-      recorded_at: 2026-12-26T01:07:28.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-trading-join
-      - type: implements
-        target: REQ-core-trading-switch
   - id: SYM-m1-cmd-core-trading-tradingpools
     title: tradingPools
     status: active
@@ -346031,3 +346017,245 @@ symbols:
         target: TEST-attention-app-trading
       - type: implements
         target: REQ-attention-orders-unwatched
+  - id: SYM-m1-cmd-core-tradingloop-warnofopenorders
+    title: warnOfOpenOrders
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-attention-orders-unwatched
+  - id: SYM-m1-cmd-core-tradingloop-trading-run
+    title: trading.run
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-core-starttrading
+    title: core.startTrading
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-tradingchecks
+    title: tradingChecks
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-nowakes
+    title: noWakes
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-nowakes-unstopped
+    title: noWakes.Unstopped
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-nowakes-setaside
+    title: noWakes.SetAside
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-nowakes-failing
+    title: noWakes.Failing
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-nowakes-unwoken
+    title: noWakes.Unwoken
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-quietfailures
+    title: quietFailures
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-newquietfailures
+    title: newQuietFailures
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-quietfailures-failed
+    title: quietFailures.failed
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-trading-buildtrading
+    title: buildTrading
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-tradingparams
+    title: tradingParams
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-tradingloop-test-testserverunsthegateway
+    title: TestServeRunsTheGateway
+    status: active
+    sourceFile: cmd/core/tradingloop_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-test-testthegatewaystopswiththecore
+    title: TestTheGatewayStopsWithTheCore
+    status: active
+    sourceFile: cmd/core/tradingloop_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-test-testowneristoldofordersnobodywatches
+    title: TestOwnerIsToldOfOrdersNobodyWatches
+    status: active
+    sourceFile: cmd/core/tradingloop_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-loops
+  - id: SYM-m1-cmd-core-tradingloop-test-testafailurethatgoesonisloggedonce
+    title: TestAFailureThatGoesOnIsLoggedOnce
+    status: active
+    sourceFile: cmd/core/tradingloop_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-36, D-211, D-245 and D-248 in section 4 of docs/DESIGN.md, with the coordinator session's brief on running the order gateway, 2026-12-26
+      recorded_at: 2026-12-26T02:49:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-loops

@@ -10,6 +10,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/demo"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
@@ -80,22 +81,29 @@ func (c *tradingConfig) open(ctx context.Context, dsn string) error {
 	return nil
 }
 
-// buildTrading makes the parts of the agents' trading, none while it is off.
-func (c *core) buildTrading(pool *pgxpool.Pool, cfg *serveConfig, now func() time.Time, log *slog.Logger) error {
+// buildTrading returns the parts of the agents' trading, nil while it is off, and the
+// attention checks of agent trading.
+func buildTrading(pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger, entries identityapp.EntryQueue, now func() time.Time, log *slog.Logger) (*trading, []attentionapp.Check, error) {
+	params := tradingParams()
 	if cfg.Trading.Mode != tradingSimulated {
-		return nil
+		return nil, tradingChecks(pool, &trading{}, params, now), nil
 	}
-	var err error
-	c.trading, err = newTrading(&tradingDeps{
-		pool: pool, pools: cfg.Trading.Pools, books: c.deps.ledger, entries: c.deps.outbox,
-		params: gatewayParamsFromEnv(os.Getenv, simulatedLag), loc: cfg.EndOfDay.Location, now: now, log: log,
+	t, err := newTrading(&tradingDeps{
+		pool: pool, pools: cfg.Trading.Pools, books: books, entries: entries, params: params, loc: cfg.EndOfDay.Location, now: now, log: log,
 	})
-	return err
+	if err != nil {
+		return nil, nil, err
+	}
+	return t, tradingChecks(pool, t, params, now), nil
 }
 
 // simulatedLag is how long the simulated broker's orders, holdings and cash take to show what
-// it reported: none, since each answer is of one transaction, so it states the least there is.
-const simulatedLag = time.Second
+// it reported: none, since each of its answers is of one transaction.
+const simulatedLag = 0
+
+// tradingParams are the gateway's settings, which the attention checks need while trading is
+// off too.
+func tradingParams() executionapp.GatewayParams { return gatewayParamsFromEnv(os.Getenv, simulatedLag) }
 
 // tradingPools are the connections of the agents' trading that nothing else uses.
 type tradingPools struct {
@@ -142,8 +150,7 @@ type tradingDeps struct {
 
 // trading are the parts of the agents' trading, made together over one set of stores. The
 // architecture tests keep everything else from making a budget ledger or a gateway, so none
-// trades without the audit log, the fiefs' rules or the accounts' comparison. Nothing calls
-// them yet (docs/concepts/fiefs.md, "Not built yet").
+// trades without the audit log, the fiefs' rules or the accounts' comparison.
 type trading struct {
 	connections tradingConnections
 	fiefs       *fiefsapp.Fiefs

@@ -111,6 +111,8 @@ type core struct {
 	// connectors is closed when the connector scheduler has stopped; nil
 	// when it doesn't run.
 	connectors chan struct{}
+	// tradingDone is closed when the trading's loops have stopped; nil when none runs.
+	tradingDone chan struct{}
 	// plugins reads the installed plugins for the read API (D-46, D-58);
 	// nil outside a cluster.
 	plugins *viewskube.Plugins
@@ -219,10 +221,11 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	if err != nil {
 		return nil, err
 	}
+	agentTrading, tradingItems, tradingErr := buildTrading(pool, cfg, l, changes, now, log)
 	agents, attn, err := newAgentsAndAttention(pool, changes, auth, cfg.Auth.Origins, l, vstore, checks, now, log,
-		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location, demo: cfg.Auth.DemoSessions}, ungrantedViewPluginsIn(installed, acc.grants))
-	if err != nil {
-		return nil, err
+		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location, demo: cfg.Auth.DemoSessions}, append(tradingItems, ungrantedViewPluginsIn(installed, acc.grants))...)
+	if failed := errors.Join(tradingErr, err); failed != nil {
+		return nil, failed
 	}
 	rv, err := newRevaluation(pool, vstore, cfg, valuationAttention{items: attn.items}, now, log)
 	if err != nil {
@@ -250,14 +253,13 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	}
 	plugin, owners := withPortfolioServices(withApprovalService(withAuthService(apis.plugin, auth, callers, log), auth, askCallers, log), models, newMaintainer(pool, rv, agents, attn, views, auth, cfg.Auth.Origins, l, authz, now), callers, log), ingestOwners(auth, cfg.Auth.Origins, authz)
 	plugin = withIngestServices(plugin, deps, owners, callers, log)
-	plugin = withOnboardingServices(plugin, newSleeves(acc.sleeves, auth, cfg.Auth.Origins),
-		newAccounts(deps, owners, accountTerms{recorder, vstore}), auth, callers, log)
+	plugin = withOnboardingServices(plugin, newSleeves(acc.sleeves, auth, cfg.Auth.Origins), newAccounts(deps, owners, accountTerms{recorder, vstore}), auth, callers, log)
 	plugin = withSettingsService(withAskModelService(withModelSettingsService(plugin, agents.settings, callers, log), apis.asker, askCallers, log),
 		newSettings(recorder, vstore, valuationOwners(auth, cfg.Auth.Origins), cfg),
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
 		newTheses(pool, changes, auth, cfg.Auth.Origins, now), callers, log), callers, log)
-	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(pool, l, acc.sleeves, log), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc}, nil
+	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(pool, l, acc.sleeves, log), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc, trading: agentTrading}, nil
 }
 
 // newViews returns the views over the ledger l and vstore with opts, and the

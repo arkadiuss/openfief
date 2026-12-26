@@ -1336,17 +1336,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46cc85da8bc2
-  - type: implements
-    from: SYM-m1-cmd-core-trading-core-buildtrading
-    to: REQ-core-trading-switch
-    created_at: 2026-12-26T01:08:40.183Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-34a55cb53ccf
-  - type: covered_by
-    from: SYM-m1-cmd-core-trading-core-buildtrading
-    to: TEST-core-trading-join
-    created_at: 2026-12-26T01:08:40.259Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ddf413e88f85
