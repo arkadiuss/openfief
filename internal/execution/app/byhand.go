@@ -42,6 +42,9 @@ type SettledByHand struct {
 type OwnersWords interface {
 	OutsideBooking
 
+	// HeldByHand says whether a transaction is held for the intent that the owner hasn't
+	// answered for (HandOrders).
+	HeldByHand(ctx context.Context, id execution.IntentID) (bool, error)
 	// KeepSettled stores that the owner settled an order.
 	KeepSettled(ctx context.Context, s *SettledByHand) error
 	// KeptReports returns every report kept of the account's fill, but for one the account

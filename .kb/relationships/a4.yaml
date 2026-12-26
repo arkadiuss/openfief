@@ -1539,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-064d90cc295f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handholds-test-handfixture-state
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:23:30.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af82fc946ca6

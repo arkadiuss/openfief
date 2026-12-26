@@ -1763,3 +1763,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6151b9bce0df
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-doubtful
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:26:38.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99b988f59b0f
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-doubtful
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:26:38.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1ebd1ba0e75
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-doubtful
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:26:38.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-601c9350bc3b
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-doubtful
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:26:38.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62a2b9b806cc
+  - type: executable_for
+    from: SYM-gateway-kernel-minorunit-test-testminorunit
+    to: TEST-kernel-minor-unit
+    created_at: 2026-12-25T21:28:24.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7850d1c1eee

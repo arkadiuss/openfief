@@ -1399,3 +1399,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97647c3509b3
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-scanhandfill
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:22:03.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0ebc16066d2
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-scanhandfill
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:22:03.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d642fd501ccb
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-scanhandfill
+    to: REQ-execution-hand-stored
+    created_at: 2026-12-25T21:22:04.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62171e0912e8
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handholds-test-testinstrumentofafillbyhand
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:24:40.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-965eb524d297

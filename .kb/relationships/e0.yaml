@@ -1693,3 +1693,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93c65acce844
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-correct
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:19:57.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cad21910979
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-correct
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:19:58.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e11dd1438f5
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-correct
+    to: REQ-execution-hand-day
+    created_at: 2026-12-25T21:19:58.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70328867eaa2

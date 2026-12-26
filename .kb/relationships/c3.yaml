@@ -1504,3 +1504,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-405838078cce
+  - type: verified_by
+    from: SCEN-execution-hand-rounding
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:13:11.925Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ccebb3481b8
+  - type: verified_by
+    from: SCEN-execution-hand-rounding
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:13:12.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea23575c977e
+  - type: covered_by
+    from: SYM-gateway-execution-intent-intent-placedafterall
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:21:27.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75793e21ab38
+  - type: covered_by
+    from: SYM-gateway-execution-intent-intent-placedafterall
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:21:27.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b13526aafb2c
+  - type: implements
+    from: SYM-gateway-execution-intent-intent-placedafterall
+    to: REQ-execution-hand-question
+    created_at: 2026-12-25T21:21:27.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccbe443dea37

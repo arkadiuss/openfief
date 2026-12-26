@@ -1616,3 +1616,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c85be0771bbd
+  - type: specified_by
+    from: REQ-execution-hand-question
+    to: SCEN-execution-hand-question
+    created_at: 2026-12-25T21:12:58.812Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06857de07ff6

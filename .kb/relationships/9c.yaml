@@ -1490,3 +1490,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e8b98a8b630
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-heldtrade
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:25:38.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbad73e6acbc
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-heldtrade
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:25:38.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05b441ec5394
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-heldtrade
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:25:38.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56608bf01245
+  - type: implements
+    from: SYM-gateway-execution-handbook-heldtrade
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:25:38.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a17df50c1f22

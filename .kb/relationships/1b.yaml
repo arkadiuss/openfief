@@ -1343,3 +1343,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d515c68eb57
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handholds-test-testtransactionoftwofiefs
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:23:47.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5420b8fcb022

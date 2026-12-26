@@ -38,10 +38,24 @@ func (s *Store) KeepPlaced(ctx context.Context, p *app.PlacedByHand) error {
 	return nil
 }
 
+// KeepDay adds another day of the order.
+func (s *Store) KeepDay(ctx context.Context, p *app.PlacedByHand, at time.Time) error {
+	_, err := s.db.Exec(ctx, `
+		INSERT INTO execution.placed_day (intent_id, seq, placed_on, session_id, said_at)
+		SELECT $1, count(*) + 1, $2::date, $3, $4 FROM execution.placed_day WHERE intent_id = $1`,
+		string(p.Intent), p.On.String(), string(p.Session), at)
+	if err != nil {
+		return fmt.Errorf("writing the day the order was placed on: %w", err)
+	}
+	return nil
+}
+
 // PlacedOn reads the account's marked orders.
 func (s *Store) PlacedOn(ctx context.Context, account ledger.AccountID) ([]app.PlacedByHand, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT intent_id, fief_id, placed_on::text, session_id, marked_at FROM execution.placed_by_hand WHERE account_id = $1 ORDER BY marked_at, intent_id`,
+		SELECT p.intent_id, p.fief_id, p.session_id, p.marked_at, i.submitted_at,
+			COALESCE((SELECT d.placed_on FROM execution.placed_day d WHERE d.intent_id = p.intent_id ORDER BY d.seq DESC LIMIT 1), p.placed_on)::text
+		FROM execution.placed_by_hand p JOIN execution.intent i USING (intent_id) WHERE p.account_id = $1 ORDER BY p.marked_at, p.intent_id`,
 		string(account))
 	if err != nil {
 		return nil, fmt.Errorf("listing the orders placed by hand: %w", err)
@@ -52,8 +66,8 @@ func (s *Store) PlacedOn(ctx context.Context, account ledger.AccountID) ([]app.P
 		d   = &decoder{}
 		on  string
 	)
-	_, err = pgx.ForEachRow(rows, []any{&p.Intent, &p.Fief, &on, &p.Session, &p.Marked}, func() error {
-		p.On, p.Marked = decode(d, on, kernel.ParseDate), p.Marked.UTC()
+	_, err = pgx.ForEachRow(rows, []any{&p.Intent, &p.Fief, &p.Session, &p.Marked, &p.Sent, &on}, func() error {
+		p.On, p.Marked, p.Sent = decode(d, on, kernel.ParseDate), p.Marked.UTC(), p.Sent.UTC()
 		out = append(out, p)
 		return d.err
 	})
@@ -65,8 +79,17 @@ func (s *Store) PlacedOn(ctx context.Context, account ledger.AccountID) ([]app.P
 
 // KeepHandFill adds the match.
 func (s *Store) KeepHandFill(ctx context.Context, account ledger.AccountID, f *app.HandFill, at time.Time) error {
-	_, err := s.db.Exec(ctx, "INSERT INTO execution.hand_fill (account_id, trade_id, intent_id, says, matched_at) VALUES ($1, $2, $3, $4, $5)",
-		string(account), string(f.Trade), string(f.Intent), f.Says, at)
+	t := &f.Import
+	n, err := nums(t.Quantity.Decimal(), t.Total.Amount(), t.Fee.Amount())
+	if err != nil {
+		return err
+	}
+	_, err = s.db.Exec(ctx, `
+		INSERT INTO execution.hand_fill (
+			account_id, trade_id, intent_id, side, isin, symbol, units, total, currency, fee, fee_currency, dated, matched_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7::numeric, $8::numeric, $9, $10::numeric, $11, $12::date, $13)`,
+		string(account), string(f.Trade), string(f.Intent), string(t.Side), t.Instrument.ISIN.String(), t.Instrument.Symbol,
+		n[0], n[1], t.Total.Currency().String(), n[2], t.Fee.Currency().String(), t.Date.String(), at)
 	if err != nil {
 		return fmt.Errorf("writing the match: %w", err)
 	}
@@ -75,22 +98,37 @@ func (s *Store) KeepHandFill(ctx context.Context, account ledger.AccountID, f *a
 
 // HandFills reads the account's matches.
 func (s *Store) HandFills(ctx context.Context, account ledger.AccountID) ([]app.HandFill, error) {
-	rows, err := s.db.Query(ctx, "SELECT intent_id, trade_id, says FROM execution.hand_fill WHERE account_id = $1 ORDER BY matched_at, trade_id", string(account))
+	rows, err := s.db.Query(ctx, `
+		SELECT intent_id, trade_id, side, isin, symbol, units::text, total::text, currency, fee::text, fee_currency, dated::text
+		FROM execution.hand_fill WHERE account_id = $1 ORDER BY matched_at, trade_id`, string(account))
 	if err != nil {
 		return nil, fmt.Errorf("listing the matches: %w", err)
 	}
-	var (
-		out []app.HandFill
-		f   app.HandFill
-	)
-	_, err = pgx.ForEachRow(rows, []any{&f.Intent, &f.Trade, &f.Says}, func() error {
-		out = append(out, f)
-		return nil
-	})
+	out, err := pgx.CollectRows(rows, scanHandFill)
 	if err != nil {
 		return nil, fmt.Errorf("reading the matches: %w", err)
 	}
 	return out, nil
+}
+
+// scanHandFill reads one match.
+func scanHandFill(row pgx.CollectableRow) (app.HandFill, error) {
+	var (
+		f                                                       app.HandFill
+		isin, symbol, units, total, currency, fee, feeIn, dated string
+	)
+	if err := row.Scan(&f.Intent, &f.Trade, &f.Import.Side, &isin, &symbol, &units, &total, &currency, &fee, &feeIn, &dated); err != nil {
+		return app.HandFill{}, fmt.Errorf("scanning a match: %w", err)
+	}
+	d := &decoder{}
+	f.Import.ID, f.Import.Instrument = f.Trade, d.instrument(isin, symbol)
+	f.Import.Quantity, f.Import.Date = decode(d, units, kernel.ParseQuantity), decode(d, dated, kernel.ParseDate)
+	f.Import.Total = kernel.NewMoney(decode(d, total, kernel.ParseDecimal), decode(d, currency, kernel.ParseCurrency))
+	f.Import.Fee = kernel.NewMoney(decode(d, fee, kernel.ParseDecimal), decode(d, feeIn, kernel.ParseCurrency))
+	if d.err != nil {
+		return app.HandFill{}, fmt.Errorf("%w: %w", app.ErrCorrupt, d.err)
+	}
+	return f, nil
 }
 
 // KeepHandAnswer adds the owner's answer.
@@ -104,22 +142,74 @@ func (s *Store) KeepHandAnswer(ctx context.Context, a *app.HandAnswer) error {
 	return nil
 }
 
-// Denied reads the pairs the owner said don't belong together.
-func (s *Store) Denied(ctx context.Context, account ledger.AccountID) ([]execution.HandMatch, error) {
-	rows, err := s.db.Query(ctx, "SELECT intent_id, trade_id FROM execution.hand_answer WHERE account_id = $1 AND NOT is_the_order", string(account))
+// HandAnswers reads the owner's answers.
+func (s *Store) HandAnswers(ctx context.Context, account ledger.AccountID) ([]app.HandAnswer, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT intent_id, trade_id, is_the_order, session_id, answered_at FROM execution.hand_answer WHERE account_id = $1 ORDER BY answered_at, trade_id, intent_id`,
+		string(account))
 	if err != nil {
 		return nil, fmt.Errorf("listing the answers: %w", err)
 	}
-	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[execution.HandMatch])
+	var (
+		out []app.HandAnswer
+		a   = app.HandAnswer{Account: account}
+	)
+	_, err = pgx.ForEachRow(rows, []any{&a.Intent, &a.Trade, &a.Is, &a.Session, &a.At}, func() error {
+		a.At = a.At.UTC()
+		out = append(out, a)
+		return nil
+	})
 	if err != nil {
 		return nil, fmt.Errorf("reading the answers: %w", err)
 	}
 	return out, nil
 }
 
-// TellOnce adds what the owner is told, unless it is there.
-func (s *Store) TellOnce(ctx context.Context, account ledger.AccountID, kind string, m *execution.HandMatch, says string, at time.Time) (bool, error) {
-	return s.changed(ctx, "noting what the owner is told", `
-		INSERT INTO execution.hand_told (account_id, kind, intent_id, trade_id, says, told_at) VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING`,
-		string(account), kind, string(m.Intent), string(m.Trade), says, at)
+// KeepNote adds what was noted.
+func (s *Store) KeepNote(ctx context.Context, account ledger.AccountID, n *app.HandNote, at time.Time) error {
+	_, err := s.db.Exec(ctx, "INSERT INTO execution.hand_told (account_id, kind, intent_id, trade_id, says, told_at) VALUES ($1, $2, $3, $4, $5, $6)",
+		string(account), n.Kind, string(n.Intent), string(n.Trade), n.Says, at)
+	if err != nil {
+		return fmt.Errorf("writing what was noted: %w", err)
+	}
+	return nil
+}
+
+// HandNotes reads the last note of each kind and pair.
+func (s *Store) HandNotes(ctx context.Context, account ledger.AccountID) ([]app.HandNote, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT DISTINCT ON (kind, intent_id, trade_id) kind, intent_id, trade_id, says
+		FROM execution.hand_told WHERE account_id = $1 ORDER BY kind, intent_id, trade_id, seq DESC`, string(account))
+	if err != nil {
+		return nil, fmt.Errorf("listing what was noted: %w", err)
+	}
+	var (
+		out []app.HandNote
+		n   app.HandNote
+	)
+	_, err = pgx.ForEachRow(rows, []any{&n.Kind, &n.Intent, &n.Trade, &n.Says}, func() error {
+		out = append(out, n)
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("reading what was noted: %w", err)
+	}
+	return out, nil
+}
+
+// HeldByHand reads the last note of each transaction held for the intent.
+func (s *Store) HeldByHand(ctx context.Context, id execution.IntentID) (bool, error) {
+	var held bool
+	err := s.db.QueryRow(ctx, `
+		SELECT EXISTS (
+			SELECT FROM (
+				SELECT DISTINCT ON (trade_id) account_id, trade_id, says FROM execution.hand_told
+				WHERE intent_id = $1 AND kind = 'by_hand.held' ORDER BY trade_id, seq DESC) t
+			WHERE t.says <> '' AND NOT EXISTS (
+				SELECT FROM execution.hand_answer a WHERE a.account_id = t.account_id AND a.trade_id = t.trade_id AND a.intent_id = $1))`,
+		string(id)).Scan(&held)
+	if err != nil {
+		return false, fmt.Errorf("looking for a transaction held for the intent: %w", err)
+	}
+	return held, nil
 }

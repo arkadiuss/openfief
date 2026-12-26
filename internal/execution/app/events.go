@@ -38,7 +38,7 @@ func EventKinds() []string {
 	add("broker_event", "unreadable", "refused")
 	add("kept_fill", "not_the_fiefs", "booked_outside")
 	add("direct_trade", "booked")
-	out = append(out, eventHeld, eventMissing, eventImportChanged, eventNotTheOrder)
+	out = append(out, eventHeld, eventMissing, eventImportChanged, eventNotTheOrder, eventTheOrder, eventLate, eventDayCorrected)
 	add("kill", "recorded", "stands", "cleared")
 	add("fief", "hand_over")
 	return out

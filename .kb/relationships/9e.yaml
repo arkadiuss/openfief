@@ -1532,3 +1532,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f59019fba20
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-heldbyhand
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:22:47.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f7bc42cc882
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-heldbyhand
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:22:47.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbd83a083e22
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-heldbyhand
+    to: REQ-execution-hand-question
+    created_at: 2026-12-25T21:22:47.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82bdd3dea4e3

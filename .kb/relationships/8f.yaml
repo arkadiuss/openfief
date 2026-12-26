@@ -1364,3 +1364,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47ba66a5684f
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-returned
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:26:19.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4a51ce1759b
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-returned
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:26:19.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2cc6ee62dab
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-returned
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:26:19.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b77df8e73637
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-returned
+    to: REQ-execution-hand-returned
+    created_at: 2026-12-25T21:26:19.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31ba228201e6
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-missing
+    to: REQ-execution-hand-part
+    created_at: 2026-12-25T21:28:51.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c8d02e93630

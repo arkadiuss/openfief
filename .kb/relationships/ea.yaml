@@ -1287,3 +1287,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71905330999a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-handnotes
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:22:38.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68d7cb6e3128
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-handnotes
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:22:38.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-186fb6336313
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-handnotes
+    to: REQ-execution-hand-import-changed
+    created_at: 2026-12-25T21:22:38.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-835a499b9dc7
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-handnotes
+    to: REQ-execution-hand-missing
+    created_at: 2026-12-25T21:22:38.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42832702ec03

@@ -1378,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d40d2868619
+  - type: specified_by
+    from: REQ-execution-hand-stored
+    to: SCEN-execution-hand-stored
+    created_at: 2026-12-25T21:12:50.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4739c8a2fafb

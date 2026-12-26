@@ -1225,23 +1225,23 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-50fc5981769b
   - type: covered_by
-    from: SYM-gateway-execution-handmatch-handorder-fits
-    to: TEST-execution-hand-match
-    created_at: 2026-12-25T16:04:15.756Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-49ccff93fbd1
-  - type: covered_by
-    from: SYM-gateway-execution-handmatch-handorder-fits
+    from: SYM-gateway-execution-app-handbook-handbook-answered
     to: TEST-core-hand-orders
-    created_at: 2026-12-25T16:04:15.817Z
+    created_at: 2026-12-25T21:18:16.366Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-c252a5784287
+    id: rel-1de06f50acf9
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-answered
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:18:16.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b3218dc20e8
   - type: implements
-    from: SYM-gateway-execution-handmatch-handorder-fits
-    to: REQ-execution-hand-match
-    created_at: 2026-12-25T16:04:15.859Z
+    from: SYM-gateway-execution-app-handbook-handbook-answered
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T21:18:16.497Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-2effaf9ab69e
+    id: rel-26d10ddf277f

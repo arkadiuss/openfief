@@ -1336,3 +1336,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a258812f3484
+  - type: executable_for
+    from: SYM-gateway-execution-handmatch-test-testtotalatthelimit
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:21:17.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9174692d03b6

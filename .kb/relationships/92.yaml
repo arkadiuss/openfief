@@ -1560,3 +1560,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-31da453d3c70
+  - type: covered_by
+    from: SYM-gateway-kernel-minorunit-money-minorup
+    to: TEST-kernel-minor-unit
+    created_at: 2026-12-25T21:28:16.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72e4ee258603
+  - type: covered_by
+    from: SYM-gateway-kernel-minorunit-money-minorup
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:28:16.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d07017e115b4
+  - type: implements
+    from: SYM-gateway-kernel-minorunit-money-minorup
+    to: REQ-execution-hand-rounding
+    created_at: 2026-12-25T21:28:16.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4f812383380
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-booked
+    to: REQ-execution-hand-stored
+    created_at: 2026-12-25T21:28:33.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b57aab0347a

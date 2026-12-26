@@ -28,7 +28,7 @@ func (s *Store) KeepSettled(ctx context.Context, by *app.SettledByHand) error {
 func (s *Store) KeptReports(ctx context.Context, account ledger.AccountID, fill fiefs.FillID) ([]app.UnbookedFill, error) {
 	rows, err := s.db.Query(ctx, `
 		SELECT why, intent_id, COALESCE(fief_id, ''), broker_order_id, units::text, price::text, currency, fee::text, COALESCE(fee_currency, ''), filled_at,
-			COALESCE(said_side, ''), COALESCE(said_isin, ''), COALESCE(said_symbol, '')
+			COALESCE(said_side, ''), COALESCE(said_isin, ''), COALESCE(said_symbol, ''), total::text
 		FROM execution.unbooked_fill WHERE account_id = $1 AND execution_id = $2 AND why <> 'outside_fief' ORDER BY intent_id, why`,
 		string(account), string(fill))
 	if err != nil {
@@ -39,13 +39,17 @@ func (s *Store) KeptReports(ctx context.Context, account ledger.AccountID, fill 
 		d                                                = &decoder{}
 		u                                                app.UnbookedFill
 		units, price, currency, fee, feeIn, isin, symbol string
+		total                                            *string
 		at                                               *time.Time
 	)
 	_, err = pgx.ForEachRow(rows, []any{
-		&u.Why, &u.Intent.ID, &u.Intent.Fief, &u.Order.BrokerID, &units, &price, &currency, &fee, &feeIn, &at, &u.Order.Side, &isin, &symbol,
+		&u.Why, &u.Intent.ID, &u.Intent.Fief, &u.Order.BrokerID, &units, &price, &currency, &fee, &feeIn, &at, &u.Order.Side, &isin, &symbol, &total,
 	}, func() error {
 		u.Order.Account, u.Order.Instrument = account, d.instrument(isin, symbol)
 		u.Fill = execution.Fill{ID: fill, Quantity: decode(d, units, kernel.ParseQuantity), Price: d.moneyIn(price, currency), Fee: d.moneyIn(fee, feeIn), At: timeOf(at)}
+		if total != nil {
+			u.Fill.Total = d.moneyIn(*total, currency)
+		}
 		out = append(out, u)
 		return d.err
 	})

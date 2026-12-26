@@ -1630,3 +1630,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-34858e110e49
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-store-totalof
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:22:56.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8176db4911c
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-store-totalof
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:22:56.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8496ee91582b
+  - type: implements
+    from: SYM-gateway-execution-postgres-store-totalof
+    to: REQ-execution-hand-stored
+    created_at: 2026-12-25T21:22:56.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-730a4a6527b8

@@ -113,6 +113,9 @@ func auditedOf(e *fiefsapp.Event) (audited, error) {
 		"kept_fill.booked_outside": {action: identity.ActionDirectTradeBooked, cause: causeNotTheFiefs},
 		"direct_trade.booked":      {action: identity.ActionDirectTradeBooked},
 		"by_hand.not_the_order":    {action: identity.ActionFillKept, cause: causeNotTheFiefs},
+		"by_hand.the_order":        {action: identity.ActionIntentChanged, change: "routed"},
+		"by_hand.day_corrected":    {action: identity.ActionIntentChanged, change: "routed"},
+		"by_hand.the_order_late":   {action: identity.ActionIntentChanged, change: "released"},
 		"kill.recorded":            {action: identity.ActionKillRecorded},
 		"kill.cleared":             {action: identity.ActionKillCleared},
 	}[e.Kind]
@@ -209,7 +212,10 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 	if tradingNamesAccount(did.action) || e.Order != "" {
 		named(identity.RefAccount, string(e.Account))
 	}
-	named(identity.RefFill, string(e.Fill))
+	if did.action != identity.ActionIntentChanged {
+		// The owner's yes to a transaction changes the intent; the entry of its fill names it.
+		named(identity.RefFill, string(e.Fill))
+	}
 	named(identity.RefPolicyVersion, e.Policy)
 	for _, r := range e.Rules {
 		add(identity.RefRule, r)

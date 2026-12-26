@@ -1343,3 +1343,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ec49e5bc1aa
+  - type: covered_by
+    from: SYM-gateway-kernel-minorunit-currency-minorplaces
+    to: TEST-kernel-minor-unit
+    created_at: 2026-12-25T21:28:00.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56985c6e25ba
+  - type: covered_by
+    from: SYM-gateway-kernel-minorunit-currency-minorplaces
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:28:00.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-650271f1b011
+  - type: implements
+    from: SYM-gateway-kernel-minorunit-currency-minorplaces
+    to: REQ-execution-hand-rounding
+    created_at: 2026-12-25T21:28:00.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c767b8c7fc7c

@@ -426,12 +426,24 @@ func (i *Intent) Accept(o *Order) (Order, error) {
 // whatever its fief's mode became since: the order under the ID its import
 // gives it, for the intent's quantity and limit price, whose fills, handed
 // in, are booked against the intent's reservation as a routed order's are.
-// Which imported transaction is the order is MatchByHand's to say (D-291).
+// Which imported transaction is the order is HandBook.Match's to say (D-291).
 func (i *Intent) HandIn(o *Order) (Order, error) {
 	if o.BrokerID == "" || !o.Quantity.Equal(i.Quantity) || !o.Limit.Equal(i.Limit) {
 		return Order{}, fmt.Errorf("%w: the imported order is not the intent's", ErrInvalidOrder)
 	}
 	return i.start(EventHandIn, o)
+}
+
+// PlacedAfterAll returns an intent that ended while it waited for the owner, once they said that
+// they had placed its order by hand all the same (D-291). It stays released: its reservation is
+// gone, so its fill is booked with the breaches that calls for (Fill).
+func (i *Intent) PlacedAfterAll() (Intent, error) {
+	if i.State != StateReleased || i.Route != "" {
+		return Intent{}, &TransitionError{Route: i.Route, From: i.State, Event: EventPlaceByHand}
+	}
+	next := *i
+	next.Route = RouteByHand
+	return next, nil
 }
 
 // CancelBeforeAccept returns the cancelled order of a routed intent whose kill,

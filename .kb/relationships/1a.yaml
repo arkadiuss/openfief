@@ -1385,3 +1385,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bbb9b5bc4af8
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-placedafterall
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:19:06.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a6800b69bba
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-placedafterall
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:19:06.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b3000aeaf89
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-budgetledger-placedafterall
+    to: REQ-execution-hand-question
+    created_at: 2026-12-25T21:19:06.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cf6eecf91d6

@@ -215,17 +215,31 @@ func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID, ownerSes
 }
 
 // Expire ends an intent that expired before it was routed and releases its
-// reservation. A routed one's expiry cancels its order (Cancel).
+// reservation. A routed one's expiry cancels its order (Cancel). While a transaction is held
+// for the intent it fails with ErrHeldForOwner: only the owner ends that one.
 func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error { return s.release(p, (*execution.Intent).Expire) })
+	return l.endUnheld(ctx, id, "", (*execution.Intent).Expire)
 }
 
 // Withdraw ends an intent its agent withdrew before it was routed and releases its
-// reservation. A routed one's withdrawal cancels its order (Gateway.Cancel).
+// reservation. A routed one's withdrawal cancels its order (Gateway.Cancel). While a
+// transaction is held for the intent it fails with ErrHeldForOwner, as Expire does.
 func (l *BudgetLedger) Withdraw(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
-		s.by = fiefsapp.PartyAgent
-		return s.release(p, (*execution.Intent).Withdraw)
+	return l.endUnheld(ctx, id, fiefsapp.PartyAgent, (*execution.Intent).Withdraw)
+}
+
+// endUnheld ends an intent as end says, unless a transaction is held for it.
+func (l *BudgetLedger) endUnheld(ctx context.Context, id execution.IntentID, by fiefsapp.Party, end func(*execution.Intent) (execution.Intent, error)) (Outcome, error) {
+	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
+		held, err := l.store.HeldByHand(ctx, id)
+		if err != nil {
+			return fmt.Errorf("asking whether a transaction is held: %w", err)
+		}
+		if held {
+			return ErrHeldForOwner
+		}
+		s.by = by
+		return s.release(p, end)
 	})
 }
 

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-4-own-requests-refused-past-the-lease",
+  "sourceFile": "internal/fiefs/lease.go",
+  "symbol": "Budget.Reserve",
+  "verdict": "keeps",
+  "note": "Keeps: the rounded amount goes through the same check of what is available, so it can only refuse a request earlier; Release still gives back all of it. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:42a44c448710a0b338353aa8b97bf2ee05c5bf80750946c00698232219e39605",
+  "codeHash": "sha256:2ecaa8c6be53e9a7928ac8c869fded4beee422823a61a7fbfe73b9cf7ac3221a",
+  "startLine": 315,
+  "endLine": 333,
+  "recordedAt": "2026-12-25T23:55:17.020Z"
+}

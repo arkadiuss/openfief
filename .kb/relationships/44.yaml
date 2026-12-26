@@ -1907,5 +1907,41 @@ relationships:
         created_by: kibi/upsert,
         source: mcp://kibi/upsert,
         id: rel-04e67a74ce73
+      },
+    {
+        type: covered_by,
+        from: SYM-gateway-execution-app-handorders-handorders-answered,
+        to: TEST-core-hand-holds,
+        created_at: 2026-12-25T21:29:06.414Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-09aa6ed76716
+      },
+    {
+        type: implements,
+        from: SYM-gateway-execution-app-handorders-handorders-answered,
+        to: REQ-execution-hand-question,
+        created_at: 2026-12-25T21:29:06.485Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-a7f01c040f93
+      },
+    {
+        type: implements,
+        from: SYM-gateway-execution-app-handorders-handorders-answered,
+        to: REQ-execution-hand-returned,
+        created_at: 2026-12-25T21:29:06.528Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-c8ffb5ec6dd9
+      },
+    {
+        type: implements,
+        from: SYM-gateway-execution-app-handorders-handorders-answered,
+        to: REQ-execution-hand-doubtful,
+        created_at: 2026-12-25T21:29:06.560Z,
+        created_by: kibi/upsert,
+        source: mcp://kibi/upsert,
+        id: rel-d1a65a69777b
       }
   ]

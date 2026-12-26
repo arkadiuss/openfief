@@ -1413,3 +1413,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8fab521f84a
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-fits
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:27:28.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8504d71ef68e
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-fits
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:27:28.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9caea3a417e
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-fits
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:27:28.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20dbb4f9897c
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-fits
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:27:28.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-129eca86646a

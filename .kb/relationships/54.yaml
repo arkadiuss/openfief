@@ -1651,3 +1651,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-155a7e6705a8
+  - type: covered_by
+    from: SYM-gateway-ledger-transaction-transactionkey-enteredbyowner
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:23:05.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da4c5cd4e551
+  - type: covered_by
+    from: SYM-gateway-ledger-transaction-transactionkey-enteredbyowner
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:23:05.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7282780d802
+  - type: implements
+    from: SYM-gateway-ledger-transaction-transactionkey-enteredbyowner
+    to: REQ-execution-hand-missing
+    created_at: 2026-12-25T21:23:05.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46004855948c

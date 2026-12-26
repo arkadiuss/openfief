@@ -85,6 +85,21 @@ func (f *handFixture) imported(t *testing.T, txs ...ledger.Transaction) {
 	noErr(t, "importing", err)
 }
 
+// lost has the import lose the transaction 7 of 3 March.
+func (f *handFixture) lost(t *testing.T) {
+	t.Helper()
+	gone, err := ledger.NewDeletion(imported(t, "7", 3))
+	noErr(t, "the deletion", err)
+	f.imported(t, gone)
+}
+
+// enteredCash enters what cash the owner saw on a day of March, as they would in the app.
+func (f *handFixture) enteredCash(t *testing.T, day int) error {
+	t.Helper()
+	_, err := f.imports.RecordCashCheckpoint(t.Context(), manualAccount, marchDay(t, day), zloty(t, "0"))
+	return err //nolint:wrapcheck // the test reads the use case's own error
+}
+
 // match runs the matching.
 func (f *handFixture) match(t *testing.T) *executionapp.Matched {
 	t.Helper()
@@ -195,13 +210,18 @@ func (f *handFixture) held(t *testing.T) {
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
 	f.bought(t, "7", 3, 10, "1000")
 	for range 2 {
-		wantMatched(t, f.match(t), &executionapp.Matched{Held: []execution.HandMatch{first(t)}})
+		wantMatched(t, f.match(t), &executionapp.Matched{Held: f.holds(first(t), execution.HeldWaiting)})
 	}
 	f.told(t, "by_hand.held", 1)
 	f.want(t, "buy-1", "awaiting_approval")
 	if got := f.get(t, "fief-1").Fief.State; got != fiefs.StateActive {
 		t.Errorf("while the owner hasn't answered, the fief is %s, want it active", got)
 	}
+}
+
+// holds is the pair m held for the reason why, under the one symbol there is.
+func (f *handFixture) holds(m execution.HandMatch, why execution.HeldWhy) []execution.HeldTrade {
+	return []execution.HeldTrade{{HandMatch: m, Why: why, Symbol: f.in.Symbol, TradeSymbol: f.in.Symbol}}
 }
 
 // answered answers twice whether the held transaction is buy-1's order, and checks what buy-1
@@ -257,16 +277,23 @@ func TestMarkedOrderWaitsForItsTransaction(t *testing.T) {
 	noErr(t, "killing", err)
 	f.want(t, "buy-1", "routed")
 	f.at = f.at.AddDate(0, 2, 0)
-	f.bought(t, "other", 6, 4, "400")
-	wantMatched(t, f.match(t), &executionapp.Matched{})
+	f.bought(t, "part", 6, 4, "400")
+	part := f.holds(execution.HandMatch{Intent: "buy-1", Trade: trade(t, "part")}, execution.HeldPart)
+	noErr(t, "the owner's cash", f.enteredCash(t, 20))
+	wantMatched(t, f.match(t), &executionapp.Matched{Held: part})
 	f.told(t, "by_hand.missing", 0)
 	day := ledger.CashAssertion(manualAccount, marchDay(t, 7), zloty(t, "0"))
 	_, err = f.imports.Import(t.Context(), nil, []ledger.BalanceAssertion{day})
 	noErr(t, "importing", err)
 	for range 2 {
-		wantMatched(t, f.match(t), &executionapp.Matched{Missing: []execution.IntentID{"buy-1"}})
+		wantMatched(t, f.match(t), &executionapp.Matched{
+			Held: part, Missing: []executionapp.MissingTrade{{Intent: "buy-1", Parts: []fiefs.FillID{trade(t, "part")}}},
+		})
 	}
 	f.told(t, "by_hand.missing", 1)
+	if _, err = f.hand.Answer(t.Context(), part[0].HandMatch, true, ownerSessionID); !errors.Is(err, executionapp.ErrPart) {
+		t.Errorf("answering that it is a part: %v, want ErrPart", err)
+	}
 	if got := f.usage(t, "fief-1"); got != "1002 0 0 0" {
 		t.Errorf("usage is %s, want the reservation kept", got)
 	}
@@ -324,9 +351,7 @@ func TestImportThatChangesAfterTheMatch(t *testing.T) {
 	f.bought(t, "7", 3, 10, "1000")
 	f.match(t)
 	changed := &executionapp.Matched{Changed: []execution.HandMatch{first(t)}}
-	gone, err := ledger.NewDeletion(imported(t, "7", 3))
-	noErr(t, "the deletion", err)
-	f.imported(t, gone)
+	f.lost(t)
 	for range 2 {
 		wantMatched(t, f.match(t), changed)
 	}
@@ -336,6 +361,11 @@ func TestImportThatChangesAfterTheMatch(t *testing.T) {
 	f.bought(t, "7", 3, 10, "1010")
 	wantMatched(t, f.match(t), changed)
 	f.told(t, "by_hand.import_changed", 2)
+	f.bought(t, "7", 3, 10, "1000")
+	wantMatched(t, f.match(t), &executionapp.Matched{})
+	f.bought(t, "7", 3, 10, "1010")
+	wantMatched(t, f.match(t), changed)
+	f.told(t, "by_hand.import_changed", 3)
 	f.want(t, "buy-1", "routed committed 10 at 100 fee 1")
 	f.want(t, "buy-2", "routed")
 }
@@ -403,9 +433,9 @@ func TestOneTransactionFillsOneOrder(t *testing.T) {
 	t.Parallel()
 	const orders, trades = 8, 3
 	f := newHandFixture(t)
-	f.open(t, "fief-2", "5000", fiefs.ModeManual)
+	f.open(t, "fief-2", "9000", fiefs.ModeManual)
 	for i := range orders {
-		f.submit(t, fiefs.ID(fmt.Sprintf("fief-%d", 1+i%2)), fmt.Sprintf("buy-%d", i), execution.SideBuy, 10)
+		f.submit(t, "fief-2", fmt.Sprintf("buy-%d", i), execution.SideBuy, 10)
 	}
 	for i := range trades {
 		f.bought(t, fmt.Sprintf("t-%d", i), 3, 10, "1000")
@@ -446,9 +476,11 @@ func TestCrashBetweenTheMatchAndItsFill(t *testing.T) {
 		if err := f.hand.Cancel(t.Context(), "buy-1", ownerSessionID); !errors.Is(err, executionapp.ErrMatched) {
 			t.Errorf("cancelling it meanwhile: %v, want ErrMatched", err)
 		}
+		// Its fill is booked all the same.
+		f.lost(t)
 	}
 	f.want(t, "buy-1", "routed filled 10 at 100 fee 1")
 	f.outbox.fails = ""
-	wantMatched(t, f.match(t), &executionapp.Matched{})
+	wantMatched(t, f.match(t), &executionapp.Matched{Changed: []execution.HandMatch{first(t)}})
 	f.want(t, "buy-1", "routed committed 10 at 100 fee 1")
 }

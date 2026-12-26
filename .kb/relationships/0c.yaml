@@ -1238,3 +1238,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64493ce1d4dc
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handholds-test-handfixture-answer
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:23:14.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b5a4731b021

@@ -1441,3 +1441,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-672e1d330225
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-fitsmarked
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:27:43.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b2b2cbe22ea
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-fitsmarked
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:27:43.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6f20042774d
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-fitsmarked
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:27:43.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66237e0361cf
+  - type: implements
+    from: SYM-gateway-execution-handbook-handorder-fitsmarked
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:27:43.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355a79c55eb0
+  - type: implements
+    from: SYM-gateway-execution-handbook-handorder-fitsmarked
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:27:43.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-935f573ce757
+  - type: implements
+    from: SYM-gateway-execution-handbook-handorder-fitsmarked
+    to: REQ-execution-hand-part
+    created_at: 2026-12-25T21:27:43.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07cc8866eed7

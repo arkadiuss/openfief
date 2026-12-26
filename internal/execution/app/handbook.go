@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -16,28 +17,86 @@ import (
 // handBook is an account's orders placed by hand and what its import says, as of one moment.
 type handBook struct {
 	account ledger.AccountID
-	// open are the marked and the waiting orders with no match, and fills the matches.
-	open   []execution.HandOrder
-	fills  []HandFill
-	denied []execution.HandMatch
+	// open are the orders with no match: the marked ones, those that wait, and those that ended
+	// before the owner answered for a transaction. fills are the matches.
+	open    []execution.HandOrder
+	fills   []HandFill
+	answers []HandAnswer
+	// notes are what was noted last (HandNote.Says).
+	notes  map[noteKey]string
 	trades map[fiefs.FillID]*execution.ImportedTrade
 	latest kernel.Date
 }
 
-// match matches what isn't matched yet.
-func (b *handBook) match() execution.HandMatches {
-	return execution.MatchByHand(b.open, b.free(), b.denied)
+// noteKey is what a note is of.
+type noteKey struct {
+	kind  string
+	match execution.HandMatch
 }
 
-// free returns the trades matched to no order.
-func (b *handBook) free() []execution.ImportedTrade {
-	var out []execution.ImportedTrade
+// match matches what isn't matched yet.
+func (b *handBook) match() execution.HandMatches {
+	book := execution.HandBook{Orders: b.open}
+	taken := map[fiefs.FillID]bool{}
+	for i := range b.fills {
+		f := &b.fills[i]
+		names := b.names(f)
+		for _, id := range names {
+			taken[id] = true
+		}
+		if !slices.ContainsFunc(names, b.has) {
+			book.Lost = append(book.Lost, execution.LostTrade{Intent: f.Intent, Trade: f.Import})
+		}
+	}
 	for id, t := range b.trades {
-		if !slices.ContainsFunc(b.fills, func(f HandFill) bool { return f.Trade == id }) {
-			out = append(out, *t)
+		if !taken[id] {
+			book.Trades = append(book.Trades, *t)
+		}
+	}
+	for i := range b.answers {
+		if !b.answers[i].Is {
+			book.Denied = append(book.Denied, b.answers[i].HandMatch)
+		}
+	}
+	return book.Match()
+}
+
+// has says whether the import has the transaction.
+func (b *handBook) has(id fiefs.FillID) bool { return b.trades[id] != nil }
+
+// names returns the names of the transaction that is the fill f: the one it was matched under,
+// and those the owner said are the same after the import had lost it.
+func (b *handBook) names(f *HandFill) []fiefs.FillID {
+	out := []fiefs.FillID{f.Trade}
+	for i := range b.answers {
+		if a := &b.answers[i]; a.Is && a.Intent == f.Intent && a.Trade != f.Trade {
+			out = append(out, a.Trade)
 		}
 	}
 	return out
+}
+
+// says returns what the import says of the fill f now, empty when it has lost it. One that it
+// has under several names is more than the order's fill.
+func (b *handBook) says(f *HandFill) string {
+	var out []string
+	for _, id := range b.names(f) {
+		if t := b.trades[id]; t != nil {
+			out = append(out, t.Says())
+		}
+	}
+	return strings.Join(out, "; ")
+}
+
+// answered says whether the owner gave the answer before, or a match says the same.
+func (b *handBook) answered(m *execution.HandMatch, is bool) bool {
+	return slices.ContainsFunc(b.answers, func(a HandAnswer) bool { return a.HandMatch == *m && a.Is == is }) ||
+		(is && slices.ContainsFunc(b.fills, func(f HandFill) bool { return f.HandMatch == *m }))
+}
+
+// ended says whether the intent ended before the owner said anything of its order.
+func (b *handBook) ended(id execution.IntentID) bool {
+	return slices.ContainsFunc(b.open, func(o execution.HandOrder) bool { return o.Intent == id && o.Ended })
 }
 
 // filled says whether a transaction is matched to the intent.
@@ -47,7 +106,7 @@ func (b *handBook) filled(id execution.IntentID) bool {
 
 // read reads the account's book. The caller holds its lock.
 func (h *HandOrders) read(ctx context.Context, account ledger.AccountID) (*handBook, error) {
-	b := &handBook{account: account, trades: map[fiefs.FillID]*execution.ImportedTrade{}}
+	b := &handBook{account: account, trades: map[fiefs.FillID]*execution.ImportedTrade{}, notes: map[noteKey]string{}}
 	txs, err := h.imports.CurrentTransactions(ctx, account)
 	if err != nil {
 		return nil, fmt.Errorf("reading the import: %w", err)
@@ -63,13 +122,27 @@ func (h *HandOrders) read(ctx context.Context, account ledger.AccountID) (*handB
 	if b.fills, err = h.store.HandFills(ctx, account); err != nil {
 		return nil, fmt.Errorf("reading the matches: %w", err)
 	}
-	if b.denied, err = h.store.Denied(ctx, account); err != nil {
+	if b.answers, err = h.store.HandAnswers(ctx, account); err != nil {
 		return nil, fmt.Errorf("reading the owner's answers: %w", err)
 	}
-	if err := h.readMarked(ctx, b); err != nil {
-		return nil, err
+	notes, err := h.store.HandNotes(ctx, account)
+	if err != nil {
+		return nil, fmt.Errorf("reading what the owner was told: %w", err)
 	}
-	return b, h.readWaiting(ctx, b)
+	for i := range notes {
+		b.notes[noteKey{notes[i].Kind, notes[i].HandMatch}] = notes[i].Says
+	}
+	return b, h.readOrders(ctx, b)
+}
+
+// readOrders adds the orders that nothing is matched to.
+func (h *HandOrders) readOrders(ctx context.Context, b *handBook) error {
+	for _, read := range []func(context.Context, *handBook) error{h.readMarked, h.readWaiting, h.readEnded} {
+		if err := read(ctx, b); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // readMarked adds the marked orders that nothing is matched to and that weren't cancelled.
@@ -91,6 +164,9 @@ func (h *HandOrders) readMarked(ctx context.Context, b *handBook) error {
 		}
 		o := handOrderOf(&p.Intent)
 		o.Placed, o.Marked = placed[i].On, placed[i].Marked
+		if o.Sent, err = dayOf(placed[i].Sent); err != nil {
+			return err
+		}
 		b.open = append(b.open, o)
 	}
 	return nil
@@ -126,9 +202,43 @@ func (h *HandOrders) readWaiting(ctx context.Context, b *handBook) error {
 	return nil
 }
 
+// readEnded adds the intents that ended while they waited, with the transactions held for them by
+// then: a suspension or a kill takes the owner's answer from no question.
+func (h *HandOrders) readEnded(ctx context.Context, b *handBook) error {
+	for id, trades := range b.asked() {
+		p, err := h.ledger.store.Intent(ctx, id)
+		if err != nil {
+			return fmt.Errorf("reading an intent: %w", err)
+		}
+		if p.Intent.State != execution.StateReleased || p.Intent.Route != "" {
+			continue
+		}
+		o := handOrderOf(&p.Intent)
+		o.Ended, o.Asked = true, trades
+		b.open = append(b.open, o)
+	}
+	return nil
+}
+
+// asked returns the transactions the owner was asked about and didn't say no to, for each intent
+// that isn't open or filled.
+func (b *handBook) asked() map[execution.IntentID][]fiefs.FillID {
+	out := map[execution.IntentID][]fiefs.FillID{}
+	for key := range b.notes {
+		m := &key.match
+		if key.kind != eventHeld || !b.has(m.Trade) || b.filled(m.Intent) || b.answered(m, false) {
+			continue
+		}
+		if !slices.ContainsFunc(b.open, func(o execution.HandOrder) bool { return o.Intent == m.Intent }) {
+			out[m.Intent] = append(out[m.Intent], m.Trade)
+		}
+	}
+	return out
+}
+
 // handOrderOf returns what i orders.
 func handOrderOf(i *execution.Intent) execution.HandOrder {
-	return execution.HandOrder{Intent: i.ID, Instrument: i.Instrument, Side: i.Side, Quantity: i.Quantity}
+	return execution.HandOrder{Intent: i.ID, Fief: i.Fief, Instrument: i.Instrument, Side: i.Side, Quantity: i.Quantity, Limit: i.Limit}
 }
 
 // placeByHand routes the waiting intent of p as placed by hand, and returns its fief.
@@ -160,6 +270,18 @@ func (l *BudgetLedger) placeByHand(ctx context.Context, p *PlacedByHand) (fiefs.
 		return s.move(placed, func(i *execution.Intent) (execution.Intent, error) { return i.PlaceByHand(&s.was.Fief) })
 	})
 	return waiting[i].Fief, err
+}
+
+// placedAfterAll marks the intent of p, which ended while it waited, as placed by hand, and
+// returns its fief. It asks for no kill: what happened at the institution is booked.
+func (l *BudgetLedger) placedAfterAll(ctx context.Context, p *PlacedByHand) (fiefs.ID, error) {
+	var fief fiefs.ID
+	_, err := l.onIntent(ctx, p.Intent, l.change, func(_ context.Context, s *step, placed *Placed) error {
+		// The owner's answer has an event of its own.
+		fief, s.unmoved = s.next.ID, true
+		return s.move(placed, (*execution.Intent).PlacedAfterAll)
+	})
+	return fief, err
 }
 
 // cancelByHand ends the marked intent id with nothing filled, in the transaction ctx carries.

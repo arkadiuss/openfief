@@ -7,8 +7,9 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-// LatestRecord returns the day of account's latest transaction or balance assertion, zero when
-// it has none: how far what was imported for it goes.
+// LatestRecord returns the day of account's latest transaction or balance assertion that an import
+// brought, zero when it has none: how far its imports go. What the owner entered, such as a cash
+// checkpoint, says nothing of that.
 func (l *Ledger) LatestRecord(ctx context.Context, account ledger.AccountID) (kernel.Date, error) {
 	txs, err := l.CurrentTransactions(ctx, account)
 	if err != nil {
@@ -25,10 +26,14 @@ func (l *Ledger) LatestRecord(ctx context.Context, account ledger.AccountID) (ke
 		}
 	}
 	for i := range txs {
-		see(txs[i].Date)
+		if !txs[i].Key.EnteredByOwner() {
+			see(txs[i].Date)
+		}
 	}
 	for i := range checks {
-		see(checks[i].Assertion.Date)
+		if a := &checks[i].Assertion; !a.Entered {
+			see(a.Date)
+		}
 	}
 	return latest, nil
 }

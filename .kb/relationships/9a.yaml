@@ -1658,3 +1658,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2d3f65ee236
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-samekind
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:27:35.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07784cf6932b
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-samekind
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:27:36.016Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b43e28d570ae
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-samekind
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:27:36.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3303295a0cee
+  - type: implements
+    from: SYM-gateway-execution-handbook-handorder-samekind
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:27:36.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cc6afe3abc5

@@ -1182,3 +1182,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c4ec58e1bcff
+  - type: specified_by
+    from: REQ-execution-hand-returned
+    to: SCEN-execution-hand-returned
+    created_at: 2026-12-25T21:12:20.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65bdc80bfa8a
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-names
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:17:57.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f103c267ef45
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-names
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:17:57.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccddd8a9f9d9
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-names
+    to: REQ-execution-hand-returned
+    created_at: 2026-12-25T21:17:57.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8ab43e039c3

@@ -1238,3 +1238,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9567cdaf6b8f
+  - type: covered_by
+    from: SYM-gateway-kernel-minorunit-money-minordown
+    to: TEST-kernel-minor-unit
+    created_at: 2026-12-25T21:28:08.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9410340b4ac
+  - type: covered_by
+    from: SYM-gateway-kernel-minorunit-money-minordown
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:28:08.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-198613753550
+  - type: implements
+    from: SYM-gateway-kernel-minorunit-money-minordown
+    to: REQ-execution-hand-rounding
+    created_at: 2026-12-25T21:28:08.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c821612f7036

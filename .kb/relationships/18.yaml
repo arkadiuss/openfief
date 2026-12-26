@@ -1644,3 +1644,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f47733dffc61
+  - type: covered_by
+    from: SYM-gateway-execution-order-fill-pastlimit
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:21:39.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0d06413c4a0
+  - type: covered_by
+    from: SYM-gateway-execution-order-fill-pastlimit
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:21:39.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c3bec425a3e
+  - type: implements
+    from: SYM-gateway-execution-order-fill-pastlimit
+    to: REQ-execution-hand-rounding
+    created_at: 2026-12-25T21:21:39.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-346391717e99

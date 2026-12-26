@@ -1399,3 +1399,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da15b1f13d08
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-note
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:20:39.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-feeef6c27095
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-note
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:20:39.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-577c3996c7c2
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-note
+    to: REQ-execution-hand-import-changed
+    created_at: 2026-12-25T21:20:39.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ef54ff42b1f
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-note
+    to: REQ-execution-hand-missing
+    created_at: 2026-12-25T21:20:39.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98318d2562cc

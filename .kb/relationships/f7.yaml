@@ -1154,3 +1154,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-824e8259d63b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handholds-test-testdayoftheplacing
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:24:31.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3226bff5b5f7

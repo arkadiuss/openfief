@@ -1267,23 +1267,30 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3394937a775b
   - type: covered_by
-    from: SYM-gateway-execution-handmatch-handorder
+    from: SYM-gateway-execution-handbook-handorder-earliest
     to: TEST-execution-hand-match
-    created_at: 2026-12-25T16:03:20.012Z
+    created_at: 2026-12-25T21:27:12.836Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9439fb4233d0
+    id: rel-d62425eb1fdb
   - type: covered_by
-    from: SYM-gateway-execution-handmatch-handorder
+    from: SYM-gateway-execution-handbook-handorder-earliest
     to: TEST-core-hand-orders
-    created_at: 2026-12-25T16:03:20.085Z
+    created_at: 2026-12-25T21:27:12.902Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-edc9c90dc0a1
+    id: rel-ced0693ef121
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-earliest
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:27:12.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c12178e90feb
   - type: implements
-    from: SYM-gateway-execution-handmatch-handorder
-    to: REQ-execution-hand-match
-    created_at: 2026-12-25T16:03:20.127Z
+    from: SYM-gateway-execution-handbook-handorder-earliest
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:27:12.966Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-6e5edbd8874e
+    id: rel-e3b0eee1951d

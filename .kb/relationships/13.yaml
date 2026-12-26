@@ -1616,3 +1616,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3318d7c97c59
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-next
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:26:28.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9ff1e35bd54
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-next
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:26:28.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e62e2a9f8cb
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-next
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:26:28.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34f281be5cb5
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-next
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:26:28.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf0b715d97e2
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-next
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:26:29.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85b1aea0b986

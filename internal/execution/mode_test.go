@@ -55,7 +55,7 @@ func fiefWith(t *testing.T, mode fiefs.Mode) *fiefs.Fief {
 // mode, with no trading connection (D-235, D-249): it reserves, awaits the
 // owner, who places its order by hand, and the order, handed in, starts
 // working, its fill booked against the reservation as a routed order's is.
-// Which transaction of the import it is, is MatchByHand's to say (D-291).
+// Which transaction of the import it is, is HandBook.Match's to say (D-291).
 func TestManualIntentIsBookedFromAFillHandedIn(t *testing.T) {
 	t.Parallel()
 	reserved, i := placedByHand(t)

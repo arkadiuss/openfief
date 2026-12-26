@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d249-6-late-fill-booked-against-the-confirmed",
+  "sourceFile": "internal/execution/order.go",
+  "symbol": "Order.Fill",
+  "verdict": "keeps",
+  "note": "Keeps: only the comparison with the limit moved into Fill.pastLimit; a late fill is booked as before. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:862ac4f33387146cdb2bebd44da6aa9b884d7ad0696000938ed87c3b041c7a65",
+  "codeHash": "sha256:64f85aea67e73ff37db35b61f23b329bc3fc1e86ba2a6a57d98c9b9713cae5bc",
+  "startLine": 158,
+  "endLine": 181,
+  "recordedAt": "2026-12-25T23:55:17.020Z"
+}

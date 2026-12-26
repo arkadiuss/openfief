@@ -1294,3 +1294,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4c50128dc68d
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-partif
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:27:52.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74ab324081af
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-partif
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:27:52.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7485cc171561
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-partif
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:27:52.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29dae6a1e57a
+  - type: implements
+    from: SYM-gateway-execution-handbook-partif
+    to: REQ-execution-hand-part
+    created_at: 2026-12-25T21:27:52.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b5a988597e4

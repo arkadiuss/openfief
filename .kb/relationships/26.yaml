@@ -1518,3 +1518,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dba3f5364f93
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-losttrade
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:25:17.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22a6d1b4ce38
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-losttrade
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:25:17.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b8161d2813c
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-losttrade
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:25:17.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-021dc9c92d10
+  - type: implements
+    from: SYM-gateway-execution-handbook-losttrade
+    to: REQ-execution-hand-returned
+    created_at: 2026-12-25T21:25:17.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80b86ce45a46
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handbook-match
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:26:01.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7da2a2849d1a
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handbook-match
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:26:01.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3dbf3a22c720
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handbook-match
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:26:01.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90bda75f3cc0
+  - type: implements
+    from: SYM-gateway-execution-handbook-handbook-match
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:26:01.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6993ae2f2032

@@ -1497,17 +1497,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a00c580c773
-  - type: covered_by
-    from: SYM-gateway-execution-postgres-handorders-store-denied
-    to: TEST-core-hand-orders
-    created_at: 2026-12-25T16:06:35.548Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9b44bfe07035
-  - type: implements
-    from: SYM-gateway-execution-postgres-handorders-store-denied
-    to: REQ-execution-hand-held
-    created_at: 2026-12-25T16:06:35.649Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1fd550222239
