@@ -18,11 +18,12 @@ import (
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
-	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
+	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
+	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
 	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
@@ -83,13 +84,13 @@ func (c *tradingConfig) open(ctx context.Context, dsn string) error {
 
 // buildTrading returns the parts of the agents' trading, nil while it is off, and the
 // attention checks of agent trading.
-func buildTrading(pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger, entries identityapp.EntryQueue, now func() time.Time, log *slog.Logger) (*trading, []attentionapp.Check, error) {
+func buildTrading(pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger, changes *outbox, acc *access, now func() time.Time, log *slog.Logger) (*trading, []attentionapp.Check, error) {
 	params := tradingParams()
 	if cfg.Trading.Mode != tradingSimulated {
 		return nil, tradingChecks(pool, &trading{}, params, now), nil
 	}
 	t, err := newTrading(&tradingDeps{
-		pool: pool, pools: cfg.Trading.Pools, books: books, entries: entries, params: params, loc: cfg.EndOfDay.Location, now: now, log: log,
+		pool: pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log,
 	})
 	if err != nil {
 		return nil, nil, err
@@ -139,13 +140,15 @@ type tradingDeps struct {
 	pool  *pgxpool.Pool
 	pools *tradingPools
 	books *ledgerapp.Ledger
-	// entries takes the audit entries of what happens (D-250). There is no trading without
-	// one: nobody could say afterwards what an agent did.
-	entries identityapp.EntryQueue
-	params  executionapp.GatewayParams
-	loc     *time.Location
-	now     func() time.Time
-	log     *slog.Logger
+	// changes takes the audit entries of what happens (D-250). There is no trading without
+	// them: nobody could say afterwards what an agent did.
+	changes *outbox
+	// access says which agents are installed and may work, and tells SpiceDB of the fiefs.
+	access *access
+	params executionapp.GatewayParams
+	loc    *time.Location
+	now    func() time.Time
+	log    *slog.Logger
 }
 
 // trading are the parts of the agents' trading, made together over one set of stores. The
@@ -196,9 +199,10 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	cash := &fiefCash{
 		ledger: d.books, fills: intents, spent: store, sleeves: portfoliopg.New(db), connections: connections, today: valuationpg.TodayIn(d.loc, d.now),
 	}
-	outbox := &tradingAudit{queue: d.entries, fiefs: store}
+	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store}, d.changes.insert)
 	worth := fiefsapp.NewWorth(store, market.closes, d.loc)
-	f := fiefsapp.New(store, cash, cash, worth, intents, outbox)
+	f := fiefsapp.New(store, cash, cash, worth, intents, outbox).
+		WithAgentInstalls(d.access.fiefs).WithAgentSwitch(newAgentGate(modelsapp.NewSettings(modelspg.New(db), nil), d.access.authorizer))
 	l := executionapp.New(store, intents, &tradingSources{
 		FiefRules: executionapp.NewFiefRules(store), MarketData: market.data, fiefFees: &fiefFees{fiefs: store, connections: connections},
 		Freshness:    executionapp.NewFreshness(accounts, intents, d.params, d.now),

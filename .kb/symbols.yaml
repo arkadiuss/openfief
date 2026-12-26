@@ -354257,3 +354257,147 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-hand-holds
+  - id: SYM-m1-cmd-core-fiefaccess-newfiefaccess
+    title: newFiefAccess
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-m1-cmd-core-fiefaccess-access-followfiefs
+    title: access.followFiefs
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-m1-cmd-core-fiefaccess-access-telling
+    title: access.telling
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-m1-cmd-core-fiefaccess-access-fiefjobs
+    title: access.fiefJobs
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-identity-fief-projection
+  - id: SYM-m1-cmd-core-fieffollow-test-testservetellsspicedbwhoseafiefis
+    title: TestServeTellsSpiceDBWhoseAFiefIs
+    status: active
+    sourceFile: cmd/core/fieffollow_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-m1-cmd-core-fieffollow-test-testwiththepolicynobodyistoldoffiefs
+    title: TestWithThePolicyNobodyIsToldOfFiefs
+    status: active
+    sourceFile: cmd/core/fieffollow_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-m1-cmd-core-fieffollow-test-testthecorerepairswhatspicedblacks
+    title: TestTheCoreRepairsWhatSpiceDBLacks
+    status: active
+    sourceFile: cmd/core/fieffollow_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-m1-cmd-core-fieffollow-test-builttrading-places
+    title: builtTrading.places
+    status: active
+    sourceFile: cmd/core/fieffollow_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-m1-cmd-core-fiefsync-test-jobsof
+    title: jobsOf
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-m1-cmd-core-trading-test-builttrading-switches
+    title: builtTrading.switches
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-m1-cmd-core-trading-test-builttrading-proposes
+    title: builtTrading.proposes
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection
+  - id: SYM-m1-cmd-core-trading-test-builttrading-approves
+    title: builtTrading.approves
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:48:21.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-projection

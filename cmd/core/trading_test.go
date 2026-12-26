@@ -1,8 +1,8 @@
 package main
 
 import (
+	"context"
 	"errors"
-	"log/slog"
 	"slices"
 	"testing"
 	"time"
@@ -15,13 +15,18 @@ import (
 	simbrokerpg "github.com/arkadiuss/openfief/internal/execution/simbroker/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
+	"github.com/arkadiuss/openfief/internal/identity/spicedb"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	ledgerpg "github.com/arkadiuss/openfief/internal/ledger/postgres"
+	"github.com/arkadiuss/openfief/internal/modelrouter"
+	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
 	"github.com/arkadiuss/openfief/internal/portfolio"
 	portfolioapp "github.com/arkadiuss/openfief/internal/portfolio/app"
 	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
+	"github.com/arkadiuss/openfief/internal/views"
 )
 
 // agentSleeve is the sleeve that the tests put the demo's account for agents in.
@@ -31,8 +36,12 @@ const agentSleeve = "agents"
 type builtTrading struct {
 	*trading
 
-	pool  *pgxpool.Pool
-	books *ledgerapp.Ledger
+	pool   *pgxpool.Pool
+	books  *ledgerapp.Ledger
+	access *access
+	// model is what SpiceDB holds, and agents are the installed plugins.
+	model  *heldModel
+	agents *fakePlugins
 }
 
 // buildTradingOn makes the parts over a database without the demo's marker.
@@ -50,11 +59,23 @@ func buildTradingOn(t *testing.T) *builtTrading {
 	entries, err := newOutbox(pool, time.Now)
 	noErr(t, "the audit outbox", err)
 	books := ledgerapp.New(ledgerpg.New(joined(pool)))
-	made, _, err := buildTrading(pool, cfg, books, entries, time.Now, slog.New(slog.DiscardHandler))
+	b := &builtTrading{pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one"}}}}
+	b.access = &access{
+		authorization: authorization{authorizer: fiefKnower{}, syncer: spicedb.NewSyncer(b.model)},
+		fiefs:         fiefAccess{store: fiefspg.New(joined(pool)), agents: b.agents, log: quiet()},
+	}
+	b.trading, _, err = buildTrading(pool, cfg, books, entries, b.access, time.Now, quiet())
 	noErr(t, "the trading", err)
-	// serve gives the fiefs neither yet, so none becomes active there.
-	made.fiefs = made.fiefs.WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
-	return &builtTrading{trading: made, pool: pool, books: books}
+	b.switches(t, true)
+	return b
+}
+
+// switches has the owner switch agents on or off.
+func (b *builtTrading) switches(t *testing.T, on bool) {
+	t.Helper()
+	models, within := modelspg.New(joined(b.pool)), func(context.Context) error { return nil }
+	noErr(t, "the switch", models.SaveEnabled(t.Context(), on, within))
+	noErr(t, "the agents' toggle", models.SaveToggle(t.Context(), modelrouter.FeatureAgents, on, within))
 }
 
 // loads puts the marker, the account for agents and three months of prices in the database.
@@ -93,20 +114,32 @@ func dateOf(t *testing.T, at time.Time) kernel.Date {
 // opens has the owner give an agent 5,000 PLN to buy and sell in with.
 func (b *builtTrading) opens(t *testing.T, id fiefs.ID, in ledger.Instrument) {
 	t.Helper()
+	b.proposes(t, id)
+	noErr(t, "approving", b.approves(t, id, in))
+	noErr(t, "activating", b.fiefs.Activate(t.Context(), id))
+}
+
+// proposes has the owner propose a fief for agent-1.
+func (b *builtTrading) proposes(t *testing.T, id fiefs.ID) {
+	t.Helper()
 	l, err := fiefs.NewLease(zloty(t, "5000"))
 	noErr(t, "the lease", err)
 	noErr(t, "proposing", b.fiefs.Propose(t.Context(), &fiefsapp.Proposal{
 		ID: id, Agent: "agent-1", Sleeve: agentSleeve, Thesis: fiefThesis, Lease: l, Account: demo.AgentsAccount, Session: ownerSessionID,
 	}))
+}
+
+// approves has the owner approve the fief with rules that let its agent trade in.
+func (b *builtTrading) approves(t *testing.T, id fiefs.ID, in ledger.Instrument) error {
+	t.Helper()
 	rules, err := fiefs.NewRuleSet(&fiefs.RuleSpec{
 		Instruments: []ledger.Instrument{in}, Sides: []fiefs.Side{fiefs.SideBuy, fiefs.SideSell}, MaxNotional: zloty(t, "2000"),
 		Expires: time.Now().UTC().Truncate(time.Hour).Add(24 * time.Hour), BandPercent: kernel.NewDecimal(10, 0), MaxIntents: 100, Window: time.Hour, MinTurnover: zloty(t, "1000"),
 	}, zloty(t, "0").Currency())
 	noErr(t, "the rules", err)
-	noErr(t, "approving", b.fiefs.ApproveWithRules(t.Context(), id, &fiefs.Terms{
+	return b.fiefs.ApproveWithRules(t.Context(), id, &fiefs.Terms{ //nolint:wrapcheck // the test matches the error itself
 		Approval: newApproval(), Account: demo.AgentsAccount, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(20, 0), Thesis: thesisText(),
-	}, &rules))
-	noErr(t, "activating", b.fiefs.Activate(t.Context(), id))
+	}, &rules)
 }
 
 // asks is an agent's intent for two units at the instrument's latest price.

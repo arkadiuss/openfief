@@ -9,14 +9,17 @@ import (
 	"strings"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
+	viewskube "github.com/arkadiuss/openfief/internal/views/kube"
 )
 
 // fiefAccess tells the authorization model whose each fief is. The fiefs' store is the
@@ -25,8 +28,8 @@ import (
 // that is missing and one that is left over. Until SpiceDB holds a fief every question
 // about it is refused.
 //
-// Nothing runs it yet: serve has no fiefs. What starts them there starts this too, with
-// onUninstall called for each plugin that is removed, and gives it to the fiefs' use cases
+// The core runs it with trading off too (access.followFiefs), since a fief ends for its agent
+// however it ends, and it tells the fiefs' use cases which agents are installed
 // (Fiefs.WithAgentInstalls).
 type fiefAccess struct {
 	store fiefsapp.AccessStore
@@ -34,6 +37,49 @@ type fiefAccess struct {
 	// none is linked to a fief.
 	agents installedPlugins
 	log    *slog.Logger
+}
+
+// newFiefAccess returns it over the fiefs in pool and the installed plugins, nil outside a
+// cluster.
+func newFiefAccess(pool *pgxpool.Pool, installed *viewskube.Plugins, log *slog.Logger) fiefAccess {
+	f := fiefAccess{store: fiefspg.New(joined(pool)), log: log}
+	if installed != nil {
+		f.agents = installed
+	}
+	return f
+}
+
+// followFiefs keeps SpiceDB in step with the fiefs until ctx ends, and takes the fiefs of an
+// uninstalled plugin from it at once. Call it before the watch of the plugins starts. With the
+// policy there is nothing to do.
+func (a *access) followFiefs(ctx context.Context, installed *viewskube.Plugins) error {
+	if a.syncer == nil {
+		return nil
+	}
+	if installed != nil {
+		if err := installed.OnRemoved(a.fiefs.onUninstall(ctx, a.authorization)); err != nil {
+			return fmt.Errorf("watching for uninstalled agents: %w", err)
+		}
+	}
+	go a.fiefs.run(ctx, a.authorization)
+	return nil
+}
+
+// telling returns the outbox next that also has SpiceDB, when it answers for the core, told of
+// each fief whose lifecycle a change moved.
+func (a *access) telling(next fiefsapp.Outbox, insert *river.Client[pgx.Tx]) fiefPlacing {
+	if a.syncer == nil {
+		insert = nil
+	}
+	return fiefPlacing{next: next, insert: insert}
+}
+
+// fiefJobs are the jobs that telling enqueues, none with the policy.
+func (a *access) fiefJobs() []valuationpg.Job {
+	if a.syncer == nil {
+		return nil
+	}
+	return []valuationpg.Job{fiefAccessJob(a.fiefs, a.authorization)}
 }
 
 var (
@@ -249,7 +295,8 @@ func (placeFiefArgs) InsertOpts() river.InsertOpts {
 // that has committed and never for one that hasn't, and no change, a kill least of all,
 // waits for SpiceDB.
 type fiefPlacing struct {
-	next   fiefsapp.Outbox
+	next fiefsapp.Outbox
+	// insert is nil with the policy, which reads the fiefs themselves.
 	insert *river.Client[pgx.Tx]
 }
 
@@ -259,6 +306,9 @@ var _ fiefsapp.Outbox = fiefPlacing{}
 func (o fiefPlacing) Enqueue(ctx context.Context, events []fiefsapp.Event) error {
 	if err := o.next.Enqueue(ctx, events); err != nil {
 		return fmt.Errorf("passing the events on: %w", err)
+	}
+	if o.insert == nil {
+		return nil
 	}
 	tx, ok := txOf(ctx)
 	if !ok {

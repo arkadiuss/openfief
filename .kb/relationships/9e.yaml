@@ -1777,3 +1777,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-653d626ad3c9
+  - type: executable_for
+    from: SYM-m1-cmd-core-fieffollow-test-testthecorerepairswhatspicedblacks
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T04:49:37.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a2d22f60ba3

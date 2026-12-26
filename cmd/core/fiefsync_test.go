@@ -13,6 +13,7 @@ import (
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
 	"github.com/google/go-cmp/cmp"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 	"google.golang.org/grpc"
 
@@ -116,13 +117,20 @@ func newPlacedFixture(t *testing.T) *placedFixture {
 	return f
 }
 
-// work runs the jobs enqueued since it last ran and returns whose fiefs they placed.
-func (f *placedFixture) work(t *testing.T) []string {
+// jobsOf takes the jobs that write fiefs to SpiceDB out of pool, and returns whose they are.
+func jobsOf(t *testing.T, pool *pgxpool.Pool) []string {
 	t.Helper()
-	rows, err := f.pool.Query(t.Context(), `DELETE FROM river.river_job WHERE kind = 'identity.place_fief' RETURNING args->>'fief'`)
+	rows, err := pool.Query(t.Context(), `DELETE FROM river.river_job WHERE kind = 'identity.place_fief' RETURNING args->>'fief'`)
 	noErr(t, "reading the jobs", err)
 	placed, err := pgx.CollectRows(rows, pgx.RowTo[string])
 	noErr(t, "reading the jobs", err)
+	return placed
+}
+
+// work runs the jobs enqueued since it last ran and returns whose fiefs they placed.
+func (f *placedFixture) work(t *testing.T) []string {
+	t.Helper()
+	placed := jobsOf(t, f.pool)
 	w := &fiefPlacer{access: f.access, az: f.az}
 	for _, id := range placed {
 		noErr(t, "placing", w.Work(t.Context(), &river.Job[placeFiefArgs]{Args: placeFiefArgs{Fief: id}}))

@@ -1539,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98099dd3bdeb
+  - type: executable_for
+    from: SYM-m1-cmd-core-trading-test-builttrading-switches
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T04:50:05.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df7419ccb533

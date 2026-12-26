@@ -1546,3 +1546,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd0d7e6211f3
+  - type: executable_for
+    from: SYM-m1-cmd-core-fieffollow-test-builttrading-places
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T04:49:48.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcc7a4352339

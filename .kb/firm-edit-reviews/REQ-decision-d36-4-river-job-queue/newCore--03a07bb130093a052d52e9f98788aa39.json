@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: revaluations still run through the River client that newRevaluation returns. The merge puts the checks of the agents' trading, the syncs and the view plugins into one list, beside the pages' dependencies and the access of both branches. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: revaluations still run through the River client that newRevaluation returns; it only also gets the job that writes a fief to SpiceDB, on a queue of its own. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:35fe398ccdd68d6d3e229344b5bfd64c1bfae8c9462ddf433cdc5057a9114d7a",
+  "codeHash": "sha256:a1ada0ccfbcea6999088b24cc2bd75642b08326616826adc4bd131c1c00492ee",
   "startLine": 203,
   "endLine": 265,
-  "recordedAt": "2026-12-26T04:08:14.569Z"
+  "recordedAt": "2026-12-26T04:54:11.766Z"
 }

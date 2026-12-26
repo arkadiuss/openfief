@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "access",
   "verdict": "keeps",
-  "note": "Keeps: who can be granted is unchanged; view plugins are kept out until the start's sweeps succeeded. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the grants and what follows them are unchanged; the new field says whose each fief is. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:d4bb7b16d2e1436b73f7b3ab113e63185ff4ea496a020044c4d5473807768b4a",
-  "startLine": 296,
-  "endLine": 307,
-  "recordedAt": "2026-12-26T00:03:39.328Z"
+  "codeHash": "sha256:07dc2ac612df2175b4d02ca50b4841f50a85817f690109ae7200a72e065a1b4f",
+  "startLine": 301,
+  "endLine": 314,
+  "recordedAt": "2026-12-26T04:54:11.766Z"
 }

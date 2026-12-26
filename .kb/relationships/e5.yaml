@@ -1546,3 +1546,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5303d50fe637
+  - type: implements
+    from: SYM-m1-cmd-core-fiefaccess-access-fiefjobs
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-26T04:49:06.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef36c7ca6ced
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefaccess-access-fiefjobs
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T04:49:06.797Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41a0abcb5742
+  - type: executable_for
+    from: SYM-m1-cmd-core-trading-test-builttrading-proposes
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T04:50:13.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3911b07751e
