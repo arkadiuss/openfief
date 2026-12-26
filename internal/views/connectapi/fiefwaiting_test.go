@@ -42,7 +42,9 @@ func TestWhatWaitsIsSentWhole(t *testing.T) {
 		}},
 		Missing:     []views.FiefMissingTransaction{{Order: "o-3", Placed: day}},
 		Unaccounted: []views.FiefOrder{{ID: "o-4", Status: "routed", Unreadable: true, Unaccounted: "forgotten", SettledAt: at}},
+		Unwatched:   []views.FiefOrder{{ID: "o-6", Status: "routed", Unreadable: true}},
 		More:        true,
+		Connected:   true,
 	}}
 	got, err := fiefClient(t, p, &bytes.Buffer{}).GetFiefWaiting(t.Context(), connect.NewRequest(&viewsv1.GetFiefWaitingRequest{SessionToken: "owner", FiefId: "x"}))
 	if err != nil {
@@ -75,10 +77,51 @@ func TestWhatWaitsIsSentWhole(t *testing.T) {
 			Id: "o-4", Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_ROUTED, Unreadable: true,
 			Unaccounted: viewsv1.FiefUnaccounted_FIEF_UNACCOUNTED_FORGOTTEN, SettledByOwnerAt: timestamppb.New(at),
 		}},
-		More: true,
+		UnwatchedOrders:   []*viewsv1.FiefOrder{{Id: "o-6", Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_ROUTED, Unreadable: true}},
+		TradingConnection: viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED,
+		More:              true,
 	}
 	if diff := cmp.Diff(want, got.Msg, protocmp.Transform()); diff != "" {
 		t.Errorf("what waits (-want +got):\n%s", diff)
+	}
+	p.waiting = views.FiefWaiting{}
+	got, err = fiefClient(t, p, &bytes.Buffer{}).GetFiefWaiting(t.Context(), connect.NewRequest(&viewsv1.GetFiefWaitingRequest{SessionToken: "owner", FiefId: "x"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if none := viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_NONE; got.Msg.GetTradingConnection() != none {
+		t.Errorf("without a connection the answer says %v, want %v", got.Msg.GetTradingConnection(), none)
+	}
+}
+
+// TestAnUnreadableFiefIsSentWithItsKills sends one whose record can't be read, with the kill that may
+// be over it, and the disputed price of one that can.
+func TestAnUnreadableFiefIsSentWithItsKills(t *testing.T) {
+	t.Parallel()
+	day, err := kernel.NewDate(2026, time.March, 3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	eur := func(a string) kernel.Money { return money(t, a, "EUR") }
+	usage := views.FiefUsage{Reserved: eur("0"), Cost: eur("0"), ExitReserve: eur("0"), Shortfall: eur("0"), Total: eur("0"), Left: eur("100")}
+	p := &fiefPorts{fiefs: []views.Fief{
+		{ID: "damaged", State: "suspended", Unreadable: true, Kills: []views.FiefKill{{Sleeve: "sleeve-1", Unfinished: true, Uncertain: true}}},
+		{ID: "disputed", State: "active", Lease: eur("100"), Usage: usage, Disputed: []views.FiefDisputedPrice{{Instrument: ledger.Instrument{Symbol: "SYNF"}, Day: day}}},
+	}}
+	got, err := fiefClient(t, p, &bytes.Buffer{}).ListFiefs(t.Context(), connect.NewRequest(&viewsv1.ListFiefsRequest{SessionToken: "owner"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := &viewsv1.Fief{
+		Id: "damaged", State: viewsv1.FiefState_FIEF_STATE_SUSPENDED, Unreadable: true,
+		Kills: []*viewsv1.FiefKill{{Scope: viewsv1.FiefKillScope_FIEF_KILL_SCOPE_SLEEVE, Unfinished: true, Uncertain: true}},
+	}
+	if diff := cmp.Diff(want, got.Msg.GetFiefs()[0], protocmp.Transform()); diff != "" {
+		t.Errorf("the damaged fief (-want +got):\n%s", diff)
+	}
+	prices := []*viewsv1.FiefDisputedPrice{{Instrument: &viewsv1.Instrument{Symbol: "SYNF"}, Date: "2026-03-03"}}
+	if diff := cmp.Diff(prices, got.Msg.GetFiefs()[1].GetDisputedPrices(), protocmp.Transform()); diff != "" {
+		t.Errorf("the disputed prices (-want +got):\n%s", diff)
 	}
 }
 

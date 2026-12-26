@@ -1847,3 +1847,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-701e9d62d882
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkeptfillreason-enumdescriptor
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:42:13.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01630b4781d2
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkeptfillreason-enumdescriptor
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:42:14.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b930383ca4c

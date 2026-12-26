@@ -63,6 +63,8 @@ type Fief struct {
 	// why there is none, is set.
 	Latest   *FiefLatestValue
 	Unvalued *FiefValueUnknown
+	// Disputed are the prices its value needs that are disputed, the newest first.
+	Disputed []FiefDisputedPrice
 
 	Thesis       FiefThesis
 	Holdings     []FiefHolding
@@ -164,6 +166,13 @@ const (
 	FiefValueFailed = "failed"
 )
 
+// FiefDisputedPrice is the price of an instrument on a day that another source disputes, until
+// the owner acknowledges it (D-112).
+type FiefDisputedPrice struct {
+	Instrument ledger.Instrument
+	Day        kernel.Date
+}
+
 // FiefThesis is the version of its thesis a fief's page shows. Version is 0 when
 // the thesis can't be read, and only its ID is known then.
 type FiefThesis struct {
@@ -229,6 +238,9 @@ type FiefKill struct {
 	At            time.Time
 	// Unfinished says that the core still goes on with it.
 	Unfinished bool
+	// Uncertain says that nobody can tell whether it reaches the fief, whose agent and
+	// sleeve can't be read.
+	Uncertain bool
 }
 
 // Reaches says whether the kill is over the fiefs of agent in sleeve.

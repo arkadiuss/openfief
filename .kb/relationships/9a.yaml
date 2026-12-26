@@ -1805,3 +1805,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b45a8fe9c8da
+  - type: covered_by
+    from: SYM-honest-views-fief-fiefdisputedprice
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T07:20:14.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70141119a648
+  - type: implements
+    from: SYM-honest-views-fief-fiefdisputedprice
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:20:14.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd353a112f66

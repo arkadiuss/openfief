@@ -1945,3 +1945,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02f8cf95d7b8
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-test-testnoanswerbutanemptyoneisnothing
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T07:22:01.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-919463e9f67e
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-test-testakillissaidbywhatthecorecando
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T07:22:17.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-091ca7665049

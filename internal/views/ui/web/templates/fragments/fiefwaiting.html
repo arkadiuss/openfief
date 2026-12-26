@@ -6,11 +6,14 @@
 <h3>Orders nobody can account for</h3>
 <p class="muted">Look each of them up at the broker. No page takes your answer yet.</p>
 <ul class="plain fief-orders">{{range .Unaccounted}}
-  <li>
-    <h4>{{if .GetUnreadable}}An order whose record can't be read{{else}}{{.Side}} {{amount .GetQuantity}} {{template "fief-instrument" .GetInstrument}} at {{money .GetLimitPrice}}{{end}} <span class="pill {{.Status.Pill}}">{{.Status.Label}}</span></h4>
-    <p>{{.Status.Says}}</p>
-    <p class="help">{{if not .GetUnreadable}}Booked: <span class="mono">{{amount .GetFilledQuantity}} of {{amount .GetQuantity}}</span>. {{end}}Order {{template "shown-id" .GetId}}</p>
-  </li>{{end}}
+  {{template "fief-lost-order" .}}{{end}}
+</ul>
+{{end}}
+{{if .Unwatched}}
+<h3>Orders open where OpenFief can't see them</h3>
+<p class="muted">Each may still be open at the broker. OpenFief has no trading connection to the account, so it neither cancels it, not even for a kill, nor books what fills. Cancel it at the broker, or start OpenFief with trading switched on again.</p>
+<ul class="plain fief-orders">{{range .Unwatched}}
+  {{template "fief-lost-order" .}}{{end}}
 </ul>
 {{end}}
 {{if .Kept}}
@@ -19,7 +22,7 @@
 <ul class="plain fief-orders">{{range .Kept}}
   <li>
     <h4>{{if .GetQuantity}}{{or .Side "Side not given,"}} {{amount .GetQuantity}} {{if .GetInstrument}}{{template "fief-instrument" .GetInstrument}}{{else}}of an instrument not given{{end}} at {{money .GetPrice}}{{else}}A fill whose record can't be read{{end}} <span class="pill pill-warn">Not booked</span></h4>
-    <p>{{.Why}}{{if .GetOtherAccount}} Its report names another account than this fief's.{{end}} {{if .GetAwaitsRepair}}It waits for OpenFief's records to be repaired, and is booked then. No answer of yours is needed.{{else}}It waits for you to say whether it is this fief's.{{end}}</p>
+    <p>{{.Why}}{{if .GetOtherAccount}} Its report names another account than this fief's.{{end}} {{if .GetAwaitsRepair}}{{if .GetQuantity}}It waits for OpenFief's records to be repaired, and is booked then. No answer of yours is needed.{{else}}It waits for OpenFief's records to be repaired. You can't answer for it before that.{{end}}{{else}}It waits for you to say whether it is this fief's.{{end}}</p>
     <p class="help">{{if .GetQuantity}}Fee <span class="mono">{{money .GetFee}}</span>, {{with .At}}<span class="mono">{{.}}</span>{{else}}no time given{{end}}. {{end}}Fill {{template "shown-id" .GetId}}{{with .GetOrderId}} Order {{template "shown-id" .}}{{end}}</p>
   </li>{{end}}
 </ul>
@@ -58,3 +61,8 @@
 {{if .More}}<p class="alert alert-warn">There are more than this page shows.</p>{{end}}
 {{end}}
 {{define "fief-trade"}}{{sideWord .GetSide}} {{amount .GetQuantity}} {{template "fief-instrument" .GetInstrument}} for {{money .GetTotal}}, fee {{money .GetFee}}, <span class="mono">{{.GetDated}}</span>{{end}}
+{{define "fief-lost-order"}}<li>
+    <h4>{{if .GetUnreadable}}An order whose record can't be read{{else}}{{.Side}} {{amount .GetQuantity}} {{template "fief-instrument" .GetInstrument}} at {{money .GetLimitPrice}}{{end}} <span class="pill {{.Status.Pill}}">{{.Status.Label}}</span></h4>
+    <p>{{.Status.Says}}</p>
+    <p class="help">{{if not .GetUnreadable}}Booked: <span class="mono">{{amount .GetFilledQuantity}} of {{amount .GetQuantity}}</span>. {{end}}Order {{template "shown-id" .GetId}}</p>
+  </li>{{end}}

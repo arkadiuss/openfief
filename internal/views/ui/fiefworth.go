@@ -33,7 +33,11 @@ func worthOf(f *viewsv1.Fief) fiefWorth {
 		if out.Oldest != "" {
 			out.Says = "By the latest prices, the oldest from " + out.Oldest + "."
 		}
-		out.Says += " The drawdown limit is checked by this value."
+		if f.GetState() == viewsv1.FiefState_FIEF_STATE_ACTIVE {
+			out.Says += " The drawdown limit is checked by this value."
+		} else {
+			out.Says += " The drawdown limit is checked again once the fief is active."
+		}
 		if strict == nil {
 			out.Says += " A price is too old, or of unknown age, so this value doesn't raise the peak."
 		}

@@ -81,6 +81,8 @@ func voidingWord(v viewsv1.FiefVoiding) fiefWord {
 // neither is so.
 func whyHeld(f *viewsv1.Fief) fiefWord {
 	switch {
+	case f.GetUnreadable():
+		return fiefWord{} // the core doesn't know
 	case f.GetState() == viewsv1.FiefState_FIEF_STATE_SUSPENDED:
 		return suspensionWord(f.GetSuspension())
 	case f.GetState() == viewsv1.FiefState_FIEF_STATE_PROPOSED && f.GetVoided() != viewsv1.FiefVoiding_FIEF_VOIDING_UNSPECIFIED:
@@ -102,23 +104,12 @@ func killsOf(f *viewsv1.Fief) []fiefKill {
 		if words == "" {
 			words = "A kill holds it"
 		}
+		if k.GetUncertain() {
+			words = "A kill of an agent or a sleeve may hold it"
+		}
 		out = append(out, fiefKill{What: words, At: stamp(k.GetKilledAt())})
 	}
 	return out
-}
-
-// fiefNeeds says what a fief itself, not one of its orders, waits for from the owner;
-// empty for nothing.
-func fiefNeeds(f *viewsv1.Fief) string {
-	switch {
-	case f.GetUnreadable():
-		return ""
-	case f.GetState() == viewsv1.FiefState_FIEF_STATE_PROPOSED:
-		return "This fief is proposed. It opens only when you approve it."
-	case f.GetState() == viewsv1.FiefState_FIEF_STATE_SUSPENDED:
-		return "This fief is suspended. It goes on only when you approve it again."
-	}
-	return ""
 }
 
 // orderWord says what became of what an agent asked to trade (D-249).

@@ -1784,3 +1784,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e3db2c386b8
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testanorderwithoutaconnectionwaitsatthebroker
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T07:22:34.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46bd4781c5dd

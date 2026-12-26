@@ -2,8 +2,10 @@ package ui
 
 import (
 	"net/http"
+	"strings"
 
 	"connectrpc.com/connect"
+	"google.golang.org/protobuf/proto"
 
 	"github.com/arkadiuss/openfief/internal/views/app/answer"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
@@ -19,12 +21,42 @@ type fiefWaits struct {
 	Missing       []*viewsv1.FiefMissingTransaction
 	Changed       []*viewsv1.FiefChangedTransaction
 	Unaccounted   []fiefOrderRow
+	Unwatched     []fiefOrderRow
 	More          bool
+	// Connection is whether the core trades on the fief's account.
+	Connection viewsv1.FiefTradingConnection
+	// none is None.
+	none bool
 }
 
 // None reports that the core said that nothing waits.
-func (w *fiefWaits) None() bool {
-	return !w.Unread && !w.Older && !w.More && len(w.Kept)+len(w.Held)+len(w.Missing)+len(w.Changed)+len(w.Unaccounted) == 0
+func (w *fiefWaits) None() bool { return w.none }
+
+// waitsOf puts the core's answer in words. Nothing waits only by an answer that has nothing else
+// than the trading connection, so whatever a later core adds to it counts, known here or not.
+func waitsOf(got *viewsv1.GetFiefWaitingResponse) fiefWaits {
+	out := fiefWaits{
+		Missing: got.GetMissingTransactions(), Changed: got.GetChangedTransactions(), More: got.GetMore(), Connection: got.GetTradingConnection(),
+		Older: got.GetTradingConnection() == viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_UNSPECIFIED,
+	}
+	out.none = !out.Older && viewsv1.FiefTradingConnection_name[int32(out.Connection)] != "" && proto.Equal(got, &viewsv1.GetFiefWaitingResponse{TradingConnection: out.Connection})
+	for _, k := range got.GetKeptFills() {
+		row := fiefKeptRow{FiefKeptFill: k, Why: keptWords(k.GetReason()), At: stamp(k.GetFilledAt())}
+		if k.GetSide() != viewsv1.TradeSide_TRADE_SIDE_UNSPECIFIED {
+			row.Side = sideWord(k.GetSide())
+		}
+		out.Kept = append(out.Kept, row)
+	}
+	for _, h := range got.GetHeldTransactions() {
+		out.Held = append(out.Held, fiefHeldRow{FiefHeldTransaction: h, Why: heldWords(h.GetReason()), Side: sideWord(h.GetSide())})
+	}
+	for _, o := range got.GetUnaccountedOrders() {
+		out.Unaccounted = append(out.Unaccounted, orderRowOf(o))
+	}
+	for _, o := range got.GetUnwatchedOrders() {
+		out.Unwatched = append(out.Unwatched, orderRowOf(o))
+	}
+	return out
 }
 
 // fiefKeptRow is a fill that isn't booked. Side is empty when its report named none, and At when
@@ -42,10 +74,80 @@ type fiefHeldRow struct {
 	Why, Side string
 }
 
-// NothingWaits reports that nothing of the fief waits for the owner, as far as the core said: a
-// part that it didn't give may have something.
-func (d *fiefData) NothingWaits() bool {
-	return d.Needs == "" && len(d.Kills) == 0 && !d.Waiting.Unread && !d.Waiting.Later && len(d.Waiting.Rows) == 0 && d.Waits.None()
+// fiefAsks is what a fief itself, a kill over it and its prices ask of the owner, each empty for
+// nothing, and whether nothing of the fief waits for them at all.
+type fiefAsks struct {
+	Fief, Kill, Prices string
+	// Nothing is set by asksOf alone.
+	Nothing bool
+}
+
+// asksOf is the one place that says that nothing of a fief waits for the owner. It takes all that
+// may wait, and says so only when each part was given and has nothing: a fief that can't be read,
+// or a state or a part that this UI doesn't know, may have something.
+func asksOf(f *viewsv1.Fief, waits *fiefWaits, orders *fiefList[fiefOrderRow]) fiefAsks {
+	out := fiefAsks{Fief: fiefNeeds(f), Kill: killNeeds(f, waits.Connection), Prices: pricesUnsaid(f)}
+	out.Nothing = out == fiefAsks{} && len(f.GetDisputedPrices()) == 0 && waits.None() &&
+		!orders.Unread && !orders.Later && orders.Next == "" && len(orders.Rows) == 0
+	return out
+}
+
+// fiefNeeds says what a fief itself, not one of its orders, waits for from the owner; empty for
+// nothing.
+func fiefNeeds(f *viewsv1.Fief) string {
+	if f.GetUnreadable() {
+		return unreadableNeeds(f.GetState())
+	}
+	switch f.GetState() {
+	case viewsv1.FiefState_FIEF_STATE_PROPOSED:
+		return "This fief is proposed. It opens only when you approve it."
+	case viewsv1.FiefState_FIEF_STATE_SUSPENDED:
+		return "This fief is suspended. It goes on only when you approve it again."
+	case viewsv1.FiefState_FIEF_STATE_REVOKED:
+		if f.GetHandedOverAt() == nil && len(f.GetHoldings()) > 0 {
+			return "You revoked this fief, and it still has holdings. Sell them or hand them over to its account. No page does that yet."
+		}
+		return ""
+	case viewsv1.FiefState_FIEF_STATE_APPROVED, viewsv1.FiefState_FIEF_STATE_ACTIVE, viewsv1.FiefState_FIEF_STATE_CLOSED:
+		return ""
+	case viewsv1.FiefState_FIEF_STATE_UNSPECIFIED:
+	}
+	return newerCore
+}
+
+// unreadableNeeds says what a fief in the state s waits for whose record can't be read.
+func unreadableNeeds(s viewsv1.FiefState) string {
+	state := map[viewsv1.FiefState]string{
+		viewsv1.FiefState_FIEF_STATE_PROPOSED:  "It is proposed, and opens only when you approve it.",
+		viewsv1.FiefState_FIEF_STATE_APPROVED:  "You approved it, and it can't open before that.",
+		viewsv1.FiefState_FIEF_STATE_ACTIVE:    "It is active, and nothing checks its drawdown limit before that.",
+		viewsv1.FiefState_FIEF_STATE_SUSPENDED: "It is suspended, and goes on only when you approve it again.",
+		viewsv1.FiefState_FIEF_STATE_REVOKED:   "You revoked it. If it still has holdings, they wait for you to sell them or hand them over.",
+		viewsv1.FiefState_FIEF_STATE_CLOSED:    "It is closed.",
+	}[s]
+	if state == "" {
+		state = newerCore
+	}
+	return "The core can't read this fief's record, so this page can't say all that waits for you. The record has to be repaired first. " + state
+}
+
+// pricesUnsaid says that nobody looked whether the price of a holding waits for the owner; empty
+// when the core did.
+func pricesUnsaid(f *viewsv1.Fief) string {
+	open := f.GetState() == viewsv1.FiefState_FIEF_STATE_ACTIVE || f.GetState() == viewsv1.FiefState_FIEF_STATE_SUSPENDED
+	if !open || len(f.GetHoldings()) == 0 || f.GetLatestValue() != nil {
+		return ""
+	}
+	switch f.GetValueUnknown().GetReason() {
+	case viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NO_PRICE, viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_TOO_OLD,
+		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_BEFORE_BUY, viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_OTHER_CURRENCY,
+		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NO_CALENDAR, viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_DISPUTED,
+		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_FLOW_UNVALUED:
+		return ""
+	case viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_UNSPECIFIED, viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED,
+		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_FAILED, viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NO_HISTORY:
+	}
+	return "The core doesn't value this fief now, so this page can't say whether the price of a holding waits for you. Your Inbox says so of every instrument."
 }
 
 // fiefWaits reads what else of the fief waits for the owner.
@@ -57,34 +159,43 @@ func (s *server) fiefWaits(r *http.Request, sess session, id string) (fiefWaits,
 	if err != nil {
 		return fiefWaits{Unread: true}, s.partFailed(r, "GetFiefWaiting", err)
 	}
-	out := fiefWaits{Missing: got.Msg.GetMissingTransactions(), Changed: got.Msg.GetChangedTransactions(), More: got.Msg.GetMore()}
-	for _, k := range got.Msg.GetKeptFills() {
-		row := fiefKeptRow{FiefKeptFill: k, Why: keptWords(k.GetReason()), At: stamp(k.GetFilledAt())}
-		if k.GetSide() != viewsv1.TradeSide_TRADE_SIDE_UNSPECIFIED {
-			row.Side = sideWord(k.GetSide())
-		}
-		out.Kept = append(out.Kept, row)
-	}
-	for _, h := range got.Msg.GetHeldTransactions() {
-		out.Held = append(out.Held, fiefHeldRow{FiefHeldTransaction: h, Why: heldWords(h.GetReason()), Side: sideWord(h.GetSide())})
-	}
-	for _, o := range got.Msg.GetUnaccountedOrders() {
-		out.Unaccounted = append(out.Unaccounted, orderRowOf(o))
-	}
-	return out, nil
+	return waitsOf(got.Msg), nil
 }
 
-// killNeeds says what a kill over the fief leaves to the owner; empty without one.
-func killNeeds(f *viewsv1.Fief) string {
-	if len(f.GetKills()) == 0 {
-		return ""
-	}
+// killNeeds says what the kills over the fief leave to the owner; empty without one.
+func killNeeds(f *viewsv1.Fief, connection viewsv1.FiefTradingConnection) string {
+	var over, unfinished, uncertain bool
 	for _, k := range f.GetKills() {
-		if k.GetUnfinished() {
-			return "A kill over it isn't finished: OpenFief still goes on with it, and orders may be open at the broker until it is. It stands until you clear it."
+		if k.GetUncertain() {
+			uncertain = true
+			continue
 		}
+		over, unfinished = true, unfinished || k.GetUnfinished()
 	}
-	return "A kill over it stands until you clear it."
+	out := ""
+	switch {
+	case unfinished:
+		out = unfinishedKill(connection)
+	case over:
+		out = "A kill over it stands until you clear it."
+	}
+	if uncertain {
+		out += " A kill of an agent or a sleeve may be over it. The core can't read which agent and sleeve are its own."
+	}
+	return strings.TrimSpace(out)
+}
+
+// unfinishedKill says what of a kill that isn't finished is still to do: nothing goes on with it
+// at a broker that the core has no trading connection to.
+func unfinishedKill(connection viewsv1.FiefTradingConnection) string {
+	switch connection {
+	case viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED:
+		return "A kill over it isn't finished: OpenFief still goes on with it, and orders may be open at the broker until it is. It stands until you clear it."
+	case viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_NONE:
+		return "A kill over it isn't finished, and OpenFief has no trading connection to its account, so it cancels nothing there. An order that is open at the broker stays open until you cancel it there. The kill stands until you clear it."
+	case viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_UNSPECIFIED:
+	}
+	return "A kill over it isn't finished, and orders may be open at the broker. It stands until you clear it."
 }
 
 // keptWords says why a fill isn't booked (D-294).

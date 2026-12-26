@@ -19,6 +19,11 @@ type FiefWaiting struct {
 	Changed   []FiefChangedTransaction
 	// Unaccounted are the orders whose end nobody can say, for the owner to settle.
 	Unaccounted []FiefOrder
+	// Unwatched are the other orders that may be open at a broker the core has no trading
+	// connection to: nothing cancels them or books what fills.
+	Unwatched []FiefOrder
+	// Connected says that the core trades on the fief's account.
+	Connected bool
 	// More says that there are more of any kind than these.
 	More bool
 }

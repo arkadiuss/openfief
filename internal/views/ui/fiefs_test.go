@@ -178,7 +178,7 @@ func TestAFiefsPageSaysWhyItIsHeld(t *testing.T) {
 			[]string{"Handed over", "The lease is over, and nothing uses it.", "Its account took over what it held on", "Its text can't be read.", "Nothing waits for you.", "Its agent has asked for no trade yet.", "Nothing is recorded yet."},
 			[]string{"banner", "of the lease used", "<dt>Left"},
 		},
-		{unreadableFiefID, []string{"its terms, thesis and budget aren't here", "Orders and fills", "History"}, []string{`id="budget"`, `id="terms"`, `id="thesis"`}},
+		{unreadableFiefID, []string{"its terms, thesis and budget aren't here", "Orders and fills", "History", "Kills that stand", "A kill of an agent or a sleeve may hold it since", "The record has to be repaired first. It is active"}, []string{nothingWaits, "A kill holds it", `id="budget"`, `id="terms"`, `id="thesis"`}},
 	} {
 		rec := h.serve(t, withSession(request(http.MethodGet, fiefsPath+"/"+tt.id, ""), ownerSession))
 		wantStatus(t, rec, http.StatusOK)

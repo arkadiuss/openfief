@@ -16,7 +16,10 @@ func (s *fiefService) GetFiefWaiting(ctx context.Context, req *connect.Request[v
 	if err != nil {
 		return nil, s.fail(ctx, err)
 	}
-	out := &viewsv1.GetFiefWaitingResponse{More: got.More}
+	out := &viewsv1.GetFiefWaitingResponse{More: got.More, TradingConnection: viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_NONE}
+	if got.Connected {
+		out.TradingConnection = viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED
+	}
 	for i := range got.KeptFills {
 		out.KeptFills = append(out.KeptFills, pbKeptFill(&got.KeptFills[i]))
 	}
@@ -36,6 +39,9 @@ func (s *fiefService) GetFiefWaiting(ctx context.Context, req *connect.Request[v
 	}
 	for i := range got.Unaccounted {
 		out.UnaccountedOrders = append(out.UnaccountedOrders, pbFiefOrder(&got.Unaccounted[i]))
+	}
+	for i := range got.Unwatched {
+		out.UnwatchedOrders = append(out.UnwatchedOrders, pbFiefOrder(&got.Unwatched[i]))
 	}
 	return connect.NewResponse(out), nil
 }
@@ -89,6 +95,17 @@ func pbValueUnknown(u *views.FiefValueUnknown) *viewsv1.FiefValueUnknown {
 		Reason:     fiefWord[viewsv1.FiefValueUnknownReason](viewsv1.FiefValueUnknownReason_value, "FIEF_VALUE_UNKNOWN_REASON_", u.Why),
 		Instrument: pbNamed(u.Instrument),
 	}
+}
+
+func pbDisputed(prices []views.FiefDisputedPrice) []*viewsv1.FiefDisputedPrice {
+	if len(prices) == 0 {
+		return nil
+	}
+	out := make([]*viewsv1.FiefDisputedPrice, 0, len(prices))
+	for i := range prices {
+		out = append(out, &viewsv1.FiefDisputedPrice{Instrument: pbTraded(prices[i].Instrument), Date: prices[i].Day.String()})
+	}
+	return out
 }
 
 // pbNamed converts an instrument that may be none.

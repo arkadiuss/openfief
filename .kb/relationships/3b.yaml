@@ -1574,3 +1574,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee159cecb727
+  - type: covered_by
+    from: SYM-honest-fiefs-app-worth-disputedin
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T07:19:59.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2c97998112e
+  - type: implements
+    from: SYM-honest-fiefs-app-worth-disputedin
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:19:59.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5814311064c0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-getunwatchedorders
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:45:03.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-134d4e5f8e11
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-getunwatchedorders
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:45:03.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0336efe7eb3

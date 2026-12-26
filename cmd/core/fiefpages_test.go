@@ -53,6 +53,7 @@ func (f *ledgerFixture) pages() *fiefPages {
 	return &fiefPages{
 		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: fiefNames{}, accounts: fiefNames{}, sleeves: fiefNames{},
 		closes: pricedCloses{prices: pricesOf{}}, today: valuationpg.TodayIn(time.UTC, time.Now), log: slog.New(slog.DiscardHandler),
+		connections: tradingConnections{{account: "account-1"}, {account: "account-2"}},
 	}
 }
 

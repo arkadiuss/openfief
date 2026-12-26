@@ -163,10 +163,8 @@ type fiefData struct {
 	// when neither is so.
 	Why   fiefWord
 	Kills []fiefKill
-	// Needs is what the fief itself waits for from the owner; empty for nothing.
-	Needs string
-	// KillNeeds is what a kill over it leaves to the owner; empty without one.
-	KillNeeds string
+	// Asks is what it and what is over it wait for from the owner, or that nothing waits.
+	Asks fiefAsks
 	// Waits is what else of it waits for the owner.
 	Waits   fiefWaits
 	Thesis  fiefThesis
@@ -188,6 +186,11 @@ func (d *fiefData) Suspended() bool {
 
 // Proposed reports whether the fief still waits to be approved.
 func (d *fiefData) Proposed() bool { return d.GetState() == viewsv1.FiefState_FIEF_STATE_PROPOSED }
+
+// ToApprove reports whether the owner may find something of the fief to approve.
+func (d *fiefData) ToApprove() bool {
+	return d.Approvals && (len(d.Waiting.Rows) > 0 || (!d.GetUnreadable() && (d.Proposed() || d.Suspended())))
+}
 
 // fiefKill is a kill that still holds the fief.
 type fiefKill struct{ What, At string }
@@ -255,7 +258,7 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 	f := got.Msg.GetFief()
 	data := &fiefData{
 		fiefRow: fiefRowOf(f), Crumbs: []crumb{{Href: accountsPath, Text: accountsTitle}, {Href: fiefsPath, Text: fiefsTitle}, {Text: "Fief"}},
-		Why: whyHeld(f), Kills: killsOf(f), Needs: fiefNeeds(f), KillNeeds: killNeeds(f), Thesis: thesisOf(f.GetThesis()), Approvals: sess.Inbox.Approvals.Served,
+		Why: whyHeld(f), Kills: killsOf(f), Thesis: thesisOf(f.GetThesis()), Approvals: sess.Inbox.Approvals.Served,
 	}
 	if unpriced(f) {
 		data.NoPrice = s.fiefPrices(r, sess).Says
@@ -264,6 +267,7 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 		s.fiefsFailed(w, r, "GetFief", err)
 		return
 	}
+	data.Asks = asksOf(f, &data.Waits, &data.Waiting)
 	s.show(w, r, http.StatusOK, "fief", page{Title: "Fief", Session: &sess, Data: data})
 }
 

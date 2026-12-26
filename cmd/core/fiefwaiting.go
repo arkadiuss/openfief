@@ -61,7 +61,7 @@ func (p *fiefPages) Waiting(ctx context.Context, id string) (views.FiefWaiting, 
 		return views.FiefWaiting{}, err //nolint:wrapcheck // the store says what it did
 	}
 	var out views.FiefWaiting
-	for _, read := range []func(context.Context, fiefs.ID, ledger.AccountID, *views.FiefWaiting) error{p.keptFills, p.held, p.missing, p.changed, p.unaccounted} {
+	for _, read := range []func(context.Context, fiefs.ID, ledger.AccountID, *views.FiefWaiting) error{p.keptFills, p.held, p.missing, p.changed, p.unaccounted, p.unwatched} {
 		if err := read(ctx, fief, account, &out); err != nil {
 			return views.FiefWaiting{}, err
 		}
@@ -87,6 +87,7 @@ func (p *fiefPages) keptFills(ctx context.Context, fief fiefs.ID, account ledger
 		reports, err := p.intents.KeptReports(ctx, name.Account, name.Fill)
 		switch {
 		case errors.Is(err, executionapp.ErrCorrupt):
+			kept.AwaitsRepair = true // nobody can answer for what nobody can read
 			p.log.LogAttrs(ctx, slog.LevelError, "a kept fill's record can't be read", slog.String("error", kernel.LogSafe(err, executionapp.ErrCorrupt)))
 		case err != nil:
 			return err //nolint:wrapcheck // the store says what it did
@@ -213,6 +214,29 @@ func (p *fiefPages) unaccounted(ctx context.Context, fief fiefs.ID, _ ledger.Acc
 		}
 		o.Unaccounted = string(ended.unaccounted[id])
 		out.Unaccounted = append(out.Unaccounted, o)
+	}
+	return nil
+}
+
+// unwatched adds the orders that may be open at a broker the core has no trading connection to,
+// which the attention item orders-unwatched is about. One nobody can account for is told of as
+// that.
+func (p *fiefPages) unwatched(ctx context.Context, fief fiefs.ID, account ledger.AccountID, out *views.FiefWaiting) error {
+	connected := p.connections.accounts()
+	out.Connected = slices.Contains(connected, account)
+	open, err := p.intents.AtBroker(ctx, fief)
+	if err != nil {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	open = slices.DeleteFunc(open, func(o executionapp.OpenOrder) bool {
+		return slices.Contains(connected, o.Account) || slices.ContainsFunc(out.Unaccounted, func(u views.FiefOrder) bool { return u.ID == string(o.Intent) })
+	})
+	for _, id := range cutTo(out, open) {
+		o, err := p.order(ctx, id.Intent)
+		if err != nil {
+			return err
+		}
+		out.Unwatched = append(out.Unwatched, o)
 	}
 	return nil
 }

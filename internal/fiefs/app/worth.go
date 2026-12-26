@@ -1,6 +1,7 @@
 package app
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -99,6 +100,16 @@ type survey struct {
 	unknown *fiefs.ValueUnknownError
 	// closes are those of that moment.
 	closes map[ledger.Instrument]fiefs.Close
+	// disputed are the closes that another source disputes, of that moment and of the days that
+	// had no value.
+	disputed []DisputedClose
+}
+
+// DisputedClose is the close of a day that nothing is valued by until the owner acknowledges how
+// another source's differs from it (D-112).
+type DisputedClose struct {
+	Instrument ledger.Instrument
+	Day        kernel.Date
 }
 
 // Worth tells what fiefs are worth, from what they held and the stored closes, and keeps
@@ -269,14 +280,17 @@ type WorthNow struct {
 	// Oldest is the day of the oldest close that Latest is by, zero for a fief that holds only
 	// cash.
 	Oldest kernel.Date
+	// Disputed are the closes that the value now or that of a day without one needs and that
+	// another source disputes, the newest first. They are known whatever else keeps the value
+	// from being known, but for a fief whose holdings weren't stored.
+	Disputed []DisputedClose
 }
 
 // Current returns what the open fief r is worth now. It is Look without what Look stores and
-// judges: it writes nothing and needs no lock, so the days it values are valued again.
+// judges: it stores no value and needs no lock, so the days it values are valued again. The one
+// thing that it may have stored is the source of an instrument whose prices nothing had asked for
+// yet, which the first to ask records (D-94).
 func (w *Worth) Current(ctx context.Context, r *Record) (WorthNow, error) {
-	if r.Unvalued {
-		return WorthNow{Unknown: &fiefs.ValueUnknownError{Why: fiefs.UnknownFlowWaits}}, nil
-	}
 	at, err := w.store.Now(ctx)
 	if err != nil {
 		return WorthNow{}, fmt.Errorf("reading the time: %w", err)
@@ -289,12 +303,15 @@ func (w *Worth) Current(ctx context.Context, r *Record) (WorthNow, error) {
 	if err != nil {
 		return WorthNow{}, err
 	}
+	if r.Unvalued {
+		return WorthNow{Unknown: &fiefs.ValueUnknownError{Why: fiefs.UnknownFlowWaits}, Disputed: s.disputed}, nil
+	}
 	look, err := s.look(book, w.loc)
 	if err != nil || look.Unknown != nil {
-		return WorthNow{Unknown: look.Unknown}, err
+		return WorthNow{Unknown: look.Unknown, Disputed: s.disputed}, err
 	}
 	latest := look.Found[len(look.Found)-1]
-	out := WorthNow{Latest: &latest, Oldest: book.OldestClose(s.closes)}
+	out := WorthNow{Latest: &latest, Oldest: book.OldestClose(s.closes), Disputed: s.disputed}
 	if s.unknown == nil {
 		out.Strict = &fiefs.Valuation{Peak: latest.Peak, Value: s.value}
 	}
@@ -384,13 +401,30 @@ func (w *Worth) survey(ctx context.Context, r *Record, book *StoredBook) (*surve
 	if len(closes) != len(moments) {
 		return nil, errClosesShort
 	}
-	s := &survey{history: h, closes: closes[len(days)]}
+	s := &survey{history: h, closes: closes[len(days)], disputed: disputedIn(books, closes)}
 	s.value, err = book.Value(s.closes)
 	s.unknown, _ = errors.AsType[*fiefs.ValueUnknownError](err)
 	// Whether a close is final depends on what the fief has now, also before a past flow.
 	now := r.Fief.Budget.Book()
 	s.addDays(days, books, closes, &now)
 	return s, nil
+}
+
+// disputedIn returns the disputed ones of the closes of what each of the books holds, the newest
+// day first.
+func disputedIn(books []*fiefs.Book, closes []map[ledger.Instrument]fiefs.Close) []DisputedClose {
+	var out []DisputedClose
+	for i, b := range books {
+		for in := range b.Units {
+			if c := closes[i][in]; c.Unknown == fiefs.UnknownPriceDisputed && !slices.Contains(out, DisputedClose{Instrument: in, Day: c.Day}) {
+				out = append(out, DisputedClose{Instrument: in, Day: c.Day})
+			}
+		}
+	}
+	slices.SortFunc(out, func(a, b DisputedClose) int {
+		return cmp.Or(b.Day.Compare(a.Day), cmp.Compare(a.Instrument.String(), b.Instrument.String()))
+	})
+	return out
 }
 
 // addDays gives each of days its value, by what the fief held at its end and the closes

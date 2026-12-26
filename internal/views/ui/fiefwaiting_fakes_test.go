@@ -21,6 +21,11 @@ func suspendedOrders() []*viewsv1.FiefOrder {
 	return []*viewsv1.FiefOrder{lost, settled}
 }
 
+// quietWaits is the answer of a core that trades on the account, and has nothing that waits.
+func quietWaits() *viewsv1.GetFiefWaitingResponse {
+	return &viewsv1.GetFiefWaitingResponse{TradingConnection: viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED}
+}
+
 // suspendedWaits are the first of these, and two kept fills: one for the owner to answer, whose
 // report said little, and one that waits for a repair.
 func suspendedWaits() *viewsv1.GetFiefWaitingResponse {
@@ -33,6 +38,7 @@ func suspendedWaits() *viewsv1.GetFiefWaitingResponse {
 			{Id: "exec-2", Reason: viewsv1.FiefKeptFillReason_FIEF_KEPT_FILL_REASON_UNREADABLE, AwaitsRepair: true, Quantity: "4", Price: eur("12.00"), Fee: eur("0.50"), FilledAt: fiefTime(75)},
 		},
 		UnaccountedOrders: suspendedOrders()[:1],
+		TradingConnection: viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED,
 	}
 }
 
@@ -65,6 +71,7 @@ func manualWaits() *viewsv1.GetFiefWaitingResponse {
 			},
 			{Id: "import-2", OrderId: "intent-placed", Reason: viewsv1.FiefHeldReason_FIEF_HELD_REASON_OTHER_DAY},
 		},
+		TradingConnection:   viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_NONE,
 		MissingTransactions: []*viewsv1.FiefMissingTransaction{{OrderId: "intent-placed", PlacedOn: "2026-03-03"}},
 		ChangedTransactions: []*viewsv1.FiefChangedTransaction{
 			{Id: "import-3", OrderId: "intent-changed", Booked: boughtFor("50.00"), Imported: []*viewsv1.FiefImportedTrade{boughtFor("51.00")}},

@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"log/slog"
+	"slices"
 	"testing"
 	"time"
 
@@ -11,6 +12,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -21,11 +23,13 @@ import (
 
 // What a fief's page says of what waits for the owner, and of what the fief is worth.
 
-// wantWaiting checks what else of the fief waits for the owner.
+// wantWaiting checks what else of the fief waits for the owner. Whether the core trades on its
+// account is for TestAnOrderWithoutAConnectionWaitsAtTheBroker.
 func wantWaiting(t *testing.T, pages *fiefPages, fief string, want *views.FiefWaiting) {
 	t.Helper()
 	got, err := pages.Waiting(t.Context(), fief)
 	noErr(t, "reading what waits", err)
+	got.Connected = want.Connected
 	if diff := cmp.Diff(*want, got, asViews()); diff != "" {
 		t.Errorf("what of %s waits (-want +got):\n%s", fief, diff)
 	}
@@ -88,6 +92,140 @@ func TestAFillThatWaitsForARepairIsSaid(t *testing.T) {
 	}
 }
 
+// TestAKeptFillWithoutAReportAwaitsARepair keeps a fill whose report's currency there is none of:
+// nobody can answer for what nobody can read.
+func TestAKeptFillWithoutAReportAwaitsARepair(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	kept := answeredFills(t)["no time"]
+	_, fill := kept.wrong(t, f)
+	f.exec(t,
+		"ALTER TABLE execution.unbooked_fill DISABLE TRIGGER USER",
+		"UPDATE execution.unbooked_fill SET price = repeat('9', 500)::numeric",
+		"ALTER TABLE execution.unbooked_fill ENABLE TRIGGER USER",
+	)
+	wantWaiting(t, f.pages(), "fief-1", &views.FiefWaiting{KeptFills: []views.FiefKeptFill{{ID: string(fill.ID), Order: "buy-2", AwaitsRepair: true}}})
+}
+
+// TestAnOrderWithoutAConnectionWaitsAtTheBroker leaves an order at the broker and one whose sending
+// nobody answered yet, and takes the core's connection to their account away: both wait on the
+// fief's page, as many as the attention item orders-unwatched counts.
+func TestAnOrderWithoutAConnectionWaitsAtTheBroker(t *testing.T) {
+	t.Parallel()
+	f := newGatewayFixture(t)
+	f.trading(t, "fief-1")
+	f.trading(t, "fief-2")
+	f.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	f.run(t)
+	sent := f.routed(t, "fief-1", "buy-2", execution.SideBuy, 1)
+	f.conn.FaultNext(brokertest.LoseRequest)
+	if err := f.gateway.Place(t.Context(), sent); !errors.Is(err, brokertest.ErrLost) {
+		t.Fatalf("placing: %v, want ErrLost", err)
+	}
+	f.submit(t, "fief-1", "buy-3", execution.SideBuy, 1) // not sent
+	wantUnwatched := func(fief string, connections tradingConnections, connected bool, want ...string) {
+		t.Helper()
+		pages := f.pages()
+		pages.connections = connections
+		got, err := pages.Waiting(t.Context(), fief)
+		noErr(t, "reading what waits", err)
+		ids := make([]string, 0, len(got.Unwatched))
+		for i := range got.Unwatched {
+			ids = append(ids, got.Unwatched[i].ID)
+		}
+		if !slices.Equal(ids, want) || got.Connected != connected {
+			t.Errorf("%s with %v: connected %t and unwatched %v, want %t and %v", fief, connections.accounts(), got.Connected, ids, connected, want)
+		}
+	}
+	wantUnwatched("fief-1", tradingConnections{{account: "account-1"}}, true)
+	wantUnwatched("fief-1", tradingConnections{{account: "account-2"}}, false, "buy-1", "buy-2")
+	wantUnwatched("fief-1", nil, false, "buy-1", "buy-2")
+	wantUnwatched("fief-2", nil, false)
+	open, err := executionpg.New(joined(f.pool)).OpenOrdersByAccount(t.Context())
+	noErr(t, "counting the open orders", err)
+	if diff := cmp.Diff([]executionapp.OpenAt{{Account: "account-1", Orders: 2}}, open); diff != "" {
+		t.Errorf("what orders-unwatched counts (-want +got):\n%s", diff)
+	}
+}
+
+// TestAnOrderByHandIsTheOwnersToWatch marks an order as placed by hand, and has a part of it filled: no connection ever watches
+// it, and the page doesn't tell the owner to cancel it.
+func TestAnOrderByHandIsTheOwnersToWatch(t *testing.T) {
+	t.Parallel()
+	f := newHandFixture(t)
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	f.mark(t, "buy-1")
+	wantWaiting(t, f.byHand(), "fief-1", &views.FiefWaiting{})
+	f.bought(t, "7", 3, 10, "1000")
+	f.match(t)
+	// No use case books a part of one yet.
+	f.exec(t, "UPDATE execution.broker_order SET state = 'partially_filled' WHERE intent_id = 'buy-1'")
+	wantWaiting(t, f.byHand(), "fief-1", &views.FiefWaiting{})
+	f.exec(t, "UPDATE execution.broker_order SET state = 'committed' WHERE intent_id = 'buy-1'")
+}
+
+// TestAFiefThatCantBeReadHasItsKills damages a fief under each kind of kill: one of everything is
+// over it, one of an agent or a sleeve may be, and none is over a fief that is closed.
+func TestAFiefThatCantBeReadHasItsKills(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "1000", fiefs.ModeAutotrade)
+	for _, s := range []fiefsapp.Scope{{}, {Agent: "agent-7"}, {Sleeve: "sleeve-7"}} {
+		_, err := f.ledger.Kill(t.Context(), s, ownerSessionID)
+		noErr(t, "killing", err)
+	}
+	f.exec(t, "UPDATE fiefs.fief SET reserved = reserved + 1 WHERE fief_id = 'fief-1'")
+	got, err := f.pages().Fief(t.Context(), "fief-1")
+	noErr(t, "reading the page", err)
+	if !got.Unreadable || got.State != "suspended" || len(got.Kills) != 3 {
+		t.Fatalf("the fief is %+v, want it suspended, unreadable and with three kills", got)
+	}
+	for _, k := range got.Kills {
+		if everything := k.Agent == "" && k.Sleeve == ""; k.Uncertain == everything {
+			t.Errorf("the kill %+v is uncertain: %t", k, k.Uncertain)
+		}
+	}
+	over := unreadableFief(&fiefsapp.Listed{ID: "fief-2", State: fiefs.StateClosed}, &fiefSurroundings{kills: got.Kills})
+	if len(over.Kills) != 0 {
+		t.Errorf("a closed fief has the kills %+v", over.Kills)
+	}
+}
+
+// TestADisputedPriceWaitsOnTheFiefsPage has a second source dispute a close that the value needs:
+// the page names it until the owner acknowledges the difference, also once newer prices are there.
+func TestADisputedPriceWaitsOnTheFiefsPage(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.holding(t)
+	f.closeOf(t, "2026-03-03", "90")
+	f.crossCheck(t, "2026-03-03", "100")
+	pages := f.pages()
+	pages.values = f.worth
+	wantDisputed := func(want ...views.FiefDisputedPrice) {
+		t.Helper()
+		got, err := pages.Fief(t.Context(), "fief-1")
+		noErr(t, "reading the page", err)
+		if diff := cmp.Diff(want, got.Disputed, asViews()); diff != "" {
+			t.Errorf("the disputed prices (-want +got):\n%s", diff)
+		}
+	}
+	tuesday := views.FiefDisputedPrice{Instrument: f.in, Day: demoDate(t, "2026-03-03")}
+	f.on(t, "2026-03-04")
+	wantDisputed(tuesday)
+	f.closeOf(t, "2026-03-04", "91")
+	f.on(t, "2026-03-05")
+	wantDisputed(tuesday) // Tuesday has no value yet
+	r := f.get(t, "fief-1")
+	r.Unvalued = true // a cash flow waits for the value
+	now, err := f.worth.Current(t.Context(), &r)
+	noErr(t, "valuing the fief", err)
+	if len(now.Disputed) != 1 || now.Unknown == nil || now.Unknown.Why != fiefs.UnknownFlowWaits {
+		t.Errorf("with a flow that waits: %+v, want that said and the disputed price", now)
+	}
+	f.acknowledge(t)
+	wantDisputed()
+}
+
 // TestAnOrderNobodyCanAccountForIsNoNormalOne loses the call that places an order: its page says
 // that nobody can account for it, and once the owner has settled it that they did.
 func TestAnOrderNobodyCanAccountForIsNoNormalOne(t *testing.T) {
@@ -111,6 +249,14 @@ func TestAnOrderNobodyCanAccountForIsNoNormalOne(t *testing.T) {
 	}
 	listed := *o
 	listed.SubmittedAt = time.Time{} // the list alone has it
+	wantWaiting(t, pages, "fief-1", &views.FiefWaiting{Unaccounted: []views.FiefOrder{listed}})
+	// It may be open at the broker, and without a connection it is still told of once.
+	open, err := pages.intents.AtBroker(t.Context(), "fief-1")
+	noErr(t, "reading the open orders", err)
+	if len(open) != 1 || open[0].Intent != id {
+		t.Errorf("the orders that may be open are %+v, want %s", open, id)
+	}
+	pages.connections = nil
 	wantWaiting(t, pages, "fief-1", &views.FiefWaiting{Unaccounted: []views.FiefOrder{listed}})
 	wantWaiting(t, pages, "fief-2", &views.FiefWaiting{})
 
@@ -309,10 +455,10 @@ func TestOnlyACoreThatTradesValuesFiefs(t *testing.T) {
 	t.Parallel()
 	b := buildTradingOn(t)
 	deps := &connectorDeps{pool: b.pool, ledger: b.books, log: slog.New(slog.DiscardHandler)}
-	if got := newFiefPages(deps, nil); got.values != nil {
-		t.Error("a core that doesn't trade values fiefs")
+	if got := newFiefPages(deps, nil); got.values != nil || len(got.connections) != 0 {
+		t.Error("a core that doesn't trade values fiefs or has a connection")
 	}
-	if got := newFiefPages(deps, b.trading); b.worth == nil || got.values != fiefValuer(b.worth) {
-		t.Error("the pages don't value fiefs as the check of the limit does")
+	if got := newFiefPages(deps, b.trading); b.worth == nil || got.values != fiefValuer(b.worth) || len(got.connections) != 1 {
+		t.Error("the pages don't value fiefs as the check of the limit does, or lack the connection")
 	}
 }

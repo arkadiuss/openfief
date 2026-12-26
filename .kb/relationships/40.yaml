@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46cc85da8bc2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdisputedprice-protoreflect
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:40:16.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8736ad9fcad5
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdisputedprice-protoreflect
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:40:16.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d11149b9e73

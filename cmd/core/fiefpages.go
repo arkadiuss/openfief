@@ -54,6 +54,8 @@ type fiefPages struct {
 	// values is nil while the core trades nowhere: a page then says that nothing values the
 	// fief.
 	values fiefValuer
+	// connections are the trading connections the core has, none while its trading is off.
+	connections tradingConnections
 	// closes tells which of the instruments a fief may trade have a price today.
 	closes ingestapp.StoredCloses
 	today  func() kernel.Date
@@ -79,7 +81,7 @@ func newFiefPages(d *connectorDeps, t *trading) *fiefPages {
 		closes: d.closes, today: d.today, log: d.log,
 	}
 	if t != nil {
-		out.values = t.worth
+		out.values, out.connections = t.worth, t.connections
 	}
 	return out
 }
@@ -333,7 +335,7 @@ func (p *fiefPages) readFief(ctx context.Context, l fiefsapp.Listed, around *fie
 	r, err := p.fiefs.Read(ctx, l.ID)
 	if errors.Is(err, fiefsapp.ErrCorrupt) {
 		p.log.LogAttrs(ctx, slog.LevelError, "a fief's record can't be read", slog.String("error", kernel.LogSafe(err, fiefsapp.ErrCorrupt)))
-		return views.Fief{ID: string(l.ID), State: string(l.State), Since: l.Since, Unreadable: true}, nil
+		return unreadableFief(&l, around), nil
 	}
 	if err != nil {
 		return views.Fief{}, err //nolint:wrapcheck // the store says what it did
@@ -353,6 +355,33 @@ func (p *fiefPages) readFief(ctx context.Context, l fiefsapp.Listed, around *fie
 	out.Thesis = views.NewFiefThesis(r.Thesis, p.thesis(ctx, r.Thesis, r.ThesisVersion), r.ThesisVersion.Number)
 	p.value(ctx, &r, &out)
 	return out, nil
+}
+
+// disputedView returns the newest of the disputed closes, as many as a page shows.
+func disputedView(closes []fiefsapp.DisputedClose) []views.FiefDisputedPrice {
+	if len(closes) == 0 {
+		return nil
+	}
+	shown, _ := views.CutFiefWaiting(closes)
+	out := make([]views.FiefDisputedPrice, 0, len(shown))
+	for _, d := range shown {
+		out = append(out, views.FiefDisputedPrice{Instrument: d.Instrument, Day: d.Day})
+	}
+	return out
+}
+
+// unreadableFief is what is known of the fief l whose rows make no fief. A kill of an agent or a
+// sleeve may be over it: nobody can tell which its own are.
+func unreadableFief(l *fiefsapp.Listed, around *fiefSurroundings) views.Fief {
+	out := views.Fief{ID: string(l.ID), State: string(l.State), Since: l.Since, Unreadable: true}
+	if out.Over() {
+		return out
+	}
+	for _, k := range around.kills {
+		k.Uncertain = !k.Reaches("", "")
+		out.Kills = append(out.Kills, k)
+	}
+	return out
 }
 
 // thesis returns the versions of the thesis id, or none when it can't be read:
@@ -389,6 +418,7 @@ func (p *fiefPages) value(ctx context.Context, r *fiefsapp.Record, out *views.Fi
 		return
 	}
 	now, err := p.values.Current(ctx, r)
+	out.Disputed = disputedView(now.Disputed)
 	if err == nil && now.Unknown != nil {
 		out.Unvalued = &views.FiefValueUnknown{Why: string(now.Unknown.Why), Instrument: now.Unknown.Instrument}
 		return

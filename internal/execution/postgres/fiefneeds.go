@@ -69,6 +69,17 @@ func (s *Store) BookedByHand(ctx context.Context, fief fiefs.ID) ([]app.HandFill
 		ORDER BY h.matched_at, h.trade_id`, scanHandFill, string(fief))
 }
 
+// AtBroker returns the fief's orders that may be open at a broker, by the states that
+// OpenOrdersByAccount counts them by. One the owner placed by hand is theirs to watch.
+func (s *Store) AtBroker(ctx context.Context, fief fiefs.ID) ([]app.OpenOrder, error) {
+	return listed(ctx, s, "the fief's open orders", `
+		SELECT i.intent_id, COALESCE(o.broker_order_id, ''), COALESCE(o.account_id, p.account_id)
+		FROM execution.intent i LEFT JOIN execution.broker_order o USING (intent_id) LEFT JOIN execution.placement p USING (intent_id)
+		WHERE i.fief_id = $1 AND i.route <> 'by_hand'
+			AND (o.state IN ('working', 'partially_filled') OR (o.intent_id IS NULL AND i.state = 'routed' AND p.state IN ('sending', 'unknown')))
+		ORDER BY i.intent_id`, pgx.RowToStructByPos[app.OpenOrder], string(fief))
+}
+
 // SettledByOwner returns when the owner last settled each of the fief's orders on their word
 // (KeepSettled), whether an approval named it since or not.
 func (s *Store) SettledByOwner(ctx context.Context, fief fiefs.ID) (map[execution.IntentID]time.Time, error) {

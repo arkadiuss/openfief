@@ -1,11 +1,15 @@
 package ui
 
 import (
+	"cmp"
+	"maps"
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
 
 	"connectrpc.com/connect"
+	"google.golang.org/protobuf/reflect/protoreflect"
 
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
@@ -44,7 +48,8 @@ func TestAFiefsPageSaysWhatWaitsForTheOwner(t *testing.T) {
 	wantStatus(t, rec, http.StatusOK)
 	waiting := part(t, rec.Body.String(), "waiting")
 	wantIn(t, waiting,
-		"It goes on only when you approve it again.", "A kill over it isn't finished",
+		"It goes on only when you approve it again.", "A kill over it isn't finished: OpenFief still goes on with it",
+		"Prices that two sources disagree on", "until you acknowledge the difference", "2026-03-04",
 		"Unaccounted for", "The broker never answered when it was sent", "until you settle it", "intent-lost",
 		"Not booked", "The broker gave no time for it. Its report names another account than this fief's. It waits for you to say", "no time given", "11,00 EUR", "intent-&lt;b&gt;",
 		"Side not given, 4 of an instrument not given at", "It waits for OpenFief's records to be repaired", "approved again, handed over or closed",
@@ -101,6 +106,25 @@ func TestNothingWaitsOnlyWhenTheCoreSaidSo(t *testing.T) {
 		"an order that waits": {func(f *fakeFiefs, _ *viewsv1.Fief) {
 			f.orders[manualFiefID] = activeOrders()[:1]
 		}, "Waits for you"},
+		"an order nobody watches": {func(f *fakeFiefs, _ *viewsv1.Fief) {
+			f.waits[manualFiefID] = &viewsv1.GetFiefWaitingResponse{UnwatchedOrders: []*viewsv1.FiefOrder{{Id: "intent-9", Unreadable: true}}}
+		}, "Cancel it at the broker, or start OpenFief with trading switched on again."},
+		"a disputed price": {func(_ *fakeFiefs, f *viewsv1.Fief) {
+			f.DisputedPrices = []*viewsv1.FiefDisputedPrice{{Instrument: madeUpFund("SYNF", ""), Date: "2026-03-04"}}
+		}, "Prices that two sources disagree on"},
+		"prices nobody looked at": {func(_ *fakeFiefs, f *viewsv1.Fief) {
+			f.Holdings = []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNF", ""), Quantity: "1"}}
+			f.LatestValue, f.ValueUnknown = nil, &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED}
+		}, "can't say whether the price of a holding waits for you"},
+		"a revoked fief's holdings": {func(_ *fakeFiefs, f *viewsv1.Fief) {
+			f.State = viewsv1.FiefState_FIEF_STATE_REVOKED
+			f.Holdings = []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNF", ""), Quantity: "1"}}
+		}, "Sell them or hand them over"},
+		"a record nobody can read": {func(_ *fakeFiefs, f *viewsv1.Fief) { f.Unreadable = true }, "can't say all that waits for you"},
+		"a core that doesn't say it trades": {func(f *fakeFiefs, _ *viewsv1.Fief) {
+			f.waits[manualFiefID] = &viewsv1.GetFiefWaitingResponse{}
+			f.older = true
+		}, "This core is too old to say"},
 		"its approval":              {func(_ *fakeFiefs, f *viewsv1.Fief) { f.State = viewsv1.FiefState_FIEF_STATE_SUSPENDED }, "It goes on only when you approve it again."},
 		"a part that fails":         {func(f *fakeFiefs, _ *viewsv1.Fief) { f.waitsErr = fails }, "The core didn't say just now"},
 		"orders that fail":          {func(f *fakeFiefs, _ *viewsv1.Fief) { f.ordersErr = fails }, "The core didn't give the orders that wait for you just now."},
@@ -112,6 +136,9 @@ func TestNothingWaitsOnlyWhenTheCoreSaidSo(t *testing.T) {
 			h.fiefs.useFiefs()
 			delete(h.fiefs.waits, manualFiefID)
 			tt.change(h.fiefs, h.fiefs.fiefs[len(h.fiefs.fiefs)-1])
+			if w := h.fiefs.waits[manualFiefID]; w != nil && !h.fiefs.older {
+				w.TradingConnection = viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED
+			}
 			rec := h.serve(t, withSession(request(http.MethodGet, fiefsPath+"/"+manualFiefID, ""), ownerSession))
 			wantStatus(t, rec, http.StatusOK)
 			waiting := part(t, rec.Body.String(), "waiting")
@@ -120,6 +147,97 @@ func TestNothingWaitsOnlyWhenTheCoreSaidSo(t *testing.T) {
 				t.Errorf("the page says that nothing waits:\n%s", waiting)
 			}
 		})
+	}
+}
+
+// saysNothing reports whether the page of f would say that nothing waits.
+func saysNothing(f *viewsv1.Fief, got *viewsv1.GetFiefWaitingResponse, orders *fiefList[fiefOrderRow]) bool {
+	waits := waitsOf(got)
+	return asksOf(f, &waits, orders).Nothing
+}
+
+// TestNoAnswerButAnEmptyOneIsNothing sets each field of the core's answer in turn, whatever a later
+// core adds to it included: the page may say that nothing waits only for a connection and nothing
+// else.
+func TestNoAnswerButAnEmptyOneIsNothing(t *testing.T) {
+	t.Parallel()
+	active, none := &viewsv1.Fief{State: viewsv1.FiefState_FIEF_STATE_ACTIVE}, &fiefList[fiefOrderRow]{}
+	if !saysNothing(active, quietWaits(), none) {
+		t.Fatal("something waits of an active fief with an empty answer")
+	}
+	answers := map[string]*viewsv1.GetFiefWaitingResponse{"no connection said": {}, "a connection of a later core": {TradingConnection: 99}, "a field of a later core": quietWaits()}
+	answers["a field of a later core"].ProtoReflect().SetUnknown(protoreflect.RawFields{0xf8, 0x06, 1}) // field 111, true
+	fields := quietWaits().ProtoReflect().Descriptor().Fields()
+	for i := range fields.Len() {
+		field, got := fields.Get(i), quietWaits()
+		switch m := got.ProtoReflect(); {
+		case field.Name() == "trading_connection":
+			continue
+		case field.IsList():
+			m.Mutable(field).List().AppendMutable()
+		default: // it panics for a field that isn't a bool, which this test has to learn then
+			m.Set(field, protoreflect.ValueOfBool(true))
+		}
+		answers[string(field.Name())] = got
+	}
+	for name, got := range answers {
+		if saysNothing(active, got, none) {
+			t.Errorf("nothing waits with %s", name)
+		}
+	}
+	for name, orders := range map[string]*fiefList[fiefOrderRow]{"unread": {Unread: true}, "later": {Later: true}, "next": {Next: "x"}, "one": {Rows: make([]fiefOrderRow, 1)}} {
+		if saysNothing(active, quietWaits(), orders) {
+			t.Errorf("nothing waits with the orders %s", name)
+		}
+	}
+}
+
+// TestWhichFiefsMayHaveNothingThatWaits gives each state, with one of a later core, of a fief that
+// can be read and of one that can't.
+func TestWhichFiefsMayHaveNothingThatWaits(t *testing.T) {
+	t.Parallel()
+	quiet := map[viewsv1.FiefState]bool{
+		viewsv1.FiefState_FIEF_STATE_APPROVED: true, viewsv1.FiefState_FIEF_STATE_ACTIVE: true, viewsv1.FiefState_FIEF_STATE_REVOKED: true, viewsv1.FiefState_FIEF_STATE_CLOSED: true,
+	}
+	said := map[string]bool{}
+	states := append(slices.Collect(maps.Keys(viewsv1.FiefState_name)), 99)
+	for _, n := range states {
+		state := viewsv1.FiefState(n)
+		if got := saysNothing(&viewsv1.Fief{State: state}, quietWaits(), &fiefList[fiefOrderRow]{}); got != quiet[state] {
+			t.Errorf("%v: nothing waits is %t", state, got)
+		}
+		damaged := &viewsv1.Fief{State: state, Unreadable: true}
+		if saysNothing(damaged, quietWaits(), &fiefList[fiefOrderRow]{}) {
+			t.Errorf("%v and unreadable: nothing waits", state)
+		}
+		said[fiefNeeds(damaged)] = true
+	}
+	if want := len(states) - 1; len(said) != want { // the unspecified one and the later one are said alike
+		t.Errorf("the states of an unreadable fief are said in %d ways, want %d", len(said), want)
+	}
+}
+
+// TestAKillIsSaidByWhatTheCoreCanDo checks the words of a kill: the core goes on with one that isn't
+// finished only where it has a connection, and one it can't match to the fief is said to be that.
+func TestAKillIsSaidByWhatTheCoreCanDo(t *testing.T) {
+	t.Parallel()
+	const goesOn, uncertain = "OpenFief still goes on with it", "may be over it"
+	connected, none := viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED, viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_NONE
+	for name, tt := range map[string]struct {
+		kills      []*viewsv1.FiefKill
+		connection viewsv1.FiefTradingConnection
+		want, lack string
+	}{
+		"goes on":              {[]*viewsv1.FiefKill{{Unfinished: true}}, connected, goesOn, uncertain},
+		"without a connection": {[]*viewsv1.FiefKill{{Unfinished: true}}, none, "stays open until you cancel it there", goesOn},
+		"not said":             {[]*viewsv1.FiefKill{{Unfinished: true}}, 0, "orders may be open at the broker", goesOn},
+		"finished":             {[]*viewsv1.FiefKill{{}}, none, "A kill over it stands until you clear it.", "finished"},
+		"uncertain":            {[]*viewsv1.FiefKill{{Unfinished: true, Uncertain: true}}, connected, uncertain, goesOn},
+		"one of each":          {[]*viewsv1.FiefKill{{}, {Uncertain: true}}, connected, "A kill over it stands until you clear it. A kill of an agent or a sleeve may be over it.", goesOn},
+	} {
+		if got := killNeeds(&viewsv1.Fief{Kills: tt.kills}, tt.connection); !strings.Contains(got, tt.want) || strings.Contains(got, tt.lack) {
+			t.Errorf("%s: %q, want %q and not %q", name, got, tt.want, tt.lack)
+		}
 	}
 }
 
@@ -188,18 +306,20 @@ func TestWhatAFiefIsWorthInWords(t *testing.T) {
 		fief       *viewsv1.Fief
 		want, lack []string
 	}{
-		"prices of today":   {&viewsv1.Fief{Value: strict, LatestValue: latest("2026-03-05")}, []string{"80,00 EUR", "the oldest from 2026-03-05.", checked}, []string{old, unchecked}},
-		"an old price":      {&viewsv1.Fief{LatestValue: latest("2026-01-05")}, []string{"80,00 EUR", "100,00 EUR", "the oldest from 2026-01-05.", checked, old}, []string{unchecked}},
-		"cash alone":        {&viewsv1.Fief{Value: strict, LatestValue: latest("")}, []string{"It holds only cash.", checked}, []string{old, "the oldest"}},
-		"an older core":     {&viewsv1.Fief{Value: strict}, []string{"80,00 EUR"}, []string{checked, unchecked}},
-		"no value and why":  {&viewsv1.Fief{ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_DISPUTED, Instrument: madeUpFund("SYN\u202e", "")}}, []string{"Not known: two sources disagree on the price of", "U&#43;202E", unchecked}, []string{checked, "\u202e"}},
-		"the trading off":   {&viewsv1.Fief{ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED}}, []string{"this core values no fief while its trading is off.", unchecked}, []string{checked}},
-		"no value, no word": {&viewsv1.Fief{}, []string{"Not valued yet"}, []string{checked, unchecked}},
+		"prices of today":     {&viewsv1.Fief{Value: strict, LatestValue: latest("2026-03-05")}, []string{"80,00 EUR", "the oldest from 2026-03-05.", checked}, []string{old, unchecked}},
+		"an old price":        {&viewsv1.Fief{LatestValue: latest("2026-01-05")}, []string{"80,00 EUR", "100,00 EUR", "the oldest from 2026-01-05.", checked, old}, []string{unchecked}},
+		"cash alone":          {&viewsv1.Fief{Value: strict, LatestValue: latest("")}, []string{"It holds only cash.", checked}, []string{old, "the oldest"}},
+		"an older core":       {&viewsv1.Fief{Value: strict}, []string{"80,00 EUR"}, []string{checked, unchecked}},
+		"no value and why":    {&viewsv1.Fief{ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_DISPUTED, Instrument: madeUpFund("SYN\u202e", "")}}, []string{"Not known: two sources disagree on the price of", "U&#43;202E", unchecked}, []string{checked, "\u202e"}},
+		"the trading off":     {&viewsv1.Fief{ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED}}, []string{"this core values no fief while its trading is off.", unchecked}, []string{checked}},
+		"suspended":           {&viewsv1.Fief{State: viewsv1.FiefState_FIEF_STATE_SUSPENDED, Value: strict, LatestValue: latest("2026-03-05")}, []string{"The drawdown limit is checked again once the fief is active."}, []string{checked, unchecked}},
+		"suspended, no value": {&viewsv1.Fief{State: viewsv1.FiefState_FIEF_STATE_SUSPENDED, ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED}}, []string{"Not known"}, []string{checked, unchecked}},
+		"no value, no word":   {&viewsv1.Fief{}, []string{"Not valued yet"}, []string{checked, unchecked}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 			h := newHarness(t)
-			tt.fief.Id, tt.fief.State = "fief-1", viewsv1.FiefState_FIEF_STATE_ACTIVE
+			tt.fief.Id, tt.fief.State = "fief-1", cmp.Or(tt.fief.GetState(), viewsv1.FiefState_FIEF_STATE_ACTIVE)
 			h.fiefs.fiefs = []*viewsv1.Fief{tt.fief}
 			rec := h.serve(t, withSession(request(http.MethodGet, fiefsPath+"/fief-1", ""), ownerSession))
 			wantStatus(t, rec, http.StatusOK)

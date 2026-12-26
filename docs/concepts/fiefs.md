@@ -589,7 +589,7 @@ flowchart LR
 
 - **Every figure comes from the core.** Amounts and percentages are decimal strings: each part of the usage in percent of the lease, the fall in percent of the peak.
 - **What it may trade** (`Fief.tradable`): each instrument of its latest rule set, with whether a close of the last 30 days is stored (`tradablePriceDays`), since the rules let no order through without a price. Only one fief's page has it, and only while the fief is approved, active or suspended. The page says why there is no price ([Fiefs in the UI](ui.md#fiefs)).
-- **A record that can't be read hides no other.** A fief or an order whose rows make no valid one is listed with its ID, its state and *unreadable*, and the core logs why, without an amount.
+- **A record that can't be read hides no other.** A fief or an order whose rows make no valid one is listed with its ID, its state and *unreadable*, and the core logs why, without an amount. A fief still has the kills that stand: one of everything is over it, and one of an agent or a sleeve is marked `uncertain`, since nobody can tell which agent and sleeve are the fief's.
 - **The history** has three sources: the changes of state in `fiefs.transition`, the decisions on the terms, and the breaches. A trigger writes `transition` whenever a fief's row changes its state, its suspension or its voiding, so no use case can forget it, and the table takes no update and no delete. What happened before the table was made isn't in it.
 - **What the wakes follow** is a list of its own, `Store.Followable`: the fiefs that are active or suspended ([wakes](wakes.md#how-it-works)).
 - **What isn't recorded says so.** The page shows the version of the thesis the owner approved, and says when a newer one exists. A fief that keeps none, such as a proposed one, shows the latest and says so. A version whose text no longer has the hash the owner signed shows no text, and the core logs it. The history can't tell a proposal the owner rejected from one the agent withdrew, and says *rejected or withdrawn*.
@@ -600,13 +600,18 @@ flowchart LR
 
 | What | From where | It is there until |
 |---|---|---|
-| Kept fills (D-294) | `Store.Unresolved`, with what the broker's report says | the owner has answered, or the fill is booked. One kept because OpenFief's own rows can't be read is marked: no answer ends that, only the repair. |
+| Kept fills (D-294) | `Store.Unresolved`, with what the broker's report says | the owner has answered, or the fill is booked. One kept because OpenFief's own rows can't be read, or whose own record can't be, is marked: no answer ends that, only the repair. |
 | Held transactions (D-291) | the last note of each pair, with the transaction as the import has it now | the owner has answered, or a run over the import holds it no more |
 | Orders without a transaction (D-291) | the `by_hand.missing` note for the day the owner said last | a transaction matches, or the owner cancels the order |
 | Booked transactions that the import changed or lost (D-291) | the fills matched by hand and booked to the fief, compared with the import as it is now by the rule of `by_hand.import_changed` (`ChangedTrades`), so without waiting for a run | the import says again what was booked. The fief's books keep what was matched. |
 | Orders nobody can account for (D-292) | `Store.UnaccountedOrders` | the owner settles the order, or the broker's figures explain it |
+| Orders that may be open at a broker the core has no trading connection to | `Store.AtBroker`, by the rule that the item `orders-unwatched` counts by ([Attention items](attention.md)), without those the owner placed by hand or nobody can account for | the core trades on the account again. Until then the owner cancels them at the broker. |
 
-A page of orders says the same of each order (`FiefOrder.unaccounted`), and when the owner settled one on their word (`settled_by_owner_at`), so that it doesn't look like one the broker confirmed. A kill the core still goes on with is `unfinished`.
+`trading_connection` says whether the core trades on the fief's account. While it doesn't, nothing goes on with an unfinished kill at the broker either.
+
+A page of orders says the same of each order (`FiefOrder.unaccounted`), and when the owner settled one on their word (`settled_by_owner_at`), so that it doesn't look like one the broker confirmed. A kill that isn't finished is `unfinished`.
+
+The prices of its holdings that wait for the owner come with the fief itself, as `disputed_prices`: each that another source disputes and the owner hasn't acknowledged (D-112), as long as the value now or that of a day without one needs it. A core whose trading is off values no fief, so it has none of them and says why there is no value.
 
 #### What a fief is worth
 
@@ -615,7 +620,7 @@ An open fief has two values, and they are kept apart:
 - `value` is by prices that aren't too old. It alone raises the peak, and it is unset when a price is too old.
 - `latest_value` is by the latest prices, however old they are, with the day of the oldest one. The [drawdown limit](../glossary.md) is checked by it.
 
-When there is no `latest_value`, `value_unknown` has the reason and the instrument: the one the item `fief-limit-unchecked` gives ([Attention items](attention.md)), that this core's trading is off and so it values no fief, or that working it out failed. `Worth.Current` ([worth.go](../../internal/fiefs/app/worth.go)) works both out as the check does. It stores nothing and judges nothing.
+When there is no `latest_value`, `value_unknown` has the reason and the instrument: the one the item `fief-limit-unchecked` gives ([Attention items](attention.md)), that this core's trading is off and so it values no fief, or that working it out failed. `Worth.Current` ([worth.go](../../internal/fiefs/app/worth.go)) works both out as the check does. It judges nothing and stores no value. Reading the closes may store one thing: which source an instrument's prices come from, which the first to ask for them records (D-94), be that the check or a page.
 
 ## Decisions
 

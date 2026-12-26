@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-279b8fee1a9a
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testakeptfillwithoutareportawaitsarepair
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T07:22:26.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ced3f4b3e7c7

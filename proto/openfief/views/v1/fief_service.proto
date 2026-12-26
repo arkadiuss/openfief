@@ -273,6 +273,9 @@ message FiefKill {
   // Whether the core still goes on with it: it hasn't taken all the authority
   // there was yet.
   bool unfinished = 3;
+  // Whether nobody can tell that it is over the fief: it is of an agent or a
+  // sleeve, and the fief's own can't be read.
+  bool uncertain = 4;
 }
 
 // Fief is a fief as its page shows it (D-55).
@@ -281,8 +284,8 @@ message Fief {
   FiefState state = 2;
   // When it came to that state; unset when it isn't recorded.
   google.protobuf.Timestamp state_since = 3;
-  // Whether OpenFief can't read the fief's record. Only id, state and
-  // state_since are set then.
+  // Whether OpenFief can't read the fief's record. Only id, state,
+  // state_since and kills are set then.
   bool unreadable = 4;
 
   string agent_id = 5;
@@ -322,6 +325,25 @@ message Fief {
   FiefLatestValue latest_value = 25;
   // Why latest_value is unset while its lease is open.
   FiefValueUnknown value_unknown = 26;
+  // The prices of what it holds or held, needed for its value now or on a day
+  // that has none yet, that another source disputes and the owner hasn't
+  // acknowledged (D-112): the newest 50.
+  repeated FiefDisputedPrice disputed_prices = 27;
+}
+
+// FiefDisputedPrice is the price of an instrument on a day, as 2026-03-02.
+message FiefDisputedPrice {
+  Instrument instrument = 1;
+  string date = 2;
+}
+
+// FiefTradingConnection is whether the core trades on a fief's account.
+enum FiefTradingConnection {
+  FIEF_TRADING_CONNECTION_UNSPECIFIED = 0;
+  FIEF_TRADING_CONNECTION_CONNECTED = 1;
+  // Its trading is off, or it has no trading connection to the account: it
+  // neither cancels an order there nor books what fills.
+  FIEF_TRADING_CONNECTION_NONE = 2;
 }
 
 // FiefOrderStatus is what became of what an agent asked to trade (D-249).
@@ -698,4 +720,9 @@ message GetFiefWaitingResponse {
   // Whether there are more of any of them than these.
   bool more = 5;
   repeated FiefChangedTransaction changed_transactions = 6;
+  // The orders that may be open at a broker the core has no trading connection
+  // to, for the owner to cancel there. They have no submitted_at, and those
+  // nobody can account for are left out.
+  repeated FiefOrder unwatched_orders = 7;
+  FiefTradingConnection trading_connection = 8;
 }

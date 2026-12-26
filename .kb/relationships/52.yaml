@@ -1693,3 +1693,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2b0086c06ad
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getdisputedprices
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:39:22.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ba25567ba31
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getdisputedprices
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:39:22.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25d39a677465

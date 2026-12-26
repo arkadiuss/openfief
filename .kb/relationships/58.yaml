@@ -1763,3 +1763,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d86e3c3e8ab
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdisputedprice-protomessage
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:40:07.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-637cc8743570
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdisputedprice-protomessage
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:40:07.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc790c83223a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-gettradingconnection
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:44:53.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fde89aeeb58
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-gettradingconnection
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:44:53.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a22959a4fb65

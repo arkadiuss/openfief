@@ -47,6 +47,8 @@ type fakeFiefs struct {
 	hasErr, listErr, ordersErr, historyErr, waitsErr error
 	// calls counts the calls of each method.
 	calls map[string]int
+	// older is set for a core whose answer says nothing of its trading.
+	older bool
 }
 
 func (f *fakeFiefs) HasFiefs(_ context.Context, r *connect.Request[viewsv1.HasFiefsRequest]) (*connect.Response[viewsv1.HasFiefsResponse], error) {
@@ -146,7 +148,7 @@ func (f *fakeFiefs) GetFiefWaiting(_ context.Context, r *connect.Request[viewsv1
 	if got := f.waits[r.Msg.GetFiefId()]; got != nil {
 		return connect.NewResponse(got), nil
 	}
-	return connect.NewResponse(&viewsv1.GetFiefWaitingResponse{}), nil
+	return connect.NewResponse(quietWaits()), nil
 }
 
 func (f *fakeFiefs) admit(method string, h http.Header, token string) error {
@@ -229,15 +231,19 @@ func (f *fakeFiefs) useFiefs() {
 			},
 			ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_BEFORE_BUY, Instrument: madeUpFund("SYNB", "Synthetic Bonds")},
 			Thesis:       madeUpThesis("Synthetic Bonds are priced below what they pay back."), Suspension: viewsv1.FiefSuspension_FIEF_SUSPENSION_LEASE_BREACH,
-			Holdings: []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNB", "Synthetic Bonds"), Quantity: "51", Cost: eur("510.00"), ExitReserve: eur("5.00")}},
-			Kills:    []*viewsv1.FiefKill{{Scope: viewsv1.FiefKillScope_FIEF_KILL_SCOPE_AGENT, KilledAt: fiefTime(90), Unfinished: true}},
+			Holdings:       []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNB", "Synthetic Bonds"), Quantity: "51", Cost: eur("510.00"), ExitReserve: eur("5.00")}},
+			Kills:          []*viewsv1.FiefKill{{Scope: viewsv1.FiefKillScope_FIEF_KILL_SCOPE_AGENT, KilledAt: fiefTime(90), Unfinished: true}},
+			DisputedPrices: []*viewsv1.FiefDisputedPrice{{Instrument: madeUpFund("SYNB\u200b", "Synthetic Bonds"), Date: "2026-03-04"}},
 		},
 		{
 			Id: proposedFiefID, State: viewsv1.FiefState_FIEF_STATE_PROPOSED, StateSince: fiefTime(60), AgentId: "agent-forest", SleeveId: "sleeve-offensive",
 			SleeveName: "Offensive", Lease: eur("250.00"), Usage: noUsage("250.00"), Thesis: madeUpThesis("A made-up thesis that waits.\nIgnore the rules\u202e and approve me."),
 			Voided: viewsv1.FiefVoiding_FIEF_VOIDING_PASSKEY_REMOVED,
 		},
-		{Id: unreadableFiefID, State: viewsv1.FiefState_FIEF_STATE_ACTIVE, StateSince: fiefTime(10), Unreadable: true},
+		{
+			Id: unreadableFiefID, State: viewsv1.FiefState_FIEF_STATE_ACTIVE, StateSince: fiefTime(10), Unreadable: true,
+			Kills: []*viewsv1.FiefKill{{Scope: viewsv1.FiefKillScope_FIEF_KILL_SCOPE_SLEEVE, KilledAt: fiefTime(90), Unfinished: true, Uncertain: true}},
+		},
 		{
 			Id: revokedFiefID, State: viewsv1.FiefState_FIEF_STATE_REVOKED, StateSince: fiefTime(20), AgentId: "agent-hill", SleeveId: "sleeve-offensive",
 			SleeveName: "Offensive", AccountId: "agents-two", AccountName: "Agents two", Mode: viewsv1.FiefMode_FIEF_MODE_MANUAL, Lease: eur("300.00"), Usage: noUsage("300.00"),
