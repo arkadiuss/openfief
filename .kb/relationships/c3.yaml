@@ -1798,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3491e42cfd35
+  - type: covered_by
+    from: SYM-m1-identity-app-killsignature-auth-beginkill
+    to: TEST-identity-kill-signature
+    created_at: 2026-12-26T19:10:40.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54c0c6546a6b
+  - type: implements
+    from: SYM-m1-identity-app-killsignature-auth-beginkill
+    to: REQ-identity-kill-signature
+    created_at: 2026-12-26T19:10:41.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b59661309c0

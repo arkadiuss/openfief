@@ -11,7 +11,7 @@ import (
 )
 
 // TestNoSignatureStandsInForAnother checks each thing the owner signs, an
-// approval, a new passkey and a link, against the signature of each other one,
+// approval, a new passkey, a link and a kill, against the signature of each other one,
 // all with the same nonce and session, by the same passkey on the same host: a
 // signature is good for its own thing alone, through the check of approvals and
 // through the check of enrollments.
@@ -34,6 +34,9 @@ func TestNoSignatureStandsInForAnother(t *testing.T) {
 		}
 		_, _, err = s.c.FinishApproval(s.origin, &s.person, s.keys, approvalRequest(t, nil), approvalNonce(), cred)
 		wantOwnOnly(t, "the signature of "+signed+" given for an approval", err, signed == "an approval")
+		order := s.killOrder()
+		_, _, err = s.c.FinishKill(s.origin, &s.person, s.keys, &order, approvalNonce(), cred)
+		wantOwnOnly(t, "the signature of "+signed+" given for a kill", err, signed == "a kill")
 	}
 }
 
@@ -58,9 +61,10 @@ func (s *signer) challenges(t *testing.T) map[string][]byte {
 	key.CredentialID = slices.Concat(key.CredentialID, []byte("new"))
 	enrollment := identity.PasskeyEnrollment{Session: session, Origin: s.origin, Passkey: key, ExpiresAt: at}
 	link := identity.LinkIssue{Session: session, Origin: s.origin, ExpiresAt: at, Code: identity.EnrollmentCode{ID: "00112233445566aa", Origin: s.origin, ExpiresAt: at}}
+	kill := s.killOrder()
 	out := map[string][]byte{}
 	for name, challenge := range map[string]func([]byte) ([]byte, error){
-		"an approval": approvalRequest(t, nil).Challenge, "a new passkey": enrollment.Challenge, "a link": link.Challenge,
+		"an approval": approvalRequest(t, nil).Challenge, "a new passkey": enrollment.Challenge, "a link": link.Challenge, "a kill": kill.Challenge,
 	} {
 		c, err := challenge(approvalNonce())
 		if err != nil {

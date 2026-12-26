@@ -1560,3 +1560,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47cbbad6f22c
+  - type: verified_by
+    from: SCEN-execution-kill-trading-off
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:23:52.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-179b8727306b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-beginkillrequest-getorigin
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:02:54.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb1fdaddb8f8
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-beginkillrequest-getorigin
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:02:54.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28c39cd41329

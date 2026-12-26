@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e11974c7439f
+  - type: covered_by
+    from: SYM-m1-views-app-killing-killing-kills-standing
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:16:58.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad3045c13659
+  - type: implements
+    from: SYM-m1-views-app-killing-killing-kills-standing
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:16:58.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8a22f8002d6

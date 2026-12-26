@@ -1819,3 +1819,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7724da7aaeca
+  - type: executable_for
+    from: SYM-m1-views-connectapi-kills-test-killports
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:18:23.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-713d0abc091e

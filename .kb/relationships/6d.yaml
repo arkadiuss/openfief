@@ -2001,3 +2001,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-558b508f919e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrefusalreason-string
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:31:57.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-997907e5e323
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killrefusalreason-string
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:31:57.504Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e73867352767
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killedfief-protoreflect
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:16:36.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-672a1c5dd5a4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killedfief-protoreflect
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:16:36.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96b6d4b06a44

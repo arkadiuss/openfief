@@ -1903,3 +1903,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-19d43e7ee2b0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsresponse-getkills
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:42:49.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a87346aa4c28
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsresponse-getkills
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:42:49.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1953a661a67d

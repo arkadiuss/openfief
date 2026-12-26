@@ -1840,3 +1840,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dbe3111bc9d3
+  - type: executable_for
+    from: SYM-m1-identity-webauthn-kill-test-signer-killorder
+    to: TEST-identity-kill-evidence
+    created_at: 2026-12-26T19:15:02.367Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78cc3d3249d5

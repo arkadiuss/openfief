@@ -4,10 +4,10 @@
   "sourceFile": "internal/execution/app/cancelling.go",
   "symbol": "Gateway.Kill",
   "verdict": "keeps",
-  "note": "Only the owner's session is passed on to KillEach for the kill's audit entry; which orders are cancelled, which fiefs are suspended and that the owner's sales stay open are as before. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: at each of the three scopes it still suspends every fief and cancels the agents' working orders, asking the broker at once and once more after the kill stands; it now takes the kill the owner signed and refuses one without a signature first. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:e5e3d61a59e920c812ae99ab62b6e492aade9b5e230ddd14df02c1f152329c36",
-  "codeHash": "sha256:06e3fca43b9f5978e3773476e0c5daea2e2fee2afab2a8bb0b5a81b3c0bc935e",
-  "startLine": 71,
-  "endLine": 113,
-  "recordedAt": "2026-12-25T01:03:03.244Z"
+  "codeHash": "sha256:73f27bc453495a3a0513f7cbe8c464182bce92d6d25cfc2498f12412e720eb1d",
+  "startLine": 75,
+  "endLine": 118,
+  "recordedAt": "2026-12-26T21:06:57.597Z"
 }

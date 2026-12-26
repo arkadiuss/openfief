@@ -1658,3 +1658,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ea0b15bcdc3
+  - type: covered_by
+    from: SYM-m1-identity-app-killsignature-signedkill
+    to: TEST-identity-kill-signature
+    created_at: 2026-12-26T19:10:23.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-212c4d7b9ee2
+  - type: implements
+    from: SYM-m1-identity-app-killsignature-signedkill
+    to: REQ-identity-kill-signature
+    created_at: 2026-12-26T19:10:23.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed9a01eea55b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killresponse-protoreflect
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:13:10.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f9eee4b8361
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killresponse-protoreflect
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:13:10.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab13416c596c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-askkillclearrequest-getscope
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:20:29.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ee6beb85f29
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-askkillclearrequest-getscope
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:20:29.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c91b8eab35f

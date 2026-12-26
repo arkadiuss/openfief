@@ -1560,3 +1560,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c49c1ce69958
+  - type: executable_for
+    from: SYM-m1-identity-app-killsignature-test-testaverifiedkillgoesonwithoutthedatabase
+    to: TEST-identity-kill-signature
+    created_at: 2026-12-26T19:09:05.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9416f1d23d62
+  - type: executable_for
+    from: SYM-m1-identity-kill-test-killorder
+    to: TEST-identity-kill-order
+    created_at: 2026-12-26T19:11:17.367Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec9abe79155c

@@ -1322,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f3912b04049
+  - type: covered_by
+    from: SYM-m1-fiefs-app-signedkills-unlogged-string
+    to: TEST-fiefs-signed-kill
+    created_at: 2026-12-26T19:02:50.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af0bbe385f3b
+  - type: implements
+    from: SYM-m1-fiefs-app-signedkills-unlogged-string
+    to: REQ-fiefs-kill-signed
+    created_at: 2026-12-26T19:02:50.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cdae32cc437

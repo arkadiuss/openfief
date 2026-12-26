@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b697747d40f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsrequest-getsessiontoken
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:40:06.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4c13c0ff2bb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-listkillsrequest-getsessiontoken
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:40:06.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4785f8ca03d0

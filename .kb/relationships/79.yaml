@@ -1798,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dfdc43eabda0
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-testascopeofanunknownkindisnokillofeverything
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T21:19:15.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b2389126cf7

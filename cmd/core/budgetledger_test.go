@@ -331,11 +331,11 @@ func (s *clockedStore) PassBarrier(ctx context.Context, scope fiefsapp.Scope) er
 }
 
 // RecordKill records a kill, unless the test has it fail.
-func (s *clockedStore) RecordKill(ctx context.Context, scope fiefsapp.Scope) (fiefsapp.KillID, error) {
+func (s *clockedStore) RecordKill(ctx context.Context, k *fiefsapp.SignedKill) (fiefsapp.KillID, bool, error) {
 	if s.refusing != nil {
-		return 0, s.refusing
+		return 0, false, s.refusing
 	}
-	return s.Store.RecordKill(ctx, scope) //nolint:wrapcheck // the store's own error
+	return s.Store.RecordKill(ctx, k) //nolint:wrapcheck // the store's own error
 }
 
 // Lock locks a fief, and lets the test act before.

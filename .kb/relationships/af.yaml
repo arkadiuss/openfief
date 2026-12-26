@@ -1882,3 +1882,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d69ae343f6c
+  - type: covered_by
+    from: SYM-m1-cmd-core-kills-killrefused
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:57:07.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31fb36380675
+  - type: implements
+    from: SYM-m1-cmd-core-kills-killrefused
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T18:57:07.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5ac45bda2ee

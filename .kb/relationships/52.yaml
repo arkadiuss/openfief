@@ -1770,3 +1770,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-16bf0387a244
+  - type: executable_for
+    from: SYM-m1-views-connectapi-kills-test-killports-begin
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:19:41.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7047d4138d7a
+  - type: covered_by
+    from: SYM-m1-views-kill-killedfief
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:27:42.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b545ab91df5
+  - type: implements
+    from: SYM-m1-views-kill-killedfief
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:27:42.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed712b4c17d2

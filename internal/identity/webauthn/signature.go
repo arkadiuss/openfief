@@ -89,7 +89,7 @@ func ownersAssertion(owner *identity.Person, passkeys []identity.Passkey, creden
 }
 
 // verifySignature is the one check of everything the owner signs, a new
-// passkey, a link and an approval: go-webauthn checks that the client data holds
+// passkey, a link, an approval and a kill: go-webauthn checks that the client data holds
 // challenge, for an assertion at origin and in no other site's frame, that the
 // authenticator data is of origin's host with the user present and verified, and
 // the signature over both by publicKey.

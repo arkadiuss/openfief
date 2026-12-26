@@ -50,7 +50,7 @@ type OpenSale struct {
 	Ref execution.ClientRef
 }
 
-// Kill kills the scope (BudgetLedger.KillEach) and has every order of the agents
+// Kill kills k's scope (BudgetLedger.KillEach) and has every order of the agents
 // in it cancelled that is open by now: those the ledger lists, and those the broker
 // lists with a reference of theirs. The broker is asked at once, on every account by
 // itself, whatever the ledger knows and without waiting for it. So the kill cancels
@@ -69,10 +69,14 @@ type OpenSale struct {
 //   - Any other: it stands, and Run goes on, in any replica, with what isn't done: the
 //     fiefs not stopped (ResumeKills), and the orders not cancelled yet (CancelOrders).
 //     Sales may be missing from the list.
-func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope, by fiefsapp.OwnerSessionID) (Killed, error) {
-	if err := scope.Check(); err != nil {
+//
+// A kill the owner didn't sign fails with fiefsapp.ErrKillUnsigned, before the broker is asked for
+// anything.
+func (g *Gateway) Kill(ctx context.Context, k *fiefsapp.SignedKill) (Killed, error) {
+	if err := k.Check(); err != nil {
 		return Killed{}, fmt.Errorf("killing: %w", err)
 	}
+	scope := k.Scope
 	since := g.remember(scope)
 	var (
 		out   = map[fiefs.ID]Outcome{}
@@ -83,7 +87,7 @@ func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope, by fiefsapp.Ow
 			var killed error
 			for range killTries {
 				killed = g.stopAsTold(ctx, func(tell Told) error {
-					return g.ledger.KillEach(ctx, scope, by, func(fief fiefs.ID, o Outcome) {
+					return g.ledger.KillEach(ctx, k, func(fief fiefs.ID, o Outcome) {
 						out[fief] = o
 						tell(fief, o)
 					})

@@ -2022,3 +2022,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-181515a19e0e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killscope-getid
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:36:56.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6adcabff34a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killscope-getid
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:36:56.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86c3e4e70bbe

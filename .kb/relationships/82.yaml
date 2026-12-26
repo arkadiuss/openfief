@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-812909fe272b
+  - type: covered_by
+    from: SYM-m1-execution-app-killsonly-newkillsonly
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:58:41.386Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d29a9ebbb6f
+  - type: implements
+    from: SYM-m1-execution-app-killsonly-newkillsonly
+    to: REQ-execution-kill-trading-off
+    created_at: 2026-12-26T18:58:41.454Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b69d0fce664

@@ -47,6 +47,9 @@ type builtTrading struct {
 	model  *heldModel
 	agents *fakePlugins
 	owner  *signingOwner
+	// cfg and changes are what it was built with.
+	cfg     *serveConfig
+	changes *outbox
 }
 
 // buildTradingOn makes the parts over a database without the demo's marker.
@@ -64,7 +67,7 @@ func buildTradingOn(t *testing.T) *builtTrading {
 	entries, err := newOutbox(pool, time.Now)
 	noErr(t, "the audit outbox", err)
 	books := ledgerapp.New(ledgerpg.New(joined(pool)))
-	b := &builtTrading{pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one"}}}}
+	b := &builtTrading{cfg: cfg, changes: entries, pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one"}}}}
 	b.access = &access{
 		authorization: authorization{authorizer: fiefKnower{}, syncer: spicedb.NewSyncer(b.model)},
 		fiefs:         fiefAccess{store: fiefspg.New(joined(pool)), theses: thesispg.New(joined(pool)), agents: b.agents, log: quiet()},
@@ -197,8 +200,8 @@ func (b *builtTrading) approves(t *testing.T, id fiefs.ID, in ledger.Instrument)
 	}, &rules)
 }
 
-// asks is an agent's intent for two units at the instrument's latest price.
-func (b *builtTrading) asks(t *testing.T, fief fiefs.ID, id execution.IntentID, in ledger.Instrument) *executionapp.Submission {
+// asks is an intent of fief-1's agent for two units at the instrument's latest price.
+func (b *builtTrading) asks(t *testing.T, id execution.IntentID, in ledger.Instrument) *executionapp.Submission {
 	t.Helper()
 	day := dateOf(t, time.Now().UTC())
 	vstore, err := joinedStore(b.pool)
@@ -207,7 +210,7 @@ func (b *builtTrading) asks(t *testing.T, fief fiefs.ID, id execution.IntentID, 
 	noErr(t, "the prices", err)
 	return &executionapp.Submission{
 		Request: execution.Request{
-			ID: id, Fief: fief, Instrument: in, Side: execution.SideBuy, Quantity: quantity(2), Limit: prices[len(prices)-1].Close, ThesisVersion: 1,
+			ID: id, Fief: "fief-1", Instrument: in, Side: execution.SideBuy, Quantity: quantity(2), Limit: prices[len(prices)-1].Close, ThesisVersion: 1,
 		},
 		MaxFee: zloty(t, "5"),
 	}
@@ -229,18 +232,18 @@ func TestTradingAsServeMakesIt(t *testing.T) {
 	b, ctx, in := buildTradingOn(t), t.Context(), demoBank(t)
 	b.loads(t)
 	b.opens(t, "fief-1", in)
-	if _, err := b.intents.Submit(ctx, b.asks(t, "fief-1", "early", in)); !errors.Is(err, executionapp.ErrNotReconciled) {
+	if _, err := b.intents.Submit(ctx, b.asks(t, "early", in)); !errors.Is(err, executionapp.ErrNotReconciled) {
 		t.Fatalf("an intent before the account was compared: %v, want ErrNotReconciled", err)
 	}
 	noErr(t, "comparing the account", b.gateway.Run(ctx))
-	big := b.asks(t, "fief-1", "big", in)
+	big := b.asks(t, "big", in)
 	big.Request.Quantity = quantity(1000)
 	refused, err := b.intents.Submit(ctx, big)
 	noErr(t, "an intent over the order's limit", err)
 	if refused.State != execution.StateRejected || !slices.Contains(refused.Decision.Rules, execution.RuleScopeNotional) {
 		t.Errorf("an intent over the order's limit is %s by %v, want rejected by %s", refused.State, refused.Decision.Rules, execution.RuleScopeNotional)
 	}
-	taken, err := b.intents.Submit(ctx, b.asks(t, "fief-1", "buy", in))
+	taken, err := b.intents.Submit(ctx, b.asks(t, "buy", in))
 	noErr(t, "an intent", err)
 	if taken.State != execution.StateRouted {
 		t.Fatalf("the intent is %s by %v, want routed", taken.State, taken.Decision.Rules)

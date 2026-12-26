@@ -1630,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3bb5eb4b19d2
+  - type: covered_by
+    from: SYM-m1-cmd-core-kills-fiefsscope
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:57:35.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e28389d6ef7
+  - type: implements
+    from: SYM-m1-cmd-core-kills-fiefsscope
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T18:57:35.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-861af15d6287

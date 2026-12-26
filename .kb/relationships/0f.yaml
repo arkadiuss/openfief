@@ -1854,3 +1854,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5aa82eaf61ad
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-builttrading-switchover
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:43:37.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecdcc7d15c26
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-beginkillresponse-getceremonyid
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:06:28.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0147d1f64713
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-beginkillresponse-getceremonyid
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:06:28.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-695b50e0075e

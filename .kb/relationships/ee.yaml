@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c986845b62c9
+  - type: covered_by
+    from: SYM-m1-views-connectapi-kills-pbkillscope
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:25:20.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2af71103844
+  - type: implements
+    from: SYM-m1-views-connectapi-kills-pbkillscope
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:25:20.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8cd694b1932

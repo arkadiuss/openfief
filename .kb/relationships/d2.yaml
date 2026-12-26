@@ -1763,3 +1763,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ec85f053601c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-kill-service-connect-killserviceclient-listkills
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:26:28.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3d2d03d37da
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-kill-service-connect-killserviceclient-listkills
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:26:28.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca5be8565663

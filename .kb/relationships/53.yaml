@@ -1679,3 +1679,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11626058215c
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-testakillthatcantberecordedstillcancels
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:47:31.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ace9d7eca9f7
+  - type: executable_for
+    from: SYM-m1-cmd-core-kills-test-testasignaturerecordsonekill
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:51:41.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c31d34eabe0c
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killedfief-getordersunknown
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:18:06.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ff45fbfbe3f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killedfief-getordersunknown
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:18:06.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c30538a42ed

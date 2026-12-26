@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7c6e7e2f1a02
+  - type: covered_by
+    from: SYM-m1-views-connectapi-kills-killservice-askkillclear
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:23:36.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d93c74ab60f
+  - type: implements
+    from: SYM-m1-views-connectapi-kills-killservice-askkillclear
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:23:36.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a880641b1f02

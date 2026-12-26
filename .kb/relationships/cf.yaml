@@ -2008,3 +2008,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c9f1cef030a
+  - type: covered_by
+    from: SYM-m1-execution-app-killsonly-nomoney-valueflows
+    to: TEST-core-owner-kills
+    created_at: 2026-12-26T18:59:51.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6c5ba862ddd
+  - type: implements
+    from: SYM-m1-execution-app-killsonly-nomoney-valueflows
+    to: REQ-execution-kill-trading-off
+    created_at: 2026-12-26T18:59:51.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42ae1897cd24
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-kill-service-connect-unimplementedkillservicehandler
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T20:28:02.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bf602940f1d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-kill-service-connect-unimplementedkillservicehandler
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T20:28:02.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5e5c1729819

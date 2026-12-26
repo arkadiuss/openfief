@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: the core's background jobs still run on the River queue it builds as before; the only change is that the fief pages are told whether agents may trade. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: revaluations still run through the River client built here; the core it returns only also gets the owner's kills and their service on the plugin port. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:808131ae3f1ff8650d10924fbf380a814cc9b1699cc362cd1922c2216a532bc6",
-  "startLine": 203,
-  "endLine": 265,
-  "recordedAt": "2026-12-26T15:12:56.306Z"
+  "codeHash": "sha256:69b87a47912b09966fa5b18298197ffa09f149a6ae8ca3350510efeaaaa7e1d7",
+  "startLine": 205,
+  "endLine": 267,
+  "recordedAt": "2026-12-26T21:06:57.597Z"
 }

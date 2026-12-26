@@ -1462,3 +1462,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14bbe4cec04d
+  - type: covered_by
+    from: SYM-m1-fiefs-app-signedkills-unlogged-gostring
+    to: TEST-fiefs-signed-kill
+    created_at: 2026-12-26T19:03:14.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-729cd2dff6e7
+  - type: implements
+    from: SYM-m1-fiefs-app-signedkills-unlogged-gostring
+    to: REQ-fiefs-kill-signed
+    created_at: 2026-12-26T19:03:14.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5d84ddc9ec8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killfief-getopenorders
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:58:33.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f83b3daf2bc3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-kill-service-pb-killfief-getopenorders
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:58:33.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cb83e390463

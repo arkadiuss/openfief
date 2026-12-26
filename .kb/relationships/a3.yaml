@@ -1917,3 +1917,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0f8383351bac
+  - type: covered_by
+    from: SYM-m1-views-connectapi-kills-killerof
+    to: TEST-views-kill-service
+    created_at: 2026-12-26T19:22:16.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91b946f7bb8f
+  - type: implements
+    from: SYM-m1-views-connectapi-kills-killerof
+    to: REQ-views-owner-kills
+    created_at: 2026-12-26T19:22:16.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d15c23509d8

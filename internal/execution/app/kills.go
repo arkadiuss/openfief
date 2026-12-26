@@ -61,7 +61,7 @@ func (t *telling) add(fief fiefs.ID, out *Outcome) {
 // wait returns once every outcome added is told.
 func (t *telling) wait() { <-t.last }
 
-// Kill takes the authority of every fief in scope and says, for each, which orders
+// Kill takes the authority of every fief in k's scope and says, for each, which orders
 // to cancel (D-245, D-275): an active fief is suspended, its agent's intents not
 // yet routed are released, those waiting for the owner included, and a fief
 // approved and not yet active goes back to proposed. What waits for the owner's
@@ -71,9 +71,9 @@ func (t *telling) wait() { <-t.last }
 // It is KillEach, with all the outcomes at the end. An error leaves the kill
 // standing and unfinished, unless it couldn't be recorded, and the caller cancels
 // every outcome's orders whatever the error.
-func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope, by fiefsapp.OwnerSessionID) (map[fiefs.ID]Outcome, error) {
+func (l *BudgetLedger) Kill(ctx context.Context, k *fiefsapp.SignedKill) (map[fiefs.ID]Outcome, error) {
 	out := map[fiefs.ID]Outcome{}
-	err := l.KillEach(ctx, scope, by, func(fief fiefs.ID, o Outcome) { out[fief] = o })
+	err := l.KillEach(ctx, k, func(fief fiefs.ID, o Outcome) { out[fief] = o })
 	return out, err
 }
 
@@ -92,8 +92,11 @@ func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope, by fiefsa
 // is stored, and ResumeKills goes on with it, in any replica. It ends when no fief
 // in the scope is active or approved and none can become so.
 //
-// by is the owner's session it was asked for in, for the audit entry. A kill without one, or
-// with what is no session's ID, is entered as the core's: it is never refused for that.
+// Only the owner kills, and signs it with their passkey (D-275): without that signature it fails
+// with fiefsapp.ErrKillUnsigned, and nothing is recorded or stopped. The caller has verified it.
+// The signature is stored with the kill, and the audit entry names the session it was signed in.
+// A signature kills once: given again, it goes on with the kill it is stored with, and does
+// nothing once that is cleared.
 //
 // The end of ctx stops none of it. Call it outside any transaction: in one, the
 // kill would stand only once that commits. A scope of an agent and a sleeve at once
@@ -104,15 +107,15 @@ func (l *BudgetLedger) Kill(ctx context.Context, scope fiefsapp.Scope, by fiefsa
 // One process works on a scope once at a time. A kill of a scope that is being worked
 // on is recorded at once all the same, then shares the next time with every other one
 // that waits for it, and is told all its fiefs.
-func (l *BudgetLedger) KillEach(ctx context.Context, scope fiefsapp.Scope, by fiefsapp.OwnerSessionID, tell Told) error {
-	if err := scope.Check(); err != nil {
+func (l *BudgetLedger) KillEach(ctx context.Context, k *fiefsapp.SignedKill, tell Told) error {
+	if err := k.Check(); err != nil {
 		return fmt.Errorf("killing: %w", err)
 	}
 	ctx = context.WithoutCancel(ctx)
 	told := newTelling(tell)
 	defer told.wait()
-	unrecorded := l.recordKill(ctx, scope, by)
-	err := l.finishKill(ctx, scope, unrecorded == nil, told)
+	unrecorded := l.recordKill(ctx, k)
+	err := l.finishKill(ctx, k.Scope, unrecorded == nil, told)
 	switch {
 	case unrecorded != nil && err != nil:
 		// That it doesn't stand is what the caller has to act on.
@@ -201,19 +204,22 @@ func (l *BudgetLedger) within(ctx context.Context, wait time.Duration, fn func(c
 // made of (D-250): no kill stands without its entry. One whose entry can't be queued isn't
 // recorded, and is stopped and told as one the database can't store. What may fail or wait,
 // such as telling others of it (tellKills), isn't in it.
-func (l *BudgetLedger) recordKill(ctx context.Context, scope fiefsapp.Scope, by fiefsapp.OwnerSessionID) error {
+//
+// One whose signature is stored already was recorded by a try that didn't learn of it, with its
+// entry.
+func (l *BudgetLedger) recordKill(ctx context.Context, k *fiefsapp.SignedKill) error {
 	ctx, cancel := context.WithTimeout(ctx, killStep)
 	defer cancel()
 	err := l.fiefs.InTxToRecord(ctx, barrierWait, killStatement, func(ctx context.Context) error {
-		id, err := l.fiefs.RecordKill(ctx, scope)
-		if err != nil {
+		id, first, err := l.fiefs.RecordKill(ctx, k)
+		if err != nil || !first {
 			return err //nolint:wrapcheck // wrapped below
 		}
 		at, err := l.now(ctx)
 		if err != nil {
 			return err
 		}
-		return l.publish(ctx, []fiefsapp.Event{{Kind: "kill.recorded", Scope: scope, Kill: id, Session: by, At: at}})
+		return l.publish(ctx, []fiefsapp.Event{{Kind: "kill.recorded", Scope: k.Scope, Kill: id, Session: k.Signature.Session, At: at}})
 	})
 	if err != nil {
 		return fmt.Errorf("%w: %w", fiefsapp.ErrKillUnrecorded, err)
