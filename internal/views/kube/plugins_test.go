@@ -106,6 +106,14 @@ func TestRecordOf(t *testing.T) {
 			r.RequestsMarketData = true
 			return r
 		}()},
+		{"what fiefs may trade asked for and approved (D-123)", func(t *testing.T) *unstructured.Unstructured {
+			t.Helper()
+			return withFlags(t, operatorPlugin(t, "prices"), []string{"spec", "manifest", "fiefInstruments"}, []string{"status", "effective", "fiefInstruments"})
+		}, func() views.PluginRecord {
+			r := signedRecord("prices")
+			r.RequestsFiefInstruments, r.FiefInstruments = true, true
+			return r
+		}()},
 		{"bond terms approved, index levels waiting for approval (D-179)", func(t *testing.T) *unstructured.Unstructured {
 			t.Helper()
 			return withFlags(t, operatorPlugin(t, "bonds"),
@@ -187,15 +195,23 @@ func TestPlugins(t *testing.T) {
 	t.Parallel()
 	deleting := operatorPlugin(t, "old")
 	deleting.SetDeletionTimestamp(&metav1.Time{Time: time.Date(2026, time.March, 2, 6, 0, 0, 0, time.UTC)})
+	deleting.SetUID("uid-old")
+	present, ibkr := operatorPlugin(t, "ibkr-main"), signedRecord("ibkr-main")
+	present.SetUID("uid-ibkr")
+	ibkr.UID = "uid-ibkr"
 	other := operatorPlugin(t, "elsewhere")
+	other.SetUID("uid-elsewhere")
 	other.SetNamespace("default")
 	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(),
 		map[schema.GroupVersionResource]string{kube.PluginResource(): "PluginList"},
-		operatorPlugin(t, "ibkr-main"), deleting, other,
+		present, deleting, other,
 	)
 	p := kube.NewPlugins(dyn, "openfief", 0)
 	if _, err := p.InstalledPlugins(t.Context()); !errors.Is(err, app.ErrPluginsUnknown) {
 		t.Errorf("before Start = %v, want ErrPluginsUnknown", err)
+	}
+	if uid := p.InstallUID("ibkr-main"); uid != "" {
+		t.Errorf("InstallUID before Start = %q, want none", uid)
 	}
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
@@ -203,8 +219,11 @@ func TestPlugins(t *testing.T) {
 		t.Fatalf("Start: %v", err)
 	}
 	old := signedRecord("old")
-	old.Deleting = true
-	if diff := cmp.Diff([]views.PluginRecord{signedRecord("ibkr-main"), old}, sorted(ctx, t, p)); diff != "" {
+	old.Deleting, old.UID = true, "uid-old"
+	if main, gone, none := p.InstallUID("ibkr-main"), p.InstallUID("old"), p.InstallUID("elsewhere"); main != "uid-ibkr" || gone+none != "" {
+		t.Errorf("InstallUID = %q, %q, %q; want the first's alone, not of one being uninstalled or in another namespace", main, gone, none)
+	}
+	if diff := cmp.Diff([]views.PluginRecord{ibkr, old}, sorted(ctx, t, p)); diff != "" {
 		t.Errorf("InstalledPlugins (-want +got):\n%s", diff)
 	}
 
@@ -258,6 +277,44 @@ func TestPluginsOnRemoved(t *testing.T) {
 	slices.Sort(got)
 	if diff := cmp.Diff([]string{"ghostfolio", "ui"}, got); diff != "" {
 		t.Errorf("the instances the handler heard of (-want +got):\n%s", diff)
+	}
+}
+
+// TestPluginsOnRemovedHearsOfAReplacedPlugin checks that a Plugin that the watch finds with
+// another UID, since it missed that the first was deleted, counts as removed once the new one
+// is listed, and that a change of the same one doesn't.
+func TestPluginsOnRemovedHearsOfAReplacedPlugin(t *testing.T) {
+	t.Parallel()
+	first, changed, second := operatorPlugin(t, "ghostfolio"), operatorPlugin(t, "ghostfolio"), operatorPlugin(t, "ghostfolio")
+	first.SetUID("uid-one")
+	changed.SetUID("uid-one")
+	changed.SetGeneration(2)
+	second.SetUID("uid-two")
+	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(),
+		map[schema.GroupVersionResource]string{kube.PluginResource(): "PluginList"}, first)
+	p := kube.NewPlugins(dyn, "openfief", 0)
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	uids := make(chan string, 4)
+	if err := p.OnRemoved(func(string) { uids <- sorted(ctx, t, p)[0].UID }); err != nil {
+		t.Fatalf("OnRemoved: %v", err)
+	}
+	if err := p.Start(ctx); err != nil {
+		t.Fatalf("Start: %v", err)
+	}
+	plugins := dyn.Resource(kube.PluginResource()).Namespace("openfief")
+	for _, u := range []*unstructured.Unstructured{changed, second} {
+		if _, err := plugins.Update(ctx, u, metav1.UpdateOptions{}); err != nil {
+			t.Fatalf("update: %v", err)
+		}
+	}
+	select {
+	case uid := <-uids:
+		if uid != "uid-two" || len(uids) != 0 {
+			t.Errorf("heard with %s listed, and %d more; want once, with uid-two", uid, len(uids))
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("the replaced plugin was never heard of")
 	}
 }
 

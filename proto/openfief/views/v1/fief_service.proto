@@ -103,6 +103,8 @@ enum FiefVoiding {
   FIEF_VOIDING_KILL = 1;
   // The passkey that signed it was removed (D-276).
   FIEF_VOIDING_PASSKEY_REMOVED = 2;
+  // The owner took their approvals back as they signed out everywhere (D-276).
+  FIEF_VOIDING_TAKEN_BACK = 3;
 }
 
 // FiefGains is what becomes of a fief's gains (D-237).
@@ -153,8 +155,8 @@ message FiefValue {
 // Ask box's model did, unless the owner edited it.
 message FiefThesis {
   string id = 1;
-  // The version whose text this is, 0 when the thesis can't be read: only its ID
-  // is known then.
+  // The version whose text this is, which is the latest: the fief follows it.
+  // 0 when the thesis can't be read: only its ID is known then.
   int32 version = 2;
   string statement = 3;
   // "long_term" or "short_term".
@@ -162,10 +164,19 @@ message FiefThesis {
   repeated string instruments = 5;
   repeated string invalidation = 6;
   repeated string sources = 7;
-  // The version the owner approved the fief on, 0 when it isn't recorded.
+  // The version the owner read as they approved the fief, 0 when it isn't
+  // recorded.
   int32 approved_version = 8;
   // The thesis's latest version.
   int32 latest_version = 9;
+}
+
+// FiefTradable is an instrument a fief may trade.
+message FiefTradable {
+  Instrument instrument = 1;
+  // Whether a close of it from the last 30 days is stored. Without one its
+  // rules and its value have no price to go by.
+  bool priced = 2;
 }
 
 // FiefHolding is what a fief holds of an instrument.
@@ -253,6 +264,9 @@ message Fief {
   repeated FiefKill kills = 22;
   // When a revoked fief handed its holdings over to the owner (D-239).
   google.protobuf.Timestamp handed_over_at = 23;
+  // The instruments it may trade, by the rule set that holds (D-240). Only
+  // GetFief gives them; empty while it has none or is over.
+  repeated FiefTradable tradable = 24;
 }
 
 // FiefOrderStatus is what became of what an agent asked to trade (D-249).

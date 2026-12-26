@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/grants.go",
   "symbol": "grantsOnUninstall",
   "verdict": "keeps",
-  "note": "A plugin's grants still end with it. Only a comment and the log's text changed. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: it takes the same interface, and still ends the grants a view plugin held when its instance is uninstalled; the body is unchanged. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:432cbc82bc523dd020401785632ffa0ea22dc82785d20c02f8963b5605ef7ce9",
-  "startLine": 210,
-  "endLine": 228,
-  "recordedAt": "2026-12-25T04:44:34.818Z"
+  "codeHash": "sha256:6b97d05e84caf1546dcb0d41cd27d5286c2c49e6e6212f26cd23253cc46af572",
+  "startLine": 218,
+  "endLine": 236,
+  "recordedAt": "2026-12-25T17:00:05.628Z"
 }

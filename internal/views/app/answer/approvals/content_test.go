@@ -21,23 +21,73 @@ func modeChange() ModeChange {
 	return ModeChange{Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, From: "approve_each", To: "autotrade", Gains: "sweep", Lease: &l.From}
 }
 
+func agentPlugin() AgentPlugin {
+	return AgentPlugin{UID: "uid-1", Image: `"registry.example/agent:1"`, Installed: "2026-11-01T09:00:00Z"}
+}
+
 func newFief() NewFief {
 	l := leaseChange()
 	return NewFief{
-		Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, Lease: l.From,
-		Mode: "approve_each", Gains: "compound", Ceiling: &Amount{Amount: "9000", Currency: "PLN"}, DrawdownLimit: "20",
+		Fief: l.Fief, Agent: l.Agent, Plugin: agentPlugin(), Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, Lease: l.From,
+		Mode: "approve_each", Gains: "compound", Ceiling: &Amount{Amount: "9000", Currency: "PLN"}, DrawdownLimit: "20", RuleSet: ruleSetText,
+	}
+}
+
+// ruleSetText and ruleChangeText are texts as the fiefs write them.
+const (
+	ruleSetText    = "fiefs.rule-set.v1\ninstruments=PL0000000001/AAA,PL0000000002/B B\nsides=buy,sell\nmax_notional=2000 PLN\nexpires=2026-12-31T12:00:00Z\nband_percent=10\nmax_intents=100\nwindow_seconds=3600\nmin_turnover=0 PLN\n"
+	ruleChangeText = "fiefs.rule-change.v1\nseen=2\n" + ruleSetText
+)
+
+// inJSON is a text as a content has it.
+func inJSON(s string) string { return strings.ReplaceAll(s, "\n", `\n`) }
+
+func ruleChange() RuleChange {
+	l := leaseChange()
+	return RuleChange{
+		Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, Mode: l.Mode,
+		Rules: Rules{Now: strings.Replace(ruleSetText, "=2000", "=1000", 1), Change: ruleChangeText},
+	}
+}
+
+func reapproval() Reapproval {
+	l, pln := leaseChange(), func(n string) Amount { return Amount{Amount: n, Currency: "PLN"} }
+	ceiling := pln("9000")
+	return Reapproval{
+		Fief: l.Fief, Agent: l.Agent, Plugin: agentPlugin(), Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account,
+		Suspension: Suspension{Cause: "lease_breach", Change: 14, Breaches: 2, Differences: 3, Kills: 4, Compared: "2026-12-01T08:30:00Z", Standing: []Difference{
+			{Kind: "missing_units", Intent: `""`, Order: `""`, ISIN: "PL0000000001", Symbol: `"AAA"`, Short: "1"},
+			{Kind: "other_terms", Intent: `"buy-2"`, Order: `""`, ISIN: "PL0000000001", Symbol: `"AAA"`, Units: "4", Limit: &ceiling},
+		}}, Lease: l.From,
+		Was:   Autonomy{Mode: "autotrade", Gains: "compound", Ceiling: &ceiling, DrawdownLimit: "20"},
+		To:    Autonomy{Mode: "approve_each", Gains: "sweep", DrawdownLimit: "30"},
+		Worth: Worth{Oldest: "2026-11-30", Peak: pln("5600"), Value: pln("4900"), Fall: "12.5"}, RestoreExitReserve: true, Rules: Rules{Now: ruleSetText},
+		SettledOrders: []SettledOrder{{Intent: `"buy-1"`, Side: "buy", ISIN: "PL0000000001", Symbol: `"AAA"`, Units: "5", Filled: "3", Limit: pln("100")}},
+		AnsweredFills: []AnsweredFill{{Fill: `"exec-1"`, Order: `"order-1"`, Account: `"account-1"`, Side: "", ISIN: "", Symbol: `""`, Units: "1", Price: pln("101")}},
 	}
 }
 
 // The bytes of a content in each format. An open request keeps the ones it was made with,
 // so a test that needs another text here needs another format.
 const (
-	newFiefText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
-		`"account":"account-1","lease":{"amount":"5000","currency":"PLN"},"mode":"approve_each","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20"}`
+	newFiefText = `{"fief":"fief-1","agent":"agent-1","agentPlugin":{"uid":"uid-1","imageQuoted":"\"registry.example/agent:1\"","installedAt":"2026-11-01T09:00:00Z"},"sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+		`"account":"account-1","lease":{"amount":"5000","currency":"PLN"},"mode":"approve_each","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20","ruleSet":"`
 	leaseText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","from":{"amount":"5000","currency":"PLN"},"to":{"amount":"6000.5","currency":"PLN"},"mode":"autotrade","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"}}`
 	modeText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","from":"approve_each","to":"autotrade","gains":"sweep","lease":{"amount":"5000","currency":"PLN"},"ceiling":null}`
+	rulesText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+		`"account":"account-1","mode":"autotrade","rules":{"now":"WAS","change":"CHANGE"}}`
+	reapprovalText = `{"fief":"fief-1","agent":"agent-1","agentPlugin":{"uid":"uid-1","imageQuoted":"\"registry.example/agent:1\"","installedAt":"2026-11-01T09:00:00Z"},"sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+		`"account":"account-1","suspension":{"cause":"lease_breach","fiefChange":14,"breaches":2,"differences":3,` +
+		`"comparedAt":"2026-12-01T08:30:00Z","standingDifferences":[{"kind":"missing_units","intentQuoted":"\"\"","orderQuoted":"\"\"","isin":"PL0000000001","symbolQuoted":"\"AAA\"","currency":"","brokerHasLess":"1","orderUnits":"","orderLimit":null},` +
+		`{"kind":"other_terms","intentQuoted":"\"buy-2\"","orderQuoted":"\"\"","isin":"PL0000000001","symbolQuoted":"\"AAA\"","currency":"","brokerHasLess":"","orderUnits":"4","orderLimit":{"amount":"9000","currency":"PLN"}}],"kills":4},"lease":{"amount":"5000","currency":"PLN"},` +
+		`"was":{"mode":"autotrade","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20"},` +
+		`"to":{"mode":"approve_each","gains":"sweep","ceiling":null,"drawdownLimitPercent":"30"},` +
+		`"worth":{"oldestPrice":"2026-11-30","peak":{"amount":"5600","currency":"PLN"},"value":{"amount":"4900","currency":"PLN"},"fallPercent":"12.5"},` +
+		`"topUp":null,"restoreExitReserve":true,"rules":{"now":"RULES","change":""},` +
+		`"settledOrders":[{"intentQuoted":"\"buy-1\"","side":"buy","isin":"PL0000000001","symbolQuoted":"\"AAA\"","units":"5","filledUnits":"3","limit":{"amount":"100","currency":"PLN"}}],` +
+		`"answeredFills":[{"fillQuoted":"\"exec-1\"","orderQuoted":"\"order-1\"","accountQuoted":"\"account-1\"","side":"","isin":"","symbolQuoted":"\"\"","units":"1","price":{"amount":"101","currency":"PLN"}}]}`
 )
 
 // checkText checks that v is written as text, and that text reads and is written as itself.
@@ -58,9 +108,12 @@ func checkText[T Content](t *testing.T, v T, text string) {
 // TestFormatsStay checks the exact text of each format.
 func TestFormatsStay(t *testing.T) {
 	t.Parallel()
+	newFiefText := newFiefText + inJSON(ruleSetText) + `"}`
 	checkText(t, newFief(), newFiefText)
 	checkText(t, leaseChange(), leaseText)
 	checkText(t, modeChange(), modeText)
+	checkText(t, ruleChange(), strings.NewReplacer("WAS", inJSON(ruleChange().Rules.Now), "CHANGE", inJSON(ruleChangeText)).Replace(rulesText))
+	checkText(t, reapproval(), strings.Replace(reapprovalText, "RULES", inJSON(ruleSetText), 1))
 	sweeps := newFief()
 	sweeps.Gains, sweeps.Ceiling = "sweep", nil
 	checkText(t, sweeps, strings.Replace(strings.Replace(newFiefText, "compound", "sweep", 1), `{"amount":"9000","currency":"PLN"}`, "null", 1))
@@ -74,6 +127,8 @@ func TestNoPartHidesOrFakesAnother(t *testing.T) {
 		refuseIn(t, newFief(), bad)
 		refuseIn(t, leaseChange(), bad)
 		refuseIn(t, modeChange(), bad)
+		refuseIn(t, ruleChange(), bad)
+		refuseIn(t, reapproval(), bad)
 	}
 }
 
@@ -103,8 +158,34 @@ func refuseIn[T Content](t *testing.T, whole T, bad string) {
 			t.Errorf("reading %T with %q as its %s: %v, want ErrContent", whole, bad, f.Name, err)
 		}
 	}
-	if texts < 6 {
+	if texts < 5 {
 		t.Errorf("%T: only %d texts were tried", whole, texts)
+	}
+}
+
+// TestLeaseNamesTheAgentsInstall checks that no approval that leases a fief to an agent leaves
+// open which install of its plugin that is, or says it in two ways.
+func TestLeaseNamesTheAgentsInstall(t *testing.T) {
+	t.Parallel()
+	for name, edit := range map[string]func(*AgentPlugin){
+		"no install":         func(p *AgentPlugin) { *p = AgentPlugin{} },
+		"no UID":             func(p *AgentPlugin) { p.UID = "" },
+		"a UID of two lines": func(p *AgentPlugin) { p.UID = "uid\n1" },
+		"no image":           func(p *AgentPlugin) { p.Image = `""` },
+		"an unquoted image":  func(p *AgentPlugin) { p.Image = "registry.example/agent:1" },
+		"no time":            func(p *AgentPlugin) { p.Installed = "" },
+		"the first moment":   func(p *AgentPlugin) { p.Installed = "0001-01-01T00:00:00Z" },
+		"another zone":       func(p *AgentPlugin) { p.Installed = "2026-11-01T10:00:00+01:00" },
+	} {
+		f, again := newFief(), reapproval()
+		edit(&f.Plugin)
+		edit(&again.Plugin)
+		if _, err := Encode(f); !errors.Is(err, ErrContent) {
+			t.Errorf("a new fief with %s: %v, want ErrContent", name, err)
+		}
+		if _, err := Encode(again); !errors.Is(err, ErrContent) {
+			t.Errorf("a reapproval with %s: %v, want ErrContent", name, err)
+		}
 	}
 }
 

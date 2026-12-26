@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-4E891679754B3360",
+  "sourceFile": "internal/plugins/operator/v1alpha1/types.go",
+  "symbol": "Manifest",
+  "verdict": "keeps",
+  "note": "Keeps: the request stays in the Plugin's manifest and the approval in the PluginGrant. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:0f913a04c28773eb476cea7301552ae6ce0dfcd4c488752539bdd359e68dafdf",
+  "codeHash": "sha256:93e0176e8aff08a54d0650f0ab68a80800ae0a59b38ae31c7af12e1daeeae6e5",
+  "startLine": 120,
+  "endLine": 226,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

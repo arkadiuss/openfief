@@ -28,6 +28,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	"github.com/arkadiuss/openfief/internal/thesis"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
 
@@ -84,11 +85,16 @@ func (o *fiefOutbox) Enqueue(ctx context.Context, events []fiefsapp.Event) error
 		if events[i].Kind == o.fails {
 			return errOutboxDown
 		}
+	}
+	if err := o.audit.Enqueue(ctx, events); err != nil {
+		return err
+	}
+	for i := range events {
 		if _, err := o.insert.InsertTx(ctx, tx.Tx, fiefEventArgs{Event: events[i]}, nil); err != nil {
 			return fmt.Errorf("enqueuing: %w", err)
 		}
 	}
-	return o.audit.Enqueue(ctx, events)
+	return nil
 }
 
 // ledgerSources are the rules, market data, fees, accounts and cash of the tests.
@@ -114,12 +120,16 @@ type ledgerSources struct {
 	down string
 	// worth is what a fief is worth now, when it isn't its lease.
 	worth map[fiefs.ID]kernel.Money
+	// oldest is the day of the oldest price behind it.
+	oldest kernel.Date
 	// notReconciled is a fief whose account the gateway takes for not reconciled.
 	notReconciled fiefs.ID
 	// auditHangs has the audit log answer nothing.
 	auditHangs bool
 	// auditTakes is how long the audit log takes to answer.
 	auditTakes time.Duration
+	// marketHangs has the market data answer nothing.
+	marketHangs bool
 	// onAudit, if there is one, runs whenever the audit log is asked.
 	onAudit func()
 	// version is the version of the rules.
@@ -127,6 +137,57 @@ type ledgerSources struct {
 	// onMarket is called when the market data is read, if set, and onCash when the
 	// sleeve's cash is, and onAccountCash when an account's is.
 	onMarket, onCash, onAccountCash func()
+	// signers tell whether the passkey behind an approval still works. Without them each
+	// does, since these tests' approvals are nobody's.
+	signers fiefsapp.Signers
+	// requests are what waits for the owner. Without them nothing does.
+	requests executionapp.Requests
+	// latest is the latest version of every thesis, 0 when there is none.
+	latest int
+	// schedule is the broker's fee schedule, when it isn't fee for any execution.
+	schedule fiefs.FeeSchedule
+	// agent is the install of every agent, when it isn't everyAgent's, zero for none.
+	agent *fiefsapp.AgentInstall
+}
+
+// AgentInstall is that of agent, or everyAgent's.
+func (s *ledgerSources) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (fiefsapp.AgentInstall, error) {
+	if s.agent != nil {
+		return *s.agent, s.check("agents")
+	}
+	out, err := everyAgent{}.AgentInstall(ctx, agent)
+	if err != nil {
+		return fiefsapp.AgentInstall{}, err
+	}
+	return out, s.check("agents")
+}
+
+func (s *ledgerSources) LatestVersion(context.Context, string) (int, error) {
+	if s.latest == 0 {
+		return 0, thesis.ErrNotFound
+	}
+	return s.latest, s.check("theses")
+}
+
+func (s *ledgerSources) VoidRequests(ctx context.Context, fief fiefs.ID) error {
+	if s.requests == nil {
+		return nil
+	}
+	return s.requests.VoidRequests(ctx, fief) //nolint:wrapcheck // the test reads the port's own error
+}
+
+func (s *ledgerSources) VoidOrders(ctx context.Context, intents []execution.IntentID) error {
+	if s.requests == nil {
+		return nil
+	}
+	return s.requests.VoidOrders(ctx, intents) //nolint:wrapcheck // the test reads the port's own error
+}
+
+func (s *ledgerSources) HoldSigner(ctx context.Context, by fiefs.Approval) error {
+	if s.signers == nil {
+		return nil
+	}
+	return s.signers.HoldSigner(ctx, by) //nolint:wrapcheck // the test reads the port's own error
 }
 
 func (s *ledgerSources) Policy(context.Context, fiefs.ID) (executionapp.Policy, error) {
@@ -137,7 +198,11 @@ func (s *ledgerSources) PolicyVersion(context.Context, fiefs.ID) (string, error)
 	return s.version, s.check("policy")
 }
 
-func (s *ledgerSources) Market(context.Context, ledger.Instrument) (executionapp.Market, error) {
+func (s *ledgerSources) Market(ctx context.Context, _ ledger.Instrument) (executionapp.Market, error) {
+	if s.marketHangs {
+		<-ctx.Done()
+		return executionapp.Market{}, errSourceDown
+	}
 	if s.onMarket != nil {
 		s.onMarket()
 	}
@@ -149,6 +214,9 @@ func (s *ledgerSources) Symbols(_ context.Context, isin ledger.ISIN) ([]string, 
 }
 
 func (s *ledgerSources) Fees(context.Context, fiefs.ID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
+	if s.schedule != nil {
+		return s.schedule, s.check("fees")
+	}
 	return brokertest.FlatFee{Amount: s.fee}, s.check("fees")
 }
 
@@ -203,18 +271,19 @@ func (s *ledgerSources) BesidesFills(context.Context, ledger.AccountID) (executi
 }
 
 // Valuation says the fief is worth its lease, and was worth an eighth more at
-// its peak, so it has fallen by a ninth.
-func (s *ledgerSources) Valuation(_ context.Context, r *fiefsapp.Record) (fiefs.Valuation, error) {
+// its peak, so it has fallen by a ninth. The prices behind it are of the day oldest.
+func (s *ledgerSources) Valuation(_ context.Context, r *fiefsapp.Record) (fiefsapp.Valued, error) {
 	lease := r.Fief.Budget.Lease().Amount()
 	out := fiefs.Valuation{Peak: lease.Mul(kernel.NewDecimal(1125, -3)), Value: lease}
 	if worth, ok := s.worth[r.Fief.ID]; ok {
 		out.Value = worth
 	}
-	return out, s.check("value")
+	return fiefsapp.Valued{Valuation: out, Oldest: s.oldest}, s.check("value")
 }
 
 func (s *ledgerSources) BeforeFlow(ctx context.Context, r *fiefsapp.Record, _ *fiefsapp.StoredFlow) (fiefs.Valuation, error) {
-	return s.Valuation(ctx, r)
+	now, err := s.Valuation(ctx, r)
+	return now.Valuation, err
 }
 
 func (s *ledgerSources) check(name string) error {
@@ -331,7 +400,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	}
 	f := &ledgerFixture{pool: pool, kills: kills, outbox: &fiefOutbox{insert: client}, in: ins[0], at: time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC), on: map[fiefs.ID]ledger.AccountID{}}
 	f.sources = &ledgerSources{
-		version: "test-1",
+		version: "test-1", latest: thesisText().Number,
 		symbols: map[string][]string{ins[0].ISIN.String(): {ins[0].Symbol}, ins[1].ISIN.String(): {ins[1].Symbol}},
 		fee:     zloty(t, "1"), cash: zloty(t, "1000000"),
 		accounts: []fiefs.SleeveAccount{
@@ -346,6 +415,8 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 		market: executionapp.Market{
 			Quote:    &fiefs.Quote{Price: zloty(t, "100"), Basis: fiefs.QuoteSession},
 			Turnover: tradedDaily(t, f.at, 10000),
+			// Later than any test goes, but the ones of the close.
+			Closes: time.Date(2037, time.January, 1, 0, 0, 0, 0, time.UTC),
 		},
 		params: map[execution.RuleID]execution.RuleParams{
 			execution.RuleScopeSide:        {execution.ParamSides: "buy,sell"},
@@ -363,11 +434,12 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	f.store = store
 	entries, err := newOutbox(pool, store.now)
 	noErr(t, "the audit outbox", err)
-	f.outbox.audit = &tradingAudit{queue: entries, fiefs: store}
+	f.outbox.audit = &tradingAudit{queue: entries, fiefs: store, theses: f.sources}
 	f.checkLater(t, dsn)
 	intents := executionpg.New(joined(pool))
-	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.outbox)
-	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.outbox)
+	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.sources, f.outbox).
+		WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.sources)
+	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.sources, f.outbox)
 	return f
 }
 
@@ -576,7 +648,7 @@ func TestBudgetLedgerTakesAFiefFromProposalToHandOver(t *testing.T) {
 	buyPart(t, f)
 	revokeAndHandOver(t, f)
 	want := []string{
-		"fief.propose", "fief.approve", "fief.activate", "intent.awaiting_approval", "intent.routed", "order.working",
+		"fief.propose", "fief.approve", "fief.change_rules", "fief.activate", "intent.awaiting_approval", "intent.routed", "order.working",
 		"fill.booked", "order.partially_filled", "order.cancelled", "order.committed", "fief.revoke", "fief.hand_over",
 	}
 	if diff := cmp.Diff(want, f.events(t, "fief-1")); diff != "" {

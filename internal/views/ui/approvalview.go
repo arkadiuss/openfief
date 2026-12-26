@@ -11,6 +11,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
 )
 
@@ -124,6 +125,18 @@ type ApprovalWords struct {
 	Facts []ApprovalFact
 	// Does says what approving does.
 	Does string
+	// Thesis is the version of a thesis whose text the owner decides on, if any: the page
+	// shows that text, and offers no approval when it can't.
+	Thesis *approvals.Thesis
+	// WorthOf is the fief whose worth as it is now the page shows while the request is
+	// open, empty for none (D-246).
+	WorthOf string
+	// written is the version of the thesis that an order was written under, if it is one: the
+	// page says while the request is open whether the text changed since.
+	written *writtenUnder
+	// Instruments are those that an agent may buy once it is approved, if any: the page
+	// says of each whether there is a price of it now (D-244).
+	Instruments []approvals.Listed
 }
 
 // ApprovalFact is one part of a content: what it is, and its value.

@@ -1253,6 +1253,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-bed47dd65370
   - type: executable_for
+    from: SYM-m1-cmd-core-demoprices-test-testcoreaddsthedemosdailyprices
+    to: TEST-core-demo-prices
+    created_at: 2026-12-24T14:26:40.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4eee283d074
+  - type: specified_by
+    from: REQ-fiefs-reapproval-suspension-seen
+    to: SCEN-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-24T23:07:55.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b38e815d2706
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-part
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:09:55.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f38fde4bbb2d
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-part
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:09:55.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60d4e376a0a4
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-part
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:09:55.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1eb03e1ea58a
+  - type: executable_for
+    from: SYM-gateway-execution-handmatch-test-march
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:04:25.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f15ee5e7452
+  - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-sighttargets
     to: TEST-identity-fief-sight
     created_at: 2026-12-24T19:11:32.315Z
@@ -1287,13 +1329,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79ea773b524b
-  - type: executable_for
-    from: SYM-m1-cmd-core-demoprices-test-testcoreaddsthedemosdailyprices
-    to: TEST-core-demo-prices
-    created_at: 2026-12-24T14:26:40.792Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c4eee283d074
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis
     to: REQ-views-fief-page-whole-budget
@@ -1413,3 +1448,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40e993e93401
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-theinstall
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-26T01:27:32.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00972491ad71

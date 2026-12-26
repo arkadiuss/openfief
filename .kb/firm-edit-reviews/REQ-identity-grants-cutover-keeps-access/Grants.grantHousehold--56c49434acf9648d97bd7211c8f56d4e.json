@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-cutover-keeps-access",
+  "sourceFile": "internal/identity/app/grants.go",
+  "symbol": "Grants.grantHousehold",
+  "verdict": "keeps",
+  "note": "Keeps: the cutover gives the same holders the household grant, a view plugin's with the UID of the one installed then. One uninstalled since it was listed is passed over, since it holds no access any more, and the others get theirs. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:8091d9f1a5789ff3ac2e56d077567e2b32f5ab9bbdfd9a8868101d1ea20517f6",
+  "codeHash": "sha256:39216bb78e8f35a4614416778717a74be5d73725b3f5635dbe9b5edcb4be7135",
+  "startLine": 972,
+  "endLine": 1007,
+  "recordedAt": "2026-12-25T22:43:32.863Z"
+}

@@ -16,6 +16,9 @@ func TestSumMissingPrices(t *testing.T) {
 	quota := func(n int) ingest.MissingPrices {
 		return ingest.MissingPrices{Kind: ingest.MissingQuotaUsedUp, Count: n}
 	}
+	some := func(count, secondary int) ingest.MissingPrices {
+		return ingest.MissingPrices{Kind: ingest.MissingQuotaUsedUp, Count: count, Secondary: secondary}
+	}
 	for _, tt := range []struct {
 		name string
 		in   []ingest.MissingPrices
@@ -41,6 +44,12 @@ func TestSumMissingPrices(t *testing.T) {
 		{
 			name: "entries above the limit don't count", in: slices.Repeat([]ingest.MissingPrices{quota(1)}, ingest.MaxMissingPricesEntries+5),
 			want: []ingest.MissingPrices{quota(ingest.MaxMissingPricesEntries)},
+		},
+		{name: "secondary ones are summed too", in: []ingest.MissingPrices{some(3, 1), some(2, 2)}, want: []ingest.MissingPrices{some(5, 3)}},
+		{name: "a wrong number of secondary ones counts as none", in: []ingest.MissingPrices{some(3, 4), some(2, -1)}, want: []ingest.MissingPrices{quota(5)}},
+		{
+			name: "the cap never hides one that isn't secondary", in: []ingest.MissingPrices{some(ingest.MaxMissingPricesCount, ingest.MaxMissingPricesCount), quota(1)},
+			want: []ingest.MissingPrices{some(ingest.MaxMissingPricesCount, ingest.MaxMissingPricesCount-1)},
 		},
 	} {
 		t.Run(tt.name, func(t *testing.T) {

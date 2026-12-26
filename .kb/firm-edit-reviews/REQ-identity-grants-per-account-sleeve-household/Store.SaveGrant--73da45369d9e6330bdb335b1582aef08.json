@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-per-account-sleeve-household",
+  "sourceFile": "internal/identity/postgres/grants.go",
+  "symbol": "Store.SaveGrant",
+  "verdict": "keeps",
+  "note": "Keeps: a grant is still for an account, a sleeve or the household; it also names the install of the view plugin that got it, and one of an earlier install ends. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
+  "codeHash": "sha256:cde9226f07daa2e03adda70d388d9e9fef1fdc18827eae2e2273055e71adec1e",
+  "startLine": 22,
+  "endLine": 35,
+  "recordedAt": "2026-12-25T22:43:32.863Z"
+}

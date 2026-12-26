@@ -1546,6 +1546,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82feb5409cd5
+  - type: covered_by
+    from: SYM-approval-cmd-core-orderapproval-orderapprovals-ordersasked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:23:32.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da216ae9d5c5
+  - type: implements
+    from: SYM-approval-cmd-core-orderapproval-orderapprovals-ordersasked
+    to: REQ-execution-orders-asked-bounded
+    created_at: 2026-12-25T17:23:32.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf3dc85b80e5
+  - type: implements
+    from: SYM-approval-cmd-core-orderapproval-orderapprovals-ordersasked
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T17:23:32.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bb6d1138de5
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-orderworld-becomesmanual
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T17:29:29.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b58f8273b59c
   - type: executable_for
     from: SYM-rights-cmd-core-authzsync-test-insleeves
     to: TEST-core-authz-sync
@@ -1560,6 +1588,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c810ac027d6
+  - type: executable_for
+    from: SYM-rights-cmd-core-agents-test-testactivatingasksnospicedb
+    to: TEST-core-activation-switch
+    created_at: 2026-12-25T13:29:13.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b250bbfa002b
   - type: executable_for
     from: SYM-mp-test-ingest-rpc-answering
     to: TEST-ingest-connectrpc-missing-prices

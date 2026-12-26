@@ -48,13 +48,15 @@ type Plugins struct {
 	informer informers.GenericInformer
 	factory  dynamicinformer.DynamicSharedInformerFactory
 	started  atomic.Bool
+
+	namespace string
 }
 
 // NewPlugins returns Plugins of namespace over the dynamic client dyn,
 // relisting every resync.
 func NewPlugins(dyn dynamic.Interface, namespace string, resync time.Duration) *Plugins {
 	factory := dynamicinformer.NewFilteredDynamicSharedInformerFactory(dyn, resync, namespace, nil)
-	return &Plugins{informer: factory.ForResource(PluginResource()), factory: factory}
+	return &Plugins{informer: factory.ForResource(PluginResource()), factory: factory, namespace: namespace}
 }
 
 // Start starts the watch until ctx ends and waits until the cache has
@@ -69,13 +71,21 @@ func (p *Plugins) Start(ctx context.Context) error {
 }
 
 // OnRemoved has fn called with the instance name of every Plugin resource
-// that the watch sees deleted, once the operator's finalizer let it go: the
-// plugin is uninstalled (D-58). A removal while the core was down is no
+// that the watch sees deleted: the plugin is uninstalled (D-58), though Kubernetes may
+// still be removing what the operator made for it. So is one that the watch finds replaced by another of the
+// same name, whose deletion it missed: the cache then has the new one. A removal while the core was down is no
 // event of a fresh process; the core's start sweeps what it left. Call it
 // before Start; fn runs on the informer's goroutine, so it must not block
 // for long.
 func (p *Plugins) OnRemoved(fn func(instance string)) error {
 	_, err := p.informer.Informer().AddEventHandler(cache.ResourceEventHandlerFuncs{
+		UpdateFunc: func(old, now any) {
+			before, ok := old.(*unstructured.Unstructured)
+			after, same := now.(*unstructured.Unstructured)
+			if ok && same && before.GetUID() != after.GetUID() {
+				fn(before.GetName())
+			}
+		},
 		DeleteFunc: func(obj any) {
 			if tomb, ok := obj.(cache.DeletedFinalStateUnknown); ok {
 				obj = tomb.Obj
@@ -111,7 +121,22 @@ func (p *Plugins) InstalledPlugins(context.Context) ([]views.PluginRecord, error
 	return out, nil
 }
 
-// RecordOf reads what the views show of a Plugin resource: its name,
+// InstallUID returns the UID of the Plugin resource that is the instance's now, which
+// another installed under its name doesn't share, and empty when there is none, it is being
+// uninstalled, or nobody can tell before Start synced the cache.
+func (p *Plugins) InstallUID(instance string) string {
+	if !p.started.Load() {
+		return ""
+	}
+	o, err := p.informer.Lister().ByNamespace(p.namespace).Get(instance)
+	u, ok := o.(*unstructured.Unstructured)
+	if err != nil || !ok || u.GetDeletionTimestamp() != nil {
+		return ""
+	}
+	return string(u.GetUID())
+}
+
+// RecordOf reads what the views show of a Plugin resource: its name and UID,
 // spec.image, spec.manifest.capabilities, status.effective.capabilities,
 // spec.manifest.marketData and status.effective.marketData (D-123),
 // spec.manifest.institutions (D-182), the same of bondTerms and
@@ -122,8 +147,10 @@ func (p *Plugins) InstalledPlugins(context.Context) ([]views.PluginRecord, error
 func RecordOf(u *unstructured.Unstructured) views.PluginRecord {
 	r := views.PluginRecord{
 		Instance:   u.GetName(),
+		UID:        string(u.GetUID()),
 		Deleting:   u.GetDeletionTimestamp() != nil,
 		Generation: u.GetGeneration(),
+		CreatedAt:  u.GetCreationTimestamp().UTC(),
 		Image:      nestedString(u, "spec", "image"),
 		Requested:  nestedStrings(u, "spec", "manifest", "capabilities"),
 		Effective:  nestedStrings(u, "status", "effective", "capabilities"),
@@ -137,7 +164,11 @@ func RecordOf(u *unstructured.Unstructured) views.PluginRecord {
 
 		RequestsMarketData: nestedBool(u, "spec", "manifest", "marketData"),
 		MarketData:         nestedBool(u, "status", "effective", "marketData"),
-		Institutions:       nestedStrings(u, "spec", "manifest", "institutions"),
+
+		RequestsFiefInstruments: nestedBool(u, "spec", "manifest", "fiefInstruments"),
+		FiefInstruments:         nestedBool(u, "status", "effective", "fiefInstruments"),
+
+		Institutions: nestedStrings(u, "spec", "manifest", "institutions"),
 
 		ApprovedInstitutions: nestedStrings(u, "status", "effective", "institutions"),
 

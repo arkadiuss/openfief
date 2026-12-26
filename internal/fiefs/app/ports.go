@@ -94,7 +94,8 @@ type Record struct {
 	Sleeve SleeveID
 	// Thesis is the ID of the fief's thesis, and ThesisVersion the version it was
 	// approved with (fiefs.Terms.Thesis), zero until then and again once a kill or a
-	// removed passkey voids the approval. It never follows a newer version by itself.
+	// removed passkey voids the approval. It is what the owner read, and no more: the fief
+	// follows the thesis as it is now.
 	Thesis        string
 	ThesisVersion fiefs.ThesisVersion
 	// Lots are the fief's own, each opened by one of its buys' fills. How a
@@ -139,6 +140,10 @@ type Decision struct {
 	// Thesis is the version of its thesis a new fief is approved with, zero for any
 	// other decision.
 	Thesis fiefs.ThesisVersion
+	// AgentUID is the install of the agent's plugin that an approval of the fief, or its
+	// approval again after a stop, leases it to (AgentInstalls), and empty for any
+	// other decision.
+	AgentUID string
 	// Asked is what was asked for, as Asked writes it, so that the same change asked
 	// for again on its approval is known from another one.
 	Asked string
@@ -208,8 +213,10 @@ type Transactions interface {
 	// InTx runs fn in one database transaction, committed when fn returns nil
 	// and rolled back otherwise.
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
-	// InTxWaiting is InTx with no statement waiting longer than wait for a lock: one that
-	// would fails with ErrBusy.
+	// InTxWaiting is InTx with no wait for any one lock longer than wait: a statement that
+	// would wait longer fails with ErrBusy. Waiting for several locks may take longer. After
+	// fn succeeds the limit holds until the transaction ends, which is the caller's when ctx
+	// carries one.
 	InTxWaiting(ctx context.Context, wait time.Duration, fn func(ctx context.Context) error) error
 }
 
@@ -274,9 +281,12 @@ type Clock interface {
 	Now(ctx context.Context) (time.Time, error)
 }
 
-// Decisions finds the owner's decisions, and keeps the rule sets they set.
+// Decisions finds the owner's decisions, keeps the rule sets they set, and says who they let
+// reach a fief.
 type Decisions interface {
 	RuleSets
+	ApprovedFiefs
+	FiefAccess
 
 	// Decided returns the decision stored on the approval, nil when there is none, and
 	// says whether another has replaced it.
@@ -335,6 +345,21 @@ type KeptFills interface {
 	KeptFills(ctx context.Context, fief fiefs.ID) ([]fiefs.FillID, error)
 }
 
+// ErrSignerGone reports a change on an approval whose passkey was removed, or doesn't work
+// for another reason, or that the owner took back.
+var ErrSignerGone = errors.New("the passkey that signed the approval is gone, or the owner took the approval back")
+
+// Signers tells whether an approval that was used still stands. The identity context keeps
+// it and its passkey.
+type Signers interface {
+	// HoldSigner has a removal of the passkey that signed the approval by, and the owner
+	// taking every approval back, wait until the transaction ctx carries ends. It fails with
+	// ErrSignerGone when either came already, when the passkey is disabled, or when the owner
+	// signed no such approval. The caller locked the fief first, and writes to the audit log
+	// only after.
+	HoldSigner(ctx context.Context, by fiefs.Approval) error
+}
+
 // Event says that something of a fief changed, naming records by ID and never
 // an amount or a quantity (GR-12).
 type Event struct {
@@ -345,13 +370,16 @@ type Event struct {
 	// kind of difference, "broker_event.refused", "placement.unknown",
 	// "order.settled_by_owner", "order.ended_by_list", "order.sending" and
 	// "order.cancel_requested", "kept_fill.not_the_fiefs", and "direct_trade.booked" and
-	// "kept_fill.booked_outside", both of no fief. "kill.recorded", "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
+	// "kept_fill.booked_outside", both of no fief. "by_hand." and "held", "missing",
+	// "import_changed" or "not_the_order" are of an order the owner places by hand (D-291).
+	// "kill.recorded", "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
 	// intent.
 	Kind string
 	Fief fiefs.ID
-	// Thesis is the ID of the fief's thesis and ThesisVersion the number of the version it
-	// is approved with (D-250), 0 before an approval: for the changes that Fiefs and the
-	// budget ledger make. The event of a voided approval names the version it was of.
+	// Thesis is the ID of the fief's thesis and ThesisVersion the number of the version of it
+	// that the fief followed as the change was made, its latest, 0 for none (D-250). Whoever
+	// publishes the event leaves the version out: the core's outbox reads it, for every event
+	// of a fief alike.
 	Thesis        string
 	ThesisVersion int
 	// Voiding is why the fief's approval was voided, for "fief.void_approval". The
@@ -380,7 +408,7 @@ type Event struct {
 	Policy string
 	Rules  []string
 	// Cause is why, in a word of the domain's, where Kind doesn't say it: what suspended
-	// the fief or what an order's cancel is asked for.
+	// the fief, what an order's cancel is asked for or that an intent expired.
 	Cause string
 	// Account is the account of what the broker reported of no order of ours, and of an
 	// order.

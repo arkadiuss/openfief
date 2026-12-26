@@ -33,6 +33,19 @@ func TestMissingPricesNotes(t *testing.T) {
 	}
 }
 
+// TestMissingPricesNotesOfNothingHeld checks that a reason about nothing the owner holds or
+// targets says so.
+func TestMissingPricesNotesOfNothingHeld(t *testing.T) {
+	t.Parallel()
+	const quota = viewsv1.MissingPricesKind_MISSING_PRICES_KIND_QUOTA_USED_UP
+	for _, only := range []bool{true, false} {
+		notes := MissingPricesNotes(&viewsv1.SyncStatus{ConnectorInstance: "eodhd", MissingPrices: []*viewsv1.MissingPrices{{Kind: quota, Count: 3, SecondaryOnly: only}}})
+		if len(notes) != 1 || strings.Contains(notes[0], "You hold and target none of these") != only {
+			t.Errorf("notes %q, want them to say that nothing held is missing: %v", notes, only)
+		}
+	}
+}
+
 func TestNoPricesNote(t *testing.T) {
 	t.Parallel()
 	for _, tt := range []struct {
@@ -66,6 +79,9 @@ func TestMissingPricesTitles(t *testing.T) {
 		"several-listings":  "Listed on several exchanges at eodhd",
 		"currency":          "Quoted by eodhd in a currency OpenFief can't use",
 		"other":             "Prices eodhd didn't get",
+
+		"quota-used-up/secondary":    "Nothing you hold is affected: the request limit of eodhd for the day was used up",
+		"several-listings/secondary": "Nothing you hold is affected: listed on several exchanges at eodhd",
 	} {
 		it := &viewsv1.AttentionItem{Kind: KindPricesMissing, Subject: "eodhd/" + reason, ConnectorInstance: "eodhd"}
 		if got := ItemTitle(it); got != want {

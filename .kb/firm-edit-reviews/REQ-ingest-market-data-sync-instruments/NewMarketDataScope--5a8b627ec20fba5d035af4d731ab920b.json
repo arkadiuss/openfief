@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-market-data-sync-instruments",
+  "sourceFile": "internal/ingest/marketdata.go",
+  "symbol": "NewMarketDataScope",
+  "verdict": "keeps",
+  "note": "Keeps: held and targeted instruments are carried as before; instruments of fiefs come beside them, and one the owner holds or targets is never marked as a fief's; read in internal/ingest/marketdata.go. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:be0ae03c3f4f1e8052bf453ecf3a53b4a796fd8a6c8900b98532010b944d9fb1",
+  "codeHash": "sha256:f03c53fa2bb9c65c8d512d659464fef87df73b5746d49b904675eeac6fc8230e",
+  "startLine": 30,
+  "endLine": 53,
+  "recordedAt": "2026-12-25T18:29:39.504Z"
+}

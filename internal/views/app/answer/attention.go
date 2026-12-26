@@ -141,10 +141,24 @@ func ItemTitle(it *viewsv1.AttentionItem) string {
 	return KindLabel(it.GetKind())
 }
 
-// missingPricesTitle titles the item of instance's missing prices by the
-// reason its subject, "<instance>/<reason>", names (ingest.MissingPricesKind).
+// secondaryPrices ends the subject of an item about missing prices of nothing
+// the owner holds or targets (attention.SecondaryPrices).
+const secondaryPrices = "secondary"
+
+// missingPricesTitle titles the item of instance's missing prices by its
+// subject, "<instance>/<reason>" or "<instance>/<reason>/secondary".
 func missingPricesTitle(instance, subject string) string {
 	_, reason, _ := strings.Cut(subject, "/")
+	reason, class, _ := strings.Cut(reason, "/")
+	title := missingPricesReason(instance, reason)
+	if class == secondaryPrices {
+		return "Nothing you hold is affected: " + strings.ToLower(title[:1]) + title[1:]
+	}
+	return title
+}
+
+// missingPricesReason titles a reason (ingest.MissingPricesKind).
+func missingPricesReason(instance, reason string) string {
 	switch reason {
 	case "quota-used-up":
 		return "The request limit of " + instance + " for the day was used up"

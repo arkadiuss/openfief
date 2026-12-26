@@ -1672,6 +1672,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-997ec31c7f60
+  - type: specified_by
+    from: REQ-approval-formats-one-text
+    to: SCEN-approval-formats-one-text
+    created_at: 2026-12-24T14:36:16.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f73488a7068a
+  - type: executable_for
+    from: SYM-approval-fiefs-thesis-test-testapprovalnamesthethesisversion
+    to: TEST-fiefs-thesis-version
+    created_at: 2026-12-24T14:37:41.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4478d1b846d1
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieflapsing-test-testlapsedfiefsareclosedonce
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:34:09.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ab7b044dc4c
+  - type: executable_for
+    from: SYM-approval-attention-app-unaskedorders-test-unaskedorders-fiefsnotasked
+    to: TEST-attention-order-not-asked
+    created_at: 2026-12-25T17:29:12.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-210559c0b0c8
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-claim
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:01:24.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27f668be11b3
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-claim
+    to: REQ-execution-hand-once
+    created_at: 2026-12-25T16:01:24.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-616afe68c0f3
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-says
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:03:10.648Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5be0d3d8660
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-says
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:03:10.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-321b58658553
+  - type: implements
+    from: SYM-gateway-execution-handmatch-importedtrade-says
+    to: REQ-execution-hand-import-changed
+    created_at: 2026-12-25T16:03:10.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84f3bdf58a5b
   - type: covered_by
     from: SYM-m1-fiefs-app-rulesets-askedrules
     to: TEST-core-fief-rules-guards
@@ -1798,20 +1861,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c36c78e1ff21
-  - type: specified_by
-    from: REQ-approval-formats-one-text
-    to: SCEN-approval-formats-one-text
-    created_at: 2026-12-24T14:36:16.487Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f73488a7068a
-  - type: executable_for
-    from: SYM-approval-fiefs-thesis-test-testapprovalnamesthethesisversion
-    to: TEST-fiefs-thesis-version
-    created_at: 2026-12-24T14:37:41.721Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4478d1b846d1
   - type: executable_for
     from: SYM-rights-cmd-core-authzsync-test-writelog-writerelationships
     to: TEST-core-authz-sync
@@ -1819,6 +1868,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-87feaae925a2
+  - type: covered_by
+    from: SYM-rights-cmd-core-thesisaccess-access-repairtheses
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:38:55.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dba8e75997c2
+  - type: implements
+    from: SYM-rights-cmd-core-thesisaccess-access-repairtheses
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:38:55.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-821617f55981
   - type: executable_for
     from: SYM-mp-test-ingest-rpc-olderresponse
     to: TEST-ingest-connectrpc-missing-prices
@@ -1826,3 +1889,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-072934e411a3
+  - type: implements
+    from: SYM-fq-eodhd-missing-total
+    to: REQ-plugins-eodhd-later-answers
+    created_at: 2026-12-25T21:15:15.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da9bafed6203
+  - type: covered_by
+    from: SYM-fq-eodhd-missing-total
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:15:15.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d7c0ee3fd28
+  - type: executable_for
+    from: SYM-fq-test-usage-testusage
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:21:05.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14068c5677e4

@@ -1371,6 +1371,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89a06364cced
+  - type: specified_by
+    from: REQ-execution-unimported-cash-suspends-none
+    to: SCEN-execution-unimported-cash-suspends-none
+    created_at: 2026-12-24T17:07:33.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a97eb6d6609
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-byhand
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:11:10.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80d8c9720502
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-refusedwords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:18:58.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3df7103a4f00
+  - type: implements
+    from: SYM-approval-views-ui-approvals-refusedwords
+    to: REQ-ui-refused-request-says-why
+    created_at: 2026-12-24T23:18:58.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9222c0079ea0
+  - type: implements
+    from: SYM-approval-views-ui-approvals-refusedwords
+    to: REQ-fiefs-too-much-by-hand
+    created_at: 2026-12-25T02:36:55.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6370ab12d67d
+  - type: covered_by
+    from: SYM-gateway-execution-app-asking-ending-why
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:25:31.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7449f2883b88
+  - type: implements
+    from: SYM-gateway-execution-app-asking-ending-why
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:25:31.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc582bad7e46
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-publish
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:01:15.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dd5ea081db9
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-publish
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T16:01:15.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2a01639d1ae
   - type: implements
     from: SYM-m1-cmd-core-fiefpages-newfiefpages
     to: REQ-views-fiefs-owner-only
@@ -1491,27 +1554,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f862b23aae54
   - type: specified_by
-    from: REQ-execution-unimported-cash-suspends-none
-    to: SCEN-execution-unimported-cash-suspends-none
-    created_at: 2026-12-24T17:07:33.511Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3a97eb6d6609
-  - type: covered_by
-    from: SYM-gateway-execution-app-asking-ending-why
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:25:31.173Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7449f2883b88
-  - type: implements
-    from: SYM-gateway-execution-app-asking-ending-why
-    to: REQ-core-trading-audit-actors
-    created_at: 2026-12-24T20:25:31.294Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bc582bad7e46
-  - type: specified_by
     from: REQ-core-spicedb-repaired
     to: SCEN-core-spicedb-repaired
     created_at: 2026-12-25T02:53:19.297Z
@@ -1567,3 +1609,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-094be569db70
+  - type: executable_for
+    from: SYM-fp-test-core-testsyncchecksofinstalledplugins
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:09:29.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4c367339218
+  - type: executable_for
+    from: SYM-fp-test-core-pricesof
+    to: TEST-core-priced-closes
+    created_at: 2026-12-25T18:51:46.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa425b951dac
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-requested
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-26T03:29:25.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df44fd4282b6
+  - type: implements
+    from: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-requested
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-26T03:29:25.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dce8dcc76a56

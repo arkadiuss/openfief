@@ -1575,6 +1575,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-47cbf304a703
   - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-unquote
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:18:30.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54dc0f12a717
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-unquote
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:18:30.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c069e83e32d
+  - type: covered_by
     from: SYM-gateway-cmd-core-gatewaysettings-gatewayparamsfromenv
     to: TEST-core-gateway-settings
     created_at: 2026-12-25T02:24:38.902Z
@@ -1665,6 +1679,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b48e93c959c2
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-plainsymbol
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:26:32.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3a8be9996a5
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-plainsymbol
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:26:33.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d17183da71a
+  - type: covered_by
+    from: SYM-approval-fiefs-app-askingkills-asking-askkillclear
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:07:10.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-813c86528c0b
+  - type: implements
+    from: SYM-approval-fiefs-app-askingkills-asking-askkillclear
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:07:11.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0f7f1969815
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-order-test-order
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T14:10:51.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0db43794ab3
+  - type: specified_by
+    from: REQ-fiefs-shared-from-first-approval
+    to: SCEN-fiefs-shared-from-first-approval
+    created_at: 2026-12-25T15:29:45.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c27f46a4b165
+  - type: depends_on
+    from: REQ-fiefs-shared-from-first-approval
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-25T15:29:45.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-427e7b93a54a
   - type: implements
     from: SYM-m1-attention-app-trading-sayleft
     to: REQ-attention-agent-trading

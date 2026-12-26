@@ -1707,6 +1707,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d959c264e8b1
+  - type: verified_by
+    from: SCEN-ui-approval-worth
+    to: TEST-ui-approval-worth
+    created_at: 2026-12-25T04:26:15.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-473bc5a3355f
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-kill-readmoment
+    to: TEST-approval-kill-clear-format
+    created_at: 2026-12-25T12:10:56.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df41bd2ceae1
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-kill-readmoment
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:10:56.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e09f6513143
+  - type: covered_by
+    from: SYM-approval-views-ui-orderapproval-ordertotal
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T14:06:53.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f26b1f6af5b
+  - type: implements
+    from: SYM-approval-views-ui-orderapproval-ordertotal
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:06:53.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8963cc3d6e53
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-links
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:30:35.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de5593d9a04a
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-links
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:30:35.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bdc32f0cf12
   - type: executable_for
     from: SYM-gateway-cmd-core-gatewaysettings-test-gatewayfixture-restart
     to: TEST-core-gateway-settings
@@ -1721,3 +1770,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5273b4c8b9c0
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-bind
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:51:51.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d91520e730fb
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-bind
+    to: REQ-identity-grants-end-with-install
+    created_at: 2026-12-25T21:51:51.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7b20b58fb57
+  - type: covered_by
+    from: SYM-rights-cmd-core-auth-cachedcallers
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:29:54.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82dffd46c5f1
+  - type: implements
+    from: SYM-rights-cmd-core-auth-cachedcallers
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:29:54.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-430ab57260e2

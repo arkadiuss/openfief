@@ -33,7 +33,7 @@ func newRuledFixture(t *testing.T) *ledgerFixture {
 	t.Helper()
 	f := newLedgerFixture(t)
 	sources := &ruledSources{ledgerSources: f.sources, FiefRules: executionapp.NewFiefRules(f.store)}
-	f.ledger = executionapp.New(f.store, executionpg.New(joined(f.pool)), sources, f.fiefs, f.outbox)
+	f.ledger = executionapp.New(f.store, executionpg.New(joined(f.pool)), sources, f.fiefs, f.sources, f.outbox)
 	return f
 }
 
@@ -158,7 +158,7 @@ func TestScopeExpires(t *testing.T) {
 }
 
 // awaiting opens fief-1 with a scope that ends after a minute, and has an agent's intent and,
-// as the owner's own sale, a second one await the owner, neither with an expiry of its own.
+// as the owner's own sale, a second one await the owner, neither with an expiry its sender gave.
 func (f *ledgerFixture) awaiting(t *testing.T) time.Time {
 	t.Helper()
 	ends := f.at.Add(time.Minute)
@@ -168,7 +168,7 @@ func (f *ledgerFixture) awaiting(t *testing.T) time.Time {
 	f.submit(t, "fief-1", "agents", execution.SideBuy, 1)
 	f.submit(t, "fief-1", "owners", execution.SideBuy, 1)
 	f.byHand = true
-	f.exec(t, "UPDATE execution.intent SET origin = 'sell_all' WHERE intent_id = 'owners'")
+	f.exec(t, "UPDATE execution.intent SET origin = 'sell_all', expires_at = NULL WHERE intent_id = 'owners'")
 	return ends
 }
 
@@ -187,6 +187,10 @@ func (f *ledgerFixture) wantExpired(t *testing.T, when string, id execution.Inte
 	}
 	if state != string(want) || gone != less || len(out.Released) != less {
 		t.Errorf("%s expiring %s left it %s, released %v and gave back %d reservations; want it %s", when, id, state, out.Released, gone, want)
+	}
+	if n := one[int](t, f, `SELECT count(*) FROM river.river_job
+		WHERE args->'event'->>'Kind' = 'intent.released' AND args->'event'->>'Intent' = $1 AND args->'event'->>'Cause' = 'expire'`, string(id)); n != less {
+		t.Errorf("%s expiring %s told %d expiries, want %d", when, id, n, less)
 	}
 }
 
@@ -210,7 +214,7 @@ func TestAnIntentThatAwaitsTheOwnerCanEndWithTheScope(t *testing.T) {
 			f.changeRuleSets(t, tt.sql)
 			got, err := f.ledger.Waiting(t.Context())
 			noErr(t, "listing", err)
-			if len(got) != 2 || !got[0].ScopeEndsAt.Equal(tt.end(ends)) || !got[0].ExpiresAt.IsZero() || !got[1].ScopeEndsAt.IsZero() {
+			if len(got) != 2 || !got[0].ScopeEndsAt.Equal(tt.end(ends)) || !got[0].ExpiresAt.Equal(f.sources.market.Closes) || !got[1].ScopeEndsAt.IsZero() {
 				t.Errorf("the waiting intents are %+v, want the scope's end at %s for the agent's alone", got, tt.end(ends))
 			}
 			f.wantExpired(t, "in the scope", "agents", false)
@@ -263,6 +267,23 @@ func TestNoActivationWithoutApprovedRules(t *testing.T) {
 	noErr(t, "clearing", f.clear(t, scope, newApproval()))
 	noErr(t, "approving afresh without rules", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeDraftOnly)))
 	want("fief-2")
+}
+
+// TestFirstRuleSetIsToldWithItsApproval checks that the approval a fief gets its first rule
+// set on says so in an event of its own, once, also when it is repeated.
+func TestFirstRuleSetIsToldWithItsApproval(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.propose(t, "fief-1", "10000")
+	of, rules := terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})
+	for range 2 {
+		noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), "fief-1", of, rules))
+	}
+	if n := one[int](t, f, `SELECT count(*) FROM river.river_job
+		WHERE args->'event'->>'Kind' = 'fief.change_rules' AND args->'event'->>'Fief' = 'fief-1' AND args->'event'->>'Approval' = $1
+			AND (args->'event'->>'ThesisVersion')::int = $2`, string(of.Approval), of.Thesis.Number); n != 1 {
+		t.Errorf("the approval told %d rule sets, want 1", n)
+	}
 }
 
 func TestApproveWithRulesTakesAllOrNothing(t *testing.T) {

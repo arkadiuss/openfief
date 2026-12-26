@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/settings.go",
   "symbol": "Terms",
   "verdict": "keeps",
-  "note": "One new field, the thesis version the owner approves the fief with. The gains setting and its ceiling are unchanged. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: one field is new, the agent's install the owner signed for; the mode, the gains with their ceiling and the drawdown limit are as they were. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:29448f46b95ec9f2841c585547357fff19bdce20391fed8ff67db1749f4b4917",
-  "codeHash": "sha256:0da54aa76738d680e3306a5302eedec250d1b429b02f56fb8f3f9560b5fe89f9",
+  "codeHash": "sha256:aac3cf780ea8e6c14de66a9a8e4ba1e645ada0e983605e1131ee42a1969c4ac2",
   "startLine": 185,
-  "endLine": 211,
-  "recordedAt": "2026-12-24T16:23:01.054Z"
+  "endLine": 215,
+  "recordedAt": "2026-12-26T06:14:31.407Z"
 }

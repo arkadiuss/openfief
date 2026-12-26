@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d276-6-removed-passkey-voids-unused-approvals",
+  "sourceFile": "internal/identity/app/passkeys.go",
+  "symbol": "Auth.RemovePasskey",
+  "verdict": "keeps",
+  "note": "The removal still withdraws every approval the passkey signed that nothing used, in the same call as before. New: it notes in its own transaction the used approvals of new fiefs that passkey signed, and has the fief voided right after if it isn't active and nobody approved it again. Applied ones stand. A use that crosses the removal either commits first and is seen, or fails at its commit, since the trigger locks the passkey's row. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:919f347a2ca38cae741843bc46261f636389d1b1fe37277fe8c0907fe90f8ebe",
+  "codeHash": "sha256:fcaecf1a6b2d2355d8aad09e1ac8611a79a6aca88b9a4d6fed83e54bcf36ef7b",
+  "startLine": 413,
+  "endLine": 446,
+  "recordedAt": "2026-12-25T01:58:47.382Z"
+}

@@ -63,6 +63,8 @@ type Fief struct {
 	Thesis       FiefThesis
 	Holdings     []FiefHolding
 	Reservations []FiefReservation
+	// Tradable are the instruments it may trade; only a fief read alone has them.
+	Tradable []FiefTradable
 
 	// Suspension is why it is suspended, and Voided why an approval of it was
 	// voided; empty otherwise.
@@ -75,6 +77,13 @@ type Fief struct {
 // Over says whether the fief is no more: closed, revoked or handed over.
 func (f *Fief) Over() bool {
 	return f.State == "closed" || f.State == "revoked" || !f.HandedOverAt.IsZero()
+}
+
+// FiefTradable is an instrument a fief may trade (D-240). Priced says that a recent
+// close of it is stored.
+type FiefTradable struct {
+	Instrument ledger.Instrument
+	Priced     bool
 }
 
 // FiefUsage is what uses a fief's lease (D-236), and Left what may still be
@@ -127,8 +136,9 @@ type FiefValue struct {
 	Fall        kernel.Decimal
 }
 
-// FiefThesis is the version of its thesis a fief's page shows. Version is 0 when
-// the thesis can't be read, and only its ID is known then.
+// FiefThesis is the thesis on a fief's page, with the text the fief follows, which is the
+// latest. Its version is 0 when the thesis can't be read, and only its ID is known
+// then. Approved is the version the owner read as they approved the fief.
 type FiefThesis struct {
 	ID       string
 	Text     FiefThesisVersion
@@ -144,25 +154,15 @@ type FiefThesisVersion struct {
 }
 
 // NewFiefThesis returns what the page shows of the thesis id, whose versions are
-// the oldest first, for a fief approved on the version approved, 0 when that
-// isn't recorded: the text of the approved version, or of the latest when none is
-// recorded. One recorded and missing shows no text rather than another version's.
+// the oldest first, for a fief approved with the version approved, 0 when that
+// isn't recorded.
 func NewFiefThesis(id string, versions []FiefThesisVersion, approved int) FiefThesis {
 	out := FiefThesis{ID: id, Approved: approved}
 	if len(versions) == 0 {
 		return out
 	}
-	latest := &versions[len(versions)-1]
-	out.Latest = latest.Version
-	if approved == 0 {
-		out.Text = *latest
-		return out
-	}
-	for i := range versions {
-		if versions[i].Version == approved {
-			out.Text = versions[i]
-		}
-	}
+	out.Text = versions[len(versions)-1]
+	out.Latest = out.Text.Version
 	return out
 }
 

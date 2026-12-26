@@ -1455,6 +1455,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8847cf373ae5
+  - type: covered_by
+    from: SYM-approval-fiefs-postgres-kills-store-countkills
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:35:14.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7711fa02baf
+  - type: implements
+    from: SYM-approval-fiefs-postgres-kills-store-countkills
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:35:14.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5903c9e1764e
   - type: executable_for
     from: SYM-m1-valuation-eodhd-volume-test-testclosesvolume
     to: TEST-valuation-eodhd-volume
@@ -1511,6 +1525,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca54c9050e43
+  - type: covered_by
+    from: SYM-approval-execution-reconcile-differencekind-oforder
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T11:06:06.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abec90169ade
+  - type: implements
+    from: SYM-approval-execution-reconcile-differencekind-oforder
+    to: REQ-fiefs-order-difference
+    created_at: 2026-12-25T11:06:06.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2a1b7fd872f
+  - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderasking-askwaiting
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T13:57:41.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae8ba01d1a39
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderasking-askwaiting
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T13:57:41.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5bf43e948b9
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-everyaccount
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:33:25.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a6655472f61
   - type: implements
     from: SYM-orch-internal-orchestration-wake-blamesevents
     to: REQ-orchestration-event-wakes
@@ -1532,3 +1581,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7dea2a6d482f
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-reinstalled-test-leaving-viewplugininstalled
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:54:11.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1752ee6e3129
+  - type: implements
+    from: SYM-fp-plugins-effective-fiefinstruments
+    to: REQ-plugins-fief-instruments-permission
+    created_at: 2026-12-25T19:29:19.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3629ed6f4158
+  - type: covered_by
+    from: SYM-fp-plugins-effective-fiefinstruments
+    to: TEST-plugins-fief-instruments
+    created_at: 2026-12-25T19:29:19.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a010ee1fc133

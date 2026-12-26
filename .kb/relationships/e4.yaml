@@ -1315,6 +1315,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69cc53bbce62
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-fiefledger
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T23:08:36.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18c3c4b533a6
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefledger
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T23:08:36.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe5b805bf694
   - type: executable_for
     from: SYM-gateway-identity-audittrading-test-testtradingentriesnametheirrecords
     to: TEST-identity-trading-audit-domain
@@ -1441,6 +1455,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0b9e6a9be80f
+  - type: covered_by
+    from: SYM-approval-views-ui-orderapproval-orderwords
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T14:06:42.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fdbe8066132
+  - type: implements
+    from: SYM-approval-views-ui-orderapproval-orderwords
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:06:42.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f52e9d9a5348
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-testremovalwaitsfortheattempt
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:10:40.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcd985c8eba4
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefkillrequests-test-fiefapprovalworld-records
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:31:31.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49f170bfd931
   - type: executable_for
     from: SYM-m1-execution-app-simbroker-book-test-tookorrefused
     to: TEST-execution-simulated-account
@@ -1448,3 +1490,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be2ac2a03c5a
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-fief-settlefees
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T01:21:46.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-651a33ca657a
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-fief-settlefees
+    to: TEST-core-order-fees
+    created_at: 2026-12-26T01:21:46.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5de524d4b34
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-fief-settlefees
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-26T01:21:47.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bda5ec351062
+  - type: implements
+    from: SYM-fp-ingest-isinsto
+    to: REQ-ingest-secondary-missing-prices
+    created_at: 2026-12-25T17:16:07.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22aec630951e
+  - type: covered_by
+    from: SYM-fp-ingest-isinsto
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T17:16:07.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d89071bc3fd
+  - type: implements
+    from: SYM-fq-valuation-eodhd-usage
+    to: REQ-valuation-eodhd-usage
+    created_at: 2026-12-25T21:15:48.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea832674be57
+  - type: covered_by
+    from: SYM-fq-valuation-eodhd-usage
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:15:48.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-045b059e1250

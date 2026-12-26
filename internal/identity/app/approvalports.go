@@ -74,17 +74,36 @@ type ApprovalLists interface {
 	// ErrUnknownSession.
 	ApprovalStands(ctx context.Context, id identity.ApprovalID) (bool, error)
 	// VoidApprovals returns every approval approved and not used that no longer
-	// stands, expired or not, by kind and subject. Inside a transaction every
+	// stands, and every request still open that waited as EndApprovalRound came,
+	// expired or not, by kind and subject. Inside a transaction every
 	// other step of them waits until it ends. It passes over one that another
 	// transaction holds.
 	VoidApprovals(ctx context.Context) ([]identity.Approval, error)
+	// UsedApprovals returns every used approval that the passkey credentialID signed and
+	// whose end isn't owed, by kind and subject. It has nothing wait.
+	UsedApprovals(ctx context.Context, credentialID []byte) ([]identity.ApprovalSummary, error)
+	// UsedInEndedRound returns every used approval given since the EndApprovalRound before
+	// the last one and until that, and whose end isn't owed, by kind and subject. It has
+	// nothing wait.
+	UsedInEndedRound(ctx context.Context) ([]identity.ApprovalSummary, error)
+	// TakenBack reports whether an EndApprovalRound came since the approval id was given,
+	// while the passkey that signed it still works. It has nothing wait.
+	TakenBack(ctx context.Context, id identity.ApprovalID) (bool, error)
+	// HoldSigner has a removal of the passkey that signed the used approval id, and an
+	// EndApprovalRound, wait until the transaction ctx carries ends. It fails with an error
+	// wrapping ErrUnknownPasskey when that passkey is removed or disabled already, or when
+	// no used approval has that ID, and with ErrTakenBack when an EndApprovalRound came
+	// since the approval was given.
+	HoldSigner(ctx context.Context, id identity.ApprovalID) error
 	// DueApprovals returns up to limit pending approvals whose expiry has come
 	// by at, in the order of their cursors, from the one that follows after.
 	DueApprovals(ctx context.Context, at time.Time, after identity.ApprovalCursor, limit int) ([]identity.Approval, error)
 }
 
 // ApprovalEnds keeps which approvals ended while the context that asked has not
-// yet let go of what it holds for them (identity.OwedEnd).
+// yet let go of what it holds for them (identity.OwedEnd). A used approval is among them
+// from the removal of the passkey that signed it, or the end of the round it was given in,
+// until that context took back what nothing acted on (ApprovalRules.Voider).
 type ApprovalEnds interface {
 	// OweEnd notes that the end of the approval id, which came at at, is owed,
 	// to be tried from then on. The caller does it in the transaction that ends
@@ -96,6 +115,10 @@ type ApprovalEnds interface {
 	// OwedEndsOf returns the approvals of kind for subject whose end is owed, the
 	// one that ended first first, whenever their next try is.
 	OwedEndsOf(ctx context.Context, kind identity.ApprovalKind, subject string) ([]identity.ApprovalID, error)
+	// EndingSubjects returns the subjects of the approvals of kind that ended after since and
+	// whose end is owed, and of those whose expiry has come after since and by at with
+	// nothing noted of it yet.
+	EndingSubjects(ctx context.Context, kind identity.ApprovalKind, since, at time.Time) ([]string, error)
 	// ClaimEnd counts one more try of owed and sets the next to next, and reports
 	// whether it did: not when it was tried since owed was read, or is settled.
 	ClaimEnd(ctx context.Context, owed *identity.OwedEnd, next time.Time) (bool, error)

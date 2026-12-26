@@ -1714,6 +1714,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa03f4d27301
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-parts-autonomy
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:10:09.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3946757c0e7a
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-parts-autonomy
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:10:09.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4eff11f2153
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-parts-autonomy
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:10:09.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad9d9f126c4b
+  - type: specified_by
+    from: REQ-fiefs-too-much-by-hand
+    to: SCEN-fiefs-too-much-by-hand
+    created_at: 2026-12-25T02:34:02.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c1dc38e7db6
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefreapproval-test-testworthofnothingheld
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T02:37:45.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3d18d8df47c
   - type: implements
     from: SYM-m1-views-connectapi-fiefs-pbgains
     to: REQ-views-fief-page-whole-budget
@@ -1911,19 +1946,26 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b7505e95eeed
   - type: covered_by
-    from: SYM-approval-cmd-core-fiefapprovals-fiefmodes
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:51:38.080Z
+    from: SYM-approval-views-ui-fiefruleapproval-turnoverwords
+    to: TEST-ui-fief-rule-approval
+    created_at: 2026-12-25T06:28:20.875Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-68b53f1c175e
+    id: rel-b370dfb767ec
   - type: implements
-    from: SYM-approval-cmd-core-fiefapprovals-fiefmodes
-    to: REQ-fiefs-asked-change-exact
-    created_at: 2026-12-24T14:51:38.125Z
+    from: SYM-approval-views-ui-fiefruleapproval-turnoverwords
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-25T06:28:21.164Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-1f715084f888
+    id: rel-9caa5ab1105b
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-testapprovedruleshold
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:29:33.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-01ab7f7e8ca4
   - type: executable_for
     from: SYM-gateway-identity-audittrading-test-refsof
     to: TEST-identity-trading-audit-domain
@@ -1987,3 +2029,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9672f7103a4b
+  - type: executable_for
+    from: SYM-fp-test-ingest-tradable
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T19:33:08.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3caa4d85ca77
+  - type: implements
+    from: SYM-fq-eodhd-roomin
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:13:17.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fb27f1e2595
+  - type: covered_by
+    from: SYM-fq-eodhd-roomin
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:13:17.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fa5fa1f3327

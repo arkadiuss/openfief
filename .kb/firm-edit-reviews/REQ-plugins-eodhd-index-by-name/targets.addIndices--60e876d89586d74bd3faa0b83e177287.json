@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-eodhd-index-by-name",
+  "sourceFile": "plugins/eodhd/targets.go",
+  "symbol": "targets.addIndices",
+  "verdict": "keeps",
+  "note": "Keeps: split out of targetsFor; an index is still found by the name the owner gives it, as the ticker of that name or the config's; read in plugins/eodhd/targets.go. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:e8d7a35c519b84222a795ed8f0e945539e01ea7f41950d00920f3ca8ee47e447",
+  "codeHash": "sha256:6e198682afa650ddbb5bb6110b718ed705acb4007b71d06d86af9da609d6194a",
+  "startLine": 97,
+  "endLine": 109,
+  "recordedAt": "2026-12-25T18:29:39.504Z"
+}

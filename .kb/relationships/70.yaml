@@ -1098,6 +1098,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7d4ed5af2e2
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-fiefledger-judged
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:09:14.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de273a2699f3
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-fiefledger-judged
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-24T23:09:14.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c6fd57e27941
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-fiefledger-judged
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:09:14.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bffb01f51e8
   - type: executable_for
     from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-crosscheck
     to: TEST-core-fief-value
@@ -1112,3 +1133,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-734542071f90
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalsigner-test-approvalworld-signsinagain
+    to: TEST-identity-approval-signer
+    created_at: 2026-12-26T01:19:20.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa7172b23a8b
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-installs
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:27:12.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b73043e62112
+  - type: executable_for
+    from: SYM-fq-test-eodhd-syncer
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:18:22.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4fe3ca0f93b

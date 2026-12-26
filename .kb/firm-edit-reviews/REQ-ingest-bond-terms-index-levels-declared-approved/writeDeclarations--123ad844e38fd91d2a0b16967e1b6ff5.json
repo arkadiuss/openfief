@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-bond-terms-index-levels-declared-approved",
+  "sourceFile": "internal/plugins/cli/render.go",
+  "symbol": "writeDeclarations",
+  "verdict": "keeps",
+  "note": "Keeps: it only gains the flag for fiefs' instruments beside the others, whose reading is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:c7d1591aba993530cc8329b364b4c6b227554032ebbc4f884c06461831b1516f",
+  "codeHash": "sha256:7a0d4b5ba91139f7285869195659edacd74c99b5b4d5ced7dcfe062eaec77714",
+  "startLine": 310,
+  "endLine": 335,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

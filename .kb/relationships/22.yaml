@@ -1420,6 +1420,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8617ff9b5315
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:03.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf1b9831f14e
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: REQ-execution-hand-cancel
+    created_at: 2026-12-25T15:58:03.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7da2584b40bb
   - type: verified_by
     from: SCEN-execution-lag-of-zero
     to: TEST-execution-gateway-durations
@@ -1505,9 +1519,51 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-84f9a755d24a
   - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-wholerulechange
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T06:32:44.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b544d01dccaa
+  - type: specified_by
+    from: REQ-execution-orders-asked-bounded
+    to: SCEN-execution-orders-asked-bounded
+    created_at: 2026-12-25T17:15:52.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1378d3ae44f6
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefrateflood-test-testanattempthasashortid
     to: TEST-core-fief-rate-flood
     created_at: 2026-12-25T06:02:50.240Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd5bb09b485a
+  - type: constrains
+    from: REQ-plugins-eodhd-later-answers
+    to: FACT-SUBJECT-PLUGINS-EODHD-LATER-ANSWERS
+    created_at: 2026-12-25T21:10:34.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd469559d478
+  - type: specified_by
+    from: REQ-plugins-eodhd-later-answers
+    to: SCEN-plugins-eodhd-later-answers
+    created_at: 2026-12-25T21:10:34.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23c13a330cb0
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:49:52.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cae179e4afbc
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:49:52.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a207ea89bcf

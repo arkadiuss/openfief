@@ -1574,6 +1574,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89c64fc06f71
+  - type: verified_by
+    from: SCEN-fiefs-comparison-seen
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T11:05:29.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5150a8d9b94c
+  - type: verified_by
+    from: SCEN-fiefs-comparison-seen
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-25T11:05:29.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d14b441f861e
+  - type: verified_by
+    from: SCEN-fiefs-comparison-seen
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T11:05:30.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d225ec521352
+  - type: verified_by
+    from: SCEN-fiefs-comparison-seen
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T11:05:30.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba177f1c3075
+  - type: covered_by
+    from: SYM-approval-tools-archtest-approvals-fiefapprovalstaken
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-25T12:11:32.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7ae5932d3ab
+  - type: implements
+    from: SYM-approval-tools-archtest-approvals-fiefapprovalstaken
+    to: REQ-tooling-archtest-fief-approvals-taken
+    created_at: 2026-12-25T12:11:32.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06dfb394da19
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-testordernotapprovedisreleased
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:10:03.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a43b652396ed
   - type: covered_by
     from: SYM-rights-internal-identity-app-grants-grants-endstored
     to: TEST-identity-gone-grants
@@ -1588,6 +1637,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ac95dc700aea
+  - type: specified_by
+    from: REQ-identity-fief-placed-late
+    to: SCEN-identity-fief-placed-late
+    created_at: 2026-12-25T13:23:48.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88f10809cb8c
+  - type: depends_on
+    from: REQ-identity-fief-placed-late
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-25T13:23:48.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bb820908a23
   - type: executable_for
     from: SYM-mp-test-ingest-testmissingpriceskindnames
     to: TEST-ingest-missing-prices
@@ -1609,3 +1672,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33062a9d60cd
+  - type: executable_for
+    from: SYM-fp-test-eodhd-testholdingscomefirst
+    to: TEST-plugins-eodhd-classes
+    created_at: 2026-12-25T17:15:07.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-085fba6f1ef7
+  - type: implements
+    from: SYM-fp-core-pricedcloses-has
+    to: REQ-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:51:21.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-205ad461aaa5
+  - type: covered_by
+    from: SYM-fp-core-pricedcloses-has
+    to: TEST-core-priced-closes
+    created_at: 2026-12-25T18:51:22.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e49a71d7d15

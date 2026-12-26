@@ -145,7 +145,15 @@ func (s *step) correct(p *Placed, c *execution.Confirmation) (execution.Correcte
 // fief (D-247): when to settle is the caller's to decide. While a fill is kept whose
 // report named the order or its intent, it fails with ErrFillKept: the units may be
 // the order's.
+//
+// The order's fees are judged once more, against the units that filled, which may suspend an
+// active fief (fiefs.Fief.SettleFees). A fee schedule that can't be read holds no order up and
+// suspends nothing; a fief that can't be found fails, for the caller to try again.
 func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outcome, error) {
+	fees, err := l.feesOfIntent(ctx, id)
+	if err != nil {
+		return Outcome{}, err
+	}
 	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
 		if p.Order == nil {
 			return ErrNoOrder
@@ -156,6 +164,9 @@ func (l *BudgetLedger) Settle(ctx context.Context, id execution.IntentID) (Outco
 		}
 		if err = l.noneKept(ctx, s.was.Fief.ID, p.names); err != nil {
 			return fmt.Errorf("settling the order: %w", err)
+		}
+		if bad := s.settleFees(p, fees); bad != nil {
+			return bad
 		}
 		return s.close(&next)
 	})
@@ -209,6 +220,10 @@ func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID
 		return SettledAtBooked{}, fmt.Errorf("settling an order: %w", err)
 	}
 	var out SettledAtBooked
+	fees, err := l.feesOfIntent(ctx, id)
+	if err != nil {
+		return SettledAtBooked{}, err
+	}
 	out.Outcome, err = l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
 		if p.Order == nil {
 			return ErrNoOrder
@@ -228,15 +243,25 @@ func (l *BudgetLedger) SettleAtBooked(ctx context.Context, id execution.IntentID
 			s.unmoved, s.changed = true, append(s.changed, next)
 			return nil
 		}
-		if next, bad = next.settle(); bad != nil {
-			return fmt.Errorf("settling the order: %w", bad)
-		}
-		return s.close(&next)
+		return s.settled(p, &next, fees)
 	})
 	if err != nil {
 		return SettledAtBooked{}, err
 	}
 	return out, nil
+}
+
+// settled ends the order of p, which is next by now: it is settled, its fees are judged once
+// more, and the rest of its reservation is released.
+func (s *step) settled(p, next *Placed, fees fiefs.FeeSchedule) error {
+	ended, err := next.settle()
+	if err != nil {
+		return fmt.Errorf("settling the order: %w", err)
+	}
+	if err := s.settleFees(p, fees); err != nil {
+		return err
+	}
+	return s.close(&ended)
 }
 
 // onWord keeps that the order is settled on the owner's word, and has its fief await their

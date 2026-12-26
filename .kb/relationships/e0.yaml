@@ -1644,6 +1644,97 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4bc67755a4ea
+  - type: executable_for
+    from: SYM-gateway-execution-account-test-testfiefwithnothingintheaccountlacksnothing
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:59:35.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06ec49a2b1c9
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-takereapproval
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:14:13.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6efb6cd75ac9
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-takereapproval
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:14:13.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6029bf78371
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-asking-takereapproval
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:14:13.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55bde7700921
+  - type: executable_for
+    from: SYM-gateway-views-ui-audit-test-testauditlogreadstheagentstrading
+    to: TEST-ui-audit-names-changes
+    created_at: 2026-12-24T20:19:22.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6cc6894f3b81
+  - type: executable_for
+    from: SYM-gateway-identity-audittrading-test-testtradingactorshavetheirids
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:28:16.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c43658e2c73d
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-defaultgatewayparams
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:24:08.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23703f0e4984
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-defaultgatewayparams
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-25T02:24:08.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1b3e6a6be0c
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-missingcash
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-25T07:40:46.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1df6d4e9102
+  - type: specified_by
+    from: REQ-execution-lag-of-zero
+    to: SCEN-execution-lag-of-zero
+    created_at: 2026-12-25T17:00:50.078Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93c65acce844
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-correct
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:19:57.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cad21910979
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-correct
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:19:58.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e11dd1438f5
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-correct
+    to: REQ-execution-hand-day
+    created_at: 2026-12-25T21:19:58.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70328867eaa2
   - type: verified_by
     from: SCEN-demo-day-volume
     to: TEST-demo-day-volume
@@ -1707,55 +1798,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-670c55b6253f
-  - type: executable_for
-    from: SYM-gateway-execution-account-test-testfiefwithnothingintheaccountlacksnothing
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T12:59:35.898Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-06ec49a2b1c9
-  - type: executable_for
-    from: SYM-gateway-views-ui-audit-test-testauditlogreadstheagentstrading
-    to: TEST-ui-audit-names-changes
-    created_at: 2026-12-24T20:19:22.564Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6cc6894f3b81
-  - type: executable_for
-    from: SYM-gateway-identity-audittrading-test-testtradingactorshavetheirids
-    to: TEST-identity-trading-audit-domain
-    created_at: 2026-12-24T20:28:16.496Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c43658e2c73d
-  - type: covered_by
-    from: SYM-gateway-execution-app-gateway-defaultgatewayparams
-    to: TEST-execution-gateway-durations
-    created_at: 2026-12-25T02:24:08.029Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-23703f0e4984
-  - type: implements
-    from: SYM-gateway-execution-app-gateway-defaultgatewayparams
-    to: REQ-execution-gateway-durations
-    created_at: 2026-12-25T02:24:08.176Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d1b3e6a6be0c
-  - type: executable_for
-    from: SYM-gateway-execution-unbooked-test-missingcash
-    to: TEST-execution-compare-with-broker
-    created_at: 2026-12-25T07:40:46.876Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e1df6d4e9102
-  - type: specified_by
-    from: REQ-execution-lag-of-zero
-    to: SCEN-execution-lag-of-zero
-    created_at: 2026-12-25T17:00:50.078Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-93c65acce844
   - type: covered_by
     from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses
     to: TEST-core-fief-value

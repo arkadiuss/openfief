@@ -16,8 +16,10 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
 	identityv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1"
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/identity/v1/identityv1connect"
+	thesisv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/thesis/v1"
 )
 
 // The test-only kind of approval: no kind is in the product yet.
@@ -28,6 +30,8 @@ const (
 	approvedID    = "00112233445566bb"
 	unknownKindID = "00112233445566cc"
 	freeTextID    = "00112233445566dd"
+	newFiefID     = "00112233445566ee"
+	reapprovalID  = "00112233445566ff"
 )
 
 var (
@@ -303,18 +307,48 @@ func (f *fakeApprovals) decisions() []string {
 	return slices.DeleteFunc(slices.Clone(f.calls), func(c string) bool { return c[:4] == "list" || c[:4] == "get " })
 }
 
+// newFiefRequest is an open request for a new fief of a thesis with one version, draft,
+// which it keeps outside the owner's list.
+func newFiefRequest(h *harness, id string, draft *thesisv1.ThesisDraft) *identityv1.GetApprovalResponse {
+	f := signedNewFief()
+	f.Thesis = approvals.Thesis{ID: "00000000000000a1", Version: 1, SHA256: thesisTextOf(draft).SHA256()}
+	h.theses.byID[f.Thesis.ID] = []*thesisv1.ThesisVersion{h.theses.version(1, draft)}
+	content, err := approvals.Encode(f)
+	if err != nil {
+		panic(err) // signedNewFief is whole
+	}
+	asked := askedFor(id, string(content))
+	asked.Approval.Kind, asked.Approval.ContentFormat, asked.Approval.Subject = approvals.KindNewFief, approvals.FormatNewFief, f.Fief
+	return asked
+}
+
+// reapprovalRequest is an open request to make a suspended fief active again.
+func reapprovalRequest(id string) *identityv1.GetApprovalResponse {
+	r := signedReapproval()
+	content, err := approvals.Encode(r)
+	if err != nil {
+		panic(err) // signedReapproval is whole
+	}
+	asked := askedFor(id, string(content))
+	asked.Approval.Kind, asked.Approval.ContentFormat, asked.Approval.Subject = approvals.KindReapproval, approvals.FormatReapproval, r.Fief
+	return asked
+}
+
 // browserApprovals has the served core ask for approvals that wait until far in the
-// future: one this UI reads, one it doesn't, one with a text in anybody's words, and
-// one approved already.
+// future: one this UI reads, one it doesn't, one with a text in anybody's words, a new fief,
+// a suspended fief to be active again, and one approved already.
 func browserApprovals(h *harness) {
 	unknown := askedFor(unknownKindID, `{"limit":"5"}`)
 	unknown.Approval.Kind, unknown.Approval.ContentFormat = "test.later", "test.later.v1"
+	newFief := newFiefRequest(h, newFiefID, agentsDraft())
 	h.approvals.served = true
 	h.approvals.requests = []*identityv1.GetApprovalResponse{
 		askedFor(waitingID, `{"to":"1000.00 PLN"}`),
 		inState(askedFor(approvedID, `{"to":"b"}`), identityv1.ApprovalState_APPROVAL_STATE_APPROVED),
 		unknown,
 		askedFor(freeTextID, `{"to":"c","note":"  two blanks first אב 12\n\nand a line without a space `+hex.EncodeToString(bytes.Repeat([]byte{0xab}, 60))+`"}`),
+		newFief,
+		reapprovalRequest(reapprovalID),
 	}
 	for _, r := range h.approvals.requests {
 		r.Approval.ExpiresAt = timestamppb.New(time.Date(2099, 1, 1, 0, 0, 0, 0, time.UTC))

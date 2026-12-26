@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-manifest-in-image",
+  "sourceFile": "internal/plugins/manifest_label.go",
+  "symbol": "ParseManifestLabel",
+  "verdict": "keeps",
+  "note": "Keeps: the label carries one more field and is still read whole. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:99c86ddcdb0038b3e79685f9eea3da53397f47d953930a604440193afffe9539",
+  "codeHash": "sha256:5f90628c52e90a456c82c7c7fe4dd813b128de85c6f27f789ccaa42df2e49d73",
+  "startLine": 52,
+  "endLine": 88,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

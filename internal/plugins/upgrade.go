@@ -127,6 +127,7 @@ func subtract(p, q *Permissions) Permissions {
 		BrowserPaths:    missing(p.BrowserPaths, q.BrowserPaths),
 		ClusterServices: missing(p.ClusterServices, q.ClusterServices),
 		MarketData:      p.MarketData && !q.MarketData,
+		FiefInstruments: p.FiefInstruments && !q.FiefInstruments,
 		BondTerms:       p.BondTerms && !q.BondTerms,
 		IndexLevels:     p.IndexLevels && !q.IndexLevels,
 		IndexReadings:   p.IndexReadings && !q.IndexReadings,

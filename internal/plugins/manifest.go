@@ -120,6 +120,10 @@ type Manifest struct {
 	// targets (D-93). It is a permission the grant approves, so the owner
 	// sees at install that the plugin will learn what they hold (D-123).
 	MarketData bool
+	// FiefInstruments declares that a market-data connector is also told the
+	// instruments the owner's fiefs may trade (D-93). The grant approves it on
+	// its own (D-123).
+	FiefInstruments bool
 	// BondTerms declares that a connector delivers treasury bond series
 	// terms, and IndexLevels that it delivers market index levels. Each is a
 	// permission the grant approves: the core stores them only from a
@@ -152,6 +156,9 @@ func (m *Manifest) Validate() error {
 	errs = append(errs, m.ClusterService.validate()...)
 	if m.MarketData && !slices.Contains(m.Capabilities, CapabilityConnector) {
 		errs = append(errs, &FieldError{Field: "marketData", Err: ErrMarketDataNeedsConnector})
+	}
+	if m.FiefInstruments && !m.MarketData {
+		errs = append(errs, &FieldError{Field: "fiefInstruments", Err: ErrFiefInstrumentsNeedMarketData})
 	}
 	errs = append(errs, m.validateDeliveries()...)
 	errs = append(errs, validateInstitutions(m)...)

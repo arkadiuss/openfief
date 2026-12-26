@@ -1266,6 +1266,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-81e2396602a7
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-reapproval-same
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:15:02.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9b598658955
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-reapproval-same
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:15:02.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-298b6f51f73b
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-reapproval-same
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-24T23:15:02.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ef8650629ff
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-reapproval-same
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:15:44.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd6796c5ffcd
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefreapproval-test-testreapprovalnameseveryone
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:20:44.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccfd56a3cc32
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-compared
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:37:08.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94a64c73dd90
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-where
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:53:42.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c4550375bc8
   - type: executable_for
     from: SYM-gateway-cmd-core-auditwriter-test-hanginglog
     to: TEST-core-audit-writer
@@ -1287,6 +1336,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e23f106aa75
+  - type: covered_by
+    from: SYM-approval-fiefs-app-askingrules-asking-takerulechange
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:22:19.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dea866429fac
+  - type: implements
+    from: SYM-approval-fiefs-app-askingrules-asking-takerulechange
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:22:19.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5c00b9e8397
   - type: executable_for
     from: SYM-m1-cmd-core-fiefrateflood-test-losingstore
     to: TEST-core-fief-rate-flood
@@ -1308,6 +1371,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2a20ea6ada6
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefplacer-work
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:31:33.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99ae9a168ea6
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefplacer-work
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:31:33.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-324f8537c242
   - type: implements
     from: SYM-mp-eodhd-missingkindof
     to: REQ-plugins-eodhd-quota
@@ -1350,3 +1427,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d7aec290fb8
+  - type: executable_for
+    from: SYM-rights-cmd-core-viewplugingate-test-failingrevokes-revokegrants
+    to: TEST-core-grants-repair-with-policy
+    created_at: 2026-12-25T23:33:31.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e42ce6f9448
+  - type: implements
+    from: SYM-fp-eodhd-foundlisting
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:10:08.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0e59fb86ebf
+  - type: covered_by
+    from: SYM-fp-eodhd-foundlisting
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:08.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8728d993ca2d

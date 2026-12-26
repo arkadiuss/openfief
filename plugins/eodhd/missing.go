@@ -11,13 +11,29 @@ import (
 
 // missing counts the instruments and indices a sync has no new prices of, by
 // reason.
-type missing map[connectorv1.MissingPricesKind]uint32
+type missing map[connectorv1.MissingPricesKind]tally
 
-// add counts n more of kind.
-func (m missing) add(kind connectorv1.MissingPricesKind, n int) {
-	if n > 0 {
-		m[kind] += uint32(n) //nolint:gosec // G115: how many instruments the owner holds or watches
+// tally is how many there are, and how many of them are secondary: neither held nor
+// a target.
+type tally struct{ count, secondary uint32 }
+
+// add counts one more of kind, of class c.
+func (m missing) add(kind connectorv1.MissingPricesKind, c class) {
+	n := m[kind]
+	n.count++
+	if c != held {
+		n.secondary++
 	}
+	m[kind] = n
+}
+
+// total is how many m counts.
+func (m missing) total() uint32 {
+	var n uint32
+	for _, t := range m {
+		n += t.count
+	}
+	return n
 }
 
 // entries are the counts as the delivery carries them, in the kinds' order;
@@ -25,7 +41,7 @@ func (m missing) add(kind connectorv1.MissingPricesKind, n int) {
 func (m missing) entries() []*connectorv1.MissingPrices {
 	out := make([]*connectorv1.MissingPrices, 0, len(m))
 	for _, kind := range slices.Sorted(maps.Keys(m)) {
-		out = append(out, &connectorv1.MissingPrices{Kind: kind, Count: m[kind]})
+		out = append(out, &connectorv1.MissingPrices{Kind: kind, Count: m[kind].count, Secondary: m[kind].secondary})
 	}
 	return out
 }

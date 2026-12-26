@@ -83,6 +83,7 @@ type Gateway struct {
 	broker   Broker
 	accounts Accounts
 	besides  AccountLedger
+	signers  fiefsapp.Signers
 	outbox   fiefsapp.Outbox
 	params   GatewayParams
 	// conflicts are the durations that had to be changed to fit (Conflicts).
@@ -107,8 +108,10 @@ type GatewayDeps struct {
 	Broker   Broker
 	Accounts Accounts
 	Books    AccountLedger
-	Outbox   fiefsapp.Outbox
-	Now      func() time.Time
+	// Signers tell whether the passkey behind the approval of an order still works.
+	Signers fiefsapp.Signers
+	Outbox  fiefsapp.Outbox
+	Now     func() time.Time
 }
 
 // NewGateway returns the gateway over d. It works with the durations that fit
@@ -117,7 +120,7 @@ func NewGateway(d *GatewayDeps, params GatewayParams) *Gateway {
 	fitting, conflicts := params.Fit()
 	return &Gateway{
 		ledger: d.Ledger, fiefs: d.Fiefs, intents: d.Intents, store: d.Store, broker: shortIDs{d.Broker}, accounts: d.Accounts, besides: d.Books,
-		outbox: d.Outbox, params: fitting, conflicts: conflicts, now: d.Now, stops: map[fiefsapp.Scope]time.Time{}, wishes: map[ending]bool{},
+		signers: d.Signers, outbox: d.Outbox, params: fitting, conflicts: conflicts, now: d.Now, stops: map[fiefsapp.Scope]time.Time{}, wishes: map[ending]bool{},
 	}
 }
 

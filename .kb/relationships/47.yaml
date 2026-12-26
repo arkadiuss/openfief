@@ -1428,6 +1428,69 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-33539f691d5a
   - type: executable_for
+    from: SYM-gateway-execution-account-test-checkaccount
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:59:24.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26513bee5a69
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-outsidefill
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T13:00:04.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05600e9a5d6d
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-outsidefill
+    to: REQ-execution-direct-trades
+    created_at: 2026-12-24T13:00:04.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cb404992f82
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-limits-test-gatewayfixture-boughtbeside
+    to: TEST-core-gateway-limits
+    created_at: 2026-12-24T18:40:42.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af640c236128
+  - type: covered_by
+    from: SYM-gateway-execution-app-brokerids-shortids-place
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:26:42.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-482c42bf8c15
+  - type: implements
+    from: SYM-gateway-execution-app-brokerids-shortids-place
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:26:42.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55a9716c80f6
+  - type: verified_by
+    from: SCEN-execution-hand-import-changed
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:50:33.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a350e5e8205
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-markplaced
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:59:24.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56b65ff1b887
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-markplaced
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:59:24.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99c263e966c3
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-second
     to: TEST-core-fief-pages
     created_at: 2026-12-24T20:23:56.238Z
@@ -1483,48 +1546,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0cb565cfb6b9
-  - type: executable_for
-    from: SYM-gateway-execution-account-test-checkaccount
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T12:59:24.654Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-26513bee5a69
-  - type: covered_by
-    from: SYM-gateway-execution-app-gatewaystore-outsidefill
-    to: TEST-core-gateway-direct-trades
-    created_at: 2026-12-24T13:00:04.549Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-05600e9a5d6d
-  - type: implements
-    from: SYM-gateway-execution-app-gatewaystore-outsidefill
-    to: REQ-execution-direct-trades
-    created_at: 2026-12-24T13:00:04.590Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1cb404992f82
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-limits-test-gatewayfixture-boughtbeside
-    to: TEST-core-gateway-limits
-    created_at: 2026-12-24T18:40:42.080Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-af640c236128
-  - type: covered_by
-    from: SYM-gateway-execution-app-brokerids-shortids-place
-    to: TEST-core-gateway-long-ids
-    created_at: 2026-12-25T13:26:42.646Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-482c42bf8c15
-  - type: implements
-    from: SYM-gateway-execution-app-brokerids-shortids-place
-    to: REQ-execution-broker-ids-bounded
-    created_at: 2026-12-25T13:26:42.737Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-55a9716c80f6
   - type: covered_by
     from: SYM-rights-internal-identity-spicedb-syncer-changes
     to: TEST-identity-reconcile-at-once
@@ -1554,9 +1575,51 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c257c774a1d9
   - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-rules-test-testruletextshaveoneform
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:32:08.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8092e15260a5
+  - type: executable_for
     from: SYM-rights-internal-identity-spicedb-syncer-test-testsyncerrefusesaniditcanttake
     to: TEST-identity-spicedb-syncer
     created_at: 2026-12-25T02:57:29.293Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9d2ec74b9071
+  - type: implements
+    from: SYM-fq-valuation-eodhd-parseusage
+    to: REQ-valuation-eodhd-usage
+    created_at: 2026-12-25T21:16:10.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d8e7f1c760d
+  - type: covered_by
+    from: SYM-fq-valuation-eodhd-parseusage
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:16:10.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0586118adb27
+  - type: covered_by
+    from: SYM-gateway-execution-handparts-matching-adding
+    to: TEST-execution-hand-parts
+    created_at: 2026-12-26T01:47:18.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b5448033a25
+  - type: covered_by
+    from: SYM-gateway-execution-handparts-matching-adding
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:47:18.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e030c7649336
+  - type: implements
+    from: SYM-gateway-execution-handparts-matching-adding
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:47:18.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41438bad22b2

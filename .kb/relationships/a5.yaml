@@ -1392,6 +1392,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6c795011523
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefreapproval-autonomyfacts
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:19:45.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f5df8f1ec28
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-autonomyfacts
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-24T23:19:45.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e20d2eeb8869
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefreapproval-test-testrefusedrequestsayswhy
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:21:05.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-760cfc66ac94
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalsigner-test-approvalworld-removespasskeys
+    to: TEST-identity-approval-signer
+    created_at: 2026-12-25T10:26:06.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fa13863678c
+  - type: covered_by
+    from: SYM-approval-cmd-core-orderapproval-signedorder
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:04:52.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3622f629bd8
+  - type: implements
+    from: SYM-approval-cmd-core-orderapproval-signedorder
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:04:52.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c372579fabc8
+  - type: covered_by
+    from: SYM-approval-execution-app-unasked-checkroom
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:22:58.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65c430ebf3d3
+  - type: implements
+    from: SYM-approval-execution-app-unasked-checkroom
+    to: REQ-execution-orders-asked-bounded
+    created_at: 2026-12-25T17:22:58.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0473f0864e2
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-filled
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T18:55:02.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18c75fd36a21
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-filled
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-25T18:55:02.921Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c3eb6c7f5ee
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-sleeveof
     to: TEST-identity-reconcile-at-once
@@ -1399,6 +1469,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-06a7958b0c7d
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-everyaccount-grants
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:33:34.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30c9c39e5606
+  - type: covered_by
+    from: SYM-rights-cmd-core-inmodel-paused
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:38:35.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8b5ebe67d28
+  - type: implements
+    from: SYM-rights-cmd-core-inmodel-paused
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:38:35.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a870a333684
   - type: covered_by
     from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-disputed
     to: TEST-core-fief-value
@@ -1434,6 +1525,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-994a58979f9c
+  - type: constrains
+    from: REQ-plugins-fief-instruments-permission
+    to: FACT-SUBJECT-PLUGINS-FIEF-INSTRUMENTS
+    created_at: 2026-12-25T19:29:08.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38318cf30bae
+  - type: specified_by
+    from: REQ-plugins-fief-instruments-permission
+    to: SCEN-plugins-fief-instruments-permission
+    created_at: 2026-12-25T19:29:08.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6480744f6e63
   - type: executable_for
     from: SYM-gateway-cmd-core-budgetledger-intentid-test-testnosymboloftheagentsiskept
     to: TEST-core-agent-intent-text

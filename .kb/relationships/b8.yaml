@@ -1673,6 +1673,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3ef88a999a1b
   - type: executable_for
+    from: SYM-approval-views-ui-fiefreapproval-test-signedreapproval
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:20:32.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b73ca2e95258
+  - type: covered_by
+    from: SYM-rights-internal-views-app-answer-toolbox-uncheckable
+    to: TEST-core-mcp-without-key
+    created_at: 2026-12-25T14:45:13.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-113a5c53fd35
+  - type: implements
+    from: SYM-rights-internal-views-app-answer-toolbox-uncheckable
+    to: REQ-views-mcp-says-rights-unknown
+    created_at: 2026-12-25T14:45:13.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d6e72a3ca03
+  - type: executable_for
     from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-auditcheck-auditlogof
     to: TEST-core-trading-audit-rebuild
     created_at: 2026-12-24T20:22:58.703Z
@@ -1721,3 +1742,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9205e784ed66
+  - type: executable_for
+    from: SYM-rights-internal-identity-connectapi-grants-test-grantstore-revokereplaced
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:54:58.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96649e39ac80
+  - type: covered_by
+    from: SYM-rights-cmd-core-core-access-follow
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:10.979Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-301ef7909fea
+  - type: implements
+    from: SYM-rights-cmd-core-core-access-follow
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:11.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f519ebb84691
+  - type: covered_by
+    from: SYM-rights-internal-plugins-app-tokencache-cachingtokenreviewer-claimedby
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:34:31.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ee07e00eb4d
+  - type: implements
+    from: SYM-rights-internal-plugins-app-tokencache-cachingtokenreviewer-claimedby
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:34:31.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27e6a01e90ca

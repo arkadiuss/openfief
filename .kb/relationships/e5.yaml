@@ -1351,6 +1351,62 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b71e2f7db598
   - type: covered_by
+    from: SYM-m1-execution-app-orders-placed-fill
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:51:26.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be345ddebbef
+  - type: implements
+    from: SYM-m1-execution-app-orders-placed-fill
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:51:26.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47929504db44
+  - type: covered_by
+    from: SYM-approval-execution-app-judged-judged
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:12:26.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d1332b3d32d
+  - type: implements
+    from: SYM-approval-execution-app-judged-judged
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-24T23:12:26.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bc1ea3ad7ae
+  - type: implements
+    from: SYM-approval-execution-app-judged-judged
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:12:26.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d6983bb77ea
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-refuse
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:01:23.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8e56f18bd70
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-refuse
+    to: REQ-identity-audit-refused-entry-logged
+    created_at: 2026-12-25T17:01:23.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d40d2868619
+  - type: specified_by
+    from: REQ-execution-hand-stored
+    to: SCEN-execution-hand-stored
+    created_at: 2026-12-25T21:12:50.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4739c8a2fafb
+  - type: covered_by
     from: SYM-m1-fiefs-ruleset-ruleset-spec
     to: TEST-fiefs-rule-set
     created_at: 2026-12-24T16:03:40.740Z
@@ -1448,34 +1504,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-53163987b42f
-  - type: covered_by
-    from: SYM-m1-execution-app-orders-placed-fill
-    to: TEST-core-kept-fill-answers
-    created_at: 2026-12-24T14:51:26.781Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-be345ddebbef
-  - type: implements
-    from: SYM-m1-execution-app-orders-placed-fill
-    to: REQ-execution-answered-fill-outside
-    created_at: 2026-12-24T14:51:26.820Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-47929504db44
-  - type: covered_by
-    from: SYM-gateway-cmd-core-auditwriter-auditwriter-refuse
-    to: TEST-core-audit-writer
-    created_at: 2026-12-25T17:01:23.308Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b8e56f18bd70
-  - type: implements
-    from: SYM-gateway-cmd-core-auditwriter-auditwriter-refuse
-    to: REQ-identity-audit-refused-entry-logged
-    created_at: 2026-12-25T17:01:23.488Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9d40d2868619
   - type: verified_by
     from: SCEN-attention-agent-trading-owner-only
     to: TEST-views-app-uiv2
@@ -1497,6 +1525,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cb584314e59f
+  - type: implements
+    from: SYM-fq-eodhd-counteddata
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:11:45.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe9005d7db98
+  - type: covered_by
+    from: SYM-fq-eodhd-counteddata
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:11:45.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98d2d603342c
   - type: covered_by
     from: SYM-gateway-execution-app-submit-judge-nameof
     to: TEST-core-agent-intent-text
@@ -1518,3 +1560,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5303d50fe637
+  - type: covered_by
+    from: SYM-approval-fiefs-app-agentinstalls-agentinstall
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:23:49.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed787f9596fa
+  - type: implements
+    from: SYM-approval-fiefs-app-agentinstalls-agentinstall
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:23:49.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cecd67d04766
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-waitingforagentwords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-26T01:26:47.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42766f24636a
+  - type: implements
+    from: SYM-approval-views-ui-approvals-waitingforagentwords
+    to: REQ-ui-refused-request-says-why
+    created_at: 2026-12-26T01:26:47.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5381b901b58f
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-signedplugin
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-26T01:27:43.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-615b7f7fa950

@@ -1616,6 +1616,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90e63e5ffc9b
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-fieldsreadwhole
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:06:47.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a9806048523
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-fieldsreadwhole
+    to: REQ-ui-approval-content-reencoded
+    created_at: 2026-12-24T14:06:48.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bed624de087
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-testownerasksandapproves
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:31.079Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a066a925d2c5
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-kill-test-testkillclearnamesonekill
+    to: TEST-approval-kill-clear-format
+    created_at: 2026-12-25T12:14:49.830Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f1b0d23df0d
+  - type: executable_for
+    from: SYM-gateway-valuation-postgres-changed-test-testjobthatwaitslongisstuck
+    to: TEST-valuation-postgres-jobs-failed
+    created_at: 2026-12-25T14:31:28.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f47733dffc61
+  - type: covered_by
+    from: SYM-gateway-execution-order-fill-pastlimit
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:21:39.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0d06413c4a0
+  - type: covered_by
+    from: SYM-gateway-execution-order-fill-pastlimit
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:21:39.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c3bec425a3e
+  - type: implements
+    from: SYM-gateway-execution-order-fill-pastlimit
+    to: REQ-execution-hand-rounding
+    created_at: 2026-12-25T21:21:39.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-346391717e99
   - type: executable_for
     from: SYM-m1-cmd-core-fiefprices-test-testconnectorprices
     to: TEST-core-connector-prices
@@ -1686,34 +1742,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14c511e30f20
-  - type: covered_by
-    from: SYM-approval-views-ui-approvalview-fieldsreadwhole
-    to: TEST-ui-approvals
-    created_at: 2026-12-24T14:06:47.954Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2a9806048523
-  - type: implements
-    from: SYM-approval-views-ui-approvalview-fieldsreadwhole
-    to: REQ-ui-approval-content-reencoded
-    created_at: 2026-12-24T14:06:48.067Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9bed624de087
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-test-testownerasksandapproves
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:54:31.079Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a066a925d2c5
-  - type: executable_for
-    from: SYM-gateway-valuation-postgres-changed-test-testjobthatwaitslongisstuck
-    to: TEST-valuation-postgres-jobs-failed
-    created_at: 2026-12-25T14:31:28.485Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f47733dffc61
   - type: covered_by
     from: SYM-rights-cmd-core-grants-sweepgone
     to: TEST-core-deleted-sleeve-grant

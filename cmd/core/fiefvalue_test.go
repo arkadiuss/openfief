@@ -49,8 +49,9 @@ func (f *valuedFixture) restart(t *testing.T) {
 	noErr(t, "the closes", err)
 	f.closes, f.worth = store, fiefsapp.NewWorth(f.store, closes, time.UTC)
 	intents := executionpg.New(joined(f.pool))
-	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.worth, intents, f.outbox)
-	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, f.outbox)
+	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.worth, intents, f.sources, f.outbox).
+		WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
+	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, f.sources, f.outbox)
 	f.checks = executionapp.NewDrawdowns(f.ledger, f.worth)
 }
 
@@ -85,7 +86,7 @@ func (f *valuedFixture) newest(t *testing.T, day string) []fiefsapp.MissedDay {
 }
 
 // peak returns the fief's peak and value now.
-func (f *valuedFixture) peak(t *testing.T) fiefs.Valuation {
+func (f *valuedFixture) peak(t *testing.T) fiefsapp.Valued {
 	t.Helper()
 	r := f.get(t, "fief-1")
 	v, err := f.worth.Valuation(t.Context(), &r)
@@ -98,6 +99,14 @@ func (f *valuedFixture) wantPeak(t *testing.T, peak, value string) {
 	t.Helper()
 	if v := f.peak(t); v.Peak.Amount().String() != peak || v.Value.Amount().String() != value {
 		t.Errorf("the fief's peak and value are %s and %s, want %s and %s", v.Peak, v.Value, peak, value)
+	}
+}
+
+// wantOldest fails the test unless the oldest close behind the fief's value is of day.
+func (f *valuedFixture) wantOldest(t *testing.T, day string) {
+	t.Helper()
+	if got := f.peak(t).Oldest; got.String() != day {
+		t.Errorf("the fief is valued by a close of %s, want %s", got, day)
 	}
 }
 
@@ -367,9 +376,11 @@ func TestADayWaitsForItsOwnClose(t *testing.T) {
 	if got.Unknown != nil || len(got.Missed) != 2 || got.Missed[1].Why.Why != fiefs.UnknownCloseAwaited || len(got.Unjudged()) != 0 {
 		t.Fatalf("before Tuesday's close is in the check found %+v, want Tuesday missed and a value now", got)
 	}
+	f.wantOldest(t, "2026-03-02")
 	f.closeOf(t, "2026-03-03", "150")
 	f.check(t)
 	f.wantPeak(t, "5000", "6999")
+	f.wantOldest(t, "2026-03-03")
 	f.on(t, "2026-03-06")
 	f.closeOf(t, "2026-03-05", "140")
 	if got = f.check(t); !reflect.DeepEqual(got.Missed, f.newest(t, "2026-03-05")) {
@@ -497,6 +508,9 @@ func TestAFiefWithNoHoldingNeedsNoClose(t *testing.T) {
 		t.Errorf("the check found %+v, want an active fief", got)
 	}
 	f.wantPeak(t, "5000", "5000")
+	if day := f.peak(t).Oldest; !day.IsZero() {
+		t.Errorf("a fief with cash alone is valued by a close of %s, want none", day)
+	}
 }
 
 // TestStoredClosesSayTheirDay checks the day of the close that an instrument is valued by,
@@ -628,8 +642,8 @@ func TestASweepDuringACheckIsNoneWithoutAValue(t *testing.T) {
 	f.closeOf(t, "2026-03-03", "150")
 	intents := executionpg.New(joined(f.pool))
 	money := &interruptedMoney{Money: f.fiefs}
-	f.checks = executionapp.NewDrawdowns(executionapp.New(f.store, intents, f.sources, money, f.outbox), f.worth)
-	f.ledger = executionapp.New(f.store, intents, f.sources, unvaluedMoney{f.fiefs}, f.outbox)
+	f.checks = executionapp.NewDrawdowns(executionapp.New(f.store, intents, f.sources, money, f.sources, f.outbox), f.worth)
+	f.ledger = executionapp.New(f.store, intents, f.sources, unvaluedMoney{f.fiefs}, f.sources, f.outbox)
 	swept := false
 	money.then = func() { swept = f.sellHalf(t) }
 	got := f.check(t)

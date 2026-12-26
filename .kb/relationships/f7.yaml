@@ -1154,6 +1154,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-824e8259d63b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handholds-test-testdayoftheplacing
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:24:31.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3226bff5b5f7
   - type: covered_by
     from: SYM-m1-execution-app-ledger-step-told
     to: TEST-core-fief-rules-guards
@@ -1224,6 +1231,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3190bfdb5955
+  - type: verified_by
+    from: SCEN-fiefs-kill-ends-requests
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:29:21.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6eb49870f70d
   - type: implements
     from: SYM-mp-answer-instancetitles
     to: REQ-ui-inbox-page
@@ -1294,6 +1308,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6f7b7e0c31a
+  - type: verified_by
+    from: SCEN-ingest-ended-holdings-priced
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T18:50:07.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdbfc7f3b3ad
+  - type: verified_by
+    from: SCEN-ingest-ended-holdings-priced
+    to: TEST-ledger-ended-holdings
+    created_at: 2026-12-25T18:58:59.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b36fc9c2f821
+  - type: verified_by
+    from: SCEN-ingest-ended-holdings-priced
+    to: TEST-core-priced-closes
+    created_at: 2026-12-25T18:58:59.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11806ee02974
+  - type: executable_for
+    from: SYM-fp-test-operator-changed
+    to: TEST-operator-fief-instruments
+    created_at: 2026-12-25T19:30:08.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57f7ddd071a0
   - type: executable_for
     from: SYM-gateway-cmd-core-unnamedintents-test-testunnamedintentislogged
     to: TEST-core-agent-intent-text

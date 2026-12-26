@@ -133,9 +133,13 @@ func uiv2API(t *testing.T) api {
 		t.Fatalf("NewInterest: %v", err)
 	}
 	etf := instrument(t, isinIE, "ETF1").String()
+	volume, err := kernel.ParseQuantity("1200")
+	if err != nil {
+		t.Fatalf("ParseQuantity: %v", err)
+	}
 	prices := fakePrices{prices: []valuation.Price{
 		{Instrument: etf, Date: date(t, "2026-03-02"), Close: money(t, "10.50", "USD"), Source: "ibkr"},
-		{Instrument: etf, Date: date(t, "2026-03-02"), Close: money(t, "10.49", "USD"), Source: "test-prices"},
+		{Instrument: etf, Date: date(t, "2026-03-02"), Close: money(t, "10.49", "USD"), Source: "test-prices", Volume: &volume},
 	}}
 	opened := attention.Change{Seq: 1, State: attention.StateOpen, Reason: attention.ReasonRaised, Detail: "failing since 2026-11-04T06:19Z", At: minute(40)}
 	items := fakeItems{
@@ -312,9 +316,10 @@ func TestRESTMissingPrices(t *testing.T) {
 			LastPricesAt    string `json:"lastPricesAt"`
 			BroughtNoPrices bool   `json:"broughtNoPrices"`
 			MissingPrices   []struct {
-				Kind   string `json:"kind"`
-				Count  int    `json:"count"`
-				LastAt string `json:"lastAt"`
+				Kind          string `json:"kind"`
+				Count         int    `json:"count"`
+				LastAt        string `json:"lastAt"`
+				SecondaryOnly bool   `json:"secondaryOnly"`
 			} `json:"missingPrices"`
 		} `json:"statuses"`
 	}
@@ -324,7 +329,7 @@ func TestRESTMissingPrices(t *testing.T) {
 	}
 	st := statuses.Statuses[0]
 	if !st.BroughtNoPrices || st.LastPricesAt != "2026-11-04T06:05:00Z" || len(st.MissingPrices) != 1 ||
-		st.MissingPrices[0].Kind != "MISSING_PRICES_KIND_QUOTA_USED_UP" || st.MissingPrices[0].Count != 5 || st.MissingPrices[0].LastAt != "2026-11-04T06:10:00Z" {
+		st.MissingPrices[0].Kind != "MISSING_PRICES_KIND_QUOTA_USED_UP" || st.MissingPrices[0].Count != 5 || st.MissingPrices[0].LastAt != "2026-11-04T06:10:00Z" || !st.MissingPrices[0].SecondaryOnly {
 		t.Errorf("missing prices = %+v, want 5 for a used-up quota and the last sync with prices", st)
 	}
 }
@@ -409,11 +414,15 @@ func TestRESTInstrumentPrices(t *testing.T) {
 		Prices []struct {
 			Source  string `json:"source"`
 			Primary bool   `json:"primary"`
+			Volume  string `json:"volume"`
 		} `json:"prices"`
 	}
 	serveJSON(t, a, "/v1/instruments/"+isinIE+"/prices?from=2026-03-01&to=2026-03-02", http.StatusOK, &prices)
 	if len(prices.Prices) != 2 || prices.Prices[0].Primary || !prices.Prices[1].Primary {
 		t.Errorf("prices = %+v", prices)
+	}
+	if len(prices.Prices) == 2 && (prices.Prices[0].Volume != "" || prices.Prices[1].Volume != "1200") {
+		t.Errorf("volumes = %+v, want one of the second alone", prices)
 	}
 	serveJSON(t, a, "/v1/instruments/"+isinIE+"/prices?from=2026-03-02&to=2026-03-01", http.StatusBadRequest, nil)
 	var checks struct {

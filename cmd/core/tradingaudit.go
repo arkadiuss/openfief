@@ -9,11 +9,13 @@ import (
 	"strings"
 	"time"
 
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
+	"github.com/arkadiuss/openfief/internal/thesis"
 )
 
 // tradingAudit is the outbox of the fiefs and the order gateway: it makes the audit entry
@@ -22,6 +24,8 @@ import (
 type tradingAudit struct {
 	queue identityapp.EntryQueue
 	fiefs namesOfFiefs
+	// theses tells which version of its thesis a fief follows: the latest.
+	theses latestReader
 	// next is given the events afterwards, for whoever else acts on them; nil for nobody.
 	next fiefsapp.Outbox
 }
@@ -35,7 +39,8 @@ type namesOfFiefs interface {
 }
 
 // Enqueue queues the entries of the events in the transaction ctx carries, and fails when
-// one can't be: the change is then rolled back.
+// one can't be: the change is then rolled back. It names in each event of a fief its thesis
+// and the version of it that the fief follows, for the entry and for next.
 func (t *tradingAudit) Enqueue(ctx context.Context, events []fiefsapp.Event) error {
 	for i := range events {
 		e, err := t.entryOf(ctx, &events[i])
@@ -64,8 +69,31 @@ func (t *tradingAudit) entryOf(ctx context.Context, e *fiefsapp.Event) (*identit
 		if names, err = t.fiefs.Names(ctx, e.Fief); err != nil && !errors.Is(err, fiefsapp.ErrUnknownFief) {
 			return nil, fmt.Errorf("reading whose the fief is: %w", err)
 		}
+		e.Thesis = cmp.Or(e.Thesis, names.Thesis)
+		if e.ThesisVersion, err = t.followed(ctx, e.Thesis); err != nil {
+			return nil, err
+		}
 	}
 	return tradingEntry(e, &names)
+}
+
+// followed returns the number of the latest version of the thesis id, or 0 when there is no
+// such thesis: whoever proposed the fief named it, and its changes are entered all the same.
+func (t *tradingAudit) followed(ctx context.Context, id string) (int, error) {
+	if id == "" {
+		return 0, nil
+	}
+	latest, err := t.theses.LatestVersion(ctx, id)
+	if err != nil && !errors.Is(err, thesis.ErrNotFound) {
+		return 0, fmt.Errorf("reading the version of the thesis: %w", err)
+	}
+	return latest, nil
+}
+
+// latestReader reads the number of a thesis's latest version: the thesis context's store.
+// It is asked in the transaction of a change, so it makes no network call.
+type latestReader interface {
+	LatestVersion(ctx context.Context, id string) (int, error)
 }
 
 // errUnaudited reports a kind of event that no audit entry is made of.
@@ -80,9 +108,9 @@ type audited struct {
 
 // tradingEntry returns the audit entry of the event e of a fief that names belong to: IDs,
 // the version of the thesis and of the rules, the rules that denied, and words of closed
-// sets. It is nil for "kill.stands", which announces the kill that "kill.recorded" stored.
+// sets. It is nil for what changes nothing (executionapp.OnlyTells).
 func tradingEntry(e *fiefsapp.Event, names *fiefsapp.Names) (*identity.AuditEntry, error) {
-	if e.Kind == "kill.stands" {
+	if executionapp.OnlyTells(e.Kind) {
 		return nil, nil //nolint:nilnil // the function says nil for none
 	}
 	did, err := auditedOf(e)
@@ -100,14 +128,21 @@ func tradingEntry(e *fiefsapp.Event, names *fiefsapp.Names) (*identity.AuditEntr
 	return &out, nil
 }
 
+// causeNotTheFiefs says in an entry that the owner answered that a fill is none of the fief's.
+const causeNotTheFiefs = "not_the_fiefs"
+
 // auditedOf says what the event is in the audit log.
 func auditedOf(e *fiefsapp.Event) (audited, error) {
 	did, ok := map[string]audited{
 		"fill.booked":              {action: identity.ActionFillBooked},
 		"flow.valued":              {action: identity.ActionFiefChanged, change: "flow_valued"},
-		"kept_fill.not_the_fiefs":  {action: identity.ActionFillKept, cause: "not_the_fiefs"},
-		"kept_fill.booked_outside": {action: identity.ActionDirectTradeBooked, cause: "not_the_fiefs"},
+		"kept_fill.not_the_fiefs":  {action: identity.ActionFillKept, cause: causeNotTheFiefs},
+		"kept_fill.booked_outside": {action: identity.ActionDirectTradeBooked, cause: causeNotTheFiefs},
 		"direct_trade.booked":      {action: identity.ActionDirectTradeBooked},
+		"by_hand.not_the_order":    {action: identity.ActionFillKept, cause: causeNotTheFiefs},
+		"by_hand.the_order":        {action: identity.ActionIntentChanged, change: "routed"},
+		"by_hand.day_corrected":    {action: identity.ActionIntentChanged, change: "routed"},
+		"by_hand.the_order_late":   {action: identity.ActionIntentChanged, change: "released"},
 		"kill.recorded":            {action: identity.ActionKillRecorded},
 		"kill.cleared":             {action: identity.ActionKillCleared},
 	}[e.Kind]
@@ -125,7 +160,7 @@ func auditedBySubject(e *fiefsapp.Event, subject, word string) (audited, error) 
 		return audited{action: identity.ActionIntentSubmitted, change: word}, nil
 	}
 	did, ok := map[string]audited{
-		"intent":         {action: identity.ActionIntentChanged, change: word},
+		"intent":         {action: identity.ActionIntentChanged, change: word, cause: e.Cause},
 		"order":          {action: identity.ActionOrderChanged, change: word, cause: e.Cause},
 		"placement":      {action: identity.ActionOrderChanged, change: "answer_" + word},
 		"fief":           {action: identity.ActionFiefChanged, change: word, cause: causeOf(e)},
@@ -192,9 +227,9 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 	// Whoever proposed the fief named its thesis. One that is no thesis's ID has no version, so
 	// the fief was never approved with it, unless before versions were kept. Leaving it out is
 	// better than having no entry: a kill couldn't stop such a fief then.
-	if thesis := (identity.Ref{Kind: identity.RefThesis, ID: cmp.Or(e.Thesis, names.Thesis)}); thesis.Validate() == nil {
-		refs = append(refs, thesis)
-		// The fief forgets the version when its approval is voided; the event still has it.
+	if read := (identity.Ref{Kind: identity.RefThesis, ID: cmp.Or(e.Thesis, names.Thesis)}); read.Validate() == nil {
+		refs = append(refs, read)
+		// A thesis that is gone leaves the version the fief is approved with.
 		number(identity.RefThesisVersion, int64(cmp.Or(e.ThesisVersion, names.Version.Number)))
 	}
 	number(identity.RefKill, int64(e.Kill))
@@ -204,7 +239,9 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 	if tradingNamesAccount(did.action) || e.Order != "" {
 		named(identity.RefAccount, string(e.Account))
 	}
-	named(identity.RefFill, string(e.Fill))
+	if tradingNamesFill(e, did.action) {
+		named(identity.RefFill, string(e.Fill))
+	}
 	if e.Policy != "" {
 		add(identity.RefPolicyVersion, identity.PolicyVersionID(e.Policy))
 	}
@@ -216,6 +253,13 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 	add(identity.RefChange, did.change)
 	add(identity.RefCause, did.cause)
 	return refs
+}
+
+// tradingNamesFill says whether the entry of e names its fill. Of the owner's answers that change
+// an intent only a yes does: one that stands for a lost transaction books no fill, whose entry
+// would name it.
+func tradingNamesFill(e *fiefsapp.Event, action identity.AuditAction) bool {
+	return action != identity.ActionIntentChanged || e.Kind == "by_hand.the_order"
 }
 
 // tradingNamesAccount says whether the entries of action name an account: those of what the

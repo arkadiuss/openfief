@@ -1455,6 +1455,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0d6577426bf
+  - type: covered_by
+    from: SYM-gateway-execution-account-sent-maybefilled
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:58:11.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94b5ab5358f8
+  - type: implements
+    from: SYM-gateway-execution-account-sent-maybefilled
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:58:11.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48844bd4eeda
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-testdecoderefusesanyothertext
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:45:44.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58b443ca7bbb
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalsayswhenitwascompared
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T11:08:29.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b05d8858b4c
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testmanualmodeendstherequest
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:27:36.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51b1eb341940
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-testthesisgrantsendwiththeirholdersaccess
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:43:10.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a93cff88fbb3
+  - type: executable_for
+    from: SYM-gateway-identity-postgres-auditchange-test-testauditlogtakeseveryentrythedomaindoes
+    to: TEST-identity-audit-change-postgres
+    created_at: 2026-12-24T20:18:53.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6661307f434b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-testlongidsofabrokerstayapart
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:25:59.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24673ecbfd03
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handorders-readended
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:18:45.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ec127b58464
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handorders-readended
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:18:45.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb0daf4f2750
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handorders-readended
+    to: REQ-execution-hand-question
+    created_at: 2026-12-25T21:18:45.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-716c5a5f6b42
   - type: implements
     from: SYM-m1-views-app-fiefview-fiefview-views
     to: REQ-views-fiefs-owner-only
@@ -1518,41 +1595,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ac9053d1eb3a
-  - type: covered_by
-    from: SYM-gateway-execution-account-sent-maybefilled
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T12:58:11.728Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-94b5ab5358f8
-  - type: implements
-    from: SYM-gateway-execution-account-sent-maybefilled
-    to: REQ-execution-account-compared-exactly
-    created_at: 2026-12-24T12:58:11.766Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-48844bd4eeda
-  - type: executable_for
-    from: SYM-approval-views-app-answer-approvals-content-test-testdecoderefusesanyothertext
-    to: TEST-approval-formats
-    created_at: 2026-12-24T14:45:44.785Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-58b443ca7bbb
-  - type: executable_for
-    from: SYM-gateway-identity-postgres-auditchange-test-testauditlogtakeseveryentrythedomaindoes
-    to: TEST-identity-audit-change-postgres
-    created_at: 2026-12-24T20:18:53.478Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6661307f434b
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-longids-test-testlongidsofabrokerstayapart
-    to: TEST-core-gateway-long-ids
-    created_at: 2026-12-25T13:25:59.590Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-24673ecbfd03
   - type: executable_for
     from: SYM-m1-cmd-core-wakeattention-unwoken-test-testnewschedulemakesupfornowake
     to: TEST-core-wake-attention-unwoken
@@ -1567,3 +1609,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43e12383a0b2
+  - type: specified_by
+    from: REQ-identity-fief-leased-to-install
+    to: SCEN-identity-fief-leased-to-install
+    created_at: 2026-12-25T22:58:07.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e343f536050
+  - type: depends_on
+    from: REQ-identity-fief-leased-to-install
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T22:58:07.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2eb2d0a50de
+  - type: executable_for
+    from: SYM-rights-cmd-core-viewplugingate-test-testacorethatkeepsviewpluginsoutsaysso
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:33:10.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35fd0f868a08
+  - type: implements
+    from: SYM-fp-ui-fiefpricesource
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:34:32.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5da4b8d73a6d
+  - type: covered_by
+    from: SYM-fp-ui-fiefpricesource
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:34:32.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a9fd637bc09

@@ -1252,6 +1252,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fabaa9929af2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-forgetone
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:13:23.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0314c2600e03
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-store-oldestjob
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:19:00.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c313ddc1cc1
+  - type: implements
+    from: SYM-gateway-valuation-postgres-status-store-oldestjob
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:19:00.695Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8be85b13d403
+  - type: specified_by
+    from: REQ-execution-masked-shortage-lasts
+    to: SCEN-execution-masked-shortage
+    created_at: 2026-12-25T07:39:59.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1f60ea25d12
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-store-oldestjob
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:36:36.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69f0609c8add
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-tradeid
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:02:25.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c868baec7571
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-tradeid
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:02:25.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b18861f729ca
+  - type: implements
+    from: SYM-gateway-execution-handmatch-tradeid
+    to: REQ-execution-hand-once
+    created_at: 2026-12-25T16:02:25.514Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a74aa7eb4b84
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforder-getfilledquantity
     to: REQ-views-fief-page-whole-budget
@@ -1302,41 +1358,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9c4e805e7dfa
   - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-forgetone
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T17:13:23.539Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0314c2600e03
-  - type: covered_by
-    from: SYM-gateway-valuation-postgres-status-store-oldestjob
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:19:00.610Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2c313ddc1cc1
-  - type: implements
-    from: SYM-gateway-valuation-postgres-status-store-oldestjob
-    to: REQ-core-audit-log-stopped
-    created_at: 2026-12-24T20:19:00.695Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8be85b13d403
-  - type: specified_by
-    from: REQ-execution-masked-shortage-lasts
-    to: SCEN-execution-masked-shortage
-    created_at: 2026-12-25T07:39:59.878Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a1f60ea25d12
-  - type: covered_by
-    from: SYM-gateway-valuation-postgres-status-store-oldestjob
-    to: TEST-core-audit-writer
-    created_at: 2026-12-25T14:36:36.722Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-69f0609c8add
-  - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-testasweepasksagainbeforeitends
     to: TEST-identity-gone-grants
     created_at: 2026-12-25T05:11:52.952Z
@@ -1378,3 +1399,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fe4445d0aaf
+  - type: covered_by
+    from: SYM-approval-fiefs-app-agentinstalls-fiefs-raisefor
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:24:26.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68ba0cd79219
+  - type: implements
+    from: SYM-approval-fiefs-app-agentinstalls-fiefs-raisefor
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:24:26.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d1e9bb41eb5
+  - type: implements
+    from: SYM-ingest-app-connectors-market-data
+    to: REQ-ingest-market-quote-source
+    created_at: 2026-12-25T19:34:02.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1cd1adfbc78
+  - type: covered_by
+    from: SYM-ingest-app-connectors-market-data
+    to: TEST-ingest-market-quote-source
+    created_at: 2026-12-25T19:34:02.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b09e27afedf

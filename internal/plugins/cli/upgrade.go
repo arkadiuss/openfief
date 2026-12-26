@@ -123,6 +123,9 @@ func writeDeliveries(line func(kind, value string), p *plugins.Permissions) {
 	if p.MarketData {
 		line("market data", "each sync tells it every instrument you hold and the model's targets (D-123)")
 	}
+	if p.FiefInstruments {
+		line("fiefs", "each sync tells it the instruments your fiefs may trade (D-123)")
+	}
 	if p.BondTerms {
 		line("bond terms", "the core stores the treasury bond series terms it delivers, which value your bonds (D-179)")
 	}

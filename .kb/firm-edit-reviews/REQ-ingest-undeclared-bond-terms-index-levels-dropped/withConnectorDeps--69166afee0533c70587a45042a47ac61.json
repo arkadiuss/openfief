@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-undeclared-bond-terms-index-levels-dropped",
+  "sourceFile": "cmd/core/connectors.go",
+  "symbol": "withConnectorDeps",
+  "verdict": "keeps",
+  "note": "Keeps: only where the fiefs' instruments come from changed, now with those of open requests; what a connector may deliver is checked as before. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:32c61b8c8bb260b8bc9e114d716eba55ce589676abf796b164a1d7c714931b17",
+  "codeHash": "sha256:c720d5885032ca334d9887b07cc9dd34da336a191b2826afdb3390c7753020f5",
+  "startLine": 152,
+  "endLine": 188,
+  "recordedAt": "2026-12-26T06:34:20.937Z"
+}

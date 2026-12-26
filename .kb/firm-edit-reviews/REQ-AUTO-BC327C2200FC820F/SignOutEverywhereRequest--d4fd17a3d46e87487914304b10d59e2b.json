@@ -4,10 +4,10 @@
   "sourceFile": "sdk/go/gen/openfief/identity/v1/auth.pb.go",
   "symbol": "SignOutEverywhereRequest",
   "verdict": "keeps",
-  "note": "Generated from auth.proto, which gains the field withdraw_approvals; the call is still a protobuf contract over Connect. Agent's review, not shown to the author.",
+  "note": "Keeps: it is still a protobuf message of a Connect RPC; only comments changed. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:2f2b0c8cde618cc68530c24b25a4c6187b030163f811b8c48b2c0d11db1f010e",
-  "codeHash": "sha256:15677e236ac64993619bced267b1338f414dd194129e8ca92f8e65d123f2bc48",
-  "startLine": 3374,
-  "endLine": 3384,
-  "recordedAt": "2026-12-23T20:44:24.950Z"
+  "codeHash": "sha256:83664e797673fb90e755ab974076e45dd3fa14371e483441c263f04bcffaffe6",
+  "startLine": 3487,
+  "endLine": 3498,
+  "recordedAt": "2026-12-26T05:53:48.965Z"
 }

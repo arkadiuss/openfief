@@ -1511,6 +1511,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3cce1f789f9
+  - type: verified_by
+    from: SCEN-fiefs-order-difference
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T11:05:33.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28641eec44a5
+  - type: verified_by
+    from: SCEN-fiefs-order-difference
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-25T11:05:33.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ae9500e22f25
+  - type: verified_by
+    from: SCEN-fiefs-order-difference
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T11:05:33.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc03e920d728
+  - type: verified_by
+    from: SCEN-fiefs-order-difference
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T11:05:33.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85ac45ff9b93
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieflapsing-test-ledgerfixture-wantdue
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:33:41.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d0f10fa6f57
   - type: implements
     from: SYM-mp-ingest-pg-store-standingmissingprices
     to: REQ-ingest-missing-prices
@@ -1525,3 +1560,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f8d5a86b43e
+  - type: implements
+    from: SYM-fp-attention-missingpricessubject
+    to: REQ-attention-secondary-missing-prices
+    created_at: 2026-12-25T17:16:45.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75b0f8253c69
+  - type: covered_by
+    from: SYM-fp-attention-missingpricessubject
+    to: TEST-attention-app-missing-prices
+    created_at: 2026-12-25T17:16:45.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6984b74c5514
+  - type: executable_for
+    from: SYM-gateway-cmd-core-fiefrules-test-testfirstrulesetistoldwithitsapproval
+    to: TEST-core-fief-rules
+    created_at: 2026-12-26T01:19:59.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f848366c3e6a

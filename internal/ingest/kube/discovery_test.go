@@ -141,6 +141,14 @@ func TestDeployedDeclarations(t *testing.T) {
 		{name: "index readings declared, not approved", manifest: map[string]any{"indexReadings": true}},
 		{name: "bond terms declared, not approved", manifest: map[string]any{"bondTerms": true, "indexLevels": true}, granted: map[string]any{"indexLevels": true}, want: ingest.Declarations{IndexLevels: true}},
 		{name: "market data approved", manifest: map[string]any{"marketData": true}, granted: map[string]any{"marketData": true}, want: ingest.Declarations{MarketData: true}},
+		{
+			name: "what fiefs may trade approved", manifest: map[string]any{"marketData": true, "fiefInstruments": true},
+			granted: map[string]any{"marketData": true, "fiefInstruments": true}, want: ingest.Declarations{MarketData: true, FiefInstruments: true},
+		},
+		{
+			name: "what fiefs may trade not approved", manifest: map[string]any{"marketData": true, "fiefInstruments": true},
+			granted: map[string]any{"marketData": true}, want: ingest.Declarations{MarketData: true},
+		},
 		{name: "market data declared, not approved", manifest: map[string]any{"marketData": true}},
 		{name: "market data not a boolean", manifest: map[string]any{"marketData": true}, granted: map[string]any{"marketData": "true"}},
 		{name: "both declared", manifest: map[string]any{"crossCheckPrices": true, "statementFiles": true}, want: ingest.Declarations{CrossCheckPrices: true, StatementFiles: true}},
@@ -173,6 +181,49 @@ func TestDeployedDeclarations(t *testing.T) {
 			}
 			if diff := cmp.Diff(tt.want, kube.DeployedDeclarations(u)); diff != "" {
 				t.Errorf("DeployedDeclarations() (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+// TestDeployedDeclarationsOrigin checks where a market-data connector's running image is
+// said to come from: the signer only while the signature in the status is that image's.
+func TestDeployedDeclarationsOrigin(t *testing.T) {
+	t.Parallel()
+	const digest = "@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+	for _, tt := range []struct {
+		name, runs, requested string
+		brokers               bool
+		repository, signer    string
+	}{
+		{name: "by digest", runs: "registry.invalid/prices" + digest, repository: "registry.invalid/prices", signer: "OpenFiefCI/ci"},
+		{name: "with a tag and a port", runs: "registry.invalid:5000/of/prices:1.2" + digest, repository: "registry.invalid:5000/of/prices", signer: "OpenFiefCI/ci"},
+		{name: "a port and no tag", runs: "registry.invalid:5000/prices", repository: "registry.invalid:5000/prices", signer: "OpenFiefCI/ci"},
+		{name: "an upgrade waits", runs: "registry.invalid/prices:1", requested: "registry.invalid/prices:2", repository: "registry.invalid/prices"},
+		{name: "not a market-data connector", runs: "registry.invalid/broker:1", brokers: true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			if tt.requested == "" {
+				tt.requested = tt.runs
+			}
+			u := plugin("prices", true, "connector")
+			for _, f := range []struct {
+				value  any
+				fields []string
+			}{
+				{value: tt.requested, fields: []string{"spec", "image"}},
+				{value: tt.runs, fields: []string{"status", "deployed", "image"}},
+				{value: "OpenFiefCI", fields: []string{"status", "signature", "signerKind"}},
+				{value: "ci", fields: []string{"status", "signature", "signer"}},
+				{value: !tt.brokers, fields: []string{"status", "effective", "marketData"}},
+			} {
+				if err := unstructured.SetNestedField(u.Object, f.value, f.fields...); err != nil {
+					t.Fatalf("setting %v: %v", f.fields, err)
+				}
+			}
+			if d := kube.DeployedDeclarations(u); !d.Runs || d.Repository != tt.repository || d.Signer != tt.signer {
+				t.Errorf("runs %t from %q by %q, want it to run from %q by %q", d.Runs, d.Repository, d.Signer, tt.repository, tt.signer)
 			}
 		})
 	}

@@ -1259,20 +1259,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1c9d480e853
-  - type: covered_by
-    from: SYM-m1-execution-app-fiefrules-marketdata-market
-    to: TEST-execution-market-data
-    created_at: 2026-12-24T15:53:43.963Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-55120a7f2cda
-  - type: implements
-    from: SYM-m1-execution-app-fiefrules-marketdata-market
-    to: REQ-execution-latest-price
-    created_at: 2026-12-24T15:53:44.023Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8889454bcdd9
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-test-history-tradedirectly
     to: TEST-core-gateway-random-faults
@@ -1330,6 +1316,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-deac21d3b6a2
   - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-marchday
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:52:04.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a007fb326c58
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-marketdata-market
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:53:43.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55120a7f2cda
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-marketdata-market
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T15:53:44.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8889454bcdd9
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefrules-test-seen
     to: TEST-core-fief-rules
     created_at: 2026-12-24T19:51:44.022Z
@@ -1364,6 +1371,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9f78d19f21
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-rulechangeof
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:23:16.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79867460a691
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-rulechangeof
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T06:23:16.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad2832364ee5
+  - type: implements
+    from: SYM-approval-cmd-core-fiefruleapproval-rulechangeof
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:23:16.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d46cbe4a7df4
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-listed
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:24:30.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9a79f40729c
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-listed
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:24:30.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e56de287515
+  - type: specified_by
+    from: REQ-fiefs-activation-signer
+    to: SCEN-fiefs-activation-signer
+    created_at: 2026-12-25T10:22:44.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-547a7dc5b22d
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefkillrequests-test-testkillleavestherequesttoclearanother
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:31:05.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52d3f9c3b526
+  - type: executable_for
+    from: SYM-approval-kernel-currency-test-testcurrencyplaces
+    to: TEST-kernel-currency
+    created_at: 2026-12-25T18:57:38.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf37e638950
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-onuninstall
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:30:42.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18b9ab74be50
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-onuninstall
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:30:42.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3614d310e3fb
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-onuninstall
+    to: REQ-fiefs-reinstalled-agent
+    created_at: 2026-12-25T15:30:42.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-328758c0bddd
   - type: implements
     from: SYM-tradeatt-internal-orchestration-postgres-store-store-reached
     to: REQ-attention-agent-wakes
@@ -1378,3 +1462,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7edd0f09a37c
+  - type: implements
+    from: SYM-fp-ingest-pricingscope-marketdatascopewithfiefs
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-25T19:31:28.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb8135698cfe
+  - type: covered_by
+    from: SYM-fp-ingest-pricingscope-marketdatascopewithfiefs
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T19:31:29.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dc22325d4e2
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-marketdata-market
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:12:04.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ad23a8f18a5
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-marketdata-market
+    to: REQ-execution-intent-session-close
+    created_at: 2026-12-26T02:12:04.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-629ed7cd0960

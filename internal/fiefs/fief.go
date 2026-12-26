@@ -284,6 +284,8 @@ type Reactivation struct {
 	// Approval is the owner's passkey approval of the reactivation and of
 	// everything in it.
 	Approval Approval
+	// AgentUID is the install of the agent's plugin that the owner signed for, as in Terms.
+	AgentUID string
 	// Mode is the mode the fief is active again in, higher or lower than the
 	// one it was suspended in, since the approval covers it. Empty keeps it.
 	Mode Mode

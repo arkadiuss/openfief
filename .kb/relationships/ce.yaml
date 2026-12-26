@@ -1910,6 +1910,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e91c5223ca2
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-othertraded
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:08:55.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c00b36370be0
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-read-service.pb-instrumentprice-getvolume
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T07:51:25.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db49b516b2ea
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-read-service.pb-instrumentprice-getvolume
+    to: REQ-views-price-volume
+    created_at: 2026-12-25T07:51:25.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-720e2db6ad3d
+  - type: executable_for
+    from: SYM-approval-fiefs-lease-test-testorderfeeiswhatisreservedforit
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T17:30:21.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04e4d5b7db53
   - type: verified_by
     from: SCEN-attention-audit-entry-aged
     to: TEST-core-audit-writer
@@ -1974,6 +2002,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-58fc0a6f2f03
   - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefplacing-enqueue
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:31:49.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23ef9fd5b276
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefplacing-enqueue
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:31:49.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-694bb8ef3c59
+  - type: covered_by
     from: SYM-fiefvalue-cmd-core-fiefvalue-closehistory-closedby
     to: TEST-core-fief-value
     created_at: 2026-12-25T02:01:54.276Z
@@ -2001,3 +2043,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-29ef2f182417
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieftakingback-test-testtakingbackvoidstheapprovedfief
+    to: TEST-core-approvals-taken-back
+    created_at: 2026-12-26T01:20:03.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e9a5cd0033c
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-ends
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T23:08:47.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7be5310e07dc
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-ends
+    to: REQ-plugins-eodhd-later-answers
+    created_at: 2026-12-25T23:08:47.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0d11437de23
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-ends
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T23:08:47.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a14b1c8e426

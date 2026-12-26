@@ -1645,6 +1645,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-afa41abd621c
   - type: covered_by
+    from: SYM-approval-fiefs-app-voiding-fiefs-voidapprovalsignedas
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:28:31.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f70ee8e247f5
+  - type: implements
+    from: SYM-approval-fiefs-app-voiding-fiefs-voidapprovalsignedas
+    to: REQ-fiefs-removed-passkey-voids
+    created_at: 2026-12-25T01:28:32.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faa2ad92d98a
+  - type: covered_by
+    from: SYM-approval-attention-app-unaskedorders-unaskedorders
+    to: TEST-attention-order-not-asked
+    created_at: 2026-12-25T17:24:54.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-973c4fb59ccc
+  - type: covered_by
+    from: SYM-approval-attention-app-unaskedorders-unaskedorders
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:24:54.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49cb20a11edc
+  - type: implements
+    from: SYM-approval-attention-app-unaskedorders-unaskedorders
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T17:24:55.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5338d1555a68
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-testthesisgrantsendwithwhattheyname
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:41:33.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08794d898f50
+  - type: covered_by
     from: SYM-gateway-identity-audittrading-tradingneeds
     to: TEST-identity-trading-audit-domain
     created_at: 2026-12-24T20:26:32.410Z
@@ -1665,3 +1707,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca2ec787565e
+  - type: implements
+    from: SYM-fp-connectorv1-syncrequest-getfiefisins
+    to: REQ-ingest-secondary-missing-prices
+    created_at: 2026-12-25T18:18:37.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3293549f72b2
+  - type: covered_by
+    from: SYM-fp-connectorv1-syncrequest-getfiefisins
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T18:18:38.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee18d2d1c343

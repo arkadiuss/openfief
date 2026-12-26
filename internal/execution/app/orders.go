@@ -56,8 +56,20 @@ func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fi
 	if err != nil {
 		return Approved{}, fmt.Errorf("approving the intent: %w", err)
 	}
-	var out Approved
+	return l.approveWith(ctx, id, by, book, func(*step, *Placed) error { return nil })
+}
+
+// approveWith is Approve once the rules and the market data are read, as book. hold is told
+// the step, with the fief, and the intent as they are held, and stops it when it fails.
+func (l *BudgetLedger) approveWith(ctx context.Context, id execution.IntentID, by fiefs.Approval, book *rulebook, hold func(*step, *Placed) error) (Approved, error) {
+	var (
+		out Approved
+		err error
+	)
 	out.Outcome, err = l.onIntent(ctx, id, l.authorize, func(ctx context.Context, s *step, p *Placed) error {
+		if bad := hold(s, p); bad != nil {
+			return bad
+		}
 		if out.Result, out.Repeated = p.approvedBy(by); out.Repeated {
 			s.same = true
 			return nil
@@ -246,7 +258,8 @@ func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID, ownerSes
 // agent's, its fief's scope's, and releases its reservation. Both are read again here, with
 // the fief held and by the database's time, so one whose end the owner put off meanwhile
 // keeps waiting: nothing changes then, and Outcome.Released is empty. A routed one's expiry
-// cancels its order (Cancel).
+// cancels its order (Cancel). While a transaction is held for the intent it fails with
+// ErrHeldForOwner: only the owner ends that one.
 func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outcome, error) {
 	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
 		if _, err := p.Intent.Expire(); err != nil {
@@ -260,7 +273,8 @@ func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outco
 			s.same = true
 			return nil
 		}
-		return s.release(p, (*execution.Intent).Expire)
+		s.why = string(execution.EventExpire)
+		return l.endUnheld(ctx, s, p, (*execution.Intent).Expire)
 	})
 }
 
@@ -279,12 +293,26 @@ func (l *BudgetLedger) over(ctx context.Context, p *Placed) (bool, error) {
 }
 
 // Withdraw ends an intent its agent withdrew before it was routed and releases its
-// reservation. A routed one's withdrawal cancels its order (Gateway.Cancel).
+// reservation. A routed one's withdrawal cancels its order (Gateway.Cancel). While a
+// transaction is held for the intent it fails with ErrHeldForOwner, as Expire does.
 func (l *BudgetLedger) Withdraw(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
 		s.by = fiefsapp.PartyAgent
-		return s.release(p, (*execution.Intent).Withdraw)
+		return l.endUnheld(ctx, s, p, (*execution.Intent).Withdraw)
 	})
+}
+
+// endUnheld ends the intent p as end says and releases its reservation, unless a transaction
+// is held for it.
+func (l *BudgetLedger) endUnheld(ctx context.Context, s *step, p *Placed, end func(*execution.Intent) (execution.Intent, error)) error {
+	held, err := l.store.HeldByHand(ctx, p.Intent.ID)
+	if err != nil {
+		return fmt.Errorf("asking whether a transaction is held: %w", err)
+	}
+	if held {
+		return ErrHeldForOwner
+	}
+	return s.release(p, end)
 }
 
 // BrokerReject ends a routed intent whose order the broker refused and releases
@@ -509,7 +537,7 @@ func (s *step) bookOrder(p *Placed, o *execution.Order, f *execution.Fill, fees 
 		}
 		return nil
 	}
-	if booked.Booking, err = s.book(&p.Intent, f, found.Breaches, fees); err != nil {
+	if booked.Booking, err = s.book(&p.Intent, &order, f, found.Breaches, fees); err != nil {
 		return err
 	}
 	if s.fill != nil {
@@ -569,15 +597,15 @@ func (p *Placed) filledIn(o *execution.Order) *execution.Order {
 	return &out
 }
 
-// book books the fill f of i, with the breaches the order found, to the fief's
+// book books the fill f of i's order, with the breaches the order found, to the fief's
 // budget and lots.
-func (s *step) book(i *execution.Intent, f *execution.Fill, breaches []fiefs.Breach, fees fiefs.FeeSchedule) (fiefs.Booking, error) {
+func (s *step) book(i *execution.Intent, o *execution.Order, f *execution.Fill, breaches []fiefs.Breach, fees fiefs.FeeSchedule) (fiefs.Booking, error) {
 	var (
 		booking fiefs.Booking
 		err     error
 	)
 	if i.Side == execution.SideBuy {
-		p := &fiefs.Purchase{ID: f.ID, Instrument: i.Instrument, Units: f.Quantity, Price: f.Price, Cost: f.Cost(), Fee: f.Fee, Breaches: breaches}
+		p := &fiefs.Purchase{ID: f.ID, Instrument: i.Instrument, Units: f.Quantity, Price: f.Price, Cost: f.Cost(), Fee: f.Fee, Order: feesOf(o, f), Breaches: breaches}
 		day, bad := dayOf(f.At)
 		if bad != nil {
 			return fiefs.Booking{}, bad
@@ -590,7 +618,7 @@ func (s *step) book(i *execution.Intent, f *execution.Fill, breaches []fiefs.Bre
 			return fiefs.Booking{}, fmt.Errorf("selling the lots: %w", bad)
 		}
 		s.next, booking, err = s.was.Fief.Sell(i.Decision.Reservation, &fiefs.Sale{
-			ID: f.ID, Instrument: i.Instrument, Units: f.Quantity, Price: f.Price, LotsCost: cost, Proceeds: f.Cost(), Fee: f.Fee, Breaches: breaches,
+			ID: f.ID, Instrument: i.Instrument, Units: f.Quantity, Price: f.Price, LotsCost: cost, Proceeds: f.Cost(), Fee: f.Fee, Order: feesOf(o, f), Breaches: breaches,
 		}, fees)
 		s.lots = lots
 	}
@@ -606,6 +634,30 @@ func (s *step) book(i *execution.Intent, f *execution.Fill, breaches []fiefs.Bre
 	}
 	s.fill = &fiefsapp.Fill{ID: f.ID, Reservation: i.Decision.Reservation, Booking: booking, At: f.At}
 	return booking, nil
+}
+
+// feesOf returns what the fee of the fill f of the order o is judged by: the order, and its
+// fills but f.
+func feesOf(o *execution.Order, f *execution.Fill) fiefs.OrderFees {
+	out := fiefs.OrderFees{Units: o.Quantity, Limit: o.Limit}
+	for i := range o.Fills {
+		if e := &o.Fills[i]; e.ID != f.ID {
+			out.Earlier = append(out.Earlier, fiefs.Filled{ID: e.ID, Units: e.Quantity, Price: e.Price, Fee: e.Fee})
+		}
+	}
+	return out
+}
+
+// settleFees has the fief judge the fees of p's order once more, now that it is over
+// (fiefs.Fief.SettleFees).
+func (s *step) settleFees(p *Placed, fees fiefs.FeeSchedule) error {
+	of := feesOf(p.Order, &execution.Fill{})
+	next, err := s.next.SettleFees(&of, p.Intent.Side == execution.SideSell, fees)
+	if err != nil {
+		return fmt.Errorf("judging the order's fees: %w", err)
+	}
+	s.next = next
+	return nil
 }
 
 // dayOf returns the day, in UTC, of a fill, which its lot is dated.
@@ -627,6 +679,16 @@ func (l *BudgetLedger) feesOrNone(ctx context.Context, fief fiefs.ID) fiefs.FeeS
 		return noFees{err: err}
 	}
 	return fees
+}
+
+// feesOfIntent is feesOrNone for the fief of the intent id, before it is locked. It fails when
+// the fief can't be read, which says nothing of its broker's fees.
+func (l *BudgetLedger) feesOfIntent(ctx context.Context, id execution.IntentID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
+	fief, err := l.store.Fief(ctx, id)
+	if err != nil {
+		return nil, fmt.Errorf("finding the intent: %w", err)
+	}
+	return l.feesOrNone(ctx, fief), nil
 }
 
 // noFees is the schedule of a broker whose fees can't be read.

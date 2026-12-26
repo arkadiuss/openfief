@@ -1462,6 +1462,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51118afbd768
+  - type: verified_by
+    from: SCEN-fiefs-reapproval-suspension-seen
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:07:49.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed80e8d1780e
+  - type: covered_by
+    from: SYM-approval-identity-app-approvals-approvals-pendingsubjects
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:23:16.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77393945b949
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-pendingsubjects
+    to: REQ-execution-orders-asked-bounded
+    created_at: 2026-12-25T17:23:16.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-174a3cfe565a
+  - type: implements
+    from: SYM-approval-identity-app-approvals-approvals-pendingsubjects
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T17:23:16.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-54caa308af11
   - type: executable_for
     from: SYM-mp-test-views-api-testmissingpriceskindsmatch
     to: TEST-views-connectapi-uiv2
@@ -1483,6 +1511,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ac48d024399
+  - type: implements
+    from: SYM-fp-core-syncsof
+    to: REQ-attention-uninstalled-syncs
+    created_at: 2026-12-25T13:09:04.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35638dcb3de1
+  - type: covered_by
+    from: SYM-fp-core-syncsof
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:09:04.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b07a16043fb3
   - type: covered_by
     from: SYM-gateway-execution-app-fiefrules-marketdata-symbols
     to: TEST-execution-market-data

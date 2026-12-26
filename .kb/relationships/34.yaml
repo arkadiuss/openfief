@@ -1511,6 +1511,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13d109af63be
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-difference-check
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-25T02:35:44.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-088b7b031124
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-difference-check
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:35:44.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7de9d66a5c5c
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-difference-check
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:35:44.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa6bede88a2c
+  - type: covered_by
+    from: SYM-approval-cmd-core-orderapproval-orderapprovals-unsent
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:25:43.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d15c39e10aa7
+  - type: implements
+    from: SYM-approval-cmd-core-orderapproval-orderapprovals-unsent
+    to: REQ-identity-removal-owes-unacted
+    created_at: 2026-12-25T17:25:43.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-065c80d99afd
+  - type: implements
+    from: SYM-fp-eodhd-watermark-listing
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:10:18.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85be8f63f3d7
+  - type: covered_by
+    from: SYM-fp-eodhd-watermark-listing
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:18.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec9fc72856ac
+  - type: executable_for
+    from: SYM-fp-test-operator-testreconcilefiefinstruments
+    to: TEST-operator-fief-instruments
+    created_at: 2026-12-25T19:29:58.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69350b7be2ea
   - type: specified_by
     from: REQ-identity-audit-refused-entry
     to: SCEN-identity-audit-refused-entry
@@ -1518,3 +1574,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98099dd3bdeb
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefrequested-pendingrequests
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-26T03:28:54.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cf7296140e1
+  - type: implements
+    from: SYM-approval-cmd-core-fiefrequested-pendingrequests
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-26T03:28:55.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc2454f5228e

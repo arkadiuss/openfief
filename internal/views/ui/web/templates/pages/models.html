@@ -25,10 +25,12 @@
         {{if .NotBuilt}}<span class="pill pill-warn">Not built yet</span>{{end}}
         <p class="help">{{.Help}}</p>
       </div>
+      {{if or .On (not .NotBuilt)}}
       <form method="post" action="{{.Action}}" class="inline">
         {{if .On}}<input type="hidden" name="enabled" value="0"><button type="submit" aria-label="Turn off {{.Name}}">Turn off</button>
         {{else}}<input type="hidden" name="enabled" value="1"><button type="submit" aria-label="Turn on {{.Name}}">Turn on</button>{{end}}
       </form>
+      {{end}}
     </li>
     {{end}}
   </ul>

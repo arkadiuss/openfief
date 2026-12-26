@@ -7,8 +7,6 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/jackc/pgx/v5/pgxpool"
-
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
@@ -18,11 +16,10 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identityconnect "github.com/arkadiuss/openfief/internal/identity/connectapi"
+	ingestapp "github.com/arkadiuss/openfief/internal/ingest/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
-	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	"github.com/arkadiuss/openfief/internal/portfolio"
-	portfolioapp "github.com/arkadiuss/openfief/internal/portfolio/app"
 	"github.com/arkadiuss/openfief/internal/thesis"
 	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	"github.com/arkadiuss/openfief/internal/views"
@@ -54,18 +51,28 @@ type fiefPages struct {
 	// values is nil until the core values fiefs: a page then says that a fief has no
 	// value yet.
 	values fiefValuer
+	// closes tells which of the instruments a fief may trade have a price today.
+	closes ingestapp.StoredCloses
+	today  func() kernel.Date
 	log    *slog.Logger
 }
+
+// tradablePriceDays is how old, in days, the newest close of an instrument may be for a
+// fief's page to say that it has a price.
+const tradablePriceDays = 30
 
 var (
 	_ fiefview.Fiefs  = (*fiefPages)(nil)
 	_ fiefview.Orders = (*fiefPages)(nil)
 )
 
-// newFiefPages returns the owner's pages of their fiefs over pool.
-func newFiefPages(pool *pgxpool.Pool, l *ledgerapp.Ledger, sleeves *portfolioapp.Registry, log *slog.Logger) *fiefPages {
-	db := joined(pool)
-	return &fiefPages{fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: thesispg.New(db), accounts: l, sleeves: sleeves, log: log}
+// newFiefPages returns the owner's pages of their fiefs over the core's database.
+func newFiefPages(d *connectorDeps) *fiefPages {
+	db := joined(d.pool)
+	return &fiefPages{
+		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: thesispg.New(db), accounts: d.ledger, sleeves: d.sleeves,
+		closes: d.closes, today: d.today, log: d.log,
+	}
 }
 
 // withFiefService returns h with the FiefService mounted next to it, for the
@@ -126,7 +133,12 @@ func (p *fiefPages) Fief(ctx context.Context, id string) (views.Fief, error) {
 	if err != nil {
 		return views.Fief{}, err
 	}
-	return p.readFief(ctx, listed, around)
+	out, err := p.readFief(ctx, listed, around)
+	if err != nil || out.Unreadable || out.Over() {
+		return out, err
+	}
+	out.Tradable, err = p.tradable(ctx, listed.ID)
+	return out, err
 }
 
 // fiefSurroundings are what the pages show around the fiefs: the names of their
@@ -240,6 +252,32 @@ func (p *fiefPages) Orders(ctx context.Context, fief string, awaiting bool, afte
 	return out, nil
 }
 
+// tradable returns the instruments the fief id may trade and whether each has a price. A
+// rule set that can't be read gives none: its fief still shows.
+func (p *fiefPages) tradable(ctx context.Context, id fiefs.ID) ([]views.FiefTradable, error) {
+	set, err := p.fiefs.RuleSet(ctx, id)
+	switch {
+	case errors.Is(err, fiefsapp.ErrNoRuleSet) || (err == nil && set.Voided):
+		return nil, nil
+	case errors.Is(err, fiefsapp.ErrCorrupt):
+		p.log.LogAttrs(ctx, slog.LevelError, "a fief's rule set can't be read", slog.String("error", kernel.LogSafe(err, fiefsapp.ErrCorrupt)))
+		return nil, nil
+	case err != nil:
+		return nil, err //nolint:wrapcheck // the store says what it did
+	}
+	today := p.today()
+	instruments := set.Rules.Spec().Instruments
+	out := make([]views.FiefTradable, 0, len(instruments))
+	for _, in := range instruments {
+		priced, err := p.closes.HasCloseBetween(ctx, in, today.AddDays(-tradablePriceDays), today)
+		if err != nil {
+			return nil, fmt.Errorf("looking for the price of what a fief may trade: %w", err)
+		}
+		out = append(out, views.FiefTradable{Instrument: in, Priced: priced})
+	}
+	return out, nil
+}
+
 func (p *fiefPages) around(ctx context.Context) (*fiefSurroundings, error) {
 	accounts, err := p.accounts.Accounts(ctx)
 	if err != nil {
@@ -295,8 +333,8 @@ func (p *fiefPages) readFief(ctx context.Context, l fiefsapp.Listed, around *fie
 }
 
 // thesis returns the versions of the thesis id, or none when it can't be read:
-// the page then says so, and the fief still shows. The version approved is left out
-// when its text isn't the one the owner signed (D-244).
+// the page then says so, and the fief still shows. So it does when the text of the version
+// approved isn't the one the owner signed (D-244), since none of its versions can be trusted.
 func (p *fiefPages) thesis(ctx context.Context, id string, approved fiefs.ThesisVersion) []views.FiefThesisVersion {
 	t, err := p.theses.Get(ctx, id)
 	if err != nil {
@@ -308,7 +346,7 @@ func (p *fiefPages) thesis(ctx context.Context, id string, approved fiefs.Thesis
 		v := &t.Versions[i]
 		if v.Number == approved.Number && v.Draft.SHA256() != approved.SHA256 {
 			p.log.LogAttrs(ctx, slog.LevelError, "a fief's thesis isn't the text the owner approved")
-			continue
+			return nil
 		}
 		out = append(out, views.FiefThesisVersion{
 			Version: v.Number, Statement: v.Draft.Statement, Horizon: string(v.Draft.Horizon),

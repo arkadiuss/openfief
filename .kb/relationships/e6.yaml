@@ -1700,6 +1700,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdb2ac4769a3
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefreapproval-sentwords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T11:08:05.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d8da5a2879c
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-sentwords
+    to: REQ-fiefs-order-difference
+    created_at: 2026-12-25T11:08:05.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec74eb17a9d6
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-testadeletedsleevetakesitsthesisgrants
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:40:15.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d002e7de95d
   - type: implements
     from: SYM-connector-gen-pb-missing-prices-reset
     to: REQ-ingest-missing-prices

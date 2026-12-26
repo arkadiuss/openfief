@@ -97,6 +97,8 @@ type survey struct {
 	// known.
 	value   kernel.Money
 	unknown *fiefs.ValueUnknownError
+	// oldest is the day of the oldest close behind the value.
+	oldest kernel.Date
 }
 
 // Worth tells what fiefs are worth, from what they held and the stored closes, and keeps
@@ -212,11 +214,12 @@ func (s *survey) judged(found []fiefs.Valuation, loc *time.Location) []fiefs.Val
 }
 
 // Valuation returns the fief's peak and value now (Valuer). The peak takes in every day
-// that can be valued, also one that no look has stored yet.
-func (w *Worth) Valuation(ctx context.Context, r *Record) (fiefs.Valuation, error) {
+// that can be valued, also one that no look has stored yet. Oldest is of the same closes
+// that give the value.
+func (w *Worth) Valuation(ctx context.Context, r *Record) (Valued, error) {
 	at, err := w.store.Now(ctx)
 	if err != nil {
-		return fiefs.Valuation{}, fmt.Errorf("reading the time: %w", err)
+		return Valued{}, fmt.Errorf("reading the time: %w", err)
 	}
 	return w.valuation(ctx, r, 0, &StoredBook{Book: r.Fief.Budget.Book(), At: at})
 }
@@ -237,7 +240,8 @@ func (w *Worth) BeforeFlow(ctx context.Context, r *Record, f *StoredFlow) (fiefs
 	if book.Cash, err = book.Cash.Sub(f.moved()); err != nil {
 		return fiefs.Valuation{}, fmt.Errorf("putting back what the flow moved: %w", err)
 	}
-	return w.valuation(ctx, r, f.ID, &book)
+	v, err := w.valuation(ctx, r, f.ID, &book)
+	return v.Valuation, err
 }
 
 // waits returns the look at a fief with a sweep that has no value yet.
@@ -259,19 +263,19 @@ func (w *Worth) waits(ctx context.Context, fief fiefs.ID) (Look, error) {
 
 // valuation returns the fief's peak and value when it had what book says, before the flow
 // before, or now for none.
-func (w *Worth) valuation(ctx context.Context, r *Record, before FlowID, book *StoredBook) (fiefs.Valuation, error) {
+func (w *Worth) valuation(ctx context.Context, r *Record, before FlowID, book *StoredBook) (Valued, error) {
 	s, err := w.survey(ctx, r, book)
 	if err != nil {
-		return fiefs.Valuation{}, err
+		return Valued{}, err
 	}
 	if s.unknown != nil {
-		return fiefs.Valuation{}, s.unknown
+		return Valued{}, s.unknown
 	}
 	peak, _, err := s.history.follow(book.At, before, w.loc)
 	if err != nil {
-		return fiefs.Valuation{}, err
+		return Valued{}, err
 	}
-	return fiefs.Valuation{Peak: peak, Value: s.value}, nil
+	return Valued{Valuation: fiefs.Valuation{Peak: peak, Value: s.value}, Oldest: s.oldest}, nil
 }
 
 // survey values the fief at every day over by book.At that has no value yet, and as book
@@ -307,6 +311,7 @@ func (w *Worth) survey(ctx context.Context, r *Record, book *StoredBook) (*surve
 	s := &survey{history: h}
 	s.value, err = book.Value(closes[len(days)])
 	s.unknown, _ = errors.AsType[*fiefs.ValueUnknownError](err)
+	s.oldest = book.OldestClose(closes[len(days)])
 	// Whether a close is final depends on what the fief has now, also before a past flow.
 	now := r.Fief.Budget.Book()
 	s.addDays(days, books, closes, &now)

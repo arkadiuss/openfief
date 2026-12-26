@@ -1721,6 +1721,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a18e638f8a8
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-thesistext-thesistext-sha256
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T18:51:59.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-301c3f4dc9a4
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-thesistext-thesistext-sha256
+    to: REQ-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T18:51:59.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cdf19bb513b
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testwithdrawnordersleavenorequest
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:41:36.660Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e63375dd224
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-placefiefargs-insertopts
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:32:14.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f15b0717f478
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-placefiefargs-insertopts
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:32:14.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9adc1cb452a
   - type: implements
     from: SYM-m1-cmd-demo-seed-trading-migratetrading
     to: REQ-demo-reset-empties-agent-trading

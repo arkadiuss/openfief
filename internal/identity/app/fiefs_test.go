@@ -88,7 +88,7 @@ var errFiefsDown = errors.New("the fiefs can't be read")
 type fakeFiefs struct{ err error }
 
 func (f fakeFiefs) FiefsHolding(_ context.Context, r identity.FiefRecord) ([]identity.FiefLinks, error) {
-	l := identity.FiefLinks{ID: "f1", Agent: "agent-one", Thesis: "t1", Account: "a1"}
+	l := identity.FiefLinks{ID: "f1", Agent: "agent-one", Thesis: "t1", Version: 2, Followed: []int{1, 2}, Account: "a1"}
 	if f.err != nil || !l.Holds(r) {
 		return nil, f.err
 	}
@@ -97,8 +97,8 @@ func (f fakeFiefs) FiefsHolding(_ context.Context, r identity.FiefRecord) ([]ide
 
 // TestPolicyShowsFiefsByTheirTwoGrants checks what others than the owner see of a
 // fief over the grants table: its numbers by the account's grant, its thesis by the
-// theses' grant and by nothing else, a demo's sessions both, and nothing at all
-// while the fiefs or the grants can't be read.
+// theses' grant and by nothing else, a demo's sessions no thesis, whoever holds a grant
+// of them, and nothing at all while the fiefs or the grants can't be read.
 func TestPolicyShowsFiefsByTheirTwoGrants(t *testing.T) {
 	t.Parallel()
 	grantOf := func(holder identity.GrantHolder, target identity.GrantTarget) fakeGrantReader {
@@ -121,7 +121,7 @@ func TestPolicyShowsFiefsByTheirTwoGrants(t *testing.T) {
 		"the account's":         {held, none, fakeFiefs{}, reader, true, false, nil},
 		"the theses'":           {none, held, fakeFiefs{}, reader, false, true, nil},
 		"both":                  {held, held, fakeFiefs{}, reader, true, true, nil},
-		"a demo session":        {none, none, fakeFiefs{}, demo, true, true, nil},
+		"a demo session":        {none, held, fakeFiefs{}, demo, true, false, nil},
 		"nobody":                {held, held, fakeFiefs{}, identity.Caller{}, false, false, nil},
 		"the fiefs are down":    {held, held, fakeFiefs{errFiefsDown}, reader, false, false, errFiefsDown},
 		"the grants are down":   {down, down, fakeFiefs{}, reader, false, false, errFiefsDown},
@@ -135,7 +135,10 @@ func TestPolicyShowsFiefsByTheirTwoGrants(t *testing.T) {
 		}{
 			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: "f1"}, tt.numbers},
 			{identity.FiefActionViewThesis, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: "f1"}, tt.thesis},
-			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: "t1"}, tt.thesis},
+			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesisVersion, ID: "t1", Version: 2}, tt.thesis},
+			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesisVersion, ID: "t1", Version: 1}, tt.thesis},
+			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesisVersion, ID: "t1", Version: 3}, false},
+			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: "t1"}, false},
 			{identity.FiefActionView, identity.FiefRecord{Kind: identity.FiefRecordThesis, ID: "draft"}, false},
 			{identity.FiefActionChange, identity.FiefRecord{Kind: identity.FiefRecordFief, ID: "f1"}, false},
 		} {

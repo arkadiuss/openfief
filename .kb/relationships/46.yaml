@@ -1357,6 +1357,97 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ff922513797
+  - type: covered_by
+    from: SYM-gateway-execution-account-amounts
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:56:27.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b42ffb89cb3b
+  - type: implements
+    from: SYM-gateway-execution-account-amounts
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:56:27.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0958ed3123ca
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-outside-store-lateoutside
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T13:01:17.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-317635bcbf4c
+  - type: implements
+    from: SYM-gateway-execution-postgres-outside-store-lateoutside
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T13:01:17.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03ce8e94e0d8
+  - type: executable_for
+    from: SYM-approval-thesis-hash-test-testhashcoversthewholedraft
+    to: TEST-thesis-hash
+    created_at: 2026-12-24T14:43:19.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-309e4d7b3d1d
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-testsignedrulesarethefiefsown
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:30:51.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-889b034b5f26
+  - type: covered_by
+    from: SYM-approval-cmd-core-orderapproval-ordertaker
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:03:18.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc01303a5185
+  - type: implements
+    from: SYM-approval-cmd-core-orderapproval-ordertaker
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:03:18.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47ed8fe2621b
+  - type: covered_by
+    from: SYM-gateway-execution-app-asking-asked-by
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:25:39.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2d8a81d345
+  - type: implements
+    from: SYM-gateway-execution-app-asking-asked-by
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:25:39.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2f3215f220a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-handanswers
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:22:15.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c1ce4c1ba34
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-handanswers
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:22:16.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fae6f8a2cb04
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-handanswers
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T21:22:16.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e35be265b87
   - type: implements
     from: SYM-m1-views-connectapi-fiefs-pagedrequest
     to: REQ-views-fief-page-whole-budget
@@ -1413,55 +1504,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65fdaa3c95e0
-  - type: covered_by
-    from: SYM-gateway-execution-account-amounts
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T12:56:27.780Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b42ffb89cb3b
-  - type: implements
-    from: SYM-gateway-execution-account-amounts
-    to: REQ-execution-account-compared-exactly
-    created_at: 2026-12-24T12:56:27.825Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0958ed3123ca
-  - type: covered_by
-    from: SYM-gateway-execution-postgres-outside-store-lateoutside
-    to: TEST-core-gateway-direct-trades
-    created_at: 2026-12-24T13:01:17.723Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-317635bcbf4c
-  - type: implements
-    from: SYM-gateway-execution-postgres-outside-store-lateoutside
-    to: REQ-execution-account-compared-exactly
-    created_at: 2026-12-24T13:01:17.764Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-03ce8e94e0d8
-  - type: executable_for
-    from: SYM-approval-thesis-hash-test-testhashcoversthewholedraft
-    to: TEST-thesis-hash
-    created_at: 2026-12-24T14:43:19.715Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-309e4d7b3d1d
-  - type: covered_by
-    from: SYM-gateway-execution-app-asking-asked-by
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:25:39.759Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ca2d8a81d345
-  - type: implements
-    from: SYM-gateway-execution-app-asking-asked-by
-    to: REQ-core-trading-audit-actors
-    created_at: 2026-12-24T20:25:39.857Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b2f3215f220a
   - type: implements
     from: SYM-views-pb-sync-status-get-missing-prices
     to: REQ-ui-missing-prices
@@ -1476,3 +1518,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2b7b5b00d9ff
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-usedwhere
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-26T01:18:47.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24e47bc67756

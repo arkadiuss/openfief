@@ -1546,6 +1546,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9709ea5c1369
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-settledorder
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:16:43.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05cf945c6778
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-settledorder
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:16:43.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcfebceb338e
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-shortage-test-teststeadytradinghidesnoshortageforgood
     to: TEST-core-gateway-shortages
@@ -1560,6 +1574,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c33c87c8aa67
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-cancel
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:00:01.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fe57c63e198
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-cancel
+    to: REQ-execution-hand-cancel
+    created_at: 2026-12-25T16:00:01.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ae709fa2b9d
+  - type: specified_by
+    from: REQ-execution-hand-rounding
+    to: SCEN-execution-hand-rounding
+    created_at: 2026-12-25T21:13:15.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0ec0b630bc1
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-cancel
+    to: REQ-execution-hand-stored
+    created_at: 2026-12-25T21:28:43.417Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59440d2efd79
   - type: verified_by
     from: SCEN-fiefs-rule-set-approved
     to: TEST-core-fief-rules
@@ -1624,6 +1666,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a9253ff6f51c
   - type: executable_for
+    from: SYM-approval-fiefs-helpers-test-flatfee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T17:30:09.470Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d95b8b7c47e6
+  - type: executable_for
     from: SYM-fiefvalue-cmd-core-fiefvalue-test-interruptedmoney
     to: TEST-core-fief-value
     created_at: 2026-12-25T15:22:38.159Z
@@ -1665,6 +1714,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82a037e7f3b1
+  - type: constrains
+    from: REQ-plugins-eodhd-holdings-first
+    to: FACT-SUBJECT-PLUGINS-EODHD-QUOTA
+    created_at: 2026-12-25T17:14:03.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d076295bab9
+  - type: specified_by
+    from: REQ-plugins-eodhd-holdings-first
+    to: SCEN-plugins-eodhd-holdings-first
+    created_at: 2026-12-25T17:14:03.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d878ef29f7b9
+  - type: relates_to
+    from: REQ-plugins-eodhd-holdings-first
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T17:17:16.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f2c967aed4a
   - type: covered_by
     from: SYM-gateway-identity-audittrading-policyversionid
     to: TEST-identity-trading-audit-domain
@@ -1693,3 +1763,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b2b3643570f9
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-cancel
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:49:42.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c857a20fa57
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-cancel
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:49:42.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a96df40741a
+  - type: executable_for
+    from: SYM-gateway-cmd-core-fiefclose-test-testwithouttheclosenointentistaken
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:11:11.571Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e447c2346743

@@ -358,7 +358,7 @@ func (g *Gateway) endListed(ctx context.Context, e *ending) error {
 // refusesEnd says whether err is the ledger's no to a cancel, which asking again
 // doesn't change.
 func refusesEnd(err error) bool {
-	for _, no := range []error{ErrUnknownIntent, ErrOwnersSale, ErrNotOwnersSale, ErrNoConnection, execution.ErrTransition} {
+	for _, no := range []error{ErrUnknownIntent, ErrOwnersSale, ErrNotOwnersSale, ErrNoConnection, ErrHeldForOwner, execution.ErrTransition} {
 		if errors.Is(err, no) {
 			return true
 		}

@@ -3,6 +3,7 @@ package answer
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -30,6 +31,8 @@ type fakeRead struct {
 
 	mu      sync.Mutex
 	bearers []string
+	// fails, when set, is what every call with an accepted token fails with.
+	fails error
 }
 
 func (f *fakeRead) GetSettings(_ context.Context, r *connect.Request[viewsv1.GetSettingsRequest]) (*connect.Response[viewsv1.GetSettingsResponse], error) {
@@ -69,7 +72,7 @@ func (f *fakeRead) check(h http.Header) error {
 	f.bearers = append(f.bearers, h.Get("Authorization"))
 	f.mu.Unlock()
 	if h.Get("Authorization") == "Bearer "+callerToken {
-		return nil
+		return f.fails
 	}
 	return fmt.Errorf("fake core: %w", connect.NewError(connect.CodeUnauthenticated, nil))
 }
@@ -168,6 +171,33 @@ func TestToolboxCallOutcomes(t *testing.T) {
 			}
 			if got.Outcome != ToolRan && strings.Contains(got.Text, "1234.56") {
 				t.Errorf("the refusal quotes the arguments: %s", got.Text)
+			}
+		})
+	}
+}
+
+var errOther = errors.New("the plugins of host-1")
+
+// TestToolboxSaysItCantCheckWhatATokenMayRead checks that a call while the core can't
+// check anyone's rights says so, without what is missing, and that no other failure is
+// told apart, one that is unavailable for another reason included.
+func TestToolboxSaysItCantCheckWhatATokenMayRead(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		fails error
+		want  string
+	}{
+		"nobody's rights can be checked": {connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable), rightsUnknown},
+		"something else is unavailable":  {connect.NewError(connect.CodeUnavailable, errOther), "the data could not be read"},
+		"another failure":                {connect.NewError(connect.CodeInternal, kernel.ErrAuthzUnavailable), "the data could not be read"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			box, read := newToolbox(t)
+			read.fails = tt.fails
+			got := box.Call(t.Context(), callerToken, "allocation", `{}`)
+			if want := ToolFailure("%s", tt.want); got.Outcome != ToolReadFailed || got.Text != want {
+				t.Errorf("Call() = %q, %s; want %q, %s", got.Outcome, got.Text, ToolReadFailed, want)
 			}
 		})
 	}

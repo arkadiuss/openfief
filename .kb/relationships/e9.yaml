@@ -1217,6 +1217,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c90c34acb9d7
+  - type: specified_by
+    from: REQ-fiefs-reapproval-one-approval
+    to: SCEN-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:07:52.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-986ac6675e18
   - type: covered_by
     from: SYM-gateway-cmd-core-tradingaudit-tradingentry
     to: TEST-core-trading-audit
@@ -1259,6 +1266,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7ab6802c2f41
+  - type: covered_by
+    from: SYM-approval-fiefs-app-askingrules-asking-rulechange
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:22:27.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84259245a96d
+  - type: implements
+    from: SYM-approval-fiefs-app-askingrules-asking-rulechange
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:22:27.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f33e3f29abae
+  - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderasking-takeorder
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:00:20.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82204f62067f
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderasking-takeorder
+    to: REQ-execution-order-approval-taken
+    created_at: 2026-12-25T14:00:20.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c6eadac8423
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-order-order-check
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T14:06:23.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-015ca3b0cfeb
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-order-order-check
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:06:23.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4073a6e9c539
+  - type: covered_by
+    from: SYM-approval-fiefs-lease-reservation-orderfee
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T17:25:31.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b82909bcf524
+  - type: covered_by
+    from: SYM-approval-fiefs-lease-reservation-orderfee
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:25:31.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec8359d8fa2c
+  - type: implements
+    from: SYM-approval-fiefs-lease-reservation-orderfee
+    to: REQ-execution-order-fee-signed
+    created_at: 2026-12-25T17:25:31.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b32cd5d350d4
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-orderworld-waiting
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:27:13.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f55cfa25b11e
   - type: implements
     from: SYM-m1-execution-app-simbroker-broker-terms
     to: REQ-execution-simulated-broker-cash
@@ -1273,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5902230a7d13
+  - type: executable_for
+    from: SYM-fp-test-eodhd-watchedmissed
+    to: TEST-plugins-eodhd-connector
+    created_at: 2026-12-25T17:15:30.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-708c4e973a21

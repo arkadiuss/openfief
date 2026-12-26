@@ -1413,6 +1413,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7395866a114b
+  - type: specified_by
+    from: REQ-fiefs-worth-shown
+    to: SCEN-fiefs-worth-shown
+    created_at: 2026-12-25T02:33:59.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9ecc9874f11
   - type: covered_by
     from: SYM-gateway-identity-audittrading-changewords
     to: TEST-identity-trading-audit-domain
@@ -1448,3 +1455,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8547f79c1d5
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefsigner-test-testactivationneedsthesignerspasskey
+    to: TEST-core-fief-signer
+    created_at: 2026-12-25T10:25:32.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c18a5669092
+  - type: covered_by
+    from: SYM-rights-internal-modelrouter-switch-feature-built
+    to: TEST-models-unbuilt-feature
+    created_at: 2026-12-25T15:37:57.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-791d6fa5221b
+  - type: implements
+    from: SYM-rights-internal-modelrouter-switch-feature-built
+    to: REQ-models-unbuilt-feature-off
+    created_at: 2026-12-25T15:37:57.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-912fe624c2d9
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvalsigner-test-testtakingbackagainstaheldrequest
+    to: TEST-identity-approval-signer
+    created_at: 2026-12-26T01:19:10.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-880fa68735b3
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testabigplanasksforalleachtime
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:19:06.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0a954cf0945

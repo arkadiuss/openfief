@@ -21,16 +21,19 @@ type BudgetLedger struct {
 	store   Store
 	sources Sources
 	money   Money
-	outbox  fiefsapp.Outbox
+	// requests are what waits for the owner, which ends with what it is about.
+	requests Requests
+	outbox   fiefsapp.Outbox
 	// runs are the kills this process is at work on.
 	runs killRuns
 }
 
 // New returns the use cases over the two stores, which must join one
 // transaction and tell the time, with intents checked against sources, what a
-// fief is worth told by money and the events put in outbox.
-func New(f Fiefs, store Store, sources Sources, money Money, outbox fiefsapp.Outbox) *BudgetLedger {
-	return &BudgetLedger{fiefs: f, store: store, sources: sources, money: money, outbox: outbox}
+// fief is worth told by money, what waits for the owner ended by requests and the
+// events put in outbox.
+func New(f Fiefs, store Store, sources Sources, money Money, requests Requests, outbox fiefsapp.Outbox) *BudgetLedger {
+	return &BudgetLedger{fiefs: f, store: store, sources: sources, money: money, requests: requests, outbox: outbox}
 }
 
 // now returns the database's time, the one every replica shares: a rate limit
@@ -67,6 +70,9 @@ type step struct {
 	swept  []execution.IntentID
 	// voiding is why it voided the fief's approval, if it did.
 	voiding fiefs.Voiding
+	// why is the cause of what became of the intents it moved, where their state doesn't say
+	// it.
+	why string
 	// note is an event of the order it changed besides those of the states, if
 	// any, and unmoved says that no state changed.
 	note    string
@@ -84,6 +90,12 @@ type step struct {
 	// whose rows didn't let it.
 	sweeps     bool
 	unreleased []execution.IntentID
+	// placed are intents that wait on, and that no approval is asked for any more: the owner
+	// places their orders by hand now.
+	placed []execution.IntentID
+	// taking is the intent whose approval is being taken, if any. What becomes of its request
+	// is the approvals' part, also when a rule denies the order and releases the intent.
+	taking execution.IntentID
 	// same says it changed nothing, so nothing is stored or published.
 	same bool
 }
@@ -274,7 +286,9 @@ func (p *Placed) with(order *execution.Order) Placed {
 	return out
 }
 
-// commit stores the step and its events.
+// commit stores the step and its events, and ends the requests of the orders that wait for
+// no approval any more, last, since their locks come after the fief's. So none of them takes
+// up room among those the owner is asked, and none releases an intent the owner has placed.
 func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error {
 	at, err := l.now(ctx)
 	if err != nil {
@@ -293,7 +307,24 @@ func (l *BudgetLedger) commit(ctx context.Context, s *step, out *Outcome) error 
 			out.Released = append(out.Released, p.Intent.ID)
 		}
 	}
-	return l.publish(ctx, s.events(at))
+	if err := l.publish(ctx, s.events(at)); err != nil {
+		return err
+	}
+	return l.endOrderRequests(ctx, s, out.Released)
+}
+
+// endOrderRequests ends the requests to approve an order of the intents released by s, and
+// of those the owner places by hand now.
+func (l *BudgetLedger) endOrderRequests(ctx context.Context, s *step, released []execution.IntentID) error {
+	ids := slices.Concat(released, s.placed)
+	ids = slices.DeleteFunc(ids, func(id execution.IntentID) bool { return id == s.taking })
+	if len(ids) == 0 {
+		return nil
+	}
+	if err := l.requests.VoidOrders(ctx, ids); err != nil {
+		return fmt.Errorf("ending the requests to approve an order: %w", err)
+	}
+	return nil
 }
 
 // publish puts events in the outbox.
@@ -309,7 +340,7 @@ func (l *BudgetLedger) publish(ctx context.Context, events []fiefsapp.Event) err
 func (s *step) events(at time.Time) []fiefsapp.Event {
 	var out []fiefsapp.Event
 	add := func(e fiefsapp.Event) {
-		e.Fief, e.At, e.Thesis, e.ThesisVersion = s.next.ID, at, s.was.Thesis, s.was.ThesisVersion.Number
+		e.Fief, e.At, e.Thesis = s.next.ID, at, s.was.Thesis
 		out = append(out, e)
 	}
 	var fill fiefs.FillID
@@ -329,7 +360,7 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 		}
 	}
 	for _, b := range s.next.Breaches[len(s.was.Fief.Breaches):] {
-		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: fill})
+		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: b.Fill})
 	}
 	told := s.told()
 	for i := range told {
@@ -375,7 +406,7 @@ func (s *step) changes(p *Placed) []fiefsapp.Event {
 	}
 	if !s.unmoved {
 		e := p.event(s.approval)
-		e.Session, e.By = s.session, s.by
+		e.Session, e.By, e.Cause = s.session, s.by, s.why
 		if s.judged {
 			judged(&e, &p.Intent.RoutingDecision)
 		}

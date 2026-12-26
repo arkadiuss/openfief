@@ -209,6 +209,7 @@ func TestRESTUnauthenticated(t *testing.T) {
 		{"other scheme", "Basic " + goodToken, "Bearer", http.StatusUnauthorized},
 		{"empty bearer", "Bearer    ", "Bearer", http.StatusUnauthorized},
 		{"unknown token", "Bearer synthetic-other-token", `Bearer error="invalid_token"`, http.StatusUnauthorized},
+		{"view plugin's token before its grants are checked", "Bearer " + earlyToken, "", http.StatusServiceUnavailable},
 		{"token that cannot be checked", "Bearer " + brokenToken, "", http.StatusInternalServerError},
 		{"scheme in any case", "bearer " + goodToken, "", http.StatusOK},
 	}

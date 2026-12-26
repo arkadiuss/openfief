@@ -1532,6 +1532,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b4f48a2fc0a
+  - type: covered_by
+    from: SYM-m1-execution-app-settling-budgetledger-settleatbooked
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:44:18.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ed063e5a1a6
+  - type: implements
+    from: SYM-m1-execution-app-settling-budgetledger-settleatbooked
+    to: REQ-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T13:44:18.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d447bf0dbea
+  - type: specified_by
+    from: REQ-views-mcp-says-rights-unknown
+    to: SCEN-views-mcp-rights-unknown
+    created_at: 2026-12-25T14:44:55.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20e8dbd32047
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-booked
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:01:41.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27471b17e7af
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-booked
+    to: REQ-execution-hand-once
+    created_at: 2026-12-25T16:01:41.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31da453d3c70
+  - type: covered_by
+    from: SYM-gateway-kernel-minorunit-money-minorup
+    to: TEST-kernel-minor-unit
+    created_at: 2026-12-25T21:28:16.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72e4ee258603
+  - type: covered_by
+    from: SYM-gateway-kernel-minorunit-money-minorup
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:28:16.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d07017e115b4
+  - type: implements
+    from: SYM-gateway-kernel-minorunit-money-minorup
+    to: REQ-execution-hand-rounding
+    created_at: 2026-12-25T21:28:16.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4f812383380
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-booked
+    to: REQ-execution-hand-stored
+    created_at: 2026-12-25T21:28:33.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b57aab0347a
   - type: executable_for
     from: SYM-m1-execution-app-fiefrules-test-market-turnover
     to: TEST-execution-market-data
@@ -1595,20 +1658,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bfdd1e563e77
-  - type: covered_by
-    from: SYM-m1-execution-app-settling-budgetledger-settleatbooked
-    to: TEST-core-gateway-settling
-    created_at: 2026-12-24T13:44:18.699Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0ed063e5a1a6
-  - type: implements
-    from: SYM-m1-execution-app-settling-budgetledger-settleatbooked
-    to: REQ-execution-settled-by-hand-is-named
-    created_at: 2026-12-24T13:44:18.738Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4d447bf0dbea
   - type: executable_for
     from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-forgetbooks
     to: TEST-core-fief-value
@@ -1623,6 +1672,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7811300479ac
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidorders
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:16:36.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-422cd82bc6c9
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-voidorders
+    to: REQ-execution-order-request-ends
+    created_at: 2026-12-25T17:16:36.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e108eca6551
   - type: implements
     from: SYM-m1-execution-app-simbroker-broker-newplayed
     to: REQ-execution-simulated-broker-days
@@ -1644,3 +1707,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ae0af45b8851
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-endby
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:51:58.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6c7659f9435
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-endby
+    to: REQ-identity-grants-end-with-install
+    created_at: 2026-12-25T21:51:58.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acb5973bb771
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-booked
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:49:32.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1d9d257157a
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-booked
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:49:32.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24a97c4f9d38

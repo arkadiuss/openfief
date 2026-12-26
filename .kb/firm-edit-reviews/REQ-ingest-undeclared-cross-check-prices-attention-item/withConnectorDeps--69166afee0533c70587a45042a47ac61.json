@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-undeclared-cross-check-prices-attention-item",
+  "sourceFile": "cmd/core/connectors.go",
+  "symbol": "withConnectorDeps",
+  "verdict": "keeps",
+  "note": "Keeps: only where the fiefs' instruments come from changed, now with those of open requests; the attention items are raised as before. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:bc99dc8034562dc83a09491f8fa7c9f0f4697e518a08924bc517311cc452ceeb",
+  "codeHash": "sha256:c720d5885032ca334d9887b07cc9dd34da336a191b2826afdb3390c7753020f5",
+  "startLine": 152,
+  "endLine": 188,
+  "recordedAt": "2026-12-26T06:34:20.937Z"
+}

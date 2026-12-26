@@ -1602,3 +1602,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-362a36854ebf
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-lines-value
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:25:19.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1216a26b1db
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-lines-value
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:25:19.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0528f5f1a569
+  - type: covered_by
+    from: SYM-approval-fiefs-app-lapsing-fiefs-expirelapsed
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:32:29.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b757484a0a0a
+  - type: implements
+    from: SYM-approval-fiefs-app-lapsing-fiefs-expirelapsed
+    to: REQ-fiefs-approval-lapses
+    created_at: 2026-12-25T16:32:29.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-427bd1c15142
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-thesesfixture
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:41:55.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11673c7ca665
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testroomin
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:19:51.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76c8ead1196b

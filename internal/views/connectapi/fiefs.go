@@ -224,6 +224,9 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 			Instrument: pbTraded(h.Instrument), Quantity: h.Quantity.String(), Cost: pbMoney(h.Cost), ExitReserve: pbMoney(h.ExitReserve),
 		})
 	}
+	for _, t := range f.Tradable {
+		out.Tradable = append(out.Tradable, &viewsv1.FiefTradable{Instrument: pbTraded(t.Instrument), Priced: t.Priced})
+	}
 	for i := range f.Reservations {
 		r := &f.Reservations[i]
 		out.Reservations = append(out.Reservations, &viewsv1.FiefReservation{

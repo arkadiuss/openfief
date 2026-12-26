@@ -6635,8 +6635,15 @@ type Plugin struct {
 	IndexReadings bool `protobuf:"varint,20,opt,name=index_readings,json=indexReadings,proto3" json:"index_readings,omitempty"`
 	// Whether its signed manifest declares index readings, approved or not.
 	RequestedIndexReadings bool `protobuf:"varint,21,opt,name=requested_index_readings,json=requestedIndexReadings,proto3" json:"requested_index_readings,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// Whether each sync also tells it the instruments fiefs may trade: it is a
+	// market-data connector, its signed manifest asks for them and its
+	// PluginGrant approves that (D-93, D-123).
+	FiefInstruments bool `protobuf:"varint,22,opt,name=fief_instruments,json=fiefInstruments,proto3" json:"fief_instruments,omitempty"`
+	// Whether its signed manifest asks for the instruments fiefs may trade,
+	// approved or not.
+	RequestedFiefInstruments bool `protobuf:"varint,23,opt,name=requested_fief_instruments,json=requestedFiefInstruments,proto3" json:"requested_fief_instruments,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *Plugin) Reset() {
@@ -6812,6 +6819,20 @@ func (x *Plugin) GetIndexReadings() bool {
 func (x *Plugin) GetRequestedIndexReadings() bool {
 	if x != nil {
 		return x.RequestedIndexReadings
+	}
+	return false
+}
+
+func (x *Plugin) GetFiefInstruments() bool {
+	if x != nil {
+		return x.FiefInstruments
+	}
+	return false
+}
+
+func (x *Plugin) GetRequestedFiefInstruments() bool {
+	if x != nil {
+		return x.RequestedFiefInstruments
 	}
 	return false
 }
@@ -8027,7 +8048,11 @@ type MissingPrices struct {
 	Kind  MissingPricesKind      `protobuf:"varint,1,opt,name=kind,proto3,enum=openfief.views.v1.MissingPricesKind" json:"kind,omitempty"`
 	Count int32                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
 	// When the latest sync that missed any for this reason ended.
-	LastAt        string `protobuf:"bytes,3,opt,name=last_at,json=lastAt,proto3" json:"last_at,omitempty"`
+	LastAt string `protobuf:"bytes,3,opt,name=last_at,json=lastAt,proto3" json:"last_at,omitempty"`
+	// None of the 24 hours' syncs missed one the owner holds or targets in
+	// the model portfolio for this reason: only ones that a fief may trade or
+	// that the connector's configuration alone lists.
+	SecondaryOnly bool `protobuf:"varint,4,opt,name=secondary_only,json=secondaryOnly,proto3" json:"secondary_only,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8081,6 +8106,13 @@ func (x *MissingPrices) GetLastAt() string {
 		return x.LastAt
 	}
 	return ""
+}
+
+func (x *MissingPrices) GetSecondaryOnly() bool {
+	if x != nil {
+		return x.SecondaryOnly
+	}
+	return false
 }
 
 type ListSyncStatusesRequest struct {
@@ -8301,7 +8333,10 @@ type InstrumentPrice struct {
 	Source string `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
 	// True when its source is the one the listing is valued at; another
 	// source's price only cross-checks it (D-22, D-94).
-	Primary       bool `protobuf:"varint,5,opt,name=primary,proto3" json:"primary,omitempty"`
+	Primary bool `protobuf:"varint,5,opt,name=primary,proto3" json:"primary,omitempty"`
+	// How many units were traded that day, a decimal string (D-273); empty when
+	// the source gave no volume, which isn't zero.
+	Volume        string `protobuf:"bytes,6,opt,name=volume,proto3" json:"volume,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8369,6 +8404,13 @@ func (x *InstrumentPrice) GetPrimary() bool {
 		return x.Primary
 	}
 	return false
+}
+
+func (x *InstrumentPrice) GetVolume() string {
+	if x != nil {
+		return x.Volume
+	}
+	return ""
 }
 
 // InstrumentListing is one listing an instrument is held or traded under.
@@ -10087,7 +10129,7 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x12reporting_currency\x18\t \x01(\tR\x11reportingCurrency\"\x14\n" +
 	"\x12ListPluginsRequest\"J\n" +
 	"\x13ListPluginsResponse\x123\n" +
-	"\aplugins\x18\x01 \x03(\v2\x19.openfief.views.v1.PluginR\aplugins\"\xbe\x06\n" +
+	"\aplugins\x18\x01 \x03(\v2\x19.openfief.views.v1.PluginR\aplugins\"\xa7\a\n" +
 	"\x06Plugin\x12\x1a\n" +
 	"\binstance\x18\x01 \x01(\tR\binstance\x12\x14\n" +
 	"\x05image\x18\x02 \x01(\tR\x05image\x12!\n" +
@@ -10112,7 +10154,9 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x16requested_index_levels\x18\x12 \x01(\bR\x14requestedIndexLevels\x123\n" +
 	"\x15approved_institutions\x18\x13 \x03(\tR\x14approvedInstitutions\x12%\n" +
 	"\x0eindex_readings\x18\x14 \x01(\bR\rindexReadings\x128\n" +
-	"\x18requested_index_readings\x18\x15 \x01(\bR\x16requestedIndexReadings\"\xcc\x01\n" +
+	"\x18requested_index_readings\x18\x15 \x01(\bR\x16requestedIndexReadings\x12)\n" +
+	"\x10fief_instruments\x18\x16 \x01(\bR\x0ffiefInstruments\x12<\n" +
+	"\x1arequested_fief_instruments\x18\x17 \x01(\bR\x18requestedFiefInstruments\"\xcc\x01\n" +
 	"\x13AttentionItemChange\x12\x10\n" +
 	"\x03seq\x18\x01 \x01(\x05R\x03seq\x12;\n" +
 	"\x05state\x18\x02 \x01(\x0e2%.openfief.views.v1.AttentionItemStateR\x05state\x12>\n" +
@@ -10227,11 +10271,12 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x0elast_prices_at\x18\t \x01(\tR\flastPricesAt\x12*\n" +
 	"\x11brought_no_prices\x18\n" +
 	" \x01(\bR\x0fbroughtNoPrices\x12G\n" +
-	"\x0emissing_prices\x18\v \x03(\v2 .openfief.views.v1.MissingPricesR\rmissingPrices\"x\n" +
+	"\x0emissing_prices\x18\v \x03(\v2 .openfief.views.v1.MissingPricesR\rmissingPrices\"\x9f\x01\n" +
 	"\rMissingPrices\x128\n" +
 	"\x04kind\x18\x01 \x01(\x0e2$.openfief.views.v1.MissingPricesKindR\x04kind\x12\x14\n" +
 	"\x05count\x18\x02 \x01(\x05R\x05count\x12\x17\n" +
-	"\alast_at\x18\x03 \x01(\tR\x06lastAt\"\x19\n" +
+	"\alast_at\x18\x03 \x01(\tR\x06lastAt\x12%\n" +
+	"\x0esecondary_only\x18\x04 \x01(\bR\rsecondaryOnly\"\x19\n" +
 	"\x17ListSyncStatusesRequest\"U\n" +
 	"\x18ListSyncStatusesResponse\x129\n" +
 	"\bstatuses\x18\x01 \x03(\v2\x1d.openfief.views.v1.SyncStatusR\bstatuses\"\x84\x01\n" +
@@ -10243,7 +10288,7 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x18ListSyncAttemptsResponse\x125\n" +
 	"\x06status\x18\x01 \x01(\v2\x1d.openfief.views.v1.SyncStatusR\x06status\x12:\n" +
 	"\battempts\x18\x02 \x03(\v2\x1e.openfief.views.v1.SyncAttemptR\battempts\x12&\n" +
-	"\x0fnext_page_token\x18\x03 \x01(\tR\rnextPageToken\"\xc6\x01\n" +
+	"\x0fnext_page_token\x18\x03 \x01(\tR\rnextPageToken\"\xde\x01\n" +
 	"\x0fInstrumentPrice\x12=\n" +
 	"\n" +
 	"instrument\x18\x01 \x01(\v2\x1d.openfief.views.v1.InstrumentR\n" +
@@ -10251,7 +10296,8 @@ const file_openfief_views_v1_read_service_proto_rawDesc = "" +
 	"\x04date\x18\x02 \x01(\tR\x04date\x12.\n" +
 	"\x05close\x18\x03 \x01(\v2\x18.openfief.views.v1.MoneyR\x05close\x12\x16\n" +
 	"\x06source\x18\x04 \x01(\tR\x06source\x12\x18\n" +
-	"\aprimary\x18\x05 \x01(\bR\aprimary\"\xbc\x01\n" +
+	"\aprimary\x18\x05 \x01(\bR\aprimary\x12\x16\n" +
+	"\x06volume\x18\x06 \x01(\tR\x06volume\"\xbc\x01\n" +
 	"\x11InstrumentListing\x12=\n" +
 	"\n" +
 	"instrument\x18\x01 \x01(\v2\x1d.openfief.views.v1.InstrumentR\n" +

@@ -24,6 +24,9 @@ var (
 	// ErrInvalidInput reports a feature, role, tier or reference the
 	// settings do not accept.
 	ErrInvalidInput = errors.New("invalid input")
+	// ErrFeatureNotBuilt reports an attempt to turn on a feature the core has no
+	// code to run yet.
+	ErrFeatureNotBuilt = errors.New("nothing runs this feature yet, so it can't be turned on")
 	// ErrOpinionsOnDemo reports an attempt to turn opinions on in a public
 	// demo, which never gives one (D-225, R-7).
 	ErrOpinionsOnDemo = errors.New("a public demo never gives opinions")

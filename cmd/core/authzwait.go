@@ -152,8 +152,10 @@ func spicedbDiagnosis(q rowQuerier, endpoint string) func(context.Context, error
 //
 // run repairs what was marked before it; due, or whoever reads the marks, says that.
 type repair struct {
-	start            *startState
-	sweep, reconcile func(context.Context) error
+	start *startState
+	sweep func(context.Context) error
+	// reconcile is nil with the policy, which reads the tables themselves.
+	reconcile func(context.Context) error
 	// marked is set from a mark until a sweep succeeded.
 	marked bool
 }
@@ -179,6 +181,9 @@ func (r *repair) run(ctx context.Context) error {
 			return err
 		}
 		r.marked = false
+	}
+	if r.reconcile == nil {
+		return nil
 	}
 	return r.reconcile(ctx)
 }
@@ -234,7 +239,7 @@ func (az authorization) followDemo(ctx context.Context, load func(context.Contex
 func (az authorization) followTables(ctx context.Context, r repair, every, after time.Duration, log *slog.Logger) {
 	t := time.NewTicker(every)
 	defer t.Stop()
-	logged := repeated{log: log, every: every}
+	logged := reporting(&r, every, log)
 	next := repairTimer{after: after}
 	for {
 		select {
@@ -301,9 +306,23 @@ func (t *repairTimer) restart(due bool) {
 type repeated struct {
 	log   *slog.Logger
 	every time.Duration // at most how often failures in a row are logged
+	// failed and again say that one failed and that one succeeded after it.
+	failed, again string
 
 	failures int
 	warned   time.Time
+}
+
+// reporting returns what logs how the repairs of r end: with the policy they only end the
+// grants of what is gone.
+func reporting(r *repair, every time.Duration, log *slog.Logger) repeated {
+	if r.reconcile == nil {
+		return repeated{log: log, every: every, failed: "the grants of what is gone could not be ended; retrying", again: "the grants of what is gone are ended"}
+	}
+	return repeated{
+		log: log, every: every,
+		failed: "SpiceDB could not be reconciled with the core's tables; retrying", again: "SpiceDB is reconciled with the core's tables again",
+	}
 }
 
 // report logs err, how a reconcile failed: the first in a row, and then one each r.every,
@@ -315,7 +334,7 @@ func (r *repeated) report(ctx context.Context, err error) {
 	}
 	if err == nil {
 		if r.failures > 0 {
-			r.log.Info("SpiceDB is reconciled with the core's tables again", "failures", r.failures)
+			r.log.Info(r.again, "failures", r.failures)
 		}
 		r.failures = 0
 		return
@@ -325,7 +344,7 @@ func (r *repeated) report(ctx context.Context, err error) {
 		return
 	}
 	r.warned = time.Now()
-	r.log.Warn("SpiceDB could not be reconciled with the core's tables; retrying", "failures", r.failures,
+	r.log.Warn(r.failed, "failures", r.failures,
 		"error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, spicedb.ErrInvalidID, spicedb.ErrUnsettled))
 }
 
@@ -359,7 +378,7 @@ func (f *demoFollower) step(ctx context.Context) {
 		return
 	}
 	if err := f.run(ctx); err != nil {
-		f.log.Warn("SpiceDB's reconcile of the demo's accounts failed; retrying at the next poll",
+		f.log.Warn("the reconcile of the demo's accounts failed; retrying at the next poll",
 			"error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, spicedb.ErrInvalidID, spicedb.ErrUnsettled))
 		// What is due stays so, also when the sweep before the reconcile did succeed.
 		f.force = f.force || due

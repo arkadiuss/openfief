@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-verified-status",
+  "sourceFile": "internal/views/kube/plugins.go",
+  "symbol": "RecordOf",
+  "verdict": "keeps",
+  "note": "Keeps: the signature and its condition are read from the status as before; the record only also has the UID, the installation time and what is asked and approved about fiefs. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
+  "codeHash": "sha256:a4829ec6925a594ea2da6cd607778fbfb8d816c5d8cc536a154a30355b13e1dd",
+  "startLine": 147,
+  "endLine": 201,
+  "recordedAt": "2026-12-26T01:51:17.271Z"
+}

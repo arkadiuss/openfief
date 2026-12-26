@@ -88,6 +88,8 @@ type fakeAuth struct {
 	checks []string
 	// everywhere are the sessions that signed out everywhere.
 	everywhere []string
+	// tookBack says for each of them whether it took the approvals back.
+	tookBack []string
 	// ownPasskey makes RemovePasskey say the caller's own session was
 	// signed out with it.
 	ownPasskey bool
@@ -555,6 +557,11 @@ type fakeRead struct {
 	// pluginsUnavailable makes ListPlugins answer UNAVAILABLE, as a core
 	// that can't read its cluster does.
 	pluginsUnavailable bool
+	// pricesOf answers ListInstrumentPrices for an ISIN; nil answers with the synthetic
+	// instrument's.
+	pricesOf func(isin string) ([]*viewsv1.InstrumentPrice, error)
+	// noMarketData leaves the market-data connectors out of ListPlugins.
+	noMarketData bool
 	// noAccounts makes ListAccounts list none, as on a fresh install.
 	noAccounts bool
 	// syncs are statuses ListSyncStatuses lists besides its own.
@@ -880,12 +887,12 @@ func (f *fakeRead) ListPlugins(_ context.Context, r *connect.Request[viewsv1.Lis
 		return nil, err
 	}
 	f.mu.Lock()
-	unavailable := f.pluginsUnavailable
+	unavailable, noMarketData := f.pluginsUnavailable, f.noMarketData
 	f.mu.Unlock()
 	if unavailable {
 		return nil, codeErr(connect.CodeUnavailable, errPluginsUnavailable)
 	}
-	return connect.NewResponse(&viewsv1.ListPluginsResponse{Plugins: []*viewsv1.Plugin{
+	plugins := []*viewsv1.Plugin{
 		{
 			Instance: "ibkr-main", Image: "registry.example.com/openfief/ibkr-flex@sha256:a1a1", ImageDigest: "sha256:a1a1",
 			Capabilities: []string{"connector"}, RequestedCapabilities: []string{"connector"},
@@ -906,7 +913,11 @@ func (f *fakeRead) ListPlugins(_ context.Context, r *connect.Request[viewsv1.Lis
 			Phase: "Running", Ready: true, MarketData: true, RequestedMarketData: true, Institutions: []string{"eodhd", "eodhd-eu"}, ApprovedInstitutions: []string{"eodhd"},
 			IndexLevels: true, RequestedIndexLevels: true, RequestedBondTerms: true, RequestedIndexReadings: true,
 		},
-	}}), nil
+	}
+	if noMarketData {
+		plugins = slices.DeleteFunc(plugins, (*viewsv1.Plugin).GetMarketData)
+	}
+	return connect.NewResponse(&viewsv1.ListPluginsResponse{Plugins: plugins}), nil
 }
 
 // locked runs fn with the fake's lock held, for reading what it recorded.

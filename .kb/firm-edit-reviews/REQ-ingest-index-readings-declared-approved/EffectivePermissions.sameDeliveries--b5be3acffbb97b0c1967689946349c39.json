@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-index-readings-declared-approved",
+  "sourceFile": "internal/plugins/effective.go",
+  "symbol": "EffectivePermissions.sameDeliveries",
+  "verdict": "keeps",
+  "note": "Keeps: it only gains the flag for fiefs' instruments beside the others, whose reading is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:ff4a9bfe51a130930bc94179e2db9888dcbefe92811d9319045c91285ec18904",
+  "codeHash": "sha256:b198d7ebc580294582d72213e9f08ad87f0fea49061f100eeffc0f962a8390b8",
+  "startLine": 185,
+  "endLine": 188,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

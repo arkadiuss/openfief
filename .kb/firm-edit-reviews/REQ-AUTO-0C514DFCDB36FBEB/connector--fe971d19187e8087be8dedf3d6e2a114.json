@@ -4,10 +4,10 @@
   "sourceFile": "plugins/eodhd/connector.go",
   "symbol": "connector",
   "verdict": "keeps",
-  "note": "Only the log field's comment changed; prices still come from this market-data connector with the owner's own API key from its Secret. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: prices still come from EODHD alone, with the owner's key from the instance's Secret; the same client now also reads how much of that key's day is used, follows no redirect and keeps only the day and two numbers. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:661599e32bd14e294951c72ed7258dc3b915134936b7acf840918e3e53797914",
-  "codeHash": "sha256:dafaf086e027e612076f4fe82955c0468bd1b9cc22bdbb0058ce772704355114",
-  "startLine": 54,
-  "endLine": 63,
-  "recordedAt": "2026-12-25T12:31:46.582Z"
+  "codeHash": "sha256:3b67a2a6ded050548213f26d12c04d55bbd86ca8b572aeddd46e2e43e0a10c7a",
+  "startLine": 76,
+  "endLine": 86,
+  "recordedAt": "2026-12-25T21:54:49.442Z"
 }

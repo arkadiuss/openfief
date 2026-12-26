@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/ui/auth.go",
   "symbol": "server.signOutEverywhere",
   "verdict": "keeps",
-  "note": "It still signs out every session, drops the cookie and shows a failure. When viewers' invitations are left, it answers with the login page that lists them. Agent's review, not shown to the author.",
+  "note": "Keeps: the handler still signs every session out; it only also passes on whether the owner chose to take the approvals back, which is off unless they do. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:d59498317ba4ff0303794934cd9ea4f3bfd5ef84c475c4060e5ebd1ed57f92da",
-  "codeHash": "sha256:33589150ba098a9b8ca52ba9a0dcc2ff274190e0c8b57c8388b136fa595ea91b",
-  "startLine": 289,
-  "endLine": 303,
-  "recordedAt": "2026-12-24T08:30:52.359Z"
+  "codeHash": "sha256:85e8954829ffb812ae8ed776b260885aeb40138176b70066da20520a81d6a507",
+  "startLine": 293,
+  "endLine": 307,
+  "recordedAt": "2026-12-26T05:53:48.965Z"
 }

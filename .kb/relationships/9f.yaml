@@ -1084,20 +1084,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fc91630fe89
-  - type: implements
-    from: SYM-orch-internal-orchestration-app-ports-wakestore
-    to: REQ-orchestration-one-wake
-    created_at: 2026-12-24T15:52:30.961Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ed67b1a7c512
-  - type: covered_by
-    from: SYM-orch-internal-orchestration-app-ports-wakestore
-    to: TEST-core-wakes
-    created_at: 2026-12-24T15:52:30.989Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-974d60959897
   - type: covered_by
     from: SYM-gateway-execution-app-settlingorder-settling
     to: TEST-core-gateway-settling
@@ -1140,6 +1126,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-521c01604bae
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-settling-test-testsettlingsuspendsafiefthatisstillactive
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T17:08:53.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7001309a9d0b
+  - type: specified_by
+    from: REQ-fiefs-held-is-busy
+    to: SCEN-fiefs-held-is-busy
+    created_at: 2026-12-24T17:03:34.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5aa05980139c
+  - type: specified_by
+    from: REQ-views-price-volume
+    to: SCEN-views-price-volume
+    created_at: 2026-12-25T07:46:18.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eae791b14380
+  - type: executable_for
+    from: SYM-approval-views-ui-orderapproval-test-ordersaid
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T14:11:35.831Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66696a992b67
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-testonetransactionfillsoneorder
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:56:21.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66098bac076c
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-wakestore
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:52:30.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed67b1a7c512
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-wakestore
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:52:30.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-974d60959897
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieforderstatus-string
     to: REQ-views-fief-page-whole-budget
@@ -1189,13 +1224,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4993fa67da8d
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-settling-test-testsettlingsuspendsafiefthatisstillactive
-    to: TEST-core-gateway-settling
-    created_at: 2026-12-24T17:08:53.760Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7001309a9d0b
   - type: implements
     from: SYM-tradeatt-internal-attention-trading-tradingevent
     to: REQ-attention-agent-trading
@@ -1217,13 +1245,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fae3e1314362
-  - type: specified_by
-    from: REQ-fiefs-held-is-busy
-    to: SCEN-fiefs-held-is-busy
-    created_at: 2026-12-24T17:03:34.047Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5aa05980139c
   - type: verified_by
     from: SCEN-identity-placements-at-once
     to: TEST-identity-reconcile-at-once
@@ -1231,3 +1252,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edc2a608edac
+  - type: specified_by
+    from: REQ-execution-hand-parts
+    to: SCEN-execution-hand-parts
+    created_at: 2026-12-26T01:43:45.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9e096bb7d84
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handparts-test-pair
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:45:35.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cefc4054a50d

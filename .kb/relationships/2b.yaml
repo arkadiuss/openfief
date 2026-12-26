@@ -1420,6 +1420,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-26b9cec74c04
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-nottakenwords
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T19:21:39.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f35f5e7c5b1
+  - type: implements
+    from: SYM-approval-views-ui-approvals-nottakenwords
+    to: REQ-fiefs-asked-change-refused
+    created_at: 2026-12-24T19:21:39.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9ed6490e45e
   - type: executable_for
     from: SYM-gateway-cmd-core-auditupgrade-test-prechainlog-appendauditbatch
     to: TEST-core-audit-outbox
@@ -1518,6 +1532,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-02b1fddc542a
+  - type: covered_by
+    from: SYM-approval-fiefs-app-askingkills-asking-takekillclear
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:07:32.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b45ad065ff61
+  - type: implements
+    from: SYM-approval-fiefs-app-askingkills-asking-takekillclear
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:07:33.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdb85f68ce2d
+  - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderasking-waiting
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T13:59:46.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61e8aa4bc847
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderasking-waiting
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T13:59:46.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0e5eb3d18b9
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-testthesisgrantsarerepaired
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:41:19.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed6fbe7467bd
   - type: implements
     from: SYM-valuation-postgres-upsert-prices
     to: REQ-valuation-inputs-report-changes

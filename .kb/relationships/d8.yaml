@@ -1476,6 +1476,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a093a13923f
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-refusedas
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:02:28.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b642c32b2007
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-refusedas
+    to: REQ-fiefs-asked-change-refused
+    created_at: 2026-12-25T14:02:29.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07c93a44db59
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-orderfees
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T18:55:22.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7500de9cd022
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-orderfees
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-25T18:55:22.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c68c26a367c3
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-versionof
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-25T11:54:16.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9701d40ff095
   - type: implements
     from: SYM-mp-ingest-missingpriceskind-string
     to: REQ-ingest-missing-prices
@@ -1511,3 +1546,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e27f5da0b35
+  - type: covered_by
+    from: SYM-rights-internal-identity-grant-plugininstall
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:16.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5e1f3df2566
+  - type: implements
+    from: SYM-rights-internal-identity-grant-plugininstall
+    to: REQ-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:16.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fdbc220a6b8
+  - type: covered_by
+    from: SYM-rights-internal-identity-postgres-grants-store-revokereplaced
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:47.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-daeea3ccc744
+  - type: implements
+    from: SYM-rights-internal-identity-postgres-grants-store-revokereplaced
+    to: REQ-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:47.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3a1899d37a6
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-takenback
+    to: TEST-identity-approval-signer
+    created_at: 2026-12-26T01:17:55.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87a54decf350
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-takenback
+    to: TEST-core-approvals-taken-back
+    created_at: 2026-12-26T01:17:55.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4397351b2bff
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-takenback
+    to: REQ-identity-approvals-taken-back
+    created_at: 2026-12-26T01:17:55.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbc24228fe19
+  - type: implements
+    from: SYM-fp-connectorv1-missingprices-getsecondary
+    to: REQ-ingest-secondary-missing-prices
+    created_at: 2026-12-25T18:18:22.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-659a3043a655
+  - type: covered_by
+    from: SYM-fp-connectorv1-missingprices-getsecondary
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T18:18:22.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1e517c34f7e

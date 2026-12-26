@@ -1532,6 +1532,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dfb16255cf5a
+  - type: covered_by
+    from: SYM-gateway-execution-account-numbers-known
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:58:36.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be398d0b1ca9
+  - type: implements
+    from: SYM-gateway-execution-account-numbers-known
+    to: REQ-execution-unimported-cash-suspends-none
+    created_at: 2026-12-24T17:58:37.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06d7751277df
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-leasechange
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:38:21.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43ebb62437e2
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-leasechange
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:38:21.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8157a5f9e99
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-leasechange
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:43:35.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41385e98e562
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-leasechange
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:43:35.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9c75392f262
+  - type: executable_for
+    from: SYM-approval-views-ui-killapproval-test-killwords
+    to: TEST-ui-kill-clear
+    created_at: 2026-12-25T12:15:09.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c44ee3e28d1
+  - type: verified_by
+    from: SCEN-identity-removal-owes-unacted
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:15:41.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84558ff8752c
+  - type: verified_by
+    from: SCEN-identity-removal-owes-unacted
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-25T17:15:41.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-529b9f706ac8
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-waitingjobs
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:33:57.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b607e63ccb6
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-changed
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:00:59.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2192d2e55a62
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-changed
+    to: REQ-execution-hand-import-changed
+    created_at: 2026-12-25T16:00:59.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de7380fe982d
   - type: implements
     from: SYM-m1-views-fief-fiefshares
     to: REQ-views-fief-page-whole-budget
@@ -1602,20 +1686,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80ba6ec092b6
-  - type: covered_by
-    from: SYM-gateway-execution-account-numbers-known
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:58:36.992Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-be398d0b1ca9
-  - type: implements
-    from: SYM-gateway-execution-account-numbers-known
-    to: REQ-execution-unimported-cash-suspends-none
-    created_at: 2026-12-24T17:58:37.203Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-06d7751277df
   - type: implements
     from: SYM-tradeatt-internal-attention-app-trading-sayreport
     to: REQ-attention-agent-trading
@@ -1658,41 +1728,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-468b95ea7ada
-  - type: covered_by
-    from: SYM-approval-fiefs-app-asked-leasechange
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:38:21.271Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-43ebb62437e2
-  - type: implements
-    from: SYM-approval-fiefs-app-asked-leasechange
-    to: REQ-fiefs-asked-change-exact
-    created_at: 2026-12-24T14:38:21.463Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b8157a5f9e99
-  - type: covered_by
-    from: SYM-approval-views-app-answer-approvals-content-leasechange
-    to: TEST-approval-formats
-    created_at: 2026-12-24T14:43:35.623Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-41385e98e562
-  - type: implements
-    from: SYM-approval-views-app-answer-approvals-content-leasechange
-    to: REQ-approval-formats-one-text
-    created_at: 2026-12-24T14:43:35.666Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b9c75392f262
-  - type: executable_for
-    from: SYM-gateway-cmd-core-auditwriter-test-waitingjobs
-    to: TEST-core-audit-writer
-    created_at: 2026-12-25T14:33:57.184Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1b607e63ccb6
   - type: verified_by
     from: SCEN-identity-model-write-wait
     to: TEST-identity-model-write-wait
@@ -1707,6 +1742,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0b22764e7225
+  - type: specified_by
+    from: REQ-identity-fief-projection
+    to: SCEN-identity-fief-projection-repaired
+    created_at: 2026-12-25T15:29:48.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f171e66dc76
+  - type: depends_on
+    from: REQ-identity-fief-projection
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-25T15:29:49.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5638ed9d5cc5
   - type: implements
     from: SYM-m1-execution-simbroker-postgres-store-store-now
     to: REQ-execution-simulated-broker-days
@@ -1721,3 +1770,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-998688c85d3f
+  - type: covered_by
+    from: SYM-approval-cmd-core-tradingaudit-tradingaudit-followed
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T03:12:48.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8568a2ecc6d4
+  - type: implements
+    from: SYM-approval-cmd-core-tradingaudit-tradingaudit-followed
+    to: REQ-fiefs-event-names-thesis
+    created_at: 2026-12-26T03:12:48.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12739ace8ddb

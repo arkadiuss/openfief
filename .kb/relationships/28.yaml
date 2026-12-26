@@ -1588,20 +1588,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5247fd71fe7
-  - type: covered_by
-    from: SYM-m1-fiefs-app-rulesets-storedruleset
-    to: TEST-core-fief-rules
-    created_at: 2026-12-24T15:57:22.502Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6c98f85d81a9
-  - type: implements
-    from: SYM-m1-fiefs-app-rulesets-storedruleset
-    to: REQ-fiefs-rule-set-approved
-    created_at: 2026-12-24T15:57:22.647Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-04a46a418018
   - type: verified_by
     from: SCEN-ui-approval-only-what-it-reads
     to: TEST-ui-approvals
@@ -1616,6 +1602,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3cca16df651d
+  - type: executable_for
+    from: SYM-gateway-execution-account-test-testordervalue
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:10:38.687Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8f49dad7b0d
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-rulesetsaying
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:23:32.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-005342ab617a
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-rulesetsaying
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T06:23:32.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55e5a150281d
+  - type: implements
+    from: SYM-approval-cmd-core-fiefruleapproval-rulesetsaying
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:23:32.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ecfee68ce1b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-test-ledgersources-symbols
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T17:02:49.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09f1615dffc9
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handmatches
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:25:27.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb1092e87243
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handmatches
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:25:27.850Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a314e52522e
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handmatches
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:25:27.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-563a27a1b157
+  - type: implements
+    from: SYM-gateway-execution-handbook-handmatches
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:25:27.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ff1c0527db5
+  - type: covered_by
+    from: SYM-m1-fiefs-app-rulesets-storedruleset
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:57:22.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c98f85d81a9
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-storedruleset
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:57:22.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04a46a418018
   - type: implements
     from: SYM-m1-views-ui-fiefwords-orderword
     to: REQ-ui-fief-pages-read-only
@@ -1679,20 +1742,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d1054c402256
-  - type: executable_for
-    from: SYM-gateway-execution-account-test-testordervalue
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:10:38.687Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e8f49dad7b0d
-  - type: executable_for
-    from: SYM-gateway-cmd-core-budgetledger-test-ledgersources-symbols
-    to: TEST-core-agent-intent-text
-    created_at: 2026-12-25T17:02:49.284Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-09f1615dffc9
   - type: covered_by
     from: SYM-rights-cmd-core-authz-placementsync-sleeveof
     to: TEST-core-authz-sync
@@ -1707,6 +1756,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1dc1fcf43863
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-newplacedfixture
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:34:17.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5aa2ccb2cb7
   - type: implements
     from: SYM-mp-answer-missingpricestitle
     to: REQ-ui-missing-prices
@@ -1728,3 +1784,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-67cd47b7817f
+  - type: executable_for
+    from: SYM-fp-test-eodhd-syncclasses
+    to: TEST-plugins-eodhd-classes
+    created_at: 2026-12-25T17:14:52.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63776dbef4d1
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-submission
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:11:48.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84cc786aa37b
+  - type: implements
+    from: SYM-m1-execution-app-submit-submission
+    to: REQ-execution-intent-session-close
+    created_at: 2026-12-26T02:11:49.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f89badcc9270

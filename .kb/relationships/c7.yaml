@@ -1155,6 +1155,104 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a01ba8fb675c
   - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-outside
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:45:46.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d5fc58d32a9
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-signedmodechange
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:47:22.378Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-324a96922f2c
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-checkeverypartsaid
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:47:46.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8250d24c4eae
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-testthesisversionmigration
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:55:33.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4ec58e1bcff
+  - type: verified_by
+    from: SCEN-fiefs-reapproval-names-by-hand
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:07:50.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee6067c2aa5e
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-worthseen
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:13:22.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f4666112ef2
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-worthseen
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:13:22.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ffb7d096fec
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-worthseen
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:13:22.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c2eeacf0a05
+  - type: verified_by
+    from: SCEN-fiefs-reapproval-names-by-hand
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:50:11.274Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-638afaca4fa8
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-worthseen
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:35:09.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdba2b1fd34a
+  - type: specified_by
+    from: REQ-execution-hand-returned
+    to: SCEN-execution-hand-returned
+    created_at: 2026-12-25T21:12:20.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65bdc80bfa8a
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-names
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:17:57.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f103c267ef45
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-names
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:17:57.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccddd8a9f9d9
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-names
+    to: REQ-execution-hand-returned
+    created_at: 2026-12-25T21:17:57.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8ab43e039c3
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefrulesguards-test-testvoidedrulesetjudgesnothing
     to: TEST-core-fief-rules-guards
     created_at: 2026-12-24T19:51:01.478Z
@@ -1217,34 +1315,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2f2a95c0db0
-  - type: executable_for
-    from: SYM-gateway-cmd-core-budgetledger-answers-test-ledgerfixture-outside
-    to: TEST-core-kept-fill-answers
-    created_at: 2026-12-24T14:45:46.142Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0d5fc58d32a9
-  - type: executable_for
-    from: SYM-approval-views-ui-fiefapprovals-test-signedmodechange
-    to: TEST-ui-fief-approvals
-    created_at: 2026-12-24T14:47:22.378Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-324a96922f2c
-  - type: executable_for
-    from: SYM-approval-views-ui-fiefapprovals-test-checkeverypartsaid
-    to: TEST-ui-fief-approvals
-    created_at: 2026-12-24T14:47:46.244Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8250d24c4eae
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-test-testthesisversionmigration
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:55:33.471Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c4ec58e1bcff
   - type: covered_by
     from: SYM-fiefvalue-fiefs-postgres-worth-store-savedayvalues
     to: TEST-core-fief-value
@@ -1287,6 +1357,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb1a2b51a7f5
+  - type: specified_by
+    from: REQ-ui-approval-prices
+    to: SCEN-ui-approval-prices
+    created_at: 2026-12-25T07:46:09.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2c9f92d566f
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefsigner-test-fiefapprovalworld-wantactivated
+    to: TEST-core-fief-signer
+    created_at: 2026-12-25T10:24:54.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b73ae298f823
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-order-order-checkterms
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T17:41:20.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-073c6d0ab8ba
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-order-order-checkterms
+    to: REQ-execution-order-fee-signed
+    created_at: 2026-12-25T17:41:20.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0753787acc63
   - type: verified_by
     from: SCEN-core-spicedb-repaired
     to: TEST-core-follows-tables
@@ -1294,6 +1392,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d52d6e7db4a
+  - type: verified_by
+    from: SCEN-plugins-eodhd-holdings-first
+    to: TEST-plugins-eodhd-classes
+    created_at: 2026-12-25T17:14:02.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1a70c89eb53
   - type: covered_by
     from: SYM-gateway-cmd-core-unnamedintents-unnamedintents-submit
     to: TEST-core-agent-intent-text
@@ -1308,3 +1413,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a394e640c73
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-names
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:50:00.854Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52d0c861b2f4
+  - type: specified_by
+    from: REQ-execution-hand-returned
+    to: SCEN-execution-hand-returned-later
+    created_at: 2026-12-26T02:25:31.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1792bf7f29dd
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefrequested-newpricedforfiefs
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-26T03:29:04.109Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-830067b2087d
+  - type: implements
+    from: SYM-approval-cmd-core-fiefrequested-newpricedforfiefs
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-26T03:29:04.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9daff670ef94

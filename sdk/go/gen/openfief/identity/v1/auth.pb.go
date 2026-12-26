@@ -531,9 +531,9 @@ const (
 	// The owner approved a request with the passkey named, and it was not taken,
 	// because a rule could not be checked. The request stays open.
 	AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN AuditAction = 76
-	// A grant of the theses, the reviews and the owner's feedback of the fiefs in
-	// an account, a sleeve or the household was given; the entry names its holder,
-	// then its target.
+	// A grant of the theses and the agents' reviews of the fiefs in an account, a
+	// sleeve or the household was given; the entry names its holder, then its
+	// target.
 	AuditAction_AUDIT_ACTION_THESIS_GRANT_CREATED AuditAction = 77
 	// Such a grant ended; the entry names its holder, then its target.
 	AuditAction_AUDIT_ACTION_THESIS_GRANT_REVOKED AuditAction = 78
@@ -3488,9 +3488,10 @@ type SignOutEverywhereRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	Origin       string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
 	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
-	// Also takes back every approval the owner gave that wasn't used yet, in the
-	// same step (ApprovalService.WithdrawApproval, D-244): the end of a session
-	// leaves what was approved in it.
+	// Also takes the approvals back, in the same step (D-276): every request that
+	// waits for the owner ends, no approval given and not used yet can be, and
+	// what a used one did is undone as far as nothing acted on it, such as a fief
+	// approved and not active. The end of a session alone leaves all of these.
 	WithdrawApprovals bool `protobuf:"varint,3,opt,name=withdraw_approvals,json=withdrawApprovals,proto3" json:"withdraw_approvals,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
@@ -3551,7 +3552,8 @@ type SignOutEverywhereResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// How many sessions were revoked, the caller's own included.
 	RevokedSessions int64 `protobuf:"varint,1,opt,name=revoked_sessions,json=revokedSessions,proto3" json:"revoked_sessions,omitempty"`
-	// How many approvals were taken back; zero unless withdraw_approvals.
+	// How many approvals not used yet were taken back and requests ended; zero
+	// unless withdraw_approvals.
 	WithdrawnApprovals int64 `protobuf:"varint,2,opt,name=withdrawn_approvals,json=withdrawnApprovals,proto3" json:"withdrawn_approvals,omitempty"`
 	// How many invitations of viewers can still be used: signing out everywhere
 	// leaves them (InviteViewer).

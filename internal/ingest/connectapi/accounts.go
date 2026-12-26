@@ -283,7 +283,7 @@ func (s *accountService) fail(ctx context.Context, err error) *connect.Error {
 	case errors.Is(err, app.ErrNoAccount):
 		return connect.NewError(connect.CodeNotFound, err)
 	case errors.Is(err, app.ErrUnknownBrokerAccount), errors.Is(err, app.ErrBrokerAccountMapped),
-		errors.Is(err, ledger.ErrAccountHasTransactions), errors.Is(err, app.ErrBrokerAccountHasTransactions):
+		errors.Is(err, ledger.ErrAccountHasTransactions), errors.Is(err, app.ErrAccountHadFief), errors.Is(err, app.ErrBrokerAccountHasTransactions):
 		return connect.NewError(connect.CodeFailedPrecondition, err)
 	}
 	s.log.LogAttrs(ctx, slog.LevelError, "account call failed", slog.String("error", app.LogSafe(err)))

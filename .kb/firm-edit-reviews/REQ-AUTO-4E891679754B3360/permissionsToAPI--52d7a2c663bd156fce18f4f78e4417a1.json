@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-4E891679754B3360",
+  "sourceFile": "internal/plugins/operator/convert.go",
+  "symbol": "permissionsToAPI",
+  "verdict": "keeps",
+  "note": "Keeps: the request stays in the Plugin's manifest and the approval in the PluginGrant. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:0f913a04c28773eb476cea7301552ae6ce0dfcd4c488752539bdd359e68dafdf",
+  "codeHash": "sha256:34e4a0d081f573a57a4cf509057f05635b8ad4d17bdfb0745f6b3c225b9b7372",
+  "startLine": 107,
+  "endLine": 132,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

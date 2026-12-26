@@ -1413,6 +1413,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7296283921e5
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-signedthesis
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:46:59.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-374b0ec7d3b2
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-newfiefapprovalworld
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:52:59.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a78568911b61
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-testloweredleasehastocovertheusage
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:43.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dc69b3081f7
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-worth
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:14:30.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d3eda9e6a71
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-worth
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:14:30.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33b51357cc61
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-asking-worth
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:14:30.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbbeb89e1cd1
+  - type: executable_for
+    from: SYM-gateway-execution-handmatch-test-testmatchbyhand
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:04:53.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dc39d6727b5
   - type: implements
     from: SYM-m1-views-fief-fiefholding
     to: REQ-views-fief-page-whole-budget
@@ -1448,27 +1497,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc8cebcac3a6
-  - type: executable_for
-    from: SYM-approval-views-ui-fiefapprovals-test-signedthesis
-    to: TEST-ui-fief-approvals
-    created_at: 2026-12-24T14:46:59.536Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-374b0ec7d3b2
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-test-newfiefapprovalworld
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:52:59.657Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a78568911b61
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-test-testloweredleasehastocovertheusage
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:54:43.724Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6dc69b3081f7
   - type: covered_by
     from: SYM-rights-internal-identity-app-grants-grants-pass
     to: TEST-identity-grants-at-once
@@ -1483,6 +1511,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-389a15a9ae95
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testowneristoldofordersnotasked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:28:16.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51b1a941b4c1
   - type: covered_by
     from: SYM-rights-cmd-core-authzwait-repairtimer
     to: TEST-core-follows-tables

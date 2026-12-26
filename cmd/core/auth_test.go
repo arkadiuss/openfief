@@ -262,7 +262,7 @@ func TestDemoSessionsOffByDefault(t *testing.T) {
 
 func TestCallersOutsideACluster(t *testing.T) {
 	t.Parallel()
-	callers, err := newCallers(nil, time.Now, quiet())
+	callers, err := newCallers(nil, nil, time.Now, quiet())
 	if err != nil {
 		t.Fatalf("newCallers: %v", err)
 	}
@@ -292,7 +292,7 @@ func TestKubeCallers(t *testing.T) {
 	}
 	client.PrependReactor("create", "tokenreviews", reviewTokens(users))
 	cl := &cluster{client: client, dynamic: dyn, namespace: "openfief"}
-	callers, err := newCallers(cl, time.Now, quiet())
+	callers, err := newCallers(cl, nil, time.Now, quiet())
 	if err != nil {
 		t.Fatalf("newCallers: %v", err)
 	}
@@ -346,11 +346,11 @@ func TestBrowserCallers(t *testing.T) {
 		jwtFor("ui"): "system:serviceaccount:openfief:plugin-ui", jwtFor("ghost"): "system:serviceaccount:openfief:plugin-ghostfolio",
 		jwtFor("ibkr"): "system:serviceaccount:openfief:plugin-ibkr-main", jwtFor("core"): "system:serviceaccount:openfief:openfief-core",
 	}))
-	browser, err := newBrowserCallers(&cluster{client: client, dynamic: dyn, namespace: "openfief"}, time.Now, quiet())
+	browser, err := newBrowserCallers(&cluster{client: client, dynamic: dyn, namespace: "openfief"}, nil, time.Now, quiet())
 	if err != nil {
 		t.Fatalf("newBrowserCallers: %v", err)
 	}
-	views, err := newCallers(&cluster{client: client, dynamic: dyn, namespace: "openfief"}, time.Now, quiet())
+	views, err := newCallers(&cluster{client: client, dynamic: dyn, namespace: "openfief"}, nil, time.Now, quiet())
 	if err != nil {
 		t.Fatalf("newCallers: %v", err)
 	}
@@ -372,7 +372,7 @@ func TestBrowserCallers(t *testing.T) {
 			t.Errorf("VerifyCaller(%s) = %q, %v; want %q", tt.token, got, verifyErr, tt.want)
 		}
 	}
-	outside, err := newBrowserCallers(nil, time.Now, quiet())
+	outside, err := newBrowserCallers(nil, nil, time.Now, quiet())
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1512,6 +1512,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-54d44f49f407
   - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-reapprovalformat
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:09:08.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19a6bd17ec92
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-reapprovalformat
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:09:08.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d092931de868
+  - type: specified_by
+    from: REQ-fiefs-comparison-seen
+    to: SCEN-fiefs-comparison-seen
+    created_at: 2026-12-25T11:05:39.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90660b292e5d
+  - type: covered_by
     from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
     to: TEST-core-budget-ledger
     created_at: 2026-12-24T20:39:21.200Z
@@ -1553,3 +1574,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9edbf35d044e
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderfees-test-lostonce-fief
+    to: TEST-core-order-fees
+    created_at: 2026-12-26T01:22:49.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1df27fada3d4
+  - type: covered_by
+    from: SYM-rights-cmd-core-grants-pluginsread
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:20.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a497a590c03c
+  - type: implements
+    from: SYM-rights-cmd-core-grants-pluginsread
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:20.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93fb05430dbb
+  - type: relates_to
+    from: REQ-attention-missing-prices-item
+    to: REQ-attention-secondary-missing-prices
+    created_at: 2026-12-25T20:36:14.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4603ad4c1176
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingnamesfill
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:27:13.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c22456ad44b7
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingnamesfill
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-26T02:27:13.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ad1b1bcd653
+  - type: covered_by
+    from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-26T03:19:01.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e696f8f19d73
+  - type: covered_by
+    from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-26T03:19:02.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff8700e3d07c
+  - type: implements
+    from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-26T03:19:02.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b10d6b21ca8e
+  - type: implements
+    from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-26T03:19:02.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a72b4564e836

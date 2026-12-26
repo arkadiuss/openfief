@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"net/http"
+	"slices"
 
 	"connectrpc.com/connect"
 
@@ -15,6 +16,9 @@ import (
 type pluginList struct {
 	Plugins     []pluginRow
 	Unavailable bool
+	// PricesUnknown reports that the core couldn't say how the syncs stand, so that nobody
+	// can tell now whether prices of a listed market-data connector are missing.
+	PricesUnknown bool
 }
 
 // pluginRow is an installed plugin and, for a market-data connector whose
@@ -30,7 +34,9 @@ type pluginRow struct {
 // loadPlugins reads the installed plugins with the session's token, and what
 // their syncs missed of the instances whose syncs the session may see. A core
 // that can't read its cluster answers unavailable, which the page shows as
-// a sentence; any other failure is returned.
+// a sentence; any other failure is returned. One that can't say how the syncs
+// stand leaves the plugins without those notes, which the page then says, since
+// who signed them and what they may do matters without.
 func (s *server) loadPlugins(r *http.Request, sess session) (pluginList, error) {
 	resp, err := s.read.ListPlugins(r.Context(), bearer(&viewsv1.ListPluginsRequest{}, sess))
 	if connect.CodeOf(err) == connect.CodeUnavailable {
@@ -41,7 +47,9 @@ func (s *server) loadPlugins(r *http.Request, sess session) (pluginList, error) 
 	}
 	syncs, err := s.read.ListSyncStatuses(r.Context(), bearer(&viewsv1.ListSyncStatusesRequest{}, sess))
 	if err != nil {
-		return pluginList{}, fmt.Errorf("listing sync statuses: %w", err)
+		s.log.WarnContext(r.Context(), "listing the sync statuses for the plugins", "code", connect.CodeOf(err).String())
+		plugins := resp.Msg.GetPlugins()
+		return pluginList{Plugins: pluginRows(plugins, nil), PricesUnknown: slices.ContainsFunc(plugins, (*viewsv1.Plugin).GetMarketData)}, nil
 	}
 	return pluginList{Plugins: pluginRows(resp.Msg.GetPlugins(), syncs.Msg.GetStatuses())}, nil
 }

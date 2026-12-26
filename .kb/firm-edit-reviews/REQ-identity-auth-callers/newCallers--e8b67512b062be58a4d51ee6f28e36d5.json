@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-auth-callers",
+  "sourceFile": "cmd/core/auth.go",
+  "symbol": "newCallers",
+  "verdict": "keeps",
+  "note": "Keeps: view plugins are still proven by their projected token through TokenReview; the memory of it is only stricter. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:75671b5881e24a5c11f41d32b87d734f7eba81c9d338fe623bba825e9ddaf38d",
+  "codeHash": "sha256:45ea5bb563391f082efe8d768d3c386666d5bf87f1ee1c56d68f86adbf7d3ca6",
+  "startLine": 154,
+  "endLine": 164,
+  "recordedAt": "2026-12-26T00:03:39.328Z"
+}

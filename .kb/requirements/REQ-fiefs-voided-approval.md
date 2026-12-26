@@ -1,7 +1,7 @@
 ---
 title: A fief whose approval was voided keeps only its lease and its account, says why, and needs a new approval
 status: open
-semantic_text: An approved fief whose approval is voided returns to proposed with the lease it asked for and without the mode, gains setting, ceiling and drawdown limit that approval set; it records whether a kill or the removal of the passkey voided it until it leaves proposed; it is activated only after a new approval with its own terms; and a fief in any other state, and an unknown reason, are refused.
+semantic_text: An approved fief whose approval is voided returns to proposed with the lease it asked for and without the mode, gains setting, ceiling and drawdown limit that approval set; it records whether a kill, the removal of the passkey or the owner taking their approvals back voided it until it leaves proposed; it is activated only after a new approval with its own terms; and a fief in any other state, and an unknown reason, are refused.
 tags:
   - control-plane
   - decision:D-239
@@ -12,10 +12,10 @@ origin:
   kind: agent
   ref: D-239, D-275 and D-276 in docs/DESIGN.md as 8b73b36e adopts them, with the coordinator session's brief, 2026-12-23
   recorded_at: '2026-12-24T09:13:30.187Z'
-rationale: Reason not stated beyond the texts quoted in its source
+rationale: A passkey may be lost or stolen, and the owner may no longer stand by what they approved. The owner reads which of the three it was.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: e74086d820b74a6fc4962d1ad3dafb172600c97058694de15051b8c4d1dafa5f
+semantic_source_hash: e770a78033af45aff1df85f315e1916706389e38e29c4b0dfcbe39e4e1256608
 semantic_inventory:
   - claim_key: CLAIM-F31C264140BA6F73
     claim_text: An approved fief whose approval is voided returns to proposed with the lease it asked for and without the mode, gains setting, ceiling and drawdown limit that approval set
@@ -26,13 +26,13 @@ semantic_inventory:
       end: 171
     subjects:
       - fiefs.voided_approval
-  - claim_key: CLAIM-B8E3AAC167963534
-    claim_text: it records whether a kill or the removal of the passkey voided it until it leaves proposed
+  - claim_key: CLAIM-32EAA5E0859AF310
+    claim_text: it records whether a kill, the removal of the passkey or the owner taking their approvals back voided it until it leaves proposed
     role: descriptive
     status: missing
     span:
       start: 173
-      end: 263
+      end: 302
     subjects:
       - fiefs.voided_approval
   - claim_key: CLAIM-3748A328C51BED72
@@ -40,8 +40,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 265
-      end: 325
+      start: 304
+      end: 364
     subjects:
       - fiefs.voided_approval
   - claim_key: CLAIM-3B5C6D3867AF62DC
@@ -49,23 +49,23 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 327
-      end: 392
+      start: 366
+      end: 431
     subjects:
       - fiefs.voided_approval
 logic_claims:
   - CLAIM-F31C264140BA6F73
-  - CLAIM-B8E3AAC167963534
+  - CLAIM-32EAA5E0859AF310
   - CLAIM-3748A328C51BED72
   - CLAIM-3B5C6D3867AF62DC
 id: REQ-fiefs-voided-approval
 type: req
 ---
-An approved fief whose approval is voided returns to proposed with the lease it asked for and without the mode, gains setting, ceiling and drawdown limit that approval set; it records whether a kill or the removal of the passkey voided it until it leaves proposed; it is activated only after a new approval with its own terms; and a fief in any other state, and an unknown reason, are refused.
+An approved fief whose approval is voided returns to proposed with the lease it asked for and without the mode, gains setting, ceiling and drawdown limit that approval set; it records whether a kill, the removal of the passkey or the owner taking their approvals back voided it until it leaves proposed; it is activated only after a new approval with its own terms; and a fief in any other state, and an unknown reason, are refused.
 
 ## Context
 
-Reason not stated beyond the texts quoted below.
+A passkey may be lost or stolen, and the owner may no longer stand by what they approved. The owner reads which of the three it was.
 
 ## Source
 

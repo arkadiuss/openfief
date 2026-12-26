@@ -124,6 +124,18 @@ type Reservation struct {
 // reserve, in full. Nothing is offset by what a sale is expected to bring.
 func (r *Reservation) Uses() kernel.Money { return sum(r.Notional, r.Exit) }
 
+// OrderFee returns the fee r reserved for its order, before any fill of it: for a buy, what
+// it holds beyond its units at the limit price, and for a sale, the exit-fee reserve it
+// claimed and what it reserved besides. It is the larger of what the agent expects and the
+// fee schedule's fee, but for a sale that claimed more than that, or that exits a whole
+// holding with less available (Budget.ReserveSale). The broker may charge another.
+func (r *Reservation) OrderFee() kernel.Money {
+	if r.Sale {
+		return r.Uses()
+	}
+	return difference(r.Notional, r.Limit.Mul(r.Units.Decimal()))
+}
+
 // BuyReservation is what a buy asks the lease for: the units of one
 // instrument it buys, the limit price each costs at most, and the fee the
 // agent expects its fills to charge. The lease reserves the larger of that
@@ -309,6 +321,9 @@ func (b *Budget) FreeUnits(in ledger.Instrument) kernel.Quantity {
 // ErrNotAvailable when the two together are more than is available, so two
 // intents can never both be funded past the lease, and a fief never uses its
 // whole lease without the exit of what it holds covered.
+//
+// What the units cost at the limit is reserved up to the next whole minor unit, such as a
+// grosz, since that is what an institution can charge for them.
 func (b *Budget) Reserve(id ReservationID, r *BuyReservation, fees FeeSchedule) (Budget, error) {
 	if err := b.positive(r.Limit); err != nil {
 		return Budget{}, err
@@ -325,14 +340,15 @@ func (b *Budget) Reserve(id ReservationID, r *BuyReservation, fees FeeSchedule) 
 		return Budget{}, err
 	}
 	fee := larger(r.Fee, scheduled)
-	res := Reservation{ID: id, Instrument: r.Instrument, Units: r.Units, Limit: r.Limit, Notional: sum(r.Limit.Mul(r.Units.Decimal()), fee), Exit: scheduled}
+	res := Reservation{ID: id, Instrument: r.Instrument, Units: r.Units, Limit: r.Limit, Notional: sum(r.Limit.Mul(r.Units.Decimal()).MinorUp(), fee), Exit: scheduled}
 	return b.add(&res, res.Uses())
 }
 
 // ReserveSale holds a sale's units and its estimated fee (D-241): the larger
 // of the fee the agent expects and the fee schedule's fee for the units at
 // the limit. It claims the units' share of the holding's exit-fee reserve,
-// pro rata to the units no other sale reserved, which moves from the holding
+// pro rata to the units no other sale reserved and rounded up as a broker
+// charges a fee (claimed), which moves from the holding
 // to the reservation and leaves the usage as it was, and reserves of the
 // lease only what the estimated fee is more than that share: nothing is
 // offset by what the units are expected to bring.
@@ -362,7 +378,7 @@ func (b *Budget) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSched
 	if err != nil {
 		return Budget{}, err
 	}
-	claim, err := share(b.ExitReserve(s.Instrument), s.Units, free)
+	claim, err := claimed(b.ExitReserve(s.Instrument), s.Units, free)
 	if err != nil {
 		return Budget{}, err
 	}
@@ -536,8 +552,9 @@ func (b *Budget) add(r *Reservation, uses kernel.Money) (Budget, error) {
 	return out, nil
 }
 
-// scheduled returns the fee schedule's fee for units at price, which must be
-// in the lease's currency and not negative.
+// scheduled returns the fee schedule's fee for units at price, rounded up to its
+// currency's smallest unit, as a broker charges it. It must be in the lease's
+// currency and not negative.
 func (b *Budget) scheduled(fees FeeSchedule, units kernel.Quantity, price kernel.Money) (kernel.Money, error) {
 	fee, err := fees.Fee(units, price)
 	if err != nil {
@@ -546,7 +563,7 @@ func (b *Budget) scheduled(fees FeeSchedule, units kernel.Quantity, price kernel
 	if err := b.nonNegative(fee); err != nil {
 		return kernel.Money{}, fmt.Errorf("estimating a fee: %w", err)
 	}
-	return fee, nil
+	return roundedUp(fee)
 }
 
 // setExit sets the exit-fee reserve of the holding of in, forgetting one of
@@ -659,7 +676,7 @@ func (b *Budget) nonNegative(amounts ...kernel.Money) error {
 // with shareRounding, down toward zero. Only the share is rounded; what is
 // left is the reserve less the share, exactly, so the reserve never leaks and
 // never goes negative, and what a holding keeps for its other units is never
-// less than their share.
+// less than their share, but for what a sale's is rounded up by (claimed).
 const (
 	sharePlaces   = 8
 	shareRounding = kernel.RoundDown
@@ -681,6 +698,22 @@ func share(total kernel.Money, part, whole kernel.Quantity) (kernel.Money, error
 		return kernel.Money{}, fmt.Errorf("sharing an exit-fee reserve: %w", err)
 	}
 	return kernel.NewMoney(d, total.Currency()), nil
+}
+
+// claimed returns what a sale of part of the whole units claims of their exit-fee reserve
+// total: its share, rounded up to the currency's smallest unit as the fee it pays for is
+// (scheduled), and never more than there is. So a sale isn't refused for a fraction of that
+// unit, and the last one gets what the others left.
+func claimed(total kernel.Money, part, whole kernel.Quantity) (kernel.Money, error) {
+	exact, err := share(total, part, whole)
+	if err != nil {
+		return kernel.Money{}, err
+	}
+	up, err := roundedUp(exact)
+	if err != nil {
+		return kernel.Money{}, err
+	}
+	return smaller(up, total), nil
 }
 
 // sum adds amounts of one currency, which the callers have checked.

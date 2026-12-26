@@ -1715,6 +1715,97 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-39f55c355920
   - type: covered_by
+    from: SYM-gateway-execution-account-filledof
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:58:23.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa32e84cb633
+  - type: implements
+    from: SYM-gateway-execution-account-filledof
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:58:23.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0845ea4104b1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-ledgersunits
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:08:17.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73bd4e9d0f24
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-propose
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:07:25.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edd5355e8b10
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-propose
+    to: REQ-fiefs-plain-ids
+    created_at: 2026-12-24T17:07:26.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c3378d8cc6b
+  - type: verified_by
+    from: SCEN-fiefs-asking-locks
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:33:57.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e37096351da6
+  - type: verified_by
+    from: SCEN-core-audit-log-stopped
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:07.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ef80cb51d16
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-fullqueue-enqueue
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:24:13.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6151b9bce0df
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-doubtful
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:26:38.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99b988f59b0f
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-doubtful
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:26:38.329Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1ebd1ba0e75
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-doubtful
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:26:38.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-601c9350bc3b
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-doubtful
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:26:38.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62a2b9b806cc
+  - type: executable_for
+    from: SYM-gateway-kernel-minorunit-test-testminorunit
+    to: TEST-kernel-minor-unit
+    created_at: 2026-12-25T21:28:24.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7850d1c1eee
+  - type: covered_by
     from: SYM-rights-internal-identity-app-fiefs-grantpolicy-agentmayact
     to: TEST-identity-fief-rights
     created_at: 2026-12-24T16:56:13.130Z
@@ -1792,55 +1883,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-15c06f08209b
   - type: covered_by
-    from: SYM-gateway-execution-account-filledof
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T12:58:23.139Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fa32e84cb633
-  - type: implements
-    from: SYM-gateway-execution-account-filledof
-    to: REQ-execution-account-compared-exactly
-    created_at: 2026-12-24T12:58:23.185Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0845ea4104b1
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-test-history-ledgersunits
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T17:08:17.138Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-73bd4e9d0f24
-  - type: covered_by
-    from: SYM-m1-fiefs-app-fiefs-fiefs-propose
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T17:07:25.947Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-edd5355e8b10
-  - type: implements
-    from: SYM-m1-fiefs-app-fiefs-fiefs-propose
-    to: REQ-fiefs-plain-ids
-    created_at: 2026-12-24T17:07:26.159Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3c3378d8cc6b
-  - type: verified_by
-    from: SCEN-core-audit-log-stopped
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:17:07.577Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1ef80cb51d16
-  - type: executable_for
-    from: SYM-gateway-cmd-core-tradingaudit-test-fullqueue-enqueue
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:24:13.665Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6151b9bce0df
-  - type: covered_by
     from: SYM-m1-execution-app-submit-budgetledger-available
     to: TEST-core-fief-rules-guards
     created_at: 2026-12-25T03:35:52.317Z
@@ -1861,3 +1903,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-37292c828b2d
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-rules-check
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:26:48.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91624916e9e5
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-rules-check
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:26:48.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-373a8850d827
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefruleapproval-rulechangewords
+    to: TEST-ui-fief-rule-approval
+    created_at: 2026-12-25T06:27:06.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90b7a5f2ff3e
+  - type: implements
+    from: SYM-approval-views-ui-fiefruleapproval-rulechangewords
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-25T06:27:07.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77884cc84a2e

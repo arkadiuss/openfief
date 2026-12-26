@@ -1420,6 +1420,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b8eefa1f6a2
+  - type: specified_by
+    from: REQ-execution-order-request-ends
+    to: SCEN-execution-order-request-ends
+    created_at: 2026-12-25T17:15:46.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-516ede4af2e8
+  - type: covered_by
+    from: SYM-rights-cmd-core-grants-grantsender
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:38:24.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f54c59c61661
+  - type: implements
+    from: SYM-rights-cmd-core-grants-grantsender
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:38:24.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43fb01c5666d
   - type: executable_for
     from: SYM-mp-test-attention-testobservecount
     to: TEST-attention-rules
@@ -1427,3 +1448,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5caf906e0878
+  - type: covered_by
+    from: SYM-rights-cmd-core-inmodel-pending
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:29.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0876de28368
+  - type: implements
+    from: SYM-rights-cmd-core-inmodel-pending
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:29.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8f666f8bdc1
+  - type: implements
+    from: SYM-fp-eodhd-syncrun-listing
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:10:39.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca88a2d98956
+  - type: covered_by
+    from: SYM-fp-eodhd-syncrun-listing
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:40.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-346df2f0b069

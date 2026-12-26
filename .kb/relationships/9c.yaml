@@ -1441,6 +1441,118 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f8ecb8d15a4
+  - type: covered_by
+    from: SYM-gateway-execution-account-leeway-covers
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:09:42.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43f3ff9f19a8
+  - type: implements
+    from: SYM-gateway-execution-account-leeway-covers
+    to: REQ-execution-unimported-cash-suspends-none
+    created_at: 2026-12-24T17:09:42.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b5816aaa198
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-cash-test-refusedtosettle
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:14:21.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dad550caf9fc
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-holdsigner
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-25T10:26:40.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a1af7e96479
+  - type: executable_for
+    from: SYM-approval-cmd-core-killapproval-test-testonlyastandingkillisaskedtoclear
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:13:47.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da869f6b4967
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-heldmodel-readrelationships
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:34:00.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abce7a0d5775
+  - type: implements
+    from: SYM-fq-attention-partof
+    to: REQ-attention-missing-prices-item
+    created_at: 2026-12-25T22:10:17.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6bcf6ae3a38
+  - type: covered_by
+    from: SYM-fq-attention-partof
+    to: TEST-attention-rules
+    created_at: 2026-12-25T22:10:17.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b856ad2bfc2
+  - type: specified_by
+    from: REQ-core-audit-cancel-names-the-order
+    to: SCEN-core-audit-cancel-names-the-order
+    created_at: 2026-12-25T14:52:09.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8e12e582e55
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-testheldtransactionistheownerstrade
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:55:21.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41f8de72c3e0
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-filled
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:57:08.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7fc562450fa
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-filled
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:57:08.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e8b98a8b630
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-heldtrade
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:25:38.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbad73e6acbc
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-heldtrade
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:25:38.847Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05b441ec5394
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-heldtrade
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:25:38.915Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56608bf01245
+  - type: implements
+    from: SYM-gateway-execution-handbook-heldtrade
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:25:38.956Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a17df50c1f22
   - type: implements
     from: SYM-orch-internal-orchestration-app-ports-kills
     to: REQ-orchestration-asleep
@@ -1498,34 +1610,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5a9a5aa15a97
   - type: covered_by
-    from: SYM-gateway-execution-account-leeway-covers
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:09:42.059Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-43f3ff9f19a8
-  - type: implements
-    from: SYM-gateway-execution-account-leeway-covers
-    to: REQ-execution-unimported-cash-suspends-none
-    created_at: 2026-12-24T17:09:42.224Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1b5816aaa198
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-cash-test-refusedtosettle
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T17:14:21.647Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dad550caf9fc
-  - type: specified_by
-    from: REQ-core-audit-cancel-names-the-order
-    to: SCEN-core-audit-cancel-names-the-order
-    created_at: 2026-12-25T14:52:09.649Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c8e12e582e55
-  - type: covered_by
     from: SYM-m1-execution-beforemarket-ofsales-evaluate
     to: TEST-core-fief-sales
     created_at: 2026-12-25T09:48:05.516Z
@@ -1539,3 +1623,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e049a8aca1a8
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-testfiefisleasedtotheagentsigned
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:27:22.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57e199220526

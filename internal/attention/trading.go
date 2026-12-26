@@ -75,7 +75,7 @@ func TradingKinds() []Kind {
 		KindDirectTrade, KindOutsideFiefFill, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
 		KindBrokerReportUnbooked, KindComparisonLate, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
 		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
-		KindAgentNotWoken, KindFiefUnvalued,
+		KindAgentNotWoken, KindFiefUnvalued, KindOrderNotAsked,
 	}
 }
 
@@ -86,10 +86,10 @@ func tradingEvent(k Kind) bool {
 }
 
 // tradingAccount returns the account an item of a trading kind is tied to, empty for
-// a kill, for what an agent's wakes need, whose subject is the fief, and for any other
-// kind.
+// a kill, for what an agent's wakes need and orders the owner wasn't asked about, whose
+// subject is the fief, and for any other kind.
 func tradingAccount(k Kind, subject string) string {
-	noAccount := []Kind{KindKillStands, KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing, KindAgentNotWoken}
+	noAccount := []Kind{KindKillStands, KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing, KindAgentNotWoken, KindOrderNotAsked}
 	if slices.Contains(noAccount, k) || !slices.Contains(TradingKinds(), k) {
 		return ""
 	}

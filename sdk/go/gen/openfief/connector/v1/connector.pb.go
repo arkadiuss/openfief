@@ -1919,7 +1919,13 @@ type MissingPrices struct {
 	Kind  MissingPricesKind      `protobuf:"varint,1,opt,name=kind,proto3,enum=openfief.connector.v1.MissingPricesKind" json:"kind,omitempty"`
 	// The core counts at most 100000 of a kind, and reads 32 entries of a
 	// delivery at most.
-	Count         uint32 `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Count uint32 `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	// How many of count are secondary: the request marks them as a fief's
+	// (fief_isins), or only the connector's own config lists them. When all
+	// are, the core tells the owner that nothing they hold or target is
+	// missing. An older connector leaves it 0. The core takes a number above
+	// count as 0.
+	Secondary     uint32 `protobuf:"varint,3,opt,name=secondary,proto3" json:"secondary,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1964,6 +1970,13 @@ func (x *MissingPrices) GetKind() MissingPricesKind {
 func (x *MissingPrices) GetCount() uint32 {
 	if x != nil {
 		return x.Count
+	}
+	return 0
+}
+
+func (x *MissingPrices) GetSecondary() uint32 {
+	if x != nil {
+		return x.Secondary
 	}
 	return 0
 }
@@ -2860,8 +2873,10 @@ type SyncRequest struct {
 	// instrument the owner holds, other than treasury bonds, which have no
 	// market price, and the instrument targets of the model portfolio while
 	// it is on, each once, as the ledger knows it, so a newly bought
-	// instrument is priced without configuration. The connector adds the
-	// instruments its own config lists to watch, and keys each price by the
+	// instrument is priced without configuration. For a connector whose grant
+	// also approves fiefInstruments, the instruments the owner's fiefs may
+	// trade are among them (D-123), and fief_isins marks them. The connector
+	// adds the instruments its own config lists to watch, and keys each price by the
 	// instrument as given here. The core fills it only for a connector
 	// instance bound to no account: a broker connector gets it empty.
 	Instruments []*Instrument `protobuf:"bytes,4,rep,name=instruments,proto3" json:"instruments,omitempty"`
@@ -2887,8 +2902,16 @@ type SyncRequest struct {
 	// code, "00" and a check digit. Each once, in ISIN order. A connector
 	// that knows the registry's ISIN of one delivers it in registry_isins.
 	ProvisionalInstruments []*Instrument `protobuf:"bytes,8,rep,name=provisional_instruments,json=provisionalInstruments,proto3" json:"provisional_instruments,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// The ISINs among instruments that the owner neither holds nor targets in
+	// the model portfolio: the core asks for them only because a fief may
+	// trade them (D-93). Where the source's request limit runs short, the
+	// connector prices everything else of the request first, then these, then
+	// what only its own config lists. An ISIN not named here is held or a
+	// target, so a request without this field, as an older core sends it,
+	// means that of all of them.
+	FiefIsins     []string `protobuf:"bytes,9,rep,name=fief_isins,json=fiefIsins,proto3" json:"fief_isins,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SyncRequest) Reset() {
@@ -2973,6 +2996,13 @@ func (x *SyncRequest) GetBondTerms() []*BondTerms {
 func (x *SyncRequest) GetProvisionalInstruments() []*Instrument {
 	if x != nil {
 		return x.ProvisionalInstruments
+	}
+	return nil
+}
+
+func (x *SyncRequest) GetFiefIsins() []string {
+	if x != nil {
+		return x.FiefIsins
 	}
 	return nil
 }
@@ -4033,10 +4063,11 @@ const file_openfief_connector_v1_connector_proto_rawDesc = "" +
 	"\x10instrument_names\x18\x0f \x03(\v2%.openfief.connector.v1.InstrumentNameR\x0finstrumentNames\x12S\n" +
 	"\x11ticker_assertions\x18\x10 \x03(\v2&.openfief.connector.v1.TickerAssertionR\x10tickerAssertions\x12J\n" +
 	"\x0eregistry_isins\x18\x11 \x03(\v2#.openfief.connector.v1.RegistryIsinR\rregistryIsins\x12K\n" +
-	"\x0emissing_prices\x18\x12 \x03(\v2$.openfief.connector.v1.MissingPricesR\rmissingPrices\"c\n" +
+	"\x0emissing_prices\x18\x12 \x03(\v2$.openfief.connector.v1.MissingPricesR\rmissingPrices\"\x81\x01\n" +
 	"\rMissingPrices\x12<\n" +
 	"\x04kind\x18\x01 \x01(\x0e2(.openfief.connector.v1.MissingPricesKindR\x04kind\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\rR\x05count\"e\n" +
+	"\x05count\x18\x02 \x01(\rR\x05count\x12\x1c\n" +
+	"\tsecondary\x18\x03 \x01(\rR\tsecondary\"e\n" +
 	"\fRegistryIsin\x12A\n" +
 	"\n" +
 	"instrument\x18\x01 \x01(\v2!.openfief.connector.v1.InstrumentR\n" +
@@ -4104,7 +4135,7 @@ const file_openfief_connector_v1_connector_proto_rawDesc = "" +
 	"\ahistory\x18\x02 \x03(\v2!.openfief.connector.v1.QuotePointR\ahistory\x12C\n" +
 	"\n" +
 	"candidates\x18\x03 \x03(\v2#.openfief.connector.v1.QuoteListingR\n" +
-	"candidates\"\xb7\x03\n" +
+	"candidates\"\xd6\x03\n" +
 	"\vSyncRequest\x12\x19\n" +
 	"\bbatch_id\x18\x01 \x01(\tR\abatchId\x12/\n" +
 	"\x04mode\x18\x02 \x01(\x0e2\x1b.openfief.connector.v1.ModeR\x04mode\x12\x1c\n" +
@@ -4114,7 +4145,9 @@ const file_openfief_connector_v1_connector_proto_rawDesc = "" +
 	"\baccounts\x18\x06 \x03(\v2&.openfief.connector.v1.AccountHoldingsR\baccounts\x12?\n" +
 	"\n" +
 	"bond_terms\x18\a \x03(\v2 .openfief.connector.v1.BondTermsR\tbondTerms\x12Z\n" +
-	"\x17provisional_instruments\x18\b \x03(\v2!.openfief.connector.v1.InstrumentR\x16provisionalInstruments\"\xa3\x03\n" +
+	"\x17provisional_instruments\x18\b \x03(\v2!.openfief.connector.v1.InstrumentR\x16provisionalInstruments\x12\x1d\n" +
+	"\n" +
+	"fief_isins\x18\t \x03(\tR\tfiefIsins\"\xa3\x03\n" +
 	"\x0fAccountHoldings\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x17\n" +

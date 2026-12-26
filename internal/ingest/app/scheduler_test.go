@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"slices"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -66,6 +68,17 @@ func (m *memStore) ReleaseSync(_ context.Context, instance string, until time.Ti
 	defer m.mu.Unlock()
 	if in := m.get(instance); in.leaseUntil.Equal(until) {
 		in.leaseUntil = time.Time{}
+	}
+	return nil
+}
+
+func (m *memStore) KeepWatermark(_ context.Context, instance string, origin ingest.WatermarkOrigin, keep bool) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	in := m.get(instance)
+	in.claim.Origin = origin
+	if !keep {
+		in.claim.Watermark = ""
 	}
 	return nil
 }
@@ -716,12 +729,18 @@ func (f *fixedScope) MarketDataScope(context.Context) (ingest.MarketDataScope, e
 	return f.scope, nil
 }
 
+func (f *fixedScope) MarketDataScopeWithFiefs(context.Context) (ingest.MarketDataScope, error) {
+	f.calls++
+	return ingest.MarketDataScope{Instruments: f.scope.Instruments, Indices: append([]string{"OF-A-FIEF"}, f.scope.Indices...)}, nil
+}
+
 // TestSchedulerAsksMarketDataConnectorsForTheScope checks that only a
 // market-data connector, an instance whose manifest declares it and whose
 // grant approves that, is asked to price the scope (D-93, D-123), bound to
 // accounts or not, and that one bound to no account syncs in transactions
 // mode. An instance bound to no account that isn't one, such as nbp-fx, and
-// a broker connector are asked for nothing.
+// a broker connector are asked for nothing. What fiefs may trade is in the scope only of
+// a market-data connector whose grant approves that too.
 func TestSchedulerAsksMarketDataConnectorsForTheScope(t *testing.T) {
 	t.Parallel()
 	scope := ingest.MarketDataScope{Indices: []string{"FAKE20"}}
@@ -729,12 +748,15 @@ func TestSchedulerAsksMarketDataConnectorsForTheScope(t *testing.T) {
 		name       string
 		bound      []ledger.AccountID
 		marketData bool
+		fiefs      bool
 		noDecl     bool
 		wantMode   ingest.Mode
 		wantScope  ingest.MarketDataScope
 	}{
 		{name: "a market-data connector", marketData: true, wantMode: ingest.ModeTransactions, wantScope: scope},
 		{name: "a market-data connector bound to an account", marketData: true, bound: []ledger.AccountID{"acc-1"}, wantMode: ingest.ModeOpening, wantScope: scope},
+		{name: "one that may be told what fiefs may trade", marketData: true, fiefs: true, wantMode: ingest.ModeTransactions, wantScope: ingest.MarketDataScope{Indices: []string{"OF-A-FIEF", "FAKE20"}}},
+		{name: "what fiefs may trade approved without market data", fiefs: true, wantMode: ingest.ModeTransactions},
 		{name: "bound to no account, not declared", wantMode: ingest.ModeTransactions},
 		{name: "no declarations port", noDecl: true, wantMode: ingest.ModeTransactions},
 		{name: "a broker connector", bound: []ledger.AccountID{"acc-1"}, wantMode: ingest.ModeOpening},
@@ -746,7 +768,7 @@ func TestSchedulerAsksMarketDataConnectorsForTheScope(t *testing.T) {
 			conns := connectors(t, caller, &fakeLedger{}, &fakeStores{})
 			conns.Bindings = &fakeBindings{accounts: tt.bound}
 			if !tt.noDecl {
-				conns.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"eodhd": {MarketData: tt.marketData}}}
+				conns.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"eodhd": {MarketData: tt.marketData, FiefInstruments: tt.fiefs}}}
 			}
 			s := &app.Scheduler{
 				Connectors: conns, Instances: listed{names: []string{"eodhd"}}, Store: store,
@@ -764,5 +786,118 @@ func TestSchedulerAsksMarketDataConnectorsForTheScope(t *testing.T) {
 				t.Errorf("scope (-want +got):\n%s", diff)
 			}
 		})
+	}
+}
+
+// brokenFiefsScope is a ScopeSource that can't read what fiefs may trade.
+type brokenFiefsScope struct{ held fixedScope }
+
+func (b *brokenFiefsScope) MarketDataScope(ctx context.Context) (ingest.MarketDataScope, error) {
+	return b.held.MarketDataScope(ctx)
+}
+
+func (*brokenFiefsScope) MarketDataScopeWithFiefs(context.Context) (ingest.MarketDataScope, error) {
+	return ingest.MarketDataScope{}, fmt.Errorf("the rule set of a fief names XX0000000001: %w", ledger.ErrInvalidISIN)
+}
+
+// TestUnreadableFiefsKeepTheHoldingsPriced checks that a sync asks for what the owner holds
+// and targets when what fiefs may trade can't be read, and logs that without an ISIN.
+func TestUnreadableFiefsKeepTheHoldingsPriced(t *testing.T) {
+	t.Parallel()
+	scope := ingest.MarketDataScope{Indices: []string{"FAKE20"}}
+	caller, store := &fakeCaller{delivery: app.Delivery{Institution: "eodhd"}}, newMemStore()
+	conns := connectors(t, caller, &fakeLedger{}, &fakeStores{})
+	conns.Bindings = &fakeBindings{}
+	conns.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"eodhd": {MarketData: true, FiefInstruments: true}}}
+	var log strings.Builder
+	s := &app.Scheduler{
+		Connectors: conns, Instances: listed{names: []string{"eodhd"}}, Store: store,
+		Scope: &brokenFiefsScope{held: fixedScope{scope: scope}}, Policy: ingest.SyncPolicy{Interval: time.Hour, RetryFirst: time.Minute, RetryMax: time.Hour},
+		Timeout: time.Minute, Now: t0, NewBatchID: func() ingest.BatchID { return "b-1" },
+		Jitter: func(time.Duration) time.Duration { return 0 }, Log: slog.New(slog.NewTextHandler(&log, nil)),
+	}
+	if _, err := s.SyncNow(t.Context(), "eodhd", 0); err != nil {
+		t.Fatalf("SyncNow: %v", err)
+	}
+	if diff := cmp.Diff(scope, caller.scope); diff != "" {
+		t.Errorf("scope (-want +got):\n%s", diff)
+	}
+	if got := log.String(); !strings.Contains(got, "what fiefs may trade can't be read") || strings.Contains(got, "XX0000000001") {
+		t.Errorf("the log is %q, want that the fiefs' instruments can't be read and no ISIN", got)
+	}
+}
+
+// TestUnreadableFiefsKeepTheWatermark checks that a sync that can't read what fiefs may
+// trade gets the watermark of the one before, and the next good one gets its: the plugin
+// goes on where it was, with every mark and listing in it.
+func TestUnreadableFiefsKeepTheWatermark(t *testing.T) {
+	t.Parallel()
+	caller := &scriptedCaller{}
+	s, _ := scheduler(t, caller, newMemStore(), "prices")
+	s.Connectors.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"prices": {Runs: true, MarketData: true, FiefInstruments: true}}}
+	scopes := []app.ScopeSource{&fixedScope{}, &brokenFiefsScope{}, &fixedScope{}}
+	got := make([]string, 0, len(scopes))
+	for _, scope := range scopes {
+		s.Scope = scope
+		if _, err := s.SyncNow(t.Context(), "prices", 0); err != nil {
+			t.Fatalf("SyncNow: %v", err)
+		}
+		calls := caller.seen()
+		got = append(got, calls[len(calls)-1].Watermark)
+	}
+	if diff := cmp.Diff([]string{"", "after-b-1", "after-b-2"}, got); diff != "" {
+		t.Errorf("watermarks sent (-want +got):\n%s", diff)
+	}
+}
+
+// TestAWatermarkStaysWithItsPlugin follows an instance through an update, approvals and
+// another plugin under its name: a sync gets the last one's watermark only while it
+// belongs to the plugin that runs, and one that doesn't is gone from the store too, also
+// when the sync fails.
+func TestAWatermarkStaysWithItsPlugin(t *testing.T) {
+	t.Parallel()
+	const repo, signer = "registry.invalid/prices", "OpenFiefCI/ci"
+	told := ingest.Declarations{Runs: true, MarketData: true, FiefInstruments: true, Repository: repo, Signer: signer}
+	caller, store := &scriptedCaller{}, newMemStore()
+	s, _ := scheduler(t, caller, store, "prices")
+	store.get("prices").claim.Watermark = "from-before"
+	for i, step := range []struct {
+		name string
+		decl ingest.Declarations
+		fail bool
+		want string
+	}{
+		{name: "the first sync after the upgrade", decl: told, want: "from-before"},
+		{name: "the next one", decl: told, want: "after-b-1"},
+		{name: "nothing runs, so the call fails", fail: true, want: "after-b-2"},
+		{name: "it runs again", decl: told, want: "after-b-2"},
+		{name: "fiefs no longer approved", decl: ingest.Declarations{Runs: true, MarketData: true, Repository: repo, Signer: signer}},
+		{name: "and then", decl: ingest.Declarations{Runs: true, MarketData: true, Repository: repo, Signer: signer}, want: "after-b-4"},
+		{name: "another signer, whose sync fails", decl: ingest.Declarations{Runs: true, MarketData: true, Repository: repo, Signer: "Owner/other"}, fail: true},
+		{name: "its retry", decl: ingest.Declarations{Runs: true, MarketData: true, Repository: repo, Signer: "Owner/other"}},
+		{name: "another repository", decl: ingest.Declarations{Runs: true, MarketData: true, Repository: "registry.invalid/other", Signer: "Owner/other"}},
+		{name: "no market data at all", decl: ingest.Declarations{Runs: true}},
+		{name: "a broker's keeps its own", decl: ingest.Declarations{Runs: true}, want: "after-b-8"},
+	} {
+		s.Connectors.Declarations = fakeDeclarations{byInstance: map[string]ingest.Declarations{"prices": step.decl}}
+		caller.mu.Lock()
+		caller.errs = nil
+		if step.fail {
+			caller.errs = []error{errCaller}
+		}
+		caller.mu.Unlock()
+		if _, err := s.SyncNow(t.Context(), "prices", 0); (err != nil) != step.fail {
+			t.Fatalf("%s: SyncNow: %v", step.name, err)
+		}
+		calls := caller.seen()
+		if len(calls) != i+1 {
+			t.Fatalf("%s: %d calls, want %d", step.name, len(calls), i+1)
+		}
+		if got := calls[i].Watermark; got != step.want {
+			t.Errorf("%s: watermark %q, want %q", step.name, got, step.want)
+		}
+		if step.fail && step.want == "" && store.get("prices").claim.Watermark != "" {
+			t.Errorf("%s: the store still has another plugin's watermark", step.name)
+		}
 	}
 }

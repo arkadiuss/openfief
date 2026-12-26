@@ -36,8 +36,15 @@ var (
 )
 
 // ApprovalKinds are the kinds of approval the core serves (D-244), each with
-// the rules of the context that asks for it. The owner's side
-// (WithApprovalKinds) and the consumers' (NewApprovals) are given the same
+// the rules of the context that asks for it.
+//
+// Whoever adds a kind says what becomes of its approval when the passkey that signed it is
+// removed, or the owner takes every approval back, before anything acted on it (D-276). A kind whose approval is used first and acted
+// on later, as a new fief is approved and then activated, or as an order would be that is
+// approved and not sent yet, needs a Voider of its own, and has to ask Approvals.HoldSigner
+// in the transaction that acts on it. Nothing can check that for it.
+//
+// The owner's side (WithApprovalKinds) and the consumers' (NewApprovals) are given the same
 // ones, so no end of a request misses the context that asked.
 type ApprovalKinds map[identity.ApprovalKind]ApprovalRules
 
@@ -77,7 +84,20 @@ type ApprovalRules struct {
 	// Ender lets go of what the context holds for a request that ends without
 	// its change. Nil is for a kind that holds nothing.
 	Ender ApprovalEnder
-	// EnderTimeout is how long Ender may take; zero is DefaultEnderTimeout, and
+	// Voider takes back what a used approval of the kind did, as far as nothing acted on
+	// it yet, when the passkey that signed it is removed or the owner takes every approval
+	// back (D-276), which Approvals.TakenBack tells apart. Nil is for a kind whose
+	// approval is acted on as it is used, so that it stands. It is called as an Ender is,
+	// with the approval used: after that, which waits for nobody, in a transaction
+	// of its own, and again until it returns nil.
+	Voider ApprovalEnder
+	// Unacted returns the used approvals of the kind that may not have been acted on yet, for
+	// a kind that uses many: the removal of a passkey then has the Voider called for those
+	// alone. It only reads, in the transaction of the removal, and waits for no lock, since
+	// the removal waits for it. When it fails, and without one, the Voider is called for every
+	// used approval of the kind that the passkey signed.
+	Unacted func(ctx context.Context) ([]identity.ApprovalID, error)
+	// EnderTimeout is how long Ender and Voider may take; zero is DefaultEnderTimeout, and
 	// more than half a minute counts as that.
 	EnderTimeout time.Duration
 	// UseTimeout is how long the context's transaction may sit idle, or in one
@@ -136,8 +156,8 @@ func WithContextStore(store ApprovalStore) AuthOption {
 
 // Validate returns nil when every kind has what its rules need.
 func (k ApprovalKinds) Validate() error {
-	for kind, rules := range k {
-		if rules.RecheckAtApproval && rules.Taker == nil {
+	for kind := range k {
+		if rules := k[kind]; rules.RecheckAtApproval && rules.Taker == nil {
 			return fmt.Errorf("%w: %s", ErrKindWithoutTaker, kind)
 		}
 	}
@@ -147,8 +167,8 @@ func (k ApprovalKinds) Validate() error {
 // lifetimes returns how long a request of each kind lives.
 func (k ApprovalKinds) lifetimes() identity.ApprovalLifetimes {
 	out := make(identity.ApprovalLifetimes, len(k))
-	for kind, rules := range k {
-		out[kind] = rules.Lifetime
+	for kind := range k {
+		out[kind] = k[kind].Lifetime
 	}
 	return out
 }
@@ -188,6 +208,13 @@ func (k ApprovalKinds) owes(kind identity.ApprovalKind) bool {
 	return !served || rules.Ender != nil
 }
 
+// voids reports whether the removal of the passkey that signed a used approval of kind
+// leaves something for the context that asked to do: as owes, for what is used.
+func (k ApprovalKinds) voids(kind identity.ApprovalKind) bool {
+	rules, served := k[kind]
+	return !served || rules.Voider != nil
+}
+
 // takerTimeout returns how long the ApprovalTaker of kind may take.
 func (k ApprovalKinds) takerTimeout(kind identity.ApprovalKind) time.Duration {
 	return min(cmp.Or(k[kind].TakerTimeout, DefaultTakerTimeout), DefaultTakerTimeout)
@@ -205,18 +232,21 @@ func (k ApprovalKinds) useTimeout(kind identity.ApprovalKind) time.Duration {
 }
 
 // ended has the context that asked let go of what it holds for next, a request
-// that ended or is about to, in the transaction ctx carries. It fails for a kind
-// the core doesn't serve.
+// that ended or is about to, in the transaction ctx carries; for a used one, take back
+// what it did (ApprovalRules.Voider). It fails for a kind the core doesn't serve.
 func (k ApprovalKinds) ended(ctx context.Context, next *identity.Approval) error {
 	kind := next.Request.Item.Kind
 	if err := k.check(kind); err != nil {
 		return err
 	}
-	rules := k[kind]
-	if rules.Ender == nil {
+	ender := k[kind].Ender
+	if next.State == identity.ApprovalUsed {
+		ender = k[kind].Voider
+	}
+	if ender == nil {
 		return nil
 	}
-	if err := askEnder(ctx, rules.Ender, next, k.enderTimeout(kind)); err != nil {
+	if err := askEnder(ctx, ender, next, k.enderTimeout(kind)); err != nil {
 		return fmt.Errorf("the context that asked for approval %s, as it ends: %w", next.Request.ID, err)
 	}
 	return nil

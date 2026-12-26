@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-2-fill-keyed-by-execution-id",
+  "sourceFile": "internal/execution/order.go",
+  "symbol": "Order.Fill",
+  "verdict": "keeps",
+  "note": "Keeps: a repeated ID still returns before anything changes; only the comparison with the limit moved into Fill.pastLimit. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:123f3661e2349a4ba7cb3ae40b367a57083c88424fa7b201d6ce6e829e88bb7f",
+  "codeHash": "sha256:64f85aea67e73ff37db35b61f23b329bc3fc1e86ba2a6a57d98c9b9713cae5bc",
+  "startLine": 158,
+  "endLine": 181,
+  "recordedAt": "2026-12-25T23:55:17.020Z"
+}

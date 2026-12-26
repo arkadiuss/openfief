@@ -152,6 +152,7 @@ func pbPlugin(p *views.Plugin) *viewsv1.Plugin {
 		Trust: viewsv1.SignatureTrust(enumNumber(int(p.Trust))), Signer: p.Signer, TrustReason: p.TrustReason,
 		UntrustedSigners: p.UntrustedSigners,
 		Phase:            p.Phase, Ready: p.Ready, MarketData: p.MarketData, RequestedMarketData: p.RequestsMarketData,
+		FiefInstruments: p.FiefInstruments, RequestedFiefInstruments: p.RequestsFiefInstruments,
 		BondTerms: p.BondTerms, RequestedBondTerms: p.RequestsBondTerms,
 		IndexLevels: p.IndexLevels, RequestedIndexLevels: p.RequestsIndexLevels,
 		IndexReadings: p.IndexReadings, RequestedIndexReadings: p.RequestsIndexReadings,

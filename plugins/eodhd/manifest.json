@@ -7,6 +7,7 @@
   "clusterService": {"description": "an in-cluster HTTPS service to call instead of EODHD, at the baseUrl path, its certificate issued for the baseUrl host"},
   "secrets": [{"role": "api-token", "mountPath": "/etc/openfief/eodhd"}, {"role": "ca-bundle", "mountPath": "/etc/openfief/ca-bundle", "optional": true}],
   "marketData": true,
+  "fiefInstruments": true,
   "configSchema": {
     "type": "object",
     "properties": {

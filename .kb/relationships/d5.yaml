@@ -1154,6 +1154,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61e19646071c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-newhand
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:51:49.427Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-034ff30dfd65
   - type: covered_by
     from: SYM-m1-fiefs-postgres-ruleset-store-rulesetversion
     to: TEST-core-fief-rules
@@ -1294,6 +1301,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-acefa98830c3
+  - type: verified_by
+    from: SCEN-fiefs-kill-clear-approval
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:05:07.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad40721cfcc4
+  - type: verified_by
+    from: SCEN-fiefs-kill-clear-approval
+    to: TEST-approval-kill-clear-format
+    created_at: 2026-12-25T12:05:07.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c377a59b73ad
+  - type: verified_by
+    from: SCEN-fiefs-kill-clear-approval
+    to: TEST-ui-kill-clear
+    created_at: 2026-12-25T12:05:07.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cb3f503c1a5
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-postgres-access-store-access
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:37:20.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee3104a5ccb6
+  - type: implements
+    from: SYM-rights-internal-fiefs-postgres-access-store-access
+    to: REQ-fiefs-shared-from-first-approval
+    created_at: 2026-12-25T15:37:20.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb9ff21eb3aa
+  - type: specified_by
+    from: REQ-identity-fief-ends-without-plugins
+    to: SCEN-identity-fief-ends-without-plugins
+    created_at: 2026-12-25T17:43:20.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc164ebe5210
+  - type: depends_on
+    from: REQ-identity-fief-ends-without-plugins
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T17:43:20.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adc34d43f08d
   - type: executable_for
     from: SYM-m1-attention-app-tradingdays-test-tradesswept-sweep
     to: TEST-attention-app-tradingdays
@@ -1308,3 +1364,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b607bbb18d1b
+  - type: executable_for
+    from: SYM-rights-cmd-core-agents-test-everyagent-agentinstall
+    to: TEST-core-fief-leased-to-install
+    created_at: 2026-12-25T22:58:26.672Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4dbdc68e52b
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-maybe
+    to: TEST-execution-hand-match
+    created_at: 2026-12-26T02:27:48.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53e8ceaf8cd2
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-maybe
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:27:49.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-508bcc46b7d7
+  - type: implements
+    from: SYM-gateway-execution-handmatch-importedtrade-maybe
+    to: REQ-execution-hand-returned
+    created_at: 2026-12-26T02:27:49.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d278c1017c2

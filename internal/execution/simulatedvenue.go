@@ -39,6 +39,20 @@ func SimulatedSessions(from kernel.Date, now time.Time, loc *time.Location) ([]T
 	return out, nil
 }
 
+// SimulatedClose returns when the session of the simulated venue closes that an order sent
+// at now would trade in: at the end of the day it is in loc, or of the next trading day.
+func SimulatedClose(now time.Time, loc *time.Location) (time.Time, error) {
+	year, month, day := now.In(loc).Date()
+	d, err := kernel.NewDate(year, month, day)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("the day it is: %w", err)
+	}
+	for !SimulatedTradingDay(d) {
+		d = d.AddDays(1)
+	}
+	return midnight(d.AddDays(1), loc), nil
+}
+
 // midnight returns when d begins in loc.
 func midnight(d kernel.Date, loc *time.Location) time.Time {
 	return time.Date(d.Year(), d.Month(), d.Day(), 0, 0, 0, 0, loc)

@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"os"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
@@ -38,6 +39,7 @@ func TestManifest(t *testing.T) {
 		ClusterService:   &plugins.ClusterServiceRequest{Description: "an in-cluster HTTPS service to call instead of EODHD, at the baseUrl path, its certificate issued for the baseUrl host"},
 		Secrets:          []plugins.SecretMount{{Role: "api-token", MountPath: keyMount}, {Role: openfief.CABundleRole, MountPath: openfief.CABundleDir, Optional: true}},
 		MarketData:       true,
+		FiefInstruments:  true,
 		// It books for the institution every delivery names (D-182).
 		Institutions: []string{institution},
 		IndexLevels:  true,
@@ -89,14 +91,14 @@ func TestConfigParse(t *testing.T) {
 func TestNewConnector(t *testing.T) {
 	t.Parallel()
 	c := newConnector(http.DefaultClient, eodhd.DefaultBaseURL, config{})
-	if _, ok := c.source(fakeKey).(*eodhd.Client); !ok || c.secrets != keyMount || c.today == nil {
+	if _, ok := c.source(fakeKey).(*eodhd.Client); !ok || c.secrets != keyMount || c.now == nil {
 		t.Errorf("newConnector = %+v, want EODHD's client, the mounted Secret and the clock", c)
 	}
 }
 
 func TestToday(t *testing.T) {
 	t.Parallel()
-	if today().IsZero() {
-		t.Error("today() is the zero date")
+	if dateOf(time.Now()).IsZero() {
+		t.Error("today is the zero date")
 	}
 }

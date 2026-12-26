@@ -1245,6 +1245,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b3a3058ec162
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-reapproval-reactivation
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:14:38.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2cf60ff4fef
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-reapproval-reactivation
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:14:38.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f53c324d0dc7
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-reapproval-reactivation
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:14:38.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0825932e8e5a
+  - type: specified_by
+    from: REQ-fiefs-removed-passkey-voids
+    to: SCEN-fiefs-removed-passkey-voids
+    created_at: 2026-12-25T01:27:29.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-800c9143057e
   - type: executable_for
     from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-add
     to: TEST-core-trading-audit-rebuild
@@ -1322,6 +1350,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1399876e56ee
+  - type: covered_by
+    from: SYM-approval-execution-app-unasked-orderasking-notasked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:23:50.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e843cfcc5dd9
+  - type: implements
+    from: SYM-approval-execution-app-unasked-orderasking-notasked
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T17:23:50.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f338c2b1eb7a
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-orderworld-withdraws
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T17:29:37.989Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8bb98bdd49a
   - type: verified_by
     from: SCEN-attention-difference-left
     to: TEST-core-fief-attention
@@ -1329,3 +1378,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-008779b57262
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieftakingback-test-testtakingbackcrossestheactivation
+    to: TEST-core-approvals-taken-back
+    created_at: 2026-12-26T01:20:23.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-910fb6eaf692

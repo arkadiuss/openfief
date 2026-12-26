@@ -10,7 +10,11 @@ import (
 func MissingPricesNotes(st *viewsv1.SyncStatus) []string {
 	out := make([]string, 0, len(st.GetMissingPrices()))
 	for _, m := range st.GetMissingPrices() {
-		out = append(out, missingPricesNote(st.GetConnectorInstance(), m.GetKind(), int(m.GetCount())))
+		note := missingPricesNote(st.GetConnectorInstance(), m.GetKind(), int(m.GetCount()))
+		if m.GetSecondaryOnly() {
+			note += " You hold and target none of these: a fief may trade them, or only the plugin's configuration lists them."
+		}
+		out = append(out, note)
 	}
 	return out
 }
@@ -22,10 +26,10 @@ func missingPricesNote(instance string, kind viewsv1.MissingPricesKind, n int) s
 	switch kind {
 	case viewsv1.MissingPricesKind_MISSING_PRICES_KIND_QUOTA_USED_UP:
 		return instance + " used up its request limit for the day: " + what +
-			" got no new prices in a sync. OpenFief asks for them first in the next sync. A larger plan with the provider raises the limit."
+			" got no new prices in a sync. OpenFief asks for them first in the next sync, what you hold before the rest. A larger plan with the provider raises the limit."
 	case viewsv1.MissingPricesKind_MISSING_PRICES_KIND_TOO_MANY_REQUESTS:
 		return instance + " made too many requests in a short time: " + what +
-			" got no new prices in a sync. OpenFief asks for them first in the next sync."
+			" got no new prices in a sync. OpenFief asks for them first in the next sync, what you hold before the rest."
 	case viewsv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED:
 		return instance + " finds no listing for " + what + ", so it has no prices of them."
 	case viewsv1.MissingPricesKind_MISSING_PRICES_KIND_SEVERAL_LISTINGS:

@@ -1384,6 +1384,13 @@ message Plugin {
   bool index_readings = 20;
   // Whether its signed manifest declares index readings, approved or not.
   bool requested_index_readings = 21;
+  // Whether each sync also tells it the instruments fiefs may trade: it is a
+  // market-data connector, its signed manifest asks for them and its
+  // PluginGrant approves that (D-93, D-123).
+  bool fief_instruments = 22;
+  // Whether its signed manifest asks for the instruments fiefs may trade,
+  // approved or not.
+  bool requested_fief_instruments = 23;
 }
 
 // AttentionItemState is where an attention item stands (D-130).
@@ -1745,6 +1752,10 @@ message MissingPrices {
   int32 count = 2;
   // When the latest sync that missed any for this reason ended.
   string last_at = 3;
+  // None of the 24 hours' syncs missed one the owner holds or targets in
+  // the model portfolio for this reason: only ones that a fief may trade or
+  // that the connector's configuration alone lists.
+  bool secondary_only = 4;
 }
 
 message ListSyncStatusesRequest {}
@@ -1783,6 +1794,9 @@ message InstrumentPrice {
   // True when its source is the one the listing is valued at; another
   // source's price only cross-checks it (D-22, D-94).
   bool primary = 5;
+  // How many units were traded that day, a decimal string (D-273); empty when
+  // the source gave no volume, which isn't zero.
+  string volume = 6;
 }
 
 // InstrumentListing is one listing an instrument is held or traded under.
