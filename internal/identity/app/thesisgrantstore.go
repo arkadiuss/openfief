@@ -7,7 +7,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity"
 )
 
-// ThesisGrantStore keeps the grants of the fiefs' theses, reviews and conversations,
+// ThesisGrantStore keeps the grants of the fiefs' theses and reviews,
 // apart from the accounts' grants. *identity/postgres.Store implements it.
 type ThesisGrantStore interface {
 	Atomic

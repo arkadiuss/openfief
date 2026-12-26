@@ -131,8 +131,8 @@ func (a *access) sweepTheses(log *slog.Logger) func(context.Context) error {
 // reconcileTheses makes SpiceDB hold exactly the thesis grants in force; with the policy
 // there is nothing to do.
 //
-// It writes no grant of the demo's sessions: nothing shows them a thesis yet, and a core
-// older than the theses' relations can't start against a SpiceDB that holds one.
+// It writes no grant of the demo's sessions: none can be given yet, and a core older than
+// the theses' relations can't start against a SpiceDB that holds one.
 func (a *access) reconcileTheses(ctx context.Context) error {
 	if a.syncer == nil {
 		return nil

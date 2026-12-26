@@ -124,8 +124,8 @@ func everything() identity.FiefSight {
 }
 
 // TestWhoSeesWhatOfAFief checks the two grants of a fief's account: its numbers
-// follow the account's, its thesis in the versions it follows or followed, its reviews
-// and the conversations the theses' own, neither gives the other, and a fief in no account,
+// follow the account's, its thesis in the versions it follows or followed and its
+// reviews the theses' own, neither gives the other, and a fief in no account,
 // a version it never followed and the thesis as a whole are the owner's alone whatever
 // is held. An ended fief gives what it gave.
 func TestWhoSeesWhatOfAFief(t *testing.T) {

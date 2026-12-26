@@ -159,9 +159,9 @@ const (
 	// it is FiefActionViewThesis.
 	FiefActionView
 	// FiefActionViewThesis is reading a version of a thesis, and of a fief its
-	// thesis in the versions it has followed, its reviews and the owner's
-	// conversations with its agent. That follows a grant of its own, which nobody
-	// holds until the owner gives it.
+	// thesis in the versions it has followed and its agent's reviews. That follows a
+	// grant of its own, which nobody holds until the owner gives it. The owner's
+	// conversations with the agent aren't in it: no grant gives them.
 	FiefActionViewThesis
 )
 

@@ -142,7 +142,7 @@ func TestFiefsAreProjected(t *testing.T) {
 }
 
 // TestThesisGrantsAreProjected checks the relationships of the thesis grants: of
-// their own relations, with the demo's sessions' one only when they exist, and that
+// their own relations, with the demo's sessions' one only when it is given, and that
 // neither they nor their reconcile touch an account's grant.
 func TestThesisGrantsAreProjected(t *testing.T) {
 	t.Parallel()
@@ -183,7 +183,7 @@ func TestThesisGrantsAreProjected(t *testing.T) {
 	if err := s.ReconcileThesisGrants(t.Context(), false, load(nil)); err != nil {
 		t.Fatal(err)
 	}
-	held("nothing given, no demo", "account:a#viewer@view_plugin:ui")
+	held("nothing given", "account:a#viewer@view_plugin:ui")
 	if err := s.Theses().ProjectGrants(t.Context(), []identity.Grant{{}}); err == nil {
 		t.Error("ProjectGrants wrote a grant of nothing")
 	}

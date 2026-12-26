@@ -312,18 +312,22 @@ func setOf(ids []string) map[string]struct{} {
 
 // TestContractWhoSeesWhatOfAFief checks the two grants of a fief against the real
 // SpiceDB, for every kind of reader and every target: its numbers follow the
-// account's grant, and its thesis, reviews and conversations the theses' own, which
-// nobody but the owner and a demo's sessions has until it is given. Neither gives
-// the other, and the theses' gives nothing of the account.
+// account's grant, and its thesis and reviews the theses' own, which nobody but the
+// owner has until it is given, a demo's sessions neither. Neither gives the other, and
+// the theses' gives nothing of the account.
 func TestContractWhoSeesWhatOfAFief(t *testing.T) {
 	t.Parallel()
 	c := newContract(t)
+	all := setOf(sightAccounts())
 	for accountGrant, numbers := range sightTargets() {
 		for thesisGrant, theses := range sightTargets() {
 			c.reconcile(spicedb.Desired{Accounts: sightAccounts(), Sleeves: map[string]string{"brokerage": "offensive"}, DemoSessions: true, Grants: toEveryReader(accountGrant)})
 			c.reconcileFiefs(sightFiefs())
-			c.reconcileTheses(true, toEveryReader(thesisGrant)...)
-			c.checkSights(setOf(numbers), setOf(theses))
+			for demo, seen := range map[bool]map[string]struct{}{false: nil, true: all} {
+				c.reconcileTheses(demo, toEveryReader(thesisGrant)...)
+				c.checkSights(setOf(numbers), setOf(theses))
+				c.checkSight(identity.Caller{Holder: identity.HolderDemoSession, ID: "d"}, identity.FiefSight{Accounts: all, Theses: seen})
+			}
 		}
 	}
 }
@@ -339,22 +343,18 @@ func (c *contract) checkSights(numbers, theses map[string]struct{}) {
 			c.t.Errorf("SpiceDB: %s, given the theses of %v, views the account bonds = %v, want %v", who.Holder, theses, got, want)
 		}
 	}
-	all := setOf(sightAccounts())
 	c.checkSight(identity.Caller{Holder: identity.HolderOwner, ID: "s"}, identity.FiefSight{})
-	c.checkSight(identity.Caller{Holder: identity.HolderDemoSession, ID: "d"}, identity.FiefSight{Accounts: all, Theses: all})
 	c.checkSight(identity.Caller{}, identity.FiefSight{})
 }
 
 // TestContractAThesisGrantEnds checks that a thesis is seen from the write of its
-// grant until the write that ends it, each of them idempotent, and that a core
-// with no demo gives its sessions no thesis.
+// grant until the write that ends it, each of them idempotent.
 func TestContractAThesisGrantEnds(t *testing.T) {
 	t.Parallel()
 	c := newContract(t)
 	c.reconcile(spicedb.Desired{Accounts: sightAccounts(), DemoSessions: true})
 	c.reconcileFiefs(sightFiefs())
 	c.reconcileTheses(false)
-	c.checkSight(identity.Caller{Holder: identity.HolderDemoSession, ID: "d"}, identity.FiefSight{Accounts: setOf(sightAccounts())})
 	who := identity.Caller{Holder: identity.HolderScriptToken, ID: "0123456789abcdef"}
 	grant := []identity.Grant{viewerGrant(identity.GrantHolderScriptToken, who.ID, accountTarget("bonds"))}
 	thesis := versionOf("t2", 1)

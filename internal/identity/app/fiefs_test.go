@@ -97,8 +97,8 @@ func (f fakeFiefs) FiefsHolding(_ context.Context, r identity.FiefRecord) ([]ide
 
 // TestPolicyShowsFiefsByTheirTwoGrants checks what others than the owner see of a
 // fief over the grants table: its numbers by the account's grant, its thesis by the
-// theses' grant and by nothing else, a demo's sessions both, and nothing at all
-// while the fiefs or the grants can't be read.
+// theses' grant and by nothing else, a demo's sessions no thesis, whoever holds a grant
+// of them, and nothing at all while the fiefs or the grants can't be read.
 func TestPolicyShowsFiefsByTheirTwoGrants(t *testing.T) {
 	t.Parallel()
 	grantOf := func(holder identity.GrantHolder, target identity.GrantTarget) fakeGrantReader {
@@ -121,7 +121,7 @@ func TestPolicyShowsFiefsByTheirTwoGrants(t *testing.T) {
 		"the account's":         {held, none, fakeFiefs{}, reader, true, false, nil},
 		"the theses'":           {none, held, fakeFiefs{}, reader, false, true, nil},
 		"both":                  {held, held, fakeFiefs{}, reader, true, true, nil},
-		"a demo session":        {none, none, fakeFiefs{}, demo, true, true, nil},
+		"a demo session":        {none, held, fakeFiefs{}, demo, true, false, nil},
 		"nobody":                {held, held, fakeFiefs{}, identity.Caller{}, false, false, nil},
 		"the fiefs are down":    {held, held, fakeFiefs{errFiefsDown}, reader, false, false, errFiefsDown},
 		"the grants are down":   {down, down, fakeFiefs{}, reader, false, false, errFiefsDown},

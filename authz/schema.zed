@@ -64,7 +64,8 @@ definition household {
 	permission change_accounts = owner
 
 	// thesis_reader is granted the theses of every fief of the household,
-	// apart from what a reader sees. Every demo session has it.
+	// apart from what a reader sees. A demo's sessions have it only where the owner's
+	// grant gives it to them.
 	relation thesis_reader: person | script_token | view_plugin | demo_session:*
 
 	// view_accounts is viewing every account of the household.
@@ -96,9 +97,9 @@ definition account {
 	// owner's, a grant of the account, of its sleeve or of the household.
 	permission view = change + viewer + sleeve->view + household->view_accounts
 
-	// view_theses is reading the thesis, the reviews and the owner's
-	// conversations with the agents of the account's fiefs. It gives nothing of the
-	// account itself, and viewing the account gives none of it.
+	// view_theses is reading the theses and the agents' reviews of the account's
+	// fiefs. It gives nothing of the account itself, viewing the account gives none
+	// of it, and the owner's conversations with the agents are the owner's alone.
 	permission view_theses = change + thesis_viewer + sleeve->view_theses + household->view_theses
 }
 
@@ -125,8 +126,9 @@ definition fief {
 	// policy decision, its orders and fills: they follow its account's grant.
 	permission view = change + account->view
 
-	// view_thesis is reading its thesis in the versions it has followed, its reviews
-	// and the owner's conversations with its agent, which follow a grant of their own.
+	// view_thesis is reading its thesis in the versions it has followed and its agent's
+	// reviews, which follow a grant of their own. The owner's conversations with the
+	// agent are not in it: no grant gives them.
 	permission view_thesis = change + account->view_theses
 }
 
