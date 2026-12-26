@@ -1539,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-560637dd471b
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefvaluereads-test-testclosesarereadonceperrequestandround
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:45:45.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f95eca5d6664

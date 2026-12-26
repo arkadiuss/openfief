@@ -88,6 +88,66 @@ func (s *Store) CrossCheckedPrices(ctx context.Context) ([]valuation.Price, []va
 	return prices, checks, nil
 }
 
+// CrossCheckedPricesSince is CrossCheckedPrices with the prices of the instruments alone, dated on
+// from or later, in the same orders.
+func (s *Store) CrossCheckedPricesSince(ctx context.Context, instruments []string, from kernel.Date) ([]valuation.Price, []valuation.CrossCheckPrice, error) {
+	rows, err := s.pool.Query(ctx, `
+		SELECT instrument, date::text, close::text, currency, source FROM valuation.prices
+		WHERE instrument = ANY($1) AND date >= $2 ORDER BY instrument, date, source`, instruments, from.String())
+	if err != nil {
+		return nil, nil, fmt.Errorf("loading cross-checked prices: %w", err)
+	}
+	split, err := s.bySource(ctx, rows)
+	if err != nil {
+		return nil, nil, err
+	}
+	rows, err = s.pool.Query(ctx, `
+		SELECT instrument, date::text, close::text, currency, source FROM valuation.cross_check_prices
+		WHERE instrument = ANY($1) AND date >= $2 ORDER BY instrument, date, source`, instruments, from.String())
+	if err != nil {
+		return nil, nil, fmt.Errorf("loading cross-check prices: %w", err)
+	}
+	checks, err := withOthers(rows, split.Others)
+	return split.Own, checks, err
+}
+
+// bySource reads prices in instrument order and returns those of each instrument's own source
+// apart from the others.
+func (s *Store) bySource(ctx context.Context, rows pgx.Rows) (valuation.BySource[valuation.Price], error) {
+	var out valuation.BySource[valuation.Price]
+	all, err := pgx.CollectRows(rows, scanPrice)
+	if err != nil {
+		return valuation.BySource[valuation.Price]{}, fmt.Errorf("loading cross-checked prices: %w", err)
+	}
+	for start := 0; start < len(all); {
+		end := start
+		for end < len(all) && all[end].Instrument == all[start].Instrument {
+			end++
+		}
+		src, _, srcErr := s.SourceOf(ctx, valuation.PriceSeries(all[start].Instrument))
+		if srcErr != nil {
+			return valuation.BySource[valuation.Price]{}, srcErr
+		}
+		split := valuation.PricesBySource(all[start:end], src.Source)
+		out.Own, out.Others = append(out.Own, split.Own...), append(out.Others, split.Others...)
+		start = end
+	}
+	return out, nil
+}
+
+// withOthers reads cross-check prices and adds others, the prices of other sources, as such.
+func withOthers(rows pgx.Rows, others []valuation.Price) ([]valuation.CrossCheckPrice, error) {
+	checks, err := pgx.CollectRows(rows, scanCrossCheckPrice)
+	if err != nil {
+		return nil, fmt.Errorf("loading cross-check prices: %w", err)
+	}
+	checks = append(checks, valuation.OtherSourceChecks(others)...)
+	slices.SortStableFunc(checks, func(a, b valuation.CrossCheckPrice) int {
+		return cmp.Or(cmp.Compare(a.Instrument, b.Instrument), a.Date.Compare(b.Date), cmp.Compare(a.Source, b.Source))
+	})
+	return checks, nil
+}
+
 // PriceCheckThresholds returns the owner's threshold of each instrument
 // that has one (D-110).
 func (s *Store) PriceCheckThresholds(ctx context.Context) (valuation.Thresholds, error) {

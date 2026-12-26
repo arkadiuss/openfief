@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-128ecb53f5d4
+  - type: covered_by
+    from: SYM-honest-valuation-postgres-crosscheck-store-crosscheckedpricessince
+    to: TEST-valuation-postgres-crosscheck
+    created_at: 2026-12-26T06:43:53.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bdc77cd8d63
+  - type: implements
+    from: SYM-honest-valuation-postgres-crosscheck-store-crosscheckedpricessince
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:43:53.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41ba7c06d2e9

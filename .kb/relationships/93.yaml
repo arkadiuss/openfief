@@ -1966,3 +1966,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a95d5142ab39
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefvalue-storedcloses-read
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:42:04.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-432e587f00fa
+  - type: implements
+    from: SYM-honest-cmd-core-fiefvalue-storedcloses-read
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:42:04.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-181515a19e0e

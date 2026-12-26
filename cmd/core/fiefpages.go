@@ -118,9 +118,9 @@ func (p *fiefPages) List(ctx context.Context, after string, limit int) ([]views.
 	if err != nil {
 		return nil, err
 	}
-	out := make([]views.Fief, 0, len(listed))
+	out, once := make([]views.Fief, 0, len(listed)), readingClosesOnce(ctx)
 	for _, l := range listed {
-		f, err := p.readFief(ctx, l, around)
+		f, err := p.readFief(once, l, around)
 		if err != nil {
 			return nil, err
 		}

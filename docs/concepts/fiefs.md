@@ -100,6 +100,8 @@ The value is known as a whole or not at all. Nothing stands in for a close that 
 | `no_history` | what the fief held then was never stored, as for one opened before it was |
 | `flow_unvalued` | a gain it swept has no value yet |
 
+The closes and their price checks are read for the instruments that were held alone, from 31 days before the first moment to value on. The list of the fiefs reads those of an instrument once however many fiefs hold it, and so does each round of the drawdown watch (`readingClosesOnce`, [fiefvalue.go](../../cmd/core/fiefvalue.go)). Nothing is kept for the next one, so a price that the owner acknowledges counts from then on.
+
 A known value may still rest on closes up to five trading days old. `Book.OldestClose` returns the day of the oldest, and no day for a fief that holds only cash.
 
 **A late price hides no fall (D-246).** The check of the drawdown limit values the fief now by each holding's latest close, however old that is (`Book.LatestValue`), so while one instrument's price is late, a fall of the others still suspends the fief. A suspension that a late or corrected price would have prevented stands, and the owner approves the fief again (D-267). Only the check goes by such a value. The peak, the days' values, the value around a cash flow and the one a re-approval needs all keep the five trading days, so a fief suspended on an old price can't be approved again until a newer one is in.

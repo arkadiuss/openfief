@@ -27,6 +27,9 @@ type CrossCheckStore interface {
 	// price, and every cross-check price, a lower-ranked source's prices
 	// included (D-94).
 	CrossCheckedPrices(ctx context.Context) ([]valuation.Price, []valuation.CrossCheckPrice, error)
+	// CrossCheckedPricesSince is CrossCheckedPrices with the prices of the instruments
+	// alone, dated on from or later.
+	CrossCheckedPricesSince(ctx context.Context, instruments []string, from kernel.Date) ([]valuation.Price, []valuation.CrossCheckPrice, error)
 	// PriceCheckThresholds returns the owner's threshold of each instrument
 	// that has one (D-110).
 	PriceCheckThresholds(ctx context.Context) (valuation.Thresholds, error)
@@ -106,6 +109,25 @@ func (c *CrossChecks) PriceChecks(ctx context.Context) ([]valuation.PriceCheck, 
 		return nil, fmt.Errorf("checking prices: %w", err)
 	}
 	return checks, nil
+}
+
+// PriceChecksSince is PriceChecks with the prices of the instruments alone, dated on from or
+// later.
+func (c *CrossChecks) PriceChecksSince(ctx context.Context, instruments []string, from kernel.Date) ([]valuation.PriceCheck, error) {
+	return NewCrossChecks(&storeSince{CrossCheckStore: c.store, instruments: instruments, from: from}, nil).PriceChecks(ctx)
+}
+
+// storeSince is a store that has only the prices of the instruments dated on from or later.
+type storeSince struct {
+	CrossCheckStore
+
+	instruments []string
+	from        kernel.Date
+}
+
+// CrossCheckedPrices returns those prices.
+func (s *storeSince) CrossCheckedPrices(ctx context.Context) ([]valuation.Price, []valuation.CrossCheckPrice, error) {
+	return s.CrossCheckedPricesSince(ctx, s.instruments, s.from)
 }
 
 // SetThreshold sets, for the owner, the threshold of the price checks of

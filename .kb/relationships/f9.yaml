@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80ba74618ed4
+  - type: covered_by
+    from: SYM-honest-valuation-app-crosscheck-storesince
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:52:56.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e593178782d8
+  - type: implements
+    from: SYM-honest-valuation-app-crosscheck-storesince
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:52:56.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-467ed595ec18

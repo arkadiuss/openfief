@@ -1441,3 +1441,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f8c49f9b827
+  - type: constrains
+    from: REQ-core-fief-closes-read-once
+    to: FACT-SUBJECT-CORE-FIEF-CLOSES-READ
+    created_at: 2026-12-26T06:41:36.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a012e0df5f4
+  - type: specified_by
+    from: REQ-core-fief-closes-read-once
+    to: SCEN-core-fief-closes-read-once
+    created_at: 2026-12-26T06:41:36.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b13162b5a04b
+  - type: verified_by
+    from: REQ-core-fief-closes-read-once
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:41:36.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c8ff11eacfb

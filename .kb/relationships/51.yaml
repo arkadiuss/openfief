@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-553c3b34d302
+  - type: covered_by
+    from: SYM-honest-valuation-app-crosscheck-storesince-crosscheckedprices
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:52:48.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25ebd36148d2
+  - type: implements
+    from: SYM-honest-valuation-app-crosscheck-storesince-crosscheckedprices
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:52:48.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdbb2f628fa6

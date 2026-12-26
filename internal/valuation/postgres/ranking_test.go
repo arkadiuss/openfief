@@ -38,6 +38,10 @@ func TestOneSourcePerSeries(t *testing.T) {
 	check(t, "cross-checked prices: the source's own", []valuation.Price{eodhd2}, own, err)
 	check(t, "the other source's prices as cross-checks", valuation.OtherSourceChecks([]valuation.Price{ibkr2, ibkr3}), checks, err)
 
+	own, checks, err = store.CrossCheckedPricesSince(ctx, []string{etf}, date(t, "2026-03-02"))
+	check(t, "since a day: the source's own", []valuation.Price{eodhd2}, own, err)
+	check(t, "since a day: the other source's as cross-checks", valuation.OtherSourceChecks([]valuation.Price{ibkr2, ibkr3}), checks, err)
+
 	changed, err := store.SaveSourceRanking(ctx, valuation.KindPrices, []string{"ibkr-main", "prices-eu"}, nil)
 	if err != nil || !changed {
 		t.Fatalf("SaveSourceRanking = %v, %v; want a change", changed, err)

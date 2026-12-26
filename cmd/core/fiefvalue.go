@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"time"
 
@@ -29,7 +30,7 @@ const closesWithin = 31
 // priceChecks tells how the stored prices compare with other sources':
 // *valuationapp.CrossChecks.
 type priceChecks interface {
-	PriceChecks(ctx context.Context) ([]valuation.PriceCheck, error)
+	PriceChecksSince(ctx context.Context, instruments []string, from kernel.Date) ([]valuation.PriceCheck, error)
 }
 
 var _ priceChecks = (*valuationapp.CrossChecks)(nil)
@@ -67,16 +68,15 @@ func (s *storedCloses) ClosesAt(ctx context.Context, ins []ledger.Instrument, mo
 	if len(ins) == 0 || len(moments) == 0 {
 		return out, nil
 	}
-	disputed, err := s.disputed(ctx)
+	read, err := s.read(ctx, ins, moments)
 	if err != nil {
 		return nil, err
 	}
 	for _, in := range ins {
-		h, err := s.history(ctx, in, moments)
+		h, err := s.history(ctx, in, read[in], moments)
 		if err != nil {
 			return nil, err
 		}
-		h.disputed = disputed[in.String()]
 		for i, at := range moments {
 			if out[i][in], err = h.closeAt(at); err != nil {
 				return nil, fmt.Errorf("the close of %s: %w", in, err)
@@ -86,14 +86,109 @@ func (s *storedCloses) ClosesAt(ctx context.Context, ins []ledger.Instrument, mo
 	return out, nil
 }
 
-// disputed returns, by instrument as the prices write it, the days whose price another
-// source's differs from and the owner hasn't acknowledged.
-func (s *storedCloses) disputed(ctx context.Context) (map[string]map[kernel.Date]bool, error) {
-	checks, err := s.checks.PriceChecks(ctx)
+// closesRead are what was read of the instruments' closes for one request or one round, so that
+// the fiefs that hold the same share it. It isn't for more than one goroutine.
+type closesRead struct {
+	of map[ledger.Instrument]*pricesRead
+}
+
+type closesReadKey struct{}
+
+// readingClosesOnce returns ctx for one request or one round over several fiefs: under it the
+// closes of an instrument are read once. It must not outlast that, or a price that comes later
+// or is acknowledged is never seen.
+func readingClosesOnce(ctx context.Context) context.Context {
+	return context.WithValue(ctx, closesReadKey{}, &closesRead{of: map[ledger.Instrument]*pricesRead{}})
+}
+
+// pricesRead are the stored prices of an instrument from the day from to the day to, in date
+// order, and the days of those that are disputed: whose price another source's differs from, which
+// the owner hasn't acknowledged.
+type pricesRead struct {
+	from, to kernel.Date
+	prices   []valuation.Price
+	disputed map[kernel.Date]bool
+}
+
+// read returns what is stored of each instrument's prices that the closes at the moments need.
+func (s *storedCloses) read(ctx context.Context, ins []ledger.Instrument, moments []time.Time) (map[ledger.Instrument]*pricesRead, error) {
+	need, err := readFor(moments)
+	if err != nil {
+		return nil, err
+	}
+	once, ok := ctx.Value(closesReadKey{}).(*closesRead)
+	if !ok {
+		once = &closesRead{of: map[ledger.Instrument]*pricesRead{}}
+	}
+	var lacking []string
+	read := map[ledger.Instrument]*pricesRead{}
+	for _, in := range ins {
+		if had := once.of[in]; had != nil && had.covers(need) {
+			continue
+		}
+		p := &pricesRead{from: need.from, to: need.to}
+		if p.prices, err = s.prices.PricesBetween(ctx, in.String(), p.from, p.to); err != nil {
+			return nil, fmt.Errorf("the stored closes of %s: %w", in, err)
+		}
+		read[in], lacking = p, append(lacking, in.String())
+	}
+	disputed, err := s.disputed(ctx, lacking, need.from)
+	if err != nil {
+		return nil, err
+	}
+	for in, p := range read {
+		p.disputed = disputed[in.String()]
+	}
+	maps.Copy(once.of, read) // only now that it is known which are disputed
+	out := make(map[ledger.Instrument]*pricesRead, len(ins))
+	for _, in := range ins {
+		out[in] = once.of[in].within(need)
+	}
+	return out, nil
+}
+
+// readFor returns the days, without their prices, that closes at the moments need.
+func readFor(moments []time.Time) (*pricesRead, error) {
+	first, err := utcDay(slices.MinFunc(moments, time.Time.Compare))
+	if err != nil {
+		return nil, err
+	}
+	last, err := utcDay(slices.MaxFunc(moments, time.Time.Compare))
+	if err != nil {
+		return nil, err
+	}
+	// Past the last moment too: whether a close is still provisional shows by a later one.
+	return &pricesRead{from: first.AddDays(-closesWithin), to: last.AddDays(closesWithin)}, nil
+}
+
+// covers says whether p has all the days of need.
+func (p *pricesRead) covers(need *pricesRead) bool {
+	return !need.from.Before(p.from) && !need.to.After(p.to)
+}
+
+// within returns those of the days of need.
+func (p *pricesRead) within(need *pricesRead) *pricesRead {
+	out := &pricesRead{from: need.from, to: need.to, disputed: p.disputed}
+	for i := range p.prices {
+		if day := p.prices[i].Date; !day.Before(need.from) && !day.After(need.to) {
+			out.prices = append(out.prices, p.prices[i])
+		}
+	}
+	return out
+}
+
+// disputed returns, by instrument as the prices write it, the days from the day from on whose
+// price another source's differs from and the owner hasn't acknowledged. It is to be asked after
+// the prices are read, so that none of them is newer than its check.
+func (s *storedCloses) disputed(ctx context.Context, instruments []string, from kernel.Date) (map[string]map[kernel.Date]bool, error) {
+	out := map[string]map[kernel.Date]bool{}
+	if len(instruments) == 0 {
+		return out, nil
+	}
+	checks, err := s.checks.PriceChecksSince(ctx, instruments, from)
 	if err != nil {
 		return nil, fmt.Errorf("the price checks: %w", err)
 	}
-	out := map[string]map[kernel.Date]bool{}
 	for i := range checks {
 		c := &checks[i]
 		if c.Status != valuation.PriceFlagged || c.Acknowledged {
@@ -120,27 +215,15 @@ type closeHistory struct {
 	overdue bool
 }
 
-// history reads the closes and the calendar that closes at the moments need.
-func (s *storedCloses) history(ctx context.Context, in ledger.Instrument, moments []time.Time) (*closeHistory, error) {
-	first, last := slices.MinFunc(moments, time.Time.Compare), slices.MaxFunc(moments, time.Time.Compare)
-	from, err := utcDay(first)
-	if err != nil {
-		return nil, err
-	}
-	to, err := utcDay(last)
-	if err != nil {
-		return nil, err
-	}
-	// Past the last moment too: whether a close is still provisional shows by a later one.
-	prices, err := s.prices.PricesBetween(ctx, in.String(), from.AddDays(-closesWithin), to.AddDays(closesWithin))
-	if err != nil {
-		return nil, fmt.Errorf("the stored closes of %s: %w", in, err)
-	}
-	out := &closeHistory{prices: prices}
+// history returns the closes stored with the calendar that closes at the moments need.
+func (s *storedCloses) history(ctx context.Context, in ledger.Instrument, stored *pricesRead, moments []time.Time) (*closeHistory, error) {
+	last, prices := slices.MaxFunc(moments, time.Time.Compare), stored.prices
+	out := &closeHistory{prices: prices, disputed: stored.disputed}
 	if len(prices) == 0 {
 		return out, nil
 	}
 	oldest := &prices[0]
+	var err error
 	out.calendar, err = s.calendars.Sessions(ctx, in, &execution.LatestPrice{Instrument: in, Price: oldest.Close, Session: oldest.Date, Source: oldest.Source}, last)
 	switch {
 	case errors.Is(err, errNoCalendar):

@@ -47,7 +47,13 @@ func (f *valuedFixture) restart(t *testing.T) {
 	noErr(t, "the prices' store", err)
 	closes, err := newStoredCloses(f.pool, f.venue)
 	noErr(t, "the closes", err)
-	f.closes, f.worth = store, fiefsapp.NewWorth(f.store, closes, time.UTC)
+	f.closes = store
+	f.valuedBy(fiefsapp.NewWorth(f.store, closes, time.UTC))
+}
+
+// valuedBy makes the use cases that value a fief by worth.
+func (f *valuedFixture) valuedBy(worth *fiefsapp.Worth) {
+	f.worth = worth
 	intents := executionpg.New(joined(f.pool))
 	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.worth, intents, f.outbox).WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
 	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, f.outbox)

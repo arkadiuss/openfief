@@ -356169,3 +356169,324 @@ symbols:
         target: TEST-views-fief-waiting
       - type: implements
         target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-cmd-core-fiefvalue-readingclosesonce
+    title: readingClosesOnce
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:51:38.504Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-cmd-core-fiefvalue-storedcloses-read
+    title: storedCloses.read
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:51:45.878Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-cmd-core-fiefvalue-readfor
+    title: readFor
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:51:53.364Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-cmd-core-fiefvalue-pricesread-covers
+    title: pricesRead.covers
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:52:01.024Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-cmd-core-fiefvalue-pricesread-within
+    title: pricesRead.within
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:52:08.285Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-cmd-core-fiefvalue-closesread
+    title: closesRead
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:52:15.392Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-cmd-core-fiefvalue-closesreadkey
+    title: closesReadKey
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:52:22.885Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-cmd-core-fiefvalue-pricesread
+    title: pricesRead
+    status: active
+    sourceFile: cmd/core/fiefvalue.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:52:29.775Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-valuation-app-crosscheck-crosschecks-pricecheckssince
+    title: CrossChecks.PriceChecksSince
+    status: active
+    sourceFile: internal/valuation/app/crosscheck.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:52:36.878Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-valuation-postgres-crosscheck-store-crosscheckedpricessince
+    title: Store.CrossCheckedPricesSince
+    status: active
+    sourceFile: internal/valuation/postgres/crosscheck.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:53:00.344Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-crosscheck
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-valuation-postgres-crosscheck-store-bysource
+    title: Store.bySource
+    status: active
+    sourceFile: internal/valuation/postgres/crosscheck.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:53:08.309Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-crosscheck
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-valuation-postgres-crosscheck-withothers
+    title: withOthers
+    status: active
+    sourceFile: internal/valuation/postgres/crosscheck.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:53:16.151Z
+    relationships:
+      - type: covered_by
+        target: TEST-valuation-postgres-crosscheck
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-cmd-core-fiefvaluereads-test-countedreads-pricesbetween
+    title: countedReads.PricesBetween
+    status: active
+    sourceFile: cmd/core/fiefvaluereads_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:53:23.952Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-closes-read
+  - id: SYM-honest-cmd-core-fiefvaluereads-test-countedreads-pricecheckssince
+    title: countedReads.PriceChecksSince
+    status: active
+    sourceFile: cmd/core/fiefvaluereads_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:53:31.401Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-closes-read
+  - id: SYM-honest-cmd-core-fiefvaluereads-test-countedreads-since
+    title: countedReads.since
+    status: active
+    sourceFile: cmd/core/fiefvaluereads_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:53:38.657Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-closes-read
+  - id: SYM-honest-cmd-core-fiefvaluereads-test-valuedfixture-counted
+    title: valuedFixture.counted
+    status: active
+    sourceFile: cmd/core/fiefvaluereads_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:53:45.893Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-closes-read
+  - id: SYM-honest-cmd-core-fiefvaluereads-test-testclosesarereadonceperrequestandround
+    title: TestClosesAreReadOncePerRequestAndRound
+    status: active
+    sourceFile: cmd/core/fiefvaluereads_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:53:53.148Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-closes-read
+  - id: SYM-honest-cmd-core-fiefvaluereads-test-testpriceswhosechecksfailarereadagain
+    title: TestPricesWhoseChecksFailAreReadAgain
+    status: active
+    sourceFile: cmd/core/fiefvaluereads_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:54:00.295Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-closes-read
+  - id: SYM-honest-cmd-core-fiefvaluereads-test-countedreads
+    title: countedReads
+    status: active
+    sourceFile: cmd/core/fiefvaluereads_test.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:54:07.443Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-closes-read
+  - id: SYM-honest-cmd-core-crosscheck-test-memcrosschecks-crosscheckedpricessince
+    title: memCrossChecks.CrossCheckedPricesSince
+    status: active
+    sourceFile: cmd/core/crosscheck_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:54:14.688Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-crosscheck
+  - id: SYM-honest-cmd-core-fiefvalue-test-valuedfixture-valuedby
+    title: valuedFixture.valuedBy
+    status: active
+    sourceFile: cmd/core/fiefvalue_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:54:21.559Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-value
+  - id: SYM-honest-valuation-app-crosscheck-test-fakecrosschecks-crosscheckedpricessince
+    title: fakeCrossChecks.CrossCheckedPricesSince
+    status: active
+    sourceFile: internal/valuation/app/crosscheck_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:54:28.604Z
+    relationships:
+      - type: executable_for
+        target: TEST-valuation-app-crosscheck
+  - id: SYM-honest-valuation-app-crosscheck-storesince-crosscheckedprices
+    title: storeSince.CrossCheckedPrices
+    status: active
+    sourceFile: internal/valuation/app/crosscheck.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:52:44.441Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once
+  - id: SYM-honest-valuation-app-crosscheck-storesince
+    title: storeSince
+    status: active
+    sourceFile: internal/valuation/app/crosscheck.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's message with a review of the fief's page, whose third point measured the time to list fiefs, under author decisions D-94, D-112 and D-246 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:52:52.594Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-closes-read
+      - type: implements
+        target: REQ-core-fief-closes-read-once

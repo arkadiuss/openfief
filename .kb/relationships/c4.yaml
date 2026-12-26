@@ -1756,3 +1756,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcd7c88bbb5b
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefvaluereads-test-countedreads-pricecheckssince
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:44:59.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fd650cc405c
