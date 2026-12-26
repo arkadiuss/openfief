@@ -6,6 +6,7 @@ import (
 	"slices"
 	"testing"
 
+	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
@@ -165,5 +166,51 @@ func TestSettlingFailsWhileTheFiefIsUnknown(t *testing.T) {
 				t.Errorf("the fief is %s with %v, want it suspended for %v", got.State, got.Breaches, want)
 			}
 		})
+	}
+}
+
+// TestOwnerIsToldOfFeesPastTheirReservation has the broker charge its flat fee on each of three
+// parts of a buy and of a sale, for each of which one fee is reserved: every part is booked, the
+// fief trades on, and the owner is told once of each order (D-247), for good once they resolved it.
+func TestOwnerIsToldOfFeesPastTheirReservation(t *testing.T) {
+	t.Parallel()
+	f, told := newToldLedger(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	part := func(i execution.IntentID, id string, n int64) {
+		t.Helper()
+		booked, err := f.fill(t, i, f.fillOf(t, id, n))
+		noErr(t, "filling", err)
+		if booked.Fief != fiefs.StateActive {
+			t.Fatalf("after %s the fief is %s with %v", id, booked.Fief, booked.Booking.Breaches)
+		}
+	}
+	const item = "fees-past-reserved account-1/"
+	buy := f.place(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	part(buy, "exec-1", 4)
+	part(buy, "exec-2", 4)
+	if it, there := told.sweep(t)[item+string(buy)]; there {
+		t.Errorf("told of the buy while its reservation covers it: %s", it.Current().Detail)
+	}
+	part(buy, "exec-3", 2)
+	items := told.sweep(t)
+	says(t, items, item+string(buy), "The fees of a buy of ")
+	says(t, items, item+string(buy), "it can still sell and not buy")
+	_, err := told.items.Resolve(t.Context(), "origin", "session", items[item+string(buy)].ID)
+	noErr(t, "resolving", err)
+	_, err = f.ledger.Settle(t.Context(), buy)
+	noErr(t, "settling", err)
+	sale := f.place(t, "fief-1", "sell-1", execution.SideSell, 10)
+	for n, id := range []string{"exec-4", "exec-5", "exec-6"} {
+		part(sale, id, []int64{4, 4, 2}[n])
+	}
+	items = told.sweep(t)
+	says(t, items, item+string(sale), "The fees of a sale of ")
+	if got := items[item+string(buy)].State(); got != attentiondomain.StateResolved {
+		t.Errorf("the item the owner resolved is %s", got)
+	}
+	for _, b := range f.get(t, "fief-1").Fief.Breaches {
+		if b.Kind != fiefs.BreachFeePastReservation || b.Cause != "" {
+			t.Errorf("the fief reads back with %+v, want fees past their reservation that suspend nothing", b)
+		}
 	}
 }

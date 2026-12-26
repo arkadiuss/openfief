@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fill.go",
   "symbol": "Budget.Commit",
   "verdict": "keeps",
-  "note": "Keeps: only the call that judges the fee changed: it now also sees the order's earlier fills. The exit fee is reserved as before, rounded up to the smallest unit, so never less. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the exit-fee reserve of the bought units still moves to the holding, and units past the reservation get one of their own; the change is in the breaches alone. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:0ef2b8667a783d604c2887d34c045a9b29d411dd164c430119ab9feb4f689ad7",
-  "codeHash": "sha256:7d7b33851fc90fcfa8cf409339d1c7693f6c266c3b42e802446994c677c671ce",
-  "startLine": 242,
-  "endLine": 276,
-  "recordedAt": "2026-12-25T19:12:55.690Z"
+  "codeHash": "sha256:fe0182d78d3a3c7cfebadd904c556ef6368cd31dd2230f4c8603ff1f23ee5c20",
+  "startLine": 248,
+  "endLine": 285,
+  "recordedAt": "2026-12-26T15:22:10.633Z"
 }

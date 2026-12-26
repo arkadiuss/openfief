@@ -257,7 +257,7 @@ func wrongReport(t *testing.T, before *fiefs.Budget, got *outcome, over, rose bo
 	case got.repeated:
 		return changedByRepeat(t, before, got)
 	case got.booking != nil:
-		if over != slices.Contains(got.booking.Breaches, fiefs.BreachPastLease) {
+		if misreported(got.booking, over && rose) {
 			return "usage " + after.Used().String() + " against the lease and breaches " + fmt.Sprint(got.booking.Breaches) + " disagree"
 		}
 	case got.released != nil:
@@ -268,6 +268,15 @@ func wrongReport(t *testing.T, before *fiefs.Budget, got *outcome, over, rose bo
 		return "a request took the usage " + after.Used().String() + " past the lease " + after.Lease().Amount().String()
 	}
 	return ""
+}
+
+// misreported says whether the fill of booking doesn't say that it took the usage further past
+// the lease, or says it wrongly. One that did by its fee alone may say only that (D-247).
+func misreported(booking *fiefs.Booking, further bool) bool {
+	if slices.Contains(booking.Breaches, fiefs.BreachPastLease) {
+		return !further
+	}
+	return further && !slices.Contains(booking.Breaches, fiefs.BreachFeePastReservation)
 }
 
 // changedByRepeat says how a repeated fill changed the budget, which it

@@ -19,6 +19,11 @@ const (
 	// handed over, so the fill is the account's, outside any fief (D-247). It
 	// stands for good. Subject: the account and the intent.
 	KindOutsideFiefFill = "fill-outside-fief"
+	// KindFeesPastReserved is an order of a fief whose fees came to more than was reserved
+	// for it, though the fee schedule explains each, as when a broker charges its minimum on
+	// each part (D-247). The fief isn't suspended for it. It stands for good. Subject: the
+	// account and the intent.
+	KindFeesPastReserved = "fees-past-reserved"
 	// KindFiefSuspended is a fief that is suspended (D-239), unless a kill that
 	// stands is why (KindKillStands). It clears once the fief is active again or
 	// revoked. Subject: the account and the fief.
@@ -99,7 +104,7 @@ const (
 // TradingKinds returns every kind of what agent trading needs the owner for.
 func TradingKinds() []Kind {
 	return []Kind{
-		KindDirectTrade, KindOutsideFiefFill, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
+		KindDirectTrade, KindOutsideFiefFill, KindFeesPastReserved, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
 		KindBrokerReportUnbooked, KindComparisonLate, KindOrdersUnwatched, KindIntentsStuck, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
 		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
 		KindAgentNotWoken, KindFiefAgentLost, KindFiefNotStarted, KindFiefUnvalued, KindFiefUnwatched, KindFiefUnjudged, KindOrderNotAsked,
@@ -109,7 +114,7 @@ func TradingKinds() []Kind {
 // tradingEvent says whether k is a kind of something that happened and stays so: no
 // check clears its item, so the owner resolves it.
 func tradingEvent(k Kind) bool {
-	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft ||
+	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindFeesPastReserved || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft ||
 		k == KindFiefNotStarted
 }
 

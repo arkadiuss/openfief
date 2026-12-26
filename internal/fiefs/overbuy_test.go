@@ -122,7 +122,7 @@ func overItsLease(t *testing.T, fees feeTable) *fiefs.Fief {
 }
 
 // sellWhole books the one fill of the exit e, at its limit, and checks that it
-// sells the whole holding and raises no breach but for the usage still past the
+// sells the whole holding and raises no breach, though the usage is still past the
 // lease.
 func sellWhole(t *testing.T, f *fiefs.Fief, e *fiefs.Exit, fees feeTable) *fiefs.Fief {
 	t.Helper()
@@ -134,8 +134,8 @@ func sellWhole(t *testing.T, f *fiefs.Fief, e *fiefs.Exit, fees feeTable) *fiefs
 		ID: fillID(), Instrument: e.Instrument, Units: e.Units, Price: e.Limit,
 		LotsCost: brought, Proceeds: brought, Fee: feeOf(t, fees, e.Units, e.Limit),
 	}, fees)
-	if err != nil || slices.ContainsFunc(booking.Breaches, func(b fiefs.Breach) bool { return b != fiefs.BreachPastLease }) {
-		t.Fatalf("selling %s: %v, %v; want no breach over its fee", e.Reservation, booking.Breaches, err)
+	if err != nil || booking.Breached() {
+		t.Fatalf("selling %s: %v, %v; want no breach", e.Reservation, booking.Breaches, err)
 	}
 	return then(t)(next.Release(e.Reservation))
 }

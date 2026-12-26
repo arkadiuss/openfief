@@ -1903,3 +1903,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ccebcd912ee1
+  - type: covered_by
+    from: SYM-approval-fiefs-fill-budget-feeunchecked
+    to: TEST-fiefs-budget
+    created_at: 2026-12-26T08:35:28.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5a1f7122412
+  - type: covered_by
+    from: SYM-approval-fiefs-fill-budget-feeunchecked
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T08:35:28.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-870adf8bd769
+  - type: implements
+    from: SYM-approval-fiefs-fill-budget-feeunchecked
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-26T08:35:28.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1d6ad9e6052

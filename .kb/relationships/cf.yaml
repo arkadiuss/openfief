@@ -1994,3 +1994,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6c9f1cef030a
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-feebreaches
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T08:35:37.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a427d3c0020

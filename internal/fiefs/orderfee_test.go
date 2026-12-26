@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // TestSettlingJudgesTheFeesOfWhatFilled settles orders whose rest was cancelled or whose fees
@@ -81,4 +82,201 @@ func TestPartOfAHoldingIsSoldAtAFullLease(t *testing.T) {
 		t.Errorf("a second order of part of it: %v, want ErrNotAvailable, since three fees are more than one", err)
 	}
 	must(t)(first.ReserveSale("s-2", saleReservation(t, 2, "100", "0"), third))
+}
+
+// partFees is a fee schedule for each way a broker's fee for a part of an order comes to more
+// than the part's share of the whole order's: its minimum charged each time, and its rounding.
+func partFees() map[string]feeTable {
+	return map[string]feeTable{"a minimum": minFee(), "rounding": {rate: kernel.NewDecimal(12345, -7)}}
+}
+
+// TestTheFeeOfEachPartSuspendsNothing books an order in 5 parts of 2 units at its limit, each
+// charged what the fee schedule says, which together passes the one fee reserved for it (D-247),
+// a buy's and a sale's, of a fief with room in its lease and of one that uses all of it. Every
+// part is booked, the fief stays active and settling the order finds nothing. With no room a
+// buy's fees take the usage past the lease: then nothing is available, another buy is refused,
+// and the holding still sells whole in one order. A sale's don't, since each part gives back
+// what its units cost.
+func TestTheFeeOfEachPartSuspendsNothing(t *testing.T) {
+	t.Parallel()
+	for kind, fees := range partFees() {
+		for name, tt := range map[string]struct{ sells, full bool }{
+			"a buy": {false, false}, "a buy at a used lease": {false, true}, "a sale": {true, false}, "a sale at a used lease": {true, true},
+		} {
+			t.Run(kind+", "+name, func(t *testing.T) {
+				t.Parallel()
+				partsAreExplained(t, fees, tt.sells, tt.full)
+			})
+		}
+	}
+}
+
+// partsAreExplained books the order in parts and checks what the fief is then.
+func partsAreExplained(t *testing.T, fees feeTable, sells, full bool) {
+	t.Helper()
+	f, order := inParts(t, fees, sells, full)
+	if !slices.ContainsFunc(f.Breaches, func(r fiefs.BreachRecord) bool { return r.Kind == fiefs.BreachFeePastReservation }) {
+		t.Error("no part passed the reservation")
+	}
+	settled := then(t)(f.SettleFees(order, sells, fees))
+	if settled.State != fiefs.StateActive || len(settled.Breaches) != len(f.Breaches) {
+		t.Errorf("settled: %s with %v; want active with %v", settled.State, settled.Breaches, f.Breaches)
+	}
+	over := f.Budget.Used().Amount().Cmp(f.Budget.Lease().Amount().Amount()) > 0
+	if over != (full && !sells) {
+		t.Errorf("it uses %s of %s", f.Budget.Used(), f.Budget.Lease().Amount())
+	}
+	if over {
+		overItsLeaseByFees(t, settled, fees)
+	}
+}
+
+// inParts returns an active fief that booked its order of 10 units of TESTA in 5 parts, and
+// the order's fees; full has it use the rest of its lease before the first.
+func inParts(t *testing.T, fees feeTable, sells, full bool) (*fiefs.Fief, *fiefs.OrderFees) {
+	t.Helper()
+	f := fiefIn(t, fiefs.StateActive)
+	if sells {
+		// Bought at no fee, and with the reserve of its exit.
+		f.Budget = must(t)(f.Budget.Reserve("b-1", buyReservation(t, 10, "100", "0"), fees))
+		f.Budget, _ = mustBook(t)(f.Budget.Commit("b-1", purchase(t, 10, "1000", "0"), fees))
+		f.Budget = mustRelease(t)(f.Budget.Release("b-1"))
+		f = then(t)(f.ReserveSale("i-1", saleReservation(t, 10, "100", "0"), fees))
+	} else {
+		f = then(t)(f.Reserve("i-1", buyReservation(t, 10, "100", "0"), fees))
+	}
+	if full {
+		f = then(t)(f.Reserve("i-2", &fiefs.BuyReservation{Instrument: testb(t), Units: units(1), Limit: f.Budget.Available(), Fee: pln(t, "0")}, noFees()))
+		equalMoney(t, "available", f.Budget.Available(), pln(t, "0"))
+	}
+	order := &fiefs.OrderFees{Units: units(10), Limit: pln(t, "100")}
+	for range 5 {
+		fee := feeOf(t, fees, units(2), pln(t, "100")).MinorUp()
+		part := fiefs.Filled{ID: fillID(), Units: units(2), Price: pln(t, "100"), Fee: fee}
+		f = bookPart(t, f, &part, order, sells, fees)
+		order.Earlier = append(order.Earlier, part)
+	}
+	charged := pln(t, "0").Amount()
+	for i := range order.Earlier {
+		charged = charged.Add(order.Earlier[i].Fee.Amount())
+	}
+	equalMoney(t, "the fees paid", f.Budget.Usage().Shortfall, kernel.NewMoney(charged, order.Limit.Currency()))
+	return f, order
+}
+
+// bookPart books part of the order i-1 at the price its units cost, and checks that it raises
+// fee_past_reservation at most and leaves the fief active.
+func bookPart(t *testing.T, f *fiefs.Fief, part *fiefs.Filled, order *fiefs.OrderFees, sells bool, fees feeTable) *fiefs.Fief {
+	t.Helper()
+	next, breaches := bookAt(t, f, part, order, sells, fees)
+	if next.State != fiefs.StateActive || slices.ContainsFunc(breaches, func(b fiefs.Breach) bool { return b != fiefs.BreachFeePastReservation }) {
+		t.Fatalf("a part of the order: %s, breaches %v; want active, past its reservation by its fee at most", next.State, breaches)
+	}
+	return next
+}
+
+// bookAt books part of the order i-1 and returns the fief and the breaches.
+func bookAt(t *testing.T, f *fiefs.Fief, part *fiefs.Filled, order *fiefs.OrderFees, sells bool, fees feeTable) (*fiefs.Fief, []fiefs.Breach) {
+	t.Helper()
+	var (
+		next    fiefs.Fief
+		booking fiefs.Booking
+		err     error
+	)
+	worth := part.Price.Mul(part.Units.Decimal())
+	if sells {
+		next, booking, err = f.Sell("i-1", &fiefs.Sale{
+			ID: part.ID, Instrument: testa(t), Units: part.Units, Price: part.Price, LotsCost: worth, Proceeds: worth, Fee: part.Fee, Order: *order,
+		}, fees)
+	} else {
+		next, booking, err = f.Commit("i-1", &fiefs.Purchase{
+			ID: part.ID, Instrument: testa(t), Units: part.Units, Price: part.Price, Cost: worth, Fee: part.Fee, Order: *order,
+		}, fees)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	return &next, booking.Breaches
+}
+
+// overItsLeaseByFees checks what the active fief f, whose order i-1 is over and whose fees took it past its
+// lease, may still do: buy nothing, and sell a whole holding in one order that raises no breach.
+func overItsLeaseByFees(t *testing.T, f *fiefs.Fief, fees feeTable) {
+	t.Helper()
+	f = then(t)(f.Release("i-1"))
+	equalMoney(t, "available", f.Budget.Available(), pln(t, "0"))
+	if _, err := f.Reserve("i-3", buyReservation(t, 1, "0.01", "0"), noFees()); !errors.Is(err, fiefs.ErrNotAvailable) {
+		t.Errorf("a buy of a grosz: %v, want ErrNotAvailable", err)
+	}
+	held := f.Budget.Units(testa(t))
+	f = then(t)(f.ReserveSale("s-1", &fiefs.SaleReservation{Instrument: testa(t), Units: held, Limit: pln(t, "100"), Fee: pln(t, "0")}, fees))
+	f = sellWhole(t, f, &fiefs.Exit{Reservation: "s-1", Instrument: testa(t), Units: held, Limit: pln(t, "100")}, fees)
+	if f.State != fiefs.StateActive {
+		t.Errorf("the fief is %s after its exit, want active", f.State)
+	}
+}
+
+// TestTheBoundOfAFeePastItsReservation checks where fee_past_reservation ends (feeBreaches), a
+// grosz on either side: the overrun is no more than the fees of the order so far that the
+// schedule explains, a buy isn't priced past its limit, and what the schedule doesn't explain
+// is told of as before. Beyond the bound the fief is suspended.
+func TestTheBoundOfAFeePastItsReservation(t *testing.T) {
+	t.Parallel()
+	const byFee, past, schedule = fiefs.BreachFeePastReservation, fiefs.BreachPastReservation, fiefs.BreachPastFeeSchedule
+	for name, tt := range map[string]struct {
+		sells bool
+		// holds is the fee the reservation holds.
+		holds string
+		// told are the fees of the two parts before, as the order's record has them; each took
+		// 10 PLN.
+		told      [2]string
+		cost, fee string
+		want      []fiefs.Breach
+	}{
+		"a buy's overrun of all the fees":               {false, "0", [2]string{"10", "10"}, "100", "10", []fiefs.Breach{byFee}},
+		"a buy's, a grosz more than the fees explain":   {false, "0", [2]string{"10", "9.99"}, "100", "10", []fiefs.Breach{past}},
+		"a buy's, priced a grosz past its limit":        {false, "5", [2]string{"10", "10"}, "100.01", "10", []fiefs.Breach{past}},
+		"a buy's fee, a grosz more than the schedule's": {false, "0", [2]string{"10", "10"}, "100", "10.01", []fiefs.Breach{schedule, byFee}},
+		"a sale's fee": {true, "0", [2]string{"10", "10"}, "100", "10", []fiefs.Breach{byFee}},
+		"a sale's fee, a grosz more than the schedule's": {true, "0", [2]string{"10", "10"}, "100", "10.01", []fiefs.Breach{schedule, byFee}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f, order := twoOfThree(t, tt.sells, tt.holds, tt.told)
+			last := fiefs.Filled{ID: fillID(), Units: units(1), Price: pln(t, tt.cost), Fee: pln(t, tt.fee)}
+			next, breaches := bookAt(t, f, &last, order, tt.sells, minFee())
+			if !slices.Equal(breaches, tt.want) {
+				t.Fatalf("breaches = %v; want %v", breaches, tt.want)
+			}
+			want := fiefs.StateSuspended
+			if slices.Equal(tt.want, []fiefs.Breach{byFee}) {
+				want = fiefs.StateActive
+			}
+			if next.State != want {
+				t.Errorf("the fief is %s, want %s", next.State, want)
+			}
+		})
+	}
+}
+
+// twoOfThree returns a fief that booked two parts of its order of 3 units, for a fee of 10 PLN
+// each, with holds PLN reserved for the order's fee, and the order, whose record has told as
+// their fees.
+func twoOfThree(t *testing.T, sells bool, holds string, told [2]string) (*fiefs.Fief, *fiefs.OrderFees) {
+	t.Helper()
+	f := fiefIn(t, fiefs.StateActive)
+	if sells {
+		f.Budget = buy(t, &f.Budget, 3, "300", "0")
+		f = then(t)(f.ReserveSale("i-1", saleReservation(t, 3, "100", holds), noFees()))
+	} else {
+		f = then(t)(f.Reserve("i-1", buyReservation(t, 3, "100", holds), noFees()))
+	}
+	order := &fiefs.OrderFees{Units: units(3), Limit: pln(t, "100")}
+	for _, fee := range told {
+		part := fiefs.Filled{ID: fillID(), Units: units(1), Price: pln(t, "100"), Fee: pln(t, "10")}
+		f = bookPart(t, f, &part, order, sells, minFee())
+		part.Fee = pln(t, fee)
+		order.Earlier = append(order.Earlier, part)
+	}
+	return f, order
 }

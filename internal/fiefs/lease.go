@@ -591,10 +591,6 @@ func (b *Budget) returnExit(in ledger.Instrument, m kernel.Money, released *Rele
 	released.Returned, released.Exit = m, b.zero()
 }
 
-// over says whether the usage is above the lease, as only a booked fill can
-// make it.
-func (b *Budget) over() bool { return b.Used().Amount().Cmp(b.lease.amount.Amount()) > 0 }
-
 // fill applies amount to the shortfall and returns what is left of it: what
 // goes to the offensive sleeve, or for a sale's gain what compound may grow
 // the lease by first (gain). A non-positive amount changes nothing and

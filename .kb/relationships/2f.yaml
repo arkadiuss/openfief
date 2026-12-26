@@ -1413,3 +1413,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-80e61bf627bc
+  - type: executable_for
+    from: SYM-approval-attention-app-trading-test-faketrading-feespastreserved
+    to: TEST-attention-app-trading
+    created_at: 2026-12-26T08:38:44.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6a2bec6f8c2

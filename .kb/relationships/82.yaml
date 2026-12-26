@@ -1259,13 +1259,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d895212e121
-  - type: implements
-    from: SYM-m1-fiefs-fill-budget-sell
-    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
-    created_at: 2026-12-23T11:09:31.973Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-36312e61a158
   - type: covered_by
     from: SYM-approval-identity-auditapproval-validateapprovalentry
     to: TEST-identity-approval-audit-domain
@@ -1700,3 +1693,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-812909fe272b
+  - type: covered_by
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T08:36:10.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d674853029d8
+  - type: implements
+    from: SYM-m1-fiefs-fill-budget-sell
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+    created_at: 2026-12-26T15:05:03.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-443fdae89a2a

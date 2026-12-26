@@ -56,19 +56,29 @@ func (f *Fief) toldOfFees(fills []Filled) bool {
 	})
 }
 
-// pastSchedule returns the part of f's fee that no reading of the fee schedule explains: what
-// the fees of its order o come to beyond what the schedule lets them (allowed), this fill
-// included, less what they came to beyond it before, so that one charge is told of once.
-func (b *Budget) pastSchedule(f *Filled, o *OrderFees, sale bool, fees FeeSchedule) (kernel.Money, error) {
+// judgment is two parts of what an order's fees came to, its last fill's included. beyond is the
+// part of that fill's fee that no reading of the fee schedule explains, and explained what the
+// schedule does explain of all of them.
+type judgment struct{ beyond, explained kernel.Money }
+
+// judged judges the fees of f's order o, this fill included. Beyond the schedule is what they come
+// to beyond what it lets them (excess), less what they came to beyond it before, so that one charge
+// is told of once.
+func (b *Budget) judged(f *Filled, o *OrderFees, sale bool, fees FeeSchedule) (judgment, error) {
 	before, err := b.excess(o.Earlier, o, sale, fees)
 	if err != nil {
-		return kernel.Money{}, err
+		return judgment{}, err
 	}
-	now, err := b.excess(append(slices.Clip(o.Earlier), *f), o, sale, fees)
+	fills := append(slices.Clip(o.Earlier), *f)
+	now, err := b.excess(fills, o, sale, fees)
 	if err != nil {
-		return kernel.Money{}, err
+		return judgment{}, err
 	}
-	return difference(now, before), nil
+	charged := b.zero()
+	for i := range fills {
+		charged = sum(charged, fills[i].Fee)
+	}
+	return judgment{beyond: difference(now, before), explained: difference(charged, now)}, nil
 }
 
 // excess returns what the fees of fills, of the order o, are beyond the larger of the

@@ -1364,13 +1364,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5bf6ea7987cf
-  - type: implements
-    from: SYM-m1-fiefs-fill-booking-breached
-    to: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
-    created_at: 2026-12-23T11:08:39.283Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-91c7e60d5011
   - type: depends_on
     from: REQ-execution-rule-types
     to: REQ-decision-d273-1-liquidity-over-twenty-days
@@ -1854,3 +1847,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ffd5b7318e72
+  - type: implements
+    from: SYM-m1-fiefs-fill-booking-breached
+    to: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
+    created_at: 2026-12-26T15:04:11.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87a91a42112f

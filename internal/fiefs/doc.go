@@ -49,7 +49,9 @@
 //     broker's fact, one record keyed by its execution ID: it is booked once,
 //     and one past its reservation, the lease, the fee schedule or the fief's
 //     holdings raises a Breach, a closed set, that suspends an active fief for
-//     a lease breach or a reconciliation mismatch (SuspensionFor); the fief
+//     a lease breach or a reconciliation mismatch (SuspensionFor), but for
+//     fees of the order that the schedule explains, which suspend nothing
+//     (BreachFeePastReservation, D-247); the fief
 //     keeps every breach on its history (Fief.Breaches). A release never
 //     raises the usage, so a cancel never breaches.
 //   - P-26, the control-plane entities, still a proposal: the fields of Fief

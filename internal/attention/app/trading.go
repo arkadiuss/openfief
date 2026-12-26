@@ -76,13 +76,17 @@ type TradingGaps interface {
 	UnjudgedDays(ctx context.Context) ([]UnjudgedDays, error)
 }
 
-// TradingReports reads what the broker reported that is no fief's. All of it stays.
+// TradingReports reads what the broker reported that is no fief's, or that a fief books and
+// the owner only has to know of. All of it stays.
 type TradingReports interface {
 	// DirectTrades returns the trades and the open orders on accounts kept for agents
 	// that OpenFief didn't send (D-281).
 	DirectTrades(ctx context.Context) ([]OutsideTrade, error)
 	// OutsideFiefFills returns the orders filled after their fief was over (D-247).
 	OutsideFiefFills(ctx context.Context) ([]OutsideTrade, error)
+	// FeesPastReserved returns the orders whose fees came to more than was reserved for them,
+	// though the fee schedule explains each (D-247).
+	FeesPastReserved(ctx context.Context) ([]FeesPastReserved, error)
 	// UnbookedReports returns what can't be booked and no fief can answer for.
 	UnbookedReports(ctx context.Context) ([]UnbookedReport, error)
 }
@@ -97,6 +101,16 @@ type OutsideTrade struct {
 	Symbol  string
 	Fills   int
 	First   time.Time
+}
+
+// FeesPastReserved is an order of a fief, a buy or a sale of Symbol, whose fees came to more
+// than was reserved for it.
+type FeesPastReserved struct {
+	Account ledger.AccountID
+	Fief    string
+	Order   string
+	Sold    bool
+	Symbol  string
 }
 
 // SuspendedFief is a fief that is suspended. Why is the cause as the fiefs' records name
@@ -255,6 +269,7 @@ func TradingChecks(t Trading) []Check {
 	return []Check{
 		fewOfADay(attention.KindDirectTrade, t.DirectTrades, sayDirect, sayMoreDirect),
 		tradingCheck(attention.KindOutsideFiefFill, t.OutsideFiefFills, sayOutside),
+		tradingCheck(attention.KindFeesPastReserved, t.FeesPastReserved, sayFees),
 		fewOfADay(attention.KindBrokerReportUnbooked, t.UnbookedReports, sayReport, sayMoreReports),
 		tradingCheck(attention.KindFiefSuspended, t.SuspendedFiefs, saySuspended),
 		tradingCheck(attention.KindOrderUnaccounted, t.UnaccountedOrders, sayUnaccounted),
@@ -373,6 +388,19 @@ func sayOutside(t *OutsideTrade) saying {
 	return saying{subjectOf(t.Account, t.Order), "The broker filled an order of a fief that is closed or handed over: " + t.traded() +
 		". It is booked on the account, outside any fief, so no agent looks after it. " +
 		"Check it at the broker, decide what to do with it, then resolve this."}
+}
+
+// sayFees says the same whatever comes later of the order, so one the owner resolved stays so.
+func sayFees(o *FeesPastReserved) saying {
+	what := "buy"
+	if o.Sold {
+		what = "sale"
+	}
+	return saying{subjectOf(o.Account, o.Order), fmt.Sprintf(
+		"The fees of a %s of %s by fief %q came to more than was reserved for it, as when the broker charges its minimum fee on each part of an order. "+
+			"The broker's fee table explains each fee, so they are booked and the fief isn't suspended for them. "+
+			"They count toward its lease: once it uses more than the lease, it can still sell and not buy. "+
+			"There is nothing to correct; resolve this once you have seen it.", what, o.Symbol, o.Fief)}
 }
 
 func sayReport(r *UnbookedReport) saying {

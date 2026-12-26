@@ -1553,3 +1553,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12356293f6bc
+  - type: executable_for
+    from: SYM-approval-fiefs-orderfee-test-partsareexplained
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T08:41:55.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6034dd3c3a9

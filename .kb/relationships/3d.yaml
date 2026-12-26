@@ -1560,3 +1560,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5664bfa9923f
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderfees-test-testowneristoldoffeespasttheirreservation
+    to: TEST-core-order-fees
+    created_at: 2026-12-26T08:38:52.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-331166ba258e

@@ -1602,3 +1602,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3ac8709e26fd
+  - type: executable_for
+    from: SYM-approval-fiefs-orderfee-test-testthefeeofeachpartsuspendsnothing
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T08:36:37.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53f7d8fd22dd
+  - type: supersedes
+    from: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-explained-fees
+    to: REQ-decision-d236-5-only-a-fill-passes-the-lease
+    created_at: 2026-12-26T15:02:03.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00961fbbbbbd
+  - type: specified_by
+    from: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-explained-fees
+    to: SCEN-fiefs-fee-breach-one-rule
+    created_at: 2026-12-26T15:02:03.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37ac967c2d55

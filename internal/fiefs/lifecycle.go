@@ -102,7 +102,7 @@ const (
 	SuspensionKill Suspension = "kill"
 	// SuspensionLeaseBreach: a fill took the usage past the lease
 	// (BreachPastLease) or past what its reservation held
-	// (BreachPastReservation).
+	// (BreachPastReservation), by more than fees the fee schedule explains.
 	SuspensionLeaseBreach Suspension = "lease_breach"
 	// SuspensionDrawdownLimit: the fief's value fell its drawdown limit below
 	// its peak (Fief.CheckDrawdown; D-246).

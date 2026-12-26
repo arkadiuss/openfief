@@ -291,8 +291,8 @@ func TestSuspendedFiefStillBooksTheBroker(t *testing.T) {
 }
 
 // TestFiefSuspendsOnABreach checks that a fill that raises a breach is booked
-// and suspends an active fief, for a lease breach when it passes its
-// reservation and for a reconciliation mismatch when it is past its limit,
+// and suspends an active fief, for a lease breach when its cost passes its
+// reservation, not when only a fee the schedule explains does (D-247), and for a reconciliation mismatch when it is past its limit,
 // the mismatch taking precedence when one fill raises both, while a suspended
 // or revoked fief stays as it is.
 func TestFiefSuspendsOnABreach(t *testing.T) {
@@ -308,10 +308,14 @@ func TestFiefSuspendsOnABreach(t *testing.T) {
 			t.Helper()
 			return purchase(t, 1, "99", "1")
 		}, fiefs.StateActive, ""},
-		{"a fill past its reservation", fiefs.StateActive, func(t *testing.T) *fiefs.Purchase {
+		{"a fill whose cost passes its reservation", fiefs.StateActive, func(t *testing.T) *fiefs.Purchase {
+			t.Helper()
+			return purchase(t, 1, "101", "0")
+		}, fiefs.StateSuspended, fiefs.SuspensionLeaseBreach},
+		{"a fill past its reservation by its fee alone", fiefs.StateActive, func(t *testing.T) *fiefs.Purchase {
 			t.Helper()
 			return purchase(t, 1, "100", "1")
-		}, fiefs.StateSuspended, fiefs.SuspensionLeaseBreach},
+		}, fiefs.StateActive, ""},
 		{"a fill the caller found past its limit", fiefs.StateActive, func(t *testing.T) *fiefs.Purchase {
 			t.Helper()
 			p := purchase(t, 1, "10", "0")
@@ -320,7 +324,7 @@ func TestFiefSuspendsOnABreach(t *testing.T) {
 		}, fiefs.StateSuspended, fiefs.SuspensionReconciliation},
 		{"a fill past its limit and its reservation", fiefs.StateActive, func(t *testing.T) *fiefs.Purchase {
 			t.Helper()
-			p := purchase(t, 1, "100", "1")
+			p := purchase(t, 1, "101", "1")
 			p.Breaches = []fiefs.Breach{fiefs.BreachPastLimit}
 			return p
 		}, fiefs.StateSuspended, fiefs.SuspensionReconciliation},
@@ -637,7 +641,7 @@ func TestFiefBreachesPastTheFeeSchedule(t *testing.T) {
 func TestFiefKeepsEveryBreach(t *testing.T) {
 	t.Parallel()
 	f := reservedIn(t, fiefs.StateActive)
-	first := purchase(t, 1, "100", "1")
+	first := purchase(t, 1, "101", "0")
 	f = booked(t)(f.Commit("i-1", first, minFee()))
 	if f.State != fiefs.StateSuspended || f.Suspension != fiefs.SuspensionLeaseBreach {
 		t.Fatalf("state %s (%q); want suspended for a lease breach", f.State, f.Suspension)
@@ -730,8 +734,8 @@ func booked(t *testing.T) func(fiefs.Fief, fiefs.Booking, error) *fiefs.Fief {
 // TestSuspensionFor checks which cause of a suspension the breaches one
 // booking raises call for: a lease breach for past_lease and
 // past_reservation, a reconciliation mismatch for past_limit, past_order and
-// past_holdings, and the mismatch whenever both kinds are raised together,
-// in whatever order.
+// past_holdings, the mismatch whenever both kinds are raised together,
+// in whatever order, and none for fee_past_reservation (D-247).
 func TestSuspensionFor(t *testing.T) {
 	t.Parallel()
 	lease, mismatch := fiefs.SuspensionLeaseBreach, fiefs.SuspensionReconciliation
@@ -743,6 +747,9 @@ func TestSuspensionFor(t *testing.T) {
 		{[]fiefs.Breach{fiefs.BreachPastLease}, lease},
 		{[]fiefs.Breach{fiefs.BreachPastReservation}, lease},
 		{[]fiefs.Breach{fiefs.BreachPastReservation, fiefs.BreachPastLease}, lease},
+		{[]fiefs.Breach{fiefs.BreachFeePastReservation}, ""},
+		{[]fiefs.Breach{fiefs.BreachFeePastReservation, fiefs.BreachPastLease}, lease},
+		{[]fiefs.Breach{fiefs.BreachPastFeeSchedule, fiefs.BreachFeePastReservation}, mismatch},
 		{[]fiefs.Breach{fiefs.BreachPastLimit}, mismatch},
 		{[]fiefs.Breach{fiefs.BreachPastOrder}, mismatch},
 		{[]fiefs.Breach{fiefs.BreachPastHoldings}, mismatch},
@@ -765,20 +772,21 @@ func TestSuspensionFor(t *testing.T) {
 }
 
 // TestEveryBreachHasACause checks that every breach of the closed set calls
-// for a cause of a suspension and is valid, as Breach.Cause's exhaustive
+// for a cause of a suspension, but for fee_past_reservation, which suspends nothing, and is valid, as Breach.Cause's exhaustive
 // switch makes the linter check for a new one, and that only stored data
 // falls back: StoredCause reads an unknown kind as a reconciliation mismatch,
 // while Breach.Cause gives it none.
 func TestEveryBreachHasACause(t *testing.T) {
 	t.Parallel()
 	want := map[fiefs.Breach]fiefs.Suspension{
-		fiefs.BreachPastLimit:       fiefs.SuspensionReconciliation,
-		fiefs.BreachPastOrder:       fiefs.SuspensionReconciliation,
-		fiefs.BreachPastReservation: fiefs.SuspensionLeaseBreach,
-		fiefs.BreachPastLease:       fiefs.SuspensionLeaseBreach,
-		fiefs.BreachPastHoldings:    fiefs.SuspensionReconciliation,
-		fiefs.BreachPastFeeSchedule: fiefs.SuspensionReconciliation,
-		fiefs.BreachFeeNotChecked:   fiefs.SuspensionReconciliation,
+		fiefs.BreachPastLimit:          fiefs.SuspensionReconciliation,
+		fiefs.BreachPastOrder:          fiefs.SuspensionReconciliation,
+		fiefs.BreachPastReservation:    fiefs.SuspensionLeaseBreach,
+		fiefs.BreachFeePastReservation: "",
+		fiefs.BreachPastLease:          fiefs.SuspensionLeaseBreach,
+		fiefs.BreachPastHoldings:       fiefs.SuspensionReconciliation,
+		fiefs.BreachPastFeeSchedule:    fiefs.SuspensionReconciliation,
+		fiefs.BreachFeeNotChecked:      fiefs.SuspensionReconciliation,
 	}
 	if len(fiefs.Breaches()) != len(want) {
 		t.Errorf("Breaches() = %v; want the %d of this test", fiefs.Breaches(), len(want))

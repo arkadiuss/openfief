@@ -40,8 +40,22 @@ type NeedsOwner interface {
 	// NotStarted returns the fiefs that were approved at or before the time and aren't active
 	// yet, and those that were closed because they never were, in the order of their IDs.
 	NotStarted(ctx context.Context, before time.Time) ([]NotStarted, error)
+	// FeesPastReserved returns the orders, of fiefs that are over too, with a fill that took
+	// more than its reservation held by its fee alone (fiefs.BreachFeePastReservation), in the
+	// order of when the first did.
+	FeesPastReserved(ctx context.Context) ([]FeesPastReserved, error)
 	// AnyIn reports whether a fief is in one of the states.
 	AnyIn(ctx context.Context, states ...fiefs.State) (bool, error)
+}
+
+// FeesPastReserved is an order of a fief whose fees came to more than was reserved for it:
+// its reservation, whether it is a sale, and the instrument's symbol.
+type FeesPastReserved struct {
+	Account     ledger.AccountID
+	Fief        fiefs.ID
+	Reservation fiefs.ReservationID
+	Sold        bool
+	Symbol      string
 }
 
 // UnvaluedFief is a fief with a flow that moved money and has no value yet, so its peak isn't

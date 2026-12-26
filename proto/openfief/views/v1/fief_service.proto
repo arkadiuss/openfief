@@ -390,7 +390,7 @@ message FiefTermsDecision {
   bool unreadable = 8;
 }
 
-// FiefBreachKind is what a fill broke (D-247).
+// FiefBreachKind is what a fill broke, or ran past (D-247).
 enum FiefBreachKind {
   FIEF_BREACH_KIND_UNSPECIFIED = 0;
   // Its price was past its order's limit.
@@ -407,6 +407,9 @@ enum FiefBreachKind {
   FIEF_BREACH_KIND_PAST_FEE_SCHEDULE = 6;
   // Its fee couldn't be compared with the broker's fee table.
   FIEF_BREACH_KIND_FEE_NOT_CHECKED = 7;
+  // It took more than its order held by fees the broker's fee table explains,
+  // as when each part of an order is charged the minimum. It suspends nothing.
+  FIEF_BREACH_KIND_FEE_PAST_RESERVATION = 8;
 }
 
 // FiefBreach is a breach a fill raised.

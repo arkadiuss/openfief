@@ -646,7 +646,7 @@ func (FiefTermsEvent) EnumDescriptor() ([]byte, []int) {
 	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{9}
 }
 
-// FiefBreachKind is what a fill broke (D-247).
+// FiefBreachKind is what a fill broke, or ran past (D-247).
 type FiefBreachKind int32
 
 const (
@@ -665,6 +665,9 @@ const (
 	FiefBreachKind_FIEF_BREACH_KIND_PAST_FEE_SCHEDULE FiefBreachKind = 6
 	// Its fee couldn't be compared with the broker's fee table.
 	FiefBreachKind_FIEF_BREACH_KIND_FEE_NOT_CHECKED FiefBreachKind = 7
+	// It took more than its order held by fees the broker's fee table explains,
+	// as when each part of an order is charged the minimum. It suspends nothing.
+	FiefBreachKind_FIEF_BREACH_KIND_FEE_PAST_RESERVATION FiefBreachKind = 8
 )
 
 // Enum value maps for FiefBreachKind.
@@ -678,16 +681,18 @@ var (
 		5: "FIEF_BREACH_KIND_PAST_HOLDINGS",
 		6: "FIEF_BREACH_KIND_PAST_FEE_SCHEDULE",
 		7: "FIEF_BREACH_KIND_FEE_NOT_CHECKED",
+		8: "FIEF_BREACH_KIND_FEE_PAST_RESERVATION",
 	}
 	FiefBreachKind_value = map[string]int32{
-		"FIEF_BREACH_KIND_UNSPECIFIED":       0,
-		"FIEF_BREACH_KIND_PAST_LIMIT":        1,
-		"FIEF_BREACH_KIND_PAST_ORDER":        2,
-		"FIEF_BREACH_KIND_PAST_RESERVATION":  3,
-		"FIEF_BREACH_KIND_PAST_LEASE":        4,
-		"FIEF_BREACH_KIND_PAST_HOLDINGS":     5,
-		"FIEF_BREACH_KIND_PAST_FEE_SCHEDULE": 6,
-		"FIEF_BREACH_KIND_FEE_NOT_CHECKED":   7,
+		"FIEF_BREACH_KIND_UNSPECIFIED":          0,
+		"FIEF_BREACH_KIND_PAST_LIMIT":           1,
+		"FIEF_BREACH_KIND_PAST_ORDER":           2,
+		"FIEF_BREACH_KIND_PAST_RESERVATION":     3,
+		"FIEF_BREACH_KIND_PAST_LEASE":           4,
+		"FIEF_BREACH_KIND_PAST_HOLDINGS":        5,
+		"FIEF_BREACH_KIND_PAST_FEE_SCHEDULE":    6,
+		"FIEF_BREACH_KIND_FEE_NOT_CHECKED":      7,
+		"FIEF_BREACH_KIND_FEE_PAST_RESERVATION": 8,
 	}
 )
 
@@ -3078,7 +3083,7 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x1dFIEF_TERMS_EVENT_CHANGE_LEASE\x10\x02\x12 \n" +
 	"\x1cFIEF_TERMS_EVENT_CHANGE_MODE\x10\x03\x12$\n" +
 	" FIEF_TERMS_EVENT_CHANGE_SETTINGS\x10\x04\x12\x1e\n" +
-	"\x1aFIEF_TERMS_EVENT_REAPPROVE\x10\x05*\xae\x02\n" +
+	"\x1aFIEF_TERMS_EVENT_REAPPROVE\x10\x05*\xd9\x02\n" +
 	"\x0eFiefBreachKind\x12 \n" +
 	"\x1cFIEF_BREACH_KIND_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bFIEF_BREACH_KIND_PAST_LIMIT\x10\x01\x12\x1f\n" +
@@ -3087,7 +3092,8 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x1bFIEF_BREACH_KIND_PAST_LEASE\x10\x04\x12\"\n" +
 	"\x1eFIEF_BREACH_KIND_PAST_HOLDINGS\x10\x05\x12&\n" +
 	"\"FIEF_BREACH_KIND_PAST_FEE_SCHEDULE\x10\x06\x12$\n" +
-	" FIEF_BREACH_KIND_FEE_NOT_CHECKED\x10\a2\xdd\x03\n" +
+	" FIEF_BREACH_KIND_FEE_NOT_CHECKED\x10\a\x12)\n" +
+	"%FIEF_BREACH_KIND_FEE_PAST_RESERVATION\x10\b2\xdd\x03\n" +
 	"\vFiefService\x12S\n" +
 	"\bHasFiefs\x12\".openfief.views.v1.HasFiefsRequest\x1a#.openfief.views.v1.HasFiefsResponse\x12V\n" +
 	"\tListFiefs\x12#.openfief.views.v1.ListFiefsRequest\x1a$.openfief.views.v1.ListFiefsResponse\x12P\n" +

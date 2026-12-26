@@ -101,6 +101,24 @@ func (s *Store) NotStarted(ctx context.Context, before time.Time) ([]app.NotStar
 	return out, nil
 }
 
+// FeesPastReserved reads the orders by the breaches of their fills. A fief books an execution
+// ID once, so a breach has one booking.
+func (s *Store) FeesPastReserved(ctx context.Context) ([]app.FeesPastReserved, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT k.account_id, k.fief_id, r.reservation_id, r.side = 'sell', r.symbol
+		FROM fiefs.breach b JOIN fiefs.booking k USING (fief_id, execution_id) JOIN fiefs.reservation r USING (reservation_id)
+		WHERE b.kind = $1
+		GROUP BY k.account_id, k.fief_id, r.reservation_id ORDER BY min(b.raised_at), r.reservation_id`, fiefs.BreachFeePastReservation)
+	if err != nil {
+		return nil, fmt.Errorf("listing the orders with fees past their reservations: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, pgx.RowToStructByPos[app.FeesPastReserved])
+	if err != nil {
+		return nil, fmt.Errorf("listing the orders with fees past their reservations: %w", err)
+	}
+	return out, nil
+}
+
 // AnyIn reads the fiefs' states alone.
 func (s *Store) AnyIn(ctx context.Context, states ...fiefs.State) (bool, error) {
 	var found bool

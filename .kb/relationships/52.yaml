@@ -1742,3 +1742,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eec34d1d44cd
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefattention-fiefattention-feespastreserved
+    to: TEST-core-order-fees
+    created_at: 2026-12-26T08:38:19.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d93082ef1f5
+  - type: implements
+    from: SYM-approval-cmd-core-fiefattention-fiefattention-feespastreserved
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-26T08:38:19.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa01e0d6de78

@@ -1434,3 +1434,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f20dd99085cb
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-budget-judged
+    to: TEST-fiefs-budget
+    created_at: 2026-12-26T08:36:19.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e0dd6938196
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-budget-judged
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T08:36:19.420Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-211c299e99ac
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-budget-judged
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-26T08:36:19.457Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11d0856852ba

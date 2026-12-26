@@ -271,13 +271,14 @@ func termsWords(t *viewsv1.FiefTermsDecision) (title, detail string) { //nolint:
 // breachWords says what a fill broke (D-247).
 func breachWords(k viewsv1.FiefBreachKind) string {
 	words := map[viewsv1.FiefBreachKind]string{
-		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_LIMIT:        "A fill's price was past its order's limit.",
-		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_ORDER:        "A fill was for more units than its order had left.",
-		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_RESERVATION:  "A fill took more than its order held of the lease.",
-		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_LEASE:        "A fill took the usage past the lease.",
-		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_HOLDINGS:     "A fill sold more than the fief held.",
-		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_FEE_SCHEDULE: "A fill's fee was above the broker's fee table.",
-		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_FEE_NOT_CHECKED:   "A fill's fee couldn't be compared with the broker's fee table.",
+		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_LIMIT:           "A fill's price was past its order's limit.",
+		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_ORDER:           "A fill was for more units than its order had left.",
+		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_RESERVATION:     "A fill took more than its order held of the lease.",
+		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_LEASE:           "A fill took the usage past the lease.",
+		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_HOLDINGS:        "A fill sold more than the fief held.",
+		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_PAST_FEE_SCHEDULE:    "A fill's fee was above the broker's fee table.",
+		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_FEE_PAST_RESERVATION: "The fees of an order came to more than was reserved for it, though the broker's fee table explains each. The fief isn't suspended for it.",
+		viewsv1.FiefBreachKind_FIEF_BREACH_KIND_FEE_NOT_CHECKED:      "A fill's fee couldn't be compared with the broker's fee table.",
 	}[k]
 	if words == "" {
 		return newerCore

@@ -1987,3 +1987,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-558b508f919e
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-judgment
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T09:00:47.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbb7189a2d72
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-judgment
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-26T09:00:47.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0005d318cf1

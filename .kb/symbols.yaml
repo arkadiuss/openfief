@@ -259469,7 +259469,7 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-fill-cost
@@ -259485,7 +259485,7 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-order
@@ -259568,7 +259568,7 @@ symbols:
       - type: implements
         target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-decision-d249-6-late-fill-booked-against-the-confirmed
       - type: implements
@@ -259592,7 +259592,7 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-order-kill
@@ -259640,7 +259640,7 @@ symbols:
       - type: covered_by
         target: TEST-execution-intent
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-execution-order-order-checkfill
@@ -259658,7 +259658,7 @@ symbols:
       - type: implements
         target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -259740,7 +259740,7 @@ symbols:
       - type: implements
         target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -259848,7 +259848,7 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget-property
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-within-order
       - type: implements
@@ -259866,7 +259866,7 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-fiefs-fill-breach
@@ -259891,7 +259891,7 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-fiefs-fill-budget-commit
@@ -259908,6 +259908,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-budget-property
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
       - type: implements
         target: REQ-decision-d241-3-buy-reserves-its-exit-fee
       - type: implements
@@ -259915,7 +259917,7 @@ symbols:
       - type: implements
         target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-decision-d249-4-each-fill-commits-its-notional
       - type: implements
@@ -259946,6 +259948,8 @@ symbols:
         target: TEST-fiefs-budget-property
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
       - type: implements
         target: REQ-decision-d237-2-sweep-above-the-lease
       - type: implements
@@ -259955,7 +259959,7 @@ symbols:
       - type: implements
         target: REQ-decision-d247-2-fill-keyed-by-execution-id
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-idempotent
       - type: implements
@@ -259996,10 +260000,16 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-budget-property
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
       - type: implements
-        target: REQ-decision-d236-5-only-a-fill-passes-the-lease
+        target: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-explained-fees
       - type: implements
         target: REQ-fiefs-lease-within-limit
+      - type: implements
+        target: REQ-fiefs-suspension-causes
   - id: SYM-m1-fiefs-fill-budget-checksale
     title: Budget.checkSale
     status: active
@@ -260029,7 +260039,7 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-execution-fills-within-order
   - id: SYM-m1-fiefs-fill-purchase
@@ -260209,20 +260219,6 @@ symbols:
         target: REQ-decision-d241-4-sell-reserves-its-units
       - type: implements
         target: REQ-fiefs-sale-reserves-units
-  - id: SYM-m1-fiefs-lease-budget-over
-    title: Budget.over
-    status: active
-    sourceFile: internal/fiefs/lease.go
-    origin:
-      kind: agent
-      ref: Design session answers to the implementer's questions on proposals P-12, P-13, P-24 and P-25 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
-      recorded_at: 2026-12-23T01:50:54.020Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: implements
-        target: REQ-fiefs-lease-within-limit
   - id: SYM-m1-fiefs-lease-reservation-uses
     title: Reservation.Uses
     status: active
@@ -260746,7 +260742,7 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-fief
       - type: implements
-        target: REQ-decision-d236-5-only-a-fill-passes-the-lease
+        target: REQ-decision-d236-5-fill-past-the-lease-suspends-but-for-explained-fees
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
       - type: implements
@@ -261659,7 +261655,7 @@ symbols:
       - type: covered_by
         target: TEST-fiefs-budget
       - type: implements
-        target: REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends
+        target: REQ-decision-d247-3-fill-past-its-bounds-suspends-but-for-explained-fees
       - type: implements
         target: REQ-fiefs-sale-fee-nets-own-fill
   - id: SYM-m1-fiefs-fill-budget-payfee
@@ -261676,6 +261672,8 @@ symbols:
         target: TEST-fiefs-budget
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
       - type: implements
         target: REQ-decision-d247-1-fill-booked-whole-net-of-its-fee
       - type: implements
@@ -262096,6 +262094,8 @@ symbols:
         target: TEST-fiefs-budget-property
       - type: covered_by
         target: TEST-fiefs-fief
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
       - type: implements
         target: REQ-fiefs-fee-breach-one-rule
   - id: SYM-m1-fiefs-exit-exitshortfall
@@ -343624,20 +343624,6 @@ symbols:
         target: TEST-fiefs-budget
       - type: implements
         target: REQ-fiefs-fee-breach-one-rule
-  - id: SYM-approval-fiefs-orderfee-budget-pastschedule
-    title: Budget.pastSchedule
-    status: active
-    sourceFile: internal/fiefs/orderfee.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief after the second review of the approvals of fiefs and orders, 2026-12-25
-      recorded_at: 2026-12-25T18:55:31.752Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-fiefs-budget
-      - type: implements
-        target: REQ-fiefs-fee-breach-one-rule
   - id: SYM-approval-fiefs-orderfee-budget-excess
     title: Budget.excess
     status: active
@@ -363252,3 +363238,275 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-app-follow
+  - id: SYM-approval-fiefs-fill-overrun
+    title: overrun
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:57:02.715Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-fiefs-fill-budget-feeunchecked
+    title: Budget.feeUnchecked
+    status: active
+    sourceFile: internal/fiefs/fill.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:57:10.591Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-fiefs-orderfee-budget-judged
+    title: Budget.judged
+    status: active
+    sourceFile: internal/fiefs/orderfee.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:58:01.239Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-fiefs-orderfee-test-partfees
+    title: partFees
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:58:09.184Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-orderfee-test-testthefeeofeachpartsuspendsnothing
+    title: TestTheFeeOfEachPartSuspendsNothing
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:58:17.194Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-orderfee-test-inparts
+    title: inParts
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:58:25.957Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-orderfee-test-bookpart
+    title: bookPart
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:58:33.998Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-orderfee-test-overitsleasebyfees
+    title: overItsLeaseByFees
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:58:43.794Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-orderfee-test-testtheboundofafeepastitsreservation
+    title: TestTheBoundOfAFeePastItsReservation
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:58:53.219Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-app-needsowner-feespastreserved
+    title: FeesPastReserved
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:59:03.632Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-approval-fiefs-postgres-needsowner-store-feespastreserved
+    title: Store.FeesPastReserved
+    status: active
+    sourceFile: internal/fiefs/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:59:11.828Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-approval-cmd-core-fiefattention-fiefattention-feespastreserved
+    title: fiefAttention.FeesPastReserved
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:59:18.801Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-approval-attention-app-trading-feespastreserved
+    title: FeesPastReserved
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:59:26.826Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-approval-attention-app-trading-sayfees
+    title: sayFees
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:59:35.319Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-attention-agent-trading
+  - id: SYM-approval-attention-app-trading-test-faketrading-feespastreserved
+    title: fakeTrading.FeesPastReserved
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:59:44.470Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-approval-cmd-core-orderfees-test-testowneristoldoffeespasttheirreservation
+    title: TestOwnerIsToldOfFeesPastTheirReservation
+    status: active
+    sourceFile: cmd/core/orderfees_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T08:59:52.932Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-fees
+  - id: SYM-approval-fiefs-orderfee-test-bookat
+    title: bookAt
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T09:00:04.870Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-orderfee-test-twoofthree
+    title: twoOfThree
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T09:00:13.053Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-lease-property-test-misreported
+    title: misreported
+    status: active
+    sourceFile: internal/fiefs/lease_property_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T09:00:22.300Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-budget-property
+  - id: SYM-approval-fiefs-orderfee-test-partsareexplained
+    title: partsAreExplained
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T09:00:32.036Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-orderfee-judgment
+    title: judgment
+    status: active
+    sourceFile: internal/fiefs/orderfee.go
+    origin:
+      kind: agent
+      ref: The sentence added to D-247 of docs/DESIGN.md on 2026-12-26 on fees that pass their reservation, and the coordinator session's rulings on its bound
+      recorded_at: 2026-12-26T09:00:41.563Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule

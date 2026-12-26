@@ -343,15 +343,20 @@ func TestBudgetBooksBreaches(t *testing.T) {
 			b = must(t)(b.Reserve("i-1", notional(t, "100"), noFees()))
 			return mustBook(t)(b.Commit("i-1", purchase(t, 1, "99", "1"), minFee()))
 		}, nil, "100"},
-		{"a buy whose cost and fee pass its reservation", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+		{"a buy whose fee passes its reservation", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", notional(t, "100"), noFees()))
 			return mustBook(t)(b.Commit("i-1", purchase(t, 1, "100", "0.01"), minFee()))
-		}, []fiefs.Breach{fiefs.BreachPastReservation}, "100.01"},
-		{"a buy that passes the lease", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+		}, []fiefs.Breach{fiefs.BreachFeePastReservation}, "100.01"},
+		{"a buy whose fee passes the lease", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", buyReservation(t, 50, "100", "0"), noFees()))
 			return mustBook(t)(b.Commit("i-1", purchase(t, 50, "5000", "1"), minFee()))
+		}, []fiefs.Breach{fiefs.BreachFeePastReservation}, "5001"},
+		{"a buy whose cost passes the lease", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
+			t.Helper()
+			b = must(t)(b.Reserve("i-1", buyReservation(t, 50, "100", "0"), noFees()))
+			return mustBook(t)(b.Commit("i-1", purchase(t, 50, "5001", "0"), minFee()))
 		}, []fiefs.Breach{fiefs.BreachPastReservation, fiefs.BreachPastLease}, "5001"},
 		{"a buy the caller found past its limit", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
@@ -395,7 +400,7 @@ func TestBudgetBooksBreaches(t *testing.T) {
 			b = must(t)(b.ReserveSale("s-1", saleReservation(t, 10, "100", "0"), minFee()))
 			b, _ = mustBook(t)(b.Sell("s-1", sale(t, 5, "500", "500", "10"), minFee()))
 			return mustBook(t)(b.Sell("s-1", sale(t, 5, "500", "500", "10"), minFee()))
-		}, []fiefs.Breach{fiefs.BreachPastReservation}, "20"},
+		}, []fiefs.Breach{fiefs.BreachFeePastReservation}, "20"},
 		{"a buy filled under its limit nets its larger fee against its cost", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
 			b = must(t)(b.Reserve("i-1", notional(t, "100"), noFees()))
@@ -430,10 +435,10 @@ func TestBudgetBooksBreaches(t *testing.T) {
 			// Reserved under a schedule that charged nothing, so 5 PLN, the
 			// agent's estimate, for the fee; filled once the schedule makes
 			// it 10 PLN: of the 12 PLN charged, 2 PLN pass the schedule and
-			// 5 PLN within it pass the reservation, a bug signal.
+			// 5 PLN within it pass the reservation.
 			b = must(t)(b.Reserve("i-1", buyReservation(t, 1, "100", "5"), noFees()))
 			return mustBook(t)(b.Commit("i-1", purchase(t, 1, "100", "12"), minFee()))
-		}, []fiefs.Breach{fiefs.BreachPastFeeSchedule, fiefs.BreachPastReservation}, "112"},
+		}, []fiefs.Breach{fiefs.BreachPastFeeSchedule, fiefs.BreachFeePastReservation}, "112"},
 		{"a buy reserves the fee schedule's fee whatever the agent expects", func(t *testing.T, b fiefs.Budget) (fiefs.Budget, fiefs.Booking) {
 			t.Helper()
 			// The agent expects 5 PLN; the schedule's 10 PLN is reserved,
@@ -1332,8 +1337,8 @@ func TestFeesOfAnOrderAreJudgedTogether(t *testing.T) {
 		"a sale's at a price above its limit":           {percentFee(), 10, true, []chargedFill{{4, "110", "11", nil}, {6, "110", "0", nil}}},
 		"a fee rounded up":                              {feeTable{rate: kernel.NewDecimal(1234, -6)}, 10, false, []chargedFill{{10, "100", "1.24", nil}}},
 		"a flat minimum with the first fill":            {minFee(), 10, false, []chargedFill{{1, "100", "10", nil}, {9, "100", "0", nil}}},
-		// The reservation holds one minimum, so what the second takes past it is its bug signal.
-		"a minimum with every fill":          {minFee(), 10, false, []chargedFill{{5, "100", "10", nil}, {5, "100", "10", []fiefs.Breach{fiefs.BreachPastReservation}}}},
+		// The reservation holds one minimum, so the second passes it by its fee alone.
+		"a minimum with every fill":          {minFee(), 10, false, []chargedFill{{5, "100", "10", nil}, {5, "100", "10", []fiefs.Breach{fiefs.BreachFeePastReservation}}}},
 		"a charge past all of it":            {percentFee(), 10, false, []chargedFill{{4, "100", "10.01", []fiefs.Breach{past}}}},
 		"a second fee after the whole one":   {percentFee(), 10, false, []chargedFill{{4, "90", "10", nil}, {6, "90", "6", []fiefs.Breach{past}}}},
 		"a fill after a charge told of once": {percentFee(), 10, false, []chargedFill{{4, "90", "12", []fiefs.Breach{past}}, {6, "90", "0", nil}}},

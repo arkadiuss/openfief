@@ -4,10 +4,10 @@
   "sourceFile": "internal/fiefs/fill.go",
   "symbol": "Budget.payFee",
   "verdict": "keeps",
-  "note": "Keeps: only the call that judges the fee changed: it now also sees the order's earlier fills. What the sale's fee takes from the exit reserve, its own fee and the proceeds is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the fill is still booked whole, a buy's fee with its cost and a sale's netted against what it brought; only the breach an explained fee raises changed. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:2cd5ec7769a837a10990ceca24a0e6fc361732e04d49b53fee087ecba6921fc6",
-  "codeHash": "sha256:ab532db494cdf15a7ce8190f5d264090f69213f5d5c2234c6498ffb1bd95fb9b",
-  "startLine": 461,
-  "endLine": 473,
-  "recordedAt": "2026-12-25T19:12:55.690Z"
+  "codeHash": "sha256:b4838d75b6c28c780805a6d9fbbf92667c8feb277c2b4699cbc2fbc9bc39ddb9",
+  "startLine": 496,
+  "endLine": 509,
+  "recordedAt": "2026-12-26T15:22:10.633Z"
 }

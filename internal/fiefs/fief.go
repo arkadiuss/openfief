@@ -470,7 +470,7 @@ func (f *Fief) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSchedul
 // committed or its reservation released (D-247). A fief that is over, handed
 // over or closed, can't take it: the fill comes back with Booking.OutsideFief,
 // for the caller to book to the account outside any fief, and the fief as it
-// was. A fill that raises a breach
+// was. A fill that raises a breach other than BreachFeePastReservation
 // suspends an active fief, for a lease breach or a reconciliation mismatch as
 // SuspensionFor says (D-239), and every breach it raises joins the fief's
 // history (Fief.Breaches), in any state. A fill already booked changes

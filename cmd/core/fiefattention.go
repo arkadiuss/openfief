@@ -77,6 +77,21 @@ func (f *fiefAttention) OutsideFiefFills(ctx context.Context) ([]attentionapp.Ou
 	return outsideTrades(found), nil
 }
 
+// FeesPastReserved returns the fiefs' orders whose fees passed their reservations. A
+// reservation has its intent's ID.
+func (f *fiefAttention) FeesPastReserved(ctx context.Context) ([]attentionapp.FeesPastReserved, error) {
+	found, err := f.fiefs.FeesPastReserved(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the orders with fees past their reservations: %w", err)
+	}
+	out := make([]attentionapp.FeesPastReserved, 0, len(found))
+	for i := range found {
+		o := &found[i]
+		out = append(out, attentionapp.FeesPastReserved{Account: o.Account, Fief: string(o.Fief), Order: string(o.Reservation), Sold: o.Sold, Symbol: o.Symbol})
+	}
+	return out, nil
+}
+
 // outsideTrades returns the trades as the attention context has them.
 func outsideTrades(found []executionapp.Trade) []attentionapp.OutsideTrade {
 	out := make([]attentionapp.OutsideTrade, 0, len(found))
