@@ -38,7 +38,7 @@ func (f *gatewayFixture) saleOpen(t *testing.T) {
 // killedAll kills the agent and returns what the kill did, with its error.
 func (f *gatewayFixture) killedAll(t *testing.T) (executionapp.Killed, error) {
 	t.Helper()
-	return f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID) //nolint:wrapcheck // the test reads the gateway's own error
+	return ownerKills(t.Context(), f.gateway, fiefsapp.Scope{Agent: "agent-1"})
 }
 
 // wantOnlySale runs the core and another one, kills again and has the owner clear the
@@ -212,7 +212,7 @@ func (f *gatewayFixture) killFails(t *testing.T, open bool) {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(t.Context(), 4*time.Second)
 	defer cancel()
-	out, err := f.gateway.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	out, err := ownerKills(ctx, f.gateway, fiefsapp.Scope{Agent: "agent-1"})
 	if err == nil {
 		t.Error("the kill says nothing of what fails")
 	}
@@ -248,7 +248,7 @@ func TestCoreThatDiesInAKillLeavesTheOwnersSale(t *testing.T) {
 	f.halted(t)
 	f.saleOpen(t)
 	f.byHand = true
-	if _, err := f.fiefStore.RecordKill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}); err != nil {
+	if _, err := ownerRecords(t.Context(), f.fiefStore, fiefsapp.Scope{Agent: "agent-1"}); err != nil {
 		t.Fatalf("recording the kill: %v", err)
 	}
 	f.replica = f.newReplica(t)

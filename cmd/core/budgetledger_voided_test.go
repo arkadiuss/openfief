@@ -96,7 +96,7 @@ func TestKillVoidsEveryApprovalInItsScope(t *testing.T) {
 			for _, l := range all {
 				f.lease(t, l)
 			}
-			out, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+			out, err := ownerKills(t.Context(), f.ledger, scope)
 			noErr(t, "killing", err)
 			want := map[fiefs.ID]executionapp.Outcome{}
 			for _, l := range all {
@@ -158,7 +158,7 @@ func TestVoidedFiefNeedsANewApproval(t *testing.T) {
 			f := newLedgerFixture(t)
 			f.approved(t, "fief-1", "agent-1", "sleeve-1")
 			for range 2 {
-				_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+				_, err := ownerKills(t.Context(), f.ledger, scope)
 				noErr(t, "killing", err)
 				f.wantVoided(t, "fief-1", fiefs.VoidingKill)
 			}
@@ -219,7 +219,7 @@ func TestKillIsRecordedFirstAndEachFiefAlone(t *testing.T) {
 	}
 	told := []fiefs.ID{}
 	var orders executionapp.OpenOrders
-	err = f.ledger.KillEach(ctx, fiefsapp.Scope{}, ownerSessionID, func(id fiefs.ID, out executionapp.Outcome) {
+	err = ownerKillsEach(ctx, f.ledger, fiefsapp.Scope{}, func(id fiefs.ID, out executionapp.Outcome) {
 		told = append(told, id)
 		if id == "a-active" {
 			orders = out.OpenOrders
@@ -273,7 +273,7 @@ func (f *ledgerFixture) wantKilledAround(t *testing.T, scope fiefsapp.Scope, d d
 	f.approved(t, "b-corrupt", "agent-1", "sleeve-1")
 	f.approved(t, "c-approved", "agent-1", "sleeve-1")
 	f.exec(t, d.do...)
-	out, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
+	out, err := ownerKills(t.Context(), f.ledger, scope)
 	noErr(t, "killing", err)
 	want := map[fiefs.ID]executionapp.Outcome{
 		"a-active": {Fief: fiefs.StateSuspended, Released: []execution.IntentID{"waiting"}}, "b-corrupt": {Fief: fiefs.StateProposed}, "c-approved": {Fief: fiefs.StateProposed},
@@ -304,7 +304,7 @@ func TestOverlappingKillsAtOnce(t *testing.T) {
 			f.open(t, id+"-active", "5000", fiefs.ModeApproveEach)
 		}
 		errs := make([]error, len(scopes))
-		atOnce(len(scopes), func(i int) { _, errs[i] = f.ledger.Kill(t.Context(), scopes[i], ownerSessionID) })
+		atOnce(len(scopes), func(i int) { _, errs[i] = ownerKills(t.Context(), f.ledger, scopes[i]) })
 		noErr(t, "killing", errors.Join(errs...))
 		for _, id := range ids {
 			f.wantVoided(t, id, fiefs.VoidingKill)

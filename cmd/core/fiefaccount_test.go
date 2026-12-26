@@ -137,7 +137,7 @@ func TestNothingMovesAFiefToAnotherAccount(t *testing.T) {
 	f := newLedgerFixture(t)
 	noErr(t, "proposing", f.proposeOn(t, "fief-1", ""))
 	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-1", terms(fiefs.ModeAutotrade)))
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{})
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{}, newApproval()))
 	other := terms(fiefs.ModeAutotrade)

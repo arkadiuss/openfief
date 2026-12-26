@@ -247,7 +247,7 @@ func TestTradingAsServeMakesIt(t *testing.T) {
 	}
 	noErr(t, "placing the order", b.gateway.Run(ctx))
 	b.wantOpenOrders(t, 1)
-	killed, err := b.gateway.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	killed, err := ownerKills(ctx, b.gateway, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "the kill", err)
 	b.wantOpenOrders(t, 0)
 	if len(killed.Fiefs) != 1 {

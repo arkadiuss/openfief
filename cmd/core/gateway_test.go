@@ -534,16 +534,16 @@ func TestOrderTheBrokerRejectsReleasesItsIntent(t *testing.T) {
 func (f *gatewayFixture) halts() map[string]func(context.Context) error {
 	return map[string]func(context.Context) error{
 		"kill": func(ctx context.Context) error {
-			_, err := f.gateway.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
-			return err //nolint:wrapcheck // the test reads the gateway's own error
+			_, err := ownerKills(ctx, f.gateway, fiefsapp.Scope{Agent: "agent-1"})
+			return err
 		},
 		"revoke": func(ctx context.Context) error {
 			_, err := f.gateway.Revoke(ctx, "fief-1", ownerSessionID)
 			return err //nolint:wrapcheck // the test reads the gateway's own error
 		},
 		"ledger kill": func(ctx context.Context) error {
-			_, err := f.replica.ledger.Kill(ctx, fiefsapp.Scope{}, ownerSessionID)
-			return err //nolint:wrapcheck // the test reads the ledger's own error
+			_, err := ownerKills(ctx, f.replica.ledger, fiefsapp.Scope{})
+			return err
 		},
 	}
 }
@@ -714,7 +714,7 @@ func TestKillEndsEveryIntentWhereverItIs(t *testing.T) {
 	f.waitingToo(t)
 	f.placed(t, "open", execution.SideBuy, 1)
 	f.routed(t, "fief-1", "routed", execution.SideBuy, 1)
-	_, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.gateway, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing", err)
 	f.wantBroker(t, 1, 0)
 	f.want(t, "waits", "released")
@@ -742,7 +742,7 @@ func TestKillVoidsAnApprovedFief(t *testing.T) {
 	f.placed(t, "buy-1", execution.SideBuy, 1)
 	f.propose(t, "fief-2", "5000")
 	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeAutotrade)))
-	out, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	out, err := ownerKills(t.Context(), f.gateway, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing", err)
 	if got := [2]fiefs.State{out.Fiefs["fief-1"].Fief, out.Fiefs["fief-2"].Fief}; got != [2]fiefs.State{fiefs.StateSuspended, fiefs.StateProposed} {
 		t.Errorf("the kill left the fiefs %v, want them suspended and proposed", got)

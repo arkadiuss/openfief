@@ -16,7 +16,7 @@ import (
 // kills has the scope killed and returns the kill.
 func (w *fiefApprovalWorld) kills(t *testing.T, scope fiefsapp.Scope) fiefsapp.StandingKill {
 	t.Helper()
-	_, err := w.ledger.Kill(t.Context(), scope, ownerSessionID)
+	_, err := ownerKills(t.Context(), w.ledger, scope)
 	noErr(t, "killing", err)
 	return w.newest(t, scope)
 }
@@ -116,7 +116,7 @@ func TestOnlyAStandingKillIsAskedToClear(t *testing.T) {
 	first := w.kills(t, fiefsapp.Scope{Agent: "agent-1"})
 	second := w.kills(t, fiefsapp.Scope{Agent: "agent-1"})
 	w.byHand = true // the kill that nobody finished has no entry
-	unfinished, err := w.store.RecordKill(t.Context(), fiefsapp.Scope{Sleeve: "sleeve-1"})
+	unfinished, err := ownerRecords(t.Context(), w.store, fiefsapp.Scope{Sleeve: "sleeve-1"})
 	noErr(t, "recording a kill", err)
 	const owner fiefsapp.OwnerSessionID = ownerSessionID
 	for name, tt := range map[string]struct {

@@ -233,7 +233,7 @@ func TestNoFiefBecomesActiveWhileAgentsAreOff(t *testing.T) {
 		}
 	}
 	refused("activating", fiefs.StateApproved, func(s *fiefsapp.Fiefs) error { return s.Activate(t.Context(), "f1") })
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	_, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
 	again := &fiefs.Reactivation{Approval: newApproval(), Mode: fiefs.ModeApproveEach}

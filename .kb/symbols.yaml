@@ -367120,3 +367120,65 @@ symbols:
         target: TEST-views-fief-waiting
       - type: implements
         target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-cmd-core-ownerkills-test-ownerkills
+    title: ownerKills
+    status: active
+    sourceFile: cmd/core/ownerkills_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T17:57:10.565Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-ownerkills-test-ownerkillseach
+    title: ownerKillsEach
+    status: active
+    sourceFile: cmd/core/ownerkills_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T17:57:29.149Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-ownerkills-test-ownerrecords
+    title: ownerRecords
+    status: active
+    sourceFile: cmd/core/ownerkills_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T17:57:44.136Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-ownerkills-test-killer
+    title: killer
+    status: active
+    sourceFile: cmd/core/ownerkills_test.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T17:57:58.315Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
+  - id: SYM-m1-cmd-core-ownerkills-test-killrecorder
+    title: killRecorder
+    status: active
+    sourceFile: cmd/core/ownerkills_test.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author decision D-275 in section 4 of docs/DESIGN.md with the coordinator session's brief on the owner's kills, 2026-12-26
+      recorded_at: 2026-12-26T17:58:14.739Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger

@@ -899,7 +899,7 @@ func TestExitsWorkWhileTheSourcesAreDown(t *testing.T) {
 			f.sources.down = down
 			_, err := f.fill(t, i, f.fillOf(t, "exec-1", 1))
 			noErr(t, "filling", err)
-			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Sleeve: "sleeve-1"}, ownerSessionID)
+			out, err := ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Sleeve: "sleeve-1"})
 			noErr(t, "killing", err)
 			want := map[fiefs.ID]executionapp.Outcome{"fief-1": {Fief: fiefs.StateSuspended, Released: []execution.IntentID{waiting.ID}, OpenOrders: executionapp.OpenOrders{
 				Cancel: []executionapp.OpenOrder{{Intent: i, Broker: "order-buy-1", Account: "account-1"}},
@@ -946,7 +946,7 @@ func TestSuspendedFiefIsReapproved(t *testing.T) {
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
 	noErr(t, "suspending", err)
-	_, err = f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
+	_, err = ownerKills(t.Context(), f.ledger, fiefsapp.Scope{Agent: "agent-1"})
 	noErr(t, "killing", err)
 	if got := f.get(t, "fief-1").Fief.Suspension; got != fiefs.SuspensionDrawdownLimit {
 		t.Errorf("a kill changed the suspension's cause to %s", got)
