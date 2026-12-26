@@ -65,7 +65,8 @@ func (r *Router) Submit(ctx context.Context, s *Submission) (execution.Intent, e
 // oldest first. It routes those reserved, and ends those past their own expiry or their
 // fief's scope's, also when they await the owner. One that fails is left as it is, waits longer each time before a round
 // tries it again, and holds up no other, but a fief that is busy is left for the next round.
-// The error has every failure of the round.
+// The error has every failure of the round. An intent past its end that only the owner's answer
+// ends (ErrHeldForOwner) is none.
 func (r *Router) RouteWaiting(ctx context.Context) error {
 	waiting, err := r.ledger.Waiting(ctx)
 	if err != nil {
@@ -90,7 +91,7 @@ func (r *Router) RouteWaiting(ctx context.Context) error {
 		}
 		busy[w.Fief] = errors.Is(err, fiefsapp.ErrBusy)
 		r.tried(w.Intent, at, err)
-		if err != nil {
+		if err != nil && !errors.Is(err, ErrHeldForOwner) {
 			failures = append(failures, fmt.Errorf("intent %s: %w", w.Intent, err))
 		}
 	}

@@ -180,6 +180,21 @@ func TestAnswerAfterTheIntentEnded(t *testing.T) {
 	}
 }
 
+// TestAHeldIntentIsNoFailureOfTheRound checks that a round of the router leaves an intent past
+// its end as it is while a transaction is held for it, reports nothing, and ends it once the
+// owner said that the transaction isn't its order.
+func TestAHeldIntentIsNoFailureOfTheRound(t *testing.T) {
+	t.Parallel()
+	f := newHandFixture(t)
+	f.held(t)
+	f.exec(t, "UPDATE execution.intent SET expires_at = '2026-03-01'")
+	noErr(t, "a round while it is held", executionapp.NewRouter(f.ledger, nil).RouteWaiting(t.Context()))
+	f.want(t, "buy-1", "awaiting_approval")
+	f.answer(t, first(t), false)
+	noErr(t, "a round after the answer", executionapp.NewRouter(f.ledger, nil).RouteWaiting(t.Context()))
+	f.want(t, "buy-1", "released")
+}
+
 // TestAgentWithdrawsOnceNothingIsHeld checks that the agent can end its intent again after a no,
 // and after the import has lost the transaction.
 func TestAgentWithdrawsOnceNothingIsHeld(t *testing.T) {

@@ -495,7 +495,7 @@ The fill costs what the import says in total, with the fee it reports. Its price
 | it has fewer units than a marked order that it could be a part of | is refused (`ErrPart`): parts aren't added up, and it stays held |
 | the import has lost a matched transaction, and this one has the same ISIN, side, quantity and day | makes it that transaction under another name, and no second fill |
 
-After a no, the transaction is never matched to that intent. While one is held for an intent, neither its agent nor its expiry can end it (`ErrHeldForOwner`), only the owner. A suspension or a kill still releases it, but the question stays open. After a yes the fill is then booked to the fief although its reservation is gone.
+After a no, the transaction is never matched to that intent. While one is held for an intent, neither its agent nor its expiry can end it (`ErrHeldForOwner`), only the owner: a round of the router leaves it and doesn't count it as a failure. A suspension or a kill still releases it, but the question stays open. After a yes the fill is then booked to the fief although its reservation is gone.
 
 **An order whose transaction doesn't come.** Once an import has brought a transaction or a balance assertion dated on or after the fifth day, the owner is told that the order has none (`by_hand.missing`), and which held transactions may be parts of it. A cash balance the owner entered doesn't count. Time alone says nothing and releases nothing: the reservation stays until a transaction matches or the owner cancels the order (`HandOrders.Cancel`). A transaction imported after that is their own trade.
 

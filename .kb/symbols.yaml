@@ -354246,3 +354246,14 @@ symbols:
         target: TEST-core-fief-rules
       - type: implements
         target: REQ-core-trading-audit-first-rules
+  - id: SYM-m1-cmd-core-handholds-test-testaheldintentisnofailureoftheround
+    title: TestAHeldIntentIsNoFailureOfTheRound
+    status: active
+    sourceFile: cmd/core/handholds_test.go
+    origin:
+      kind: agent
+      ref: The coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T04:29:19.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-holds
