@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af407b048f24
+  - type: covered_by
+    from: SYM-honest-views-ui-fiefworth-worthof
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:24:28.840Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84bdac83ea9a
+  - type: implements
+    from: SYM-honest-views-ui-fiefworth-worthof
+    to: REQ-ui-fief-value-by-latest
+    created_at: 2026-12-26T05:24:29.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2650293fbf2d

@@ -1315,3 +1315,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97ff5eae5ecb
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefwaiting-fiefpages-missing
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:03:27.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94aed9b8c9f6
+  - type: implements
+    from: SYM-honest-cmd-core-fiefwaiting-fiefpages-missing
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:03:27.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8e4a2494e0b
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-test-part
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:22:32.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-085d0e98c5ef

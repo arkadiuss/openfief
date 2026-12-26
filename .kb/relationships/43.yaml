@@ -1420,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11608a0bf23e
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testanordernobodycanaccountforisnonormalone
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:05:10.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-529765e1c631

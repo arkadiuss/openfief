@@ -1791,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa8aaf91e6ad
+  - type: covered_by
+    from: SYM-honest-execution-app-needsowner-heldtransaction
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:07:59.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78e3a7f533bb
+  - type: implements
+    from: SYM-honest-execution-app-needsowner-heldtransaction
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:08:00.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b45a8fe9c8da

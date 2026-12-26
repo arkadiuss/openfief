@@ -562,7 +562,7 @@ textarea {
 .fief-history { list-style: none; margin: 0; padding: 0; }
 .fief-orders > li, .fief-history > li { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
 .fief-orders > li:last-child, .fief-history > li:last-child { border-bottom: 0; }
-.fief-orders h3, .fief-history h3 { margin: 0 0 var(--space-1); overflow-wrap: anywhere; }
+.fief-orders h3, .fief-orders h4, .fief-history h3 { margin: 0 0 var(--space-1); overflow-wrap: anywhere; }
 .fief-orders p, .fief-history p { margin: 0 0 var(--space-2); }
 .fief-thesis dt { margin-top: var(--space-3); color: var(--label); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .fief-thesis dd { margin: var(--space-1) 0 0; }

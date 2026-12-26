@@ -72,6 +72,9 @@ const (
 	// FiefServiceListFiefHistoryProcedure is the fully-qualified name of the FiefService's
 	// ListFiefHistory RPC.
 	FiefServiceListFiefHistoryProcedure = "/openfief.views.v1.FiefService/ListFiefHistory"
+	// FiefServiceGetFiefWaitingProcedure is the fully-qualified name of the FiefService's
+	// GetFiefWaiting RPC.
+	FiefServiceGetFiefWaitingProcedure = "/openfief.views.v1.FiefService/GetFiefWaiting"
 )
 
 // FiefServiceClient is a client for the openfief.views.v1.FiefService service.
@@ -90,6 +93,10 @@ type FiefServiceClient interface {
 	// at a time: its changes of state with their reasons, the decisions on its
 	// terms and its breaches.
 	ListFiefHistory(context.Context, *connect.Request[v1.ListFiefHistoryRequest]) (*connect.Response[v1.ListFiefHistoryResponse], error)
+	// GetFiefWaiting returns what of a fief waits for the owner besides its own
+	// approval and the orders that wait for theirs. It answers for a fief whose
+	// record can't be read too.
+	GetFiefWaiting(context.Context, *connect.Request[v1.GetFiefWaitingRequest]) (*connect.Response[v1.GetFiefWaitingResponse], error)
 }
 
 // NewFiefServiceClient constructs a client for the openfief.views.v1.FiefService service. By
@@ -133,6 +140,12 @@ func NewFiefServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(fiefServiceMethods.ByName("ListFiefHistory")),
 			connect.WithClientOptions(opts...),
 		),
+		getFiefWaiting: connect.NewClient[v1.GetFiefWaitingRequest, v1.GetFiefWaitingResponse](
+			httpClient,
+			baseURL+FiefServiceGetFiefWaitingProcedure,
+			connect.WithSchema(fiefServiceMethods.ByName("GetFiefWaiting")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -143,6 +156,7 @@ type fiefServiceClient struct {
 	getFief         *connect.Client[v1.GetFiefRequest, v1.GetFiefResponse]
 	listFiefOrders  *connect.Client[v1.ListFiefOrdersRequest, v1.ListFiefOrdersResponse]
 	listFiefHistory *connect.Client[v1.ListFiefHistoryRequest, v1.ListFiefHistoryResponse]
+	getFiefWaiting  *connect.Client[v1.GetFiefWaitingRequest, v1.GetFiefWaitingResponse]
 }
 
 // HasFiefs calls openfief.views.v1.FiefService.HasFiefs.
@@ -170,6 +184,11 @@ func (c *fiefServiceClient) ListFiefHistory(ctx context.Context, req *connect.Re
 	return c.listFiefHistory.CallUnary(ctx, req)
 }
 
+// GetFiefWaiting calls openfief.views.v1.FiefService.GetFiefWaiting.
+func (c *fiefServiceClient) GetFiefWaiting(ctx context.Context, req *connect.Request[v1.GetFiefWaitingRequest]) (*connect.Response[v1.GetFiefWaitingResponse], error) {
+	return c.getFiefWaiting.CallUnary(ctx, req)
+}
+
 // FiefServiceHandler is an implementation of the openfief.views.v1.FiefService service.
 type FiefServiceHandler interface {
 	// HasFiefs says whether there is any fief, for the navigation.
@@ -186,6 +205,10 @@ type FiefServiceHandler interface {
 	// at a time: its changes of state with their reasons, the decisions on its
 	// terms and its breaches.
 	ListFiefHistory(context.Context, *connect.Request[v1.ListFiefHistoryRequest]) (*connect.Response[v1.ListFiefHistoryResponse], error)
+	// GetFiefWaiting returns what of a fief waits for the owner besides its own
+	// approval and the orders that wait for theirs. It answers for a fief whose
+	// record can't be read too.
+	GetFiefWaiting(context.Context, *connect.Request[v1.GetFiefWaitingRequest]) (*connect.Response[v1.GetFiefWaitingResponse], error)
 }
 
 // NewFiefServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -225,6 +248,12 @@ func NewFiefServiceHandler(svc FiefServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(fiefServiceMethods.ByName("ListFiefHistory")),
 		connect.WithHandlerOptions(opts...),
 	)
+	fiefServiceGetFiefWaitingHandler := connect.NewUnaryHandler(
+		FiefServiceGetFiefWaitingProcedure,
+		svc.GetFiefWaiting,
+		connect.WithSchema(fiefServiceMethods.ByName("GetFiefWaiting")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/openfief.views.v1.FiefService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case FiefServiceHasFiefsProcedure:
@@ -237,6 +266,8 @@ func NewFiefServiceHandler(svc FiefServiceHandler, opts ...connect.HandlerOption
 			fiefServiceListFiefOrdersHandler.ServeHTTP(w, r)
 		case FiefServiceListFiefHistoryProcedure:
 			fiefServiceListFiefHistoryHandler.ServeHTTP(w, r)
+		case FiefServiceGetFiefWaitingProcedure:
+			fiefServiceGetFiefWaitingHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -264,4 +295,8 @@ func (UnimplementedFiefServiceHandler) ListFiefOrders(context.Context, *connect.
 
 func (UnimplementedFiefServiceHandler) ListFiefHistory(context.Context, *connect.Request[v1.ListFiefHistoryRequest]) (*connect.Response[v1.ListFiefHistoryResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.views.v1.FiefService.ListFiefHistory is not implemented"))
+}
+
+func (UnimplementedFiefServiceHandler) GetFiefWaiting(context.Context, *connect.Request[v1.GetFiefWaitingRequest]) (*connect.Response[v1.GetFiefWaitingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("openfief.views.v1.FiefService.GetFiefWaiting is not implemented"))
 }

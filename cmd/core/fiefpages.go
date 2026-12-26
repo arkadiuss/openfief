@@ -27,10 +27,9 @@ import (
 	"github.com/arkadiuss/openfief/internal/views/connectapi"
 )
 
-// fiefValuer tells a fief's peak and value now (D-246, D-272), as
-// *fiefsapp.Fiefs does over a valuer.
+// fiefValuer tells what a fief is worth now (D-246, D-272), as *fiefsapp.Worth does.
 type fiefValuer interface {
-	Valuation(ctx context.Context, r *fiefsapp.Record) (fiefs.Valuation, error)
+	Current(ctx context.Context, r *fiefsapp.Record) (fiefsapp.WorthNow, error)
 }
 
 // fiefPages reads the fiefs, their orders and what they name for the owner's
@@ -48,8 +47,12 @@ type fiefPages struct {
 	sleeves interface {
 		Sleeves(ctx context.Context) ([]portfolio.Sleeve, error)
 	}
-	// values is nil until the core values fiefs: a page then says that a fief has no
-	// value yet.
+	// imports has the transactions that an order placed by hand may be.
+	imports interface {
+		CurrentTransactions(ctx context.Context, account ledger.AccountID) ([]ledger.Transaction, error)
+	}
+	// values is nil while the core trades nowhere: a page then says that nothing values the
+	// fief.
 	values fiefValuer
 	// closes tells which of the instruments a fief may trade have a price today.
 	closes ingestapp.StoredCloses
@@ -66,13 +69,19 @@ var (
 	_ fiefview.Orders = (*fiefPages)(nil)
 )
 
-// newFiefPages returns the owner's pages of their fiefs over the core's database.
-func newFiefPages(d *connectorDeps) *fiefPages {
+// newFiefPages returns the owner's pages of their fiefs over the core's database. They value a
+// fief just as the check of its drawdown limit does, which runs with t alone: t is nil while the
+// trading is off.
+func newFiefPages(d *connectorDeps, t *trading) *fiefPages {
 	db := joined(d.pool)
-	return &fiefPages{
-		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: thesispg.New(db), accounts: d.ledger, sleeves: d.sleeves,
+	out := &fiefPages{
+		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: thesispg.New(db), accounts: d.ledger, sleeves: d.sleeves, imports: d.ledger,
 		closes: d.closes, today: d.today, log: d.log,
 	}
+	if t != nil {
+		out.values = t.worth
+	}
+	return out
 }
 
 // withFiefService returns h with the FiefService mounted next to it, for the
@@ -234,22 +243,36 @@ func (p *fiefPages) Orders(ctx context.Context, fief string, awaiting bool, afte
 	if err != nil {
 		return nil, err //nolint:wrapcheck // the store says what it did
 	}
+	ended, err := p.ends(ctx, fiefs.ID(fief))
+	if err != nil {
+		return nil, err
+	}
 	out := make([]views.FiefOrder, 0, len(listed))
 	for _, l := range listed {
-		placed, err := p.intents.Intent(ctx, l.ID)
-		if errors.Is(err, executionapp.ErrCorrupt) {
-			p.log.LogAttrs(ctx, slog.LevelError, "an intent's record can't be read", slog.String("error", kernel.LogSafe(err, executionapp.ErrCorrupt)))
-			out = append(out, views.FiefOrder{ID: string(l.ID), Status: string(l.State), SubmittedAt: l.SubmittedAt, Unreadable: true})
-			continue
-		}
+		o, err := p.order(ctx, l.ID)
 		if err != nil {
-			return nil, err //nolint:wrapcheck // the store says what it did
+			return nil, err
 		}
-		o := orderView(&placed)
-		o.SubmittedAt = l.SubmittedAt
+		if o.Unreadable {
+			o.Status = string(l.State)
+		}
+		o.SubmittedAt, o.Unaccounted, o.SettledAt = l.SubmittedAt, string(ended.unaccounted[l.ID]), ended.settled[l.ID]
 		out = append(out, o)
 	}
 	return out, nil
+}
+
+// order reads the intent id with its order, or returns it as unreadable when its rows make none.
+func (p *fiefPages) order(ctx context.Context, id execution.IntentID) (views.FiefOrder, error) {
+	placed, err := p.intents.Intent(ctx, id)
+	if errors.Is(err, executionapp.ErrCorrupt) {
+		p.log.LogAttrs(ctx, slog.LevelError, "an intent's record can't be read", slog.String("error", kernel.LogSafe(err, executionapp.ErrCorrupt)))
+		return views.FiefOrder{ID: string(id), Unreadable: true}, nil
+	}
+	if err != nil {
+		return views.FiefOrder{}, err //nolint:wrapcheck // the store says what it did
+	}
+	return orderView(&placed), nil
 }
 
 // tradable returns the instruments the fief id may trade and whether each has a price. A
@@ -299,7 +322,7 @@ func (p *fiefPages) around(ctx context.Context) (*fiefSurroundings, error) {
 		out.sleeves[string(sleeves[i].ID)] = sleeves[i].Name
 	}
 	for _, k := range kills {
-		out.kills = append(out.kills, views.FiefKill{Sleeve: string(k.Scope.Sleeve), Agent: string(k.Scope.Agent), At: k.At})
+		out.kills = append(out.kills, views.FiefKill{Sleeve: string(k.Scope.Sleeve), Agent: string(k.Scope.Agent), At: k.At, Unfinished: !k.Finished})
 	}
 	return out, nil
 }
@@ -328,7 +351,7 @@ func (p *fiefPages) readFief(ctx context.Context, l fiefsapp.Listed, around *fie
 		}
 	}
 	out.Thesis = views.NewFiefThesis(r.Thesis, p.thesis(ctx, r.Thesis, r.ThesisVersion), r.ThesisVersion.Number)
-	out.Value = p.value(ctx, &r)
+	p.value(ctx, &r, &out)
 	return out, nil
 }
 
@@ -356,22 +379,45 @@ func (p *fiefPages) thesis(ctx context.Context, id string, approved fiefs.Thesis
 	return out
 }
 
-// value returns what an open fief is worth, or nil when nothing says so.
-func (p *fiefPages) value(ctx context.Context, r *fiefsapp.Record) *views.FiefValue {
-	if p.values == nil || (r.Fief.State != fiefs.StateActive && r.Fief.State != fiefs.StateSuspended) {
-		return nil
+// value adds what an open fief is worth to out, or why nothing says so.
+func (p *fiefPages) value(ctx context.Context, r *fiefsapp.Record, out *views.Fief) {
+	if r.Fief.State != fiefs.StateActive && r.Fief.State != fiefs.StateSuspended {
+		return
 	}
-	v, err := p.values.Valuation(ctx, r)
-	if err != nil {
-		p.log.LogAttrs(ctx, slog.LevelWarn, "a fief has no value now", slog.String("error", kernel.LogSafe(err, fiefsapp.ErrFlowUnvalued)))
-		return nil
+	if p.values == nil {
+		out.Unvalued = &views.FiefValueUnknown{Why: views.FiefNotValued}
+		return
+	}
+	now, err := p.values.Current(ctx, r)
+	if err == nil && now.Unknown != nil {
+		out.Unvalued = &views.FiefValueUnknown{Why: string(now.Unknown.Why), Instrument: now.Unknown.Instrument}
+		return
+	}
+	var strict, latest *views.FiefValue
+	if err == nil {
+		strict, err = valueView(now.Strict)
+	}
+	if err == nil {
+		latest, err = valueView(now.Latest)
+	}
+	if err != nil || latest == nil {
+		p.log.LogAttrs(ctx, slog.LevelWarn, "a fief can't be valued for its page", slog.String("error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded)))
+		out.Unvalued = &views.FiefValueUnknown{Why: views.FiefValueFailed}
+		return
+	}
+	out.Value, out.Latest = strict, &views.FiefLatestValue{FiefValue: *latest, Oldest: now.Oldest}
+}
+
+// valueView returns what the views show of v, nil for none.
+func valueView(v *fiefs.Valuation) (*views.FiefValue, error) {
+	if v == nil {
+		return nil, nil //nolint:nilnil // a fief may have no such value, which is no failure
 	}
 	fall, err := v.FallPercent()
 	if err != nil {
-		p.log.LogAttrs(ctx, slog.LevelWarn, "a fief's fall can't be measured", slog.String("error", kernel.LogSafe(err)))
-		return nil
+		return nil, fmt.Errorf("measuring the fall: %w", err)
 	}
-	return &views.FiefValue{Value: v.Value, Peak: v.Peak, Fall: fall}
+	return &views.FiefValue{Value: v.Value, Peak: v.Peak, Fall: fall}, nil
 }
 
 func orderView(p *executionapp.Placed) views.FiefOrder {

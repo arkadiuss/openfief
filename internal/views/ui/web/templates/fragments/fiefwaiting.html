@@ -1,0 +1,46 @@
+{{/* What of a fief waits for the owner besides its approval and its orders (D-291, D-292, D-294). It only says so: no page takes the answer yet. */}}
+{{define "fief-waits"}}
+{{if .Older}}<p class="alert alert-warn">This core is too old to say whether a fill, an imported transaction or an order of this fief waits for you.</p>
+{{else if .Unread}}<p class="alert alert-warn">The core didn't say just now whether a fill, an imported transaction or an order waits for you. Reload the page to try again.</p>{{end}}
+{{if .Unaccounted}}
+<h3>Orders nobody can account for</h3>
+<p class="muted">Look each of them up at the broker. No page takes your answer yet.</p>
+<ul class="plain fief-orders">{{range .Unaccounted}}
+  <li>
+    <h4>{{if .GetUnreadable}}An order whose record can't be read{{else}}{{.Side}} {{amount .GetQuantity}} {{template "fief-instrument" .GetInstrument}} at {{money .GetLimitPrice}}{{end}} <span class="pill {{.Status.Pill}}">{{.Status.Label}}</span></h4>
+    <p>{{.Status.Says}}</p>
+    <p class="help">{{if not .GetUnreadable}}Booked: <span class="mono">{{amount .GetFilledQuantity}} of {{amount .GetQuantity}}</span>. {{end}}Order {{template "shown-id" .GetId}}</p>
+  </li>{{end}}
+</ul>
+{{end}}
+{{if .Kept}}
+<h3>Fills that aren't booked</h3>
+<p class="muted">They were reported for this fief, and its budget leaves them out. Until each is resolved, the fief can't be approved again, handed over or closed. No page takes your answer yet.</p>
+<ul class="plain fief-orders">{{range .Kept}}
+  <li>
+    <h4>{{if .GetQuantity}}{{or .Side "Side not given,"}} {{amount .GetQuantity}} {{if .GetInstrument}}{{template "fief-instrument" .GetInstrument}}{{else}}of an instrument not given{{end}} at {{money .GetPrice}}{{else}}A fill whose record can't be read{{end}} <span class="pill pill-warn">Not booked</span></h4>
+    <p>{{.Why}}{{if .GetOtherAccount}} Its report names another account than this fief's.{{end}} {{if .GetAwaitsRepair}}It waits for OpenFief's records to be repaired, and is booked then. No answer of yours is needed.{{else}}It waits for you to say whether it is this fief's.{{end}}</p>
+    <p class="help">{{if .GetQuantity}}Fee <span class="mono">{{money .GetFee}}</span>, {{with .At}}<span class="mono">{{.}}</span>{{else}}no time given{{end}}. {{end}}Fill {{template "shown-id" .GetId}}{{with .GetOrderId}} Order {{template "shown-id" .}}{{end}}</p>
+  </li>{{end}}
+</ul>
+{{end}}
+{{if .Held}}
+<h3>Imported transactions that may be an order</h3>
+<p class="muted">Each waits for you to say whether it is the order named with it. No page takes your answer yet.</p>
+<ul class="plain fief-orders">{{range .Held}}
+  <li>
+    <h4>{{if .GetDated}}{{.Side}} {{amount .GetQuantity}} {{template "fief-instrument" .GetInstrument}} for {{money .GetTotal}}{{else}}A transaction the import doesn't have now{{end}} <span class="pill pill-warn">Is it the order?</span></h4>
+    <p>{{.Why}}</p>
+    <p class="help">{{if .GetDated}}Transaction of <span class="mono">{{.GetDated}}</span>, fee <span class="mono">{{money .GetFee}}</span>. {{end}}Order {{template "shown-id" .GetOrderId}}</p>
+  </li>{{end}}
+</ul>
+{{end}}
+{{if .Missing}}
+<h3>Orders without a transaction</h3>
+<p class="muted">You placed them by hand, and the import goes past the days in which their transactions should be. Check whether they were filled, and on which day.</p>
+<ul class="plain fief-orders">{{range .Missing}}
+  <li><p>Placed on <span class="mono">{{.GetPlacedOn}}</span>. Order {{template "shown-id" .GetOrderId}}</p></li>{{end}}
+</ul>
+{{end}}
+{{if .More}}<p class="alert alert-warn">There are more than this page shows.</p>{{end}}
+{{end}}

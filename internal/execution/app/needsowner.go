@@ -6,6 +6,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -87,6 +88,21 @@ type StandingDifference struct {
 	ISIN     string
 	Symbol   string
 	Currency string
+}
+
+// HeldTransaction is an imported transaction that may be the order of a fief's intent, and why
+// the owner has to say whether it is (HandOrders.Answer).
+type HeldTransaction struct {
+	execution.HandMatch
+
+	Why execution.HeldWhy
+}
+
+// MissingTransaction is an order the owner placed by hand, and the day they said, whose
+// transaction the import should have by now and doesn't.
+type MissingTransaction struct {
+	Intent execution.IntentID
+	Placed kernel.Date
 }
 
 // NeedsOwner lists what of the orders, the fills and the comparisons only the owner can

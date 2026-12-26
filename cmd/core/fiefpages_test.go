@@ -11,6 +11,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 
 	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
@@ -73,6 +74,19 @@ func asViews() cmp.Options {
 	}
 }
 
+// errStorageDown is a store that fails.
+var errStorageDown = errors.New("the storage is down")
+
+// worthNow values every fief at v, or fails with err.
+type worthNow struct {
+	v   fiefs.Valuation
+	err error
+}
+
+func (w *worthNow) Current(context.Context, *fiefsapp.Record) (fiefsapp.WorthNow, error) {
+	return fiefsapp.WorthNow{Strict: &w.v, Latest: &w.v}, w.err
+}
+
 // TestAFiefsPageHasItsWholeBudget reads an active fief that holds units, has a buy
 // open and a kill of another agent standing: its terms, the parts of its usage and
 // what is left, and the names of what it is on.
@@ -90,10 +104,10 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 	f.exec(t, "UPDATE fiefs.fief SET thesis_sha256 = '"+names.Versions[0].Draft.SHA256()+"' WHERE fief_id = 'fief-1'")
 
 	pages := f.pages()
-	pages.values = f.fiefs
+	pages.values = &worthNow{v: fiefs.Valuation{Peak: zloty(t, "5000"), Value: zloty(t, "4999")}}
 	got, err := pages.Fief(t.Context(), "fief-1")
 	noErr(t, "reading the page", err)
-	limit := kernel.NewDecimal(20, 0)
+	limit, fall := kernel.NewDecimal(20, 0), kernel.NewDecimal(2, -2)
 	want := views.Fief{
 		ID: "fief-1", State: "active", Since: f.at, Agent: "agent-1", Sleeve: "sleeve-1", SleeveName: "Satellite", Account: "account-1", AccountName: "Agents",
 		Mode: "autotrade", Lease: zloty(t, "5000"), Gains: "sweep", DrawdownLimit: &limit,
@@ -102,7 +116,8 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 			// them. The fee paid is a loss, not a cost.
 			Reserved: zloty(t, "502"), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1"), Shortfall: zloty(t, "1"), Total: zloty(t, "1504"), Left: zloty(t, "3496"),
 		},
-		Value:        got.Value,
+		Value:        &views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall},
+		Latest:       &views.FiefLatestValue{FiefValue: views.FiefValue{Peak: zloty(t, "5000"), Value: zloty(t, "4999"), Fall: fall}},
 		Thesis:       views.FiefThesis{ID: fiefThesis, Text: views.FiefThesisVersion{Version: 1, Statement: "It grows."}, Approved: 1, Latest: 2},
 		Holdings:     []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
 		Tradable:     []views.FiefTradable{{Instrument: f.in}},
@@ -111,19 +126,43 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 	if diff := cmp.Diff(want, got, asViews()); diff != "" {
 		t.Errorf("the page (-want +got):\n%s", diff)
 	}
-	if got.Value == nil {
-		t.Error("the fief has no value, though something values it")
-	}
-	pages.values = nil
-	if got, err = pages.Fief(t.Context(), "fief-1"); err != nil || got.Value != nil {
-		t.Errorf("with nothing that values fiefs: value %v, %v, want none", got.Value, err)
-	}
 	pages.theses = fiefNames{noThesis: true}
 	if got, err = pages.Fief(t.Context(), "fief-1"); err != nil || got.Mode != "autotrade" || !cmp.Equal(views.FiefThesis{ID: fiefThesis, Approved: 1}, got.Thesis) {
 		t.Errorf("with its thesis gone: %+v, %v, want the fief all the same", got.Thesis, err)
 	}
 	if _, err = pages.Fief(t.Context(), "fief-9"); !errors.Is(err, fiefview.ErrUnknownFief) {
 		t.Errorf("a fief there isn't: %v, want ErrUnknownFief", err)
+	}
+}
+
+// TestAFiefWithoutAValueSaysWhy reads a fief that nothing values, and one whose valuing fails: the
+// page has the fief all the same, and why it has no value.
+func TestAFiefWithoutAValueSaysWhy(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	for why, values := range map[string]fiefValuer{views.FiefNotValued: nil, views.FiefValueFailed: &worthNow{err: errStorageDown}} {
+		pages := f.pages()
+		pages.values = values
+		got, err := pages.Fief(t.Context(), "fief-1")
+		noErr(t, "reading the page", err)
+		if got.Mode != "autotrade" {
+			t.Errorf("%s: the fief is %+v, want it whole", why, got)
+		}
+		wantWorth(t, &got, nil, nil, &views.FiefValueUnknown{Why: why})
+	}
+}
+
+// wantWorth checks the two values the page has, and why it has none.
+func wantWorth(t *testing.T, got *views.Fief, value *views.FiefValue, latest *views.FiefLatestValue, unknown *views.FiefValueUnknown) {
+	t.Helper()
+	type worth struct {
+		Value   *views.FiefValue
+		Latest  *views.FiefLatestValue
+		Unknown *views.FiefValueUnknown
+	}
+	if diff := cmp.Diff(worth{value, latest, unknown}, worth{got.Value, got.Latest, got.Unvalued}, asViews()); diff != "" {
+		t.Errorf("what the fief is worth (-want +got):\n%s", diff)
 	}
 }
 
@@ -467,6 +506,23 @@ func TestTheFiefContractHasEveryWord(t *testing.T) {
 		fiefs.EventApprove, fiefs.EventChangeLease, fiefs.EventChangeMode, fiefs.EventChangeSettings, fiefs.EventReapprove,
 	})...)
 	check(viewsv1.FiefOrderStatus_value, "FIEF_ORDER_STATUS_", wordsOf(execution.OrderStates())...)
+	// All but outside_fief, which waits for nobody.
+	check(viewsv1.FiefKeptFillReason_value, "FIEF_KEPT_FILL_REASON_", wordsOf([]executionapp.Why{
+		executionapp.WhyUnexplained, executionapp.WhyUnreadable, executionapp.WhyOtherAccount, executionapp.WhyUnknownIntent, executionapp.WhyInvalidOrder,
+		executionapp.WhyFee, executionapp.WhyNoTime, executionapp.WhyTaken,
+	})...)
+	check(viewsv1.FiefHeldReason_value, "FIEF_HELD_REASON_", wordsOf([]execution.HeldWhy{
+		execution.HeldWaiting, execution.HeldSeveral, execution.HeldPastLimit, execution.HeldOtherDay, execution.HeldPart, execution.HeldLost,
+	})...)
+	check(viewsv1.FiefUnaccounted_value, "FIEF_UNACCOUNTED_", wordsOf([]executionapp.Unaccounted{
+		executionapp.UnaccountedNoAnswer, executionapp.UnaccountedForgotten, executionapp.UnaccountedFills,
+	})...)
+	// All but the reasons that a day has no value for, which the present never has.
+	check(viewsv1.FiefValueUnknownReason_value, "FIEF_VALUE_UNKNOWN_REASON_", views.FiefNotValued, views.FiefValueFailed)
+	check(viewsv1.FiefValueUnknownReason_value, "FIEF_VALUE_UNKNOWN_REASON_", wordsOf([]fiefs.UnknownWhy{
+		fiefs.UnknownNoPrice, fiefs.UnknownPriceTooOld, fiefs.UnknownPriceBeforeBuy, fiefs.UnknownOtherCurrency, fiefs.UnknownNoCalendar,
+		fiefs.UnknownPriceDisputed, fiefs.UnknownNoHistory, fiefs.UnknownFlowWaits,
+	})...)
 	for _, s := range execution.States() {
 		if s != execution.StateSubmitted && s != execution.StateAwaitingApproval { // never stored, and worded for the owner
 			check(viewsv1.FiefOrderStatus_value, "FIEF_ORDER_STATUS_", string(s))

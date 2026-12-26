@@ -57,8 +57,12 @@ type Fief struct {
 	Ceiling       *kernel.Money
 	DrawdownLimit *kernel.Decimal
 	Usage         FiefUsage
-	// Value is nil while nothing values the fief.
+	// Value is by prices that aren't too old to raise the peak, nil without them.
 	Value *FiefValue
+	// Latest is by the latest prices. While the lease is open, either it or Unvalued, which says
+	// why there is none, is set.
+	Latest   *FiefLatestValue
+	Unvalued *FiefValueUnknown
 
 	Thesis       FiefThesis
 	Holdings     []FiefHolding
@@ -136,6 +140,30 @@ type FiefValue struct {
 	Fall        kernel.Decimal
 }
 
+// FiefLatestValue is what a fief is worth by the latest prices however old they are, which its
+// drawdown limit is checked by. Oldest is the day of the oldest of them, zero for a fief that
+// holds only cash.
+type FiefLatestValue struct {
+	FiefValue
+
+	Oldest kernel.Date
+}
+
+// FiefValueUnknown is why nothing says what a fief is worth, and the instrument it is for, zero
+// when it is for none. Why is the fiefs context's word, or one of the two below.
+type FiefValueUnknown struct {
+	Why        string
+	Instrument ledger.Instrument
+}
+
+// Why a core has no value of a fief beside the reasons the fiefs context has.
+const (
+	// FiefNotValued: this core values no fief.
+	FiefNotValued = "not_valued"
+	// FiefValueFailed: working it out failed.
+	FiefValueFailed = "failed"
+)
+
 // FiefThesis is the version of its thesis a fief's page shows. Version is 0 when
 // the thesis can't be read, and only its ID is known then.
 type FiefThesis struct {
@@ -199,6 +227,8 @@ type FiefReservation struct {
 type FiefKill struct {
 	Sleeve, Agent string
 	At            time.Time
+	// Unfinished says that the core still goes on with it.
+	Unfinished bool
 }
 
 // Reaches says whether the kill is over the fiefs of agent in sleeve.
@@ -229,6 +259,11 @@ type FiefOrder struct {
 	// Routing is the rules' second decision, nil when there was none.
 	Routing *FiefDecision
 	Fills   []FiefFill
+
+	// Unaccounted is why nobody can say how it ended (D-292), empty while somebody can, and
+	// SettledAt when the owner settled it on their word, zero when they didn't.
+	Unaccounted string
+	SettledAt   time.Time
 }
 
 // Filled returns how many units of o are filled.

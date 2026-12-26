@@ -2022,3 +2022,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1fa5fa1f3327
+  - type: covered_by
+    from: SYM-honest-views-ui-fiefworth-fiefworth
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:24:02.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fadd2e89f419
+  - type: implements
+    from: SYM-honest-views-ui-fiefworth-fiefworth
+    to: REQ-ui-fief-value-by-latest
+    created_at: 2026-12-26T05:24:02.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b5f05ca064b

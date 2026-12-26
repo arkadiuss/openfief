@@ -301,7 +301,11 @@ The owner's fiefs (D-235 to D-250) are a view of the *Accounts* place, `/fiefs`,
 - **They only read**, without a form and without JavaScript. The owner's actions on a fief come later, beside its title.
 - **The figures are the core's** ([Fiefs and execution](fiefs.md#the-owners-pages)). The UI only lays the parts of the usage side by side on a meter as long as the lease; what a breach took past the lease doesn't fit on it, and the figure above says so.
 - **Why an instrument has no price** (D-123). Each instrument the fief may trade is marked *No price* when no close of the last 30 days is stored. Then the page says what the installed plugins tell (`fiefPriceSourceOf`): no market-data connector is installed, its version doesn't ask to be told what fiefs may trade, the grant doesn't approve that yet, or approves neither that nor the owner's holdings, and then the page names both permissions, or a connector is asked and the plugins page has the reason. The page of a request to approve a new fief warns the same way while no connector would be asked. When the plugins can't be read, it says that it can't tell.
-- **The agent's text**, the thesis and the agent's ID, stands in a frame, as on an approval's page. So does nothing else, and a symbol an agent named, or the ID of an order or a fill, is kept apart by its direction and shows a sign for a hidden character.
+- **The agent's text**, the thesis and the agent's ID, stands in a frame, as on an approval's page. So does nothing else, and a symbol an agent named, or the ID of an order, a fill or a transaction, is kept apart by its direction and shows a sign for a hidden character.
+- **What waits for you** is everything of the fief that waits for the owner: its approval, a kill over it and whether that is still going on, orders nobody can account for, fills that aren't booked, imported transactions that may be an order, orders without a transaction, and orders that wait for approval. *Nothing waits for you* shows only when the core said so of every one of them. No page takes the owner's answer yet, and the page says that.
+- **How an order ended.** One nobody can account for is *Unaccounted for*, whatever its state. One the owner settled is *Settled by you*, with the day, and one placed by hand that they cancelled is *Cancelled by you*: neither passes for one that the broker confirmed.
+- **The value** is the one the drawdown limit is checked by, at the latest prices, with the day of the oldest one. When a price is too old, the page adds that the value doesn't raise the peak. When the value isn't known, it says why, in the words of the Inbox's item, and that the limit isn't checked meanwhile.
+- **Manual mode.** The page says that OpenFief doesn't compare the account with a broker, and doesn't check whether the owner's own trades leave the fief short.
 - **What fails takes only itself away.** A fief or an order that can't be read says so in its place, and when the core doesn't give the orders or the history, that part says so and the rest shows. No part then says that there is nothing.
 
 ### The demo
@@ -342,7 +346,7 @@ With tracing on ([Send traces to a collector](../guides/tracing.md)), the core's
 
 ## Verification
 
-- Fiefs: the link once there is one, the refusals, each part of the pages, paging, a part that fails, and a word for every value of the contract ([fiefs_test.go](../../internal/views/ui/fiefs_test.go)); with JavaScript off, at 360 and 1280 px in both themes, the browser checks (`fiefs`).
+- Fiefs: the link once there is one, the refusals, each part of the pages, paging, a part that fails, and a word for every value of the contract ([fiefs_test.go](../../internal/views/ui/fiefs_test.go)); what waits for the owner, when nothing does, and the value in words ([fiefwaiting_test.go](../../internal/views/ui/fiefwaiting_test.go)); with JavaScript off, at 360 and 1280 px in both themes, the browser checks (`fiefs`).
 
 - Opinions and drafts: the Models page's toggle, tier note and warnings, the opinions prompt and schema, the thesis checks, the card and its in-place save, the Theses pages and their authorization (`modelsopinions_test.go`, `askopinions_test.go`, `askopinions_page_test.go`, `thesis_test.go`), and at 360 and 390 px the browser checks (`opinionsAndTheses`).
 | Behavior | Tests | Requirements |

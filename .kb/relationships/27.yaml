@@ -1448,3 +1448,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50749a5ca817
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-fakes-test-manualfief
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:21:33.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68e3daaeff23

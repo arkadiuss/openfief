@@ -59,9 +59,10 @@ type fiefRow struct {
 	Agent     string
 	Statement [][]textPart
 	Meter     []meterPart
-	// Used and Fall are the usage in percent of the lease, and how far the value
-	// is below its peak in percent of the peak; empty when the core gave none.
-	Used, Fall string
+	// Used is the usage in percent of the lease; empty when the core gave none.
+	Used string
+	// Worth is what it is worth, as far as that is known.
+	Worth fiefWorth
 	// Over reports a fief that is no more: closed, revoked or handed over.
 	Over bool
 	// Runs reports that its lease is open: only then may more of it be used, and
@@ -163,7 +164,11 @@ type fiefData struct {
 	Why   fiefWord
 	Kills []fiefKill
 	// Needs is what the fief itself waits for from the owner; empty for nothing.
-	Needs   string
+	Needs string
+	// KillNeeds is what a kill over it leaves to the owner; empty without one.
+	KillNeeds string
+	// Waits is what else of it waits for the owner.
+	Waits   fiefWaits
 	Thesis  fiefThesis
 	Waiting fiefList[fiefOrderRow]
 	Orders  fiefList[fiefOrderRow]
@@ -250,21 +255,32 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 	f := got.Msg.GetFief()
 	data := &fiefData{
 		fiefRow: fiefRowOf(f), Crumbs: []crumb{{Href: accountsPath, Text: accountsTitle}, {Href: fiefsPath, Text: fiefsTitle}, {Text: "Fief"}},
-		Why: whyHeld(f), Kills: killsOf(f), Needs: fiefNeeds(f), Thesis: thesisOf(f.GetThesis()), Approvals: sess.Inbox.Approvals.Served,
+		Why: whyHeld(f), Kills: killsOf(f), Needs: fiefNeeds(f), KillNeeds: killNeeds(f), Thesis: thesisOf(f.GetThesis()), Approvals: sess.Inbox.Approvals.Served,
 	}
 	if unpriced(f) {
 		data.NoPrice = s.fiefPrices(r, sess).Says
 	}
-	if data.Waiting, err = s.fiefOrders(r, sess, id, waitingParam); err == nil {
-		if data.Orders, err = s.fiefOrders(r, sess, id, ordersParam); err == nil {
-			data.History, err = s.fiefHistory(r, sess, id)
-		}
-	}
-	if err != nil {
+	if err = s.fiefParts(r, sess, id, data); err != nil {
 		s.fiefsFailed(w, r, "GetFief", err)
 		return
 	}
 	s.show(w, r, http.StatusOK, "fief", page{Title: "Fief", Session: &sess, Data: data})
+}
+
+// fiefParts reads the parts of a fief's page that the core gives apart.
+func (s *server) fiefParts(r *http.Request, sess session, id string, data *fiefData) error {
+	var err error
+	if data.Waits, err = s.fiefWaits(r, sess, id); err != nil {
+		return err
+	}
+	if data.Waiting, err = s.fiefOrders(r, sess, id, waitingParam); err != nil {
+		return err
+	}
+	if data.Orders, err = s.fiefOrders(r, sess, id, ordersParam); err != nil {
+		return err
+	}
+	data.History, err = s.fiefHistory(r, sess, id)
+	return err
 }
 
 // fiefOrders reads the page of a fief's orders that the query parameter param
@@ -370,7 +386,7 @@ func fiefRowOf(f *viewsv1.Fief) fiefRow {
 		Fief: f, Href: fiefsPath + "/" + url.PathEscape(f.GetId()), State: stateWord(f.GetState()), Since: stamp(f.GetStateSince()),
 		Mode: modeWord(f.GetMode()), Gains: gainsWord(f.GetGains()), Limit: f.GetDrawdownLimitPercentOfPeak(),
 		Agent: f.GetAgentId(), Meter: meterOf(u),
-		Used: u.GetTotalPercentOfLease(), Fall: f.GetValue().GetFallPercentOfPeak(),
+		Used: u.GetTotalPercentOfLease(), Worth: worthOf(f),
 		Over:       f.GetState() == viewsv1.FiefState_FIEF_STATE_CLOSED || f.GetState() == viewsv1.FiefState_FIEF_STATE_REVOKED || f.GetHandedOverAt() != nil,
 		HandedOver: stamp(f.GetHandedOverAt()),
 	}
@@ -380,6 +396,12 @@ func fiefRowOf(f *viewsv1.Fief) fiefRow {
 		out.Statement = shownText(preview(f.GetThesis().GetStatement()))
 	}
 	return out
+}
+
+// Uncompared reports that nothing compares the fief's account with a broker: the owner places the
+// orders of a fief in manual mode at an institution OpenFief has no trading connection to (D-291).
+func (r *fiefRow) Uncompared() bool {
+	return r.GetMode() == viewsv1.FiefMode_FIEF_MODE_MANUAL && !r.Over
 }
 
 // stamp writes a time as the pages write it; empty for one the core didn't give.

@@ -255,6 +255,52 @@ func (w *Worth) Valuation(ctx context.Context, r *Record) (fiefs.Valuation, erro
 	return w.valuation(ctx, r, 0, &StoredBook{Book: r.Fief.Budget.Book(), At: at})
 }
 
+// WorthNow is what a fief is worth now for the owner's page. The two values are apart: Strict
+// may raise the peak and value a flow, and Latest only says what the drawdown limit is checked
+// by (Look).
+type WorthNow struct {
+	// Strict is the peak and the value that Valuation returns, nil when a close is too old or
+	// missing.
+	Strict *fiefs.Valuation
+	// Latest is the peak and the value by the latest closes, however old they are
+	// (fiefs.Book.LatestValue), nil when Unknown says why it isn't known.
+	Latest  *fiefs.Valuation
+	Unknown *fiefs.ValueUnknownError
+	// Oldest is the day of the oldest close that Latest is by, zero for a fief that holds only
+	// cash.
+	Oldest kernel.Date
+}
+
+// Current returns what the open fief r is worth now. It is Look without what Look stores and
+// judges: it writes nothing and needs no lock, so the days it values are valued again.
+func (w *Worth) Current(ctx context.Context, r *Record) (WorthNow, error) {
+	if r.Unvalued {
+		return WorthNow{Unknown: &fiefs.ValueUnknownError{Why: fiefs.UnknownFlowWaits}}, nil
+	}
+	at, err := w.store.Now(ctx)
+	if err != nil {
+		return WorthNow{}, fmt.Errorf("reading the time: %w", err)
+	}
+	book := &StoredBook{Book: r.Fief.Budget.Book(), At: at}
+	s, err := w.survey(ctx, r, book)
+	if unknown, ok := errors.AsType[*fiefs.ValueUnknownError](err); ok {
+		return WorthNow{Unknown: unknown}, nil
+	}
+	if err != nil {
+		return WorthNow{}, err
+	}
+	look, err := s.look(book, w.loc)
+	if err != nil || look.Unknown != nil {
+		return WorthNow{Unknown: look.Unknown}, err
+	}
+	latest := look.Found[len(look.Found)-1]
+	out := WorthNow{Latest: &latest, Oldest: book.OldestClose(s.closes)}
+	if s.unknown == nil {
+		out.Strict = &fiefs.Valuation{Peak: latest.Peak, Value: s.value}
+	}
+	return out, nil
+}
+
 // BeforeFlow returns the fief's peak and value just before the flow f (Valuer): by what
 // the fief held then, with what f moved out of it still in it, at the last closes before
 // it.

@@ -123,6 +123,9 @@ func fiefNeeds(f *viewsv1.Fief) string {
 
 // orderWord says what became of what an agent asked to trade (D-249).
 func orderWord(o *viewsv1.FiefOrder) fiefWord {
+	if w, ended := endWord(o); ended {
+		return w
+	}
 	if o.GetByHand() && o.GetStatus() == viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_ROUTED {
 		return fiefWord{Label: "Placed by hand", Says: "You placed it, and it isn't matched with an import yet."}
 	}

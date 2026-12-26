@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1a9fd637bc09
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-test-testwhattheownerswordended
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:23:37.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b27bc716d16

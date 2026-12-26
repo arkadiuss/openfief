@@ -1679,3 +1679,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a040018bb598
+  - type: constrains
+    from: REQ-ui-fief-unconfirmed-said
+    to: FACT-SUBJECT-UI-FIEF-UNCONFIRMED
+    created_at: 2026-12-26T04:59:09.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28eaccc678cd
+  - type: specified_by
+    from: REQ-ui-fief-unconfirmed-said
+    to: SCEN-ui-fief-unconfirmed-said
+    created_at: 2026-12-26T04:59:09.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36457d20d94d
+  - type: verified_by
+    from: REQ-ui-fief-unconfirmed-said
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T04:59:10.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfa47ca6c140
+  - type: verified_by
+    from: REQ-ui-fief-unconfirmed-said
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T04:59:10.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6348cd4d0db1
+  - type: verified_by
+    from: REQ-ui-fief-unconfirmed-said
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T04:59:10.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4159965aa061

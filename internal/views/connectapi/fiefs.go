@@ -217,6 +217,7 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	if v := f.Value; v != nil {
 		out.Value = &viewsv1.FiefValue{Value: pbMoney(v.Value), Peak: pbMoney(v.Peak), FallPercentOfPeak: v.Fall.String()}
 	}
+	out.LatestValue, out.ValueUnknown = pbLatestValue(f.Latest), pbValueUnknown(f.Unvalued)
 	out.Thesis = pbFiefThesis(&f.Thesis)
 	for i := range f.Holdings {
 		h := &f.Holdings[i]
@@ -269,11 +270,13 @@ func pbKill(k *views.FiefKill) *viewsv1.FiefKill {
 	case k.Sleeve != "":
 		scope = viewsv1.FiefKillScope_FIEF_KILL_SCOPE_SLEEVE
 	}
-	return &viewsv1.FiefKill{Scope: scope, KilledAt: pbStamp(k.At)}
+	return &viewsv1.FiefKill{Scope: scope, KilledAt: pbStamp(k.At), Unfinished: k.Unfinished}
 }
 
 func pbFiefOrder(o *views.FiefOrder) *viewsv1.FiefOrder {
 	out := &viewsv1.FiefOrder{Id: o.ID, Status: pbOrderStatus(o.Status), SubmittedAt: pbStamp(o.SubmittedAt), Unreadable: o.Unreadable}
+	out.Unaccounted = fiefWord[viewsv1.FiefUnaccounted](viewsv1.FiefUnaccounted_value, "FIEF_UNACCOUNTED_", o.Unaccounted)
+	out.SettledByOwnerAt = pbStamp(o.SettledAt)
 	if o.Unreadable {
 		return out
 	}

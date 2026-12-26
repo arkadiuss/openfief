@@ -1588,3 +1588,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4603ad4c1176
+  - type: covered_by
+    from: SYM-honest-execution-postgres-fiefneeds-store-missingtransactions
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:08:55.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-140f74489541
+  - type: implements
+    from: SYM-honest-execution-postgres-fiefneeds-store-missingtransactions
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:08:55.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83edd43f9cdd

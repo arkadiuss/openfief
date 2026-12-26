@@ -1,0 +1,13 @@
+---
+title: Given a fief with kept fills, when the owner opens it, then the page says what waits and never that nothing does
+status: active
+origin:
+  kind: agent
+  ref: Coordinator session's brief to make the fief's page honest before agents trade, under author decisions D-246, D-278 and D-291 to D-294 in section 4 of docs/DESIGN.md, 2026-12-26
+  recorded_at: '2026-12-26T04:58:52.268Z'
+id: SCEN-ui-fief-waiting-said
+type: scenario
+---
+Given a fief in manual mode with a held transaction and an order without one, or a fief with a kept fill, an order nobody can account for and an unfinished kill, when the owner opens its page, then each stands under Waits for you with its reason, and the page doesn't say that nothing waits. Given a core that doesn't answer or is too old to, then the page says that instead.
+
+Amounts and instruments are synthetic.

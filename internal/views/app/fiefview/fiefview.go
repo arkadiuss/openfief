@@ -68,6 +68,9 @@ type Orders interface {
 	// that wait for the owner. It returns an error wrapping views.ErrInvalidCursor
 	// when the fief has no such order.
 	Orders(ctx context.Context, fief string, awaiting bool, after string, limit int) ([]views.FiefOrder, error)
+	// Waiting returns what else of the fief waits for the owner, or an error wrapping
+	// ErrUnknownFief. It answers for a fief whose own record can't be read.
+	Waiting(ctx context.Context, fief string) (views.FiefWaiting, error)
 }
 
 // Views are the use cases.
@@ -164,6 +167,22 @@ func (v *Views) Orders(ctx context.Context, by Caller, fief string, awaiting boo
 		return out, "", nil
 	}
 	return out, views.EncodeFiefCursor(out[size-1].ID), nil
+}
+
+// Waiting returns what of the fief waits for the owner besides its approval and the orders that
+// wait for theirs, or an error wrapping ErrUnknownFief.
+func (v *Views) Waiting(ctx context.Context, by Caller, fief string) (views.FiefWaiting, error) {
+	if err := v.checkOwner(ctx, by); err != nil {
+		return views.FiefWaiting{}, err
+	}
+	if !names(fief) {
+		return views.FiefWaiting{}, ErrUnknownFief
+	}
+	got, err := v.orders.Waiting(ctx, fief)
+	if err != nil {
+		return views.FiefWaiting{}, fmt.Errorf("reading what of the fief waits for the owner: %w", err)
+	}
+	return got, nil
 }
 
 // History returns a page of the fief's history, the latest first, and the token of

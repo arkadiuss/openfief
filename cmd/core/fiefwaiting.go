@@ -1,0 +1,175 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+	"maps"
+	"slices"
+	"time"
+
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/fiefs"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+	"github.com/arkadiuss/openfief/internal/views"
+	"github.com/arkadiuss/openfief/internal/views/app/fiefview"
+)
+
+// orderEnds is what is known of the ends of a fief's orders beside their own records: which
+// nobody can account for, and when the owner settled one on their word (D-292).
+type orderEnds struct {
+	unaccounted map[execution.IntentID]executionapp.Unaccounted
+	settled     map[execution.IntentID]time.Time
+}
+
+// ends reads the fief's. A fief there isn't has none.
+func (p *fiefPages) ends(ctx context.Context, fief fiefs.ID) (*orderEnds, error) {
+	account, _, err := p.fiefs.Account(ctx, fief)
+	if err != nil && !errors.Is(err, fiefsapp.ErrUnknownFief) {
+		return nil, err //nolint:wrapcheck // the store says what it did
+	}
+	settled, err := p.intents.SettledByOwner(ctx, fief)
+	if err != nil {
+		return nil, err //nolint:wrapcheck // the store says what it did
+	}
+	found, err := p.intents.UnaccountedOrders(ctx, []ledger.AccountID{account})
+	if err != nil {
+		return nil, err //nolint:wrapcheck // the store says what it did
+	}
+	out := &orderEnds{unaccounted: map[execution.IntentID]executionapp.Unaccounted{}, settled: settled}
+	for i := range found {
+		if found[i].Fief == fief {
+			out.unaccounted[found[i].Intent] = found[i].Why
+		}
+	}
+	return out, nil
+}
+
+// Waiting returns what of the fief waits for the owner besides its approval and the orders that
+// wait for theirs. It reads none of the fief's own record but its account.
+func (p *fiefPages) Waiting(ctx context.Context, id string) (views.FiefWaiting, error) {
+	fief := fiefs.ID(id)
+	account, _, err := p.fiefs.Account(ctx, fief)
+	if errors.Is(err, fiefsapp.ErrUnknownFief) {
+		return views.FiefWaiting{}, fiefview.ErrUnknownFief
+	}
+	if err != nil {
+		return views.FiefWaiting{}, err //nolint:wrapcheck // the store says what it did
+	}
+	var out views.FiefWaiting
+	for _, read := range []func(context.Context, fiefs.ID, ledger.AccountID, *views.FiefWaiting) error{p.keptFills, p.held, p.missing, p.unaccounted} {
+		if err := read(ctx, fief, account, &out); err != nil {
+			return views.FiefWaiting{}, err
+		}
+	}
+	return out, nil
+}
+
+// cutTo returns the rows that out shows of one kind, and notes when there are more.
+func cutTo[T any](out *views.FiefWaiting, rows []T) []T {
+	shown, more := views.CutFiefWaiting(rows)
+	out.More = out.More || more
+	return shown
+}
+
+// keptFills adds the fills that are kept and may be the fief's.
+func (p *fiefPages) keptFills(ctx context.Context, fief fiefs.ID, account ledger.AccountID, out *views.FiefWaiting) error {
+	names, err := p.intents.Unresolved(ctx, fief)
+	if err != nil {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	for _, name := range cutTo(out, names) {
+		kept := views.FiefKeptFill{ID: string(name.Fill), Order: string(name.Intent), OtherAccount: name.Account != "" && name.Account != account}
+		reports, err := p.intents.KeptReports(ctx, name.Account, name.Fill)
+		switch {
+		case errors.Is(err, executionapp.ErrCorrupt):
+			p.log.LogAttrs(ctx, slog.LevelError, "a kept fill's record can't be read", slog.String("error", kernel.LogSafe(err, executionapp.ErrCorrupt)))
+		case err != nil:
+			return err //nolint:wrapcheck // the store says what it did
+		default:
+			if !describe(&kept, reports, name) {
+				continue // answered for or booked since
+			}
+		}
+		out.KeptFills = append(out.KeptFills, kept)
+	}
+	return nil
+}
+
+// describe adds what the reports of the fill name say to kept, and says whether there is one.
+// One that waits for a repair alone is told by it; any other reason is the owner's to answer.
+func describe(kept *views.FiefKeptFill, reports []executionapp.UnbookedFill, name executionapp.KeptName) bool {
+	var found *executionapp.UnbookedFill
+	for i := range reports {
+		u := &reports[i]
+		if u.Intent.ID == name.Intent && u.Order.BrokerID == name.Order && (found == nil || found.Why == executionapp.WhyUnreadable) {
+			found = u
+		}
+	}
+	if found == nil {
+		return false
+	}
+	kept.Reason, kept.AwaitsRepair = string(found.Why), found.Why == executionapp.WhyUnreadable
+	kept.Said = &views.FiefSaid{
+		Side: string(found.Order.Side), Instrument: found.Order.Instrument, Quantity: found.Fill.Quantity,
+		Price: found.Fill.Price, Fee: found.Fill.Fee, At: found.Fill.At,
+	}
+	return true
+}
+
+// held adds the transactions of the account's import that may be orders of the fief.
+func (p *fiefPages) held(ctx context.Context, fief fiefs.ID, account ledger.AccountID, out *views.FiefWaiting) error {
+	found, err := p.intents.HeldTransactions(ctx, fief)
+	if err != nil || len(found) == 0 {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	current, err := p.imports.CurrentTransactions(ctx, account)
+	if err != nil {
+		return fmt.Errorf("reading the import: %w", err)
+	}
+	trades := map[fiefs.FillID]*views.FiefTrade{}
+	for i := range current {
+		if t, ok := execution.ImportedTradeOf(&current[i]); ok {
+			trades[t.ID] = &views.FiefTrade{
+				Sale: t.Side == execution.SideSell, Instrument: t.Instrument, Quantity: t.Quantity, Total: t.Total, Fee: t.Fee, Dated: t.Date,
+			}
+		}
+	}
+	for _, h := range cutTo(out, found) {
+		out.Held = append(out.Held, views.FiefHeldTransaction{ID: string(h.Trade), Reason: string(h.Why), Order: string(h.Intent), Trade: trades[h.Trade]})
+	}
+	return nil
+}
+
+// missing adds the orders placed by hand whose transaction the import should have by now.
+func (p *fiefPages) missing(ctx context.Context, fief fiefs.ID, _ ledger.AccountID, out *views.FiefWaiting) error {
+	found, err := p.intents.MissingTransactions(ctx, fief)
+	if err != nil {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	for _, m := range cutTo(out, found) {
+		out.Missing = append(out.Missing, views.FiefMissingTransaction{Order: string(m.Intent), Placed: m.Placed})
+	}
+	return nil
+}
+
+// unaccounted adds the orders whose end nobody can say.
+func (p *fiefPages) unaccounted(ctx context.Context, fief fiefs.ID, _ ledger.AccountID, out *views.FiefWaiting) error {
+	ended, err := p.ends(ctx, fief)
+	if err != nil {
+		return err
+	}
+	for _, id := range cutTo(out, slices.Sorted(maps.Keys(ended.unaccounted))) {
+		o, err := p.order(ctx, id)
+		if err != nil {
+			return err
+		}
+		o.Unaccounted = string(ended.unaccounted[id])
+		out.Unaccounted = append(out.Unaccounted, o)
+	}
+	return nil
+}

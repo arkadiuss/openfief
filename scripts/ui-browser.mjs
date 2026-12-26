@@ -89,7 +89,7 @@ const pages = {
   instrument: '/instruments/XX0000000001?account=acc-synthetic-1', 'instrument-isin-pending': '/instruments/PLCOI1130004', holdings: '/holdings?by=currency&key=EUR', inbox: '/inbox',
   'inbox-acknowledged': '/inbox?view=acknowledged', 'inbox-done': '/inbox?view=done', sleeves: '/sleeves', plugins: '/plugins',
   settings: '/settings', models: '/settings/models', theses: '/settings/theses', approvals: '/inbox/approvals', approval: '/inbox/approvals/00112233445566aa', 'approval-free-text': '/inbox/approvals/00112233445566dd', 'approval-unknown-kind': '/inbox/approvals/00112233445566cc', thesis: '/settings/theses/0000000000000001', access: '/access', audit: '/settings/audit', 'audit-filtered': '/settings/audit?outcome=refused&from=2026-03-01&to=2026-03-03', setup: '/setup', model: '/model',
-  fiefs: '/fiefs', 'fief-active': '/fiefs/fief-active', 'fief-suspended': '/fiefs/fief-suspended', 'fief-proposed': '/fiefs/fief-proposed', 'fief-unreadable': '/fiefs/fief-unreadable', 'fief-revoked': '/fiefs/fief-revoked',
+  fiefs: '/fiefs', 'fief-active': '/fiefs/fief-active', 'fief-suspended': '/fiefs/fief-suspended', 'fief-proposed': '/fiefs/fief-proposed', 'fief-unreadable': '/fiefs/fief-unreadable', 'fief-revoked': '/fiefs/fief-revoked', 'fief-manual': '/fiefs/fief-manual',
 };
 // The check pages D-192 removed; each redirects to the Inbox.
 const removedPages = ['/attention', '/tickers', '/assertions', '/price-checks', '/transfers'];
@@ -1258,7 +1258,7 @@ async function fiefs(browser) {
     await page.goto(base + '/accounts', { waitUntil: 'networkidle' });
     await Promise.all([page.waitForURL('**/fiefs'), page.click('nav[aria-label="Accounts views"] a[href="/fiefs"]')]);
     check(await page.locator('nav[aria-label="Main"] a[href="/accounts"][aria-current="page"]').isVisible(), `${label}: the navigation does not mark Accounts`);
-    check(await page.locator('.fiefs > li').count() === 5, `${label}: the list does not have the fakes' 5 fiefs`);
+    check(await page.locator('.fiefs > li').count() === 6, `${label}: the list does not have the fakes' 6 fiefs`);
     check(await sideways(page) <= 0, `${label}: the list scrolls sideways`);
     await page.screenshot({ path: path.join(out, `nojs-${width}-${scheme}-fiefs.png`), fullPage: true });
     for (const meter of await page.locator('.fief-meter svg').all()) {
@@ -1270,7 +1270,16 @@ async function fiefs(browser) {
     }
     await Promise.all([page.waitForURL('**/fiefs/fief-suspended'), page.click('a[href="/fiefs/fief-suspended"]')]);
     check((await page.textContent('main')).includes('Why it is suspended'), `${label}: a suspended fief's page does not say why`);
-    check(await sideways(page) <= 0, `${label}: a fief's page scrolls sideways`);
+    // What waits for the owner is said, with nothing to press.
+    for (const [id, wants] of [['fief-suspended', ['Unaccounted for', 'Not booked', "A kill over it isn't finished", 'Settled by you']], ['fief-manual', ['Is it the order?', 'Orders without a transaction', "doesn't compare this account"]]]) {
+      await page.goto(`${base}/fiefs/${id}`, { waitUntil: 'networkidle' });
+      const text = await page.textContent('main');
+      for (const want of wants) check(text.includes(want), `${label}: ${id} does not say "${want}"`);
+      check(!text.includes('Nothing waits for you.'), `${label}: ${id} says that nothing waits`);
+      check(await page.locator('#waiting form, #waiting button').count() === 0, `${label}: ${id} has something to press`);
+      check(await sideways(page) <= 0, `${label}: ${id} scrolls sideways`);
+      await page.screenshot({ path: path.join(out, `nojs-${width}-${scheme}-${id}.png`), fullPage: true });
+    }
     check(await page.locator('main form').count() === 0, `${label}: a fief's page has a form`);
     await ctx.close();
   }

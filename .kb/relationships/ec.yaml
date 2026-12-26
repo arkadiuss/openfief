@@ -1980,3 +1980,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-148b5788af6f
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefwaiting-fiefpages-ends
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:02:12.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a01246a8e2bc
+  - type: implements
+    from: SYM-honest-cmd-core-fiefwaiting-fiefpages-ends
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:02:12.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cd7bf6f64a5
+  - type: covered_by
+    from: SYM-honest-views-app-fiefview-fiefview-views-waiting
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:09:48.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c8247edee17
+  - type: implements
+    from: SYM-honest-views-app-fiefview-fiefview-views-waiting
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:09:49.016Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b88d19a927e
+  - type: covered_by
+    from: SYM-honest-views-ui-fiefwaiting-fiefwaits-none
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:16:55.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a16a132bce8
+  - type: implements
+    from: SYM-honest-views-ui-fiefwaiting-fiefwaits-none
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:16:55.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a5f90b48046
+  - type: covered_by
+    from: SYM-honest-views-ui-fiefwaiting-fiefdata-nothingwaits
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:17:50.858Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-525f66c1e231
+  - type: implements
+    from: SYM-honest-views-ui-fiefwaiting-fiefdata-nothingwaits
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:17:51.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc45eca53195

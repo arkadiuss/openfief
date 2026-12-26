@@ -51,6 +51,11 @@ service FiefService {
   // at a time: its changes of state with their reasons, the decisions on its
   // terms and its breaches.
   rpc ListFiefHistory(ListFiefHistoryRequest) returns (ListFiefHistoryResponse);
+
+  // GetFiefWaiting returns what of a fief waits for the owner besides its own
+  // approval and the orders that wait for theirs. It answers for a fief whose
+  // record can't be read too.
+  rpc GetFiefWaiting(GetFiefWaitingRequest) returns (GetFiefWaitingResponse);
 }
 
 // FiefState is where a fief is in its life (D-239).
@@ -140,7 +145,53 @@ message FiefUsage {
   string total_percent_of_lease = 11;
 }
 
-// FiefValue is what a fief is worth (D-246, D-272).
+// FiefLatestValue is what a fief is worth by the latest prices, however old they
+// are: what its drawdown limit is checked by (D-246). It is apart from FiefValue
+// and raises no peak.
+message FiefLatestValue {
+  Money value = 1;
+  // The highest value it had, by prices that weren't too old.
+  Money peak = 2;
+  // How far the value is below the peak, in percent of the peak.
+  string fall_percent_of_peak = 3;
+  // The day of the oldest price it is by, as 2026-03-02; empty for a fief that
+  // holds only cash.
+  string oldest_price_on = 4;
+}
+
+// FiefValueUnknownReason is why nothing says what a fief is worth.
+enum FiefValueUnknownReason {
+  FIEF_VALUE_UNKNOWN_REASON_UNSPECIFIED = 0;
+  // This core values no fief: its trading is off.
+  FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED = 1;
+  // Working it out failed; the core's log says why.
+  FIEF_VALUE_UNKNOWN_REASON_FAILED = 2;
+  // No price of the instrument is stored.
+  FIEF_VALUE_UNKNOWN_REASON_NO_PRICE = 3;
+  FIEF_VALUE_UNKNOWN_REASON_PRICE_TOO_OLD = 4;
+  // The latest price is from before the fief last bought the instrument.
+  FIEF_VALUE_UNKNOWN_REASON_PRICE_BEFORE_BUY = 5;
+  // The price is in another currency than the lease.
+  FIEF_VALUE_UNKNOWN_REASON_OTHER_CURRENCY = 6;
+  // Nothing knows the instrument's trading days.
+  FIEF_VALUE_UNKNOWN_REASON_NO_CALENDAR = 7;
+  // Two sources disagree on the price.
+  FIEF_VALUE_UNKNOWN_REASON_PRICE_DISPUTED = 8;
+  // What the fief held since it opened isn't all stored.
+  FIEF_VALUE_UNKNOWN_REASON_NO_HISTORY = 9;
+  // Cash left the fief, and what it was worth then isn't known.
+  FIEF_VALUE_UNKNOWN_REASON_FLOW_UNVALUED = 10;
+}
+
+// FiefValueUnknown is why nothing says what a fief is worth.
+message FiefValueUnknown {
+  FiefValueUnknownReason reason = 1;
+  // The instrument it is for; unset when it is for none.
+  Instrument instrument = 2;
+}
+
+// FiefValue is what a fief is worth (D-246, D-272), by prices that aren't too old
+// to raise its peak.
 message FiefValue {
   Money value = 1;
   // The highest value it had, which its drawdown limit is measured from.
@@ -219,6 +270,9 @@ enum FiefKillScope {
 message FiefKill {
   FiefKillScope scope = 1;
   google.protobuf.Timestamp killed_at = 2;
+  // Whether the core still goes on with it: it hasn't taken all the authority
+  // there was yet.
+  bool unfinished = 3;
 }
 
 // Fief is a fief as its page shows it (D-55).
@@ -247,7 +301,7 @@ message Fief {
   // peak; empty until the owner set it.
   string drawdown_limit_percent_of_peak = 14;
   FiefUsage usage = 15;
-  // Unset while nothing values the fief.
+  // Unset while nothing values the fief by prices that aren't too old.
   FiefValue value = 16;
 
   FiefThesis thesis = 17;
@@ -264,6 +318,10 @@ message Fief {
   // The instruments it may trade, by the rule set that holds (D-240). Only
   // GetFief gives them; empty while it has none or is over.
   repeated FiefTradable tradable = 24;
+  // What it is worth by the latest prices; set only while its lease is open.
+  FiefLatestValue latest_value = 25;
+  // Why latest_value is unset while its lease is open.
+  FiefValueUnknown value_unknown = 26;
 }
 
 // FiefOrderStatus is what became of what an agent asked to trade (D-249).
@@ -321,13 +379,26 @@ message FiefFill {
   google.protobuf.Timestamp filled_at = 5;
 }
 
+// FiefUnaccounted is why nobody can say how an order ended (D-292).
+enum FiefUnaccounted {
+  // It is accounted for, or the owner settled it.
+  FIEF_UNACCOUNTED_UNSPECIFIED = 0;
+  // Placing it was never answered.
+  FIEF_UNACCOUNTED_NO_ANSWER = 1;
+  // It is open here, and the broker doesn't know it.
+  FIEF_UNACCOUNTED_FORGOTTEN = 2;
+  // The broker says that it filled further than the fills it reported.
+  FIEF_UNACCOUNTED_MISSING_FILLS = 3;
+}
+
 // FiefOrder is an intent of a fief with the order it became, if it did.
 message FiefOrder {
   // The intent's ID, which the agent gave it.
   string id = 1;
   FiefOrderStatus status = 2;
   google.protobuf.Timestamp submitted_at = 3;
-  // Whether OpenFief can't read the rest of its record.
+  // Whether OpenFief can't read the rest of its record. Only unaccounted and
+  // settled_by_owner_at are set besides then.
   bool unreadable = 4;
   // Whether it is one of the owner's own sales, of everything the fief holds
   // (D-266), rather than the agent's.
@@ -350,6 +421,99 @@ message FiefOrder {
   // How much of quantity is filled.
   string filled_quantity = 15;
   repeated FiefFill fills = 16;
+  // Why nobody can say how it ended, while that is so.
+  FiefUnaccounted unaccounted = 17;
+  // When the owner settled it on their word that it filled no further than was
+  // booked (D-279, D-292); unset when they didn't.
+  google.protobuf.Timestamp settled_by_owner_at = 18;
+}
+
+// FiefKeptFillReason is why a fill the broker reported isn't booked (D-294).
+enum FiefKeptFillReason {
+  FIEF_KEPT_FILL_REASON_UNSPECIFIED = 0;
+  // Its intent was never sent out.
+  FIEF_KEPT_FILL_REASON_UNEXPLAINED = 1;
+  // OpenFief's own records of its order can't be read.
+  FIEF_KEPT_FILL_REASON_UNREADABLE = 2;
+  // It is on another account than the fief's.
+  FIEF_KEPT_FILL_REASON_OTHER_ACCOUNT = 3;
+  // It names no intent there is.
+  FIEF_KEPT_FILL_REASON_UNKNOWN_INTENT = 4;
+  // What it says of its order isn't what was ordered.
+  FIEF_KEPT_FILL_REASON_INVALID_ORDER = 5;
+  // Its fee is below zero or in another currency than its price.
+  FIEF_KEPT_FILL_REASON_FEE_NOT_BOOKABLE = 6;
+  FIEF_KEPT_FILL_REASON_NO_TIME = 7;
+  // Another order's fill has its ID.
+  FIEF_KEPT_FILL_REASON_EXECUTION_ID_TAKEN = 8;
+}
+
+// FiefKeptFill is a fill the broker reported that isn't booked to the fief and
+// that waits for the owner to say whether it is the fief's (D-294).
+message FiefKeptFill {
+  // The broker's ID of it.
+  string id = 1;
+  FiefKeptFillReason reason = 2;
+  // The intent its report named, which may be the wrong one; empty for none.
+  string order_id = 3;
+  // Whether it only waits for OpenFief's own records to be repaired: no answer
+  // ends that.
+  bool awaits_repair = 4;
+  // Whether its report names another account than the fief's.
+  bool other_account = 5;
+  // What the report said was traded. Each is unset where it said nothing, and all
+  // of them when the record of the fill can't be read.
+  TradeSide side = 6;
+  Instrument instrument = 7;
+  string quantity = 8;
+  Money price = 9;
+  Money fee = 10;
+  google.protobuf.Timestamp filled_at = 11;
+}
+
+// FiefHeldReason is why an imported transaction isn't matched to an order the
+// owner places by hand without asking them (D-291).
+enum FiefHeldReason {
+  FIEF_HELD_REASON_UNSPECIFIED = 0;
+  // It fits an order that the owner hasn't marked as placed.
+  FIEF_HELD_REASON_WAITING = 1;
+  // It may be another order's too.
+  FIEF_HELD_REASON_SEVERAL = 2;
+  // Its price is past the order's limit.
+  FIEF_HELD_REASON_PAST_LIMIT = 3;
+  // It is on another day than the owner said.
+  FIEF_HELD_REASON_OTHER_DAY = 4;
+  // It has fewer units, so it may be a part of the order.
+  FIEF_HELD_REASON_PART = 5;
+  // A transaction like it was the order's fill and is gone from the import.
+  FIEF_HELD_REASON_LOST = 6;
+}
+
+// FiefHeldTransaction is a transaction of the account's import that may be an order
+// of a fief in manual mode, for the owner to say.
+message FiefHeldTransaction {
+  // OpenFief's name for the transaction.
+  string id = 1;
+  // The intent whose order it may be.
+  string order_id = 2;
+  FiefHeldReason reason = 3;
+  // The day it is dated, as 2026-03-02, and what it traded. All of it is unset for
+  // one the import doesn't have now.
+  string dated = 4;
+  TradeSide side = 5;
+  Instrument instrument = 6;
+  string quantity = 7;
+  // What the units cost or brought in all, before the fee.
+  Money total = 8;
+  Money fee = 9;
+}
+
+// FiefMissingTransaction is an order the owner placed by hand whose transaction
+// the import should have by now and doesn't (D-291).
+message FiefMissingTransaction {
+  string order_id = 1;
+  // The day the owner said they placed it, as 2026-03-02.
+  string placed_on = 2;
 }
 
 // FiefTransition is a change of a fief's state.
@@ -489,4 +653,22 @@ message ListFiefHistoryResponse {
   repeated FiefHistoryEntry entries = 1;
   // Pass as page_token to get the next page; empty on the last page.
   string next_page_token = 2;
+}
+
+message GetFiefWaitingRequest {
+  string origin = 1;
+  string session_token = 2;
+  string fief_id = 3;
+}
+
+message GetFiefWaitingResponse {
+  // Each list has 50 at the most.
+  repeated FiefKeptFill kept_fills = 1;
+  repeated FiefHeldTransaction held_transactions = 2;
+  repeated FiefMissingTransaction missing_transactions = 3;
+  // The orders nobody can account for, which the owner has to settle. They have
+  // no submitted_at.
+  repeated FiefOrder unaccounted_orders = 4;
+  // Whether there are more of any of them than these.
+  bool more = 5;
 }
