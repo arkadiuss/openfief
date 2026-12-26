@@ -345325,3 +345325,28 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-attention-app-tradingdays
+  - id: SYM-m1-cmd-core-fiefwakes-unreadable
+    title: unreadable
+    status: active
+    sourceFile: cmd/core/fiefwakes.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on fiefs whose records can't be read, 2026-12-25
+      recorded_at: 2026-12-26T00:48:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fiefs-followed
+      - type: implements
+        target: REQ-core-fiefs-followed
+  - id: SYM-m1-cmd-core-fiefwakes-test-testafiefwhoserowsmakenosenseistoldapart
+    title: TestAFiefWhoseRowsMakeNoSenseIsToldApart
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-260 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on fiefs whose records can't be read, 2026-12-25
+      recorded_at: 2026-12-26T00:48:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fiefs-followed

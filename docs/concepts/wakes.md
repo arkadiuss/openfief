@@ -82,7 +82,7 @@ stateDiagram-v2
 
 **The market.** `fiefMarkets` ([fiefwakes.go](../../cmd/core/fiefwakes.go)) answers both questions about a fief's market from what the fief holds and what its rules let it trade. The only trading calendar is the [simulated venue's](fiefs.md#how-it-works), whose days end at midnight in the install's time zone, so that is when its wakes are due. A fief with one instrument from elsewhere has no calendar: no schedule wakes its agent, and only events do. A day's prices have arrived once a close of that day is stored of every one of the instruments.
 
-**The fiefs.** `followedFiefs` in the same file tells which fiefs are active or suspended, and each one's agent, state and horizon, and since when it is active. The horizon is that of the thesis's latest version, so an edit that changes it changes the default schedule. An active fief whose thesis can't be read wakes nobody.
+**The fiefs.** `followedFiefs` in the same file tells which fiefs are active or suspended, and each one's agent, state and horizon, and since when it is active. The horizon is that of the thesis's latest version, so an edit that changes it changes the default schedule. An active fief whose thesis can't be read wakes nobody. Where another try wouldn't help, since the rows make no fief or thesis or the thesis is gone, the error says so (`app.ErrUnreadable`), and only then is the owner told.
 
 **River.** `internal/orchestration/jobs` has the five jobs: the tick every minute, the look at one fief, the run of one wake on a queue of its own, whose workers are how many agents are awake at once, the stop of one wake on another, and the forgetting once a day. None is tried again by River, since the next look does that.
 

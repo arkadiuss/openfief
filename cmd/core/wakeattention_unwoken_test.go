@@ -8,6 +8,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/orchestration"
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 )
 
 // TestOwnerIsToldOfAnAgentThatIsNeverWoken has each thing keep an agent asleep that nobody
@@ -218,18 +219,28 @@ func TestNobodyIsToldOfACloseThatNeverWas(t *testing.T) {
 	f.want(t, "schedule done")
 }
 
-// TestAnUnreadableFiefHidesNoOther has one fief whose records can't be read beside one nobody
-// wakes: the owner is told of both.
+// TestAnUnreadableFiefHidesNoOther has one fief whose records make no sense beside one nobody
+// wakes: the owner is told of both. While that fief can't be read for another reason, the
+// items stay as they are, since nobody can say what became of it.
 func TestAnUnreadableFiefHidesNoOther(t *testing.T) {
 	t.Parallel()
 	f, told := newToldWakes(t)
 	f.tick(t, "2026-03-02 11:00")
 	f.tick(t, "2026-03-02 11:01")
-	f.sources.other = "fief-0" // there is none
+	f.sources.other, f.sources.unread = "fief-0", orchestrationapp.ErrUnreadable
 	f.setTime(t, "2026-03-02 12:00")
 	says(t, told.wantOpen(t, "agent-not-woken fief-0"), "agent-not-woken fief-0", "can't read its own records")
 	f.setTime(t, "2026-03-02 19:42")
-	says(t, told.wantOpen(t, "agent-not-woken fief-0", "agent-not-woken fief-1"), "agent-not-woken fief-1", "should have woken at 2026-03-02 17:00 UTC")
+	f.sources.unread = errSourceDown
+	if err := told.items.Sweep(t.Context()); !errors.Is(err, errSourceDown) {
+		t.Errorf("a fief that can't be read now: %v, want what is down", err)
+	}
+	f.sources.unread = orchestrationapp.ErrUnreadable
+	items := told.wantOpen(t, "agent-not-woken fief-0", "agent-not-woken fief-1")
+	says(t, items, "agent-not-woken fief-1", "should have woken at 2026-03-02 17:00 UTC")
+	if n := len(items["agent-not-woken fief-0"].Changes); n != 1 {
+		t.Errorf("the unreadable fief was told of %d times, want once", n)
+	}
 	f.sources.other = ""
 	f.tick(t, "2026-03-02 19:43")
 	told.wantOpen(t)

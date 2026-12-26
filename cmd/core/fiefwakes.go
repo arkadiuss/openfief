@@ -14,6 +14,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 	"github.com/arkadiuss/openfief/internal/orchestration"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
+	"github.com/arkadiuss/openfief/internal/thesis"
+	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 )
 
 // errNoInstruments reports a fief that holds nothing and whose rules allow nothing, so that
@@ -150,6 +152,17 @@ type followedFiefs struct {
 
 var _ orchestrationapp.Fiefs = (*followedFiefs)(nil)
 
+// unreadable marks err as orchestration/app.ErrUnreadable when reading again wouldn't help: the
+// rows of the fief or its thesis make none, or its thesis is gone.
+func unreadable(err error) error {
+	for _, lasting := range []error{fiefsapp.ErrCorrupt, thesispg.ErrCorrupt, thesis.ErrNotFound} {
+		if errors.Is(err, lasting) {
+			return fmt.Errorf("%w: %w", orchestrationapp.ErrUnreadable, err)
+		}
+	}
+	return err
+}
+
 // Followable returns the fiefs that are active or suspended.
 func (f *followedFiefs) Followable(ctx context.Context) ([]fiefs.ID, error) {
 	ids, err := f.fiefs.Followable(ctx)
@@ -166,7 +179,7 @@ func (f *followedFiefs) Followable(ctx context.Context) ([]fiefs.ID, error) {
 func (f *followedFiefs) View(ctx context.Context, fief fiefs.ID) (orchestrationapp.FiefView, error) {
 	r, err := f.fiefs.Read(ctx, fief)
 	if err != nil {
-		return orchestrationapp.FiefView{}, fmt.Errorf("the fief whose agent is woken: %w", err)
+		return orchestrationapp.FiefView{}, fmt.Errorf("the fief whose agent is woken: %w", unreadable(err))
 	}
 	view := orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State}
 	if view.State == fiefs.StateActive {
@@ -181,7 +194,7 @@ func (f *followedFiefs) View(ctx context.Context, fief fiefs.ID) (orchestrationa
 	case err == nil:
 		view.Horizon = followed.Latest().Draft.Horizon
 	case view.State == fiefs.StateActive:
-		return orchestrationapp.FiefView{}, fmt.Errorf("the thesis of the fief whose agent is woken: %w", err)
+		return orchestrationapp.FiefView{}, fmt.Errorf("the thesis of the fief whose agent is woken: %w", unreadable(err))
 	}
 	return view, nil
 }

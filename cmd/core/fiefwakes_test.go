@@ -165,8 +165,8 @@ func TestFiefsAsTheWakesSeeThem(t *testing.T) {
 	f.byHand = true
 	f.exec(t, "UPDATE fiefs.fief SET thesis_id = '"+testThesis+"'")
 	noErr(t, "closing fief-3", f.fiefs.Close(t.Context(), "fief-3", ownerSessionID))
-	if _, err := seen.View(t.Context(), "fief-1"); !errors.Is(err, thesis.ErrNotFound) {
-		t.Errorf("an active fief without its thesis: %v, want thesis.ErrNotFound", err)
+	if _, err := seen.View(t.Context(), "fief-1"); !errors.Is(err, orchestrationapp.ErrUnreadable) {
+		t.Errorf("an active fief without its thesis: %v, want ErrUnreadable", err)
 	}
 	want := func(id fiefs.ID, state fiefs.State, horizon thesis.Horizon) {
 		t.Helper()
@@ -194,7 +194,25 @@ func TestFiefsAsTheWakesSeeThem(t *testing.T) {
 	if diff := cmp.Diff([]fiefs.ID{"fief-1", "fief-2"}, ids); diff != "" {
 		t.Errorf("the fiefs to follow (-want +got):\n%s", diff)
 	}
-	if _, err := seen.View(t.Context(), "fief-9"); !errors.Is(err, fiefsapp.ErrUnknownFief) {
-		t.Errorf("a fief that isn't there: %v, want ErrUnknownFief", err)
+}
+
+// TestAFiefWhoseRowsMakeNoSenseIsToldApart reads a fief that isn't there, one whose row makes
+// none, and one without a database, where another try may work.
+func TestAFiefWhoseRowsMakeNoSenseIsToldApart(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	seen := &followedFiefs{fiefs: f.store, theses: thesispg.New(joined(f.pool))}
+	f.open(t, "fief-1", "500", fiefs.ModeAutotrade)
+	f.byHand = true
+	if _, err := seen.View(t.Context(), "fief-9"); !errors.Is(err, fiefsapp.ErrUnknownFief) || errors.Is(err, orchestrationapp.ErrUnreadable) {
+		t.Errorf("a fief that isn't there: %v, want ErrUnknownFief alone", err)
+	}
+	f.exec(t, "UPDATE fiefs.fief SET shortfall = repeat('9', 500)::numeric WHERE fief_id = 'fief-1'")
+	if _, err := seen.View(t.Context(), "fief-1"); !errors.Is(err, orchestrationapp.ErrUnreadable) {
+		t.Errorf("a fief whose row makes none: %v, want ErrUnreadable", err)
+	}
+	f.pool.Close()
+	if _, err := seen.View(t.Context(), "fief-1"); err == nil || errors.Is(err, orchestrationapp.ErrUnreadable) {
+		t.Errorf("without a database: %v, want an error that may pass", err)
 	}
 }

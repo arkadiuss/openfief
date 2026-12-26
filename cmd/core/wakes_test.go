@@ -56,6 +56,8 @@ type wakeSources struct {
 	// other is another active fief beside fief-1, and over says that fief-1 is over.
 	other fiefs.ID
 	over  bool
+	// unread is what reading the other fief fails with.
+	unread error
 	// onSwitch and onCalendar, if set, run once, when the switch or the calendar is next read: what
 	// another replica does between that and what follows from it.
 	onSwitch, onCalendar func()
@@ -85,6 +87,9 @@ func (s *wakeSources) AgentsOn(context.Context) (bool, error) {
 func (s *wakeSources) PermissionsEnforced(context.Context) (bool, error) { return !s.noSpiceDB, nil }
 
 func (s *wakeSources) View(ctx context.Context, id fiefs.ID) (orchestrationapp.FiefView, error) {
+	if id == s.other && s.unread != nil {
+		return orchestrationapp.FiefView{}, s.unread
+	}
 	r, err := s.fiefs.Get(ctx, id)
 	if err != nil {
 		return orchestrationapp.FiefView{}, err //nolint:wrapcheck // the test reads the fiefs' own error
