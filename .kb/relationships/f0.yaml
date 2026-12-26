@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a8ddb534c37d
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-market-expired
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:31:16.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f9fae9de530
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-market-expired
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:31:16.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e41360495ee

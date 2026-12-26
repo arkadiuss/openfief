@@ -1336,3 +1336,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1bbaeb15440a
+  - type: specified_by
+    from: REQ-plugins-agent-scripted-scripts
+    to: SCEN-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:22:37.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2265c8c498c5
+  - type: specified_by
+    from: REQ-plugins-agent-scripted-config
+    to: SCEN-plugins-agent-scripted-config
+    created_at: 2026-12-26T21:57:29.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dca7d2b27ead

@@ -1847,3 +1847,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35eb248e455d
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-script-script-test-testburst
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:41:49.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e4b0a4e9025
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-scripted
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:51:22.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93532639e74c

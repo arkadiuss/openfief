@@ -1476,3 +1476,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ec3e089c058
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-script-script-test-number
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:42:14.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-351dec74e6e6

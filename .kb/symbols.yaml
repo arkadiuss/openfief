@@ -370361,3 +370361,1471 @@ symbols:
         target: TEST-sdk-go-serve-agent
       - type: implements
         target: REQ-agent-contract-messages
+  - id: SYM-m1-plugins-agent-scripted-script-script-name
+    title: Name
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-names
+    title: Names
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-config
+    title: Config
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-unlisted
+    title: Unlisted
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-view
+    title: View
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-series
+    title: Series
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-plan
+    title: Plan
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-name-wakesonevents
+    title: Name.WakesOnEvents
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-decide
+    title: Decide
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-market
+    title: market
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-priced
+    title: priced
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-read
+    title: read
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-market-price
+    title: market.price
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-same
+    title: same
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-market-may
+    title: market.may
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-market-expired
+    title: market.expired
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-market-spendable
+    title: market.spendable
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-market-first
+    title: market.first
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-market-intent
+    title: market.intent
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-market-id
+    title: market.id
+    status: active
+    sourceFile: plugins/agent-scripted/script/script.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-decimal-decimal
+    title: decimal
+    status: active
+    sourceFile: plugins/agent-scripted/script/decimal.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-decimal-text
+    title: text
+    status: active
+    sourceFile: plugins/agent-scripted/script/decimal.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-decimal-ratio
+    title: ratio
+    status: active
+    sourceFile: plugins/agent-scripted/script/decimal.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-decimal-product
+    title: product
+    status: active
+    sourceFile: plugins/agent-scripted/script/decimal.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-decimal-floor
+    title: floor
+    status: active
+    sourceFile: plugins/agent-scripted/script/decimal.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-decimal-ceil
+    title: ceil
+    status: active
+    sourceFile: plugins/agent-scripted/script/decimal.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-decimal-floorcents
+    title: floorCents
+    status: active
+    sourceFile: plugins/agent-scripted/script/decimal.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-decimal-ceilcents
+    title: ceilCents
+    status: active
+    sourceFile: plugins/agent-scripted/script/decimal.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-decimal-slug
+    title: slug
+    status: active
+    sourceFile: plugins/agent-scripted/script/decimal.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-trade-market-trade
+    title: market.trade
+    status: active
+    sourceFile: plugins/agent-scripted/script/trade.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-trade-market-tradeone
+    title: market.tradeOne
+    status: active
+    sourceFile: plugins/agent-scripted/script/trade.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-trade-market-dip
+    title: market.dip
+    status: active
+    sourceFile: plugins/agent-scripted/script/trade.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-trade-market-open
+    title: market.open
+    status: active
+    sourceFile: plugins/agent-scripted/script/trade.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-trade-least
+    title: least
+    status: active
+    sourceFile: plugins/agent-scripted/script/trade.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-market-burst
+    title: market.burst
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-market-resting
+    title: market.resting
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-market-refusals
+    title: market.refusals
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-refused
+    title: refused
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-refused-add
+    title: refused.add
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-refused-id
+    title: refused.id
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-refused-plain
+    title: refused.plain
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-refused-unlisted
+    title: refused.unlisted
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-refused-sales
+    title: refused.sales
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-refused-overmaxbuy
+    title: refused.overMaxBuy
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-refused-outsideband
+    title: refused.outsideBand
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-refused-lowturnover
+    title: refused.lowTurnover
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-criteria-refused-overrate
+    title: refused.overRate
+    status: active
+    sourceFile: plugins/agent-scripted/script/criteria.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-scripts
+      - type: implements
+        target: REQ-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-at
+    title: at
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-instrument
+    title: instrument
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-pln
+    title: pln
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-closes
+    title: closes
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-flat
+    title: flat
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-view
+    title: view
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-lines
+    title: lines
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-decide
+    title: decide
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-holding
+    title: holding
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testtrade
+    title: TestTrade
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testtradespendsnomorethanisleft
+    title: TestTradeSpendsNoMoreThanIsLeft
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testtradeisofthedayalone
+    title: TestTradeIsOfTheDayAlone
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testburst
+    title: TestBurst
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-together
+    title: together
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-number
+    title: number
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testresting
+    title: TestResting
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testrefusals
+    title: TestRefusals
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-plugins-agent-scripted-script-script-test-testdecidefails
+    title: TestDecideFails
+    status: active
+    sourceFile: plugins/agent-scripted/script/script_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-scripts
+  - id: SYM-m1-cmd-core-scriptedagent-test-refusalsnow
+    title: refusalsNow
+    status: active
+    sourceFile: cmd/core/scriptedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-refusals
+  - id: SYM-m1-cmd-core-scriptedagent-test-refusalsworld
+    title: refusalsWorld
+    status: active
+    sourceFile: cmd/core/scriptedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-refusals
+  - id: SYM-m1-cmd-core-scriptedagent-test-newrefusalsworld
+    title: newRefusalsWorld
+    status: active
+    sourceFile: cmd/core/scriptedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-refusals
+  - id: SYM-m1-cmd-core-scriptedagent-test-refusalsworld-intents
+    title: refusalsWorld.intents
+    status: active
+    sourceFile: cmd/core/scriptedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-refusals
+  - id: SYM-m1-cmd-core-scriptedagent-test-refusalsworld-state
+    title: refusalsWorld.state
+    status: active
+    sourceFile: cmd/core/scriptedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-refusals
+  - id: SYM-m1-cmd-core-scriptedagent-test-activefiefof
+    title: activeFiefOf
+    status: active
+    sourceFile: cmd/core/scriptedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-refusals
+  - id: SYM-m1-cmd-core-scriptedagent-test-refusalsworld-denials
+    title: refusalsWorld.denials
+    status: active
+    sourceFile: cmd/core/scriptedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-refusals
+  - id: SYM-m1-cmd-core-scriptedagent-test-requestof
+    title: requestOf
+    status: active
+    sourceFile: cmd/core/scriptedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-refusals
+  - id: SYM-m1-cmd-core-scriptedagent-test-testeachrefusalisofonerule
+    title: TestEachRefusalIsOfOneRule
+    status: active
+    sourceFile: cmd/core/scriptedagent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-scripted-refusals
+  - id: SYM-m1-plugins-agent-scripted-agent-test-instrument
+    title: instrument
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-pln
+    title: pln
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-due
+    title: due
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-setup
+    title: setup
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-scripted
+    title: scripted
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-scheduled
+    title: scheduled
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testeveryscriptsendswhatthecontractallows
+    title: TestEveryScriptSendsWhatTheContractAllows
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testasecondwakeofthedaytradesnothingmore
+    title: TestASecondWakeOfTheDayTradesNothingMore
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testeventswakeonlytrade
+    title: TestEventsWakeOnlyTrade
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testitendsthewakewhennothingwillbetaken
+    title: TestItEndsTheWakeWhenNothingWillBeTaken
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testarefusedcallendsthewake
+    title: TestARefusedCallEndsTheWake
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-writer
+    title: writer
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-writer-write
+    title: writer.Write
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testascriptthatcannotrunfailsthewake
+    title: TestAScriptThatCannotRunFailsTheWake
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-gateway
+    title: gateway
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-gateway-submit
+    title: gateway.Submit
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testalostanswer
+    title: TestALostAnswer
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-testburstisatonce
+    title: TestBurstIsAtOnce
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-teststop
+    title: TestStop
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-agent-test-numbered
+    title: numbered
+    status: active
+    sourceFile: plugins/agent-scripted/agent_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-wakes
+  - id: SYM-m1-plugins-agent-scripted-config-rawconfig
+    title: rawConfig
+    status: active
+    sourceFile: plugins/agent-scripted/config.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-config
+      - type: implements
+        target: REQ-plugins-agent-scripted-config
+  - id: SYM-m1-plugins-agent-scripted-config-rawunlisted
+    title: rawUnlisted
+    status: active
+    sourceFile: plugins/agent-scripted/config.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-config
+      - type: implements
+        target: REQ-plugins-agent-scripted-config
+  - id: SYM-m1-plugins-agent-scripted-config-rawconfig-parse
+    title: rawConfig.parse
+    status: active
+    sourceFile: plugins/agent-scripted/config.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-config
+      - type: implements
+        target: REQ-plugins-agent-scripted-config
+  - id: SYM-m1-plugins-agent-scripted-main-main
+    title: main
+    status: active
+    sourceFile: plugins/agent-scripted/main.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-config
+      - type: implements
+        target: REQ-plugins-agent-scripted-config
+  - id: SYM-m1-plugins-agent-scripted-main-serve
+    title: serve
+    status: active
+    sourceFile: plugins/agent-scripted/main.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-config
+      - type: implements
+        target: REQ-plugins-agent-scripted-config
+  - id: SYM-m1-plugins-agent-scripted-main-run
+    title: run
+    status: active
+    sourceFile: plugins/agent-scripted/main.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-config
+      - type: implements
+        target: REQ-plugins-agent-scripted-config
+  - id: SYM-m1-plugins-agent-scripted-config-test-testmanifest
+    title: TestManifest
+    status: active
+    sourceFile: plugins/agent-scripted/config_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-config
+  - id: SYM-m1-plugins-agent-scripted-config-test-testparseconfig
+    title: TestParseConfig
+    status: active
+    sourceFile: plugins/agent-scripted/config_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:21:57.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-agent-scripted-config
+  - id: SYM-m1-plugins-agent-scripted-agent-agent
+    title: agent
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-agent-wake
+    title: agent.wake
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-look
+    title: look
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-instruments
+    title: instruments
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-submitter
+    title: submitter
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-agent-send
+    title: agent.send
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-agent-sendatonce
+    title: agent.sendAtOnce
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-agent-submit
+    title: agent.submit
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-answer
+    title: answer
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-closed
+    title: closed
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-blameless
+    title: blameless
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends
+  - id: SYM-m1-plugins-agent-scripted-agent-wait
+    title: wait
+    status: active
+    sourceFile: plugins/agent-scripted/agent.go
+    origin:
+      kind: agent
+      ref: Author decisions D-48, D-233, D-240, D-256, D-263 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the scripted agent, 2026-12-26
+      recorded_at: 2026-12-26T21:59:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-agent-scripted-wakes
+      - type: implements
+        target: REQ-plugins-agent-scripted-sends

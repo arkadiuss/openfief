@@ -1763,3 +1763,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-806314e5af13
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-decimal-ratio
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:33:38.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c85a6767b53d
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-decimal-ratio
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:33:39.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd8aee0c6c10
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-teststop
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:57:02.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b4812d599c3c

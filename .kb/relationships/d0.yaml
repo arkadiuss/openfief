@@ -1623,3 +1623,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7506c25e22f
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-name
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:22:52.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-105df45fd060
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-name
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:22:52.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83ad23f07dd6
+  - type: verified_by
+    from: SCEN-plugins-agent-scripted-config
+    to: TEST-plugins-agent-scripted-config
+    created_at: 2026-12-26T21:57:25.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c13dc0c5e85b

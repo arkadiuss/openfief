@@ -1980,3 +1980,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7061329fd174
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-due
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:50:42.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67bba4035781

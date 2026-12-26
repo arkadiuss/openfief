@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9f1c8239800
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-plan
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:26:02.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-544d863e33a3
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-plan
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:26:02.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6505411393bb

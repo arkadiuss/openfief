@@ -1763,3 +1763,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da4d6b82c73c
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-decimal-slug
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:35:28.919Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66ec0baec114
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-decimal-slug
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:35:29.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40f145129c6f

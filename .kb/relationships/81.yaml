@@ -1497,3 +1497,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f05645dcd00
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-trade-market-dip
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:36:12.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1868a0a61748
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-trade-market-dip
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:36:12.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03ee94c06520
+  - type: executable_for
+    from: SYM-m1-cmd-core-scriptedagent-test-refusalsworld-state
+    to: TEST-core-scripted-refusals
+    created_at: 2026-12-26T21:43:46.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38cdc26bc981

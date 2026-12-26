@@ -1728,3 +1728,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6dfba368c9e7
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-overrate
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:39:04.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f02bb2b745aa
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-overrate
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:39:04.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85a16d26ee2d
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-instrument
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:50:13.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e978f7016ba

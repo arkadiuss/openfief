@@ -1,12 +1,13 @@
 ---
 title: Agents
-description: What an agent plugin is, the contract between it and the core, what it is told and what it never is, and the Go SDK for writing and testing one.
+description: What an agent plugin is, the contract between it and the core, what it is told and what it never is, the Go SDK for writing and testing one, and OpenFief's own scripted agent.
 covers:
   - proto/openfief/agent/**
   - sdk/go/gen/openfief/agent/**
   - sdk/go/openfief/agent*.go
   - sdk/go/openfief/agenttest/**
   - internal/plugins/agent.go
+  - plugins/agent-scripted/**
 ---
 
 An [agent](../glossary.md) is a [plugin](plugins.md) that works on one [thesis](thesis.md) with one [fief](fiefs.md). The core wakes it, it looks at its fief, and it asks to trade by sending [intents](../glossary.md), which the order gateway checks before anything becomes an order. This page explains the contract between the two and the SDK that hides most of it from an agent's author. [Wakes](wakes.md) covers when an agent is woken, and [Fiefs](fiefs.md) what bounds its trades.
@@ -105,10 +106,39 @@ func work(ctx context.Context, w *openfief.Wake) error {
 
 [agenttest](../../sdk/go/openfief/agenttest/agenttest.go) has a `Core` that stands in for the real one on both sides of the contract. A test gives it a fief, a thesis, prices and a function for the rules' verdict, and lets it wake the agent with `Run`. It then looks at what the agent sent (`Sent`). `Core` refuses an intent whose shape the contract doesn't allow, or whose limit price isn't in the lease's currency, so such a mistake shows in the agent's own tests. It knows none of the fief's rules.
 
+### The scripted agent
+
+[agent-scripted](../../plugins/agent-scripted/main.go) is OpenFief's own agent without a model. M1's criteria run it (D-233), and so will the public demo (D-263). It asks for nothing but the capability `agent`. What it does is one of four scripts compiled into the image, which the instance's config names (`{"script": "trade"}`). There is no script language and no other way to tell it what to do.
+
+| Script | What it sends | Shows |
+|---|---|---|
+| `trade` | Each day it buys an instrument whose last close is under the average of its last 20, a little under that close, and sells all of one it holds once the close is 2% above the average. A buy is for at most a quarter of the lease. | Ordinary trading, and orders that are never filled |
+| `burst` | 50 buys at once. Each fits the fief alone, and together they are worth at least two and a half leases. | That accepted intents never pass the lease |
+| `refusals` | One intent for each rule, just past that rule's limit and inside every other | That each rejection names its rule |
+| `resting` | One buy near the lower end of the price band, unless an intent is open | An open order, for a kill or a withdrawal |
+
+The scripts ([script](../../plugins/agent-scripted/script/script.go)) are pure functions from what the agent was told to the intents. They read no clock: the time is the one the wake says it was due at, or else the one it ends at.
+
+**`trade` goes by the day.** What it sends follows from the last day with a close, the closes, what the fief holds and has left, and the intents still open. The intents' IDs are made of that day and the instrument. So a second wake on the same day can't trade twice, and an agent goes on from where another one stopped: nothing is kept in the plugin.
+
+**The other three do nothing in a wake that only an event caused.** They would answer their own fills and denials with more intents.
+
+**`refusals` needs a fief that fits.** A decision names every rule that denied, so an intent that is to be denied by one rule has to satisfy the others:
+
+- It needs two instruments it can't work out for itself. `lowTurnoverIsin` is one of the fief's whose turnover is under the fief's minimum. `unlisted` is one the fief may not buy, with a limit price near its quote.
+- The rate limit comes last, since the gateway keeps no intent after it. The script fills the limit up with intents outside the price band, at most 50, and then sends one that only the rate limit denies.
+- A fief that may not buy, or whose scope has ended, denies every buy for that. There the script sends a single buy. An active fief whose scope has ended is still woken.
+- A case the fief can't show is left out, and the log names it.
+
+A fief whose limits don't let a script do what it is for fails the wake, and the log says so without quoting a limit.
+
+**Where it may trade.** D-256 lets this agent trade without an agent eval, on the simulated broker only. The core will recognise it by the exact digest of its image, which the deployment has to name ([Not built yet](#not-built-yet)). On an install that doesn't, it can be installed like any plugin, but only in draft-only mode, where the core takes no intent.
+
 ## Decisions
 
 - **D-206** (part) No agent asks for the tier of the whole portfolio.
 - **D-240** (part) An agent reaches the core alone, and names no fief.
+- **D-233** (part) The scripted agent sends what the first, second, fourth and fifth criteria of M1 need.
 - **D-253** (part) An agent is a plugin of one capability with a contract of its own.
 - **D-283** (part) An agent can withdraw an intent.
 - **D-300** (part) The contract doesn't say which broker is behind it.
@@ -121,11 +151,15 @@ func work(ctx context.Context, w *openfief.Wake) error {
 | The install and an upgrade say what an agent is told and may do | [cli/agent_test.go](../../internal/plugins/cli/agent_test.go): `TestRenderAgent` | REQ-plugins-cli-agent-shown |
 | `ServeAgent`'s server takes calls from the core alone, starts nothing it couldn't read, runs one wake at a time and ends it on a stop, a broken stream or its time; a wake that goes on after a stop, its time or a broken stream ends the process; no text of the agent's leaves it | [agent_test.go](../../sdk/go/openfief/agent_test.go), [agent_exit_test.go](../../sdk/go/openfief/agent_exit_test.go), [agent_timeout_test.go](../../sdk/go/openfief/agent_timeout_test.go) | REQ-sdk-go-serve-agent |
 | `agenttest.Core` refuses what the contract doesn't allow | [agenttest_test.go](../../sdk/go/openfief/agenttest/agenttest_test.go) | REQ-sdk-go-agenttest |
+| Each script sends what it should for its fief, the contract allows all of it, and `trade` sends the same in every wake of a day | [script_test.go](../../plugins/agent-scripted/script/script_test.go), [agent_test.go](../../plugins/agent-scripted/agent_test.go) | REQ-plugins-agent-scripted-scripts |
+| Each intent of `refusals` is denied by its own rule and no other | [scriptedagent_test.go](../../cmd/core/scriptedagent_test.go) | REQ-plugins-agent-scripted-scripts |
+| The scripted agent repeats an intent under its ID when the answer got lost, and ends the wake once nothing more will be taken | [agent_test.go](../../plugins/agent-scripted/agent_test.go) | REQ-plugins-agent-scripted-sends |
+| Its manifest asks for the agent capability alone, and its config names one of the scripts | [config_test.go](../../plugins/agent-scripted/config_test.go) | REQ-plugins-agent-scripted-config |
 
 ## Not built yet
 
 - The core's side. Nothing serves `AgentToolsService` and nothing calls an agent, so an installed agent sits idle.
-- Any agent: there is no agent plugin yet, not even a scripted one.
+- The scripted agent on a cluster and on the demo. Its scripts are tested against the stand-in core and the rules' own code only.
 - An agent's model. An agent that thinks needs the core to pass its calls to a [model provider](models.md) (D-254), which has no part of the contract yet.
 - Reviews, conversations, notes, wake settings and requests for one-off wakes (D-305).
-- What sets the scripted agent apart from any other, which has to pass the agent eval before it trades (D-256).
+- What sets the scripted agent apart from any other, which has to pass the agent eval before it trades (D-256): a setting of the core with the exact image digests, empty by default, together with a check that the fief's account is at the simulated broker.

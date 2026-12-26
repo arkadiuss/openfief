@@ -1728,3 +1728,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d49dca46fb3b
+  - type: verified_by
+    from: SCEN-plugins-agent-scripted-sends
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:44:36.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e5bd3034b76

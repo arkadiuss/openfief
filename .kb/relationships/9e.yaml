@@ -1826,3 +1826,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11f76ca2efc3
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-agent-submitter
+    to: REQ-plugins-agent-scripted-sends
+    created_at: 2026-12-26T22:01:10.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f073bc8ec638
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-agent-submitter
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T22:01:11.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87b4b8a916da

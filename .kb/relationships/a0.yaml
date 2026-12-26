@@ -1644,3 +1644,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddace447bb52
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-name-wakesonevents
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:26:37.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99fd911ecb25
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-name-wakesonevents
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:26:38.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea738c81d81a

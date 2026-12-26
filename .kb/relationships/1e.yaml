@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2b8ddcccfc0
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-pln
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:50:30.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37c64704ecf3

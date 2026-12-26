@@ -2113,3 +2113,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcbdc8106140
+  - type: specified_by
+    from: REQ-plugins-agent-scripted-sends
+    to: SCEN-plugins-agent-scripted-sends
+    created_at: 2026-12-26T21:59:59.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0776ec0986fa

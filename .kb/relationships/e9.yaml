@@ -1385,3 +1385,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-708c4e973a21
+  - type: executable_for
+    from: SYM-m1-cmd-core-scriptedagent-test-refusalsworld-denials
+    to: TEST-core-scripted-refusals
+    created_at: 2026-12-26T21:44:08.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb9c9af1e6c8

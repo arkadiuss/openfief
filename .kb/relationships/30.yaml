@@ -1483,3 +1483,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a4e860fd4ed
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-lowturnover
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:38:53.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e47bf94eefc
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-lowturnover
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:38:53.213Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-039323e87388

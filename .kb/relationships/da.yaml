@@ -1966,3 +1966,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a754bc6af5ff
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-agent-wait
+    to: REQ-plugins-agent-scripted-sends
+    created_at: 2026-12-26T22:03:01.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-feccb5e811a0
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-agent-wait
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T22:03:01.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a86f292418d

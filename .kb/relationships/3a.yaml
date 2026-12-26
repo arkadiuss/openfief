@@ -1238,3 +1238,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9a7f5f40a27
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-decimal-product
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:33:57.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d5dd8a97c22
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-decimal-product
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:33:57.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bd77f2cb39d
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-trade-least
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:36:40.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92a2f1eaae94
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-trade-least
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:36:40.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb541987e386
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-script-script-test-view
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:40:15.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa803db3ef51

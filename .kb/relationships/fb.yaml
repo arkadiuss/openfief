@@ -1882,3 +1882,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-223c7c8ca351
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-script-same
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:30:08.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f8ea71510f1
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-script-same
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:30:08.880Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ade2d824beb7
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-script-script-test-holding
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:40:54.367Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70fc43804487

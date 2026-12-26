@@ -1,0 +1,25 @@
+{
+  "capabilities": ["agent"],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "script": {"enum": ["trade", "burst", "refusals", "resting"],
+        "description": "What the agent does: trade day by day, send 50 intents at once, send one intent that each rule denies, or keep one order open"},
+      "lowTurnoverIsin": {"type": "string", "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$",
+        "description": "refusals only: an instrument of the fief whose turnover is under the least the fief allows"},
+      "unlisted": {
+        "type": "object",
+        "description": "refusals only: an instrument the fief may not buy",
+        "properties": {
+          "isin": {"type": "string", "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$"},
+          "symbol": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9.-]{0,19}$"},
+          "limitPrice": {"type": "string", "pattern": "^[0-9]{1,12}([.][0-9]{1,12})?$", "description": "A limit price near its quote, a decimal string in the currency of the lease"}
+        },
+        "required": ["isin", "symbol", "limitPrice"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["script"],
+    "additionalProperties": false
+  }
+}

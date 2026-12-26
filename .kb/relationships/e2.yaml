@@ -2092,3 +2092,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0e5158898a6
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-testeveryscriptsendswhatthecontractallows
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:51:59.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1489e890a6a

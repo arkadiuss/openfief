@@ -1868,3 +1868,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2995c2a166e
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-decimal-ceil
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:34:38.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-852824036817
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-decimal-ceil
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:34:38.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d10d18fea625
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-criteria-market-resting
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:37:03.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fd90b3adefa
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-criteria-market-resting
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:37:03.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c0dd6781089

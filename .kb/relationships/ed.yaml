@@ -1854,3 +1854,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-49c0b4038cc0
+  - type: implements
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-plain
+    to: REQ-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:37:59.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0abf7c3df696
+  - type: covered_by
+    from: SYM-m1-plugins-agent-scripted-script-criteria-refused-plain
+    to: TEST-plugins-agent-scripted-scripts
+    created_at: 2026-12-26T21:37:59.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83620482fa54

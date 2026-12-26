@@ -1798,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fc5ef4919f48
+  - type: executable_for
+    from: SYM-m1-plugins-agent-scripted-agent-test-testitendsthewakewhennothingwillbetaken
+    to: TEST-plugins-agent-scripted-wakes
+    created_at: 2026-12-26T21:53:04.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-067e6fe769b6
