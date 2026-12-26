@@ -15,6 +15,7 @@ import (
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 )
 
@@ -120,7 +121,8 @@ func newQuietFailures(log *slog.Logger, now func() time.Time) *quietFailures {
 // failed logs that what failed by the failure's kinds only, never its text, which may name an
 // ISIN or an amount (GR-12).
 func (r *quietFailures) failed(ctx context.Context, what string, err error) {
-	why := kernel.LogSafe(err, simbrokerpg.ErrNotDemo, executionapp.ErrSettings, executionapp.ErrUnavailable, fiefsapp.ErrBusy, context.DeadlineExceeded)
+	why := kernel.LogSafe(err, simbrokerpg.ErrNotDemo, executionapp.ErrSettings, executionapp.ErrUnavailable, fiefsapp.ErrBusy,
+		ledgerapp.ErrUnknownAccount, context.DeadlineExceeded)
 	r.say(ctx, what, why, slog.String("why", why))
 }
 
