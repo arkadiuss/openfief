@@ -81,7 +81,9 @@ func (o *observation) running() bool { return o.runSpec != nil }
 // mayPass reports whether what keeps a version from running may end without
 // a change of the Plugin or its grant: the cluster couldn't be read, an
 // object that isn't the operator's is in the way, or the signature of the
-// version that ran couldn't be checked.
+// version that ran couldn't be checked. A browser path or a Secret that
+// another instance holds (browserErr, secretErr) may be let go of as well, but
+// isn't counted: the other instance may keep it for good.
 func (o *observation) mayPass() bool {
 	return o.clusterErr != nil || o.takenErr != nil ||
 		(o.previousSignature != nil && o.previousSignature.Status == metav1.ConditionUnknown)
