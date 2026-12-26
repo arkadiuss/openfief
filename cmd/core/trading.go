@@ -164,7 +164,8 @@ type trading struct {
 	router  *executionapp.Router
 	gateway *executionapp.Gateway
 	broker  *simulatedConnection
-	// limits checks the fiefs against their drawdown limits.
+	// worth values the fiefs, and limits checks them against their drawdown limits by it.
+	worth  *fiefsapp.Worth
 	limits *drawdownWatch
 	// driver moves the intents on that wait.
 	driver *intentDriver
@@ -219,6 +220,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	router := executionapp.NewRouter(l, unrouted(d.log))
 	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc}
 	return &trading{
+		worth:      worth,
 		limits:     &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
 		driver:     &intentDriver{rounds: router, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
 		activation: &fiefActivation{fiefs: f, leased: store, mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},

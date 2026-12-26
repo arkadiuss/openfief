@@ -660,7 +660,7 @@ func whyNoValue(why, symbol string) string {
 	of := cut(symbol, maxNameInText)
 	said, known := map[string]string{
 		"":                  "the check fails",
-		"no_price":          "no recent price of " + of + " is stored",
+		"no_price":          "no price of " + of + " is stored",
 		"price_too_old":     "the latest price of " + of + " is too old",
 		"price_before_buy":  "the latest price of " + of + " is from before the fief last bought it, so it may show a loss there isn't",
 		"other_currency":    "the price of " + of + " is in another currency than the fief's lease",

@@ -41,6 +41,14 @@ func TestCrossCheckPricesRoundTrip(t *testing.T) {
 	check(t, "cross-checked prices: every date of the instrument", prices[:2], gotPrices, err)
 	check(t, "cross-check prices", []valuation.CrossCheckPrice{first[2], again, first[0]}, gotChecks, err)
 
+	// Of one instrument since one day: neither what is older nor another instrument's.
+	gotPrices, gotChecks, err = store.CrossCheckedPricesSince(ctx, []string{etf}, date(t, "2026-03-06"))
+	check(t, "cross-checked prices since a day", prices[1:2], gotPrices, err)
+	check(t, "cross-check prices since a day", []valuation.CrossCheckPrice{again, first[0]}, gotChecks, err)
+	gotPrices, gotChecks, err = store.CrossCheckedPricesSince(ctx, []string{other}, date(t, "2026-03-04"))
+	check(t, "prices of one without a cross-check", prices[2:], gotPrices, err)
+	check(t, "no cross-check price of it", []valuation.CrossCheckPrice{}, gotChecks, err)
+
 	// Cross-check prices change no valuation input, so they enqueue nothing,
 	// and the valuation prices are untouched.
 	checkPending(t, pool, nil, nil)

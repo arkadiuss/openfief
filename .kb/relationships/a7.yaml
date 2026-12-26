@@ -1791,3 +1791,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78e4a34fde21
+  - type: covered_by
+    from: SYM-honest-execution-postgres-fiefneeds-store-bookedbyhand
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T06:03:58.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb459d81a0af
+  - type: implements
+    from: SYM-honest-execution-postgres-fiefneeds-store-bookedbyhand
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:03:58.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed1307bed2e9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftradingconnection-descriptor
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:43:20.424Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5db5a58ffcc6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftradingconnection-descriptor
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:43:20.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69de8fa28bbf

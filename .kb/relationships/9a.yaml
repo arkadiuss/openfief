@@ -1798,6 +1798,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa8aaf91e6ad
+  - type: covered_by
+    from: SYM-honest-execution-app-needsowner-heldtransaction
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:07:59.972Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78e3a7f533bb
+  - type: implements
+    from: SYM-honest-execution-app-needsowner-heldtransaction
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:08:00.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b45a8fe9c8da
+  - type: covered_by
+    from: SYM-honest-views-fief-fiefdisputedprice
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T07:20:14.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70141119a648
+  - type: implements
+    from: SYM-honest-views-fief-fiefdisputedprice
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:20:14.804Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd353a112f66
   - type: executable_for
     from: SYM-approval-cmd-core-fieflapsing-test-ledgerfixture-approvesagain
     to: TEST-core-fief-lapsing

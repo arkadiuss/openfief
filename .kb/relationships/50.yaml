@@ -1532,3 +1532,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ceea7ef25126
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefwaiting-cutto
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:02:36.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b71aa39c190a
+  - type: implements
+    from: SYM-honest-cmd-core-fiefwaiting-cutto
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:02:37.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1958f03b7f5
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testaheldtransactionthatismatchedwaitsnomore
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:25:16.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edc04c6d045c

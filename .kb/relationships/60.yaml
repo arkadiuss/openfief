@@ -1707,3 +1707,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dd9f22ea71a0
+  - type: covered_by
+    from: SYM-honest-views-fief-fieflatestvalue
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:12:33.094Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3598485fa3f3
+  - type: implements
+    from: SYM-honest-views-fief-fieflatestvalue
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:12:33.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55f688a90733
+  - type: covered_by
+    from: SYM-honest-views-ui-fiefwaiting-waitsof
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T07:20:31.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-683d53f5ab6f
+  - type: implements
+    from: SYM-honest-views-ui-fiefwaiting-waitsof
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:20:31.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a29354cd9f6c
+  - type: executable_for
+    from: SYM-honest-attention-trading-test-testeachtradingitemnamesitsfief
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T08:34:03.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4acc1b8412b0

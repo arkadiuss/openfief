@@ -19,12 +19,12 @@ type UnknownWhy string
 // The reasons, a closed set. All but the last two are of one instrument, and Passes tells
 // those that are no fault.
 const (
-	// UnknownNoPrice: nothing has a close of the instrument, under its ISIN and symbol, from
-	// the weeks before.
+	// UnknownNoPrice: nothing has a close of the instrument, under its ISIN and symbol, however
+	// old.
 	UnknownNoPrice UnknownWhy = "no_price"
 	// UnknownPriceTooOld: its latest close is more than five trading days old (D-278).
 	UnknownPriceTooOld UnknownWhy = "price_too_old"
-	// UnknownPriceBeforeBuy: its latest close is too old, or of unknown age, and the fief
+	// UnknownPriceBeforeBuy: its latest close is too old and the fief
 	// bought more of it since. By that close a buy above it would look like a loss.
 	UnknownPriceBeforeBuy UnknownWhy = "price_before_buy"
 	// UnknownOtherCurrency: its close is in another currency than the lease.
@@ -85,7 +85,8 @@ type Close struct {
 	// Price is what one unit cost at it, and Day the day of the session it is of.
 	Price kernel.Money
 	Day   kernel.Date
-	// AgeTradingDays is how many sessions opened after the one it is of.
+	// AgeTradingDays is how many sessions opened after the one it is of. With UnknownNoCalendar
+	// it is how many days from Monday to Friday began since, which is at least as many.
 	AgeTradingDays int
 	// Awaited says that a later session has closed by then and that its close isn't in yet.
 	Awaited bool
@@ -97,7 +98,7 @@ type Close struct {
 	// asked, or its source is down.
 	Overdue bool
 	// Unknown is why there is no close to value by, empty when there is one. A close whose
-	// age nothing can tell has its Price and Day beside UnknownNoCalendar (LatestValue).
+	// age nothing can tell for sure has its Price and Day beside UnknownNoCalendar (LatestValue).
 	Unknown UnknownWhy
 }
 
@@ -134,8 +135,9 @@ func (b *Book) Value(closes map[ledger.Instrument]Close) (kernel.Money, error) {
 
 // LatestValue is Value for checking the drawdown limit now, by the latest close of each
 // holding however old it is, so that one late price doesn't leave the others' fall unseen
-// (D-246). bought is the day the fief last bought each. A close that is too old, or whose age
-// nothing can tell, values no holding that the fief bought more of after its day. It is for
+// (D-246). bought is the day the fief last bought each. A close that is too old values
+// no holding that the fief bought more of after its day; without a calendar, its age counts
+// weekdays. It is for
 // nothing else: an old close that is too high would raise the peak for good, and any would
 // scale a flow wrongly.
 func (b *Book) LatestValue(closes map[ledger.Instrument]Close, bought map[ledger.Instrument]kernel.Date) (kernel.Money, error) {
@@ -149,7 +151,7 @@ func (b *Book) LatestValue(closes map[ledger.Instrument]Close, bought map[ledger
 		if why = ageless.unusable(b.Cash.Currency()); why != "" {
 			return why
 		}
-		if day, ok := bought[in]; ok && day.After(c.Day) {
+		if day, ok := bought[in]; ok && day.After(c.Day) && c.AgeTradingDays > maxQuoteAge {
 			return UnknownPriceBeforeBuy
 		}
 		return ""

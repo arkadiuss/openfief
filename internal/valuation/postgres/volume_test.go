@@ -1,6 +1,7 @@
 package postgres_test
 
 import (
+	"context"
 	"slices"
 	"testing"
 
@@ -68,8 +69,16 @@ func TestPricesBetween(t *testing.T) {
 	saved(t, store, append(slices.Clone(own), other, volumePrice(t, instrument(t, etfISIN, "SYNX").String(), "2026-03-02", "5")), 6)
 	got, err := store.PricesBetween(t.Context(), etf, date(t, "2026-03-02"), date(t, "2026-03-03"))
 	check(t, "prices between", own[1:3], got, err)
-	got, err = store.PricesBetween(t.Context(), "XX0000000001/NONE", date(t, "2026-03-02"), date(t, "2026-03-03"))
-	if err != nil || len(got) != 0 {
-		t.Errorf("PricesBetween of an unpriced instrument = %v, %v; want none", got, err)
+	got, err = store.PricesValuing(t.Context(), etf, date(t, "2026-03-03"), date(t, "2026-03-03"))
+	check(t, "prices with those before", own[:3], got, err)
+	got, err = store.PricesValuing(t.Context(), etf, date(t, "2026-05-03"), date(t, "2026-05-04"))
+	check(t, "the latest prices, two months old", own, got, err)
+	got, err = store.PricesValuing(t.Context(), etf, date(t, "2026-02-01"), date(t, "2026-03-01"))
+	check(t, "prices with none before", own[:1], got, err)
+	for name, read := range map[string]func(context.Context, string, kernel.Date, kernel.Date) ([]valuation.Price, error){"PricesBetween": store.PricesBetween, "PricesValuing": store.PricesValuing} {
+		got, err = read(t.Context(), "XX0000000001/NONE", date(t, "2026-03-02"), date(t, "2026-03-03"))
+		if err != nil || len(got) != 0 {
+			t.Errorf("%s of an unpriced instrument = %v, %v; want none", name, got, err)
+		}
 	}
 }

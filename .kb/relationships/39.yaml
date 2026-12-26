@@ -1456,6 +1456,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f0648f5c4331
   - type: covered_by
+    from: SYM-honest-cmd-core-fiefvalue-pricesread
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:43:17.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa3c6fd091da
+  - type: implements
+    from: SYM-honest-cmd-core-fiefvalue-pricesread
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:43:17.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cbe147b2ca5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-getinboxitems
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T08:45:40.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d83513c4d253
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-getinboxitems
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T08:45:40.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e771de398bb2
+  - type: covered_by
     from: SYM-gateway-execution-app-handorders-handorders-take
     to: TEST-execution-hand-parts
     created_at: 2026-12-26T01:45:12.325Z

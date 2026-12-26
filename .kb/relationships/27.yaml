@@ -1330,27 +1330,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e5dd68f9bb4b
   - type: implements
-    from: SYM-m1-views-ui-fiefwords-fiefneeds
-    to: REQ-ui-fief-pages-read-only
-    created_at: 2026-12-24T20:46:32.695Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ea567007a024
-  - type: covered_by
-    from: SYM-m1-views-ui-fiefwords-fiefneeds
-    to: TEST-ui-fiefs
-    created_at: 2026-12-24T20:46:32.716Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-60d4bd630b7b
-  - type: covered_by
-    from: SYM-m1-views-ui-fiefwords-fiefneeds
-    to: TEST-ui-fiefs-browser
-    created_at: 2026-12-24T20:46:32.737Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-642ad04cf4a6
-  - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-protomessage
     to: REQ-views-fief-page-whole-budget
     created_at: 2026-12-24T21:08:26.473Z
@@ -1490,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50749a5ca817
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-fakes-test-manualfief
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:21:33.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68e3daaeff23

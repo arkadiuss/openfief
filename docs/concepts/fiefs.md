@@ -93,9 +93,9 @@ The value is known as a whole or not at all. Nothing stands in for a close that 
 
 | Reason | When |
 |---|---|
-| `no_price` | no close of it from the 31 days before is stored. An older one can only be from before the fief bought it, so it would value nothing either |
+| `no_price` | no close of it is stored, however old |
 | `price_too_old` | its latest close is more than five trading days old (D-278); the check of the limit takes it all the same |
-| `price_before_buy` | for the check of the limit alone: that close, or one of a market without a calendar, is from before the fief last bought the instrument |
+| `price_before_buy` | for the check of the limit alone: that close is from before the fief last bought the instrument. On a market without a calendar its age counts every Monday to Friday |
 | `other_currency` | its close is in another currency than the lease |
 | `no_calendar` | nothing knows its market's trading days, as for any real exchange today, so its close may be of any age; the check of the limit takes it all the same |
 | `price_disputed` | another source's price differs by more than the instrument's threshold, and the owner hasn't acknowledged that (D-110, D-112) |
@@ -106,13 +106,15 @@ The value is known as a whole or not at all. Nothing stands in for a close that 
 | `no_history` | what the fief held then was never stored, as for one opened before it was |
 | `flow_unvalued` | a gain it swept has no value yet |
 
+The closes and their price checks are read for the instruments that were held alone, from 31 days before the first moment to value on, and with the latest few from before those days, however old: a holding counts at the latest price there is (D-246, `Store.PricesValuing`). They are a few, since a source may date one on a day its market didn't trade, and that one is no close. The list of the fiefs reads those of an instrument once however many fiefs hold it, and so does each round of the drawdown watch (`readingClosesOnce`, [fiefvalue.go](../../cmd/core/fiefvalue.go)). Nothing is kept for the next one, so a price that the owner acknowledges counts from then on.
+
 A known value may still rest on closes up to five trading days old. `Book.OldestClose` returns the day of the oldest, and no day for a fief that holds only cash.
 
 **A late price hides no fall (D-246).** The check of the drawdown limit values the fief now by each holding's latest close, however old that is (`Book.LatestValue`), so while one instrument's price is late, a fall of the others still suspends the fief. A suspension that a late or corrected price would have prevented stands, and the owner approves the fief again (D-267). Two cases leave the value unknown, and the item `fief-limit-unchecked` says so: a holding whose latest price is disputed, and one the fief has bought more of since its latest price, when that price is more than five trading days old or nothing can tell its age. Only the check goes by such a value. The peak, the days' values, the value around a cash flow and the one a re-approval needs all keep the five trading days, so a fief suspended on an old price can't be approved again until a newer one is in.
 
 What this leaves open, beside a holding with no close in the lease's currency at all:
 
-- **Bought since.** When a close that is too old, or of a market without a calendar, is from before the fief last bought the instrument, a buy above it would look like a loss. The value stays unknown, as `price_before_buy`, until a newer close is in. A close of up to five trading days counts all the same, as below.
+- **Bought since.** When a close that is too old is from before the fief last bought the instrument, a buy above it would look like a loss. The value stays unknown, as `price_before_buy`, until a newer close is in. A close of up to five trading days counts all the same, as below.
 - **A disputed price.** The close that another source disputes isn't replaced by an earlier one. The value stays unknown, as `price_disputed`, until the owner acknowledges it or a newer close is in.
 - **Swept gains.** A gain swept while a price is too old gets no value, and the limit is checked against nothing until it has one (`flow_unvalued`).
 - **A stock split** reads as a loss, whatever the prices' age, as described further down. Nothing tells the owner that it was one.
@@ -555,7 +557,7 @@ A fill the fief's books can't take, such as one with a fee in another currency, 
 
 **No agent reaches this.** `HandOrders.Match` and `HandOrders.Fitting` check no caller, so only the owner's pages and what runs after an import may call them.
 
-**The account isn't compared with anything.** An account without a trading connection has no broker's figures to compare the ledger with. Whether the owner's own trades leave its fiefs short isn't checked, and the fief's page has to say so.
+**The account isn't compared with anything.** An account without a trading connection has no broker's figures to compare the ledger with. Whether the owner's own trades leave its fiefs short isn't checked. The fief's page says both.
 
 ### Market data for the rules
 
@@ -611,7 +613,7 @@ This can't be told: whose an order is that has our mark and no fief we know. It 
 
 ### The owner's pages
 
-The owner reads their fiefs in the built-in UI ([Fiefs](ui.md#fiefs)). The core serves them with the `FiefService` ([fief_service.proto](../../proto/openfief/views/v1/fief_service.proto)), which only reads: whether there is a fief, a page of the fiefs, one fief, a page of its orders with their decisions and fills, and a page of its history. It is on the plugin port, for the view plugin that serves browsers, and every call needs the owner's session. A viewer, a demo session and a script token get nothing, and the read API has no fief on it (D-137).
+The owner reads their fiefs in the built-in UI ([Fiefs](ui.md#fiefs)). The core serves them with the `FiefService` ([fief_service.proto](../../proto/openfief/views/v1/fief_service.proto)), which only reads: whether there is a fief, a page of the fiefs, one fief, a page of its orders with their decisions and fills, a page of its history, and [what waits for the owner](#what-waits-for-the-owner). It is on the plugin port, for the view plugin that serves browsers, and every call needs the owner's session. A viewer, a demo session and a script token get nothing, and the read API has no fief on it (D-137).
 
 ```mermaid
 flowchart LR
@@ -625,10 +627,40 @@ flowchart LR
 
 - **Every figure comes from the core.** Amounts and percentages are decimal strings: each part of the usage in percent of the lease, the fall in percent of the peak.
 - **What it may trade** (`Fief.tradable`): each instrument of its latest rule set, with whether a close of the last 30 days is stored (`tradablePriceDays`), since the rules let no order through without a price. Only one fief's page has it, and only while the fief is approved, active or suspended. The page says why there is no price ([Fiefs in the UI](ui.md#fiefs)).
-- **A record that can't be read hides no other.** A fief or an order whose rows make no valid one is listed with its ID, its state and *unreadable*, and the core logs why, without an amount.
+- **A record that can't be read hides no other.** A fief or an order whose rows make no valid one is listed with its ID, its state and *unreadable*, and the core logs why, without an amount. A fief still has the kills that stand: one of everything is over it, and one of an agent or a sleeve is marked `uncertain`, since nobody can tell which agent and sleeve are the fief's.
 - **The history** has three sources: the changes of state in `fiefs.transition`, the decisions on the terms, and the breaches. A trigger writes `transition` whenever a fief's row changes its state, its suspension or its voiding, so no use case can forget it, and the table takes no update and no delete. What happened before the table was made isn't in it.
 - **What the wakes follow** is a list of its own, `Store.Followable`: the fiefs that are active or suspended ([wakes](wakes.md#how-it-works)).
-- **What isn't recorded says so.** The page shows the latest text of the thesis, which is the one the fief follows, and names the version the owner read as they approved the fief, if one is recorded. When the text of that version no longer has the hash the owner signed, the page shows none of the thesis's texts, and the core logs it. Nothing values a fief yet, so its value, its peak and its fall are *not known yet*. The history can't tell a proposal the owner rejected from one the agent withdrew, and says *rejected or withdrawn*.
+- **What isn't recorded says so.** The page shows the latest text of the thesis, which is the one the fief follows, and names the version the owner read as they approved the fief, if one is recorded. When the text of that version no longer has the hash the owner signed, the page shows none of the thesis's texts, and the core logs it. The history can't tell a proposal the owner rejected from one the agent withdrew, and says *rejected or withdrawn*.
+
+#### What waits for the owner
+
+`GetFiefWaiting` returns what a page of orders doesn't show, up to 50 of each kind and whether there are more. It reads nothing of the fief's own record but its account, so it answers for a fief that can't be read too.
+
+| What | From where | It is there until |
+|---|---|---|
+| Kept fills (D-294) | `Store.Unresolved`, with what the broker's report says | the owner has answered, or the fill is booked. One kept because OpenFief's own rows can't be read, or whose own record can't be, is marked: no answer ends that, only the repair. |
+| Held transactions (D-291) | the last note of each pair, with the transaction as the import has it now | the owner has answered, or a run over the import holds it no more |
+| Orders without a transaction (D-291) | the `by_hand.missing` note for the day the owner said last | a transaction matches, or the owner cancels the order |
+| Booked transactions that the import changed or lost (D-291) | the fills matched by hand and booked to the fief, compared with the import as it is now by the rule of `by_hand.import_changed` (`ChangedTrades`), so without waiting for a run | the import says again what was booked. The fief's books keep what was matched. |
+| Orders nobody can account for (D-292) | `Store.UnaccountedOrders` | the owner settles the order, or the broker's figures explain it |
+| Orders that may be open at a broker the core has no trading connection to | `Store.AtBroker`, by the rule that the item `orders-unwatched` counts by ([Attention items](attention.md)), without those the owner placed by hand or nobody can account for | the core trades on the account again. Until then the owner cancels them at the broker. |
+
+`trading_connection` says whether the core trades on the fief's account. While it doesn't, nothing goes on with an unfinished kill at the broker either.
+
+`inbox_items` has the open [attention items](attention.md) about the fief or an order of it, by what their subjects name (`attention.NamedBy`). So the page never says that nothing waits while the Inbox asks something about the fief. Those about its whole account come after them, marked `of_account`: every open item whose subject names the account (`attention.ScopeOf`) and no fief, such as a late comparison, a difference with the broker or a trade outside OpenFief. Each fief of the account has them, and the page words them as the account's, so that nobody looks for the cause on the fief. An item the owner acknowledged isn't among them, and nor is one about a kill, which comes with the fief itself. One about a kept fill has the row above, on the page of its fief.
+
+A page of orders says the same of each order (`FiefOrder.unaccounted`), and when the owner settled one on their word (`settled_by_owner_at`), so that it doesn't look like one the broker confirmed. A kill that isn't finished is `unfinished`.
+
+The prices of its holdings that wait for the owner come with the fief itself, as `disputed_prices`: each that another source disputes and the owner hasn't acknowledged (D-112), as long as the value now or that of a day without one needs it. A core whose trading is off values no fief, so it has none of them and says why there is no value.
+
+#### What a fief is worth
+
+An open fief has two values, and they are kept apart:
+
+- `value` is by prices that aren't too old. It alone raises the peak, and it is unset when a price is too old.
+- `latest_value` is by the latest prices, however old they are, with the day of the oldest one. The [drawdown limit](../glossary.md) is checked by it.
+
+When there is no `latest_value`, `value_unknown` has the reason and the instrument: the one the item `fief-limit-unchecked` gives ([Attention items](attention.md)), that this core's trading is off and so it values no fief, or that working it out failed. `Worth.Current` ([worth.go](../../internal/fiefs/app/worth.go)) works both out as the check does. It judges nothing and stores no value. Reading the closes may store one thing: which source an instrument's prices come from, which the first to ask for them records (D-94), be that the check or a page.
 
 ## Decisions
 
@@ -656,7 +688,7 @@ The packages follow D-235 (modes), D-236 (a lease at cost, in one currency), D-2
 - What fits what of the orders placed by hand is a table test ([handmatch_test.go](../../internal/execution/handmatch_test.go)), and so is which transactions are the parts of an order ([handparts_test.go](../../internal/execution/handparts_test.go)).
 - The gateway is tested over both on PostgreSQL and the simulated broker: each fault of a call, crashes on each side of it, replicas at once, and halts before, during and after it ([gateway_test.go](../../cmd/core/gateway_test.go)); what two replicas or a halt do between two of its steps ([gateway_races_test.go](../../cmd/core/gateway_races_test.go)); a broker that forgets, rejects late, lags, loses events or hangs, and a database that hangs ([gateway_outage_test.go](../../cmd/core/gateway_outage_test.go)); settings that conflict while an order is open ([gatewaysettings_test.go](../../cmd/core/gatewaysettings_test.go)); a fill the ledger keeps, a fief that is busy and a full pool ([gateway_keptfills_test.go](../../cmd/core/gateway_keptfills_test.go)); a core that dies after a kill is finished ([gateway_finishedkill_test.go](../../cmd/core/gateway_finishedkill_test.go)); an agent that withdraws its intent at each point before a fill ([gateway_withdraw_test.go](../../cmd/core/gateway_withdraw_test.go)); the owner's sales, confirmed before, during and after a kill, whatever fails in it ([gateway_killsales_test.go](../../cmd/core/gateway_killsales_test.go)); two orders under one reference, odd times and numbers, expired intents and a broker that never answers ([gateway_limits_test.go](../../cmd/core/gateway_limits_test.go)); what is and isn't a difference, and how long it stays ([gateway_reconcile_test.go](../../cmd/core/gateway_reconcile_test.go), [reconcile_test.go](../../internal/execution/reconcile_test.go), [account_test.go](../../internal/execution/account_test.go)); trades and orders made at the broker directly ([gateway_direct_test.go](../../cmd/core/gateway_direct_test.go)); what an order nobody can account for doesn't hide, and deposits that aren't imported ([gateway_shortage_test.go](../../cmd/core/gateway_shortage_test.go)); orders nobody can account for, and settling them together ([gateway_settling_test.go](../../cmd/core/gateway_settling_test.go), [settlement_test.go](../../internal/execution/settlement_test.go)). [gateway_model_test.go](../../cmd/core/gateway_model_test.go) makes random histories of intents, fills, faults, long outages, a broker that forgets at any moment, kills, trades and orders made directly, reported, reported as an order's of ours or not, cash that comes and leaves unreported and is imported later, suspensions that fail, and the owner settling any order, open or not, and answering for kept fills, with two replicas whose clocks differ, and checks that no intent has two orders, none is open whose intent is released, no fief passes its lease, neither in the ledger nor by what its orders really cost at the broker, and at the end the ledger and the broker agree or the fief is suspended, to the last unit and grosz unless the comparison says otherwise. It also checks that no fief is suspended for cash the account has, that each is that the account is short for, and that none is active while an order settled on the owner's word isn't named by an approval ([gateway_model_cash_test.go](../../cmd/core/gateway_model_cash_test.go)). `OPENFIEF_GATEWAY_RUNS` and `OPENFIEF_GATEWAY_STEPS` make it longer.
 
-- The owner's pages are tested on PostgreSQL over real rows ([fiefpages_test.go](../../cmd/core/fiefpages_test.go)): a fief's whole budget, a damaged one that hides no other, paging, every change of state in the history, and each order's outcome. [fiefaccess_test.go](../../cmd/core/fiefaccess_test.go) checks that nobody but the owner gets any of it (`task test:pg`).
+- The owner's pages are tested on PostgreSQL over real rows ([fiefpages_test.go](../../cmd/core/fiefpages_test.go)): a fief's whole budget, a damaged one that hides no other, paging, every change of state in the history, and each order's outcome. [fiefwaiting_test.go](../../cmd/core/fiefwaiting_test.go) has each thing that waits for the owner until it is resolved, and a fief's value once its price is too old and once it isn't known. [fiefaccess_test.go](../../cmd/core/fiefaccess_test.go) checks that nobody but the owner gets any of it (`task test:pg`).
 
 ## The core's trading
 
@@ -695,4 +727,4 @@ The approvals of a fief, of an order and of clearing a kill are built and off:
 - Nothing in the core asks for the orders that wait (`OrderAsking.AskWaiting`).
 - No page has the owner create a fief or change one. That a fief is activated after its approval is a step of its own.
 
-The owner's sale is a use case (`BudgetLedger.SellAll`) that nothing calls: it has no signed form and no page, nor a preview of its prices, and nothing raises what is unfilled at the close to price again (D-266), so such an order stays open. A top-up outside a reactivation is domain code only. Orders placed by hand are matched to the account's import (`HandOrders`), but no page lets the owner mark one, answer for a held transaction or cancel, nothing runs the matching after an import, and its events become no attention item yet. Whether the owner's own trades leave a fief of an account without a trading connection short isn't checked. Nothing books a fill from the import of an account with a connection, such as one of an order nobody could account for (D-292). The gateway answers what a page needs to settle such orders, but the page is missing, with both sides' units and cash. So is the one that asks about a kept fill. An order whose account has lost its trading connection for good can't be settled, since the broker has to say what the account holds. Nothing here models an agent's model spend yet, so D-255's per-fief setting for whether it counts against the lease waits for it.
+The owner's sale is a use case (`BudgetLedger.SellAll`) that nothing calls: it has no signed form and no page, nor a preview of its prices, and nothing raises what is unfilled at the close to price again (D-266), so such an order stays open. A top-up outside a reactivation is domain code only. Orders placed by hand are matched to the account's import (`HandOrders`), but no page lets the owner mark one, answer for a held transaction or cancel, nothing runs the matching after an import, and its events become no attention item yet: the fief's page only says what waits. Whether the owner's own trades leave a fief of an account without a trading connection short isn't checked. Nothing books a fill from the import of an account with a connection, such as one of an order nobody could account for (D-292). The gateway answers what a page needs to settle such orders, but the page is missing, with both sides' units and cash. So is the one that asks about a kept fill. The fief's page only says that they wait. An order whose account has lost its trading connection for good can't be settled, since the broker has to say what the account holds. Nothing here models an agent's model spend yet, so D-255's per-fief setting for whether it counts against the lease waits for it.

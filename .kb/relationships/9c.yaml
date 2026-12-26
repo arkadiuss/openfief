@@ -1624,6 +1624,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e049a8aca1a8
   - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-fakes-test-manualwaits
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:22:17.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d8ef6bddcca
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefvalue-pricesread-within
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:42:43.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2195abb84994
+  - type: implements
+    from: SYM-honest-cmd-core-fiefvalue-pricesread-within
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:42:44.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3979001cf478
+  - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-testfiefisleasedtotheagentsigned
     to: TEST-core-fief-approvals
     created_at: 2026-12-26T01:27:22.536Z

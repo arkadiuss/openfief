@@ -1637,6 +1637,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f536b1abe99a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkeptfill-descriptor
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:41:37.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23ab93e4d1aa
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkeptfill-descriptor
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:41:37.116Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48ae4cf486b2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftradingconnection-type
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:44:12.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c90efead5f40
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftradingconnection-type
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:44:13.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-833c2c27c8ac
   - type: executable_for
     from: SYM-m1-cmd-core-fiefattention-test-testacorethatstartstellsofnolatecomparison
     to: TEST-core-fief-attention

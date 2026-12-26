@@ -1721,6 +1721,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0d91db78bd07
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefwaiting-fiefpages-waiting
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:02:25.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-177f776c0480
+  - type: implements
+    from: SYM-honest-cmd-core-fiefwaiting-fiefpages-waiting
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:02:25.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41bf24080728
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testatransactionbookedoutsidethefiefisntitspages
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T06:04:41.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00bbc368cdad
+  - type: covered_by
+    from: SYM-honest-views-connectapi-fiefwaiting-pbinboxitems
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T08:34:29.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26ed698e9723
+  - type: implements
+    from: SYM-honest-views-connectapi-fiefwaiting-pbinboxitems
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T08:34:29.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed14c2d28d66
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-wantinbox
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T08:35:12.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53555778c38c
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testanitemaboutanorderwaitsonitsfiefspage
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T08:35:29.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf6e8d7cb8de
   - type: implements
     from: SYM-m1-fiefs-app-access-span-meets
     to: REQ-core-thesis-edit-rights

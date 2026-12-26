@@ -1882,6 +1882,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-16d9a5fb2c71
+  - type: covered_by
+    from: SYM-honest-views-ui-fiefworth-whyunknown
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:24:43.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7c16eadc362
+  - type: implements
+    from: SYM-honest-views-ui-fiefworth-whyunknown
+    to: REQ-ui-fief-value-by-latest
+    created_at: 2026-12-26T05:24:43.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75935ee444cb
   - type: implements
     from: SYM-m1-execution-app-gateway-gateway-tried
     to: REQ-attention-undecided-check

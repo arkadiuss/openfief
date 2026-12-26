@@ -1966,3 +1966,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1a8ac7ad211
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefwaiting-fiefpages-keptfills
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:02:50.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb6145adab79
+  - type: implements
+    from: SYM-honest-cmd-core-fiefwaiting-fiefpages-keptfills
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:02:50.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00100db90272
+  - type: executable_for
+    from: SYM-honest-views-app-fiefview-fiefview-test-records-waiting
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-26T05:10:01.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb97fff0d276
+  - type: executable_for
+    from: SYM-honest-views-connectapi-fiefwaiting-test-testafiefsworthissent
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T05:12:11.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-658a22b8ad37

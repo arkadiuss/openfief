@@ -26,18 +26,26 @@
 </section>
 {{else if .Kills}}
 <section class="banner" aria-labelledby="why-title">
-  <h2 id="why-title" class="eyebrow">A kill holds it</h2>
+  <h2 id="why-title" class="eyebrow">{{if .GetUnreadable}}Kills that stand{{else}}A kill holds it{{end}}</h2>
   <ul>{{range .Kills}}<li>{{.What}}{{with .At}} since <span class="mono">{{.}}</span>{{end}}.</li>{{end}}</ul>
 </section>
 {{end}}
 
 <section class="card" id="waiting" aria-labelledby="waiting-title">
   <h2 id="waiting-title" class="eyebrow">Waits for you</h2>
-  {{with .Needs}}<p>{{.}}</p>{{end}}
+  {{with .Asks.Fief}}<p>{{.}}</p>{{end}}
+  {{with .Asks.Kill}}<p>{{.}}</p>{{end}}
+  {{with .Asks.Value}}<p>{{.}}</p>{{end}}
+  {{with .GetDisputedPrices}}
+  <h3>Prices that two sources disagree on</h3>
+  <p class="muted">OpenFief values nothing by them until you acknowledge the difference. Compare the two in <a href="/inbox">your Inbox</a>, or on the instrument's page.</p>
+  <ul class="bullets">{{range .}}<li>{{template "fief-instrument" .GetInstrument}} on <span class="mono">{{.GetDate}}</span></li>{{end}}</ul>
+  {{end}}
+  {{template "fief-waits" .Waits}}
   {{if .Waiting.Unread}}<p class="alert alert-warn">The core didn't give the orders that wait for you just now. Reload the page to try again.</p>
   {{else if .Waiting.Rows}}<ul class="plain fief-orders">{{range .Waiting.Rows}}{{template "fief-order" .}}{{end}}</ul>{{template "part-next" .Waiting}}
-  {{else}}<p class="muted">No order waits for you.</p>{{end}}
-  {{if and .Approvals (or .Needs .Waiting.Rows)}}<p><a href="/inbox/approvals">Open your approvals</a></p>{{end}}
+  {{else if .Asks.Nothing}}<p class="muted">Nothing waits for you.</p>{{end}}
+  {{if .ToApprove}}<p><a href="/inbox/approvals">Open your approvals</a></p>{{end}}
 </section>
 
 {{if not .GetUnreadable}}
@@ -49,9 +57,10 @@
     {{if .Uses}}<div><dt>Used</dt><dd class="mono">{{with .GetUsage.GetTotal}}{{money .}}{{else}}Not known{{end}}</dd></div>{{end}}
     {{if .Runs}}<div><dt>Left</dt><dd class="mono">{{with .GetUsage.GetLeft}}{{money .}}{{else}}Not known{{end}}</dd></div>{{end}}
     {{if .Runs}}<div><dt>Value</dt><dd>{{template "fief-value" .}}</dd></div>{{end}}
-    {{if .Runs}}<div><dt>Peak</dt><dd>{{with .GetValue}}<span class="mono">{{money .GetPeak}}</span>{{else}}Not known yet{{end}}</dd></div>{{end}}
+    {{if .Runs}}<div><dt>Peak</dt><dd>{{with .Worth.Peak}}<span class="mono">{{money .}}</span>{{else}}Not known yet{{end}}</dd></div>{{end}}
     {{if .Runs}}<div><dt>Fall from the peak</dt><dd>{{template "fief-fall" .}}</dd></div>{{end}}
   </dl>
+  {{if .Runs}}{{with .Worth.Says}}<p class="help">{{.}}</p>{{end}}{{if and .Worth.Unchecked (not .Suspended)}}<p class="alert alert-warn">While its value isn't known, its drawdown limit isn't checked.</p>{{end}}{{end}}
   {{if .Uses}}
   {{with .GetUsage}}
   <div class="table"><table>
@@ -90,7 +99,7 @@
     <div><dt>Gains</dt><dd>{{with .Gains.Label}}{{.}}{{else}}Not set yet{{end}}{{with .Gains.Says}}<br><span class="muted">{{.}}</span>{{end}}</dd></div>
     {{with .GetCeiling}}<div><dt>Ceiling of the lease</dt><dd class="mono">{{money .}}</dd></div>{{end}}
     <div><dt>Drawdown limit</dt><dd>{{with .Limit}}<span class="mono">{{amount .}}%</span> below its peak{{else}}Not set yet{{end}}</dd></div>
-    <div><dt>Account</dt><dd>{{if .GetAccountId}}<a href="/accounts/{{.GetAccountId}}">{{or .GetAccountName .GetAccountId}}</a>{{else}}Not chosen yet{{end}}</dd></div>
+    <div><dt>Account</dt><dd>{{if .GetAccountId}}<a href="/accounts/{{.GetAccountId}}">{{or .GetAccountName .GetAccountId}}</a>{{else}}Not chosen yet{{end}}{{if .Uncompared}}<br><span class="muted">OpenFief doesn't compare this account with a broker. It doesn't check whether your own trades there leave the fief short.</span>{{end}}</dd></div>
     <div><dt>Sleeve</dt><dd>{{or .GetSleeveName .GetSleeveId}}</dd></div>
     <div><dt>Agent</dt><dd>{{template "shown-id" .Agent}}</dd></div>
     <div><dt>Fief</dt><dd class="mono ident">{{template "shown-parts" shownID .GetId}}</dd></div>

@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: revaluations still run through the River client that newRevaluation returns; the theses are only also given the access, so that an edit has the leased fiefs' rights written anew by the job there is. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the core's background jobs still run on the River queue it builds as before; the only change is that the fief pages are told whether agents may trade. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:a54ab3ac8b9fbc632c18c6654f087105b3977025c5d736ccebdcee9eee663197",
+  "codeHash": "sha256:808131ae3f1ff8650d10924fbf380a814cc9b1699cc362cd1922c2216a532bc6",
   "startLine": 203,
   "endLine": 265,
-  "recordedAt": "2026-12-26T08:14:20.236Z"
+  "recordedAt": "2026-12-26T15:12:56.306Z"
 }

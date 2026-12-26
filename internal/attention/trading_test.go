@@ -2,6 +2,7 @@ package attention_test
 
 import (
 	"cmp"
+	"maps"
 	"slices"
 	"testing"
 
@@ -42,5 +43,52 @@ func TestTradingKinds(t *testing.T) {
 	}
 	if len(seen) != 22 {
 		t.Errorf("%d kinds are listed, want 22", len(seen))
+	}
+}
+
+// TestEachTradingItemNamesItsFief checks which fief or order the subject of each kind names, and that
+// no kind was forgotten: the fief's page says that nothing waits for the owner by it.
+func TestEachTradingItemNamesItsFief(t *testing.T) {
+	t.Parallel()
+	left := map[attention.Kind]bool{}
+	for _, k := range attention.TradingKinds() {
+		left[k] = true
+	}
+	fief, order, neither := attention.Named{Fief: "fief-1"}, attention.Named{Intent: "intent-1"}, attention.Named{}
+	for k, tt := range map[attention.Kind]struct {
+		subject string
+		names   attention.Named
+	}{
+		attention.KindFiefSuspended:        {"account-1/fief-1", fief},
+		attention.KindIntentsStuck:         {"account-1/fief-1", fief},
+		attention.KindFiefAgentLost:        {"account-1/fief-1", fief},
+		attention.KindFiefNotStarted:       {"account-1/fief-1", fief},
+		attention.KindOrderNotAsked:        {"fief-1", fief},
+		attention.KindFiefUnvalued:         {"account-1/fief-1", fief},
+		attention.KindFiefUnwatched:        {"account-1/fief-1", fief},
+		attention.KindFiefUnjudged:         {"account-1/fief-1/2026-03-02", fief},
+		attention.KindAgentNotStopped:      {"fief-1", fief},
+		attention.KindAgentEventsSetAside:  {"fief-1", fief},
+		attention.KindAgentFailing:         {"fief-1", fief},
+		attention.KindAgentNotWoken:        {"fief-1", fief},
+		attention.KindOutsideFiefFill:      {"account-1/intent-1", order},
+		attention.KindOrderUnaccounted:     {"account-1/intent-1", order},
+		attention.KindFillKept:             {"account-1/fill-1", neither},
+		attention.KindDirectTrade:          {"account-1/order-1", neither},
+		attention.KindBrokerReportUnbooked: {"account-1/order-1", neither},
+		attention.KindComparisonLate:       {"account-1", neither},
+		attention.KindOrdersUnwatched:      {"account-1", neither},
+		attention.KindBrokerDifference:     {"account-1/order/order-1", neither},
+		attention.KindBrokerDifferenceLeft: {"account-1/order/order-1", neither},
+		attention.KindKillStands:           {"agent/agent-1", neither},
+		attention.KindTickerUnconfirmed:    {"instance/SYM", neither},
+	} {
+		if got := attention.NamedBy(k, tt.subject); got != tt.names {
+			t.Errorf("%s names %+v, want %+v", k, got, tt.names)
+		}
+		delete(left, k)
+	}
+	if len(left) > 0 {
+		t.Errorf("this test doesn't say what these kinds name: %v", slices.Collect(maps.Keys(left)))
 	}
 }

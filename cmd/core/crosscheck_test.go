@@ -27,6 +27,10 @@ func (m *memCrossChecks) CrossCheckedPrices(context.Context) ([]valuation.Price,
 	return nil, m.saved, nil
 }
 
+func (m *memCrossChecks) CrossCheckedPricesSince(context.Context, []string, kernel.Date) ([]valuation.Price, []valuation.CrossCheckPrice, error) {
+	return nil, m.saved, nil
+}
+
 func (*memCrossChecks) PriceCheckThresholds(context.Context) (valuation.Thresholds, error) {
 	return valuation.Thresholds{}, nil
 }

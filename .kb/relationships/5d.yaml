@@ -1448,3 +1448,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-489c837ebeb4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-reset
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:24:28.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ade425741fd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-reset
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:24:28.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7de455b51d60
+  - type: covered_by
+    from: SYM-honest-views-connectapi-fiefwaiting-pbdisputed
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:20:22.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48f15a600475
+  - type: implements
+    from: SYM-honest-views-connectapi-fiefwaiting-pbdisputed
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:20:23.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a902a8b4889d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefheldreason-descriptor
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:40:43.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93d64bb2240e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefheldreason-descriptor
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:40:43.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81515f0a3bd6

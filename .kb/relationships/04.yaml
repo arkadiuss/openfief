@@ -1624,6 +1624,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-aa425b951dac
   - type: covered_by
+    from: SYM-honest-views-connectapi-fiefwaiting-pblatestvalue
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T05:11:09.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd008a7a0094
+  - type: implements
+    from: SYM-honest-views-connectapi-fiefwaiting-pblatestvalue
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:11:09.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4006941f243a
+  - type: covered_by
     from: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-requested
     to: TEST-core-fief-tradable
     created_at: 2026-12-26T03:29:25.200Z

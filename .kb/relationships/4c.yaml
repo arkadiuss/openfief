@@ -1707,6 +1707,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bfb3a461e62b
+  - type: covered_by
+    from: SYM-honest-execution-app-handbook-handfill-names
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T06:03:10.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acd5e6d6fd64
+  - type: implements
+    from: SYM-honest-execution-app-handbook-handfill-names
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:03:10.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d128051ab71b
+  - type: covered_by
+    from: SYM-honest-views-ui-fiefwaiting-valueneeds
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T08:34:38.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1397d05b3ef9
+  - type: implements
+    from: SYM-honest-views-ui-fiefwaiting-valueneeds
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T08:34:38.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4d72f4e8129
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-descriptor
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T08:44:44.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddc728aceb42
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-descriptor
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T08:44:44.294Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e0f2dab3759
   - type: executable_for
     from: SYM-gateway-cmd-core-handholds-test-testquestionofanotherfiefstaysopen
     to: TEST-core-hand-holds

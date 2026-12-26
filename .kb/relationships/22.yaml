@@ -1588,6 +1588,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-410244c10e3a
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testakeptfillwaitsonitsfiefspage
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:04:30.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e7f41994680
   - type: covered_by
     from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
     to: TEST-core-hand-parts

@@ -1721,3 +1721,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb0713c8c7d0
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefvalue-closesreadkey
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:43:06.408Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-342704123e2a
+  - type: implements
+    from: SYM-honest-cmd-core-fiefvalue-closesreadkey
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:43:06.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5594a1aab5f2

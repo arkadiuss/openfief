@@ -1379,6 +1379,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-0b81b2ce2c3b
   - type: executable_for
+    from: SYM-honest-cmd-core-crosscheck-test-memcrosschecks-crosscheckedpricessince
+    to: TEST-valuation-app-crosscheck
+    created_at: 2026-12-26T06:46:33.666Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-539931a0ec11
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkill-getuncertain
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:42:35.180Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64f66e429495
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkill-getuncertain
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:42:35.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38b511af1002
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmissingtransaction-descriptor
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:42:48.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c777533d52a6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmissingtransaction-descriptor
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:42:48.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ad32e2d4baf
+  - type: executable_for
     from: SYM-gateway-execution-simulatedvenue-test-testsimulatedclose
     to: TEST-execution-simulated-close
     created_at: 2026-12-26T02:10:25.451Z

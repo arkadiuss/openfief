@@ -1672,6 +1672,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bfa42b837995
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-test-testafiefwithoutavaluewaits
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T08:35:03.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc0875b349b8
   - type: implements
     from: SYM-m1-cmd-core-fiefactivation-fiefactivation-strangers
     to: REQ-core-fief-activation

@@ -135,10 +135,12 @@ func (b *handBook) has(id fiefs.FillID) bool { return b.trades[id] != nil }
 
 // names returns the names of the transaction that is the fill f: the one it was matched under,
 // and those the owner said are the same after the import had lost it.
-func (b *handBook) names(f *HandFill) []fiefs.FillID {
+func (b *handBook) names(f *HandFill) []fiefs.FillID { return f.names(b.answers) }
+
+func (f *HandFill) names(answers []HandAnswer) []fiefs.FillID {
 	out := []fiefs.FillID{f.Trade}
-	for i := range b.answers {
-		if a := &b.answers[i]; a.Is && a.Intent == f.Intent && a.InsteadOf == f.Trade {
+	for i := range answers {
+		if a := &answers[i]; a.Is && a.Intent == f.Intent && a.InsteadOf == f.Trade {
 			out = append(out, a.Trade)
 		}
 	}
@@ -147,14 +149,46 @@ func (b *handBook) names(f *HandFill) []fiefs.FillID {
 
 // says returns what the import says of the fill f now, empty when it has lost it. One that it
 // has under several names is more than the order's fill.
-func (b *handBook) says(f *HandFill) string {
-	var out []string
-	for _, id := range b.names(f) {
-		if t := b.trades[id]; t != nil {
-			out = append(out, t.Says())
+func (b *handBook) says(f *HandFill) string { return saysAll(f.now(b.answers, b.trades)) }
+
+// now returns the transactions of the import trades that are the fill f, none when it lost it.
+func (f *HandFill) now(answers []HandAnswer, trades map[fiefs.FillID]*execution.ImportedTrade) []execution.ImportedTrade {
+	var out []execution.ImportedTrade
+	for _, id := range f.names(answers) {
+		if t := trades[id]; t != nil {
+			out = append(out, *t)
 		}
 	}
+	return out
+}
+
+func saysAll(trades []execution.ImportedTrade) string {
+	out := make([]string, 0, len(trades))
+	for i := range trades {
+		out = append(out, trades[i].Says())
+	}
 	return strings.Join(out, "; ")
+}
+
+// ChangedTrade is a matched transaction that the import says something else of now than when it
+// was matched. Now is all that it has of it, more than one under several names, and empty for one
+// it lost.
+type ChangedTrade struct {
+	HandFill
+
+	Now []execution.ImportedTrade
+}
+
+// ChangedTrades returns those of the fills that the import trades says something else of, given
+// the owner's answers for the account. It is the rule by which HandOrders.Match tells the owner.
+func ChangedTrades(fills []HandFill, answers []HandAnswer, trades map[fiefs.FillID]*execution.ImportedTrade) []ChangedTrade {
+	var out []ChangedTrade
+	for i := range fills {
+		if now := fills[i].now(answers, trades); saysAll(now) != fills[i].Import.Says() {
+			out = append(out, ChangedTrade{HandFill: fills[i], Now: now})
+		}
+	}
+	return out
 }
 
 // answered says whether the owner gave the answer before, or a match says the same.

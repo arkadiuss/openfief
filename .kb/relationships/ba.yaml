@@ -1603,6 +1603,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-78d114546be7
   - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-getbooked
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:19:40.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d839ebf6f6c0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-getbooked
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:19:40.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-826b56082f19
+  - type: covered_by
     from: SYM-approval-identity-app-approvalsigner-approvals-takenback
     to: TEST-identity-approval-voiding-app
     created_at: 2026-12-26T01:17:44.028Z

@@ -1343,6 +1343,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64064dbb027f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdisputedprice-getinstrument
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:39:57.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-440d92a219a3
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdisputedprice-getinstrument
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:39:57.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10130f039345
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefvaluereads-test-countedreads-pricesvaluing
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T08:30:21.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cc5abf8c074
   - type: executable_for
     from: SYM-m1-cmd-core-fiefattention-test-heldaccounts-accounts
     to: TEST-core-fief-attention

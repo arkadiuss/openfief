@@ -28,6 +28,9 @@ func fiefCalls(t *testing.T, c viewsv1connect.FiefServiceClient, session string)
 		"ListFiefOrders": func() error {
 			return outcome(c.ListFiefOrders(ctx, connect.NewRequest(&viewsv1.ListFiefOrdersRequest{Origin: localUI, SessionToken: session, FiefId: "fief-1"})))
 		},
+		"GetFiefWaiting": func() error {
+			return outcome(c.GetFiefWaiting(ctx, connect.NewRequest(&viewsv1.GetFiefWaitingRequest{Origin: localUI, SessionToken: session, FiefId: "fief-1"})))
+		},
 		"ListFiefHistory": func() error {
 			return outcome(c.ListFiefHistory(ctx, connect.NewRequest(&viewsv1.ListFiefHistoryRequest{Origin: localUI, SessionToken: session, FiefId: "fief-1"})))
 		},

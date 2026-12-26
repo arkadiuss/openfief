@@ -13,9 +13,10 @@
 </div>
 {{end}}
 
-{{/* What a fief is worth against its drawdown limit (D-246). */}}
-{{define "fief-value"}}{{with .GetValue}}<span class="mono">{{money .GetValue}}</span>{{else}}Not valued yet{{end}}{{end}}
-{{define "fief-fall"}}{{if .Fall}}<span class="mono">{{amount .Fall}}%</span> below its peak{{else}}Not known yet{{end}}{{if .Limit}}; it is suspended at <span class="mono">{{amount .Limit}}%</span>{{end}}{{end}}
+{{/* What a fief is worth against its drawdown limit (D-246): by the latest prices, with the day of the oldest one, or why nothing says so. */}}
+{{define "fief-value"}}{{with .Worth}}{{if .Value}}<span class="mono">{{money .Value}}</span>{{with .Oldest}} <span class="muted">by prices from <span class="mono">{{.}}</span> on</span>{{end}}{{else}}{{template "fief-unvalued" .}}{{end}}{{end}}{{end}}
+{{define "fief-unvalued"}}{{if .Unknown.Before}}Not known: {{.Unknown.Before}}{{with .Unknown.Of}} {{template "fief-instrument" .}}{{end}}{{with .Unknown.After}} {{.}}{{end}}.{{else}}Not valued yet{{end}}{{end}}
+{{define "fief-fall"}}{{if .Worth.Fall}}<span class="mono">{{amount .Worth.Fall}}%</span> below its peak{{else}}Not known yet{{end}}{{if .Limit}}; it is suspended at <span class="mono">{{amount .Limit}}%</span>{{end}}{{end}}
 
 {{/* An order of a fief: what it is, what became of it, the rules' decisions and its fills (D-249). */}}
 {{define "fief-order"}}
