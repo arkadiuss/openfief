@@ -261,6 +261,7 @@ func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outco
 			s.same = true
 			return nil
 		}
+		s.why = string(execution.EventExpire)
 		return l.endUnheld(ctx, s, p, (*execution.Intent).Expire)
 	})
 }

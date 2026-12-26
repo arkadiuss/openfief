@@ -1322,3 +1322,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f930fb5a7f5
+  - type: specified_by
+    from: REQ-core-trading-audit-first-rules
+    to: SCEN-core-trading-audit-first-rules
+    created_at: 2026-12-26T01:19:30.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0058fc8a3a0d

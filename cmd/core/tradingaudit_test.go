@@ -114,6 +114,10 @@ func TestTradingEntryNamesWhoAndWhat(t *testing.T) {
 			fiefsapp.Event{Kind: "intent.released", Intent: "buy-1", By: fiefsapp.PartyAgent},
 			"agent/agent-1 intent_changed ok" + whose + " intent=buy-1 change=released",
 		},
+		"one that expired": {
+			fiefsapp.Event{Kind: "intent.released", Intent: "buy-1", Cause: "expire"},
+			"system/core intent_changed ok" + whose + " intent=buy-1 change=released cause=expire",
+		},
 		"one the owner denied": {
 			fiefsapp.Event{Kind: "intent.released", Intent: "buy-1", Session: ownerSessionID},
 			"owner/0123456789abcdef intent_changed ok" + whose + " intent=buy-1 change=released",

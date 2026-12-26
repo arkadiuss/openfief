@@ -265958,6 +265958,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-budget-ledger
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-core-trading-audit-expiry-cause
       - type: implements
         target: REQ-execution-lifecycle
   - id: SYM-m1-execution-app-orders-budgetledger-brokerreject
@@ -307253,6 +307257,8 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-rules
       - type: implements
+        target: REQ-core-trading-audit-first-rules
+      - type: implements
         target: REQ-fiefs-rule-set-approved
   - id: SYM-m1-fiefs-app-rulesets-fiefs-approvedrules
     title: Fiefs.approvedRules
@@ -346159,3 +346165,28 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-kernel-minor-unit
+  - id: SYM-gateway-cmd-core-fiefrules-test-testfirstrulesetistoldwithitsapproval
+    title: TestFirstRuleSetIsToldWithItsApproval
+    status: active
+    sourceFile: cmd/core/fiefrules_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the trading audit, 2026-12-25
+      recorded_at: 2026-12-26T01:19:53.768Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-rules
+  - id: SYM-gateway-fiefs-app-rulesets-fiefs-tellrules
+    title: Fiefs.tellRules
+    status: active
+    sourceFile: internal/fiefs/app/rulesets.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the trading audit, 2026-12-25
+      recorded_at: 2026-12-26T01:20:04.674Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-rules
+      - type: implements
+        target: REQ-core-trading-audit-first-rules

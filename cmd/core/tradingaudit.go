@@ -133,7 +133,7 @@ func auditedBySubject(e *fiefsapp.Event, subject, word string) (audited, error) 
 		return audited{action: identity.ActionIntentSubmitted, change: word}, nil
 	}
 	did, ok := map[string]audited{
-		"intent":         {action: identity.ActionIntentChanged, change: word},
+		"intent":         {action: identity.ActionIntentChanged, change: word, cause: e.Cause},
 		"order":          {action: identity.ActionOrderChanged, change: word, cause: e.Cause},
 		"placement":      {action: identity.ActionOrderChanged, change: "answer_" + word},
 		"fief":           {action: identity.ActionFiefChanged, change: word, cause: causeOf(e)},

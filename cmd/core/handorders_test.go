@@ -171,7 +171,7 @@ func TestManualModeFromIntentToFill(t *testing.T) {
 		t.Errorf("the fief has the lots %v and %d reservations, want 10 units of 4 March and none", r.Lots, len(r.Fief.Budget.Reservations()))
 	}
 	want := []string{"intent.awaiting_approval", "intent.routed", "fill.booked", "order.filled", "order.committed"}
-	if diff := cmp.Diff(want, f.events(t, "fief-1")[3:]); diff != "" {
+	if diff := cmp.Diff(want, f.events(t, "fief-1")[4:]); diff != "" {
 		t.Errorf("events (-want +got):\n%s", diff)
 	}
 	if by := one[string](t, f.ledgerFixture, "SELECT session_id || ' ' || placed_on FROM execution.placed_by_hand"); by != string(ownerSessionID)+" 2026-03-02" {

@@ -382,7 +382,7 @@ type Event struct {
 	Policy string
 	Rules  []string
 	// Cause is why, in a word of the domain's, where Kind doesn't say it: what suspended
-	// the fief or what an order's cancel is asked for.
+	// the fief, what an order's cancel is asked for or that an intent expired.
 	Cause string
 	// Account is the account of what the broker reported of no order of ours, and of an
 	// order.
