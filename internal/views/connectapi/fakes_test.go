@@ -27,6 +27,7 @@ const (
 const (
 	goodToken   = "synthetic-good-token"
 	brokenToken = "synthetic-unverifiable-token"
+	earlyToken  = "synthetic-token-before-the-grants-are-checked"
 )
 
 var errStore = errors.New("store unavailable")
@@ -42,7 +43,7 @@ const (
 )
 
 // fakeVerifier accepts goodToken as the owner's, scriptToken as a script token,
-// cannot check brokenToken and rejects anything else.
+// cannot check brokenToken, can't say yet what earlyToken may see, and rejects anything else.
 type fakeVerifier struct{}
 
 func (fakeVerifier) VerifyToken(_ context.Context, token string) (identity.Caller, error) {
@@ -55,6 +56,8 @@ func (fakeVerifier) VerifyToken(_ context.Context, token string) (identity.Calle
 		return identity.Caller{Holder: identity.HolderViewPlugin, ID: "test"}, nil
 	case demoToken:
 		return identity.Caller{Holder: identity.HolderDemoSession, ID: "test"}, nil
+	case earlyToken:
+		return identity.Caller{}, fmt.Errorf("not checked yet: %w", kernel.ErrAuthzUnavailable)
 	case brokenToken:
 		return identity.Caller{}, errStore
 	}

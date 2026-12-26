@@ -175,20 +175,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-cc5bb972958d
   - type: implements
-    from: SYM-plugins-eodhd-sync-run-closes
-    to: REQ-plugins-eodhd-sync
-    created_at: 2026-10-28T21:43:21.759Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-78b76b395831
-  - type: covered_by
-    from: SYM-plugins-eodhd-sync-run-closes
-    to: TEST-plugins-eodhd-connector
-    created_at: 2026-10-28T21:43:21.819Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-82e11a6d16d2
-  - type: implements
     from: SYM-cmd-openfief-main
     to: REQ-plugins-cli-install
     created_at: 2026-10-28T23:38:25.521Z
@@ -1651,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50c38731cf76
+  - type: executable_for
+    from: SYM-fp-ui-plugins-without-sync
+    to: TEST-ui-plugins
+    created_at: 2026-12-25T16:58:40.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a384c174bbd4

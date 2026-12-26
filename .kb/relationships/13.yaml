@@ -1581,6 +1581,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8c2f48dc805
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-atstakewords
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T17:10:44.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61c2f6fcc4f8
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-atstakewords
+    to: REQ-fiefs-mode-change-money
+    created_at: 2026-12-24T17:10:44.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba38199b240f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-testnochangewithoutitsentry
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:24:22.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94bccf45aaa6
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaysettings-conflict-string
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:26:28.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a61d7312c94
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaysettings-conflict-string
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-25T02:26:28.310Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3318d7c97c59
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-next
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:26:28.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9ff1e35bd54
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-next
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:26:28.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e62e2a9f8cb
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-next
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:26:28.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34f281be5cb5
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-next
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:26:28.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf0b715d97e2
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-next
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:26:29.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85b1aea0b986
   - type: executable_for
     from: SYM-m1-fiefs-ruleset-test-isin
     to: TEST-fiefs-rule-set
@@ -1665,41 +1735,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-20e4d767c0e2
-  - type: covered_by
-    from: SYM-approval-views-ui-fiefapprovals-atstakewords
-    to: TEST-ui-fief-approvals
-    created_at: 2026-12-24T17:10:44.127Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-61c2f6fcc4f8
-  - type: implements
-    from: SYM-approval-views-ui-fiefapprovals-atstakewords
-    to: REQ-fiefs-mode-change-money
-    created_at: 2026-12-24T17:10:44.267Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ba38199b240f
-  - type: executable_for
-    from: SYM-gateway-cmd-core-tradingaudit-test-testnochangewithoutitsentry
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:24:22.161Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-94bccf45aaa6
-  - type: covered_by
-    from: SYM-gateway-execution-app-gatewaysettings-conflict-string
-    to: TEST-execution-gateway-durations
-    created_at: 2026-12-25T02:26:28.237Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2a61d7312c94
-  - type: implements
-    from: SYM-gateway-execution-app-gatewaysettings-conflict-string
-    to: REQ-execution-gateway-durations
-    created_at: 2026-12-25T02:26:28.310Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3318d7c97c59
   - type: implements
     from: SYM-m1-plugins-eodhd-turns-syncrun-fetch
     to: REQ-plugins-eodhd-quota
@@ -1729,6 +1764,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e0df982cb2a5
   - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-placedfixture-work
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:35:17.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-379d07a7c77b
+  - type: executable_for
     from: SYM-fiefvalue-cmd-core-fiefvalue-test-interruptedmoney-valueflows
     to: TEST-core-fief-value
     created_at: 2026-12-25T15:22:08.068Z
@@ -1756,3 +1798,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0954a9fb6d7c
+  - type: executable_for
+    from: SYM-rights-cmd-core-viewplugingate-test-failingrevokes
+    to: TEST-core-grants-repair-with-policy
+    created_at: 2026-12-25T23:33:21.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e4d921f220f
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-refuse
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T21:14:51.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c17924200b79
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-refuse
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T21:14:51.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d000d19f42f

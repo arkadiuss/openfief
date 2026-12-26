@@ -13,8 +13,8 @@ tags:
 fact_kind: subject
 subject_key: plugins.eodhd_connector
 canonical_key: plugins.eodhd_connector
-claim_key: CLAIM-263A2DC251BBDE01
-claim_text: The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must count an unlisted, ambiguous or unknown series among the delivery's missing prices and still deliver the rest; must answer Unavailable when EODHD fails and FailedPrecondition without an API key; and must refuse ImportFile.
+claim_key: CLAIM-1674A7257808E731
+claim_text: The EODHD plugin must answer Sync with the end-of-day closes of each configured instrument and the levels of each configured market index after that series' own watermark mark, or from its configured start, up to today, from institution eodhd; must count an unlisted, ambiguous or unknown series among the delivery's missing prices and still deliver the rest; must answer Unavailable when EODHD fails for one the owner holds or targets, or for all of them, and FailedPrecondition without an API key; and must refuse ImportFile.
 origin:
   kind: agent
   recorded_at: '2026-10-28T21:37:40.023Z'

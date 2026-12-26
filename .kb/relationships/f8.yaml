@@ -1483,6 +1483,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-595e1f636c61
+  - type: executable_for
+    from: SYM-approval-identity-postgres-approvaltakerlimit-test-testtimedoutapprovalendswhiletheauditlogisheld
+    to: TEST-identity-approval-taker-limit-postgres
+    created_at: 2026-12-24T14:07:50.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4da94ab68339
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-addfief
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:22:27.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c762e281647
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gatewaysettings-test-badsettings
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:25:01.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a624a9ab9bde
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-store-waitingjobs
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:31:55.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f6be1bb16ac
+  - type: implements
+    from: SYM-gateway-valuation-postgres-status-store-waitingjobs
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:31:55.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0202407cbcc6
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-bought
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:52:57.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-928627446807
   - type: covered_by
     from: SYM-m1-fiefs-rulesetchange-fief-changerules
     to: TEST-fiefs-rule-set
@@ -1547,41 +1589,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c4424aa9dd29
   - type: executable_for
-    from: SYM-approval-identity-postgres-approvaltakerlimit-test-testtimedoutapprovalendswhiletheauditlogisheld
-    to: TEST-identity-approval-taker-limit-postgres
-    created_at: 2026-12-24T14:07:50.799Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4da94ab68339
-  - type: executable_for
-    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-addfief
-    to: TEST-core-trading-audit-rebuild
-    created_at: 2026-12-24T20:22:27.068Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9c762e281647
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gatewaysettings-test-badsettings
-    to: TEST-core-gateway-settings
-    created_at: 2026-12-25T02:25:01.922Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a624a9ab9bde
-  - type: covered_by
-    from: SYM-gateway-valuation-postgres-status-store-waitingjobs
-    to: TEST-core-audit-writer
-    created_at: 2026-12-25T14:31:55.593Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8f6be1bb16ac
-  - type: implements
-    from: SYM-gateway-valuation-postgres-status-store-waitingjobs
-    to: REQ-identity-audit-log-in-order
-    created_at: 2026-12-25T14:31:55.663Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0202407cbcc6
-  - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-testagrantwrittenwhileitisrevokedleavesnothing
     to: TEST-identity-grants-at-once
     created_at: 2026-12-24T23:42:30.536Z
@@ -1616,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-206d03409b87
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefplacer
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:31:24.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc75778d1be9
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefplacer
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:31:24.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfa42b837995

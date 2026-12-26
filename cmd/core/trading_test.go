@@ -52,6 +52,8 @@ func buildTradingOn(t *testing.T) *builtTrading {
 	books := ledgerapp.New(ledgerpg.New(joined(pool)))
 	made, _, err := buildTrading(pool, cfg, books, entries, time.Now, slog.New(slog.DiscardHandler))
 	noErr(t, "the trading", err)
+	// serve gives the fiefs neither yet, so none becomes active there.
+	made.fiefs = made.fiefs.WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
 	return &builtTrading{trading: made, pool: pool, books: books}
 }
 

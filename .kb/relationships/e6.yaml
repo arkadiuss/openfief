@@ -1700,6 +1700,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fdb2ac4769a3
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-testadeletedsleevetakesitsthesisgrants
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:40:15.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d002e7de95d
   - type: implements
     from: SYM-connector-gen-pb-missing-prices-reset
     to: REQ-ingest-missing-prices

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-new-instrument-priced",
+  "sourceFile": "internal/ingest/app/pricing.go",
+  "symbol": "PricingScope.held",
+  "verdict": "keeps",
+  "note": "Keeps: what is held today is still asked for on every sync without configuration; a holding that ended is added until a later close is stored, 10 days at most. Read in internal/ingest/app/pricing.go. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:090587a065ea25b1471a6cb52dc4e21e697cfde6aa986fedba08526e4e4a31b1",
+  "codeHash": "sha256:1c465fd6dce709bff0c13931073a107b089793313b9adf6a2597a28c1c193b81",
+  "startLine": 93,
+  "endLine": 115,
+  "recordedAt": "2026-12-25T19:04:01.321Z"
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-statement-files-capability-not-permission",
+  "sourceFile": "internal/plugins/cli/render.go",
+  "symbol": "writeDeclarations",
+  "verdict": "keeps",
+  "note": "Keeps: statement files are still printed as a declaration and stay out of the grant; a line about fiefs is added. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:f4fc4d021b8215718d4c808219cd6745f54d46e90c6fb601989907d4c90c7563",
+  "codeHash": "sha256:7a0d4b5ba91139f7285869195659edacd74c99b5b4d5ced7dcfe062eaec77714",
+  "startLine": 310,
+  "endLine": 335,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

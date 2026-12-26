@@ -139,6 +139,10 @@ type Decision struct {
 	// Thesis is the version of its thesis a new fief is approved with, zero for any
 	// other decision.
 	Thesis fiefs.ThesisVersion
+	// AgentUID is the install of the agent's plugin that an approval of the fief, or its
+	// approval again after a stop, leases it to (AgentInstalls), and empty for any
+	// other decision.
+	AgentUID string
 	// Asked is what was asked for, as Asked writes it, so that the same change asked
 	// for again on its approval is known from another one.
 	Asked string
@@ -345,7 +349,9 @@ type Event struct {
 	// kind of difference, "broker_event.refused", "placement.unknown",
 	// "order.settled_by_owner", "order.ended_by_list", "order.sending" and
 	// "order.cancel_requested", "kept_fill.not_the_fiefs", and "direct_trade.booked" and
-	// "kept_fill.booked_outside", both of no fief. "kill.recorded", "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
+	// "kept_fill.booked_outside", both of no fief. "by_hand." and "held", "missing",
+	// "import_changed" or "not_the_order" are of an order the owner places by hand (D-291).
+	// "kill.recorded", "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
 	// intent.
 	Kind string
 	Fief fiefs.ID
@@ -380,7 +386,7 @@ type Event struct {
 	Policy string
 	Rules  []string
 	// Cause is why, in a word of the domain's, where Kind doesn't say it: what suspended
-	// the fief or what an order's cancel is asked for.
+	// the fief, what an order's cancel is asked for or that an intent expired.
 	Cause string
 	// Account is the account of what the broker reported of no order of ours, and of an
 	// order.

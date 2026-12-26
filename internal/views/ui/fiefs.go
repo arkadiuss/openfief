@@ -168,6 +168,9 @@ type fiefData struct {
 	Waiting fiefList[fiefOrderRow]
 	Orders  fiefList[fiefOrderRow]
 	History fiefList[fiefEntry]
+	// NoPrice says why an instrument the fief may trade has no price; empty when each
+	// has one.
+	NoPrice string
 	// Approvals reports that the core has a page of what waits for the owner's
 	// signature.
 	Approvals bool
@@ -248,6 +251,9 @@ func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) 
 	data := &fiefData{
 		fiefRow: fiefRowOf(f), Crumbs: []crumb{{Href: accountsPath, Text: accountsTitle}, {Href: fiefsPath, Text: fiefsTitle}, {Text: "Fief"}},
 		Why: whyHeld(f), Kills: killsOf(f), Needs: fiefNeeds(f), Thesis: thesisOf(f.GetThesis()), Approvals: sess.Inbox.Approvals.Served,
+	}
+	if unpriced(f) {
+		data.NoPrice = s.fiefPrices(r, sess).Says
 	}
 	if data.Waiting, err = s.fiefOrders(r, sess, id, waitingParam); err == nil {
 		if data.Orders, err = s.fiefOrders(r, sess, id, ordersParam); err == nil {

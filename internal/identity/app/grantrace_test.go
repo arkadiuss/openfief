@@ -550,6 +550,9 @@ func TestWhatIsGoneLeavesNoGrantInTheTable(t *testing.T) {
 			_, owner := f.enroll(t)
 			f.created(t, &owner, plugin(pluginGhost), sleeve(sleeveCore))
 			f.dir.remove(sleeveCore)
+			if name == "the plugin uninstalled" {
+				f.dir.remove(pluginGhost)
+			}
 			told := 0
 			f.grants.WithRepair(func() { told++ })
 			f.model.failWith(errModelDown)

@@ -1644,6 +1644,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71b97dc69a90
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-partsof
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:20:28.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e30de39cdf9
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-partsof
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:20:28.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c847d355e3a4
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-partsof
+    to: REQ-execution-hand-part
+    created_at: 2026-12-25T21:20:28.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-410e2c67274e
   - type: executable_for
     from: SYM-m1-execution-scope-test-testfiefpolicyneedseveryrule
     to: TEST-execution-scope
@@ -1728,6 +1749,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-191b6db54aa0
+  - type: executable_for
+    from: SYM-rights-cmd-core-agents-test-agentson
+    to: TEST-core-activation-switch
+    created_at: 2026-12-25T13:29:36.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-705296fa81a2
   - type: specified_by
     from: REQ-orchestration-event-wakes
     to: SCEN-orchestration-event-wakes
@@ -1798,3 +1826,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dfca822d86dc
+  - type: implements
+    from: SYM-fp-eodhd-tally
+    to: REQ-plugins-eodhd-holdings-first
+    created_at: 2026-12-25T17:14:28.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bd79d83d14d
+  - type: covered_by
+    from: SYM-fp-eodhd-tally
+    to: TEST-plugins-eodhd-classes
+    created_at: 2026-12-25T17:14:28.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e2fb6d3c5a
+  - type: implements
+    from: SYM-fp-ui-server-fiefprices
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:34:52.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2330d8874a99
+  - type: covered_by
+    from: SYM-fp-ui-server-fiefprices
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:34:52.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16d9a5fb2c71

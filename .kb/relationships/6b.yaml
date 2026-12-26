@@ -1603,40 +1603,12 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b424cbed1f12
   - type: executable_for
-    from: SYM-m1-execution-scope-test-testpolicyversionnamestherulesetandtherules
-    to: TEST-execution-scope
-    created_at: 2026-12-24T15:56:10.003Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3d6dc834d8c3
-  - type: executable_for
-    from: SYM-m1-fiefs-ruleset-test-testrulesetloosenedwherenothingcompares
-    to: TEST-fiefs-rule-set
-    created_at: 2026-12-24T16:01:35.336Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c1a99bf9fad8
-  - type: executable_for
     from: SYM-gateway-cmd-core-budgetledger-misreported-test-testfillofanotherorderisnotthewithdrawnones
     to: TEST-core-budget-ledger
     created_at: 2026-12-24T14:47:18.373Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12c409897054
-  - type: implements
-    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-lostreports
-    to: REQ-attention-agent-trading
-    created_at: 2026-12-24T19:39:00.164Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dc31454d661b
-  - type: covered_by
-    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-lostreports
-    to: TEST-core-fief-attention
-    created_at: 2026-12-24T19:39:00.279Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ccac6ca62dd7
   - type: covered_by
     from: SYM-approval-kernel-id-isalnum
     to: TEST-kernel-record-id
@@ -1672,6 +1644,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-257a934bb2f2
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-match
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:56:49.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2087b9777670
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-match
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:56:49.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87f5f9f2a0ea
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handnote
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:19:15.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e2802947e65
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handnote
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:19:15.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99a73f8268b5
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handnote
+    to: REQ-execution-hand-import-changed
+    created_at: 2026-12-25T21:19:16.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cfeaedb51f58
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handnote
+    to: REQ-execution-hand-missing
+    created_at: 2026-12-25T21:19:16.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2379d87060dd
+  - type: executable_for
+    from: SYM-m1-execution-scope-test-testpolicyversionnamestherulesetandtherules
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:56:10.003Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d6dc834d8c3
+  - type: executable_for
+    from: SYM-m1-fiefs-ruleset-test-testrulesetloosenedwherenothingcompares
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:01:35.336Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1a99bf9fad8
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-lostreports
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:39:00.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc31454d661b
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-lostreports
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:39:00.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccac6ca62dd7
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getquantity
     to: REQ-views-fief-page-whole-budget
@@ -1770,3 +1812,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fad124bc09ff
+  - type: validates
+    from: TEST-ui-plugins
+    to: REQ-ui-plugins-without-sync-statuses
+    created_at: 2026-12-25T16:58:44.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59c7b7a54ab9
+  - type: executable_for
+    from: SYM-fq-test-usage-testanoddusageisnone
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:21:16.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eabd6b75193b
+  - type: executable_for
+    from: SYM-fq-test-usage-redirecting
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:21:42.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccebcd912ee1

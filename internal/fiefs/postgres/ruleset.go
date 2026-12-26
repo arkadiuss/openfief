@@ -93,6 +93,26 @@ func (r *ruleSetRow) rules() (fiefs.RuleSet, error) {
 	return fiefs.NewRuleSet(spec, lease) //nolint:wrapcheck // the caller says what it is
 }
 
+// TradableInstruments returns the instruments on the latest rule set of each fief that is
+// approved, active or suspended, each once, in ISIN then symbol order. A rule set whose
+// approval no longer stands gives none.
+func (s *Store) TradableInstruments(ctx context.Context) ([]ledger.Instrument, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT DISTINCT i.isin, i.symbol
+		FROM fiefs.rule_set r JOIN fiefs.fief f ON f.fief_id = r.fief_id, unnest(r.isins, r.symbols) AS i (isin, symbol)
+		WHERE f.state IN ('approved', 'active', 'suspended') AND `+standing+`
+			AND r.version = (SELECT max(version) FROM fiefs.rule_set l WHERE l.fief_id = r.fief_id)
+		ORDER BY i.isin, i.symbol`)
+	if err != nil {
+		return nil, fmt.Errorf("reading what fiefs may trade: %w", err)
+	}
+	out, err := pgx.CollectRows(rows, scanTradable)
+	if err != nil {
+		return nil, fmt.Errorf("reading what fiefs may trade: %w", err)
+	}
+	return out, nil
+}
+
 // RuleSetVersion returns the version of the fief's latest rule set.
 func (s *Store) RuleSetVersion(ctx context.Context, fief fiefs.ID) (int, error) {
 	var version *int
@@ -132,4 +152,16 @@ func (s *Store) AddRuleSet(ctx context.Context, fief fiefs.ID, r *app.StoredRule
 		return fmt.Errorf("storing the rule set: %w", asCorrupt(err))
 	}
 	return nil
+}
+
+func scanTradable(row pgx.CollectableRow) (ledger.Instrument, error) {
+	var isin, symbol string
+	if err := row.Scan(&isin, &symbol); err != nil {
+		return ledger.Instrument{}, fmt.Errorf("scanning an instrument: %w", err)
+	}
+	parsed, err := ledger.ParseISIN(isin)
+	if err != nil {
+		return ledger.Instrument{}, fmt.Errorf("%w: an instrument of a rule set: %w", app.ErrCorrupt, err)
+	}
+	return ledger.Instrument{ISIN: parsed, Symbol: symbol}, nil
 }

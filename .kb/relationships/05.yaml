@@ -1448,3 +1448,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8547f79c1d5
+  - type: covered_by
+    from: SYM-rights-internal-modelrouter-switch-feature-built
+    to: TEST-models-unbuilt-feature
+    created_at: 2026-12-25T15:37:57.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-791d6fa5221b
+  - type: implements
+    from: SYM-rights-internal-modelrouter-switch-feature-built
+    to: REQ-models-unbuilt-feature-off
+    created_at: 2026-12-25T15:37:57.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-912fe624c2d9
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testabigplanasksforalleachtime
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:19:06.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0a954cf0945

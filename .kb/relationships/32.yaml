@@ -1413,34 +1413,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4919aa7a40c1
-  - type: covered_by
-    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer
-    to: TEST-identity-fief-sight
-    created_at: 2026-12-24T19:13:16.606Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-26b8e1438baa
-  - type: implements
-    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer
-    to: REQ-identity-fief-two-grants
-    created_at: 2026-12-24T19:13:16.637Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9aa258724a17
-  - type: implements
-    from: SYM-orch-internal-orchestration-app-wakes-new
-    to: REQ-orchestration-one-wake
-    created_at: 2026-12-24T15:53:55.930Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9d33fb7c5269
-  - type: covered_by
-    from: SYM-orch-internal-orchestration-app-wakes-new
-    to: TEST-core-wakes
-    created_at: 2026-12-24T15:53:55.950Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-aa83935404a6
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-settling-test-testunaccountedordersaresettledtogether
     to: TEST-core-gateway-settling
@@ -1462,13 +1434,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-65d7d9d1d097
-  - type: executable_for
-    from: SYM-tradeatt-internal-attention-app-trading-test-testtradingchecksfailalone
-    to: TEST-attention-app-trading
-    created_at: 2026-12-24T19:45:22.950Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-33997a9f1f01
   - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-reads
     to: TEST-ui-approvals
@@ -1504,6 +1469,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a851ddf65f1
+  - type: specified_by
+    from: REQ-execution-hand-held
+    to: SCEN-execution-hand-held
+    created_at: 2026-12-25T15:50:20.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82cbb2f5d5b9
+  - type: specified_by
+    from: REQ-execution-hand-part
+    to: SCEN-execution-hand-part
+    created_at: 2026-12-25T21:12:40.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb4cb9480e30
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:13:16.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26b8e1438baa
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-thesisgrants-thesissyncer
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:13:16.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9aa258724a17
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-new
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:53:55.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d33fb7c5269
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-new
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:53:55.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa83935404a6
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-testtradingchecksfailalone
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:45:22.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33997a9f1f01
   - type: covered_by
     from: SYM-fiefvalue-fiefs-app-worth-storedbook
     to: TEST-core-fief-value
@@ -1693,6 +1707,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e2bb415dae7
+  - type: verified_by
+    from: SCEN-identity-fief-projection-repaired
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:29:42.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-906ef4378bad
   - type: implements
     from: SYM-mp-ui-pluginrows
     to: REQ-ui-missing-prices
@@ -1721,3 +1742,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddc6267ce52a
+  - type: executable_for
+    from: SYM-fq-test-eodhd-plan-closes
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:17:41.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93477c7c7258

@@ -1406,6 +1406,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fec98b3f9954
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-partsof
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:47:54.453Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1cc0cc7741c
+  - type: verified_by
+    from: SCEN-execution-hand-match
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:50:08.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d6e572a8679
+  - type: verified_by
+    from: SCEN-execution-hand-match
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T15:50:08.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7560ae32d73
   - type: implements
     from: SYM-m1-fiefs-app-listing-historyentry-cursor
     to: REQ-fiefs-transitions-kept
@@ -1483,13 +1504,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f7e836d9dd3
-  - type: executable_for
-    from: SYM-approval-views-ui-fiefapprovals-test-partsof
-    to: TEST-ui-fief-approvals
-    created_at: 2026-12-24T14:47:54.453Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f1cc0cc7741c
   - type: covered_by
     from: SYM-fiefvalue-fiefs-app-worth-survey
     to: TEST-core-fief-value
@@ -1560,6 +1574,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0f1fe1734473
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-wantnoagent
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-25T11:53:40.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9856c1abd912
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-nowhere-enqueue
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:34:35.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-746d80f26a1e
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-postgres-access-store-accessof
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:37:03.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b380d54e213c
+  - type: implements
+    from: SYM-rights-internal-fiefs-postgres-access-store-accessof
+    to: REQ-fiefs-shared-from-first-approval
+    created_at: 2026-12-25T15:37:03.435Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f9902935c64
   - type: implements
     from: SYM-views-pb-missing-prices-kind-enum-descriptor
     to: REQ-ui-missing-prices
@@ -1623,3 +1665,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-992c26d09774
+  - type: executable_for
+    from: SYM-fp-test-plugins-fiefinstruments-outcome
+    to: TEST-plugins-fief-instruments
+    created_at: 2026-12-25T19:29:48.481Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b43a4aeda974
+  - type: implements
+    from: SYM-fp-viewsv1-fieftradable-string
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:36:19.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4716808aaed
+  - type: covered_by
+    from: SYM-fp-viewsv1-fieftradable-string
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:36:19.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2033556af3f9

@@ -380,7 +380,7 @@ func newLedgerFixtureOf(t *testing.T, set func(*pgxpool.Config)) *ledgerFixture 
 	f.outbox.audit = &tradingAudit{queue: entries, fiefs: store}
 	f.checkLater(t, dsn)
 	intents := executionpg.New(joined(pool))
-	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.outbox)
+	f.fiefs = fiefsapp.New(store, f.sources, f.sources, f.sources, intents, f.outbox).WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
 	f.ledger = executionapp.New(store, intents, f.sources, f.fiefs, f.outbox)
 	return f
 }
@@ -590,7 +590,7 @@ func TestBudgetLedgerTakesAFiefFromProposalToHandOver(t *testing.T) {
 	buyPart(t, f)
 	revokeAndHandOver(t, f)
 	want := []string{
-		"fief.propose", "fief.approve", "fief.activate", "intent.awaiting_approval", "intent.routed", "order.working",
+		"fief.propose", "fief.approve", "fief.change_rules", "fief.activate", "intent.awaiting_approval", "intent.routed", "order.working",
 		"fill.booked", "order.partially_filled", "order.cancelled", "order.committed", "fief.revoke", "fief.hand_over",
 	}
 	if diff := cmp.Diff(want, f.events(t, "fief-1")); diff != "" {

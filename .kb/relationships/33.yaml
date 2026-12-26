@@ -1406,6 +1406,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1761d089ec1b
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-settledbyhand
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:41.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec7558c594bd
+  - type: covered_by
+    from: SYM-gateway-execution-app-byhand-settledbyhand
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:40:41.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ad8cdbc1780
+  - type: implements
+    from: SYM-gateway-execution-app-byhand-settledbyhand
+    to: REQ-execution-settled-by-hand-is-named
+    created_at: 2026-12-24T13:40:41.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba4f82a2a14b
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-budgetledger-holdconcerned
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:48:42.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-271b01e0cc71
+  - type: covered_by
+    from: SYM-gateway-execution-app-answering-budgetledger-holdconcerned
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T14:48:42.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e6796d648d7
+  - type: implements
+    from: SYM-gateway-execution-app-answering-budgetledger-holdconcerned
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:48:42.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6eb8d294a599
+  - type: covered_by
+    from: SYM-gateway-execution-account-leeway-lag
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:09:55.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1d79f02937c
+  - type: implements
+    from: SYM-gateway-execution-account-leeway-lag
+    to: REQ-execution-unimported-cash-suspends-none
+    created_at: 2026-12-24T17:09:55.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5bc02696250
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-asklease
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:53:48.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-602bad757b48
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-testmanualmodefromintenttofill
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:54:30.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bdfe94c8b97
   - type: specified_by
     from: REQ-views-fief-damaged-hides-none
     to: SCEN-views-fief-damaged-hides-none
@@ -1476,69 +1546,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51c247f83cd5
-  - type: covered_by
-    from: SYM-gateway-execution-app-byhand-settledbyhand
-    to: TEST-core-gateway-settling
-    created_at: 2026-12-24T13:40:41.466Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ec7558c594bd
-  - type: covered_by
-    from: SYM-gateway-execution-app-byhand-settledbyhand
-    to: TEST-core-gateway-races
-    created_at: 2026-12-24T13:40:41.505Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7ad8cdbc1780
-  - type: implements
-    from: SYM-gateway-execution-app-byhand-settledbyhand
-    to: REQ-execution-settled-by-hand-is-named
-    created_at: 2026-12-24T13:40:41.533Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ba4f82a2a14b
-  - type: covered_by
-    from: SYM-gateway-execution-app-answering-budgetledger-holdconcerned
-    to: TEST-core-kept-fill-answers
-    created_at: 2026-12-24T14:48:42.525Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-271b01e0cc71
-  - type: covered_by
-    from: SYM-gateway-execution-app-answering-budgetledger-holdconcerned
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T14:48:42.602Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7e6796d648d7
-  - type: implements
-    from: SYM-gateway-execution-app-answering-budgetledger-holdconcerned
-    to: REQ-execution-answered-fill-outside
-    created_at: 2026-12-24T14:48:42.665Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6eb8d294a599
-  - type: covered_by
-    from: SYM-gateway-execution-account-leeway-lag
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:09:55.595Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e1d79f02937c
-  - type: implements
-    from: SYM-gateway-execution-account-leeway-lag
-    to: REQ-execution-unimported-cash-suspends-none
-    created_at: 2026-12-24T17:09:55.717Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f5bc02696250
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-test-asklease
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:53:48.097Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-602bad757b48
   - type: executable_for
     from: SYM-rights-cmd-core-authz-test-testnewauthorizationpolicy
     to: TEST-core-authz-flags
@@ -1546,6 +1553,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ac499ca1072
+  - type: verified_by
+    from: SCEN-ingest-fiefs-account-stays
+    to: TEST-core-fief-account-stays
+    created_at: 2026-12-25T17:43:23.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-887746608bde
   - type: specified_by
     from: REQ-execution-drawdown-check
     to: SCEN-execution-drawdown-check
@@ -1567,3 +1581,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-434ec2d2917e
+  - type: verified_by
+    from: SCEN-ingest-secondary-missing-prices
+    to: TEST-ingest-pg-missing-prices
+    created_at: 2026-12-25T17:15:34.798Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ac8709e26fd

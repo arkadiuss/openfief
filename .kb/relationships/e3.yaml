@@ -1539,6 +1539,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a763cc1eebfd
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-withrepair
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:42:59.492Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4619ceb80cc
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-withrepair
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:42:59.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a003960d42b
   - type: implements
     from: SYM-connector-gen-pb-missing-prices-get-kind
     to: REQ-ingest-missing-prices
@@ -1553,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12b78620451e
+  - type: executable_for
+    from: SYM-fp-test-core-subjectsof
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:10:25.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82231bb7dc28

@@ -258,6 +258,7 @@ func describe(p *plugins.Permissions) string {
 		{"browserPaths", api.BrowserPaths},
 		{"clusterServices", clusterServiceNames(api.ClusterServices)},
 		{"marketData", marketDataItems(api.MarketData)},
+		{"fiefInstruments", marketDataItems(api.FiefInstruments)},
 		{"bondTerms", marketDataItems(api.BondTerms)},
 		{"indexLevels", marketDataItems(api.IndexLevels)},
 		{"indexReadings", marketDataItems(api.IndexReadings)},

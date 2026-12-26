@@ -1483,6 +1483,118 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be1451b4e38a
+  - type: executable_for
+    from: SYM-m1-cmd-core-demomarket-test-testthesimulatedbrokertradesthedemosprices
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:25:42.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a33be2defff
+  - type: executable_for
+    from: SYM-m1-cmd-core-demomarket-test-firstfill
+    to: TEST-core-demo-market
+    created_at: 2026-12-24T14:25:48.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e99ffb2f7b35
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-ownwords
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:55:03.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49fe25c84b38
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-ownwords
+    to: REQ-ui-approval-only-what-it-reads
+    created_at: 2026-12-24T11:55:03.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f11590d511b1
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testapprovalspagelistswhatwaits
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T11:56:10.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-650fbef37023
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gatewaysettings-test-testgatewayparamsfromenv
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:24:49.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14ebcb74c02e
+  - type: verified_by
+    from: SCEN-identity-audit-log-catches-up
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:27:48.591Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dbc14d450b1
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-answer
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:59:48.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14dbfc59360d
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-answer
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T15:59:48.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45be1c8b7a25
+  - type: covered_by
+    from: SYM-gateway-ledger-app-latest-ledger-latestrecord
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:06:54.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94ff9a5aeffe
+  - type: implements
+    from: SYM-gateway-ledger-app-latest-ledger-latestrecord
+    to: REQ-execution-hand-missing
+    created_at: 2026-12-25T16:06:54.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-462fd420f689
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testhanginglogstopsnowriter
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:02:18.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d07189d4ef72
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-answer
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:28:58.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b19d747caa1
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-answer
+    to: REQ-execution-hand-question
+    created_at: 2026-12-25T21:28:58.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e7131e466b3
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-answer
+    to: REQ-execution-hand-returned
+    created_at: 2026-12-25T21:28:58.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-070a0c71d1c0
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-answer
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:28:58.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-deac56a56908
   - type: covered_by
     from: SYM-m1-fiefs-ruleset-rulespec
     to: TEST-fiefs-rule-set
@@ -1539,62 +1651,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-841e2018cbb1
-  - type: executable_for
-    from: SYM-m1-cmd-core-demomarket-test-testthesimulatedbrokertradesthedemosprices
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:25:42.121Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5a33be2defff
-  - type: executable_for
-    from: SYM-m1-cmd-core-demomarket-test-firstfill
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:25:48.246Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e99ffb2f7b35
-  - type: covered_by
-    from: SYM-approval-views-ui-approvalview-ownwords
-    to: TEST-ui-approvals
-    created_at: 2026-12-24T11:55:03.121Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-49fe25c84b38
-  - type: implements
-    from: SYM-approval-views-ui-approvalview-ownwords
-    to: REQ-ui-approval-only-what-it-reads
-    created_at: 2026-12-24T11:55:03.160Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f11590d511b1
-  - type: executable_for
-    from: SYM-approval-views-ui-approvals-test-testapprovalspagelistswhatwaits
-    to: TEST-ui-approvals
-    created_at: 2026-12-24T11:56:10.087Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-650fbef37023
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gatewaysettings-test-testgatewayparamsfromenv
-    to: TEST-core-gateway-settings
-    created_at: 2026-12-25T02:24:49.511Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-14ebcb74c02e
-  - type: verified_by
-    from: SCEN-identity-audit-log-catches-up
-    to: TEST-core-audit-writer
-    created_at: 2026-12-25T14:27:48.591Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6dbc14d450b1
-  - type: executable_for
-    from: SYM-gateway-cmd-core-auditwriter-test-testhanginglogstopsnowriter
-    to: TEST-core-audit-writer
-    created_at: 2026-12-25T17:02:18.538Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d07189d4ef72
   - type: covered_by
     from: SYM-m1-execution-simulatedvenue-midnight
     to: TEST-execution-simulated-venue
@@ -1742,3 +1798,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d4744a81dfa8
+  - type: verified_by
+    from: SCEN-ingest-unreadable-fief-scope
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T21:10:22.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ccda737d65a
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-unansweredfirst
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:14:03.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f678e97c06f7
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-unansweredfirst
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:14:03.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f99c34507c3

@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newAccess",
   "verdict": "keeps",
-  "note": "Viewers, tokens and plugins are granted as before. New is a sweep of grants whose holder or target is gone, after a change that failed. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: who can be granted is unchanged; view plugins are kept out until the start's sweeps succeeded. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:4d16f79763fdfbe225614e79708be49f94cb608c526fa19fda8871029f82426d",
-  "startLine": 323,
-  "endLine": 367,
-  "recordedAt": "2026-12-25T04:44:34.818Z"
+  "codeHash": "sha256:326d4e28f3bec68cd5ed0f8bea845b0742d7884eb13f0cf56a3808457520b265",
+  "startLine": 317,
+  "endLine": 350,
+  "recordedAt": "2026-12-26T00:03:39.328Z"
 }

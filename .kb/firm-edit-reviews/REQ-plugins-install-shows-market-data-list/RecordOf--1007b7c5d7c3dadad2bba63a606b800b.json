@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-install-shows-market-data-list",
+  "sourceFile": "internal/views/kube/plugins.go",
+  "symbol": "RecordOf",
+  "verdict": "keeps",
+  "note": "Keeps: the record still says whether the manifest asks for the list of holdings and whether the grant approves it; it only also has the same two for what fiefs may trade, and the instance's UID and installation time. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:4254f58525cab9947eefd46de8f80aeb96713ebfb4f40b6e970f564c85ce0d20",
+  "codeHash": "sha256:a4829ec6925a594ea2da6cd607778fbfb8d816c5d8cc536a154a30355b13e1dd",
+  "startLine": 147,
+  "endLine": 201,
+  "recordedAt": "2026-12-26T01:51:17.271Z"
+}

@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/grants.go",
   "symbol": "newGrants",
   "verdict": "keeps",
-  "note": "The owner still grants accounts, sleeves or the household and nothing else. Only the repair is wired. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: only the retry mark is set in the policy mode too. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
-  "codeHash": "sha256:d8de1f04f2a7d3825c00d5922df301f92c562f603fbfb4f4d7a20c9c05a1ffbe",
-  "startLine": 291,
-  "endLine": 303,
-  "recordedAt": "2026-12-25T03:29:52.005Z"
+  "codeHash": "sha256:fe699fffe2acf1b43cb7cc04c69183cb68dd3bc75f9f8a8353c6a63b502d5759",
+  "startLine": 333,
+  "endLine": 347,
+  "recordedAt": "2026-12-26T00:03:39.328Z"
 }

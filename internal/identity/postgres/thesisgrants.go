@@ -21,10 +21,10 @@ func (s *Store) SaveThesisGrant(ctx context.Context, g *identity.Grant) (bool, e
 		return false, fmt.Errorf("saving a thesis grant: %w", err)
 	}
 	tag, err := s.db(ctx).Exec(ctx, `
-		INSERT INTO identity.thesis_grants (holder_kind, holder_id, target_kind, target_id, created_at)
-		VALUES ($1, $2, $3, $4, $5)
+		INSERT INTO identity.thesis_grants (holder_kind, holder_id, target_kind, target_id, created_at, holder_uid)
+		VALUES ($1, $2, $3, $4, $5, NULLIF($6::text, ''))
 		ON CONFLICT (holder_kind, holder_id, target_kind, target_id) WHERE revoked_at IS NULL DO NOTHING`,
-		string(g.Holder.Kind), g.Holder.ID, string(g.Target.Kind), g.Target.ID, g.CreatedAt)
+		string(g.Holder.Kind), g.Holder.ID, string(g.Target.Kind), g.Target.ID, g.CreatedAt, g.HolderUID)
 	if err != nil {
 		return false, fmt.Errorf("saving a thesis grant: %w", err)
 	}
@@ -50,6 +50,11 @@ func (s *Store) ThesisGrants(ctx context.Context, m identity.GrantMatch, inForce
 		SELECT `+grantColumns+` FROM identity.thesis_grants
 		WHERE `+grantFilter+` AND (NOT $5::boolean OR revoked_at IS NULL)
 		ORDER BY created_at, id`, m, inForceOnly)
+}
+
+// RevokeReplacedTheses is RevokeReplaced over the thesis grants.
+func (s *Store) RevokeReplacedTheses(ctx context.Context, holder identity.GrantHolder, install identity.PluginInstall, at time.Time) ([]identity.Grant, error) {
+	return s.revokeReplaced(ctx, "identity.thesis_grants", holder, install, at)
 }
 
 // queryTheses returns the rows of query, whose arguments are m's sides and arg.

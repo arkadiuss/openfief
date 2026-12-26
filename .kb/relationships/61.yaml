@@ -1560,3 +1560,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd60196c2692
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-placedfixture
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:34:44.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93a793a493a5
+  - type: covered_by
+    from: SYM-rights-cmd-core-grants-endonuninstall
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:38:15.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2774fb5afc17
+  - type: implements
+    from: SYM-rights-cmd-core-grants-endonuninstall
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:38:15.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6ed882b2974
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-postgres-access-store-everapprovedon
+    to: TEST-core-fief-account-stays
+    created_at: 2026-12-25T17:45:14.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b140fad1d497
+  - type: implements
+    from: SYM-rights-internal-fiefs-postgres-access-store-everapprovedon
+    to: REQ-ingest-fiefs-account-stays
+    created_at: 2026-12-25T17:45:14.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e83be325140
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-testareactivatedfiefisitsagentsofnow
+    to: TEST-core-fief-leased-to-install
+    created_at: 2026-12-25T22:58:46.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bf0f58cb070

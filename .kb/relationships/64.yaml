@@ -1721,3 +1721,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1ac33183deee
+  - type: covered_by
+    from: SYM-rights-cmd-core-thesisaccess-thesisprojector-unprojectgrants
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:40:06.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74cd9df26b05
+  - type: implements
+    from: SYM-rights-cmd-core-thesisaccess-thesisprojector-unprojectgrants
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:40:06.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e460bdf49c0f
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore-revokereplacedtheses
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:54:48.780Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00465915c2b3
+  - type: executable_for
+    from: SYM-fp-test-core-testpricedcloses
+    to: TEST-core-priced-closes
+    created_at: 2026-12-25T18:52:08.328Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5bb5248a383
+  - type: implements
+    from: SYM-fp-viewsv1-plugin-getrequestedfiefinstruments
+    to: REQ-plugins-fief-instruments-permission
+    created_at: 2026-12-25T19:30:57.289Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5b38c73d775
+  - type: covered_by
+    from: SYM-fp-viewsv1-plugin-getrequestedfiefinstruments
+    to: TEST-views-connectapi-plugins
+    created_at: 2026-12-25T19:30:57.517Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-823c61a9f8c3

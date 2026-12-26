@@ -1301,3 +1301,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f377bd949a87
+  - type: covered_by
+    from: SYM-rights-cmd-core-viewplugingate-sweptcallers-verifycaller
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:37.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27e1d41f9508
+  - type: implements
+    from: SYM-rights-cmd-core-viewplugingate-sweptcallers-verifycaller
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:37.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7380ad110ae8
+  - type: verified_by
+    from: SCEN-plugins-eodhd-later-answers
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:10:18.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f3912b04049

@@ -107,7 +107,23 @@ func (s *Fiefs) ApproveWithRules(ctx context.Context, id fiefs.ID, terms *fiefs.
 		if before != nil {
 			return s.approvedRules(ctx, id, terms.Approval, rules)
 		}
-		return s.addRules(ctx, id, rules, terms.Approval)
+		if err := s.addRules(ctx, id, rules, terms.Approval); err != nil {
+			return err
+		}
+		return s.tellRules(ctx, &r, terms)
+	})
+}
+
+// tellRules says that the approval in terms gave the fief of r its rule set, beside the event
+// of the approval itself.
+func (s *Fiefs) tellRules(ctx context.Context, r *Record, terms *fiefs.Terms) error {
+	at, err := s.now(ctx)
+	if err != nil {
+		return err
+	}
+	return s.publish(ctx, &Event{
+		Kind: "fief." + string(EventChangeRules), Fief: r.Fief.ID, Approval: terms.Approval, At: at,
+		Thesis: r.Thesis, ThesisVersion: terms.Thesis.Number,
 	})
 }
 

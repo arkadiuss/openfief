@@ -338,6 +338,9 @@ type Money interface {
 	// LockCash holds the cash of the fief's sleeve and account until the transaction
 	// ends. It comes before the kills over the fief and the fief itself.
 	LockCash(ctx context.Context, fief fiefs.ID) error
+	// AgentInstall returns the install of its agent's plugin that an approval leases the
+	// fief to, and fails when there is none and while it can't tell.
+	AgentInstall(ctx context.Context, r *fiefsapp.Record) (string, error)
 	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't
 	// cover it as next, active again (D-285), and with fiefsapp.ErrSleeveCash when its
 	// sleeve can't afford the top-up in it, if there is one (D-238).

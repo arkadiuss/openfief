@@ -1581,6 +1581,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a24a440a9cc2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-answers-test-testanswersthatcometogether
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:46:55.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1c459e0af3d
+  - type: verified_by
+    from: SCEN-fiefs-thesis-version
+    to: TEST-fiefs-thesis-version
+    created_at: 2026-12-24T14:35:27.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e92f0ca1a662
+  - type: verified_by
+    from: SCEN-fiefs-thesis-version
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:35:27.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afde21e9926a
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-testapprovalformatslosenothing
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:52:18.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94c6813f7785
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrouter-test-testroundendswhatistoolate
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T07:04:23.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-671d4b023052
+  - type: specified_by
+    from: REQ-fiefs-activation-needs-agents-on
+    to: SCEN-fiefs-activation-needs-agents-on
+    created_at: 2026-12-25T13:28:29.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e05f5fabd5cc
+  - type: depends_on
+    from: REQ-fiefs-activation-needs-agents-on
+    to: REQ-core-agents-gate
+    created_at: 2026-12-25T13:28:29.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-444d8d9e875f
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-submission-check
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T13:27:49.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b74f4e631a9a
+  - type: implements
+    from: SYM-m1-execution-app-submit-submission-check
+    to: REQ-execution-agent-intent-plain-text
+    created_at: 2026-12-25T13:27:49.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69e864361918
+  - type: specified_by
+    from: REQ-identity-audit-log-catches-up
+    to: SCEN-identity-audit-log-catches-up
+    created_at: 2026-12-25T14:28:02.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91f986b4f0e0
+  - type: specified_by
+    from: REQ-identity-audit-log-catches-up
+    to: SCEN-identity-audit-dead-core
+    created_at: 2026-12-25T14:28:02.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-694cae46f053
+  - type: specified_by
+    from: REQ-execution-hand-missing
+    to: SCEN-execution-hand-missing
+    created_at: 2026-12-25T15:50:29.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb74659225bc
   - type: implements
     from: SYM-m1-views-ui-fiefs-fiefrowof
     to: REQ-ui-fief-pages-read-only
@@ -1651,69 +1735,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a670ae349349
-  - type: executable_for
-    from: SYM-gateway-cmd-core-budgetledger-answers-test-testanswersthatcometogether
-    to: TEST-core-kept-fill-answers
-    created_at: 2026-12-24T14:46:55.059Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a1c459e0af3d
-  - type: verified_by
-    from: SCEN-fiefs-thesis-version
-    to: TEST-fiefs-thesis-version
-    created_at: 2026-12-24T14:35:27.425Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e92f0ca1a662
-  - type: verified_by
-    from: SCEN-fiefs-thesis-version
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:35:27.764Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-afde21e9926a
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-testapprovalformatslosenothing
-    to: TEST-core-fief-approvals-mapping
-    created_at: 2026-12-24T14:52:18.446Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-94c6813f7785
-  - type: executable_for
-    from: SYM-m1-cmd-core-fiefrouter-test-testroundendswhatistoolate
-    to: TEST-core-fief-router
-    created_at: 2026-12-25T07:04:23.541Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-671d4b023052
-  - type: covered_by
-    from: SYM-m1-execution-app-submit-submission-check
-    to: TEST-core-agent-intent-text
-    created_at: 2026-12-25T13:27:49.507Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b74f4e631a9a
-  - type: implements
-    from: SYM-m1-execution-app-submit-submission-check
-    to: REQ-execution-agent-intent-plain-text
-    created_at: 2026-12-25T13:27:49.641Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-69e864361918
-  - type: specified_by
-    from: REQ-identity-audit-log-catches-up
-    to: SCEN-identity-audit-log-catches-up
-    created_at: 2026-12-25T14:28:02.640Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-91f986b4f0e0
-  - type: specified_by
-    from: REQ-identity-audit-log-catches-up
-    to: SCEN-identity-audit-dead-core
-    created_at: 2026-12-25T14:28:02.790Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-694cae46f053
   - type: implements
     from: SYM-m1-plugins-eodhd-connector-logger
     to: REQ-plugins-eodhd-quota
@@ -1742,3 +1763,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce27fb0dca78
+  - type: implements
+    from: SYM-fp-viewsv1-fieftradable-reset
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:36:08.934Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2534fb322f27
+  - type: covered_by
+    from: SYM-fp-viewsv1-fieftradable-reset
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:36:09.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b100fb9e7c1

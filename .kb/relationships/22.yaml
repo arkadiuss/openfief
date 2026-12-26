@@ -1420,6 +1420,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8617ff9b5315
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:03.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf1b9831f14e
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: REQ-execution-hand-cancel
+    created_at: 2026-12-25T15:58:03.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7da2584b40bb
   - type: verified_by
     from: SCEN-execution-lag-of-zero
     to: TEST-execution-gateway-durations
@@ -1532,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3deef1a1336
+  - type: constrains
+    from: REQ-plugins-eodhd-later-answers
+    to: FACT-SUBJECT-PLUGINS-EODHD-LATER-ANSWERS
+    created_at: 2026-12-25T21:10:34.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd469559d478
+  - type: specified_by
+    from: REQ-plugins-eodhd-later-answers
+    to: SCEN-plugins-eodhd-later-answers
+    created_at: 2026-12-25T21:10:34.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23c13a330cb0

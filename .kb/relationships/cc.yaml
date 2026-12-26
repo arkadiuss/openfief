@@ -1189,6 +1189,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb177d7bd71c
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-imports
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:11.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-253820820841
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-imports
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:58:11.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13046fc258c3
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefgains
     to: REQ-views-fief-page-whole-budget
@@ -1238,6 +1252,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11b4990d5535
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-access-access-sharedaccount
+    to: TEST-fiefs-access-condition
+    created_at: 2026-12-25T15:36:22.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f9d786b3c05
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-access-access-sharedaccount
+    to: REQ-fiefs-shared-from-first-approval
+    created_at: 2026-12-25T15:36:22.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc77caca66f1
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-postgres-access-store-accessbythesis
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:36:55.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f688f65a9d82
+  - type: implements
+    from: SYM-rights-internal-fiefs-postgres-access-store-accessbythesis
+    to: REQ-fiefs-shared-from-first-approval
+    created_at: 2026-12-25T15:36:55.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8dc22d1eed16
   - type: implements
     from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-latecomparisons
     to: REQ-attention-agent-trading
@@ -1294,3 +1336,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a61f276b99af
+  - type: executable_for
+    from: SYM-fp-test-ledger-endedholdingson
+    to: TEST-ledger-ended-holdings
+    created_at: 2026-12-25T18:52:56.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9e05984f14b
+  - type: implements
+    from: SYM-fq-e2e-fixture-eodhdusage
+    to: REQ-e2e-institution-fixture-server
+    created_at: 2026-12-25T21:16:33.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18e74cd58734
+  - type: covered_by
+    from: SYM-fq-e2e-fixture-eodhdusage
+    to: TEST-e2e-fixture-server
+    created_at: 2026-12-25T21:16:33.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d9cf756d450

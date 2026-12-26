@@ -1491,6 +1491,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7f5ea9517260
   - type: covered_by
+    from: SYM-rights-internal-fiefs-app-access-access-leased
+    to: TEST-core-fief-ends-without-plugins
+    created_at: 2026-12-25T17:45:06.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-895c37e8bd85
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-access-access-leased
+    to: REQ-identity-fief-ends-without-plugins
+    created_at: 2026-12-25T17:45:06.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4f3c7eb5b4a
+  - type: covered_by
     from: SYM-gateway-cmd-core-tradingaudit-tradingrefs
     to: TEST-core-trading-audit
     created_at: 2026-12-24T20:20:52.831Z
@@ -1539,3 +1553,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e783279de4d
+  - type: executable_for
+    from: SYM-fp-test-ingest-testpricingscopewithfiefs
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T19:33:31.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d8dee3c2947
+  - type: implements
+    from: SYM-fq-ingest-pg-keepwatermark
+    to: REQ-ingest-watermark-owner
+    created_at: 2026-12-25T22:10:01.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3b63906a25a
+  - type: covered_by
+    from: SYM-fq-ingest-pg-keepwatermark
+    to: TEST-ingest-pg-watermark-origin
+    created_at: 2026-12-25T22:10:01.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0dc70ea9fc4

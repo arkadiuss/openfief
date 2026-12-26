@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d279-7-missing-fill-found-is-booked",
+  "sourceFile": "internal/execution/order.go",
+  "symbol": "Order.Fill",
+  "verdict": "keeps",
+  "note": "Keeps: only the comparison with the limit moved into Fill.pastLimit; a fill found later is booked as before, under its execution ID. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:609ac1b1c0f954bbc747dcefa94be36c7c046f9843fd22730943a40940feb934",
+  "codeHash": "sha256:64f85aea67e73ff37db35b61f23b329bc3fc1e86ba2a6a57d98c9b9713cae5bc",
+  "startLine": 158,
+  "endLine": 181,
+  "recordedAt": "2026-12-25T23:55:17.020Z"
+}

@@ -4,10 +4,10 @@
   "sourceFile": "plugins/eodhd/targets.go",
   "symbol": "config.targetsFor",
   "verdict": "keeps",
-  "note": "The config's watch list is still added to the instruments the core names; only an index name without a ticker is now counted instead of being an ingest problem. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the config's list still adds its instruments and indices to what the core asks for. They are fetched last, and what a short quota leaves out is counted as missing; read in plugins/eodhd/targets.go, config.go and turns.go. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:f81383e896e7ea9a73ab4c2d572ede172e4c28f7de51cd200c259d78d47619d1",
-  "codeHash": "sha256:0e5776b4180b05327b385bc26e806d6ae95b24ae38e82589272ef947df08a555",
-  "startLine": 43,
-  "endLine": 76,
-  "recordedAt": "2026-12-25T12:31:46.582Z"
+  "codeHash": "sha256:9766eb2c1edddba24f87f6fe7e777b5c363624b5e759aff06496cac834c6e1be",
+  "startLine": 58,
+  "endLine": 65,
+  "recordedAt": "2026-12-25T18:29:39.504Z"
 }

@@ -49,7 +49,7 @@ func (f *valuedFixture) restart(t *testing.T) {
 	noErr(t, "the closes", err)
 	f.closes, f.worth = store, fiefsapp.NewWorth(f.store, closes, time.UTC)
 	intents := executionpg.New(joined(f.pool))
-	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.worth, intents, f.outbox)
+	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.worth, intents, f.outbox).WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
 	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, f.outbox)
 	f.checks = executionapp.NewDrawdowns(f.ledger, f.worth)
 }

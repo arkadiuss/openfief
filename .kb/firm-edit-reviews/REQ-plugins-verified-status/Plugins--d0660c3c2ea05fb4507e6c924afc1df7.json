@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-verified-status",
+  "sourceFile": "internal/views/kube/plugins.go",
+  "symbol": "Plugins",
+  "verdict": "keeps",
+  "note": "Keeps: a lookup of an install's UID is added; what is shown of the image's trust is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
+  "codeHash": "sha256:ccbf452c11d53ebab75277d1f00f261ecfac677569335658634135ef6350aec7",
+  "startLine": 47,
+  "endLine": 53,
+  "recordedAt": "2026-12-26T00:03:39.328Z"
+}

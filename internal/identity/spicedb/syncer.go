@@ -40,12 +40,6 @@ type Tuple struct {
 // String returns the tuple in zed's notation, for a log or a test failure.
 func (t Tuple) String() string { return t.Resource + "#" + t.Relation + "@" + t.Subject }
 
-// resourceID returns the ID of the tuple's resource.
-func (t Tuple) resourceID() string {
-	_, id, _ := strings.Cut(t.Resource, ":")
-	return id
-}
-
 // Desired is what the core's own contexts say the relationships the Syncer
 // owns must be: the accounts the ledger holds, the sleeve each account in
 // one is in (the portfolio's), and whether demo sessions exist.

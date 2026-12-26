@@ -1735,3 +1735,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-066f58b0a186
+  - type: executable_for
+    from: SYM-fq-test-eodhd-syncer-at
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:18:42.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-163c5594790d

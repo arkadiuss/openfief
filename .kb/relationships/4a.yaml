@@ -1504,3 +1504,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-471bb3776186
+  - type: covered_by
+    from: SYM-rights-internal-plugins-app-tokencache-tokenclaims
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:34:41.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72cddcb63422
+  - type: implements
+    from: SYM-rights-internal-plugins-app-tokencache-tokenclaims
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:34:41.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-264fab9b4bbd
+  - type: verified_by
+    from: SCEN-attention-uninstalled-syncs
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:07:43.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-546dfe3aeec9
+  - type: implements
+    from: SYM-fp-ledger-endedholding
+    to: REQ-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:50:47.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8d8a954a6a8
+  - type: covered_by
+    from: SYM-fp-ledger-endedholding
+    to: TEST-ledger-ended-holdings
+    created_at: 2026-12-25T18:50:47.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0a141a736bd
+  - type: executable_for
+    from: SYM-fq-test-eodhd-meteredeodhd-usage
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:16:55.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fcc047ebadb

@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"connectrpc.com/connect"
 
@@ -34,13 +35,34 @@ const (
 // errNoAPIKey reports an API key file that is missing or empty.
 var errNoAPIKey = errors.New("no EODHD API key")
 
-// marketData is what the connector needs from EODHD: an ISIN's or a code's listings and a
-// ticker's closes.
+// marketData is what the connector needs from EODHD: an ISIN's or a code's listings, a
+// ticker's closes, and how much of the day's quota is used.
 type marketData interface {
 	Listings(ctx context.Context, isin ledger.ISIN) ([]eodhd.Listing, error)
 	Search(ctx context.Context, code, exchange string) ([]eodhd.Listing, error)
 	Find(ctx context.Context, query string) ([]eodhd.Listing, error)
 	Closes(ctx context.Context, ticker string, from, to kernel.Date) ([]eodhd.Close, error)
+	Usage(ctx context.Context, today kernel.Date) (eodhd.Usage, error)
+}
+
+// countedData is a sync's marketData, which counts the requests that cost some of the
+// day's quota. Reading the usage costs none.
+type countedData struct {
+	marketData
+
+	asked int
+}
+
+// Listings asks for them and counts the request.
+func (c *countedData) Listings(ctx context.Context, isin ledger.ISIN) ([]eodhd.Listing, error) {
+	c.asked++
+	return c.marketData.Listings(ctx, isin) //nolint:wrapcheck // it only counts
+}
+
+// Closes asks for them and counts the request.
+func (c *countedData) Closes(ctx context.Context, ticker string, from, to kernel.Date) ([]eodhd.Close, error) {
+	c.asked++
+	return c.marketData.Closes(ctx, ticker, from, to) //nolint:wrapcheck // it only counts
 }
 
 // connector serves EODHD end-of-day closes and index levels (D-22, D-51)
@@ -57,7 +79,8 @@ type connector struct {
 	cfg     config
 	secrets string
 	source  func(token string) marketData
-	today   func() kernel.Date
+	// now is the current time; its date in GMT is the day a sync asks up to.
+	now func() time.Time
 	// log is told when EODHD refuses a sync's requests; nil logs nothing.
 	log *slog.Logger
 }
@@ -85,10 +108,17 @@ func (c *connector) Sync(ctx context.Context, req *connect.Request[connectorv1.S
 	if err != nil {
 		return nil, status(connect.CodeFailedPrecondition, err)
 	}
-	s := syncRun{src: c.source(token), marks: marks, start: c.cfg.start, today: c.today(), missing: missing{}}
-	s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, t.withoutTicker)
+	now := c.now()
+	s := syncRun{
+		src: &countedData{marketData: c.source(token)}, marks: marks, start: c.cfg.start, now: now, today: dateOf(now), missing: missing{},
+		clock: c.now, stop: stopOf(ctx),
+	}
+	for range t.withoutTicker {
+		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, held)
+	}
 	err = s.fetch(ctx, s.turns(&t))
 	c.logRefusal(cmp.Or(s.refused, refusalOf(err)), len(s.marks.Waiting))
+	c.logLater(&s)
 	if err != nil {
 		return nil, status(connect.CodeUnavailable, fmt.Errorf("eodhd: %w", err))
 	}
@@ -109,47 +139,97 @@ func (c *connector) logRefusal(reason error, waiting int) {
 	c.log.Warn("EODHD refused a sync's request", "quota_used_up", errors.Is(reason, eodhd.ErrQuotaUsedUp), "waiting", waiting)
 }
 
+// logLater logs how many instruments and indices the owner neither holds nor targets got
+// an answer that can't be used, and that EODHD's usage couldn't be read: counts, no text
+// of EODHD's.
+func (c *connector) logLater(s *syncRun) {
+	if c.log == nil || (s.failed == 0 && !s.usageUnknown) {
+		return
+	}
+	c.log.Warn("EODHD's answers beside the holdings were incomplete", "failed", s.failed, "usage_unknown", s.usageUnknown)
+}
+
 // status is the Connect error with code for err.
 func status(code connect.Code, err error) *connect.Error { return connect.NewError(code, err) }
 
 // syncRun collects one sync's delivery and moves its watermark.
 type syncRun struct {
-	src     marketData
-	marks   watermark
-	start   kernel.Date
+	src   *countedData
+	marks watermark
+	start kernel.Date
+	// now is when the sync began, clock tells the time since, and stop is when its later
+	// classes end (stopOf).
+	now     time.Time
+	clock   func() time.Time
+	stop    time.Time
 	today   kernel.Date
 	prices  []*connectorv1.Price
 	levels  []*connectorv1.IndexLevel
 	missing missing
 	// refused is why EODHD answered no further request (refusalOf), nil when it did.
 	refused error
+	// failed is how many turns of the later classes failed, and usageUnknown says that
+	// EODHD's usage couldn't be read.
+	failed       int
+	usageUnknown bool
 }
 
-// instrument adds in's closes from the day from: it finds the listing by ISIN,
-// fetches its closes and quotes them (instrument.prices).
+// instrument adds in's closes from the day from: it finds in's listing (syncRun.listing),
+// fetches its closes and quotes them (instrument.prices). A kept listing that EODHD
+// doesn't know any more is looked for once more.
 func (s *syncRun) instrument(ctx context.Context, in *instrument, from kernel.Date) error {
 	key := in.isin.String()
-	listings, err := s.src.Listings(ctx, in.isin)
-	if err != nil {
-		return fmt.Errorf("listings: %w", err)
-	}
-	listing, err := eodhd.Pick(listings, in.isin, in.exchange)
-	if err != nil {
-		s.missing.add(missingKindOf(err), 1)
+	listing, kept, err := s.listing(ctx, in)
+	if errors.Is(err, eodhd.ErrNotListed) || errors.Is(err, eodhd.ErrAmbiguous) {
+		s.missing.add(missingKindOf(err), in.class)
 		return nil
 	}
-	closes, err := s.closes(ctx, listing.Ticker(), from)
-	if err != nil || len(closes) == 0 {
+	if err != nil {
 		return err
+	}
+	closes, err := s.src.Closes(ctx, listing.Ticker(), from, s.today)
+	if errors.Is(err, eodhd.ErrNotFound) {
+		delete(s.marks.Listings, key)
+		if kept {
+			return s.instrument(ctx, in, from)
+		}
+		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, in.class)
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("closes: %w", err)
+	}
+	if len(closes) == 0 {
+		return nil
 	}
 	prices, err := in.prices(&listing, closes)
 	if err != nil {
-		s.missing.add(missingKindOf(err), 1)
+		s.missing.add(missingKindOf(err), in.class)
 		return nil
 	}
 	s.prices = append(s.prices, prices...)
 	s.marks.Prices[key] = closes[len(closes)-1].Date.String()
 	return nil
+}
+
+// listing returns in's listing: the one the watermark keeps, or else the one EODHD's
+// search finds, which it keeps from now on, so that an instrument costs one request of
+// the quota a sync and not two; and whether it was kept.
+func (s *syncRun) listing(ctx context.Context, in *instrument) (eodhd.Listing, bool, error) {
+	if l, ok := s.marks.listing(in, s.today); ok {
+		return l, true, nil
+	}
+	delete(s.marks.Listings, in.isin.String())
+	listings, err := s.src.Listings(ctx, in.isin)
+	if err != nil {
+		return eodhd.Listing{}, false, fmt.Errorf("listings: %w", err)
+	}
+	l, err := eodhd.Pick(listings, in.isin, in.exchange)
+	if err != nil {
+		return eodhd.Listing{}, false, err //nolint:wrapcheck // it names the instrument
+	}
+	s.marks.keep(&l, s.today)
+	return l, false, nil
 }
 
 // prices returns closes in the listing's currency, one price per close and symbol, with
@@ -179,31 +259,25 @@ func (in *instrument) prices(listing *eodhd.Listing, closes []eodhd.Close) ([]*c
 	return out, nil
 }
 
-// index adds ix's levels from the day from.
+// index adds ix's levels from the day from. A ticker EODHD doesn't know counts as missing
+// prices.
 func (s *syncRun) index(ctx context.Context, ix index, from kernel.Date) error {
-	closes, err := s.closes(ctx, ix.ticker, from)
-	if err != nil || len(closes) == 0 {
-		return err
+	closes, err := s.src.Closes(ctx, ix.ticker, from, s.today)
+	if errors.Is(err, eodhd.ErrNotFound) {
+		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, ix.class)
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("closes: %w", err)
+	}
+	if len(closes) == 0 {
+		return nil
 	}
 	for _, cl := range closes {
 		s.levels = append(s.levels, delivery.IndexLevel(ix.name, cl.Date, cl.Close))
 	}
 	s.marks.Indices[ix.name] = closes[len(closes)-1].Date.String()
 	return nil
-}
-
-// closes fetches ticker's closes from the date from to today, in date
-// order. A ticker EODHD doesn't know has none and counts as missing prices.
-func (s *syncRun) closes(ctx context.Context, ticker string, from kernel.Date) ([]eodhd.Close, error) {
-	closes, err := s.src.Closes(ctx, ticker, from, s.today)
-	if errors.Is(err, eodhd.ErrNotFound) {
-		s.missing.add(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, 1)
-		return nil, nil
-	}
-	if err != nil {
-		return nil, fmt.Errorf("closes: %w", err)
-	}
-	return closes, nil
 }
 
 // readSecretFile reads one file of the Secret in dir, through an os.Root so

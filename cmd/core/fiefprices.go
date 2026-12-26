@@ -13,7 +13,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
-// quoteAsker asks the owner's market-data connectors for a quote: *ingestapp.Quotes.
+// quoteAsker asks the owner's market-data connectors for a quote: *ingestapp.Quotes, as its
+// ForFiefs returns it, since what is asked tells what a fief trades (D-123).
 type quoteAsker interface {
 	Quote(ctx context.Context, req ingest.QuoteRequest) (ingest.QuoteAnswer, error)
 }

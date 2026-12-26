@@ -27,6 +27,9 @@ type Permissions struct {
 	// each sync, the instruments the owner holds and the model portfolio's
 	// targets (D-93, D-123).
 	MarketData bool
+	// FiefInstruments is its permission to receive the instruments fiefs may
+	// trade as well, which means nothing without MarketData (D-123).
+	FiefInstruments bool
 	// BondTerms and IndexLevels let a connector deliver treasury bond
 	// series terms and market index levels, which the core stores only
 	// when the grant approves them (D-179).
@@ -50,10 +53,10 @@ func (p *Permissions) IsEmpty() bool {
 }
 
 // noDeliveries reports whether p holds none of a connector's permissions:
-// market data (D-123), bond terms, index levels (D-179), index readings
+// market data, what fiefs may trade (D-123), bond terms, index levels (D-179), index readings
 // (D-186) or institutions (D-185).
 func (p *Permissions) noDeliveries() bool {
-	return !p.MarketData && !p.BondTerms && !p.IndexLevels && !p.IndexReadings && len(p.Institutions) == 0
+	return !p.MarketData && !p.FiefInstruments && !p.BondTerms && !p.IndexLevels && !p.IndexReadings && len(p.Institutions) == 0
 }
 
 func (p *Permissions) validate() error {
@@ -80,7 +83,7 @@ func (p *Permissions) sorted() Permissions {
 		ClusterServices: sortedCopy(p.ClusterServices, func(a, b ClusterService) int {
 			return cmp.Compare(a.String(), b.String())
 		}),
-		MarketData: p.MarketData, BondTerms: p.BondTerms, IndexLevels: p.IndexLevels, IndexReadings: p.IndexReadings,
+		MarketData: p.MarketData, FiefInstruments: p.FiefInstruments, BondTerms: p.BondTerms, IndexLevels: p.IndexLevels, IndexReadings: p.IndexReadings,
 		Institutions: sortedCopy(p.Institutions, cmp.Compare[string]),
 	}
 }
@@ -132,6 +135,8 @@ func (p *Plugin) Requested() Permissions {
 		BondTerms:    m.BondTerms,
 		IndexLevels:  m.IndexLevels,
 		Institutions: slices.Clone(m.Institutions),
+		// What fiefs may trade, asked for on its own (D-123).
+		FiefInstruments: m.FiefInstruments,
 		// The index readings bond terms depend on (D-186).
 		IndexReadings: m.IndexReadings,
 	}
@@ -268,6 +273,7 @@ func NeedsApproval(g *Grant, p *Plugin) (Permissions, error) {
 		BrowserPaths:    missing(req.BrowserPaths, granted.BrowserPaths),
 		ClusterServices: missing(req.ClusterServices, granted.ClusterServices),
 		MarketData:      req.MarketData && !granted.MarketData,
+		FiefInstruments: req.FiefInstruments && !granted.FiefInstruments,
 		BondTerms:       req.BondTerms && !granted.BondTerms,
 		IndexLevels:     req.IndexLevels && !granted.IndexLevels,
 		IndexReadings:   req.IndexReadings && !granted.IndexReadings,

@@ -1280,6 +1280,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35f2b48f9380
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handholds-test-testtotalroundedtogrosze
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:24:04.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dd128e271d5
   - type: covered_by
     from: SYM-fiefvalue-fiefs-worth-unknownwhy
     to: TEST-fiefs-value
@@ -1448,6 +1455,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32cb3c6b6bcc
+  - type: verified_by
+    from: SCEN-fiefs-reinstalled-agent
+    to: TEST-fiefs-access-condition
+    created_at: 2026-12-25T15:29:51.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e4503fa783
+  - type: verified_by
+    from: SCEN-fiefs-reinstalled-agent
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:29:51.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94e12ef8377a
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-access-accessstore
+    to: TEST-fiefs-access-condition
+    created_at: 2026-12-25T15:36:30.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87f8572ae118
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-access-accessstore
+    to: REQ-fiefs-shared-from-first-approval
+    created_at: 2026-12-25T15:36:30.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-054edceada46
   - type: executable_for
     from: SYM-m1-cmd-demo-seed-trading-test-testthedocumentedwaytoemptyademo
     to: TEST-demo-seed-trading
@@ -1462,3 +1497,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-81128bd0e4ae
+  - type: covered_by
+    from: SYM-rights-internal-plugins-app-tokencache-claimsof
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:34:50.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e02806cafc23
+  - type: implements
+    from: SYM-rights-internal-plugins-app-tokencache-claimsof
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:34:50.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d70ceebb331

@@ -1329,20 +1329,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1fe29f5d0bb0
-  - type: verified_by
-    from: SCEN-orchestration-wake-schedule
-    to: TEST-orchestration-schedule
-    created_at: 2026-12-24T15:44:53.249Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8849a4a65797
-  - type: verified_by
-    from: SCEN-orchestration-wake-schedule
-    to: TEST-core-wakes
-    created_at: 2026-12-24T15:44:53.389Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3812ecc0a780
   - type: executable_for
     from: SYM-m1-cmd-core-demoprices-test-recordedprices-recordpriceschanged
     to: TEST-core-demo-prices
@@ -1357,6 +1343,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9fcc20a8aa10
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-thesisreader
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:51:20.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8caceea088ad
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-thesisreader
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:51:20.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-755a0c1b88ca
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-request
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:53:27.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17aa6ebf5255
+  - type: specified_by
+    from: REQ-core-trading-audit-foreign-ids
+    to: SCEN-core-trading-audit-foreign-ids
+    created_at: 2026-12-24T20:17:20.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3911c59eb39b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-holds
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:17:28.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e53d1fcb8bd
+  - type: verified_by
+    from: SCEN-orchestration-wake-schedule
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:44:53.249Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8849a4a65797
+  - type: verified_by
+    from: SCEN-orchestration-wake-schedule
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:44:53.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3812ecc0a780
   - type: covered_by
     from: SYM-m1-execution-app-submit-budgetledger-consult
     to: TEST-core-fief-rules-guards
@@ -1441,34 +1476,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9bddb5b4f32e
-  - type: covered_by
-    from: SYM-approval-cmd-core-fiefapprovals-thesisreader
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:51:20.903Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8caceea088ad
-  - type: implements
-    from: SYM-approval-cmd-core-fiefapprovals-thesisreader
-    to: REQ-fiefs-asked-change-exact
-    created_at: 2026-12-24T14:51:20.944Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-755a0c1b88ca
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-request
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:53:27.347Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-17aa6ebf5255
-  - type: specified_by
-    from: REQ-core-trading-audit-foreign-ids
-    to: SCEN-core-trading-audit-foreign-ids
-    created_at: 2026-12-24T20:17:20.181Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3911c59eb39b
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-testatablethatneverstopschanging
     to: TEST-identity-reconcile-at-once
@@ -1490,6 +1497,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b52677bf7d1
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testashorterrequestforgetsnothing
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:20:55.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea10e07b6403
   - type: covered_by
     from: SYM-m1-execution-app-submit-budgetledger-consult
     to: TEST-core-agent-intent-text
@@ -1518,3 +1532,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4fbfbdacf0f4
+  - type: verified_by
+    from: SCEN-identity-fief-leased-to-install
+    to: TEST-core-fief-leased-to-install
+    created_at: 2026-12-25T22:58:05.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f536b1abe99a

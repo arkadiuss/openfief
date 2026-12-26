@@ -19,6 +19,7 @@ import (
 	portfolioapp "github.com/arkadiuss/openfief/internal/portfolio/app"
 	"github.com/arkadiuss/openfief/internal/views"
 	viewsapp "github.com/arkadiuss/openfief/internal/views/app"
+	viewskube "github.com/arkadiuss/openfief/internal/views/kube"
 )
 
 const (
@@ -88,12 +89,17 @@ func (d *grantDirectory) TargetExists(ctx context.Context, t identity.GrantTarge
 
 // ViewPluginInstalled implements identityapp.Directory. Outside a cluster it
 // can't tell, so a grant of a view plugin is neither made nor swept there.
-func (d *grantDirectory) ViewPluginInstalled(ctx context.Context, instance string) (bool, error) {
+func (d *grantDirectory) ViewPluginInstalled(ctx context.Context, instance string) (identity.PluginInstall, bool, error) {
 	records, err := d.records(ctx)
 	if err != nil {
-		return false, err
+		return identity.PluginInstall{}, false, err
 	}
-	return slices.ContainsFunc(records, func(r views.PluginRecord) bool { return r.Instance == instance && !r.Deleting && isViewRecord(&r) }), nil
+	for i := range records {
+		if r := &records[i]; r.Instance == instance && !r.Deleting && isViewRecord(r) {
+			return identity.PluginInstall{UID: r.UID, At: r.CreatedAt}, true, nil
+		}
+	}
+	return identity.PluginInstall{}, false, nil
 }
 
 // ViewPlugins implements identityapp.Directory: the plugins that hold the
@@ -169,7 +175,14 @@ func isViewRecord(r *views.PluginRecord) bool {
 // account or a sleeve that was deleted (D-209), as the core: a sleeve created
 // later under the same ID would otherwise inherit them. The deletion itself
 // is the owner's; its own audit entry comes with the rest of D-211's list.
-type grantCleanup struct{ grants *identityapp.Grants }
+type grantCleanup struct{ grants grantsEnder }
+
+// grantsEnder ends the grants of what is gone: *identityapp.Grants those of accounts and
+// *identityapp.ThesisGrants those of theses.
+type grantsEnder interface {
+	RevokeHolder(ctx context.Context, actor identity.Actor, holder identity.GrantHolder) (int, error)
+	RevokeTarget(ctx context.Context, actor identity.Actor, target identity.GrantTarget) (int, error)
+}
 
 var _ portfolioapp.PlacementObserver = grantCleanup{}
 
@@ -207,7 +220,7 @@ func (c grantCleanup) SleeveRemoved(ctx context.Context, sleeve portfolio.Sleeve
 // uninstalled (D-209): end its grants, as the core, each with an audit entry.
 // A failure is logged without anything but the instance's name; the sweep that follows
 // it (repair), or the next start's, ends what is left.
-func grantsOnUninstall(ctx context.Context, grants *identityapp.Grants, log *slog.Logger) func(instance string) {
+func grantsOnUninstall(ctx context.Context, grants grantsEnder, log *slog.Logger) func(instance string) {
 	return func(instance string) {
 		holder := identity.GrantHolder{Kind: identity.GrantHolderViewPlugin, ID: instance}
 		if holder.Validate() != nil {
@@ -234,13 +247,14 @@ func grantsOnUninstall(ctx context.Context, grants *identityapp.Grants, log *slo
 // and, when a grant could not be passed on to SpiceDB, a reconcile. It
 // retries what fails until it succeeds or ctx ends: the installed plugins
 // are read in the background, and SpiceDB may not be up yet. A failure is
-// logged without a credential or anything granted.
-func grantsStartup(ctx context.Context, grants *identityapp.Grants, reconcile func(context.Context) error, log *slog.Logger) {
+// logged without a credential or anything granted. It reports whether it succeeded, which
+// is what lets the view plugins in (grantsSwept).
+func grantsStartup(ctx context.Context, grants *identityapp.Grants, reconcile func(context.Context) error, log *slog.Logger) bool {
 	reconcileNeeded := false
 	for {
 		err := grantsStep(ctx, grants, reconcile, &reconcileNeeded, log)
 		if err == nil {
-			return
+			return true
 		}
 		wait := grantsRetryFailed
 		if errors.Is(err, identityapp.ErrDirectoryUnknown) {
@@ -248,12 +262,21 @@ func grantsStartup(ctx context.Context, grants *identityapp.Grants, reconcile fu
 		} else {
 			log.Warn("the grants are not settled yet; retrying", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, identity.ErrInvalidGrant))
 		}
-		select {
-		case <-ctx.Done():
-			return
-		case <-time.After(wait):
+		if !paused(ctx, wait) {
+			return false
 		}
 	}
+}
+
+// pluginsRead fails with an error wrapping identityapp.ErrDirectoryUnknown while the installed
+// plugins aren't read yet. A sweep leaves alone what it can't tell, so one that ran before
+// would end nothing of an uninstalled plugin's and still succeed. Outside a cluster, where no
+// plugin is let in, there is nothing to read.
+func pluginsRead(ctx context.Context, grants *identityapp.Grants) error {
+	if _, err := grants.ViewPluginAccess(ctx); err != nil {
+		return fmt.Errorf("reading the installed plugins: %w", err)
+	}
+	return nil
 }
 
 // grantsStep runs the start's steps once: the cutover, the sweep, and the
@@ -269,6 +292,9 @@ func grantsStep(ctx context.Context, grants *identityapp.Grants, reconcile func(
 	}
 	if n > 0 {
 		log.Info("gave the household grant to every script token and view plugin that held read access", "grants", n)
+	}
+	if err := pluginsRead(ctx, grants); err != nil {
+		return err
 	}
 	if err := sweepGone(grants, log)(ctx); errors.Is(err, identityapp.ErrGrantNotProjected) {
 		*reconcileNeeded = true
@@ -309,8 +335,10 @@ func newGrants(store identityapp.GrantStore, tokens *identityapp.Tokens, dir ide
 	if az.syncer == nil {
 		g = identityapp.NewGrants(store, tokens, dir, nil, now)
 	} else {
-		g = identityapp.NewGrants(store, tokens, dir, az.syncer, now).WithPing(az.ping).WithRepair(az.fellBehind)
+		g = identityapp.NewGrants(store, tokens, dir, az.syncer, now).WithPing(az.ping)
 	}
+	// With the policy too: the end of what is gone can fail in the table alone.
+	g.WithRepair(az.fellBehind)
 	// A grant names a viewer only while they are active (D-65): the store that keeps the grants keeps the people.
 	if people, ok := store.(identityapp.PersonReader); ok {
 		g.WithPeople(people)
@@ -382,8 +410,8 @@ func (householdOnly) TargetExists(_ context.Context, t identity.GrantTarget) (bo
 	return t.Kind == identity.GrantTargetHousehold, nil
 }
 
-func (householdOnly) ViewPluginInstalled(context.Context, string) (bool, error) {
-	return false, fmt.Errorf("%w: a command of the core reads no plugins", identityapp.ErrDirectoryUnknown)
+func (householdOnly) ViewPluginInstalled(context.Context, string) (identity.PluginInstall, bool, error) {
+	return identity.PluginInstall{}, false, fmt.Errorf("%w: a command of the core reads no plugins", identityapp.ErrDirectoryUnknown)
 }
 
 func (householdOnly) ViewPlugins(context.Context) ([]string, error) {
@@ -392,4 +420,18 @@ func (householdOnly) ViewPlugins(context.Context) ([]string, error) {
 
 func (householdOnly) AccessViewPlugins(context.Context) ([]string, error) {
 	return nil, fmt.Errorf("%w: a command of the core reads no plugins", identityapp.ErrDirectoryUnknown)
+}
+
+// endOnUninstall has grantsOnUninstall end the grants of each of when the cluster reports
+// an uninstalled plugin; installed is nil outside one.
+func endOnUninstall(ctx context.Context, installed *viewskube.Plugins, log *slog.Logger, of ...grantsEnder) error {
+	if installed == nil {
+		return nil
+	}
+	for _, o := range of {
+		if err := installed.OnRemoved(grantsOnUninstall(ctx, o, log)); err != nil {
+			return fmt.Errorf("watching for uninstalled plugins: %w", err)
+		}
+	}
+	return nil
 }

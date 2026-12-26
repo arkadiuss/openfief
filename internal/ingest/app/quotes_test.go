@@ -19,8 +19,10 @@ var errSynthetic = errors.New("synthetic failure")
 // quoteSources is the connector instances of a quote test, with the ones that
 // declare themselves market-data connectors.
 type quoteSources struct {
-	instances   []string
-	marketData  map[string]bool
+	instances  []string
+	marketData map[string]bool
+	// fiefs are those that may be told what fiefs may trade.
+	fiefs       map[string]bool
 	listErr     error
 	rankedNames []string
 	rankErr     error
@@ -37,7 +39,7 @@ func (q *quoteSources) ConnectorInstances(context.Context) ([]string, error) {
 }
 
 func (q *quoteSources) Declarations(_ context.Context, instance string) (ingest.Declarations, error) {
-	return ingest.Declarations{MarketData: q.marketData[instance]}, nil
+	return ingest.Declarations{MarketData: q.marketData[instance], FiefInstruments: q.fiefs[instance]}, nil
 }
 
 func (q *quoteSources) RankedPriceSources(context.Context) ([]string, error) {
@@ -169,6 +171,32 @@ func TestQuotesAskTheRankedSource(t *testing.T) {
 				t.Errorf("Available = %v, %v; want %v", ok, err, tt.available)
 			}
 		})
+	}
+}
+
+// TestQuotesForFiefsAskOnlyThoseThatMayKnow checks that a quote for a fief's order is asked
+// only of a market-data connector whose grant approves that it is told what fiefs may trade
+// (D-123), and that the owner's own quotes don't change.
+func TestQuotesForFiefsAskOnlyThoseThatMayKnow(t *testing.T) {
+	t.Parallel()
+	s := &quoteSources{
+		instances: []string{"eodhd", "other", "xtb"}, marketData: map[string]bool{"eodhd": true, "other": true}, fiefs: map[string]bool{"other": true, "xtb": true},
+		rankedNames: []string{"eodhd", "other"}, held: map[string]string{"HELD": "eodhd"},
+	}
+	l := &quoteLookup{}
+	q := newQuotes(s, l)
+	got, err := q.ForFiefs().Quote(t.Context(), ingest.QuoteRequest{Query: "FAKE"})
+	if err != nil || got.Source != "other" {
+		t.Errorf("a fief's quote is of %q, %v; want the one connector that may know", got.Source, err)
+	}
+	if _, err := q.ForFiefs().Quote(t.Context(), ingest.QuoteRequest{Query: "HELD"}); !errors.Is(err, app.ErrNoQuoteSource) {
+		t.Errorf("a fief's quote of an instrument valued by a connector that may not know: %v, want ErrNoQuoteSource", err)
+	}
+	if diff := cmp.Diff([]string{"other:FAKE"}, l.asked); diff != "" {
+		t.Errorf("asked (-want +got):\n%s", diff)
+	}
+	if got, err := q.Quote(t.Context(), ingest.QuoteRequest{Query: "FAKE"}); err != nil || got.Source != "eodhd" {
+		t.Errorf("the owner's quote is of %q, %v; want the first source still", got.Source, err)
 	}
 }
 

@@ -1567,3 +1567,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab4a53be6de8
+  - type: covered_by
+    from: SYM-rights-cmd-core-grants-pluginsread
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:20.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a497a590c03c
+  - type: implements
+    from: SYM-rights-cmd-core-grants-pluginsread
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:20.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93fb05430dbb
+  - type: relates_to
+    from: REQ-attention-missing-prices-item
+    to: REQ-attention-secondary-missing-prices
+    created_at: 2026-12-25T20:36:14.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4603ad4c1176

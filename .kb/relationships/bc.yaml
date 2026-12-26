@@ -546,13 +546,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d939351d8a57
   - type: executable_for
-    from: SYM-m1-cmd-core-simbroker-test-testademosyearisplayeddaybyday
-    to: TEST-core-simulated-broker
-    created_at: 2026-12-24T16:55:10.222Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-46515bf6614d
-  - type: executable_for
     from: SYM-core-test-helper-coupon-connector
     to: TEST-core-bond-coupons
     created_at: 2026-10-31T13:47:38.407Z
@@ -1707,6 +1700,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-28bfef64a0e9
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-tradeunreported
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T13:10:43.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-739c310fb71f
+  - type: verified_by
+    from: SCEN-fiefs-asked-change-possible
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:35:45.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-083ee725d732
+  - type: implements
+    from: SYM-demo-seed-loaded-dataset
+    to: REQ-demo-later-day-continues
+    created_at: 2026-12-24T14:23:14.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-824b85320d23
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-fill
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:01:33.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bc9ee3e2801
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-fill
+    to: REQ-execution-hand-once
+    created_at: 2026-12-25T16:01:33.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25417cff6312
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testademosyearisplayeddaybyday
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:55:10.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46515bf6614d
   - type: covered_by
     from: SYM-m1-execution-scope-paramsof
     to: TEST-execution-scope
@@ -1749,27 +1784,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-556755c6776d
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-test-history-tradeunreported
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T13:10:43.741Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-739c310fb71f
-  - type: verified_by
-    from: SCEN-fiefs-asked-change-possible
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:35:45.467Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-083ee725d732
-  - type: implements
-    from: SYM-demo-seed-loaded-dataset
-    to: REQ-demo-later-day-continues
-    created_at: 2026-12-24T14:23:14.987Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-824b85320d23
   - type: covered_by
     from: SYM-m1-valuation-postgres-store-scantraded
     to: TEST-valuation-price-volume

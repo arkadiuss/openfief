@@ -1693,6 +1693,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-225d79032969
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-versionid
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-25T11:53:17.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ee2b7020919
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-versionid
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-25T11:53:17.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93b3bd7ed15e
+  - type: verified_by
+    from: SCEN-identity-fief-placed-late
+    to: TEST-identity-fief-placed-late
+    created_at: 2026-12-25T13:05:38.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be89a5b84d95
+  - type: verified_by
+    from: SCEN-execution-hand-missing
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:50:24.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5bacbddb2c9b
+  - type: verified_by
+    from: SCEN-execution-hand-missing
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T15:50:24.627Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9623a2904efc
   - type: verified_by
     from: SCEN-execution-held-instrument-sold
     to: TEST-execution-intent

@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-998bd8a9a6d0
+  - type: implements
+    from: SYM-fp-views-fieftradable
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:35:49.084Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9db8fc4e1a67
+  - type: covered_by
+    from: SYM-fp-views-fieftradable
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-25T19:35:49.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-240863ece412

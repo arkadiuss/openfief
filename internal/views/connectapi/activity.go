@@ -145,7 +145,7 @@ func pbMissingPrices(missing []ingest.StandingMissingPrices) []*viewsv1.MissingP
 	out := make([]*viewsv1.MissingPrices, 0, len(missing))
 	for _, m := range missing {
 		out = append(out, &viewsv1.MissingPrices{
-			Kind: viewsv1.MissingPricesKind(enumNumber(int(m.Kind))), Count: clampInt32(m.Count), LastAt: pbTime(m.Last),
+			Kind: viewsv1.MissingPricesKind(enumNumber(int(m.Kind))), Count: clampInt32(m.Count), LastAt: pbTime(m.Last), SecondaryOnly: m.SecondaryOnly(),
 		})
 	}
 	return out

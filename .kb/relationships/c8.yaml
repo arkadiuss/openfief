@@ -1476,20 +1476,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c21420e0913
-  - type: executable_for
-    from: SYM-m1-cmd-core-fiefrules-test-testscopeexpires
-    to: TEST-core-fief-rules
-    created_at: 2026-12-24T15:49:40.836Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2845fc9f9975
-  - type: executable_for
-    from: SYM-orch-cmd-core-wakes-test-testwakeendsasitwent
-    to: TEST-core-wakes
-    created_at: 2026-12-24T16:19:57.510Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-81666cf2300c
   - type: covered_by
     from: SYM-gateway-execution-postgres-byhand-store-keepsettled
     to: TEST-core-gateway-settling
@@ -1546,6 +1532,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b71e69db5151
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-ask
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:40:22.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d43b1ea5957
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-ask
+    to: REQ-fiefs-asked-change-possible
+    created_at: 2026-12-24T14:40:22.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdccd5403d59
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-relationships
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:35:25.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe1c9cf3f054
+  - type: specified_by
+    from: REQ-execution-stated-first
+    to: SCEN-execution-stated-first
+    created_at: 2026-12-24T21:37:13.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cba04434ccf
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-testheldtransactionistheorder
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:55:10.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4c2d1d73927
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-testscopeexpires
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:49:40.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2845fc9f9975
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testwakeendsasitwent
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:19:57.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81666cf2300c
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryresponse-protoreflect
     to: REQ-fiefs-transitions-kept
@@ -1567,27 +1602,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f0523417106e
-  - type: covered_by
-    from: SYM-approval-fiefs-app-asking-ask
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:40:22.909Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4d43b1ea5957
-  - type: implements
-    from: SYM-approval-fiefs-app-asking-ask
-    to: REQ-fiefs-asked-change-possible
-    created_at: 2026-12-24T14:40:22.975Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cdccd5403d59
-  - type: specified_by
-    from: REQ-execution-stated-first
-    to: SCEN-execution-stated-first
-    created_at: 2026-12-24T21:37:13.138Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4cba04434ccf
   - type: covered_by
     from: SYM-m1-execution-postgres-attempts-sentsince
     to: TEST-core-fief-rate-flood
@@ -1665,3 +1679,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-533792f9cb21
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-reinstalled-test-testapluginreinstalledwhileitisgranted
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:53:30.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95e835b1c626
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testholdingscomefirstformonths
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T23:09:15.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf76ce41029

@@ -1637,3 +1637,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ecaf11f3e417
+  - type: covered_by
+    from: SYM-rights-internal-identity-grant-plugininstall-got
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:33.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78e93e4b4302
+  - type: implements
+    from: SYM-rights-internal-identity-grant-plugininstall-got
+    to: REQ-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:33.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-161a0e8f7d30
+  - type: verified_by
+    from: SCEN-identity-view-plugins-after-sweep
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:29:44.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8719eef1743d
+  - type: verified_by
+    from: SCEN-identity-view-plugins-after-sweep
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:29:44.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c972b33f2e78
+  - type: verified_by
+    from: SCEN-identity-view-plugins-after-sweep
+    to: TEST-core-grants-repair-with-policy
+    created_at: 2026-12-25T23:29:44.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb915a7ee9fa
+  - type: constrains
+    from: REQ-ingest-unreadable-fief-scope
+    to: FACT-SUBJECT-INGEST-UNREADABLE-FIEF-SCOPE
+    created_at: 2026-12-25T21:10:51.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0b295e999b5
+  - type: specified_by
+    from: REQ-ingest-unreadable-fief-scope
+    to: SCEN-ingest-unreadable-fief-scope
+    created_at: 2026-12-25T21:10:52.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6932817a4408
+  - type: implements
+    from: SYM-fq-eodhd-counteddata-listings
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:12:02.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0832008c67
+  - type: covered_by
+    from: SYM-fq-eodhd-counteddata-listings
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:12:02.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-901a9005acf8

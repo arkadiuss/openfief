@@ -71,6 +71,10 @@ func ParseMissingPricesKind(s string) (MissingPricesKind, error) {
 type MissingPrices struct {
 	Kind  MissingPricesKind
 	Count int
+	// Secondary is how many of Count the owner neither holds nor targets in
+	// the model portfolio: a fief may trade them (MarketDataScope.FiefOnly), or
+	// only the connector's own config lists them.
+	Secondary int
 }
 
 // Limits of what a delivery says about missing prices. It only informs the
@@ -85,24 +89,38 @@ const (
 // SumMissingPrices returns one entry per kind among the first
 // MaxMissingPricesEntries of in, in the kinds' order, with the sum of its
 // counts, at most MaxMissingPricesCount. A kind that isn't one counts as
-// MissingOther; an entry without a positive count is left out.
+// MissingOther; an entry without a positive count is left out. An entry with a
+// negative Secondary, or one above its count, counts as having none, so a
+// wrong number never hides that something the owner holds is missing.
 func SumMissingPrices(in []MissingPrices) []MissingPrices {
-	sums := make([]int, len(missingPricesNames()))
+	kinds := len(missingPricesNames())
+	sums, primary := make([]int, kinds), make([]int, kinds)
 	for _, m := range in[:min(len(in), MaxMissingPricesEntries)] {
-		if m.Kind < MissingOther || int(m.Kind) >= len(sums) {
+		if m.Kind < MissingOther || int(m.Kind) >= kinds {
 			m.Kind = MissingOther
 		}
-		if m.Count > 0 {
-			sums[m.Kind] = min(sums[m.Kind]+min(m.Count, MaxMissingPricesCount), MaxMissingPricesCount)
+		if m.Count <= 0 {
+			continue
 		}
+		if m.Secondary < 0 || m.Secondary > m.Count {
+			m.Secondary = 0
+		}
+		sums[m.Kind] = addCapped(sums[m.Kind], m.Count)
+		primary[m.Kind] = addCapped(primary[m.Kind], m.Count-m.Secondary)
 	}
 	var out []MissingPrices
 	for kind, n := range sums {
 		if n > 0 {
-			out = append(out, MissingPrices{Kind: MissingPricesKind(kind), Count: n})
+			out = append(out, MissingPrices{Kind: MissingPricesKind(kind), Count: n, Secondary: n - primary[kind]})
 		}
 	}
 	return out
+}
+
+// addCapped returns sum and n added up, at most MaxMissingPricesCount; sum is
+// no more than that already.
+func addCapped(sum, n int) int {
+	return min(sum+min(n, MaxMissingPricesCount), MaxMissingPricesCount)
 }
 
 // MissingPricesFor is how long a kind of missing prices stands after the
@@ -117,6 +135,12 @@ type StandingMissingPrices struct {
 	Kind MissingPricesKind
 	// Count is the most instruments and indices one of those syncs missed.
 	Count int
+	// Held is the most of them the owner holds or targets that one of those syncs
+	// missed: those that aren't secondary (MissingPrices.Secondary).
+	Held int
 	// Last is when the latest sync that had it ended.
 	Last time.Time
 }
+
+// SecondaryOnly reports that all any of those syncs missed were secondary.
+func (m *StandingMissingPrices) SecondaryOnly() bool { return m.Held == 0 }

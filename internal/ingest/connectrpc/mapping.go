@@ -300,6 +300,15 @@ func problemFrom(field string, p *connectorv1.Problem) (ingest.Problem, error) {
 	return ingest.Problem{}, invalid(fmt.Sprintf("%s.kind %s", field, p.GetKind()), nil)
 }
 
+// isinsTo converts ISINs to the contract's strings; none for none.
+func isinsTo(in []ledger.ISIN) []string {
+	out := make([]string, 0, len(in))
+	for _, isin := range in {
+		out = append(out, isin.String())
+	}
+	return out
+}
+
 // missingPricesFrom translates what a delivery says about missing prices,
 // one entry per kind and capped (ingest.SumMissingPrices). A kind this core
 // doesn't know, such as a newer contract's, is ingest.MissingOther: a
@@ -313,7 +322,8 @@ func missingPricesFrom(in []*connectorv1.MissingPrices) []ingest.MissingPrices {
 		if !ok {
 			kind = ingest.MissingOther
 		}
-		out = append(out, ingest.MissingPrices{Kind: kind, Count: int(min(m.GetCount(), ingest.MaxMissingPricesCount))})
+		missing := ingest.MissingPrices{Kind: kind, Count: int(m.GetCount()), Secondary: int(m.GetSecondary())}
+		out = append(out, missing)
 	}
 	return ingest.SumMissingPrices(out)
 }

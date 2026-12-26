@@ -21,6 +21,7 @@ import (
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identityconnect "github.com/arkadiuss/openfief/internal/identity/connectapi"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
+	"github.com/arkadiuss/openfief/internal/identity/spicedb"
 	ingestpg "github.com/arkadiuss/openfief/internal/ingest/postgres"
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
@@ -83,8 +84,9 @@ func newTokens(pool *pgxpool.Pool, authz *authzConfig, wait time.Duration, now f
 	if closer == nil {
 		closer = nothingToClose{}
 	}
+	grants := newGrants(store, tokens, householdOnly{}, az, now).WithTheses(newThesisGrants(store, householdOnly{}, az, now))
 	return tokenAdmin{
-		store: store, tokens: tokens, grants: newGrants(store, tokens, householdOnly{}, az, now),
+		store: store, tokens: tokens, grants: grants,
 		ping: az.ping, wait: wait, pollEvery: spicedbPollEvery,
 	}, closer, nil
 }
@@ -223,7 +225,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	}
 	agentTrading, tradingItems, tradingErr := buildTrading(pool, cfg, l, changes, now, log)
 	agents, attn, err := newAgentsAndAttention(pool, changes, auth, cfg.Auth.Origins, l, vstore, checks, now, log,
-		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location, demo: cfg.Auth.DemoSessions}, append(tradingItems, ungrantedViewPluginsIn(installed, acc.grants))...)
+		modelGuardSetup{cfg: &cfg.Guards, zone: cfg.EndOfDay.Location, demo: cfg.Auth.DemoSessions}, append(append(tradingItems, syncChecks(ingestpg.New(joined(pool)), installed)...), ungrantedViewPluginsIn(installed, acc.grants))...)
 	if failed := errors.Join(tradingErr, err); failed != nil {
 		return nil, failed
 	}
@@ -239,14 +241,14 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	opts := append(viewOptions(models, checks, installed), viewsapp.WithConnections(ingestpg.New(joined(pool))), viewsapp.WithInstrumentNames(names),
 		viewsapp.WithJurisdiction(jurisdictionPack(), vstore), viewsapp.WithAttention(attn.items), viewsapp.WithAuthorizer(authz),
 		viewsapp.WithPortfolio(acc.sleeves), viewsapp.WithPayoutSettings(ingestpg.New(joined(pool))), viewsapp.WithChartStarts(vstore), historyOptions(pool, vstore), marketQuoteOption(cfg, entries, vstore, now))
-	views, apis, err := newViews(l, vstore, cfg, auth, callers, log, opts, agents.ask)
+	views, apis, err := newViews(l, vstore, cfg, auth, acc.swept.keepOut(callers), log, opts, agents.ask)
 	if err != nil {
 		return nil, err
 	}
 	deps := &connectorDeps{
 		pool: pool, outbox: changes, ledger: l, sleeves: acc.sleeves, recorder: recorder, crossChecks: checks, now: now, log: log,
 		today:   valuationpg.TodayIn(cfg.EndOfDay.Location, now),
-		entries: entries, syncs: &syncTrigger{}, bonds: vstore, model: models, wrappers: vstore,
+		entries: entries, syncs: &syncTrigger{}, bonds: vstore, closes: pricedCloses{prices: vstore}, fiefs: fiefspg.New(joined(pool)), model: models, wrappers: vstore,
 		rankings:  newRankings(pool, l, vstore, valuationOwners(auth, cfg.Auth.Origins)),
 		attention: attn.items, names: names, rekeyers: rekeyers(vstore, portfoliopg.New(joined(pool)), names, l),
 		providers: agents.providers,
@@ -259,7 +261,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
 		newTheses(pool, changes, auth, cfg.Auth.Origins, now), callers, log), callers, log)
-	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(pool, l, acc.sleeves, log), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc, trading: agentTrading}, nil
+	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc, trading: agentTrading}, nil
 }
 
 // newViews returns the views over the ledger l and vstore with opts, and the
@@ -301,8 +303,12 @@ type access struct {
 
 	sleeves *portfolioapp.Registry
 	grants  *identityapp.Grants
+	// theses are the grants of the fiefs' theses, which are repaired with the others (repairTheses).
+	theses *identityapp.ThesisGrants
 	// reconcile makes SpiceDB hold what the core owns; nil with the policy.
 	reconcile func(context.Context) error
+	// swept keeps view plugins out until the start has swept their grants.
+	swept *grantsSwept
 }
 
 // newAccess returns the authorizer cfg chooses (D-163, D-164), the sleeve
@@ -327,9 +333,10 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if installed != nil {
 		dir.plugins = installed
 	}
-	grants := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now)
+	grants, theses := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now), newThesisGrants(store, dir, az, now)
+	grants.WithTheses(theses)
 	placements := portfoliopg.New(joined(pool))
-	opts := append(az.registryOptions(placements.AccountSleeves), portfolioapp.WithPlacementObserver(grantCleanup{grants}))
+	opts := append(az.registryOptions(placements.AccountSleeves), portfolioapp.WithPlacementObserver(grantCleanup{grants}), portfolioapp.WithPlacementObserver(grantCleanup{theses}))
 	sleeves := portfolioapp.NewRegistry(placements, l, opts...)
 	dir.sleeves = sleeves
 	if az.syncer == nil {
@@ -339,24 +346,28 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if defErr := ensureDefaults(ctx, sleeves, cfg); defErr != nil {
 		return access{}, defErr
 	}
-	acc := access{authorization: az, sleeves: sleeves, grants: grants}
-	if az.syncer != nil {
-		load := desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions)
-		acc.reconcile = az.startReconcile(ctx, load, log)
-		r := repair{start: az.start, sweep: sweepGone(grants, log), reconcile: acc.reconcile}
-		if cfg.Auth.DemoSessions {
-			// The demo's loader reseeds the ledger next to a running core, past the start's reconcile.
-			go az.followDemo(ctx, load, r, demoPollEvery, reconcileEvery, log)
-		} else {
-			go az.followTables(ctx, r, reconcileEvery, reconcileAfter, log)
-		}
-	}
-	if installed != nil {
-		if err := installed.OnRemoved(grantsOnUninstall(ctx, grants, log)); err != nil {
-			return access{}, fmt.Errorf("watching for uninstalled plugins: %w", err)
-		}
+	acc := access{authorization: az, sleeves: sleeves, grants: grants, theses: theses, swept: new(grantsSwept)}
+	acc.follow(ctx, desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions), cfg.Auth.DemoSessions, log)
+	if err := endOnUninstall(ctx, installed, log, grants, theses); err != nil {
+		return access{}, err
 	}
 	return acc, nil
+}
+
+// follow has the grants of what is gone ended again when that failed (repair) and, with
+// SpiceDB, reconciles it with what load says, at start and from then on. With the policy the
+// tables are all there is, so only the sweep is left to do.
+func (a *access) follow(ctx context.Context, load func(context.Context) (spicedb.Desired, error), demo bool, log *slog.Logger) {
+	if a.syncer != nil {
+		a.reconcile = a.startReconcile(ctx, load, log)
+	}
+	r := a.repairTheses(repair{start: a.start, sweep: sweepGone(a.grants, log), reconcile: a.reconcile}, log)
+	if demo {
+		// The demo's loader reseeds the ledger next to a running core, past the start's reconcile.
+		go a.followDemo(ctx, load, r, demoPollEvery, reconcileEvery, log)
+		return
+	}
+	go a.followTables(ctx, r, reconcileEvery, reconcileAfter, log)
 }
 
 // ensureDefaults stores the built-in sleeve kinds and sleeves when cfg

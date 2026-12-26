@@ -1105,6 +1105,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be913e1b8be3
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-held
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:26:47.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6865e189958c
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-held
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:26:47.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b0533094d2f
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-held
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:26:47.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf62e4c01e0d
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-held
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:26:47.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1b2c69058c0
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-held
+    to: REQ-execution-hand-part
+    created_at: 2026-12-25T21:26:47.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4f509f1810f
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant
     to: TEST-identity-sweep-without-schema
@@ -1154,6 +1189,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-315c974d263e
+  - type: covered_by
+    from: SYM-rights-cmd-core-inmodel-authorization-modelready
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:35:41.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45e2571f04cf
+  - type: implements
+    from: SYM-rights-cmd-core-inmodel-authorization-modelready
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:35:41.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57fab7df2e67
   - type: executable_for
     from: SYM-mp-test-answer-testmissingpricestitles
     to: TEST-ui-missing-prices-notes
@@ -1217,3 +1266,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71bfa67f1003
+  - type: executable_for
+    from: SYM-fp-test-core-syncsonrecord-syncstatuses
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:10:58.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c16a814cd389
+  - type: verified_by
+    from: SCEN-attention-secondary-missing-prices
+    to: TEST-attention-app-missing-prices
+    created_at: 2026-12-25T17:16:27.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05ffdad80234

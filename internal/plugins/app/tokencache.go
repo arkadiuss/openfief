@@ -54,21 +54,26 @@ var ErrTokenCacheTTL = errors.New("token cache TTL must be positive and below th
 // crowd out accepted tokens.
 //
 // Trade-off: a token the API server would now refuse, because its pod or
-// ServiceAccount was deleted, stays accepted for at most the TTL.
+// ServiceAccount was deleted, stays accepted for at most the TTL. Where a
+// plugin's name decides what the caller may do, WithInstalls ends that when the
+// plugin is uninstalled.
 type CachingTokenReviewer struct {
 	next TokenReviewer
 	ttl  time.Duration
 	now  func() time.Time
+	// installs returns the install the identity username is of now; nil doesn't ask.
+	installs func(username string) string
 
 	mu       sync.Mutex
 	accepted map[[sha256.Size]byte]cachedReview
 	refused  map[[sha256.Size]byte]cachedReview
 }
 
-// cachedReview is one reviewed token's username, empty for a refused one,
-// and when to stop trusting the answer.
+// cachedReview is one reviewed token's username, empty for a refused one, the
+// install it was of, when that is asked, and when to stop trusting the answer.
 type cachedReview struct {
 	username string
+	install  string
 	expires  time.Time
 }
 
@@ -85,6 +90,15 @@ func NewCachingTokenReviewer(next TokenReviewer, ttl time.Duration, now func() t
 	}, nil
 }
 
+// WithInstalls has c trust an accepted token only while installs names the same install for
+// its username as when it was reviewed, and returns c. installs returns what tells an
+// install from a later one of the same name, and empty when there is none or that isn't
+// known, for which nothing is remembered. Call it before c is used.
+func (c *CachingTokenReviewer) WithInstalls(installs func(username string) string) *CachingTokenReviewer {
+	c.installs = installs
+	return c
+}
+
 // ReviewToken implements TokenReviewer: a token not shaped like a JWT is
 // refused at once; otherwise a cached answer while it is fresh, or else
 // next's, cached when it accepts or refuses the token. Every refusal wraps
@@ -95,15 +109,11 @@ func (c *CachingTokenReviewer) ReviewToken(ctx context.Context, token string) (s
 	}
 	key := sha256.Sum256([]byte(token))
 	now := c.now()
-	c.mu.Lock()
-	username, accepted := fresh(c.accepted, key, now)
-	_, refused := fresh(c.refused, key, now)
-	c.mu.Unlock()
-	switch {
-	case accepted:
-		return username, nil
-	case refused:
-		return "", fmt.Errorf("%w: refused within the last %v", ErrUnauthenticated, RefusalCacheTTL)
+	// The install is asked for before the review: were it after, a token reviewed just before
+	// its plugin was replaced would be remembered as the new one's.
+	claimed := c.claimedBy(token)
+	if known, ok := c.remembered(key, claimed.install, now); ok {
+		return known.answer()
 	}
 	username, err := c.next.ReviewToken(ctx, token)
 	if errors.Is(err, ErrUnauthenticated) {
@@ -112,22 +122,58 @@ func (c *CachingTokenReviewer) ReviewToken(ctx context.Context, token string) (s
 	if err != nil {
 		return "", fmt.Errorf("review token: %w", err)
 	}
-	expires := now.Add(c.ttl)
-	if exp, ok := tokenExpiry(token); ok && exp.Before(expires) {
-		expires = exp
+	if c.installs != nil && (claimed.install == "" || username != claimed.username) {
+		return username, nil
 	}
-	c.store(c.accepted, key, cachedReview{username: username, expires: expires}, now)
+	claimed.username, claimed.expires = username, now.Add(c.ttl)
+	if exp, ok := tokenExpiry(token); ok && exp.Before(claimed.expires) {
+		claimed.expires = exp
+	}
+	c.store(c.accepted, key, claimed, now)
 	return username, nil
 }
 
-// fresh returns the username entries holds for key while it is fresh at
+// remembered returns the review the cache holds for key, an accepted one only while install
+// is the one it was of, and whether it holds one.
+func (c *CachingTokenReviewer) remembered(key [sha256.Size]byte, install string, now time.Time) (cachedReview, bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if e, ok := fresh(c.accepted, key, now); ok && e.install == install {
+		return e, true
+	}
+	return fresh(c.refused, key, now)
+}
+
+// answer returns what ReviewToken answers for a remembered review.
+func (e cachedReview) answer() (string, error) {
+	if e.username == "" {
+		return "", fmt.Errorf("%w: refused within the last %v", ErrUnauthenticated, RefusalCacheTTL)
+	}
+	return e.username, nil
+}
+
+// claimedBy returns the username token claims with that one's install now, and neither when
+// installs aren't asked. The claim isn't verified: it counts only once a review of the token
+// returned the same.
+func (c *CachingTokenReviewer) claimedBy(token string) cachedReview {
+	if c.installs == nil {
+		return cachedReview{}
+	}
+	claims, ok := claimsOf(token)
+	if !ok || claims.Subject == "" {
+		return cachedReview{}
+	}
+	return cachedReview{username: claims.Subject, install: c.installs(claims.Subject)}
+}
+
+// fresh returns the review entries holds for key while it is fresh at
 // now. The caller holds the lock.
-func fresh(entries map[[sha256.Size]byte]cachedReview, key [sha256.Size]byte, now time.Time) (string, bool) {
+func fresh(entries map[[sha256.Size]byte]cachedReview, key [sha256.Size]byte, now time.Time) (cachedReview, bool) {
 	e, ok := entries[key]
 	if !ok || !now.Before(e.expires) {
-		return "", false
+		return cachedReview{}, false
 	}
-	return e.username, true
+	return e, true
 }
 
 // store caches e in entries unless it is already stale, dropping stale
@@ -181,19 +227,32 @@ func JWTShaped(token string) bool {
 // Only call it on a token the TokenReviewer has accepted, which verified the
 // signature; it serves only to shorten how long the token is cached.
 func tokenExpiry(token string) (time.Time, bool) {
+	claims, ok := claimsOf(token)
+	if !ok || claims.Expires == nil {
+		return time.Time{}, false
+	}
+	return time.Unix(*claims.Expires, 0), true
+}
+
+// tokenClaims are the claims of a token the cache reads.
+type tokenClaims struct {
+	Subject string `json:"sub"`
+	Expires *int64 `json:"exp"`
+}
+
+// claimsOf reads the claims of a compact JWT without verifying anything of it.
+func claimsOf(token string) (tokenClaims, bool) {
 	parts := strings.Split(token, ".")
 	if len(parts) != jwtParts {
-		return time.Time{}, false
+		return tokenClaims{}, false
 	}
 	payload, err := base64.RawURLEncoding.DecodeString(parts[1])
 	if err != nil {
-		return time.Time{}, false
+		return tokenClaims{}, false
 	}
-	var claims struct {
-		Exp *int64 `json:"exp"`
+	var claims tokenClaims
+	if err := json.Unmarshal(payload, &claims); err != nil {
+		return tokenClaims{}, false
 	}
-	if err := json.Unmarshal(payload, &claims); err != nil || claims.Exp == nil {
-		return time.Time{}, false
-	}
-	return time.Unix(*claims.Exp, 0), true
+	return claims, true
 }

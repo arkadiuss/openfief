@@ -145,8 +145,8 @@ const (
 	// which releases its reservation.
 	EventNothingFilled Event = "nothing_filled"
 	// EventHandIn: in manual mode, the order the owner placed by hand is
-	// handed in with its first fill. Matching an imported transaction to its
-	// intent (D-291) isn't built yet, and nothing here matches.
+	// handed in with its first fill, the imported transaction that HandBook.Match
+	// finds (D-291).
 	EventHandIn      Event = "hand_in"
 	EventPartialFill Event = "partial_fill"
 	EventFinalFill   Event = "final_fill"

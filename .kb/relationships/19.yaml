@@ -1497,6 +1497,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ac48d024399
+  - type: implements
+    from: SYM-fp-core-syncsof
+    to: REQ-attention-uninstalled-syncs
+    created_at: 2026-12-25T13:09:04.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35638dcb3de1
+  - type: covered_by
+    from: SYM-fp-core-syncsof
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:09:04.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b07a16043fb3
   - type: covered_by
     from: SYM-gateway-execution-app-fiefrules-marketdata-symbols
     to: TEST-execution-market-data

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-viewers-tokens-plugins",
+  "sourceFile": "cmd/core/grants.go",
+  "symbol": "grantCleanup",
+  "verdict": "keeps",
+  "note": "Keeps: it takes an interface with the two methods it called before, which the grants of accounts still implement; what it ends for a deleted account or sleeve is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
+  "codeHash": "sha256:9b1445033a6e5f6eaf234462e611e705c933e0aa2ca0c763ec9286b04d554157",
+  "startLine": 173,
+  "endLine": 173,
+  "recordedAt": "2026-12-25T17:00:05.628Z"
+}

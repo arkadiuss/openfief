@@ -1259,6 +1259,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e91bd197dc53
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testviewthatkeepsbytesisrefused
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:07:21.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a2d16fa3a9e
+  - type: covered_by
+    from: SYM-rights-cmd-core-thesisaccess-sweepboth
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:39:42.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7958fde6be9
+  - type: implements
+    from: SYM-rights-cmd-core-thesisaccess-sweepboth
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:39:42.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52c000c5aeaa
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefdeletion-test-testanaccountanapprovedfiefnamedstays
+    to: TEST-core-fief-account-stays
+    created_at: 2026-12-25T17:44:20.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1608a4fe908
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-enqueue
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:19:43.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12563380c38b
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-enqueue
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:19:43.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac3350cca06b
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handstore
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:44.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e4a54a6b6c1
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handstore
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:58:44.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c50128dc68d
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-partif
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:27:52.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74ab324081af
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-partif
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:27:52.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7485cc171561
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-partif
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:27:52.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29dae6a1e57a
+  - type: implements
+    from: SYM-gateway-execution-handbook-partif
+    to: REQ-execution-hand-part
+    created_at: 2026-12-25T21:27:52.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b5a988597e4
   - type: specified_by
     from: REQ-fiefs-transitions-kept
     to: SCEN-fiefs-transitions-kept
@@ -1357,27 +1441,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-de302079819f
-  - type: executable_for
-    from: SYM-approval-views-ui-approvals-test-testviewthatkeepsbytesisrefused
-    to: TEST-ui-approvals
-    created_at: 2026-12-24T14:07:21.231Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2a2d16fa3a9e
-  - type: covered_by
-    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-enqueue
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:19:43.671Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-12563380c38b
-  - type: implements
-    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-enqueue
-    to: REQ-core-trading-audit-with-the-change
-    created_at: 2026-12-24T20:19:43.781Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ac3350cca06b
   - type: implements
     from: SYM-m1-execution-app-simbroker-market-fit
     to: REQ-execution-simulated-broker-cash

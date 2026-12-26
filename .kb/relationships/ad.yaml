@@ -1770,6 +1770,104 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ae9872cc5ed
+  - type: verified_by
+    from: SCEN-execution-direct-trades
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T12:54:57.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62abe77ef09a
+  - type: covered_by
+    from: SYM-gateway-execution-app-unreadable-unbookedfill-name
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:49:57.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9d1a2abe736
+  - type: implements
+    from: SYM-gateway-execution-app-unreadable-unbookedfill-name
+    to: REQ-execution-kept-fill-answered
+    created_at: 2026-12-24T14:49:57.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ab8e68bd02b
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-checknumber
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:45:04.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d51bd56fe95
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-checknumber
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:45:04.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63e75e2a39d3
+  - type: specified_by
+    from: REQ-fiefs-plain-ids
+    to: SCEN-fiefs-plain-ids
+    created_at: 2026-12-24T17:03:24.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d85a6cad5e3
+  - type: covered_by
+    from: SYM-gateway-identity-postgres-audit-store-auditready
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:18:46.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f31fabfd167
+  - type: implements
+    from: SYM-gateway-identity-postgres-audit-store-auditready
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:18:46.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdb511c19f7b
+  - type: covered_by
+    from: SYM-gateway-identity-postgres-audit-outboxentry
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:31:00.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc6a3073e23b
+  - type: implements
+    from: SYM-gateway-identity-postgres-audit-outboxentry
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:31:00.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-248f775e0a2b
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-canbeplacedon
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:26:56.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73439bfbcbcd
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-canbeplacedon
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:26:56.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee0a22e8430b
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-canbeplacedon
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:26:56.232Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0e6187f3ca
+  - type: implements
+    from: SYM-gateway-execution-handbook-handorder-canbeplacedon
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:26:56.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c4ce71a8b15
   - type: executable_for
     from: SYM-m1-views-connectapi-fiefs-test-testafiefthatcantbeshownhidesnoother
     to: TEST-views-fief-service
@@ -1875,76 +1973,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e0d16a98437
-  - type: verified_by
-    from: SCEN-execution-direct-trades
-    to: TEST-core-gateway-direct-trades
-    created_at: 2026-12-24T12:54:57.943Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-62abe77ef09a
-  - type: covered_by
-    from: SYM-gateway-execution-app-unreadable-unbookedfill-name
-    to: TEST-core-kept-fill-answers
-    created_at: 2026-12-24T14:49:57.127Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d9d1a2abe736
-  - type: implements
-    from: SYM-gateway-execution-app-unreadable-unbookedfill-name
-    to: REQ-execution-kept-fill-answered
-    created_at: 2026-12-24T14:49:57.219Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3ab8e68bd02b
-  - type: covered_by
-    from: SYM-approval-views-app-answer-approvals-content-checknumber
-    to: TEST-approval-formats
-    created_at: 2026-12-24T14:45:04.813Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6d51bd56fe95
-  - type: implements
-    from: SYM-approval-views-app-answer-approvals-content-checknumber
-    to: REQ-approval-formats-one-text
-    created_at: 2026-12-24T14:45:04.871Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-63e75e2a39d3
-  - type: specified_by
-    from: REQ-fiefs-plain-ids
-    to: SCEN-fiefs-plain-ids
-    created_at: 2026-12-24T17:03:24.471Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1d85a6cad5e3
-  - type: covered_by
-    from: SYM-gateway-identity-postgres-audit-store-auditready
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:18:46.011Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6f31fabfd167
-  - type: implements
-    from: SYM-gateway-identity-postgres-audit-store-auditready
-    to: REQ-core-audit-log-stopped
-    created_at: 2026-12-24T20:18:46.118Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fdb511c19f7b
-  - type: covered_by
-    from: SYM-gateway-identity-postgres-audit-outboxentry
-    to: TEST-core-audit-writer
-    created_at: 2026-12-25T14:31:00.138Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-fc6a3073e23b
-  - type: implements
-    from: SYM-gateway-identity-postgres-audit-outboxentry
-    to: REQ-identity-audit-log-in-order
-    created_at: 2026-12-25T14:31:00.229Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-248f775e0a2b
   - type: executable_for
     from: SYM-m1-cmd-core-fiefrateflood-test-ledgerfixture-wantlimitreached
     to: TEST-core-fief-rate-flood
@@ -1966,3 +1994,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e379e77950b8
+  - type: executable_for
+    from: SYM-fp-test-eodhd-keptlisting
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:50.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f1de9ffbcce

@@ -1742,6 +1742,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8672c1351854
+  - type: implements
+    from: SYM-fp-eodhd-watermark-keep
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:10:28.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89589c5eeaa3
+  - type: covered_by
+    from: SYM-fp-eodhd-watermark-keep
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:28.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3a2f9afc71a
+  - type: implements
+    from: SYM-fp-core-fiefpages-tradable
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:35:39.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e04af222619
+  - type: covered_by
+    from: SYM-fp-core-fiefpages-tradable
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-25T19:35:39.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b449b4b09e8
   - type: covered_by
     from: SYM-gateway-views-ui-audit-tradingref
     to: TEST-ui-audit-names-changes
@@ -1763,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d46ee919af6
+  - type: covered_by
+    from: SYM-rights-cmd-core-viewplugingate-sweptcallers
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:27.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee7357ed3801
+  - type: implements
+    from: SYM-rights-cmd-core-viewplugingate-sweptcallers
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:27.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffd5b7318e72

@@ -27,6 +27,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/plugins"
 	pluginsapp "github.com/arkadiuss/openfief/internal/plugins/app"
 	pluginskube "github.com/arkadiuss/openfief/internal/plugins/kube"
+	viewskube "github.com/arkadiuss/openfief/internal/views/kube"
 )
 
 // rpName is the relying party name browsers show in passkey prompts.
@@ -148,9 +149,9 @@ func (c callers) VerifyCaller(ctx context.Context, token string) (string, error)
 
 // newCallers returns who may call the AuthService: in cluster cl, view
 // plugins proven by their projected ServiceAccount token (audience
-// openfief-core, D-27) through TokenReview, cached; outside one, no one
-// (D-84).
-func newCallers(cl *cluster, now func() time.Time, log *slog.Logger) (callers, error) {
+// openfief-core, D-27) through TokenReview, cached (cachedCallers); outside one,
+// no one (D-84).
+func newCallers(cl *cluster, installed *viewskube.Plugins, now func() time.Time, log *slog.Logger) (callers, error) {
 	if cl == nil {
 		log.Info("not in a Kubernetes cluster: the AuthService refuses every caller")
 		return callers{}, nil
@@ -159,9 +160,25 @@ func newCallers(cl *cluster, now func() time.Time, log *slog.Logger) (callers, e
 		next:    pluginskube.NewTokenReviewer(cl.client, plugins.CoreAudience),
 		plugins: cl.dynamic.Resource(ingestkube.PluginResource()).Namespace(cl.namespace),
 	}
-	cached, err := pluginsapp.NewCachingTokenReviewer(view, pluginsapp.DefaultTokenCacheTTL, now)
+	return cachedCallers(view, installed, now)
+}
+
+// cachedCallers are the callers next accepts, each remembered for as long as the plugin
+// installed under its name is the one it was reviewed for: a token of one that was
+// uninstalled never counts as that of another with its name.
+func cachedCallers(next pluginsapp.TokenReviewer, installed *viewskube.Plugins, now func() time.Time) (callers, error) {
+	cached, err := pluginsapp.NewCachingTokenReviewer(next, pluginsapp.DefaultTokenCacheTTL, now)
 	if err != nil {
-		return callers{}, fmt.Errorf("auth callers: %w", err)
+		return callers{}, fmt.Errorf("the plugins that may call: %w", err)
+	}
+	if installed != nil {
+		cached.WithInstalls(func(username string) string {
+			name, ok := plugins.PluginForServiceAccount(username)
+			if !ok {
+				return ""
+			}
+			return installed.InstallUID(name)
+		})
 	}
 	return callers{reviewer: cached}, nil
 }
@@ -174,12 +191,12 @@ type pluginCallers struct {
 }
 
 // newPluginCallers returns both callers in cluster cl, or none outside one.
-func newPluginCallers(cl *cluster, now func() time.Time, log *slog.Logger) (pluginCallers, error) {
-	views, err := newCallers(cl, now, log)
+func newPluginCallers(cl *cluster, installed *viewskube.Plugins, now func() time.Time, log *slog.Logger) (pluginCallers, error) {
+	views, err := newCallers(cl, installed, now, log)
 	if err != nil {
 		return pluginCallers{}, err
 	}
-	browser, err := newBrowserCallers(cl, now, log)
+	browser, err := newBrowserCallers(cl, installed, now, log)
 	if err != nil {
 		return pluginCallers{}, err
 	}
@@ -191,7 +208,7 @@ func newPluginCallers(cl *cluster, now func() time.Time, log *slog.Logger) (plug
 // the built-in UI, which its grant's browser path tells apart (as the check of
 // view plugins without a grant exempts it), proven like newCallers' callers;
 // any other view plugin is refused; outside a cluster, no one.
-func newBrowserCallers(cl *cluster, now func() time.Time, log *slog.Logger) (callers, error) {
+func newBrowserCallers(cl *cluster, installed *viewskube.Plugins, now func() time.Time, log *slog.Logger) (callers, error) {
 	if cl == nil {
 		log.Info("not in a Kubernetes cluster: the Ask box's door refuses every caller")
 		return callers{}, nil
@@ -201,11 +218,7 @@ func newBrowserCallers(cl *cluster, now func() time.Time, log *slog.Logger) (cal
 		plugins: cl.dynamic.Resource(ingestkube.PluginResource()).Namespace(cl.namespace),
 		browser: true,
 	}
-	cached, err := pluginsapp.NewCachingTokenReviewer(browser, pluginsapp.DefaultTokenCacheTTL, now)
-	if err != nil {
-		return callers{}, fmt.Errorf("the Ask box's callers: %w", err)
-	}
-	return callers{reviewer: cached}, nil
+	return cachedCallers(browser, installed, now)
 }
 
 // kubeCallers accepts view plugins whose token the reviewer accepts.

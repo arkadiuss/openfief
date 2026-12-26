@@ -188,6 +188,10 @@ func (f *ledgerFixture) wantExpired(t *testing.T, when string, id execution.Inte
 	if state != string(want) || gone != less || len(out.Released) != less {
 		t.Errorf("%s expiring %s left it %s, released %v and gave back %d reservations; want it %s", when, id, state, out.Released, gone, want)
 	}
+	if n := one[int](t, f, `SELECT count(*) FROM river.river_job
+		WHERE args->'event'->>'Kind' = 'intent.released' AND args->'event'->>'Intent' = $1 AND args->'event'->>'Cause' = 'expire'`, string(id)); n != less {
+		t.Errorf("%s expiring %s told %d expiries, want %d", when, id, n, less)
+	}
 }
 
 // TestAnIntentThatAwaitsTheOwnerCanEndWithTheScope has an intent with no expiry of its own
@@ -263,6 +267,23 @@ func TestNoActivationWithoutApprovedRules(t *testing.T) {
 	noErr(t, "clearing", f.clear(t, scope, newApproval()))
 	noErr(t, "approving afresh without rules", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeDraftOnly)))
 	want("fief-2")
+}
+
+// TestFirstRuleSetIsToldWithItsApproval checks that the approval a fief gets its first rule
+// set on says so in an event of its own, once, also when it is repeated.
+func TestFirstRuleSetIsToldWithItsApproval(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.propose(t, "fief-1", "10000")
+	of, rules := terms(fiefs.ModeAutotrade), f.rules(t, func(*fiefs.RuleSpec) {})
+	for range 2 {
+		noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), "fief-1", of, rules))
+	}
+	if n := one[int](t, f, `SELECT count(*) FROM river.river_job
+		WHERE args->'event'->>'Kind' = 'fief.change_rules' AND args->'event'->>'Fief' = 'fief-1' AND args->'event'->>'Approval' = $1
+			AND (args->'event'->>'ThesisVersion')::int = $2`, string(of.Approval), of.Thesis.Number); n != 1 {
+		t.Errorf("the approval told %d rule sets, want 1", n)
+	}
 }
 
 func TestApproveWithRulesTakesAllOrNothing(t *testing.T) {

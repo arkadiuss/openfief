@@ -19,6 +19,7 @@ import (
 
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identitykube "github.com/arkadiuss/openfief/internal/identity/kube"
 	"github.com/arkadiuss/openfief/internal/ingest"
@@ -113,6 +114,10 @@ type connectorDeps struct {
 	// bonds tells treasury bonds apart, and model reads the model
 	// portfolio's targets, for what market-data connectors price (D-93).
 	bonds ingestapp.BondSeries
+	// closes tells whether a sold holding still waits for its last close.
+	closes ingestapp.StoredCloses
+	// fiefs reads what fiefs may trade, for the connectors approved for it.
+	fiefs ingestapp.FiefInstruments
 	model ingestapp.ModelTargets
 	// wrappers reads accounts' tax wrappers, which a sync carries (D-117).
 	wrappers ingestapp.TaxWrappers
@@ -175,7 +180,7 @@ func withConnectorDeps(ctx context.Context, dsn string, log *slog.Logger, fn fun
 		return fn(&connectorDeps{
 			pool: p.pool, outbox: ob, ledger: l, sleeves: portfolioapp.NewRegistry(portfoliopg.New(joined(p.pool)), l),
 			recorder: recorder, crossChecks: checks, now: time.Now, log: log,
-			today: valuationpg.TodayIn(time.UTC, time.Now), bonds: vstore, model: models, wrappers: vstore,
+			today: valuationpg.TodayIn(time.UTC, time.Now), bonds: vstore, closes: pricedCloses{prices: vstore}, fiefs: fiefspg.New(joined(p.pool)), model: models, wrappers: vstore,
 			rankings:  newRankings(p.pool, l, vstore, nil),
 			attention: attentionapp.New(attentionpg.New(joined(p.pool)), nil, time.Now),
 			names:     names, rekeyers: rekeyers(vstore, portfoliopg.New(joined(p.pool)), names, l),
@@ -227,7 +232,7 @@ func newScheduler(d *connectorDeps, c *cluster, discovery *ingestkube.Discovery,
 		Connectors:  conns,
 		Instances:   discovery,
 		Store:       store,
-		Scope:       &ingestapp.PricingScope{Holdings: d.ledger, Bonds: d.bonds, Model: d.model, Today: d.today},
+		Scope:       &ingestapp.PricingScope{Holdings: d.ledger, Bonds: d.bonds, Closes: d.closes, Model: d.model, Fiefs: d.fiefs, Today: d.today},
 		Held:        held,
 		Provisional: held,
 		Policy:      cfg.Policy,

@@ -1490,6 +1490,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3383789f29d0
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-moneyifany
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T17:04:17.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74ce30863a4c
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-moneyifany
+    to: REQ-fiefs-mode-change-money
+    created_at: 2026-12-24T17:04:17.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d29ded1c67f8
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-moneyifany
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T17:04:17.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14f45c63695f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-held
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:54:49.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1678db925651
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-matched
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:59:13.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91aa41208af3
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-matched
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:59:13.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd1d6faaa71a
   - type: implements
     from: SYM-m1-views-ui-fiefwords-suspensionword
     to: REQ-ui-fief-pages-read-only
@@ -1595,27 +1637,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd4226343c9d
-  - type: covered_by
-    from: SYM-approval-cmd-core-fiefapprovals-moneyifany
-    to: TEST-core-fief-approvals-mapping
-    created_at: 2026-12-24T17:04:17.019Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-74ce30863a4c
-  - type: implements
-    from: SYM-approval-cmd-core-fiefapprovals-moneyifany
-    to: REQ-fiefs-mode-change-money
-    created_at: 2026-12-24T17:04:17.185Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d29ded1c67f8
-  - type: implements
-    from: SYM-approval-cmd-core-fiefapprovals-moneyifany
-    to: REQ-approval-formats-one-text
-    created_at: 2026-12-24T17:04:17.345Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-14f45c63695f
   - type: executable_for
     from: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-listings
     to: TEST-plugins-eodhd-quota
@@ -1679,3 +1700,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ed28cec790eb
+  - type: executable_for
+    from: SYM-rights-internal-ingest-connectapi-accountfief-test-testtheownerreadswhyafiefsaccountstays
+    to: TEST-core-fief-account-stays
+    created_at: 2026-12-25T22:59:59.510Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e01cd7e42dd
+  - type: implements
+    from: SYM-fq-valuation-eodhd-client-usage
+    to: REQ-valuation-eodhd-usage
+    created_at: 2026-12-25T21:15:59.118Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8932bf4617bf
+  - type: covered_by
+    from: SYM-fq-valuation-eodhd-client-usage
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:15:59.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b0dbf5f3ee7
+  - type: executable_for
+    from: SYM-fq-test-usage-redirecting-roundtrip
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:21:54.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34158e25efd7

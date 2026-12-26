@@ -1869,6 +1869,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9dc6870aa005
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-knows
+    to: TEST-core-gateway-shortages
+    created_at: 2026-12-24T17:14:47.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4df2687e1b06
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:21:38.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c132ba1c47ab
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:21:38.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28b2693a917e
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-match
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:00:14.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-287360488471
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-match
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T16:00:14.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc8fac91518f
+  - type: executable_for
     from: SYM-m1-fiefs-ruleset-test-ruleset
     to: TEST-fiefs-rule-set
     created_at: 2026-12-24T16:00:09.209Z
@@ -1995,27 +2030,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-af44af0dc891
   - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-knows
-    to: TEST-core-gateway-shortages
-    created_at: 2026-12-24T17:14:47.977Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4df2687e1b06
-  - type: covered_by
-    from: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:21:38.764Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c132ba1c47ab
-  - type: implements
-    from: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
-    to: REQ-core-audit-log-stopped
-    created_at: 2026-12-24T20:21:38.927Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-28b2693a917e
-  - type: executable_for
     from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofeachfillthatiskept
     to: TEST-core-fief-attention
     created_at: 2026-12-24T19:42:25.130Z
@@ -2036,3 +2050,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e1684ef9cec6
+  - type: executable_for
+    from: SYM-fp-test-eodhd-testakeptlistingsavesarequest
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:11:01.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a7e494bb513
+  - type: constrains
+    from: REQ-ingest-secondary-missing-prices
+    to: FACT-SUBJECT-INGEST-MISSING-PRICES
+    created_at: 2026-12-25T17:15:36.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebe8ae7be8b2
+  - type: specified_by
+    from: REQ-ingest-secondary-missing-prices
+    to: SCEN-ingest-secondary-missing-prices
+    created_at: 2026-12-25T17:15:37.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bdc0d09c69b7
+  - type: relates_to
+    from: REQ-ingest-secondary-missing-prices
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T17:17:21.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ae0c2f71023
+  - type: implements
+    from: SYM-fp-ui-unpriced
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:35:02.333Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-081699f1790c
+  - type: covered_by
+    from: SYM-fp-ui-unpriced
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:35:02.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1cb7c726a3f

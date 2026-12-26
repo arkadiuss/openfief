@@ -93,7 +93,9 @@ func (s *Settings) SetEnabled(ctx context.Context, origin, sessionToken string, 
 }
 
 // SetFeature turns a feature's toggle on or off, for the owner. An unknown
-// feature is an error wrapping ErrInvalidInput.
+// feature is an error wrapping ErrInvalidInput. Turning on one that nothing runs yet
+// (modelrouter.Feature.Built) is ErrFeatureNotBuilt and changes nothing; turning it off
+// works.
 func (s *Settings) SetFeature(ctx context.Context, origin, sessionToken, feature string, on bool) error {
 	session, err := s.checkOwner(ctx, origin, sessionToken)
 	if err != nil {
@@ -102,6 +104,9 @@ func (s *Settings) SetFeature(ctx context.Context, origin, sessionToken, feature
 	f, err := modelrouter.ParseFeature(feature)
 	if err != nil {
 		return fmt.Errorf("%w: %w", ErrInvalidInput, err)
+	}
+	if on && !f.Built() {
+		return ErrFeatureNotBuilt
 	}
 	if err := s.store.SaveToggle(ctx, f, on, s.recording(session, "feature:"+string(f)+":"+onOff(on))); err != nil {
 		return fmt.Errorf("setting a feature toggle: %w", err)

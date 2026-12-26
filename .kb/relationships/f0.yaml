@@ -1581,6 +1581,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-de0d934d2c4d
+  - type: specified_by
+    from: REQ-execution-hand-once
+    to: SCEN-execution-hand-once
+    created_at: 2026-12-25T15:50:46.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abe5284aaf72
   - type: executable_for
     from: SYM-gateway-cmd-core-auditwriter-test-hanginglog-appendauditbatch
     to: TEST-core-audit-writer
@@ -1623,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7a637a5cc96
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testanunreadableusagewaitsfortheevening
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:19:27.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79f96877fbb2

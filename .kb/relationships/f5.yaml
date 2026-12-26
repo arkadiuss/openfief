@@ -1679,6 +1679,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c0db7db2b41
+  - type: specified_by
+    from: REQ-fiefs-shared-from-first-approval
+    to: SCEN-fiefs-shared-from-first-approval
+    created_at: 2026-12-25T15:29:45.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c27f46a4b165
+  - type: depends_on
+    from: REQ-fiefs-shared-from-first-approval
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-25T15:29:45.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-427e7b93a54a
   - type: implements
     from: SYM-m1-attention-app-trading-sayleft
     to: REQ-attention-agent-trading

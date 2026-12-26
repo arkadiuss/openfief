@@ -1442,6 +1442,55 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7b641d790251
   - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-sided
+    to: TEST-core-kept-fill-answers
+    created_at: 2026-12-24T14:49:24.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ed234f41188
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaystore-sided
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T14:49:24.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea02619cd778
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaystore-sided
+    to: REQ-execution-answered-fill-outside
+    created_at: 2026-12-24T14:49:24.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dd0de9b333d
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-wantwordsnamed
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:14:08.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3939309996f
+  - type: specified_by
+    from: REQ-fiefs-asked-change-exact
+    to: SCEN-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:35:41.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f51314fcd77f
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handanswer
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:35.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76d0ac4ba9b6
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handanswer
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T15:58:35.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-378ec10280d8
+  - type: covered_by
     from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-sessions
     to: TEST-core-stored-turnover
     created_at: 2026-12-24T18:35:41.174Z
@@ -1553,34 +1602,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-40fff48dc54f
-  - type: covered_by
-    from: SYM-gateway-execution-app-gatewaystore-sided
-    to: TEST-core-kept-fill-answers
-    created_at: 2026-12-24T14:49:24.228Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3ed234f41188
-  - type: covered_by
-    from: SYM-gateway-execution-app-gatewaystore-sided
-    to: TEST-core-gateway-direct-trades
-    created_at: 2026-12-24T14:49:24.349Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ea02619cd778
-  - type: implements
-    from: SYM-gateway-execution-app-gatewaystore-sided
-    to: REQ-execution-answered-fill-outside
-    created_at: 2026-12-24T14:49:24.423Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6dd0de9b333d
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-cash-test-history-wantwordsnamed
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T17:14:08.043Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c3939309996f
   - type: implements
     from: SYM-tradeatt-internal-attention-app-trading-unaccountedorder
     to: REQ-attention-agent-trading
@@ -1602,13 +1623,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b181b955af4a
-  - type: specified_by
-    from: REQ-fiefs-asked-change-exact
-    to: SCEN-fiefs-asked-change-exact
-    created_at: 2026-12-24T14:35:41.526Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f51314fcd77f
   - type: covered_by
     from: SYM-rights-internal-identity-spicedb-syncer-syncer-unlock
     to: TEST-identity-model-write-wait
@@ -1623,3 +1637,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f4d5324b854
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-testaproposedfieffollowsnoversion
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T17:44:47.396Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e84bbf64b5a9

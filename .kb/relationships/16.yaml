@@ -1504,6 +1504,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b02cdc7b2af
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-decode
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:44:29.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1685115e34f
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-decode
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T14:44:29.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5c3505a57d2
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-checktext
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:45:27.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-352401dc8ee8
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefdeletion-unlessfiefs-deleteaccount
+    to: TEST-core-fief-account-stays
+    created_at: 2026-12-25T17:44:11.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0c503428f04
+  - type: implements
+    from: SYM-rights-cmd-core-fiefdeletion-unlessfiefs-deleteaccount
+    to: REQ-ingest-fiefs-account-stays
+    created_at: 2026-12-25T17:44:11.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d890bf05b5ef
+  - type: verified_by
+    from: SCEN-identity-audit-dead-core
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:27:50.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c8af7ec7f2b
+  - type: verified_by
+    from: SCEN-execution-hand-stored
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:12:45.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6c933ebea60
+  - type: verified_by
+    from: SCEN-execution-hand-stored
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:12:45.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c05d3236b403
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefusage-reset
     to: REQ-views-fief-page-whole-budget
@@ -1595,34 +1651,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-27e00a84c1ae
-  - type: covered_by
-    from: SYM-approval-views-app-answer-approvals-content-decode
-    to: TEST-approval-formats
-    created_at: 2026-12-24T14:44:29.395Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d1685115e34f
-  - type: implements
-    from: SYM-approval-views-app-answer-approvals-content-decode
-    to: REQ-approval-formats-one-text
-    created_at: 2026-12-24T14:44:29.461Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a5c3505a57d2
-  - type: executable_for
-    from: SYM-approval-views-app-answer-approvals-content-test-checktext
-    to: TEST-approval-formats
-    created_at: 2026-12-24T14:45:27.081Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-352401dc8ee8
-  - type: verified_by
-    from: SCEN-identity-audit-dead-core
-    to: TEST-core-audit-writer
-    created_at: 2026-12-25T14:27:50.792Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8c8af7ec7f2b
   - type: executable_for
     from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-peak
     to: TEST-core-fief-value

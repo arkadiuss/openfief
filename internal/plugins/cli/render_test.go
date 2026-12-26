@@ -135,6 +135,27 @@ func TestRenderProposalMarketData(t *testing.T) {
 	}
 }
 
+// TestRenderFiefInstruments checks that the install and an upgrade say that the plugin will
+// also learn what the owner's fiefs may trade, only when it asks for that (D-123).
+func TestRenderFiefInstruments(t *testing.T) {
+	t.Parallel()
+	for _, declared := range []bool{true, false} {
+		p := app.Proposal{
+			Plugin: plugins.Plugin{Name: "prices", Image: sampleImage, Manifest: plugins.Manifest{
+				Capabilities: []plugins.Capability{plugins.CapabilityConnector}, MarketData: true, FiefInstruments: declared,
+			}},
+			Decision: plugins.TrustDecision{Trust: plugins.Unverified, Signer: plugins.OpenFiefCI()},
+		}
+		if got := cli.RenderProposal(&p); strings.Contains(got, "so it learns what your fiefs may trade (D-123)") != declared {
+			t.Errorf("declared %v: summary\n%s", declared, got)
+		}
+		up := &app.UpgradeProposal{Proposal: p, From: p.Plugin, Diff: plugins.PermissionsDiff{Added: plugins.Permissions{FiefInstruments: declared}}}
+		if got := cli.RenderUpgrade(up); strings.Contains(got, "  + fiefs         each sync tells it the instruments your fiefs may trade (D-123)") != declared {
+			t.Errorf("declared %v: upgrade\n%s", declared, got)
+		}
+	}
+}
+
 func TestRenderProposalWithoutPermissions(t *testing.T) {
 	t.Parallel()
 	p := &app.Proposal{

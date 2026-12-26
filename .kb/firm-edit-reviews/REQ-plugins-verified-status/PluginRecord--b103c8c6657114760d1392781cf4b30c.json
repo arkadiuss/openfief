@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-verified-status",
+  "sourceFile": "internal/views/plugins.go",
+  "symbol": "PluginRecord",
+  "verdict": "keeps",
+  "note": "Keeps: the signature's fields are unchanged; new are the UID, the installation time and the two fields about what fiefs may trade. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
+  "codeHash": "sha256:662a4a27e7faf507e69033f6b950edff5acc0125c4efc0a75ffd906417d71496",
+  "startLine": 70,
+  "endLine": 119,
+  "recordedAt": "2026-12-26T01:51:17.271Z"
+}

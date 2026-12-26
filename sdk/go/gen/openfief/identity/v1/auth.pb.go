@@ -531,9 +531,9 @@ const (
 	// The owner approved a request with the passkey named, and it was not taken,
 	// because a rule could not be checked. The request stays open.
 	AuditAction_AUDIT_ACTION_APPROVAL_NOT_TAKEN AuditAction = 76
-	// A grant of the theses, the reviews and the owner's feedback of the fiefs in
-	// an account, a sleeve or the household was given; the entry names its holder,
-	// then its target.
+	// A grant of the theses and the agents' reviews of the fiefs in an account, a
+	// sleeve or the household was given; the entry names its holder, then its
+	// target.
 	AuditAction_AUDIT_ACTION_THESIS_GRANT_CREATED AuditAction = 77
 	// Such a grant ended; the entry names its holder, then its target.
 	AuditAction_AUDIT_ACTION_THESIS_GRANT_REVOKED AuditAction = 78

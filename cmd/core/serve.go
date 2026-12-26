@@ -329,13 +329,13 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 		case <-time.After(retryEvery):
 		}
 	}
-	callers, err := newPluginCallers(cl, now, log)
-	if err != nil {
-		return nil, err
-	}
 	var installed *viewskube.Plugins
 	if cl != nil {
 		installed = viewskube.NewPlugins(cl.dynamic, cl.namespace, discoveryResync)
+	}
+	callers, err := newPluginCallers(cl, installed, now, log)
+	if err != nil {
+		return nil, err
 	}
 	c, err := newCore(ctx, pool, cfg, now, log, callers.views, callers.browser, installed)
 	if err != nil {
@@ -354,6 +354,8 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 	// The cutover waits for the installed plugins to be read, so it runs in the background: until it has,
 	// a holder that is to be given the household grant views nothing under SpiceDB.
 	go c.settleGrants(ctx, log)
+	go c.access.startTheses(ctx, log)
+	go c.access.swept.report(ctx, sweptLate, log)
 	startCluster(ctx, c, cfg, cl, log)
 	startPluginAudit(ctx, pool, installed, now, log)
 	return c, nil
@@ -366,7 +368,9 @@ func (c *core) settleGrants(ctx context.Context, log *slog.Logger) {
 	if g := c.access.gate; g != nil && !g.wait(ctx) {
 		return // stopped while waiting for SpiceDB's key
 	}
-	grantsStartup(ctx, c.access.grants, c.access.reconcile, log)
+	if grantsStartup(ctx, c.access.grants, c.access.reconcile, log) {
+		c.access.swept.accounts.Store(true)
+	}
 }
 
 // startCluster starts, when the core runs in cluster cl, the watch of the

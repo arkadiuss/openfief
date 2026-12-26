@@ -5,6 +5,7 @@
   {{if .Unavailable}}
   <p class="alert alert-warn">The installed plugins can't be read now: the core can't reach the cluster.</p>
   {{else if .Plugins}}
+  {{if .PricesUnknown}}<p class="alert alert-warn" data-prices-unknown>OpenFief can't tell right now whether prices are missing.</p>{{end}}
   <div class="table"><table>
     <thead><tr><th scope="col">Instance</th><th scope="col">Capabilities</th><th scope="col">Trust</th><th scope="col">Status</th><th scope="col">Image digest</th></tr></thead>
     <tbody>
@@ -14,6 +15,8 @@
       <td>{{range $i, $c := .Capabilities}}{{if $i}}, {{end}}{{$c}}{{else}}none{{end}}{{if .RequestedCapabilities}}<br><span class="muted">requests {{range $i, $c := .RequestedCapabilities}}{{if $i}}, {{end}}{{$c}}{{end}}</span>{{end}}
         {{- if .MarketData}}<br><span class="pill pill-neutral">Market data</span><br><span class="muted">Each sync tells it every instrument you hold and the model portfolio's targets.</span>
         {{- else if .RequestedMarketData}}<br><span class="muted">Asks to be told every instrument you hold, as a market-data connector; not approved.</span>{{end}}
+        {{- if .FiefInstruments}}<br><span class="pill pill-neutral">Fiefs' instruments</span><br><span class="muted">Each sync also tells it the instruments your fiefs may trade.</span>
+        {{- else if .RequestedFiefInstruments}}<br><span class="muted">Asks to be told the instruments your fiefs may trade; not approved, so it isn't told.</span>{{end}}
         {{- if .ApprovedInstitutions}}<br><span class="muted">Books for {{range $i, $n := .ApprovedInstitutions}}{{if $i}}, {{end}}<span class="mono ident">{{$n}}</span>{{end}} only.</span>{{end}}
         {{- with unapproved .Institutions .ApprovedInstitutions}}<br><span class="muted">Asks to book for {{range $i, $n := .}}{{if $i}}, {{end}}<span class="mono ident">{{$n}}</span>{{end}}; not approved, so the core refuses its deliveries for them.</span>{{end}}
         {{- if .BondTerms}}<br><span class="pill pill-neutral">Bond terms</span><br><span class="muted">The treasury bond series terms it delivers value your bonds.</span>

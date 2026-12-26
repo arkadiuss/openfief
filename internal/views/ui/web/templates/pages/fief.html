@@ -97,6 +97,14 @@
   </dl>
 </section>
 
+{{if .GetTradable}}
+<section class="card" id="tradable" aria-labelledby="tradable-title">
+  <h2 id="tradable-title" class="eyebrow">What it may trade</h2>
+  {{with .NoPrice}}<p class="alert alert-warn">Some of these have no price from the last 30 days, and the rules let no order through without one. {{.}} <a href="/plugins">Open the plugins</a></p>{{end}}
+  <ul class="plain">{{range .GetTradable}}<li>{{template "fief-instrument" .GetInstrument}}{{if not .GetPriced}} <span class="pill pill-warn">No price</span>{{end}}</li>{{end}}</ul>
+</section>
+{{end}}
+
 <section class="card" id="thesis" aria-labelledby="thesis-title">
   <h2 id="thesis-title" class="eyebrow">Thesis</h2>
   {{with .Thesis}}

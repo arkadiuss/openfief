@@ -1,6 +1,7 @@
 package app_test
 
 import (
+	"cmp"
 	"context"
 	"encoding/base64"
 	"errors"
@@ -274,6 +275,69 @@ func TestNewCachingTokenReviewerTTL(t *testing.T) {
 			_, err := app.NewCachingTokenReviewer(&countingReviewer{}, tt.ttl, time.Now)
 			if !errors.Is(err, tt.wantErr) {
 				t.Errorf("NewCachingTokenReviewer(%v) error = %v, want %v", tt.ttl, err, tt.wantErr)
+			}
+		})
+	}
+}
+
+// installReviewer reviews tokens whose subject is their username, all valid but those in
+// gone, and calls during while it does.
+type installReviewer struct {
+	calls  int
+	gone   map[string]bool
+	during func()
+}
+
+func (r *installReviewer) ReviewToken(_ context.Context, token string) (string, error) {
+	r.calls++
+	if r.gone[token] {
+		return "", fmt.Errorf("%w: its account is gone", app.ErrUnauthenticated)
+	}
+	r.during()
+	return "sample", nil
+}
+
+// TestCachingTokenReviewerWithInstalls checks that an accepted token is trusted while its
+// plugin is the one it was reviewed for: after another was installed under the name it is
+// reviewed again, also when that happened during the review, and nothing is remembered while
+// nobody can tell which install it is or when the token claims to be another's.
+func TestCachingTokenReviewerWithInstalls(t *testing.T) {
+	t.Parallel()
+	own := jwtNamed("sample")
+	for name, tt := range map[string]struct {
+		token  string
+		before string // the install at the first review
+		during string // the one there when the review ends, before if empty
+		after  string // the one at the second
+		gone   bool   // whether the token is no longer valid then
+		calls  int
+	}{
+		"the same install":            {token: own, before: "one", after: "one", calls: 1},
+		"another, the token gone":     {token: own, before: "one", after: "two", gone: true, calls: 2},
+		"another, the token valid":    {token: own, before: "one", after: "two", calls: 2},
+		"replaced during the review":  {token: own, before: "one", during: "two", after: "two", gone: true, calls: 2},
+		"uninstalled":                 {token: own, before: "one", after: "", gone: true, calls: 2},
+		"not known":                   {token: own, before: "", after: "", calls: 2},
+		"a token that claims another": {token: jwtNamed("other"), before: "one", after: "one", calls: 2},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			install := tt.before
+			next := &installReviewer{gone: map[string]bool{}, during: func() { install = cmp.Or(tt.during, install) }}
+			cache, err := app.NewCachingTokenReviewer(next, app.DefaultTokenCacheTTL, start)
+			if err != nil {
+				t.Fatal(err)
+			}
+			cache.WithInstalls(func(string) string { return install })
+			if got, err := cache.ReviewToken(t.Context(), tt.token); err != nil || got != "sample" {
+				t.Fatalf("the first review = %q, %v", got, err)
+			}
+			install, next.gone[tt.token] = tt.after, tt.gone
+			if _, err := cache.ReviewToken(t.Context(), tt.token); errors.Is(err, app.ErrUnauthenticated) != tt.gone {
+				t.Errorf("the second review = %v, want it refused = %v", err, tt.gone)
+			}
+			if next.calls != tt.calls {
+				t.Errorf("%d reviews, want %d", next.calls, tt.calls)
 			}
 		})
 	}

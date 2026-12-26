@@ -1245,6 +1245,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6ab86373210a
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-heldmodel
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:33:52.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8048965334ad
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-endtheses
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:42:38.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75e1e6e03d40
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-endtheses
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:42:39.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cb8848bdddb
   - type: covered_by
     from: SYM-fiefvalue-fiefs-app-worth-closes
     to: TEST-core-fief-value
@@ -1294,6 +1315,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71b4a44eb3cb
+  - type: executable_for
+    from: SYM-fp-test-core-syncsonrecord
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:10:40.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a021b7d24119
+  - type: implements
+    from: SYM-fp-viewsv1-fieftradable-getpriced
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:37:09.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd57d060d764
+  - type: covered_by
+    from: SYM-fp-viewsv1-fieftradable-getpriced
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:37:09.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce8ed92061c3
+  - type: executable_for
+    from: SYM-fq-test-eodhd-fakeeodhd-usage
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:17:08.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd182ee9efcb
+  - type: executable_for
+    from: SYM-fq-test-eodhd-unreadable
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:18:12.302Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44ed147fb753
   - type: covered_by
     from: SYM-gateway-identity-audittrading-ispolicyversion
     to: TEST-identity-trading-audit-domain

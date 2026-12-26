@@ -59,7 +59,8 @@ func (t ThesisSyncer) UnprojectGrants(ctx context.Context, grants []identity.Gra
 }
 
 // ReconcileThesisGrants makes SpiceDB hold exactly the thesis grants load returns
-// and, with demo, the one every demo session has. It needs the model in place,
+// and, with demo, the one that gives a demo's sessions every thesis: nobody has a thesis
+// without a grant, so demo is only for a grant the owner gave them. It needs the model in place,
 // which Reconcile writes, so it runs after that; load runs under the Syncer's
 // lock, as Reconcile's does.
 func (s *Syncer) ReconcileThesisGrants(ctx context.Context, demo bool, load func(context.Context) ([]identity.Grant, error)) error {

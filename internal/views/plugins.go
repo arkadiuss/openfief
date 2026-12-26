@@ -4,6 +4,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // SignatureTrust is how far an installed plugin's image is trusted, as the
@@ -68,16 +69,22 @@ type Condition struct {
 // (status.effective.marketData) (D-123).
 type PluginRecord struct {
 	Instance string
+	// UID is metadata.uid, which tells an instance from a later one of the same name.
+	// Empty when unknown.
+	UID      string
 	Image    string
 	Deleting bool
 	// Generation is metadata.generation: the spec's, which the operator's
 	// apply of a new spec raises, and which the audit log keeps as the
 	// generation of an install or an upgrade (D-211). Zero when unknown.
 	Generation int64
-	Requested  []string
-	Effective  []string
-	Ready      Condition
-	Signature  Condition
+	// CreatedAt is metadata.creationTimestamp, when the instance was installed, to the
+	// second. Zero when unknown.
+	CreatedAt time.Time
+	Requested []string
+	Effective []string
+	Ready     Condition
+	Signature Condition
 	// BrowserPath is the browser path prefix the grant approves
 	// (status.effective.browserPaths, D-81): set for the view plugin the
 	// core proxies browsers to, which reads with the signed-in person's
@@ -93,6 +100,9 @@ type PluginRecord struct {
 	RequestsMarketData bool
 	// MarketData: the running version is one the grant approves.
 	MarketData bool
+	// RequestsFiefInstruments: its manifest asks to be told what fiefs may
+	// trade too; FiefInstruments: the grant approves that (D-123).
+	RequestsFiefInstruments, FiefInstruments bool
 	// RequestsBondTerms and RequestsIndexLevels: the manifest declares that
 	// it delivers them; BondTerms and IndexLevels: the grant approves that
 	// for the running version (spec.manifest and status.effective, D-179).
@@ -134,6 +144,9 @@ type Plugin struct {
 	RequestsMarketData bool
 	// MarketData: it is one, as the grant approves (D-123).
 	MarketData bool
+	// RequestsFiefInstruments: its manifest asks to be told what fiefs may
+	// trade too; FiefInstruments: the grant approves that (D-123).
+	RequestsFiefInstruments, FiefInstruments bool
 	// BondTerms and IndexLevels: the core stores the treasury bond series
 	// terms and market index levels it delivers, as the grant approves;
 	// RequestsBondTerms and RequestsIndexLevels: its manifest declares them
@@ -170,7 +183,10 @@ func PluginOf(r *PluginRecord) Plugin {
 
 		RequestsMarketData: r.RequestsMarketData,
 		MarketData:         r.MarketData,
-		Institutions:       slices.Clone(r.Institutions),
+
+		RequestsFiefInstruments: r.RequestsFiefInstruments,
+		FiefInstruments:         r.FiefInstruments,
+		Institutions:            slices.Clone(r.Institutions),
 
 		ApprovedInstitutions: slices.Clone(r.ApprovedInstitutions),
 

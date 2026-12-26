@@ -286,8 +286,8 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	if err != nil {
 		return fmt.Errorf("valuing the fief: %w", err)
 	}
-	if d.Connection, err = l.money.Connection(ctx, s.was); err != nil {
-		return fmt.Errorf("asking for the account's connection: %w", err)
+	if bad := l.leaseTo(ctx, s.was, d); bad != nil {
+		return bad
 	}
 	asked := *r
 	asked.Now, asked.Account = &now, d.Connection
@@ -310,6 +310,19 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	s.next, s.value, s.rules = next, fiefsapp.ValueAround(&now, &did.Now), rules != nil
 	d.Rest = did.Rest
 	s.decide(d)
+	return nil
+}
+
+// leaseTo keeps with the decision d the trading connection of the fief's account and the
+// install of its agent, as they are now.
+func (l *BudgetLedger) leaseTo(ctx context.Context, was *fiefsapp.Record, d *fiefsapp.Decision) error {
+	var err error
+	if d.Connection, err = l.money.Connection(ctx, was); err != nil {
+		return fmt.Errorf("asking for the account's connection: %w", err)
+	}
+	if d.AgentUID, err = l.money.AgentInstall(ctx, was); err != nil {
+		return fmt.Errorf("naming the agent: %w", err)
+	}
 	return nil
 }
 

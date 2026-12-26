@@ -1281,6 +1281,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-fd2e8f8aee8b
   - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handorderof
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:57:46.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d136989deed
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handorderof
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:57:46.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5992074983de
+  - type: covered_by
     from: SYM-m1-fiefs-app-rulesets-fiefs-hasapprovedrules
     to: TEST-core-fief-rules
     created_at: 2026-12-24T15:58:29.128Z
@@ -1518,3 +1532,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b98ad9168c2a
+  - type: constrains
+    from: REQ-plugins-eodhd-kept-listing
+    to: FACT-SUBJECT-PLUGINS-EODHD-LISTING
+    created_at: 2026-12-25T17:09:57.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b02bc78498f
+  - type: specified_by
+    from: REQ-plugins-eodhd-kept-listing
+    to: SCEN-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:09:57.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-073d1efad6a2
+  - type: implements
+    from: SYM-fp-ingest-pricing-ended
+    to: REQ-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:50:18.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ad5bffc7f13
+  - type: covered_by
+    from: SYM-fp-ingest-pricing-ended
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T18:50:18.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fe1a833f315
+  - type: constrains
+    from: REQ-ui-fief-without-price
+    to: FACT-SUBJECT-UI-FIEF-PRICES
+    created_at: 2026-12-25T19:34:21.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-828f38212ed0
+  - type: specified_by
+    from: REQ-ui-fief-without-price
+    to: SCEN-ui-fief-without-price
+    created_at: 2026-12-25T19:34:21.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddf27091f3f2

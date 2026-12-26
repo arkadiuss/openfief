@@ -69,6 +69,9 @@ type step struct {
 	swept  []execution.IntentID
 	// voiding is why it voided the fief's approval, if it did.
 	voiding fiefs.Voiding
+	// why is the cause of what became of the intents it moved, where their state doesn't say
+	// it.
+	why string
 	// note is an event of the order it changed besides those of the states, if
 	// any, and unmoved says that no state changed.
 	note    string
@@ -390,7 +393,7 @@ func (s *step) changes(p *Placed) []fiefsapp.Event {
 	}
 	if !s.unmoved {
 		e := p.event(s.approval)
-		e.Session, e.By = s.session, s.by
+		e.Session, e.By, e.Cause = s.session, s.by, s.why
 		if s.judged {
 			judged(&e, &p.Intent.RoutingDecision)
 		}
