@@ -20,12 +20,17 @@ import (
 	valuationapp "github.com/arkadiuss/openfief/internal/valuation/app"
 )
 
-// closesWithin is how many days before the first moment asked for a close may be from.
-// It is well over the five trading days after which none values a day (D-278), whatever
-// holidays are among them. The check of the drawdown limit takes older ones too, and misses
-// none by it: the day of a holding's last close is itself among the moments until a later
-// close is in, unless the fief bought the holding since.
+// closesWithin is how many days before the first moment asked for, and after the last, all
+// closes are read of. It is well over the five trading days after which none values a day
+// (D-278), whatever holidays are among them. The latest close from before those days is read
+// too: a holding counts at the latest price there is, however old (D-246).
 const closesWithin = 31
+
+// valuingPrices reads an instrument's stored prices with the latest from before the days asked
+// for: *valuationpg.Store.
+type valuingPrices interface {
+	PricesValuing(ctx context.Context, instrument string, from, to kernel.Date) ([]valuation.Price, error)
+}
 
 // priceChecks tells how the stored prices compare with other sources':
 // *valuationapp.CrossChecks.
@@ -38,7 +43,7 @@ var _ priceChecks = (*valuationapp.CrossChecks)(nil)
 // storedCloses tell the closes that fiefs are valued by, from what the instruments' own
 // sources delivered (D-94), with no network call.
 type storedCloses struct {
-	prices    pricesBetween
+	prices    valuingPrices
 	checks    priceChecks
 	calendars executionapp.Calendars
 }
@@ -101,8 +106,8 @@ func readingClosesOnce(ctx context.Context) context.Context {
 	return context.WithValue(ctx, closesReadKey{}, &closesRead{of: map[ledger.Instrument]*pricesRead{}})
 }
 
-// pricesRead are the stored prices of an instrument from the day from to the day to, in date
-// order, and the days of those that are disputed: whose price another source's differs from, which
+// pricesRead are the stored prices of an instrument from the day from to the day to, with the
+// latest from before them, in date order, and the days of those that are disputed: whose price another source's differs from, which
 // the owner hasn't acknowledged.
 type pricesRead struct {
 	from, to kernel.Date
@@ -120,24 +125,19 @@ func (s *storedCloses) read(ctx context.Context, ins []ledger.Instrument, moment
 	if !ok {
 		once = &closesRead{of: map[ledger.Instrument]*pricesRead{}}
 	}
-	var lacking []string
 	read := map[ledger.Instrument]*pricesRead{}
 	for _, in := range ins {
 		if had := once.of[in]; had != nil && had.covers(need) {
 			continue
 		}
 		p := &pricesRead{from: need.from, to: need.to}
-		if p.prices, err = s.prices.PricesBetween(ctx, in.String(), p.from, p.to); err != nil {
+		if p.prices, err = s.prices.PricesValuing(ctx, in.String(), p.from, p.to); err != nil {
 			return nil, fmt.Errorf("the stored closes of %s: %w", in, err)
 		}
-		read[in], lacking = p, append(lacking, in.String())
+		read[in] = p
 	}
-	disputed, err := s.disputed(ctx, lacking, need.from)
-	if err != nil {
+	if err := s.check(ctx, read); err != nil {
 		return nil, err
-	}
-	for in, p := range read {
-		p.disputed = disputed[in.String()]
 	}
 	maps.Copy(once.of, read) // only now that it is known which are disputed
 	out := make(map[ledger.Instrument]*pricesRead, len(ins))
@@ -145,6 +145,31 @@ func (s *storedCloses) read(ctx context.Context, ins []ledger.Instrument, moment
 		out[in] = once.of[in].within(need)
 	}
 	return out, nil
+}
+
+// check adds which of the prices read are disputed. The checks of an instrument's prices are read
+// from its oldest one on.
+func (s *storedCloses) check(ctx context.Context, read map[ledger.Instrument]*pricesRead) error {
+	from := map[kernel.Date][]string{}
+	for in, p := range read {
+		oldest := p.from
+		if len(p.prices) > 0 && p.prices[0].Date.Before(oldest) {
+			oldest = p.prices[0].Date
+		}
+		from[oldest] = append(from[oldest], in.String())
+	}
+	for oldest, instruments := range from {
+		disputed, err := s.disputed(ctx, instruments, oldest)
+		if err != nil {
+			return err
+		}
+		for in, p := range read {
+			if of, ok := disputed[in.String()]; ok {
+				p.disputed = of
+			}
+		}
+	}
+	return nil
 }
 
 // readFor returns the days, without their prices, that closes at the moments need.
@@ -166,15 +191,18 @@ func (p *pricesRead) covers(need *pricesRead) bool {
 	return !need.from.Before(p.from) && !need.to.After(p.to)
 }
 
-// within returns those of the days of need.
+// within returns those of the days of need, with the latest from before them.
 func (p *pricesRead) within(need *pricesRead) *pricesRead {
-	out := &pricesRead{from: need.from, to: need.to, disputed: p.disputed}
+	first, last := 0, len(p.prices)
 	for i := range p.prices {
-		if day := p.prices[i].Date; !day.Before(need.from) && !day.After(need.to) {
-			out.prices = append(out.prices, p.prices[i])
+		if day := p.prices[i].Date; day.Before(need.from) {
+			first = i
+		} else if day.After(need.to) {
+			last = i
+			break
 		}
 	}
-	return out
+	return &pricesRead{from: need.from, to: need.to, prices: p.prices[first:last], disputed: p.disputed}
 }
 
 // disputed returns, by instrument as the prices write it, the days from the day from on whose
@@ -182,9 +210,6 @@ func (p *pricesRead) within(need *pricesRead) *pricesRead {
 // the prices are read, so that none of them is newer than its check.
 func (s *storedCloses) disputed(ctx context.Context, instruments []string, from kernel.Date) (map[string]map[kernel.Date]bool, error) {
 	out := map[string]map[kernel.Date]bool{}
-	if len(instruments) == 0 {
-		return out, nil
-	}
 	checks, err := s.checks.PriceChecksSince(ctx, instruments, from)
 	if err != nil {
 		return nil, fmt.Errorf("the price checks: %w", err)

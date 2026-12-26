@@ -114,6 +114,27 @@ func (s *Store) PricesBetween(ctx context.Context, instrument string, from, to k
 	return out, nil
 }
 
+// PricesValuing is PricesBetween with the latest price from before from too, however old it is: the
+// one there is on from until a later one comes.
+func (s *Store) PricesValuing(ctx context.Context, instrument string, from, to kernel.Date) ([]valuation.Price, error) {
+	src, ok, err := s.SourceOf(ctx, valuation.PriceSeries(instrument))
+	if err != nil || !ok {
+		return nil, err
+	}
+	var before *string
+	err = s.pool.QueryRow(ctx, "SELECT max(date)::text FROM valuation.prices WHERE instrument = $1 AND source = $2 AND date < $3",
+		instrument, src.Source, from.String()).Scan(&before)
+	if err != nil {
+		return nil, fmt.Errorf("finding the latest price of %s: %w", instrument, err)
+	}
+	if before != nil {
+		if from, err = kernel.ParseDate(*before); err != nil {
+			return nil, fmt.Errorf("%w: price of %s: %w", ErrCorrupt, instrument, err)
+		}
+	}
+	return s.PricesBetween(ctx, instrument, from, to)
+}
+
 // scanPrice reads one price row without its volume, for a caller that compares closes alone.
 func scanPrice(row pgx.CollectableRow) (valuation.Price, error) {
 	var instrument, day, closing, currency, source string

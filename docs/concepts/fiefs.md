@@ -87,7 +87,7 @@ The value is known as a whole or not at all. Nothing stands in for a close that 
 
 | Reason | When |
 |---|---|
-| `no_price` | no close of it from the 31 days before is stored. An older one can only be from before the fief bought it, so it would value nothing either |
+| `no_price` | no close of it is stored |
 | `price_too_old` | its latest close is more than five trading days old (D-278); the check of the limit takes it all the same |
 | `price_before_buy` | for the check of the limit alone: that close, or one of a market without a calendar, is from before the fief last bought the instrument |
 | `other_currency` | its close is in another currency than the lease |
@@ -100,7 +100,7 @@ The value is known as a whole or not at all. Nothing stands in for a close that 
 | `no_history` | what the fief held then was never stored, as for one opened before it was |
 | `flow_unvalued` | a gain it swept has no value yet |
 
-The closes and their price checks are read for the instruments that were held alone, from 31 days before the first moment to value on. The list of the fiefs reads those of an instrument once however many fiefs hold it, and so does each round of the drawdown watch (`readingClosesOnce`, [fiefvalue.go](../../cmd/core/fiefvalue.go)). Nothing is kept for the next one, so a price that the owner acknowledges counts from then on.
+The closes and their price checks are read for the instruments that were held alone, from 31 days before the first moment to value on, and with the latest one from before those days, however old: a holding counts at the latest price there is (D-246, `Store.PricesValuing`). The list of the fiefs reads those of an instrument once however many fiefs hold it, and so does each round of the drawdown watch (`readingClosesOnce`, [fiefvalue.go](../../cmd/core/fiefvalue.go)). Nothing is kept for the next one, so a price that the owner acknowledges counts from then on.
 
 A known value may still rest on closes up to five trading days old. `Book.OldestClose` returns the day of the oldest, and no day for a fief that holds only cash.
 

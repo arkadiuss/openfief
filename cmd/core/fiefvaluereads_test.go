@@ -19,16 +19,16 @@ import (
 
 // countedReads note what is read of the stored prices, and fail a read of the checks with err.
 type countedReads struct {
-	pricesBetween
+	valuingPrices
 	priceChecks
 
 	prices, checks []string
 	err            error
 }
 
-func (c *countedReads) PricesBetween(ctx context.Context, instrument string, from, to kernel.Date) ([]valuation.Price, error) {
+func (c *countedReads) PricesValuing(ctx context.Context, instrument string, from, to kernel.Date) ([]valuation.Price, error) {
 	c.prices = append(c.prices, instrument+" from "+from.String())
-	return c.pricesBetween.PricesBetween(ctx, instrument, from, to) //nolint:wrapcheck // it stands in for the store
+	return c.valuingPrices.PricesValuing(ctx, instrument, from, to) //nolint:wrapcheck // it stands in for the store
 }
 
 func (c *countedReads) PriceChecksSince(ctx context.Context, instruments []string, from kernel.Date) ([]valuation.PriceCheck, error) {
@@ -56,7 +56,7 @@ func (f *valuedFixture) counted(t *testing.T) *countedReads {
 	t.Helper()
 	closes, err := newStoredCloses(f.pool, f.venue)
 	noErr(t, "the closes", err)
-	out := &countedReads{pricesBetween: closes.prices, priceChecks: closes.checks}
+	out := &countedReads{valuingPrices: closes.prices, priceChecks: closes.checks}
 	closes.prices, closes.checks = out, out
 	f.valuedBy(fiefsapp.NewWorth(f.store, closes, time.UTC))
 	return out
@@ -141,5 +141,60 @@ func TestPricesWhoseChecksFailAreReadAgain(t *testing.T) {
 	noErr(t, "reading older closes", err)
 	if got[0][f.in].Unknown != fiefs.UnknownNoPrice || got[1][f.in].Unknown != fiefs.UnknownPriceDisputed || len(down.checks) != 3 {
 		t.Errorf("the closes are %+v after %v", got, down.checks)
+	}
+}
+
+// TestTheLatestCloseIsReadAtAnyAge asks for the close long after the only one there is, further than
+// the days that all closes are read of (D-246): it is the same whatever was asked for before under
+// the same request, and disputed when another source says so.
+func TestTheLatestCloseIsReadAtAnyAge(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.closeOf(t, "2026-03-02", "100")
+	f.crossCheck(t, "2026-03-02", "150")
+	closes, err := newStoredCloses(f.pool, f.venue)
+	noErr(t, "the closes", err)
+	want := func(once context.Context, why fiefs.UnknownWhy) {
+		t.Helper()
+		for _, day := range []string{"2026-05-01", "2026-05-02", "2026-03-20", "2026-05-01"} {
+			f.on(t, day)
+			got, err := closes.ClosesAt(once, []ledger.Instrument{f.in}, []time.Time{f.at})
+			noErr(t, "reading the close", err)
+			if c := got[0][f.in]; c.Day != demoDate(t, "2026-03-02") || c.Unknown != why || !c.Price.Equal(zloty(t, "100")) {
+				t.Errorf("the close on %s is %+v, want the one of 2 March, unknown as %q", day, c, why)
+			}
+		}
+	}
+	want(t.Context(), fiefs.UnknownPriceDisputed)
+	want(readingClosesOnce(t.Context()), fiefs.UnknownPriceDisputed)
+	f.acknowledge(t)
+	want(t.Context(), "")
+	want(readingClosesOnce(t.Context()), "")
+}
+
+// TestAHoldingCountsAtItsLatestCloseAtAnyAge leaves a fief with the close of 2 March for 60 days:
+// its limit is checked by it (D-246), until the fief buys more, for a price there is no close of.
+func TestAHoldingCountsAtItsLatestCloseAtAnyAge(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.holding(t)
+	f.on(t, "2026-05-01")
+	worth := func() fiefsapp.WorthNow {
+		t.Helper()
+		r := f.get(t, "fief-1")
+		now, err := f.worth.Current(t.Context(), &r)
+		noErr(t, "valuing the fief", err)
+		return now
+	}
+	// 40 units at 100 with 999 in cash.
+	if got := worth(); got.Latest == nil || !got.Latest.Value.Equal(zloty(t, "4999")) || got.Oldest != demoDate(t, "2026-03-02") || got.Strict != nil {
+		t.Errorf("60 days later the fief is worth %+v, want 4999 PLN by the close of 2 March, and nothing strict", got)
+	}
+	if got := f.check(t); got.Unwatched() {
+		t.Error("60 days later the limit isn't checked")
+	}
+	f.buy(t, "fief-1", "buy-2", 1)
+	if got := worth(); got.Unknown == nil || got.Unknown.Why != fiefs.UnknownPriceBeforeBuy {
+		t.Errorf("once more was bought the fief is worth %+v, want it unknown for that", got)
 	}
 }
