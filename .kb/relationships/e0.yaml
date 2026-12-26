@@ -1714,3 +1714,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70328867eaa2
+  - type: verified_by
+    from: SCEN-demo-day-volume
+    to: TEST-demo-day-volume
+    created_at: 2026-12-24T18:27:22.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddaa96918f7d
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-fiefpermission
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:11:02.550Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87f4350ecb6f
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-fiefpermission
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:11:02.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25752eec5a5a
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesfixture-look
+    to: TEST-core-wakes
+    created_at: 2026-12-24T19:02:04.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a46ec5ed58a2
+  - type: verified_by
+    from: SCEN-orchestration-cleared-kill
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:27:16.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-496603a4b000
+  - type: verified_by
+    from: SCEN-orchestration-cleared-kill
+    to: TEST-orchestration-decide
+    created_at: 2026-12-25T01:27:16.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7174ad79af9a
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-reported
+    to: REQ-execution-simulated-broker-connection
+    created_at: 2026-12-24T17:07:19.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa71544c845f
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-reported
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:07:19.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72c8f6c095e5
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-reported
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:07:19.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-670c55b6253f
+  - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:59:52.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d7c1592cedc
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses
+    to: REQ-execution-stored-closes
+    created_at: 2026-12-25T01:59:53.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d340d3ae430d
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-on
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:03:52.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27f601008ba0
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractsmallsales
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:10:42.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a13780aaa24
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingdays-test-tradesswept
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:23:16.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c57a96740ae

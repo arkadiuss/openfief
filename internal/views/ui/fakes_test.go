@@ -557,6 +557,8 @@ type fakeRead struct {
 	pluginsUnavailable bool
 	// noAccounts makes ListAccounts list none, as on a fresh install.
 	noAccounts bool
+	// syncs are statuses ListSyncStatuses lists besides its own.
+	syncs []*viewsv1.SyncStatus
 	// syncsUnavailable makes ListSyncStatuses fail, as a core that can't
 	// read its database does.
 	syncsUnavailable bool
@@ -975,6 +977,8 @@ type harness struct {
 	// approvals is the core's ApprovalService (D-244), which serves no kind until
 	// a test says.
 	approvals *fakeApprovals
+	// fiefs is the core's FiefService (D-239), without a fief until a test says.
+	fiefs     *fakeFiefs
 	handler   http.Handler
 	tokenFile string
 }
@@ -1015,9 +1019,11 @@ func newHarnessWith(t *testing.T, log *slog.Logger, mod func(*Config)) *harness 
 	h.modelSettings = newFakeModelSettings()
 	h.theses = newFakeTheses()
 	h.approvals = &fakeApprovals{}
+	h.fiefs = &fakeFiefs{}
 	mux := http.NewServeMux()
 	mux.Handle(thesisv1connect.NewThesisServiceHandler(h.theses))
 	mux.Handle(identityv1connect.NewApprovalServiceHandler(h.approvals))
+	mux.Handle(viewsv1connect.NewFiefServiceHandler(h.fiefs))
 	mux.Handle(modelsv1connect.NewModelSettingsServiceHandler(h.modelSettings))
 	mux.Handle(portfoliov1connect.NewMaintainerServiceHandler(h.maintainer))
 	mux.Handle(identityv1connect.NewAuthServiceHandler(h.auth))
@@ -1055,6 +1061,7 @@ func newHarnessWith(t *testing.T, log *slog.Logger, mod func(*Config)) *harness 
 		ModelSettings:   modelsv1connect.NewModelSettingsServiceClient(openfief.CoreHTTPClient(openfief.TokenFile{Path: h.tokenFile}), core.URL),
 		Theses:          thesisv1connect.NewThesisServiceClient(openfief.CoreHTTPClient(openfief.TokenFile{Path: h.tokenFile}), core.URL),
 		Approvals:       identityv1connect.NewApprovalServiceClient(openfief.CoreHTTPClient(openfief.TokenFile{Path: h.tokenFile}), core.URL),
+		Fiefs:           viewsv1connect.NewFiefServiceClient(openfief.CoreHTTPClient(openfief.TokenFile{Path: h.tokenFile}), core.URL),
 		Read:            viewsv1connect.NewReadServiceClient(core.Client(), core.URL),
 		Today:           func() kernel.Date { return mustDate(t, "2026-04-01") },
 		Settings:        valuationv1connect.NewSettingsServiceClient(openfief.CoreHTTPClient(openfief.TokenFile{Path: h.tokenFile}), core.URL),

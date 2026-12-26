@@ -1539,6 +1539,111 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09aa77942196
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefturnover-test-noturnovers-turnover
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:37:06.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eee5fa62a80b
+  - type: executable_for
+    from: SYM-m1-views-fief-test-testfiefhistorycursors
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:36:24.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a304002442cd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-type
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:48:05.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faac6c5bf862
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-type
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:48:05.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-659ab12329c2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefstate-type
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:48:05.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b418033c7b44
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-string
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:48:46.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-535a8565f247
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:48:46.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c3b77b7d32b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefmode-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:48:46.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-226395d939aa
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-getwhat
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:16:55.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bd9ef978ae6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-getwhat
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:16:55.332Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67790c54e9b8
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-getwhat
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:16:55.359Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a056b0521bc
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-calendar-check
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:46:44.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-338bcf724ca0
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-calendar-check
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:46:44.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5f901665a53
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-teststopisaskedforuntilitworks
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:07:59.272Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75a0f98ea85a
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-teststophasajobofitsown
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:08:14.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3057ec0173e3
   - type: covered_by
     from: SYM-gateway-execution-app-answering-budgetledger-bookanswered
     to: TEST-core-kept-fill-answers
@@ -1581,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73a04e9ec1dd
+  - type: executable_for
+    from: SYM-m1-execution-scope-test-testthescopelimitswhatisbought
+    to: TEST-execution-scope
+    created_at: 2026-12-25T09:49:04.317Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-486b8dd4943c
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-moved
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:56:36.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-998bd8a9a6d0

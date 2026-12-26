@@ -92,8 +92,8 @@ func TestCloses(t *testing.T) {
 		t.Fatalf("Closes: %v", err)
 	}
 	want := []eodhd.Close{
-		closing(t, "2025-01-02", "100.52"), closing(t, "2025-01-03", "101.075"),
-		closing(t, "2025-01-06", "101.37"), closing(t, "2025-01-07", "102"),
+		traded(t, closing(t, "2025-01-02", "100.52"), "12345"), traded(t, closing(t, "2025-01-03", "101.075"), "23456"),
+		traded(t, closing(t, "2025-01-06", "101.37"), "3456"), traded(t, closing(t, "2025-01-07", "102"), "4567"),
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("Closes (-want +got):\n%s", diff)
@@ -109,7 +109,8 @@ func TestClosesWholeHistory(t *testing.T) {
 		t.Fatalf("Closes: %v", err)
 	}
 	want := []eodhd.Close{
-		closing(t, "2001-01-02", "1505.12"), closing(t, "2001-01-03", "1522.6"), closing(t, "2001-01-04", "1519.99"),
+		traded(t, closing(t, "2001-01-02", "1505.12"), "0"), traded(t, closing(t, "2001-01-03", "1522.6"), "0"),
+		traded(t, closing(t, "2001-01-04", "1519.99"), "0"),
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("Closes (-want +got):\n%s", diff)
@@ -151,7 +152,8 @@ func TestClientRejects(t *testing.T) {
 		wantErr error
 	}{
 		{name: "wrong API key", status: http.StatusUnauthorized, body: "Unauthenticated", wantErr: eodhd.ErrUnexpectedStatus},
-		{name: "plan limit used up", status: http.StatusPaymentRequired, wantErr: eodhd.ErrUnexpectedStatus},
+		{name: "plan limit used up", status: http.StatusPaymentRequired, wantErr: eodhd.ErrQuotaUsedUp},
+		{name: "too many requests in a minute", status: http.StatusTooManyRequests, wantErr: eodhd.ErrTooManyRequests},
 		{name: "server error", status: http.StatusInternalServerError, wantErr: eodhd.ErrUnexpectedStatus},
 		{name: "not JSON", status: http.StatusOK, body: "<html>", wantErr: eodhd.ErrMalformedResponse},
 		{name: "an error object", status: http.StatusOK, body: `{"error":"x"}`, wantErr: eodhd.ErrMalformedResponse},

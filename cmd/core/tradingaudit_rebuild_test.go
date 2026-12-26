@@ -177,7 +177,9 @@ func (r *rebuilt) addFief(refs map[identity.RefKind]string) error {
 			return fmt.Errorf("%w: the fief %s came to %s with no version of its thesis", errNotRebuilt, id, to)
 		}
 	}
-	if a := refs[identity.RefApproval]; a != "" {
+	// A reactivation that brings rules is one decision with two entries: the rules' and its own.
+	twice := (change == "reapprove" || change == "change_rules") && slices.Contains(f.approvals, refs[identity.RefApproval])
+	if a := refs[identity.RefApproval]; a != "" && !twice {
 		f.approvals = append(f.approvals, a)
 	}
 	return nil

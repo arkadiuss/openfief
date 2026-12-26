@@ -200,10 +200,20 @@ func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID, ownerSession OwnerSes
 	return s.move(ctx, id, &Event{Kind: "fief." + string(fiefs.EventWithdraw), Session: ownerSession, By: proposer(ownerSession)}, fiefs.EventWithdraw, (*fiefs.Fief).Withdraw)
 }
 
-// Activate opens an approved fief's lease. It fails with ErrKilled while a
-// kill stands over the fief.
+// Activate opens an approved fief's lease. It fails with ErrNoRuleSet unless the
+// fief's approval gave it a rule set (ApproveWithRules), since its scope is set by then
+// (D-239), and with ErrKilled while a kill stands over the fief.
 func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
-	return s.move(ctx, id, &Event{Kind: "fief." + string(fiefs.EventActivate)}, fiefs.EventActivate, (*fiefs.Fief).Activate)
+	e := &Event{Kind: "fief." + string(fiefs.EventActivate)}
+	return s.inTx(ctx, fiefs.EventActivate, func(ctx context.Context) error {
+		return s.apply(ctx, id, e, nil, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
+			next, err := r.Fief.Activate()
+			if err != nil {
+				return fiefs.Fief{}, nil, err //nolint:wrapcheck // the caller says which change failed
+			}
+			return next, nil, s.hasApprovedRules(ctx, id)
+		})
+	})
 }
 
 // Expire closes an approved fief that was not activated in time, which gives

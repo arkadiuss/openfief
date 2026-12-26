@@ -215,6 +215,8 @@ func actionKinds() map[AuditAction][]RefKind {
 		ActionScriptTokenRevoked:      {RefScriptToken},
 		ActionGrantCreated:            grantRefKinds(),
 		ActionGrantRevoked:            grantRefKinds(),
+		ActionThesisGrantCreated:      grantRefKinds(),
+		ActionThesisGrantRevoked:      grantRefKinds(),
 		ActionModelCall:               {RefModelRole, RefModel, RefModelCall},
 		ActionModelCallResult:         {RefModelRole, RefModel, RefModelCall, RefModelError},
 
@@ -237,9 +239,11 @@ func grantRefKinds() []RefKind {
 	return []RefKind{RefPerson, RefScriptToken, RefViewPlugin, RefAccount, RefSleeve, RefHousehold}
 }
 
-// isGrantAction reports whether a is one of the two actions whose entries
-// name a grant: exactly its holder, then its target.
-func isGrantAction(a AuditAction) bool { return a == ActionGrantCreated || a == ActionGrantRevoked }
+// isGrantAction reports whether a is one of the actions whose entries name a
+// grant, of an account or of the theses: exactly its holder, then its target.
+func isGrantAction(a AuditAction) bool {
+	return a == ActionGrantCreated || a == ActionGrantRevoked || a == ActionThesisGrantCreated || a == ActionThesisGrantRevoked
+}
 
 // AuditActions returns every audit action, sorted.
 func AuditActions() []AuditAction {
@@ -844,10 +848,10 @@ const (
 // on or off, the Ask box's opinions (D-225) on or off, each role's route and each
 // data tier's models.
 func ModelSettings() []string {
-	const count = 16 // two for the switch, six toggles, two for opinions, two routes and four tiers
+	const count = 18 // two for the switch, eight toggles, two for opinions, two routes and four tiers
 	out := make([]string, 0, count)
 	out = append(out, "switch:on", "switch:off", "opinions:on", "opinions:off")
-	for _, f := range []string{roleAsk, roleMaintainer, "mcp"} {
+	for _, f := range []string{roleAsk, roleMaintainer, "mcp", "agents"} {
 		out = append(out, "feature:"+f+":on", "feature:"+f+":off")
 	}
 	for _, r := range []string{roleAsk, roleMaintainer} {

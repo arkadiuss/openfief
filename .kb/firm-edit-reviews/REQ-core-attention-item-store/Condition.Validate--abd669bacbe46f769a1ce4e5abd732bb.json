@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-core-attention-item-store",
+  "sourceFile": "internal/attention/item.go",
+  "symbol": "Condition.Validate",
+  "verdict": "keeps",
+  "note": "One check more: a count must be the one its detail starts with; kind, subject and detail are validated as before. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:ed7e398af7d40da043c115b5a0f7747af6edcc9b348b8dd7ab7c020b6e6d4293",
+  "codeHash": "sha256:29263115df52514421800c8f9d29c77bcd0516d0cb35c80048babb7cd4e9cb65",
+  "startLine": 168,
+  "endLine": 181,
+  "recordedAt": "2026-12-25T12:31:46.582Z"
+}

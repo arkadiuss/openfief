@@ -19,14 +19,15 @@ func (f *fakeRead) ListSyncStatuses(_ context.Context, r *connect.Request[viewsv
 		return nil, err
 	}
 	var down bool
-	f.locked(func() { down = f.syncsUnavailable })
+	var more []*viewsv1.SyncStatus
+	f.locked(func() { down, more = f.syncsUnavailable, f.syncs })
 	if down {
 		return nil, codeErr(connect.CodeUnavailable, nil)
 	}
-	return connect.NewResponse(&viewsv1.ListSyncStatusesResponse{Statuses: []*viewsv1.SyncStatus{
+	return connect.NewResponse(&viewsv1.ListSyncStatusesResponse{Statuses: append([]*viewsv1.SyncStatus{
 		{ConnectorInstance: "nbp-fx", LastAttemptAt: "2026-03-31T18:00:00Z", LastSuccessAt: "2026-03-31T18:00:00Z"},
 		{ConnectorInstance: "xtb-main", LastAttemptAt: "2026-03-03T07:00:00Z", Failures: 3, FailingSince: "2026-03-03T06:00:00Z", KeepsFailing: true},
-	}}), nil
+	}, more...)}), nil
 }
 
 // ListActivity lists a sync into the synthetic account and a coupon.

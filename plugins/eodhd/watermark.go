@@ -16,6 +16,9 @@ var errBadWatermark = errors.New("watermark is not this connector's")
 // by its name. It travels as JSON; encoding/json writes map keys sorted, so
 // the same marks always give the same text.
 type watermark struct {
+	// Waiting are the ISINs and index names EODHD refused in the last sync, in the
+	// order they come first in the next one (inOrder).
+	Waiting []string          `json:"waiting,omitempty"`
 	Prices  map[string]string `json:"prices,omitempty"`
 	Indices map[string]string `json:"indices,omitempty"`
 }
@@ -46,9 +49,10 @@ func parseWatermark(s string) (watermark, error) {
 	return w, nil
 }
 
-// nextFrom is the first day to ask for key, whose marks are in marks: the
-// day after its mark, or start without one; and whether that day is due,
-// on or before today.
+// nextFrom is the first day to ask for key, whose marks are in marks: its
+// mark, or start without one; and whether that day is due, on or before
+// today. The marked day is asked for again, since what EODHD had of it may
+// have been a part of the day only, with a volume and a close to correct.
 func nextFrom(marks map[string]string, key string, start, today kernel.Date) (kernel.Date, bool) {
 	mark, ok := marks[key]
 	if !ok {
@@ -58,14 +62,13 @@ func nextFrom(marks map[string]string, key string, start, today kernel.Date) (ke
 	if err != nil { // parseWatermark checked every mark
 		return start, !start.After(today)
 	}
-	next := last.AddDays(1)
-	return next, !next.After(today)
+	return last, !last.After(today)
 }
 
 // String is the watermark's text; no marks at all is empty, like a first
 // sync's.
 func (w watermark) String() string {
-	if len(w.Prices) == 0 && len(w.Indices) == 0 {
+	if len(w.Prices) == 0 && len(w.Indices) == 0 && len(w.Waiting) == 0 {
 		return ""
 	}
 	b, err := json.Marshal(w)

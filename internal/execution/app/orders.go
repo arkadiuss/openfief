@@ -52,7 +52,7 @@ func (l *BudgetLedger) Approve(ctx context.Context, id execution.IntentID, by fi
 	if err = l.notKilled(ctx, &was); err != nil {
 		return Approved{}, fmt.Errorf("approving the intent: %w", err)
 	}
-	book, err := l.rulebook(ctx, was.Intent.Fief, was.Intent.Instrument)
+	book, err := l.rulebookToRoute(ctx, &was.Intent)
 	if err != nil {
 		return Approved{}, fmt.Errorf("approving the intent: %w", err)
 	}
@@ -121,7 +121,7 @@ func (l *BudgetLedger) stateToRoute(ctx context.Context, book *rulebook, s *step
 	if err := l.stillHolds(ctx, book, s.was.Fief.ID, at); err != nil {
 		return nil, err
 	}
-	return l.state(ctx, book, s.was, at)
+	return book.state(s.was, at), nil
 }
 
 // approved does what came of the second check of p's intent.
@@ -157,7 +157,7 @@ func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcom
 	if err = l.notKilled(ctx, &was); err != nil {
 		return Outcome{}, fmt.Errorf("routing the intent: %w", err)
 	}
-	book, err := l.rulebook(ctx, was.Intent.Fief, was.Intent.Instrument)
+	book, err := l.rulebookToRoute(ctx, &was.Intent)
 	if err != nil {
 		return Outcome{}, fmt.Errorf("routing the intent: %w", err)
 	}
@@ -191,14 +191,42 @@ func (l *BudgetLedger) Route(ctx context.Context, id execution.IntentID) (Outcom
 }
 
 // Waiting returns every fief's intents that hold a reservation and are no order yet,
-// oldest first. After a restart the caller routes those reserved (Route), and expires
-// those past their expiry (Expire).
+// oldest first. After a restart the caller routes those reserved (Route), and ends those
+// past their own expiry or their fief's scope's (Expire): one that awaits the owner would
+// otherwise hold its reservation until the owner answers.
 func (l *BudgetLedger) Waiting(ctx context.Context) ([]Waiting, error) {
 	out, err := l.store.Waiting(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("listing the waiting intents: %w", err)
 	}
+	ends := map[fiefs.ID]time.Time{}
+	for i := range out {
+		w := &out[i]
+		if w.Origin != execution.OriginAgent {
+			continue
+		}
+		at, known := ends[w.Fief]
+		if !known {
+			at = l.scopeEnds(ctx, w.Fief)
+			ends[w.Fief] = at
+		}
+		w.ScopeEndsAt = at
+	}
 	return out, nil
+}
+
+// scopeEnds returns when the fief's scope expires, zero when its rules can't be read. That
+// ends no intent and keeps no other from being listed: without rules none is routed either.
+func (l *BudgetLedger) scopeEnds(ctx context.Context, fief fiefs.ID) time.Time {
+	policy, err := l.sources.Policy(ctx, fief)
+	if err != nil {
+		return time.Time{}
+	}
+	at, err := execution.ScopeEnds(policy.Params)
+	if err != nil {
+		return time.Time{}
+	}
+	return at.UTC()
 }
 
 // Deny ends an intent the owner denied and releases its reservation. ownerSession is the
@@ -214,33 +242,64 @@ func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID, ownerSes
 	})
 }
 
-// Expire ends an intent that expired before it was routed and releases its
-// reservation. A routed one's expiry cancels its order (Cancel). While a transaction is held
-// for the intent it fails with ErrHeldForOwner: only the owner ends that one.
+// Expire ends an intent that expired before it was routed, by its own expiry or, for an
+// agent's, its fief's scope's, and releases its reservation. Both are read again here, with
+// the fief held and by the database's time, so one whose end the owner put off meanwhile
+// keeps waiting: nothing changes then, and Outcome.Released is empty. A routed one's expiry
+// cancels its order (Cancel). While a transaction is held for the intent it fails with
+// ErrHeldForOwner: only the owner ends that one.
 func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.endUnheld(ctx, id, "", (*execution.Intent).Expire)
+	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
+		if _, err := p.Intent.Expire(); err != nil {
+			return fmt.Errorf("ending the intent: %w", err)
+		}
+		over, err := l.over(ctx, p)
+		if err != nil {
+			return err
+		}
+		if !over {
+			s.same = true
+			return nil
+		}
+		return l.endUnheld(ctx, s, p, (*execution.Intent).Expire)
+	})
+}
+
+// over says whether the intent's own expiry or its fief's scope's has passed. An end that is
+// zero never does.
+func (l *BudgetLedger) over(ctx context.Context, p *Placed) (bool, error) {
+	at, err := l.now(ctx)
+	if err != nil {
+		return false, err
+	}
+	passed := func(end time.Time) bool { return !end.IsZero() && !at.Before(end) }
+	if passed(p.ExpiresAt) {
+		return true, nil
+	}
+	return p.Intent.Origin == execution.OriginAgent && passed(l.scopeEnds(ctx, p.Intent.Fief)), nil
 }
 
 // Withdraw ends an intent its agent withdrew before it was routed and releases its
 // reservation. A routed one's withdrawal cancels its order (Gateway.Cancel). While a
 // transaction is held for the intent it fails with ErrHeldForOwner, as Expire does.
 func (l *BudgetLedger) Withdraw(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.endUnheld(ctx, id, fiefsapp.PartyAgent, (*execution.Intent).Withdraw)
+	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
+		s.by = fiefsapp.PartyAgent
+		return l.endUnheld(ctx, s, p, (*execution.Intent).Withdraw)
+	})
 }
 
-// endUnheld ends an intent as end says, unless a transaction is held for it.
-func (l *BudgetLedger) endUnheld(ctx context.Context, id execution.IntentID, by fiefsapp.Party, end func(*execution.Intent) (execution.Intent, error)) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
-		held, err := l.store.HeldByHand(ctx, id)
-		if err != nil {
-			return fmt.Errorf("asking whether a transaction is held: %w", err)
-		}
-		if held {
-			return ErrHeldForOwner
-		}
-		s.by = by
-		return s.release(p, end)
-	})
+// endUnheld ends the intent p as end says and releases its reservation, unless a transaction
+// is held for it.
+func (l *BudgetLedger) endUnheld(ctx context.Context, s *step, p *Placed, end func(*execution.Intent) (execution.Intent, error)) error {
+	held, err := l.store.HeldByHand(ctx, p.Intent.ID)
+	if err != nil {
+		return fmt.Errorf("asking whether a transaction is held: %w", err)
+	}
+	if held {
+		return ErrHeldForOwner
+	}
+	return s.release(p, end)
 }
 
 // BrokerReject ends a routed intent whose order the broker refused and releases

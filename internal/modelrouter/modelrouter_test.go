@@ -40,6 +40,9 @@ func TestSwitchAllows(t *testing.T) {
 		{"switch on, toggle on", modelrouter.Switch{Enabled: true, Toggles: on(modelrouter.FeatureAsk)}, modelrouter.FeatureAsk, true},
 		{"another feature's toggle", modelrouter.Switch{Enabled: true, Toggles: on(modelrouter.FeatureMCP)}, modelrouter.FeatureAsk, false},
 		{"mcp", modelrouter.Switch{Enabled: true, Toggles: on(modelrouter.FeatureMCP)}, modelrouter.FeatureMCP, true},
+		{"agents, their toggle on", modelrouter.Switch{Enabled: true, Toggles: on(modelrouter.FeatureAgents)}, modelrouter.FeatureAgents, true},
+		{"agents, every other toggle on", modelrouter.Switch{Enabled: true, Toggles: on(modelrouter.FeatureAsk, modelrouter.FeatureMaintainer, modelrouter.FeatureMCP)}, modelrouter.FeatureAgents, false},
+		{"agents, the switch off", modelrouter.Switch{Toggles: on(modelrouter.FeatureAgents)}, modelrouter.FeatureAgents, false},
 		{"an unknown feature is never allowed", modelrouter.Switch{Enabled: true, Toggles: on("other")}, "other", false},
 	}
 	for _, tt := range tests {

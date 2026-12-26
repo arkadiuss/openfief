@@ -1525,6 +1525,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8c8f91a04965
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-amountin
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:03:04.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fa65f9337aa
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-amountin
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:03:05.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aa046e4bc44
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-descriptor
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:50:26.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb7ddee94ed2
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-descriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:50:26.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8632e6efb8d1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-descriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:50:26.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dee8da7e79aa
+  - type: covered_by
+    from: SYM-rights-cmd-core-agents-gatedsyncer-placefief
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:03:50.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fcb315dca92
+  - type: implements
+    from: SYM-rights-cmd-core-agents-gatedsyncer-placefief
+    to: REQ-core-agents-gate
+    created_at: 2026-12-24T17:03:50.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d2addc2702b
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-said
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T16:58:56.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98a279535645
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractrefuses
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:00:49.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ee25a1bf397
+  - type: implements
+    from: SYM-m1-execution-brokertest-memory-memory-open
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:12:20.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9dc65b49b5c
+  - type: covered_by
+    from: SYM-m1-execution-brokertest-memory-memory-open
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:12:20.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f949bf81b011
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradethatleavesenoughsuspendsnobody
     to: TEST-core-gateway-direct-trades
@@ -1581,3 +1658,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70f7957248b9
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-noticesof
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:28.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2ec787565e

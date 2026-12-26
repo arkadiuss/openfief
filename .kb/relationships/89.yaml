@@ -1385,3 +1385,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b460459a82e0
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-book
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:46:55.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fb0d8a767c2
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:46:55.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58afe220adbb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkill-protoreflect
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:03:50.038Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26e90864259f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkill-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:03:50.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b9ed16ed739
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkill-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:03:50.076Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bfcbf5beb99
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-unimplementedfiefservicehandler-listfiefhistory
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:59:07.699Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c6fdf8d9dcc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-unimplementedfiefservicehandler-listfiefhistory
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:59:07.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25c8ce5775a3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-unimplementedfiefservicehandler-listfiefhistory
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:59:07.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45ad656e5512
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrules-test-ledgerfixture-wantexpired
+    to: TEST-core-fief-rules
+    created_at: 2026-12-25T15:55:06.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dcc6184edaae
+  - type: constrains
+    from: REQ-ui-missing-prices
+    to: FACT-SUBJECT-UI-MISSING-PRICES
+    created_at: 2026-12-25T06:06:59.219Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a818166874a
+  - type: specified_by
+    from: REQ-ui-missing-prices
+    to: SCEN-ui-missing-prices
+    created_at: 2026-12-25T06:06:59.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8e1395258ac

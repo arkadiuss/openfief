@@ -1,0 +1,462 @@
+package ui
+
+import (
+	"context"
+	"net/http"
+	"net/url"
+
+	"connectrpc.com/connect"
+	"google.golang.org/protobuf/types/known/timestamppb"
+
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
+	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
+)
+
+// fiefsPath is the owner's page of their fiefs, a view of the Accounts place, since
+// each fief lives inside an account (D-192, D-285). A fief's own page is under it,
+// by its ID. The pages only read: nothing on them changes a fief.
+const fiefsPath = "/fiefs"
+
+const (
+	// fiefsTitle is the list's title.
+	fiefsTitle = "Fiefs"
+	// fiefPart is how many orders and how many entries of the history a fief's
+	// page shows at a time.
+	fiefPart = 20
+)
+
+// The query parameters that hold the page tokens of the parts of a fief's page.
+const (
+	waitingParam = "waiting"
+	ordersParam  = "orders"
+	historyParam = "history"
+)
+
+// noFiefs is what the pages say with a core that serves no fiefs.
+const noFiefs = "This core serves no fiefs."
+
+// meterPart is a part of a fief's usage on the meter: where it starts and how wide
+// it is, in percent of the lease.
+type meterPart struct {
+	Name, X, Width string
+	Series         int
+}
+
+// fiefRow is a fief as both pages show it: what the core gave and the words for it.
+// Agent and Thesis are the agent's own text.
+type fiefRow struct {
+	*viewsv1.Fief
+
+	Href  string
+	State fiefWord
+	Since string
+	// Mode, Gains and Limit are its terms in words; empty until the owner sets
+	// them.
+	Mode, Gains fiefWord
+	Limit       string
+	// Agent is the ID of its agent, and Statement the start of its thesis.
+	Agent     string
+	Statement [][]textPart
+	Meter     []meterPart
+	// Used and Fall are the usage in percent of the lease, and how far the value
+	// is below its peak in percent of the peak; empty when the core gave none.
+	Used, Fall string
+	// Over reports a fief that is no more: closed, revoked or handed over.
+	Over bool
+	// Runs reports that its lease is open: only then may more of it be used, and
+	// only then is it worth something. Uses reports that something may still use the
+	// lease, as in a revoked fief until its account takes over what it holds.
+	Runs, Uses bool
+	// HandedOver is when its account took over what it held; empty before.
+	HandedOver string
+}
+
+// fiefsData is what the list shows.
+type fiefsData struct {
+	Fiefs []fiefRow
+	// Next links to the next page; empty on the last.
+	Next string
+}
+
+// fiefThesis is the thesis on a fief's page, all of it the agent's text.
+type fiefThesis struct {
+	// Missing reports that no text could be read: ID is all there is then.
+	Missing                            bool
+	ID                                 string
+	Version, Approved, Latest          int32
+	Horizon                            string
+	Statement                          [][]textPart
+	Instruments, Invalidation, Sources [][][]textPart
+}
+
+// fiefOrderRow is an order on a fief's page.
+type fiefOrderRow struct {
+	*viewsv1.FiefOrder
+
+	Status    fiefWord
+	At, Ends  string
+	Side      string
+	Decisions []fiefDecisionRow
+	Filled    []fiefFillRow
+}
+
+// fiefDecisionRow is a decision of the rules on an order in words.
+type fiefDecisionRow struct {
+	When    string
+	Allowed bool
+	Rules   []ruleName
+	Version string
+	Price   *viewsv1.Money
+	// Basis says what Price is.
+	Basis string
+}
+
+// ruleName is a rule in words; one this UI doesn't know has only its ID.
+type ruleName struct{ Words, ID string }
+
+// fiefFillRow is a fill of an order.
+type fiefFillRow struct {
+	*viewsv1.FiefFill
+
+	At string
+}
+
+// fiefList is a part of a fief's page that comes a page at a time.
+type fiefList[T any] struct {
+	Rows []T
+	// Later reports that these rows aren't the first, and Next links to those
+	// after them.
+	Later bool
+	Next  string
+	// First links back to the first rows.
+	First string
+	// Unread reports that the core didn't give them just now.
+	Unread bool
+}
+
+// fiefEntry is a thing that happened to a fief, in words.
+type fiefEntry struct {
+	At, Title string
+	// Detail explains it; empty when the title says all.
+	Detail string
+	// Terms are the fief's terms after a decision on them; nil for the rest.
+	Terms *fiefTerms
+	// Fill is the ID of the fill that raised a breach.
+	Fill string
+}
+
+// fiefTerms are a fief's terms as a decision left them.
+type fiefTerms struct {
+	Lease, Ceiling *viewsv1.Money
+	Mode, Gains    string
+	Limit          string
+}
+
+// fiefData is what a fief's page shows.
+type fiefData struct {
+	fiefRow
+
+	Crumbs []crumb
+	// Why says why the fief is suspended, or why its approval was voided; empty
+	// when neither is so.
+	Why   fiefWord
+	Kills []fiefKill
+	// Needs is what the fief itself waits for from the owner; empty for nothing.
+	Needs   string
+	Thesis  fiefThesis
+	Waiting fiefList[fiefOrderRow]
+	Orders  fiefList[fiefOrderRow]
+	History fiefList[fiefEntry]
+	// Approvals reports that the core has a page of what waits for the owner's
+	// signature.
+	Approvals bool
+}
+
+// Suspended reports whether the fief is suspended now.
+func (d *fiefData) Suspended() bool {
+	return d.GetState() == viewsv1.FiefState_FIEF_STATE_SUSPENDED
+}
+
+// Proposed reports whether the fief still waits to be approved.
+func (d *fiefData) Proposed() bool { return d.GetState() == viewsv1.FiefState_FIEF_STATE_PROPOSED }
+
+// fiefKill is a kill that still holds the fief.
+type fiefKill struct{ What, At string }
+
+// fiefRoutes maps the fiefs' pages, every one the owner's.
+func (s *server) fiefRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("GET "+fiefsPath, s.withOwner(s.fiefsPage))
+	mux.HandleFunc("GET "+fiefsPath+"/{id}", s.withOwner(s.fiefPage))
+}
+
+// hasFiefs reports whether the Accounts page links to the fiefs: to the owner, once
+// there is one. A core that is older than fiefs has none; one that fails to answer
+// now may, so the link stays.
+func (s *server) hasFiefs(r *http.Request, sess session) bool {
+	if s.fiefs == nil || !sess.Owner() {
+		return false
+	}
+	got, err := s.fiefs.HasFiefs(r.Context(), connect.NewRequest(&viewsv1.HasFiefsRequest{Origin: sess.Origin, SessionToken: sess.Token}))
+	if connect.CodeOf(err) == connect.CodeUnimplemented {
+		return false
+	}
+	if err != nil {
+		s.log.WarnContext(r.Context(), "looking for fiefs", "code", connect.CodeOf(err).String())
+		return true
+	}
+	return got.Msg.GetAny()
+}
+
+// fiefsPage lists the fiefs, those that are over last.
+func (s *server) fiefsPage(w http.ResponseWriter, r *http.Request, sess session) {
+	if s.fiefs == nil {
+		s.errorPage(w, r, http.StatusNotFound, noFiefs)
+		return
+	}
+	got, err := s.fiefs.ListFiefs(r.Context(), connect.NewRequest(&viewsv1.ListFiefsRequest{
+		Origin: sess.Origin, SessionToken: sess.Token, PageToken: r.URL.Query().Get("after"),
+	}))
+	if err != nil {
+		s.fiefsFailed(w, r, "ListFiefs", err)
+		return
+	}
+	data := &fiefsData{}
+	if next := got.Msg.GetNextPageToken(); next != "" {
+		data.Next = fiefsPath + "?after=" + url.QueryEscape(next)
+	}
+	for _, f := range got.Msg.GetFiefs() {
+		data.Fiefs = append(data.Fiefs, fiefRowOf(f))
+	}
+	s.show(w, r, http.StatusOK, "fiefs", page{Title: fiefsTitle, Session: &sess, Data: data})
+}
+
+// fiefPage shows one fief. Its orders and its history are read apart, so one that
+// fails takes nothing else off the page.
+func (s *server) fiefPage(w http.ResponseWriter, r *http.Request, sess session) {
+	if s.fiefs == nil {
+		s.errorPage(w, r, http.StatusNotFound, noFiefs)
+		return
+	}
+	id := r.PathValue("id")
+	got, err := s.fiefs.GetFief(r.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{Origin: sess.Origin, SessionToken: sess.Token, FiefId: id}))
+	if err != nil {
+		s.fiefsFailed(w, r, "GetFief", err)
+		return
+	}
+	f := got.Msg.GetFief()
+	data := &fiefData{
+		fiefRow: fiefRowOf(f), Crumbs: []crumb{{Href: accountsPath, Text: accountsTitle}, {Href: fiefsPath, Text: fiefsTitle}, {Text: "Fief"}},
+		Why: whyHeld(f), Kills: killsOf(f), Needs: fiefNeeds(f), Thesis: thesisOf(f.GetThesis()), Approvals: sess.Inbox.Approvals.Served,
+	}
+	if data.Waiting, err = s.fiefOrders(r, sess, id, waitingParam); err == nil {
+		if data.Orders, err = s.fiefOrders(r, sess, id, ordersParam); err == nil {
+			data.History, err = s.fiefHistory(r, sess, id)
+		}
+	}
+	if err != nil {
+		s.fiefsFailed(w, r, "GetFief", err)
+		return
+	}
+	s.show(w, r, http.StatusOK, "fief", page{Title: "Fief", Session: &sess, Data: data})
+}
+
+// fiefOrders reads the page of a fief's orders that the query parameter param
+// names: those that wait for the owner, or all.
+func (s *server) fiefOrders(r *http.Request, sess session, id, param string) (fiefList[fiefOrderRow], error) {
+	got, token, err := partOf(r, param, func(ctx context.Context, token string) (*connect.Response[viewsv1.ListFiefOrdersResponse], error) {
+		return s.fiefs.ListFiefOrders(ctx, connect.NewRequest(&viewsv1.ListFiefOrdersRequest{
+			Origin: sess.Origin, SessionToken: sess.Token, FiefId: id, AwaitingOwner: param == waitingParam, PageSize: fiefPart, PageToken: token,
+		}))
+	})
+	if err != nil {
+		return fiefList[fiefOrderRow]{Unread: true}, s.partFailed(r, "ListFiefOrders", err)
+	}
+	out := fiefList[fiefOrderRow]{Later: token != "", Next: nextPart(r, param, got.Msg.GetNextPageToken()), First: partPath(r, param, "")}
+	for _, o := range got.Msg.GetOrders() {
+		out.Rows = append(out.Rows, orderRowOf(o))
+	}
+	return out, nil
+}
+
+// fiefHistory reads the page of a fief's history that the address names.
+func (s *server) fiefHistory(r *http.Request, sess session, id string) (fiefList[fiefEntry], error) {
+	got, token, err := partOf(r, historyParam, func(ctx context.Context, token string) (*connect.Response[viewsv1.ListFiefHistoryResponse], error) {
+		return s.fiefs.ListFiefHistory(ctx, connect.NewRequest(&viewsv1.ListFiefHistoryRequest{
+			Origin: sess.Origin, SessionToken: sess.Token, FiefId: id, PageSize: fiefPart, PageToken: token,
+		}))
+	})
+	if err != nil {
+		return fiefList[fiefEntry]{Unread: true}, s.partFailed(r, "ListFiefHistory", err)
+	}
+	out := fiefList[fiefEntry]{Later: token != "", Next: nextPart(r, historyParam, got.Msg.GetNextPageToken()), First: partPath(r, historyParam, "")}
+	for _, e := range got.Msg.GetEntries() {
+		out.Rows = append(out.Rows, entryOf(e))
+	}
+	return out, nil
+}
+
+// partOf reads the page of a part of a fief's page that the query parameter param
+// names, and returns the token it is of. A token the core doesn't take, as in an old
+// or a damaged link, gives the part's first page and leaves the other parts alone.
+func partOf[T any](r *http.Request, param string, read func(ctx context.Context, token string) (*connect.Response[T], error)) (*connect.Response[T], string, error) {
+	token := r.URL.Query().Get(param)
+	got, err := read(r.Context(), token)
+	if token != "" && connect.CodeOf(err) == connect.CodeInvalidArgument {
+		token = ""
+		got, err = read(r.Context(), "")
+	}
+	return got, token, err
+}
+
+// partFailed returns nil for a failure that only takes a part off a fief's page,
+// which the part then says, and err when the core refused the request.
+func (s *server) partFailed(r *http.Request, method string, err error) error {
+	if _, refused := refusalStatus(connect.CodeOf(err)); refused || connect.CodeOf(err) == connect.CodeUnauthenticated {
+		return err
+	}
+	s.log.WarnContext(r.Context(), "reading a part of a fief's page", "method", method, "code", connect.CodeOf(err).String())
+	return nil
+}
+
+// fiefsFailed answers for a call about fiefs that failed.
+func (s *server) fiefsFailed(w http.ResponseWriter, r *http.Request, method string, err error) {
+	if connect.CodeOf(err) == connect.CodeUnimplemented {
+		s.errorPage(w, r, http.StatusNotFound, noFiefs)
+		return
+	}
+	s.coreFailed(w, r, method, err)
+}
+
+// nextPart links to the next page of one part of a fief's page; empty without a
+// token.
+func nextPart(r *http.Request, param, token string) string {
+	if token == "" {
+		return ""
+	}
+	return partPath(r, param, token)
+}
+
+// partPath links to the page of one part of a fief's page that token names, the
+// first without one, the other parts staying where they are.
+func partPath(r *http.Request, param, token string) string {
+	q := url.Values{}
+	for _, p := range []string{waitingParam, ordersParam, historyParam} {
+		if v := r.URL.Query().Get(p); v != "" {
+			q.Set(p, v)
+		}
+	}
+	q.Del(param)
+	if token != "" {
+		q.Set(param, token)
+	}
+	path := r.URL.EscapedPath()
+	if len(q) > 0 {
+		path += "?" + q.Encode()
+	}
+	return path + "#" + param
+}
+
+// fiefRowOf puts a fief in words.
+func fiefRowOf(f *viewsv1.Fief) fiefRow {
+	u := f.GetUsage()
+	out := fiefRow{
+		Fief: f, Href: fiefsPath + "/" + url.PathEscape(f.GetId()), State: stateWord(f.GetState()), Since: stamp(f.GetStateSince()),
+		Mode: modeWord(f.GetMode()), Gains: gainsWord(f.GetGains()), Limit: f.GetDrawdownLimitPercentOfPeak(),
+		Agent: f.GetAgentId(), Meter: meterOf(u),
+		Used: u.GetTotalPercentOfLease(), Fall: f.GetValue().GetFallPercentOfPeak(),
+		Over:       f.GetState() == viewsv1.FiefState_FIEF_STATE_CLOSED || f.GetState() == viewsv1.FiefState_FIEF_STATE_REVOKED || f.GetHandedOverAt() != nil,
+		HandedOver: stamp(f.GetHandedOverAt()),
+	}
+	out.Runs = f.GetState() == viewsv1.FiefState_FIEF_STATE_ACTIVE || f.GetState() == viewsv1.FiefState_FIEF_STATE_SUSPENDED
+	out.Uses = out.Runs || (f.GetState() == viewsv1.FiefState_FIEF_STATE_REVOKED && f.GetHandedOverAt() == nil)
+	if f.GetThesis().GetVersion() != 0 {
+		out.Statement = shownText(preview(f.GetThesis().GetStatement()))
+	}
+	return out
+}
+
+// stamp writes a time as the pages write it; empty for one the core didn't give.
+func stamp(t *timestamppb.Timestamp) string {
+	if t == nil {
+		return ""
+	}
+	return when(t.AsTime())
+}
+
+// meterOf lays the parts of a fief's usage side by side on a meter as long as its
+// lease. The meter ends at the lease: what a breach took past it doesn't fit, and
+// the figure beside it says so.
+func meterOf(u *viewsv1.FiefUsage) []meterPart {
+	full, at := kernel.NewDecimal(100, 0), kernel.Decimal{} //nolint:mnd // percent
+	var out []meterPart
+	for i, p := range []struct{ name, share string }{
+		{"Holdings, at cost", u.GetCostPercentOfLease()},
+		{"Open orders", u.GetReservedPercentOfLease()},
+		{"Kept for the fees of selling", u.GetExitReservePercentOfLease()},
+		{"Losses and fees not won back", u.GetShortfallPercentOfLease()},
+	} {
+		width, err := kernel.ParseDecimal(p.share)
+		if err != nil || width.Sign() <= 0 {
+			continue
+		}
+		if left := full.Sub(at); left.Cmp(width) < 0 {
+			width = left
+		}
+		out = append(out, meterPart{Name: p.name, X: at.String(), Width: width.String(), Series: i + 1})
+		at = at.Add(width)
+	}
+	return out
+}
+
+// thesisOf returns the thesis on a fief's page.
+func thesisOf(t *viewsv1.FiefThesis) fiefThesis {
+	out := fiefThesis{
+		ID: t.GetId(), Missing: t.GetVersion() == 0, Version: t.GetVersion(), Approved: t.GetApprovedVersion(), Latest: t.GetLatestVersion(),
+		Horizon: longTerm, Statement: shownText(t.GetStatement()),
+	}
+	if t.GetHorizon() == horizonShortTerm {
+		out.Horizon = shortTerm
+	}
+	for _, l := range []struct {
+		from []string
+		to   *[][][]textPart
+	}{{t.GetInstruments(), &out.Instruments}, {t.GetInvalidation(), &out.Invalidation}, {t.GetSources(), &out.Sources}} {
+		for _, text := range l.from {
+			*l.to = append(*l.to, shownText(text))
+		}
+	}
+	return out
+}
+
+// orderRowOf puts an order in words.
+func orderRowOf(o *viewsv1.FiefOrder) fiefOrderRow {
+	out := fiefOrderRow{FiefOrder: o, Status: orderWord(o), At: stamp(o.GetSubmittedAt()), Ends: stamp(o.GetExpiresAt()), Side: sideWord(o.GetSide())}
+	for _, d := range []struct {
+		when string
+		d    *viewsv1.FiefDecision
+	}{{"When it was sent", o.GetDecision()}, {"Before it went out", o.GetRoutingDecision()}} {
+		if d.d == nil {
+			continue
+		}
+		row := fiefDecisionRow{When: d.when, Allowed: d.d.GetAllowed(), Version: d.d.GetPolicyVersion(), Price: d.d.GetQuotePrice(), Basis: basisWords(d.d)}
+		for _, id := range d.d.GetRules() {
+			row.Rules = append(row.Rules, ruleOf(id))
+		}
+		out.Decisions = append(out.Decisions, row)
+	}
+	for _, fill := range o.GetFills() {
+		out.Filled = append(out.Filled, fiefFillRow{FiefFill: fill, At: stamp(fill.GetFilledAt())})
+	}
+	return out
+}
+
+// fiefWord is a word for a state of something about a fief: how its pill looks, its
+// label, and what it means.
+type fiefWord struct {
+	Tone        answer.Tone
+	Label, Says string
+}
+
+// Pill is the class of the pill that shows w.
+func (w fiefWord) Pill() string { return toneClass(w.Tone) }

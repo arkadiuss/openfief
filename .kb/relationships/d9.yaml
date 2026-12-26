@@ -1441,3 +1441,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-129eca86646a
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractlateclock
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:01:28.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a766d6bfdc9e
+  - type: implements
+    from: SYM-m1-views-connectapi-fiefs-pbfiefthesis
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:35:21.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-540ecc17f53e
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbfiefthesis
+    to: TEST-views-fief-service
+    created_at: 2026-12-24T20:35:21.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b19bbfd37f01
+  - type: covered_by
+    from: SYM-m1-views-connectapi-fiefs-pbfiefthesis
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:35:21.276Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d61d0dbad15e
+  - type: implements
+    from: SYM-m1-views-fief-newfiefthesis
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:37:17.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8d1145b534b
+  - type: covered_by
+    from: SYM-m1-views-fief-newfiefthesis
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:37:17.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa4f64a50e68
+  - type: covered_by
+    from: SYM-m1-views-fief-newfiefthesis
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:37:17.832Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2c1c2ac0f9d
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contractreaders
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T17:00:11.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33bc2ceaad93
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-holding
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:04:25.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de08bc158fff
+  - type: covered_by
+    from: SYM-m1-cmd-core-intentrefusals-newintentrefusals
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T03:37:01.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-090a2e7f7eb6
+  - type: implements
+    from: SYM-m1-cmd-core-intentrefusals-newintentrefusals
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T03:37:01.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11872ca54b51
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-interrupted-revokegrants
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:42:14.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffb1df044383
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-heldgrants
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:43:08.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79526c75427f
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-tuple-resourceid
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-24T23:43:28.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8960a6d3a0dc
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-tuple-resourceid
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-24T23:43:28.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6aa3e1ff040b

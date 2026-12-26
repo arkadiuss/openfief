@@ -152,6 +152,41 @@ for ci in CI=true GITHUB_ACTIONS=true KIBI_COVERAGE_CACHE=off; do
     "$([ "$(coverage_calls)" -eq 1 ] && has "cache skipped" && [ "$(ls -t "$cache")" = "$before" ] && echo yes || echo no)"
 done
 
+# KIBI_COVERAGE_CACHE=latest, which the pre-commit hook sets: the newest report by the same kibi will do.
+echo "requirement one, changed again" >"$repo/.kb/requirements/REQ-one.md"
+before="$(ls -t "$cache")"
+run 9 KIBI_COVERAGE_CACHE=latest
+check "latest reuses the newest report although .kb changed, says so, and leaves the cache alone" \
+  "$([ "$(kibi_calls)" -eq 0 ] && has "kibi coverage: reused the last report" && [ "$(ids)" = "$first" ] && [ "$(ls -t "$cache")" = "$before" ] && echo yes || echo no)"
+
+for ci in CI=true GITHUB_ACTIONS=true; do
+  run 5 KIBI_COVERAGE_CACHE=latest "$ci"
+  check "$ci asks kibi with latest set too" "$([ "$(coverage_calls)" -eq 1 ] && has "cache skipped" && echo yes || echo no)"
+done
+
+run 5
+check "without latest the changed .kb still regenerates" "$([ "$(coverage_calls)" -eq 1 ] && echo yes || echo no)"
+run 5 KIBI_COVERAGE_CACHE=latest
+check "latest prefers the report made for this very .kb" "$([ "$(kibi_calls)" -eq 0 ] && has "reused cached report for" && echo yes || echo no)"
+
+echo "core patch, changed again" >"$repo/patches/kibi-core+0.31.0.patch"
+run 5 KIBI_COVERAGE_CACHE=latest
+check "latest asks kibi when no report by this kibi and these patches is kept" \
+  "$([ "$(coverage_calls)" -eq 1 ] && has "no cached report for" && echo yes || echo no)"
+
+run 6 KIBI_COVERAGE_CACHE=latest
+check "and then reuses that one" "$([ "$(kibi_calls)" -eq 0 ] && echo yes || echo no)"
+
+echo "core patch, changed a third time" >"$repo/patches/kibi-core+0.31.0.patch"
+run 6 KIBI_COVERAGE_CACHE=latest FAKE_SYNC=stale
+sixth="$(ids)"
+check "latest keeps a report from a store that isn't fresh for the next commits, and at most three reports" \
+  "$([ "$(coverage_calls)" -eq 1 ] && has "kept only for the next commits" && [ "$(cached)" -le 3 ] && echo yes || echo no)"
+run 7 KIBI_COVERAGE_CACHE=latest
+check "which latest reuses" "$([ "$(kibi_calls)" -eq 0 ] && has "reused the last report" && [ "$(ids)" = "$sixth" ] && echo yes || echo no)"
+run 5
+check "and a build without latest never does" "$([ "$(coverage_calls)" -eq 1 ] && has "no cached report for" && echo yes || echo no)"
+
 mkdir -p "$repo/.kb/proof/runs/ci"
 echo '{}' >"$repo/.kb/proof/runs/ci/run.json"
 before="$(ls -t "$cache")"

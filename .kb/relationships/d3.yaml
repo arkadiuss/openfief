@@ -1673,6 +1673,76 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3ee59d86f7f2
   - type: covered_by
+    from: SYM-m1-fiefs-postgres-ruleset-rulesetrow-rules
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:59:12.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5c61f1f3e23
+  - type: implements
+    from: SYM-m1-fiefs-postgres-ruleset-rulesetrow-rules
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T15:59:13.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32769741fc36
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-weekly
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:08:51.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d05e974ff929
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-demo-only
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:21:28.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be251fd639cd
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-book-order
+    to: REQ-execution-simulated-broker
+    created_at: 2026-12-24T17:02:23.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3a3061a237e
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-book-order
+    to: TEST-execution-brokertest
+    created_at: 2026-12-24T17:02:23.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30edd0fe7a3b
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-book-order
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:02:23.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acaacbf6c9b7
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-state
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:09:20.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67fc47cc5d97
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-state
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:09:20.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-608acba06be4
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-state
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:09:20.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b138986f9520
+  - type: covered_by
     from: SYM-approval-views-ui-showntext-showntext
     to: TEST-ui-approvals
     created_at: 2026-12-24T11:55:30.999Z
@@ -1686,6 +1756,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3fce89c55a9a
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-testmarketisaskedlast
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:50:15.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a1f06ed34a0
+  - type: verified_by
+    from: SCEN-ui-fiefs-under-accounts
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T19:42:32.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51d9e1045a39
+  - type: verified_by
+    from: SCEN-ui-fiefs-under-accounts
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T19:42:32.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51f2cf19be4c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-descriptor
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:16:44.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f16708b465d6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-descriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:16:44.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-004c37938ce0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefhistoryentry-descriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:16:44.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-737482b7be46
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T19:20:23.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3c0504900b4
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T19:20:23.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c2a4a611d85d
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: TEST-core-wakes
+    created_at: 2026-12-24T19:20:23.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c51eb1ee68e5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-act
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:20:23.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-219ccdc9eef1
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-asking-leasechange
     to: TEST-core-fief-approvals
@@ -1721,3 +1861,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a37452cb0839
+  - type: verified_by
+    from: SCEN-execution-simulated-broker-demo-only
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T00:58:15.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3926a42c98d2
+  - type: specified_by
+    from: REQ-execution-simulated-broker-cash
+    to: SCEN-execution-simulated-broker-cash
+    created_at: 2026-12-25T00:58:24.223Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e371ea79c316

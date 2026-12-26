@@ -5,35 +5,45 @@ firmness: exploratory
 tags:
   - execution
   - decision:D-242
-semantic_text: An intent that names its instrument by a symbol OpenFief doesn't know for the ISIN is refused and stored nowhere.
-rationale: The allow-list compares ISINs alone. An agent could send an allowed ISIN with a message to the owner or another company's ticker as its symbol, and the owner would approve the order, or place it by hand, under that name. An instrument OpenFief knows no symbol for is refused too, and the refusal says so.
+semantic_text: An intent for an instrument that is neither on its fief's allow-list, by its ISIN and its symbol both, nor held by the fief is rejected and stored with the ISIN in the place of the symbol; an intent for a listed instrument whose symbol isn't one the owner's market data has for the ISIN is refused and stored nowhere.
+rationale: The owner approves an order, or places it by hand, under the symbol it names, and an agent could write a message to the owner or another company's ticker there. The market data isn't asked about an instrument the fief may not trade, so nobody but the agent vouches for that symbol. A list can come from an agent's thesis, so a listed name is checked against market data too. An instrument the market data knows no symbol for is refused as well, and the refusal says so.
 origin:
   kind: agent
-  ref: Coordinator session's findings from the review of the order gateway's audit and bounds, 2026-12-25
-  recorded_at: '2026-12-25T17:00:25.542Z'
+  ref: Coordinator session's brief to merge the order gateway's audit with the fiefs' rules, 2026-12-25
+  recorded_at: '2026-12-25T19:49:02.438Z'
 semantic_inventory:
-  - claim_key: CLAIM-45EE7815E07296A9
-    claim_text: An intent that names its instrument by a symbol OpenFief doesn't know for the ISIN is refused and stored nowhere
+  - claim_key: CLAIM-E8009374762C9A32
+    claim_text: An intent for an instrument that is neither on its fief's allow-list, by its ISIN and its symbol both, nor held by the fief is rejected and stored with the ISIN in the place of the symbol
+    role: normative
+    status: ontology_gap
+    span:
+      start: 0
+      end: 187
+    subjects:
+      - execution.intent_instrument_name
+  - claim_key: CLAIM-EC496045BE854081
+    claim_text: an intent for a listed instrument whose symbol isn't one the owner's market data has for the ISIN is refused and stored nowhere
     role: descriptive
     status: missing
     span:
-      start: 0
-      end: 112
+      start: 189
+      end: 316
     subjects:
       - execution.intent_instrument_name
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 5169fa08304c56b525caf8ed0dd09f0d45b2c57602409bb3b5faa5c30bc94940
+semantic_source_hash: 535109348df84e5f91653059e1ce5eb611b779059c2fe6da48c24ced4e2d14d4
 logic_claims:
-  - CLAIM-45EE7815E07296A9
+  - CLAIM-E8009374762C9A32
+  - CLAIM-EC496045BE854081
 id: REQ-execution-instrument-named-as-known
 type: req
 ---
-An intent that names its instrument by a symbol OpenFief doesn't know for the ISIN is refused and stored nowhere.
+An intent for an instrument that is neither on its fief's allow-list, by its ISIN and its symbol both, nor held by the fief is rejected and stored with the ISIN in the place of the symbol; an intent for a listed instrument whose symbol isn't one the owner's market data has for the ISIN is refused and stored nowhere.
 
 ## Context
 
-The allow-list compares ISINs alone. An agent could send an allowed ISIN with a message to the owner or another company's ticker as its symbol, and the owner would approve the order, or place it by hand, under that name. An instrument OpenFief knows no symbol for is refused too, and the refusal says so.
+The owner approves an order, or places it by hand, under the symbol it names, and an agent could write a message to the owner or another company's ticker there. The market data isn't asked about an instrument the fief may not trade, so nobody but the agent vouches for that symbol. A list can come from an agent's thesis, so a listed name is checked against market data too. An instrument the market data knows no symbol for is refused as well, and the refusal says so.
 
 ## Source
 

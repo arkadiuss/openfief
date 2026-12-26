@@ -95,4 +95,15 @@ type Owners interface {
 type Check struct {
 	Kind attention.Kind
 	Find func(ctx context.Context) ([]attention.Condition, error)
+	// Among is Find for a check that goes by which items of its kind there are already, nil
+	// for any other. Its Find is as if there were none.
+	Among func(ctx context.Context, items []attention.Item) ([]attention.Condition, error)
+}
+
+// find runs the check beside the stored items of its kind.
+func (c *Check) find(ctx context.Context, items []attention.Item) ([]attention.Condition, error) {
+	if c.Among != nil {
+		return c.Among(ctx, items)
+	}
+	return c.Find(ctx)
 }

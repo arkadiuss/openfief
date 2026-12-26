@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-per-account-sleeve-household",
+  "sourceFile": "internal/identity/app/grants.go",
+  "symbol": "Grants.Create",
+  "verdict": "keeps",
+  "note": "A grant is still of one account, one sleeve or the household. After it is stored, its holder and target are looked at again and SpiceDB is made to agree with the table. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
+  "codeHash": "sha256:d078505b0797014330bf073c75496ab95d18ef8d1ef9eb80326f81565a92680d",
+  "startLine": 164,
+  "endLine": 183,
+  "recordedAt": "2026-12-25T00:40:28.490Z"
+}

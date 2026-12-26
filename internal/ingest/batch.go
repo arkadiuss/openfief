@@ -118,6 +118,11 @@ type Batch struct {
 	Imported     ImportSummary
 	// Problems are the source rows the mapping left out, with their reasons.
 	Problems []Problem
+	// Prices counts the prices and index levels the delivery brought.
+	Prices int
+	// MissingPrices are the instruments and indices a market-data connector
+	// got no new prices of, by reason, each kind once (SumMissingPrices).
+	MissingPrices []MissingPrices
 	// Accounts are the OpenFief accounts the batch's transactions and
 	// balance assertions are in, in ID order: every mapped account a
 	// statement of several accounts books (D-109).

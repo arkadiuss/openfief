@@ -82,30 +82,93 @@ func (s *Store) Prices(ctx context.Context, instrument string, through kernel.Da
 		return nil, err
 	}
 	rows, err := s.pool.Query(ctx, `
-		SELECT instrument, date::text, close::text, currency, source FROM valuation.prices
+		SELECT instrument, date::text, close::text, currency, volume::text, source FROM valuation.prices
 		WHERE instrument = $1 AND date <= $2 ORDER BY date, source`, instrument, through.String())
 	if err != nil {
 		return nil, fmt.Errorf("loading prices of %s: %w", instrument, err)
 	}
-	out, err := pgx.CollectRows(rows, scanPrice)
+	out, err := pgx.CollectRows(rows, scanTraded)
 	if err != nil {
 		return nil, fmt.Errorf("loading prices of %s: %w", instrument, err)
 	}
 	return valuation.PricesBySource(out, src.Source).Own, nil
 }
 
-// scanPrice reads one price row.
+// PricesBetween is Prices with the days from through to alone, both inclusive.
+func (s *Store) PricesBetween(ctx context.Context, instrument string, from, to kernel.Date) ([]valuation.Price, error) {
+	src, ok, err := s.SourceOf(ctx, valuation.PriceSeries(instrument))
+	if err != nil || !ok {
+		return nil, err
+	}
+	rows, err := s.pool.Query(ctx, `
+		SELECT instrument, date::text, close::text, currency, volume::text, source FROM valuation.prices
+		WHERE instrument = $1 AND source = $2 AND date BETWEEN $3 AND $4 ORDER BY date`,
+		instrument, src.Source, from.String(), to.String())
+	if err != nil {
+		return nil, fmt.Errorf("loading prices of %s: %w", instrument, err)
+	}
+	out, err := pgx.CollectRows(rows, scanTraded)
+	if err != nil {
+		return nil, fmt.Errorf("loading prices of %s: %w", instrument, err)
+	}
+	return out, nil
+}
+
+// scanPrice reads one price row without its volume, for a caller that compares closes alone.
 func scanPrice(row pgx.CollectableRow) (valuation.Price, error) {
 	var instrument, day, closing, currency, source string
 	if err := row.Scan(&instrument, &day, &closing, &currency, &source); err != nil {
 		return valuation.Price{}, fmt.Errorf("reading a price: %w", err)
 	}
+	return priceOf(instrument, day, closing, currency, source)
+}
+
+// scanTraded reads one price row with its volume, which stands before the source.
+func scanTraded(row pgx.CollectableRow) (valuation.Price, error) {
+	var instrument, day, closing, currency, source string
+	var volume *string
+	if err := row.Scan(&instrument, &day, &closing, &currency, &volume, &source); err != nil {
+		return valuation.Price{}, fmt.Errorf("reading a price: %w", err)
+	}
+	p, err := priceOf(instrument, day, closing, currency, source)
+	if err != nil {
+		return valuation.Price{}, err
+	}
+	if p.Volume, err = parseVolume(volume); err != nil {
+		return valuation.Price{}, fmt.Errorf("%w: price of %s: %w", ErrCorrupt, instrument, err)
+	}
+	return p, nil
+}
+
+// priceOf makes a price of a row's columns.
+func priceOf(instrument, day, closing, currency, source string) (valuation.Price, error) {
 	d, err1 := kernel.ParseDate(day)
 	m, err2 := parseMoney(closing, currency)
 	if err := errors.Join(err1, err2); err != nil {
 		return valuation.Price{}, fmt.Errorf("%w: price of %s: %w", ErrCorrupt, instrument, err)
 	}
 	return valuation.Price{Instrument: instrument, Date: d, Close: m, Source: source}, nil
+}
+
+// parseVolume reads a stored volume; a day without one has nil.
+func parseVolume(s *string) (*kernel.Quantity, error) {
+	if s == nil {
+		return nil, nil //nolint:nilnil // nil is no volume
+	}
+	q, err := kernel.ParseQuantity(*s)
+	if err != nil {
+		return nil, fmt.Errorf("volume: %w", err)
+	}
+	return &q, nil
+}
+
+// volumeColumn returns how a volume is stored: NULL for none.
+func volumeColumn(q *kernel.Quantity) *string {
+	if q == nil {
+		return nil
+	}
+	units := q.String()
+	return &units
 }
 
 // IndexLevels returns every level of the market index named index dated on

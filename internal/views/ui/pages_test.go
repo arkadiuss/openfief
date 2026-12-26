@@ -16,11 +16,14 @@ import (
 func TestPagesNeedSession(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
-	for _, path := range []string{"/", "/accounts/" + accountID, "/inbox", "/settings", "/allocation?by=currency"} {
+	for path, want := range map[string]string{
+		"/": "/login", "/accounts/" + accountID: "/login?next=%2Faccounts%2F" + accountID, "/inbox": "/login?next=%2Finbox",
+		"/settings": "/login?next=%2Fsettings", "/allocation?by=currency": "/login",
+	} {
 		rec := h.serve(t, request(http.MethodGet, path, ""))
 		wantStatus(t, rec, http.StatusSeeOther)
-		if got := rec.Header().Get("Location"); got != "/login" {
-			t.Errorf("%s: Location = %q, want /login", path, got)
+		if got := rec.Header().Get("Location"); got != want {
+			t.Errorf("%s: Location = %q, want %q", path, got, want)
 		}
 	}
 	rec := h.serve(t, htmx(request(http.MethodGet, "/allocation?by=currency", "")))

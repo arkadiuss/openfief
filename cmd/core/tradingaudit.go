@@ -22,16 +22,16 @@ import (
 // change is made with its entry or not at all, and neither context knows identity.
 type tradingAudit struct {
 	queue identityapp.EntryQueue
-	fiefs fiefNames
+	fiefs namesOfFiefs
 	// next is given the events afterwards, for whoever else acts on them; nil for nobody.
 	next fiefsapp.Outbox
 }
 
 var _ fiefsapp.Outbox = (*tradingAudit)(nil)
 
-// fiefNames says whose a fief is, as the transaction ctx carries sees it. The fiefs' store
+// namesOfFiefs says whose a fief is, as the transaction ctx carries sees it. The fiefs' store
 // implements it.
-type fiefNames interface {
+type namesOfFiefs interface {
 	Names(ctx context.Context, id fiefs.ID) (fiefsapp.Names, error)
 }
 
@@ -216,7 +216,9 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 		// The owner's yes to a transaction changes the intent; the entry of its fill names it.
 		named(identity.RefFill, string(e.Fill))
 	}
-	named(identity.RefPolicyVersion, e.Policy)
+	if e.Policy != "" {
+		add(identity.RefPolicyVersion, identity.PolicyVersionID(e.Policy))
+	}
 	for _, r := range e.Rules {
 		add(identity.RefRule, r)
 	}

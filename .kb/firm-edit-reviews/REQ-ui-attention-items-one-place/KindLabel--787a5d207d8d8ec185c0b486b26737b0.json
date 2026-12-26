@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/app/answer/attention.go",
   "symbol": "KindLabel",
   "verdict": "keeps",
-  "note": "Adds the new kind's label, title and link. The items stay in the one Inbox. Agent's review, not shown to the author.",
+  "note": "One label more, for prices-missing; items are still listed in the Inbox alone. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:600ccca09ef504512d1614ab638349775d10157588ce23a859f23ca7bc93bd4b",
-  "codeHash": "sha256:ec0ba4fcbeaffac36bce64156442fc525ac060a700406e80d511a3fa7bac58b7",
-  "startLine": 46,
-  "endLine": 75,
-  "recordedAt": "2026-12-23T21:21:19.385Z"
+  "codeHash": "sha256:9e2d5d0fd6113a9d4df1f7e3d6d29a8a8bd46d82c934e07e5c17e159eb170401",
+  "startLine": 47,
+  "endLine": 77,
+  "recordedAt": "2026-12-25T12:31:46.582Z"
 }

@@ -1288,9 +1288,135 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-60610e543ae6
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefaccess-test-checkfiefcalls
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:22:39.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e237ea45cef4
+  - type: implements
+    from: SYM-m1-views-app-fiefview-fiefview-owners
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T20:30:03.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc251a19f6d9
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-owners
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:30:03.887Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10aa8e66026e
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-owners
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:30:03.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c25bdfe1027b
+  - type: implements
+    from: SYM-m1-views-app-fiefview-fiefview-views-list
+    to: REQ-views-fiefs-owner-only
+    created_at: 2026-12-24T20:30:59.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57330f3aab9a
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views-list
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:30:59.868Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a91ebe93a616
+  - type: covered_by
+    from: SYM-m1-views-app-fiefview-fiefview-views-list
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:30:59.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-101024ed96f4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:07:02.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74ccad8a215a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:07:02.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc57e7f9c5f3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefdecision
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:07:02.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63dd30b97860
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-wake
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T19:12:07.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee6b35954170
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-wake
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:12:07.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b6574dfb217
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-wake
+    to: TEST-core-wakes
+    created_at: 2026-12-24T19:12:07.616Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-874e1d60d982
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-wake
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:12:07.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b847d9b51dd6
+  - type: executable_for
     from: SYM-approval-views-ui-approvals-test-testrefusedtakebackisnotofferedagain
     to: TEST-ui-approvals
     created_at: 2026-12-24T14:07:27.814Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4f7bfd569ca
+  - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-utcday
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:02:07.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e463f2f72f0
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-utcday
+    to: REQ-execution-stored-closes
+    created_at: 2026-12-25T02:02:07.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9682e8d54e30
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-tuple-string
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-24T23:43:21.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43c198bff829
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-tuple-string
+    to: REQ-identity-grants-at-once
+    created_at: 2026-12-24T23:43:21.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9bef600e9ef

@@ -98,20 +98,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-89c523e43185
   - type: implements
-    from: SYM-demo-is-business-day
-    to: REQ-demo-deterministic
-    created_at: 2026-10-28T09:36:28.208Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-eff6c04484aa
-  - type: covered_by
-    from: SYM-demo-is-business-day
-    to: TEST-demo-dataset
-    created_at: 2026-10-28T09:36:28.233Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-811360fc2576
-  - type: implements
     from: SYM-views-connectapi-pb-sleeve
     to: REQ-views-api-contract
     created_at: 2026-10-28T08:49:03.976Z
@@ -1427,6 +1413,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-774cb363584f
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-test-testthesisgrantsareprojected
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:11:11.650Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e99e4fbeae31
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-stop-test-wakesfixture-queued
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:06:56.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f66ad1c517b
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-wakes-wakes-keepplanned
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:20:54.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff18cecfe722
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-wakes-wakes-keepplanned
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:20:54.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bac042668e3
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractdays
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T16:59:59.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-040cbbafcee6
   - type: covered_by
     from: SYM-gateway-execution-app-settlingorder-gateway-tosettle
     to: TEST-core-gateway-settling
@@ -1455,27 +1476,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-64a666f192c5
-  - type: implements
-    from: SYM-m1-execution-brokertest-market-newmarket
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T14:34:26.223Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1fd4d778ad2d
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-newmarket
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:34:26.258Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-54892ee6ddd8
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-market-newmarket
-    to: TEST-core-demo-market
-    created_at: 2026-12-24T14:34:26.298Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-55814b0c6fd3
   - type: covered_by
     from: SYM-gateway-views-ui-audit-tradingactionwords
     to: TEST-ui-audit-names-changes
@@ -1497,3 +1497,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78a8efda6348
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-rulebook-beforemarket
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:53:56.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a7be5add5bf
+  - type: implements
+    from: SYM-m1-execution-app-submit-rulebook-beforemarket
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T19:53:56.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ce099b5f993
+  - type: implements
+    from: SYM-mp-ingest-syncstatus-broughtnoprices
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:08:53.033Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a89ec05f2231
+  - type: covered_by
+    from: SYM-mp-ingest-syncstatus-broughtnoprices
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:08:53.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5bb58e6903d
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-book-test-owesnothing
+    to: TEST-execution-simulated-account
+    created_at: 2026-12-25T01:04:44.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19fef240fce7

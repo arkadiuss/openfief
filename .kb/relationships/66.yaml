@@ -1308,3 +1308,150 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5f779d1491dc
+  - type: executable_for
+    from: SYM-m1-execution-latestprice-test-testquoteatofnoquote
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T15:54:26.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4332123aa3e5
+  - type: covered_by
+    from: SYM-m1-fiefs-ruleset-wholesecond
+    to: TEST-fiefs-rule-set
+    created_at: 2026-12-24T16:03:22.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39edf845a876
+  - type: implements
+    from: SYM-m1-fiefs-ruleset-wholesecond
+    to: REQ-fiefs-rule-set
+    created_at: 2026-12-24T16:03:22.628Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e3b6283c913
+  - type: verified_by
+    from: SCEN-execution-stored-turnover
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:27:19.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd6bb205b5d2
+  - type: verified_by
+    from: SCEN-execution-stored-turnover
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:27:19.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbb91d0c0795
+  - type: covered_by
+    from: SYM-m1-fiefs-app-rulesets-storedruleset-inforce
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-24T19:56:43.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a50246c27834
+  - type: implements
+    from: SYM-m1-fiefs-app-rulesets-storedruleset-inforce
+    to: REQ-fiefs-rule-set-approved
+    created_at: 2026-12-24T19:56:43.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06bfc4b1a6e9
+  - type: executable_for
+    from: SYM-m1-views-fief-test-testwhichfiefsakillreaches
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:36:08.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4884158a3b94
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-number
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:54:06.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a223f76cf1f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-number
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:54:06.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18837868e223
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefquotebasis-number
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:54:06.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1dc437af3f3
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-beginof
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T19:06:33.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-403990060d72
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-beginof
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T19:06:33.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-013a8fbc1faf
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-halt
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:14:04.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef688888cbf4
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-halt
+    to: TEST-core-wakes
+    created_at: 2026-12-24T19:14:04.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0134046f7947
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-halt
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:14:04.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46c59c6a5d7f
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-open
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:04:26.498Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-165eec5d65af
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-open
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:04:26.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c8dd6fb869d
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-open
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:04:26.586Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98d5d141ba35
+  - type: executable_for
+    from: SYM-m1-views-app-fiefview-test-testanidnofiefcanhavenamesnone
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-25T02:21:02.821Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0778d3e0ad54
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-open
+    to: REQ-execution-simulated-broker-cash
+    created_at: 2026-12-25T01:12:11.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df8e7e57fd8a

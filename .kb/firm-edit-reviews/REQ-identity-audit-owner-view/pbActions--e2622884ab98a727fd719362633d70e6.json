@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/connectapi/service.go",
   "symbol": "pbActions",
   "verdict": "keeps",
-  "note": "Adds the trading actions so that the owner's log shows them; the two thesis actions moved to the map it copies in. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: every action has its value for the owner's page and filter: main's numbers are unchanged and the trading actions follow them in a map of their own that is copied in. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:30fa4044defc81449034bfbbfd0c5174601da18c85196f28e942a315aab40ab3",
-  "codeHash": "sha256:92bab5d2356654505f48666698842fdf6cdc772c1bd5e95324c27ce1352d5570",
+  "codeHash": "sha256:889c9b03253fd33edcc9212a2691acbe2e8f3f37cb0ee9f57a82defd0c2ea5e8",
   "startLine": 330,
-  "endLine": 390,
-  "recordedAt": "2026-12-25T01:03:03.244Z"
+  "endLine": 389,
+  "recordedAt": "2026-12-25T20:14:47.273Z"
 }

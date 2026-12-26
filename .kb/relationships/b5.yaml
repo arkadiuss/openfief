@@ -1246,20 +1246,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-2529e7a581e3
   - type: implements
-    from: SYM-m1-execution-brokertest-brokertest-plus
-    to: REQ-execution-simulated-broker
-    created_at: 2026-12-22T23:19:40.769Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-342d98c75545
-  - type: covered_by
-    from: SYM-m1-execution-brokertest-brokertest-plus
-    to: TEST-execution-brokertest
-    created_at: 2026-12-22T23:19:40.829Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c9fd2576a17e
-  - type: implements
     from: SYM-m1-execution-policy-policydecision-withreservation
     to: REQ-execution-policy-decision
     created_at: 2026-12-22T23:29:13.752Z
@@ -1504,3 +1490,150 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-378ec10280d8
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-sessions
+    to: TEST-core-stored-turnover
+    created_at: 2026-12-24T18:35:41.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e08ce969d01
+  - type: implements
+    from: SYM-m1-cmd-core-fiefcalendar-simulatedvenue-sessions
+    to: REQ-execution-simulated-calendar
+    created_at: 2026-12-24T18:35:41.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b31b87cd8b96
+  - type: specified_by
+    from: REQ-execution-market-asked-last
+    to: SCEN-execution-market-asked-last
+    created_at: 2026-12-24T19:49:21.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c33827913d6
+  - type: constrains
+    from: REQ-execution-market-asked-last
+    to: FACT-SUBJECT-EXECUTION-MARKET-ASKED-LAST
+    created_at: 2026-12-24T19:49:21.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b34624bb98bc
+  - type: covered_by
+    from: SYM-m1-execution-beforemarket-needsnomarket
+    to: TEST-execution-before-market
+    created_at: 2026-12-24T19:54:46.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d50ad0f67b8
+  - type: implements
+    from: SYM-m1-execution-beforemarket-needsnomarket
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-24T19:54:46.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19ef6ade4c60
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-server-fiefspage
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:44:18.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afc1722693a1
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-server-fiefspage
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:44:18.720Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e6bae7ac295
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-server-fiefspage
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:44:18.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fab97046c77
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-string
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:13:29.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a06ed1669d0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:13:30.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cdb322082a0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:13:30.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e6af269cafe
+  - type: executable_for
+    from: SYM-rights-internal-identity-fief-test-ownfief
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:54:47.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e933800e4c9
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker-work
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:05:09.916Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b7299b6e76e
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker-work
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T19:05:09.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18e07cfcaa02
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-stopworker-work
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:05:10.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40fff48dc54f
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-unaccountedorder
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:33:31.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-772344c317f5
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unaccountedorder
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:33:32.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-afc8af2f5129
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unaccountedorder
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:33:32.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b181b955af4a
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-unlock
+    to: TEST-identity-model-write-wait
+    created_at: 2026-12-25T04:23:14.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02dbefdbfaca
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-unlock
+    to: REQ-identity-model-write-wait
+    created_at: 2026-12-25T04:23:14.572Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f4d5324b854

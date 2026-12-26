@@ -157,6 +157,7 @@ func TestAnswerAfterTheIntentEnded(t *testing.T) {
 			t.Parallel()
 			f := newHandFixture(t)
 			f.held(t)
+			f.exec(t, "UPDATE execution.intent SET expires_at = '2026-03-01'") // It is over (Expire).
 			_, withdrawn := f.ledger.Withdraw(t.Context(), "buy-1")
 			_, expired := f.ledger.Expire(t.Context(), "buy-1")
 			if !errors.Is(withdrawn, executionapp.ErrHeldForOwner) || !errors.Is(expired, executionapp.ErrHeldForOwner) {

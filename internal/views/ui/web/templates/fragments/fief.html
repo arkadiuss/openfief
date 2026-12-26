@@ -1,0 +1,54 @@
+{{/* The accounts and, once there is one, the owner's fiefs, which live inside them: a view of the Accounts place, not a place of their own (D-192). */}}
+{{define "accounts-views"}}<nav class="segmented" aria-label="Accounts views"><a href="/accounts"{{if eq . "accounts"}} aria-current="page"{{end}}>Accounts</a><a href="/fiefs"{{if eq . "fiefs"}} aria-current="page"{{end}}>Fiefs</a></nav>{{end}}
+
+{{/* The canton, the mark of one fief (docs/dev/design-system.md): gold in the shield's corner, grey once the fief is over. */}}
+{{define "canton"}}<svg class="canton{{if .}} canton-over{{end}}" viewBox="0 0 100 120" width="25" height="30" aria-hidden="true" focusable="false"><path class="canton-shield" d="M10 10H90V60C90 88 70 104 50 114C30 104 10 88 10 60Z"/><rect class="canton-square" x="10" y="10" width="38" height="38"/></svg>{{end}}
+
+{{/* How much of its lease a fief uses: the figure first, then a meter as long as the lease. The words of its parts stand under it, so the colors carry nothing alone. */}}
+{{define "fief-meter"}}
+<div class="fief-meter">
+  <p class="bar-head"><span>{{with .Used}}{{amount .}}% of the lease used{{else}}Usage not known{{end}}</span>{{if .Runs}}{{with .GetUsage.GetLeft}}<span class="mono">{{money .}} left</span>{{end}}{{end}}</p>
+  <svg class="bar-track" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="track" width="100" height="4"/>{{range .Meter}}<rect class="fill series-{{.Series}}" x="{{.X}}" width="{{.Width}}" height="4"/>{{end}}</svg>
+  {{with .Meter}}<p class="meter-parts">{{range .}}<span><span class="key-dot series-{{.Series}}" aria-hidden="true"></span>{{.Name}}</span>{{end}}</p>{{end}}
+</div>
+{{end}}
+
+{{/* What a fief is worth against its drawdown limit (D-246). */}}
+{{define "fief-value"}}{{with .GetValue}}<span class="mono">{{money .GetValue}}</span>{{else}}Not valued yet{{end}}{{end}}
+{{define "fief-fall"}}{{if .Fall}}<span class="mono">{{amount .Fall}}%</span> below its peak{{else}}Not known yet{{end}}{{if .Limit}}; it is suspended at <span class="mono">{{amount .Limit}}%</span>{{end}}{{end}}
+
+{{/* An order of a fief: what it is, what became of it, the rules' decisions and its fills (D-249). */}}
+{{define "fief-order"}}
+<li>
+  {{if .GetUnreadable}}
+  <h3><span class="pill pill-warn">Can't be read</span></h3>
+  <p class="muted">Sent {{.At}}. The core can't read the rest of this order's record. The log says why.</p>
+  <p class="help">Order {{template "shown-id" .GetId}}</p>
+  {{else}}
+  <h3>{{.Side}} {{amount .GetQuantity}} {{template "fief-instrument" .GetInstrument}} at {{money .GetLimitPrice}} <span class="pill {{.Status.Pill}}">{{.Status.Label}}</span></h3>
+  <p class="muted">{{.Status.Says}}{{if .GetOwners}} This is your own sale, not the agent's.{{end}}</p>
+  <dl class="facts">
+    <div><dt>Sent</dt><dd class="mono">{{.At}}</dd></div>
+    {{with .Ends}}<div><dt>Ends</dt><dd class="mono">{{.}}</dd></div>{{end}}
+    <div><dt>Filled</dt><dd class="mono">{{amount .GetFilledQuantity}} of {{amount .GetQuantity}}</dd></div>
+    {{with .GetThesisVersion}}<div><dt>Thesis</dt><dd>Version {{.}}</dd></div>{{end}}
+  </dl>
+  {{range .Decisions}}
+  <p><span class="pill {{if .Allowed}}pill-ok{{else}}pill-danger{{end}}">{{if .Allowed}}Allowed{{else}}Denied{{end}}</span> {{.When}}{{if .Rules}}, {{if .Allowed}}checked by{{else}}by{{end}} {{range $i, $r := .Rules}}{{if $i}}, {{end}}{{if .Words}}<span title="{{.ID}}">{{.Words}}</span>{{else}}<code>{{template "shown-parts" shownID .ID}}</code>{{end}}{{end}}{{end}}.
+  {{with .Price}}<span class="muted">Judged by {{money .}}</span>{{end}}{{with .Basis}}<span class="muted">, {{.}}.</span>{{end}}{{with .Version}} <span class="muted">Rules version <span class="mono ident">{{.}}</span>.</span>{{end}}</p>
+  {{end}}
+  {{if .Filled}}
+  <div class="table"><table>
+    <thead><tr><th scope="col">Filled</th><th scope="col" class="num">Units</th><th scope="col" class="num">Price</th><th scope="col" class="num">Fee</th></tr></thead>
+    <tbody>{{range .Filled}}<tr><td class="mono">{{.At}}</td><td class="num">{{amount .GetQuantity}}</td><td class="num">{{money .GetPrice}}</td><td class="num">{{money .GetFee}}</td></tr>{{end}}</tbody>
+  </table></div>
+  {{end}}
+  {{end}}
+</li>
+{{end}}
+
+{{/* A list in the agent's words, each item in its frame. */}}
+{{define "agent-list"}}<ul class="plain agent-list">{{range .}}<li>{{template "shown-text" .}}</li>{{end}}</ul>{{end}}
+
+{{/* An instrument of a fief. Its symbol may be the agent's word for it, so it is kept apart from the text around it, and a character that would not show has a sign. */}}
+{{define "fief-instrument"}}<bdi>{{template "shown-parts" shownInstrument .}}</bdi>{{end}}

@@ -1651,3 +1651,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f956cd09b3ca
+  - type: covered_by
+    from: SYM-m1-execution-scope-scopeside
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:56:52.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b42b4bf77fbe
+  - type: implements
+    from: SYM-m1-execution-scope-scopeside
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T15:56:52.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc836ddc7657
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefbreach-protoreflect
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:15:41.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87e2dbf5f654
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefbreach-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:15:41.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b674eaecea3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefbreach-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:15:41.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-952f4f78f090
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryrequest-protoreflect
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T21:54:56.514Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4dd6559b576
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryrequest-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:54:56.556Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89951d2dcc2a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefhistoryrequest-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:54:56.598Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55a1154f96ec
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-memthesisstore
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:17:11.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa598a4aa4bb
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofanordernobodycanaccountfor
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:41:45.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fba18a6b48f
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbroker-test-testsimulatedbrokercreatesnothingwithoutthemarker
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T16:55:55.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fed36a2d5296
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzsync-test-writelog
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T04:21:03.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0d7ba0227a6
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant-atomically
+    to: TEST-identity-sweep-without-schema
+    created_at: 2026-12-25T05:13:58.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9badf098337

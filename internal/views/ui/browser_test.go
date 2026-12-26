@@ -88,12 +88,13 @@ func (f *fakeAttention) setAuditBehind(n int) {
 
 // browserInboxItems adds an item of each kind the Inbox settles in place
 // or shows evidence for (D-196): tickers to confirm, a flagged price check,
-// a sync that keeps failing, an unmapped broker account and a flagged
+// a sync that keeps failing, missing prices, an unmapped broker account and a flagged
 // balance assertion, so the browser checks see each at phone width.
 func browserInboxItems(h *harness) {
 	tickerItems(h)
 	priceCheckItem(h)
 	syncItem(h, 40, "xtb-main")
+	missingPrices(h)
 	h.attention.add(proposalItem(viewsv1.AttentionItemState_ATTENTION_ITEM_STATE_OPEN))
 	h.attention.add(&viewsv1.AttentionItem{
 		Id: 60, Kind: kindBrokerUnmapped, Subject: "ibkr-main", Detail: "last seen 2026-03-31",
@@ -155,6 +156,7 @@ func TestServeForBrowser(t *testing.T) {
 	h.auth.locked(func() { h.auth.stale = true })
 	browserInboxItems(h)
 	browserTheses(h)
+	h.fiefs.useFiefs()
 	mux := http.NewServeMux()
 	mux.Handle("/", h.handler)
 	// The browser signs in here instead of with a passkey: the cookie comes

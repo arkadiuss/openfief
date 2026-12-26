@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d194-1-ask-box",
+  "sourceFile": "internal/views/app/answer/cards.go",
+  "symbol": "syncStatusRow",
+  "verdict": "keeps",
+  "note": "Still a row from the read API's sync status alone; it reads brought no prices when the last sync did. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:e18a941dbb20b5afe20fe339a2dffcbe28c940ae7dcf1bdaf1199780aeb428dc",
+  "codeHash": "sha256:273747c5d5bc717074a3c5f9c49a1dae51d7da08cde96e16d32c75702d12b621",
+  "startLine": 572,
+  "endLine": 583,
+  "recordedAt": "2026-12-25T12:31:46.582Z"
+}

@@ -1427,6 +1427,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-207e597f99e9
+  - type: implements
+    from: SYM-m1-execution-app-listing-listedintent
+    to: REQ-views-fief-damaged-hides-none
+    created_at: 2026-12-24T20:27:05.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-524fbe9816d3
+  - type: covered_by
+    from: SYM-m1-execution-app-listing-listedintent
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:27:05.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0db06a00cc1a
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkill-getkilledat
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:04:07.237Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab96ebc0d875
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkill-getkilledat
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:04:07.260Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-facb5347982e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkill-getkilledat
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:04:07.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a2f2caeaaba
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-recordobject
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:58:09.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5759e1ad6b53
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-recordobject
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:58:09.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7aee92c2c528
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-seteventwakes
+    to: REQ-orchestration-owner-settings
+    created_at: 2026-12-24T15:57:58.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9513f49d6cf7
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-seteventwakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:57:58.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4de2c6a1711
   - type: covered_by
     from: SYM-gateway-execution-app-answering-keptanswer
     to: TEST-core-kept-fill-answers
@@ -1462,3 +1525,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3a0ad960ccf
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-worth-waits
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T13:17:32.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc789be50291
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-worth-waits
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T13:17:32.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d5e0eaf2ce2
+  - type: constrains
+    from: REQ-attention-missing-prices-item
+    to: FACT-SUBJECT-ATTENTION-PRICES-MISSING
+    created_at: 2026-12-25T06:06:49.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75e943dc886c
+  - type: specified_by
+    from: REQ-attention-missing-prices-item
+    to: SCEN-attention-missing-prices
+    created_at: 2026-12-25T06:06:49.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9edbf35d044e

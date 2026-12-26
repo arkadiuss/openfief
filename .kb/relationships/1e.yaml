@@ -1497,3 +1497,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ebc1aefd73f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefaccess-test-testfiefsaretheownersalone
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:22:29.326Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad070acc4c01
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-protoreflect
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:59:33.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f494f25cc557
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:59:33.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1649bb36d0dd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefthesis-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:59:33.534Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dd391209ac6
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-reset
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:01:07.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57c8f6d4d4b3
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-reset
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:01:07.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8563d55942a9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-reset
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:01:07.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-255d97f89426
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-protoreflect
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:01:33.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b7580454b37
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-protoreflect
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:01:33.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-080390585ee0
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefholding-protoreflect
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:01:33.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faca5cbde752
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getfilledat
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:09:14.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57f4ce8fd89b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getfilledat
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:09:14.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a745c266310e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieffill-getfilledat
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:09:14.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92a77cb2dedc
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-thesisgrants-test-thesisfixture-inforce
+    to: TEST-identity-thesis-grants
+    created_at: 2026-12-24T20:16:51.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a62b1437bae3
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractopening
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:01:37.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b017f775245a

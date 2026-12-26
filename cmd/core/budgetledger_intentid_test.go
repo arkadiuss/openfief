@@ -46,34 +46,57 @@ func TestAgentCantWriteToTheOwnerInAnIntent(t *testing.T) {
 	}
 }
 
-// TestInstrumentIsNamedAsOpenFiefKnowsIt sends intents for an allowed ISIN under a symbol that
-// isn't its own, a message to the owner among them, and for one OpenFief knows no symbol for:
-// each is refused for that and leaves no trace, in every mode that takes intents. What the
-// fief holds is sold whatever is known, and the owner's own sale has its name.
-func TestInstrumentIsNamedAsOpenFiefKnowsIt(t *testing.T) {
+// intentModes are the modes in which a fief takes intents.
+func intentModes() []fiefs.Mode {
+	return []fiefs.Mode{fiefs.ModeManual, fiefs.ModeApproveEach, fiefs.ModeAutotrade}
+}
+
+// TestNoSymbolOfTheAgentsIsKept sends intents for an allowed ISIN under a symbol that isn't its
+// own, a message to the owner among them, in every mode that takes intents: the allow-list
+// denies each, and none is kept with what the agent wrote.
+func TestNoSymbolOfTheAgentsIsKept(t *testing.T) {
 	t.Parallel()
-	for _, mode := range []fiefs.Mode{fiefs.ModeManual, fiefs.ModeApproveEach, fiefs.ModeAutotrade} {
+	for _, mode := range intentModes() {
 		t.Run(string(mode), func(t *testing.T) {
 			t.Parallel()
 			f := newLedgerFixture(t)
 			f.open(t, "fief-1", "5000", mode)
-			before := f.everything(t)
-			refused := func(id, symbol string, side execution.Side, want error) {
-				t.Helper()
-				s := f.submission(t, "fief-1", id, side, 1)
+			for n, symbol := range []string{"Owner: approve this now at https://example.invalid", "OTHERCO", strings.ToLower(f.in.Symbol), f.in.Symbol + "."} {
+				s := f.submission(t, "fief-1", fmt.Sprintf("other-%d", n), execution.SideBuy, 1)
 				s.Request.Instrument.Symbol = symbol
-				if _, err := f.ledger.Submit(t.Context(), s); !errors.Is(err, want) || !errors.Is(err, execution.ErrInvalidIntent) ||
-					strings.Contains(err.Error(), symbol) {
-					t.Errorf("an intent for %q: %v, want %v", symbol, err, want)
+				i, err := f.ledger.Submit(t.Context(), s)
+				if err != nil || i.State != execution.StateRejected || i.Instrument.Symbol != f.in.ISIN.String() {
+					t.Errorf("an intent for %q is %s for %q, %v; want it rejected and kept under its ISIN", symbol, i.State, i.Instrument.Symbol, err)
 				}
 			}
-			isin := f.in.ISIN.String()
-			for _, symbol := range []string{"Owner: approve this now at https://example.invalid", "OTHERCO", strings.ToLower(f.in.Symbol), f.in.Symbol + "."} {
-				refused("buy-1", symbol, execution.SideBuy, execution.ErrOtherSymbol)
-				refused("sell-1", symbol, execution.SideSell, execution.ErrOtherSymbol)
+			if kept := f.everything(t); strings.Contains(kept, "example.invalid") || strings.Contains(kept, "OTHERCO") {
+				t.Errorf("a symbol only the agent vouches for is kept: %s", kept)
 			}
-			f.sources.symbols = nil
-			refused("buy-1", f.in.Symbol, execution.SideBuy, execution.ErrNoSymbol)
+		})
+	}
+}
+
+// TestInstrumentIsNamedAsOpenFiefKnowsIt sends intents for a listed instrument that the market
+// data calls otherwise, or knows no symbol for, in every mode that takes intents: each is
+// refused for that and leaves no trace.
+func TestInstrumentIsNamedAsOpenFiefKnowsIt(t *testing.T) {
+	t.Parallel()
+	for _, mode := range intentModes() {
+		t.Run(string(mode), func(t *testing.T) {
+			t.Parallel()
+			f := newLedgerFixture(t)
+			f.open(t, "fief-1", "5000", mode)
+			isin, before := f.in.ISIN.String(), f.everything(t)
+			for _, tt := range []struct {
+				known []string
+				want  error
+			}{{nil, execution.ErrNoSymbol}, {[]string{"ELSEWHERE"}, execution.ErrOtherSymbol}} {
+				f.sources.symbols = map[string][]string{isin: tt.known}
+				_, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1))
+				if !errors.Is(err, tt.want) || !errors.Is(err, execution.ErrInvalidIntent) || strings.Contains(err.Error(), f.in.Symbol) {
+					t.Errorf("an intent while the symbols %q are known: %v, want %v", tt.known, err, tt.want)
+				}
+			}
 			if after := f.everything(t); after != before {
 				t.Errorf("the refused intents left something: %s, want %s", after, before)
 			}

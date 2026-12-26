@@ -1448,3 +1448,171 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-25b74f2382d9
+  - type: executable_for
+    from: SYM-m1-execution-simulatedvenue-test-testsimulatedturnoverdays
+    to: TEST-execution-simulated-venue
+    created_at: 2026-12-24T18:40:21.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c21385433a54
+  - type: executable_for
+    from: SYM-m1-views-app-fiefview-fiefview-test-walk
+    to: TEST-views-fief-use-cases
+    created_at: 2026-12-24T20:29:46.140Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-961b763e2e29
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsevent
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:54:17.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81f9032e6cbf
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsevent
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:54:17.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38029b8ef61b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsevent
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:54:17.985Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08849f1aa0cb
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefbreachkind-descriptor
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:55:21.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa07a1fe6e85
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefbreachkind-descriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:55:21.739Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a74ebd06133f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefbreachkind-descriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:55:21.774Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c1077971e8e
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-getheld
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:03:22.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-507a7583684d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-getheld
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:03:22.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-223c4a00cdcc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-getheld
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:03:22.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-459fc1e4330f
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse-string
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:21:07.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25add8cee9cc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse-string
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:21:07.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c8f65388234
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-listfiefsresponse-string
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:21:07.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-854fc4d8e939
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-check
+    to: TEST-identity-fief-rights
+    created_at: 2026-12-24T16:58:00.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63559c5f0513
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-fiefs-authorizer-check
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-24T16:58:00.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82e7fb01ea09
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-look
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:49:24.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9af0d370244
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-look
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:49:25.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b488e09acd9
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-testakillholdsnofiefthatisover
+    to: TEST-core-fief-pages
+    created_at: 2026-12-25T02:20:52.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d969d14c0115
+  - type: specified_by
+    from: REQ-identity-grants-at-once
+    to: SCEN-identity-grants-at-once
+    created_at: 2026-12-24T23:41:18.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b7162f37e6f
+  - type: specified_by
+    from: REQ-identity-grants-at-once
+    to: SCEN-identity-grants-ended-twice
+    created_at: 2026-12-25T01:45:49.993Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-173233dfd861
+  - type: implements
+    from: SYM-mp-ingest-missingpriceskind
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:07:48.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d278270b4ca
+  - type: covered_by
+    from: SYM-mp-ingest-missingpriceskind
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:07:48.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41c00d2898fe
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractlastweek
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:10:23.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d1e584b7dcb

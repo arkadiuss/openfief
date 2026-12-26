@@ -20,7 +20,11 @@ type Price struct {
 	Instrument string
 	Date       kernel.Date
 	Close      kernel.Money
-	Source     string
+	// Volume is how many units were traded on that day (D-273), nil when the
+	// source has none: that isn't zero, a day on which nothing was traded. It
+	// values nothing.
+	Volume *kernel.Quantity
+	Source string
 }
 
 // Basis says how a holding's gross value (D-77) was computed.

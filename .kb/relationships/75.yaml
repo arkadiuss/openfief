@@ -1399,6 +1399,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf83d7f2e324
+  - type: verified_by
+    from: SCEN-execution-latest-price
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T15:47:23.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-716b9430842b
+  - type: verified_by
+    from: SCEN-execution-latest-price
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:47:23.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d829adb9a8e
+  - type: verified_by
+    from: SCEN-execution-latest-price
+    to: TEST-core-connector-prices
+    created_at: 2026-12-24T15:47:23.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84f1637fe5db
+  - type: verified_by
+    from: SCEN-execution-latest-price
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:47:23.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-943e9a9259e7
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-wakestate
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:49:25.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58777cd83dd7
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-wakestate
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:49:25.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61bac368d2e3
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesources-permissionsenforced
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:14:16.406Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6603beb3077
   - type: implements
     from: SYM-m1-cmd-core-demoprices-adddemoprices
     to: REQ-demo-price-each-trading-day
@@ -1421,19 +1470,75 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-efeb266cf3ec
   - type: executable_for
-    from: SYM-m1-execution-brokertest-market-test-marketat-order
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T14:32:08.815Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3c925933b2a1
-  - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-newapprovalsharness
     to: TEST-ui-approvals
     created_at: 2026-12-24T11:58:49.138Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce630f19a73a
+  - type: covered_by
+    from: SYM-m1-valuation-eodhd-client-splitsince
+    to: TEST-valuation-eodhd-volume
+    created_at: 2026-12-24T18:42:20.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb27b85f2ae1
+  - type: implements
+    from: SYM-m1-valuation-eodhd-client-splitsince
+    to: REQ-ingest-price-volume
+    created_at: 2026-12-24T18:42:20.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-009f6d68d0be
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvalue-getvalue
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:58:40.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6cee7252fd7a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvalue-getvalue
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:58:40.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4e5a73e133f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvalue-getvalue
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:58:40.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24abe44267e7
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-protomessage
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T21:04:28.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74f1bb2f552e
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-protomessage
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T21:04:28.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0757f21022d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-protomessage
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T21:04:28.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aba715299a16
+  - type: executable_for
+    from: SYM-rights-cmd-core-agents-test-testwrapperspassonfiefrights
+    to: TEST-core-agent-gate
+    created_at: 2026-12-24T17:05:12.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ede12e8602d
   - type: covered_by
     from: SYM-approval-views-app-answer-approvals-content-newfief
     to: TEST-approval-formats
@@ -1455,3 +1560,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-03a1f0e11e4b
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-check
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:04:00.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-121dcc7556e0
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-testnonewholdergetsasleevethatisgone
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-24T23:42:57.605Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89c64fc06f71
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-endstored
+    to: TEST-identity-gone-grants
+    created_at: 2026-12-25T05:12:47.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a02aebe5a94
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-endstored
+    to: REQ-identity-failed-grant-end
+    created_at: 2026-12-25T05:12:47.319Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac95dc700aea
+  - type: executable_for
+    from: SYM-mp-test-ingest-testmissingpriceskindnames
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:13:15.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a19116680b8
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokerdatabase-test-testthemarkerstayswhilethesimulatedbrokerwrites
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:06:25.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e7827b9743d
+  - type: executable_for
+    from: SYM-m1-execution-app-simbroker-market-test-testnoorderfillsbeforeitwasplaced
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-25T01:08:02.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33062a9d60cd

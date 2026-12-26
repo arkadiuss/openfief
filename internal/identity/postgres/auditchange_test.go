@@ -15,7 +15,7 @@ import (
 )
 
 // TestAuditLogTakesEveryDomainAction checks that the database's closed set of
-// actions is the domain's (migrations 0014 to 0021): a row of every action
+// actions is the domain's (migrations 0014 to 0022): a row of every action
 // identity.AuditActions lists is accepted, and the operator is an actor with
 // its own ID and no other.
 func TestAuditLogTakesEveryDomainAction(t *testing.T) {

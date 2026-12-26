@@ -1364,3 +1364,122 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb928d51c1b2
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-fiefrules-policyversion
+    to: TEST-core-fief-rules
+    created_at: 2026-12-24T15:52:42.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-047934526d70
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-fiefrules-policyversion
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-24T15:52:42.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78117cc66f66
+  - type: implements
+    from: SYM-m1-views-ui-fiefs-fiefword
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:45:30.091Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5403f65a044b
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefword
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:45:30.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef64118691b2
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefs-fiefword
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:45:30.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a738494da8c5
+  - type: verified_by
+    from: SCEN-attention-agent-wakes
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:30:35.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17a99636e7f3
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-demofollower-step
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:21.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-955488e99f1d
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-demofollower-step
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T04:21:21.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1136270174a
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-repair
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:27.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1397f2747196
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-repair
+    to: REQ-identity-failed-grant-end
+    created_at: 2026-12-25T04:21:27.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-253d436f1270
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-valuestore
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:48:41.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c26166af21f
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-valuestore
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:48:41.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85545c42ce89
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-worth
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:49:02.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2779c60c710
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-worth
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:49:02.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc28fe9de52a
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-acknowledge
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:05:27.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-369d0547543a
+  - type: implements
+    from: SYM-m1-plugins-eodhd-turns-turn
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T04:26:10.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b941b0a33550
+  - type: covered_by
+    from: SYM-m1-plugins-eodhd-turns-turn
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:26:10.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58bce05077d2

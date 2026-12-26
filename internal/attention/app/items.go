@@ -66,7 +66,7 @@ func (s *Items) Sweep(ctx context.Context) error {
 			errs = append(errs, fmt.Errorf("attention items of %s: loading: %w", c.Kind, err))
 			continue
 		}
-		conds, err := c.Find(ctx)
+		conds, err := c.find(ctx, seen)
 		if err != nil {
 			errs = append(errs, fmt.Errorf("checking %s: %w", c.Kind, err))
 			continue

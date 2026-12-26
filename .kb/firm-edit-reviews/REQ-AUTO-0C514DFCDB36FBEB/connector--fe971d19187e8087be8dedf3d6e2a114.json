@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-0C514DFCDB36FBEB",
+  "sourceFile": "plugins/eodhd/connector.go",
+  "symbol": "connector",
+  "verdict": "keeps",
+  "note": "Only the log field's comment changed; prices still come from this market-data connector with the owner's own API key from its Secret. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:661599e32bd14e294951c72ed7258dc3b915134936b7acf840918e3e53797914",
+  "codeHash": "sha256:dafaf086e027e612076f4fe82955c0468bd1b9cc22bdbb0058ce772704355114",
+  "startLine": 54,
+  "endLine": 63,
+  "recordedAt": "2026-12-25T12:31:46.582Z"
+}

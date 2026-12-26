@@ -95,7 +95,7 @@ func FromMapping(batch, institution string, m *ingest.Mapping) (*connectorv1.Del
 	}
 	for i := range m.CrossCheckPrices {
 		c := &m.CrossCheckPrices[i]
-		d.CrossCheckPrices = append(d.CrossCheckPrices, Price(c.Instrument, c.Date, c.Close))
+		d.CrossCheckPrices = append(d.CrossCheckPrices, Price(c.Instrument, c.Date, c.Close, nil))
 	}
 	if err := byBrokerAccount(d, m); err != nil {
 		return nil, err
@@ -258,13 +258,19 @@ func FXRates(rates []valuation.FXRate) []*connectorv1.FxRate {
 }
 
 // Price writes the end-of-day close of one unit of in on a date (D-21), in
-// the currency the instrument is quoted in. Its source is the connector's
-// own and is not part of the contract.
-func Price(in ledger.Instrument, on kernel.Date, closing kernel.Money) *connectorv1.Price {
-	return &connectorv1.Price{
+// the currency the instrument is quoted in, with the units traded on that day
+// (D-273), nil when the connector doesn't know them. Its source is the
+// connector's own and is not part of the contract.
+func Price(in ledger.Instrument, on kernel.Date, closing kernel.Money, volume *kernel.Quantity) *connectorv1.Price {
+	p := &connectorv1.Price{
 		Instrument: &connectorv1.Instrument{Isin: in.ISIN.String(), Symbol: in.Symbol},
 		Date:       on.String(), Close: money(closing),
 	}
+	if volume != nil {
+		units := volume.String()
+		p.Volume = &units
+	}
+	return p
 }
 
 // IndexLevel writes the closing level of the market index named index on a

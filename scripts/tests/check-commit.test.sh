@@ -37,6 +37,7 @@ EOF
 cat >"$work/bin/task" <<'EOF'
 #!/usr/bin/env bash
 ( IFS='|'; echo "$*" ) >>"$FAKE_TASKS"
+echo "${KIBI_COVERAGE_CACHE:-}" >"$FAKE_TASKS.cache"
 cat >/dev/null
 [ "$1" != "${FAKE_FAIL:-}" ]
 EOF
@@ -59,7 +60,7 @@ hook() {
   : >"$work/log"
   : >"$work/tasks"
   rm -rf "$work/seen"
-  (cd "$repo" && env PATH="$work/bin:$PATH" FAKE_LOG="$work/log" FAKE_TASKS="$work/tasks" FAKE_SEEN="$work/seen" "$@" \
+  (cd "$repo" && env -u KIBI_COVERAGE_CACHE PATH="$work/bin:$PATH" FAKE_LOG="$work/log" FAKE_TASKS="$work/tasks" FAKE_SEEN="$work/seen" "$@" \
     bash "$root/scripts/check-commit.sh" task '. sdk/go' "${FULL:-}") </dev/null >"$work/out" 2>&1
 }
 
@@ -115,6 +116,11 @@ check "each step says how long it took, and the hook the total" \
 hook FAKE_PLAN='lint:go\tMODULE=.\nkibi:staged\n' FAKE_FAIL=lint:go && rc=0 || rc=$?
 check "a failing step is timed and the total still printed" \
   "$(if grep -q '^check-commit: lint:go MODULE=.: [0-9]*s$' "$work/out" && grep -q '^check-commit: total [0-9]*s$' "$work/out"; then echo yes; else echo no; fi)"
+
+hook FAKE_PLAN='docs:build\n' && rc=0 || rc=$?
+check "the docs build may take the last coverage report" "$(same "$work/tasks.cache" latest)"
+hook FAKE_PLAN='docs:build\n' KIBI_COVERAGE_CACHE=off && rc=0 || rc=$?
+check "a caller's own KIBI_COVERAGE_CACHE wins" "$(same "$work/tasks.cache" off)"
 
 DRY_RUN=1 hook FAKE_PLAN='kibi:staged\n' && rc=0 || rc=$?
 check "DRY_RUN plans and runs nothing" "$([ "$rc" -eq 0 ] && [ ! -s "$work/tasks" ] && grep -q 'go run' "$work/log" && ! grep -q '^check-commit:' "$work/out" && echo yes || echo no)"
