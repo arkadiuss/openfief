@@ -113,7 +113,7 @@ type AttentionItems interface {
 
 ### Agent trading
 
-When agents trade, nothing may stop without the owner being told, and nobody may trade past them unseen. `app.TradingChecks` ([trading.go](../../internal/attention/app/trading.go)) has fifteen checks for that. They read what the [fiefs, the orders and the comparisons with the broker](fiefs.md) and the [agents' wakes](wakes.md) stored, through the port `app.Trading`, which `cmd/core` implements ([fiefattention.go](../../cmd/core/fiefattention.go)). So an item doesn't depend on the process that saw the event: whichever core stored it, the next sweep finds it, within a minute.
+When agents trade, nothing may stop without the owner being told, and nobody may trade past them unseen. `app.TradingChecks` ([trading.go](../../internal/attention/app/trading.go)) has sixteen checks for that. They read what the [fiefs, the orders and the comparisons with the broker](fiefs.md) and the [agents' wakes](wakes.md) stored, through the port `app.Trading`, which `cmd/core` implements ([fiefattention.go](../../cmd/core/fiefattention.go)). So an item doesn't depend on the process that saw the event: whichever core stored it, the next sweep finds it, within a minute.
 
 **The core doesn't run them yet.** Neither does it run the gateway or wake an agent, and the tables the checks read aren't created in an installation. They are added where `newAttention` takes extra checks once both are.
 
@@ -126,6 +126,7 @@ When agents trade, nothing may stop without the owner being told, and nobody may
 | `order-unaccounted` | nobody can say what became of an order, or the broker says it filled further than it reported (D-279, D-292) | account/intent | the broker says it, or the owner settles the order |
 | `fill-kept` | a fill can't be booked as it stands and holds its fief back (D-294) | account/fill | the fill is booked, or the owner says that it isn't the fief's |
 | `broker-comparison-late` | an account wasn't compared with the broker for longer than a comparison is good for (D-286), so no agent's order is sent there. One that fails before that raises nothing. An account counts while the core is configured with its trading connection, up or not, or a fief still sends orders there | account | the next comparison that is completed |
+| `orders-unwatched` | orders may be open at the broker of an account the core has no trading connection to, because trading is off or the connection is gone, so nothing cancels them or books what fills | account | the connection is back, or the orders are over |
 | `broker-difference` | a comparison confirmed that the broker's figures differ from OpenFief's books (D-247, D-281). Direct orders and orders nobody can account for have the items above | account/units, cash or order | a comparison no longer finds it |
 | `broker-difference-left` | the same in an account that nobody compares any more, as its last fief is handed over and its connection gone, so no comparison can clear it. It takes the place of the item above | account/units, cash or order | the owner resolves it, or the account is compared again |
 | `kill-stands` | the owner hasn't cleared a kill (D-275); one item for each scope, however often it was killed | `everything`, agent/ or sleeve/ and its ID | the owner clears it |

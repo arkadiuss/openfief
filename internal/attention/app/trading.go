@@ -18,6 +18,7 @@ import (
 type Trading interface {
 	TradingReports
 	TradingAgents
+	TradingGaps
 
 	// SuspendedFiefs returns the suspended fiefs, but for those a kill that stands
 	// suspended: the kill's item says it.
@@ -26,9 +27,6 @@ type Trading interface {
 	UnaccountedOrders(ctx context.Context) ([]UnaccountedOrder, error)
 	// KeptFills returns the fills that are kept and hold a fief back (D-294).
 	KeptFills(ctx context.Context) ([]KeptFill, error)
-	// LateComparisons returns the accounts whose last completed comparison with the
-	// broker is older than one is good for (D-286).
-	LateComparisons(ctx context.Context) ([]LateComparison, error)
 	// BrokerDifferences returns what the last completed comparisons confirmed to differ,
 	// but for what the other methods return, in the accounts that are compared.
 	BrokerDifferences(ctx context.Context) ([]BrokerDifference, error)
@@ -52,6 +50,16 @@ type TradingAgents interface {
 	// UnwokenAgents returns the active fiefs whose planned wake is long overdue, or whose
 	// wakes reached nobody too many times in a row.
 	UnwokenAgents(ctx context.Context) ([]UnwokenAgent, error)
+}
+
+// TradingGaps reads what of agent trading the core can't see, check or end.
+type TradingGaps interface {
+	// LateComparisons returns the accounts whose last completed comparison with the
+	// broker is older than one is good for (D-286).
+	LateComparisons(ctx context.Context) ([]LateComparison, error)
+	// UnwatchedOrders returns the accounts with orders that may be open at a broker the core
+	// has no trading connection to.
+	UnwatchedOrders(ctx context.Context) ([]UnwatchedOrders, error)
 }
 
 // TradingReports reads what the broker reported that is no fief's. All of it stays.
@@ -116,6 +124,13 @@ type UnbookedReport struct {
 type LateComparison struct {
 	Account ledger.AccountID
 	Last    time.Time
+}
+
+// UnwatchedOrders is how many orders of an account may still be open at its broker, where
+// OpenFief doesn't look.
+type UnwatchedOrders struct {
+	Account ledger.AccountID
+	Orders  int
 }
 
 // BrokerDifference is what differs between the broker and OpenFief's books in an account:
@@ -187,6 +202,7 @@ func TradingChecks(t Trading) []Check {
 		tradingCheck(attention.KindOrderUnaccounted, t.UnaccountedOrders, sayUnaccounted),
 		tradingCheck(attention.KindFillKept, t.KeptFills, sayKept),
 		tradingCheck(attention.KindComparisonLate, t.LateComparisons, sayLate),
+		tradingCheck(attention.KindOrdersUnwatched, t.UnwatchedOrders, sayUnwatched),
 		tradingCheck(attention.KindBrokerDifference, t.BrokerDifferences, sayDifference),
 		tradingCheck(attention.KindBrokerDifferenceLeft, t.LeftDifferences, sayLeft),
 		tradingCheck(attention.KindKillStands, t.StandingKills, sayKill),
@@ -373,6 +389,15 @@ func sayLate(c *LateComparison) saying {
 	}
 	return saying{string(c.Account), "OpenFief " + since + ". Until it can, no agent's order is sent from it, and a trade somebody else makes there may go unseen." +
 		" Orders already at the broker stay there. Check that the trading connection is up and signed in, and the database's health."}
+}
+
+func sayUnwatched(u *UnwatchedOrders) saying {
+	orders, them := "An order", "it"
+	if u.Orders != 1 {
+		orders, them = fmt.Sprintf("%d orders", u.Orders), "them"
+	}
+	return saying{string(u.Account), fmt.Sprintf("%s of this account may still be open at the broker, and OpenFief has no trading connection to it, so it neither cancels %s, not even for a kill, nor books what fills. "+
+		"Cancel %s at the broker, or start OpenFief with trading switched on again. This closes once it is, and has seen how each order ended.", orders, them, them)}
 }
 
 // subject names the account and what of it differs.

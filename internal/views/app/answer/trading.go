@@ -11,6 +11,7 @@ const (
 	KindFillKept             = "fill-kept"
 	KindBrokerReportUnbooked = "broker-report-unbooked"
 	KindComparisonLate       = "broker-comparison-late"
+	KindOrdersUnwatched      = "orders-unwatched"
 	KindBrokerDifference     = "broker-difference"
 	KindBrokerDifferenceLeft = "broker-difference-left"
 	KindKillStands           = "kill-stands"
@@ -31,6 +32,7 @@ func tradingTitles() map[string]string {
 		KindFillKept:             "A fill isn't in the books yet",
 		KindBrokerReportUnbooked: "The broker reported something that can't be booked",
 		KindComparisonLate:       "An account isn't being compared with the broker",
+		KindOrdersUnwatched:      "Orders are open where OpenFief can't see them",
 		KindBrokerDifference:     "The broker and OpenFief's books disagree",
 		KindBrokerDifferenceLeft: "A broker's difference that nobody checks any more",
 		KindKillStands:           "A kill stands",

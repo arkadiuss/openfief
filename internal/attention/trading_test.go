@@ -40,7 +40,7 @@ func TestTradingKinds(t *testing.T) {
 			t.Errorf("%s is tied to account %q, and part of it to %q, want %q", k, whole.Account, part.Account, want)
 		}
 	}
-	if len(seen) != 15 {
-		t.Errorf("%d kinds are listed, want 15", len(seen))
+	if len(seen) != 16 {
+		t.Errorf("%d kinds are listed, want 16", len(seen))
 	}
 }

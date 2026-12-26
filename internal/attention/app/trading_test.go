@@ -20,6 +20,7 @@ type fakeTrading struct {
 	orders          []app.UnaccountedOrder
 	kept            []app.KeptFill
 	late            []app.LateComparison
+	unwatched       []app.UnwatchedOrders
 	differences     []app.BrokerDifference
 	left            []app.BrokerDifference
 	kills           []app.StandingKill
@@ -63,6 +64,10 @@ func (f *fakeTrading) KeptFills(context.Context) ([]app.KeptFill, error) { retur
 
 func (f *fakeTrading) LateComparisons(context.Context) ([]app.LateComparison, error) {
 	return f.late, f.err
+}
+
+func (f *fakeTrading) UnwatchedOrders(context.Context) ([]app.UnwatchedOrders, error) {
+	return f.unwatched, f.err
 }
 
 func (f *fakeTrading) BrokerDifferences(context.Context) ([]app.BrokerDifference, error) {
@@ -133,6 +138,7 @@ func everything(name string) *fakeTrading {
 	f.failing = []app.FailingAgent{{Fief: name, Since: at}}
 	f.unwoken = []app.UnwokenAgent{{Fief: name, Planned: at}, {Fief: name + "1", Since: at}, {Fief: name + "2", Unreadable: true}}
 	f.unvalued = []app.UnvaluedFief{{Account: "a", Fief: name, Since: at}}
+	f.unwatched = []app.UnwatchedOrders{{Account: "a", Orders: 1}, {Account: "b", Orders: 12}}
 	f.aside = []app.EventsSetAside{{Fief: name, Events: 1, Latest: at}, {Fief: name + "1", Events: 1200, Latest: at}}
 	for _, why := range []string{"kill", "lease_breach", "drawdown_limit", "reconciliation_mismatch", "unheard_of"} {
 		f.suspended = append(f.suspended, app.SuspendedFief{Account: "a", Fief: name + why, Why: why, Reapproved: at})
@@ -159,7 +165,7 @@ func TestTradingItemsFit(t *testing.T) {
 	for _, name := range []string{"fief-of-tech", longest()} {
 		f := everything(name)
 		items := told(t, f)
-		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.left) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued)
+		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.left) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued) + len(f.unwatched)
 		if len(items) != want {
 			t.Errorf("%d items, want %d", len(items), want)
 		}
@@ -183,6 +189,7 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 		suspended: []app.SuspendedFief{{Account: "account-1", Fief: "fief-1", Why: "drawdown_limit"}},
 		kills:     []app.StandingKill{{Since: at, Finished: true}},
 		unstopped: []app.UnstoppedAgent{{Fief: "fief-1", Agent: "agent-1", Since: at, Why: "agents_off"}},
+		unwatched: []app.UnwatchedOrders{{Account: "account-1", Orders: 2}},
 		aside:     []app.EventsSetAside{{Fief: "fief-1", Events: 2, Latest: at}},
 	})
 	for subject, want := range map[string]string{
@@ -194,6 +201,9 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 			"Decide whether to sell what it holds, approve it again with a wider limit, or revoke it.",
 		"kill-stands everything": "A kill of everything stands since 2026-03-02 09:04 UTC. Its fiefs are suspended and keep what they hold; nothing was sold. " +
 			"No agent in it is woken or can trade. To go on, clear the kill, then approve each fief again: clearing starts nothing by itself.",
+		"orders-unwatched account-1": "2 orders of this account may still be open at the broker, and OpenFief has no trading connection to it, " +
+			"so it neither cancels them, not even for a kill, nor books what fills. Cancel them at the broker, or start OpenFief with trading switched on again. " +
+			"This closes once it is, and has seen how each order ended.",
 		"agent-not-stopped fief-1": `The agent of fief "fief-1" was told to stop at 2026-03-02 09:04 UTC because agents are switched off, and still runs. ` +
 			"OpenFief refuses every call it makes, so it can't trade, and tries to stop it again every minute. " +
 			"Check the cluster it runs in and end it there. Until then no agent is woken for this fief.",

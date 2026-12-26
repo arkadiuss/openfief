@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74922c0deec7
+  - type: implements
+    from: SYM-m1-attention-app-trading-unwatchedorders
+    to: REQ-attention-orders-unwatched
+    created_at: 2026-12-26T02:35:27.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a551247ba15
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-unwatchedorders
+    to: TEST-attention-app-trading
+    created_at: 2026-12-26T02:35:27.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a9ff709f5bc

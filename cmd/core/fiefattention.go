@@ -174,6 +174,22 @@ func (f *fiefAttention) LateComparisons(ctx context.Context) ([]attentionapp.Lat
 	return out, nil
 }
 
+// UnwatchedOrders returns the accounts with orders that may be open at a broker the core isn't
+// configured with a connection to.
+func (f *fiefAttention) UnwatchedOrders(ctx context.Context) ([]attentionapp.UnwatchedOrders, error) {
+	open, err := f.orders.OpenOrdersByAccount(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the open orders: %w", err)
+	}
+	var out []attentionapp.UnwatchedOrders
+	for _, o := range open {
+		if !slices.Contains(f.trading.accounts(), o.Account) {
+			out = append(out, attentionapp.UnwatchedOrders{Account: o.Account, Orders: o.Orders})
+		}
+	}
+	return out, nil
+}
+
 // BrokerDifferences returns what differs from the broker's figures in the accounts that are
 // compared with them.
 func (f *fiefAttention) BrokerDifferences(ctx context.Context) ([]attentionapp.BrokerDifference, error) {

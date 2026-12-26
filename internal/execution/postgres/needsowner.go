@@ -125,6 +125,18 @@ func (s *Store) LostReports(ctx context.Context) ([]app.LostReport, error) {
 	})
 }
 
+// OpenOrdersByAccount reads the orders by their own state, whatever their intents say.
+func (s *Store) OpenOrdersByAccount(ctx context.Context) ([]app.OpenAt, error) {
+	return listed(ctx, s, "the accounts with open orders", `
+		SELECT account_id, count(*) FROM (
+			SELECT account_id, intent_id FROM execution.broker_order WHERE state IN ('working', 'partially_filled')
+			UNION
+			SELECT account_id, intent_id FROM execution.placement p WHERE state IN ('sending', 'unknown')
+				AND EXISTS (SELECT FROM execution.intent i WHERE i.intent_id = p.intent_id AND i.state = 'routed')
+				AND NOT EXISTS (SELECT FROM execution.broker_order o WHERE o.intent_id = p.intent_id)
+		) open GROUP BY account_id ORDER BY account_id`, pgx.RowToStructByPos[app.OpenAt])
+}
+
 // LastCompared reads the times and the outcomes of the comparisons alone.
 func (s *Store) LastCompared(ctx context.Context, accounts []ledger.AccountID) ([]app.Compared, error) {
 	return listed(ctx, s, "the comparisons", `

@@ -345933,3 +345933,101 @@ symbols:
         target: TEST-tooling-archtest-rules
       - type: implements
         target: REQ-tooling-archtest-trading
+  - id: SYM-m1-attention-app-trading-unwatchedorders
+    title: UnwatchedOrders
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-247 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a core that starts with trading off while orders are open, 2026-12-26
+      recorded_at: 2026-12-26T02:35:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-orders-unwatched
+  - id: SYM-m1-attention-app-trading-sayunwatched
+    title: sayUnwatched
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-247 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a core that starts with trading off while orders are open, 2026-12-26
+      recorded_at: 2026-12-26T02:35:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-orders-unwatched
+  - id: SYM-m1-execution-app-needsowner-openat
+    title: OpenAt
+    status: active
+    sourceFile: internal/execution/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-247 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a core that starts with trading off while orders are open, 2026-12-26
+      recorded_at: 2026-12-26T02:35:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-orders-unwatched
+  - id: SYM-m1-execution-postgres-needsowner-store-openordersbyaccount
+    title: Store.OpenOrdersByAccount
+    status: active
+    sourceFile: internal/execution/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-247 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a core that starts with trading off while orders are open, 2026-12-26
+      recorded_at: 2026-12-26T02:35:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-orders-unwatched
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-unwatchedorders
+    title: fiefAttention.UnwatchedOrders
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-247 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a core that starts with trading off while orders are open, 2026-12-26
+      recorded_at: 2026-12-26T02:35:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention-stays
+      - type: implements
+        target: REQ-attention-orders-unwatched
+  - id: SYM-m1-attention-app-trading-test-faketrading-unwatchedorders
+    title: fakeTrading.UnwatchedOrders
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-247 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a core that starts with trading off while orders are open, 2026-12-26
+      recorded_at: 2026-12-26T02:35:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-m1-attention-app-trading-tradinggaps
+    title: TradingGaps
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-245, D-247 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a core that starts with trading off while orders are open, 2026-12-26
+      recorded_at: 2026-12-26T02:37:45.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-orders-unwatched

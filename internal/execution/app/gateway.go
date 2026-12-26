@@ -73,8 +73,7 @@ func (p GatewayParams) late() time.Duration { return p.CallTimeout + p.Settle + 
 // suspension stops, books what the broker reports and compares the two.
 //
 // Everything it does is driven by what is stored, so Run can stop anywhere and
-// another run, of this replica or another, goes on. Nothing calls it in the
-// product yet.
+// another run, of this replica or another, goes on.
 type Gateway struct {
 	ledger   *BudgetLedger
 	fiefs    GatewayFiefs
