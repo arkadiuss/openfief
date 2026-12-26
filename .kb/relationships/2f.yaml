@@ -1147,6 +1147,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a86aed2cb66c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-model-test-history-answerone
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T14:47:51.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9c834877a08
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-takefief
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:51:15.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-61e61525de59
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-takefief
+    to: REQ-fiefs-asked-change-exact
+    created_at: 2026-12-24T14:51:15.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14d224bb7b61
+  - type: specified_by
+    from: REQ-core-trading-audit-rebuilds
+    to: SCEN-core-trading-audit-rebuilt
+    created_at: 2026-12-24T20:17:13.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2f69500f7fb
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:19:29.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb6cf846b26c
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:19:29.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50fc5981769b
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-answered
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:18:16.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1de06f50acf9
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-answered
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:18:16.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b3218dc20e8
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-answered
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T21:18:16.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26d10ddf277f
   - type: covered_by
     from: SYM-m1-fiefs-ruleset-newruleset
     to: TEST-fiefs-rule-set
@@ -1238,13 +1301,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3aea87de7f22
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-model-test-history-answerone
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T14:47:51.788Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e9c834877a08
   - type: implements
     from: SYM-tradeatt-internal-attention-app-trading-tradingcheck
     to: REQ-attention-agent-trading
@@ -1287,41 +1343,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a265dd34133
-  - type: covered_by
-    from: SYM-approval-cmd-core-fiefapprovals-takefief
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:51:15.164Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-61e61525de59
-  - type: implements
-    from: SYM-approval-cmd-core-fiefapprovals-takefief
-    to: REQ-fiefs-asked-change-exact
-    created_at: 2026-12-24T14:51:15.207Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-14d224bb7b61
-  - type: specified_by
-    from: REQ-core-trading-audit-rebuilds
-    to: SCEN-core-trading-audit-rebuilt
-    created_at: 2026-12-24T20:17:13.256Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f2f69500f7fb
-  - type: covered_by
-    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:19:29.298Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cb6cf846b26c
-  - type: implements
-    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit
-    to: REQ-core-trading-audit-with-the-change
-    created_at: 2026-12-24T20:19:29.379Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-50fc5981769b
   - type: executable_for
     from: SYM-m1-cmd-core-fiefturnover-test-testonlythesimulatedvenuehasacalendar
     to: TEST-core-stored-turnover
@@ -1350,3 +1371,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89e8ae12e9f9
+  - type: specified_by
+    from: REQ-core-trading-audit-expiry-cause
+    to: SCEN-core-trading-audit-expiry-cause
+    created_at: 2026-12-26T01:19:39.595Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57822ee53cb3

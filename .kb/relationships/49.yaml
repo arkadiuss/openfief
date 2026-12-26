@@ -1161,6 +1161,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-899c52378a64
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-tradeddirectly
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T12:55:15.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1adf727b735
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-wholeleasechange
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:52:01.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-399be9ee457b
+  - type: executable_for
+    from: SYM-m1-demo-prices-test-testpricesstayplausible
+    to: TEST-demo-prices
+    created_at: 2026-12-24T14:30:18.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f5633d767ef
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:26:10.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99725932021d
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:26:10.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faf3191e6bef
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:26:10.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31f99268447d
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:26:10.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-672a8db4f2a2
   - type: covered_by
     from: SYM-m1-fiefs-ruleset-ruleset-currency
     to: TEST-fiefs-rule-set
@@ -1197,13 +1246,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a9eba35a795b
   - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-direct-test-gatewayfixture-tradeddirectly
-    to: TEST-core-gateway-direct-trades
-    created_at: 2026-12-24T12:55:15.055Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d1adf727b735
-  - type: executable_for
     from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-keptfills
     to: TEST-attention-app-trading
     created_at: 2026-12-24T19:44:12.592Z
@@ -1217,20 +1259,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f0ae4d628de
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-wholeleasechange
-    to: TEST-core-fief-approvals-mapping
-    created_at: 2026-12-24T14:52:01.139Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-399be9ee457b
-  - type: executable_for
-    from: SYM-m1-demo-prices-test-testpricesstayplausible
-    to: TEST-demo-prices
-    created_at: 2026-12-24T14:30:18.428Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8f5633d767ef
   - type: covered_by
     from: SYM-m1-execution-latestprice-calendar
     to: TEST-execution-latest-price

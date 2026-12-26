@@ -1651,6 +1651,97 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-275e02a91219
+  - type: covered_by
+    from: SYM-gateway-execution-account-allowance
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:57:41.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f34c284fdf41
+  - type: implements
+    from: SYM-gateway-execution-account-allowance
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:57:41.613Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-180929c84e89
+  - type: covered_by
+    from: SYM-gateway-execution-app-placing-gateway-lose
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:44:13.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9bdbde1d336
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-lose
+    to: REQ-execution-unaccounted-order-suspends
+    created_at: 2026-12-24T13:44:13.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9b05484c348
+  - type: specified_by
+    from: REQ-decision-d281-3-orders-explain-first
+    to: SCEN-execution-account-compared-exactly
+    created_at: 2026-12-24T19:54:52.244Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3215e0562a5
+  - type: implements
+    from: SYM-gateway-execution-app-placing-gateway-lose
+    to: REQ-decision-d292-1-unaccounted-order-kept-and-suspends
+    created_at: 2026-12-24T19:56:29.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b097eb7ccbce
+  - type: covered_by
+    from: SYM-approval-fiefs-app-refusal-refusalof
+    to: TEST-fiefs-refusal
+    created_at: 2026-12-24T14:42:38.545Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a306d78bb0f
+  - type: covered_by
+    from: SYM-approval-fiefs-app-refusal-refusalof
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:42:38.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab0e2534b914
+  - type: implements
+    from: SYM-approval-fiefs-app-refusal-refusalof
+    to: REQ-fiefs-asked-change-refused
+    created_at: 2026-12-24T14:42:38.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ec20c104e2a
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testlistasksnomoreafteradeadline
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T17:10:33.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0336694c90ac
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-agents-fiefs-withagentswitch
+    to: TEST-core-activation-switch
+    created_at: 2026-12-25T13:30:18.732Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f59b83c584b4
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-agents-fiefs-withagentswitch
+    to: REQ-fiefs-activation-needs-agents-on
+    created_at: 2026-12-25T13:30:18.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d786739ea2a
+  - type: executable_for
+    from: SYM-gateway-execution-handmatch-test-money
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:05:12.745Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cb557b0fa06
   - type: specified_by
     from: REQ-execution-latest-price
     to: SCEN-execution-latest-price
@@ -1812,34 +1903,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2828224daa4b
-  - type: covered_by
-    from: SYM-gateway-execution-account-allowance
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T12:57:41.563Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f34c284fdf41
-  - type: implements
-    from: SYM-gateway-execution-account-allowance
-    to: REQ-execution-account-compared-exactly
-    created_at: 2026-12-24T12:57:41.613Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-180929c84e89
-  - type: covered_by
-    from: SYM-gateway-execution-app-placing-gateway-lose
-    to: TEST-core-gateway-settling
-    created_at: 2026-12-24T13:44:13.217Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d9bdbde1d336
-  - type: implements
-    from: SYM-gateway-execution-app-placing-gateway-lose
-    to: REQ-execution-unaccounted-order-suspends
-    created_at: 2026-12-24T13:44:13.266Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d9b05484c348
   - type: implements
     from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-accounts
     to: REQ-attention-agent-trading
@@ -1854,62 +1917,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2f1f645b25de
-  - type: specified_by
-    from: REQ-decision-d281-3-orders-explain-first
-    to: SCEN-execution-account-compared-exactly
-    created_at: 2026-12-24T19:54:52.244Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d3215e0562a5
-  - type: implements
-    from: SYM-gateway-execution-app-placing-gateway-lose
-    to: REQ-decision-d292-1-unaccounted-order-kept-and-suspends
-    created_at: 2026-12-24T19:56:29.122Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b097eb7ccbce
-  - type: covered_by
-    from: SYM-approval-fiefs-app-refusal-refusalof
-    to: TEST-fiefs-refusal
-    created_at: 2026-12-24T14:42:38.545Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1a306d78bb0f
-  - type: covered_by
-    from: SYM-approval-fiefs-app-refusal-refusalof
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:42:38.640Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ab0e2534b914
-  - type: implements
-    from: SYM-approval-fiefs-app-refusal-refusalof
-    to: REQ-fiefs-asked-change-refused
-    created_at: 2026-12-24T14:42:38.702Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1ec20c104e2a
-  - type: executable_for
-    from: SYM-approval-views-ui-approvals-test-testlistasksnomoreafteradeadline
-    to: TEST-ui-approvals
-    created_at: 2026-12-24T17:10:33.246Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0336694c90ac
-  - type: covered_by
-    from: SYM-rights-internal-fiefs-app-agents-fiefs-withagentswitch
-    to: TEST-core-activation-switch
-    created_at: 2026-12-25T13:30:18.732Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f59b83c584b4
-  - type: implements
-    from: SYM-rights-internal-fiefs-app-agents-fiefs-withagentswitch
-    to: REQ-fiefs-activation-needs-agents-on
-    created_at: 2026-12-25T13:30:18.787Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7d786739ea2a
   - type: executable_for
     from: SYM-m1-cmd-core-fiefrateflood-test-ledgerfixture-wantrows
     to: TEST-core-fief-rate-flood

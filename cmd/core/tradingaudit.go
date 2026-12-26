@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -80,9 +81,9 @@ type audited struct {
 
 // tradingEntry returns the audit entry of the event e of a fief that names belong to: IDs,
 // the version of the thesis and of the rules, the rules that denied, and words of closed
-// sets. It is nil for "kill.stands", which announces the kill that "kill.recorded" stored.
+// sets. It is nil for what changes nothing (executionapp.OnlyTells).
 func tradingEntry(e *fiefsapp.Event, names *fiefsapp.Names) (*identity.AuditEntry, error) {
-	if e.Kind == "kill.stands" {
+	if executionapp.OnlyTells(e.Kind) {
 		return nil, nil //nolint:nilnil // the function says nil for none
 	}
 	did, err := auditedOf(e)
@@ -100,14 +101,21 @@ func tradingEntry(e *fiefsapp.Event, names *fiefsapp.Names) (*identity.AuditEntr
 	return &out, nil
 }
 
+// causeNotTheFiefs says in an entry that the owner answered that a fill is none of the fief's.
+const causeNotTheFiefs = "not_the_fiefs"
+
 // auditedOf says what the event is in the audit log.
 func auditedOf(e *fiefsapp.Event) (audited, error) {
 	did, ok := map[string]audited{
 		"fill.booked":              {action: identity.ActionFillBooked},
 		"flow.valued":              {action: identity.ActionFiefChanged, change: "flow_valued"},
-		"kept_fill.not_the_fiefs":  {action: identity.ActionFillKept, cause: "not_the_fiefs"},
-		"kept_fill.booked_outside": {action: identity.ActionDirectTradeBooked, cause: "not_the_fiefs"},
+		"kept_fill.not_the_fiefs":  {action: identity.ActionFillKept, cause: causeNotTheFiefs},
+		"kept_fill.booked_outside": {action: identity.ActionDirectTradeBooked, cause: causeNotTheFiefs},
 		"direct_trade.booked":      {action: identity.ActionDirectTradeBooked},
+		"by_hand.not_the_order":    {action: identity.ActionFillKept, cause: causeNotTheFiefs},
+		"by_hand.the_order":        {action: identity.ActionIntentChanged, change: "routed"},
+		"by_hand.day_corrected":    {action: identity.ActionIntentChanged, change: "routed"},
+		"by_hand.the_order_late":   {action: identity.ActionIntentChanged, change: "released"},
 		"kill.recorded":            {action: identity.ActionKillRecorded},
 		"kill.cleared":             {action: identity.ActionKillCleared},
 	}[e.Kind]
@@ -125,7 +133,7 @@ func auditedBySubject(e *fiefsapp.Event, subject, word string) (audited, error) 
 		return audited{action: identity.ActionIntentSubmitted, change: word}, nil
 	}
 	did, ok := map[string]audited{
-		"intent":         {action: identity.ActionIntentChanged, change: word},
+		"intent":         {action: identity.ActionIntentChanged, change: word, cause: e.Cause},
 		"order":          {action: identity.ActionOrderChanged, change: word, cause: e.Cause},
 		"placement":      {action: identity.ActionOrderChanged, change: "answer_" + word},
 		"fief":           {action: identity.ActionFiefChanged, change: word, cause: causeOf(e)},
@@ -204,7 +212,10 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 	if tradingNamesAccount(did.action) || e.Order != "" {
 		named(identity.RefAccount, string(e.Account))
 	}
-	named(identity.RefFill, string(e.Fill))
+	if did.action != identity.ActionIntentChanged {
+		// The owner's yes to a transaction changes the intent; the entry of its fill names it.
+		named(identity.RefFill, string(e.Fill))
+	}
 	if e.Policy != "" {
 		add(identity.RefPolicyVersion, identity.PolicyVersionID(e.Policy))
 	}

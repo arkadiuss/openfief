@@ -1560,13 +1560,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ef688a69946
-  - type: executable_for
-    from: SYM-m1-execution-scope-test-scopedrules
-    to: TEST-execution-scope
-    created_at: 2026-12-24T15:55:14.994Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ed9bcf5cec1d
   - type: specified_by
     from: REQ-demo-later-day-continues
     to: SCEN-demo-later-day-continues
@@ -1588,13 +1581,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-985b9394412a
-  - type: executable_for
-    from: SYM-m1-cmd-core-simbrokercontract-test-rig-wantstates
-    to: TEST-execution-simulated-broker-contract
-    created_at: 2026-12-24T16:59:40.123Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-701bde365ca5
   - type: covered_by
     from: SYM-approval-views-ui-inbox-toneclass
     to: TEST-ui-approvals
@@ -1609,6 +1595,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a8341f7236e
+  - type: covered_by
+    from: SYM-gateway-execution-order-order-value
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:12:02.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9f0e0103271
+  - type: implements
+    from: SYM-gateway-execution-order-order-value
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:12:02.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2617fe99310b
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-locked
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:02:07.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de780e106550
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-locked
+    to: REQ-execution-hand-once
+    created_at: 2026-12-25T16:02:07.973Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e453097b0719
+  - type: executable_for
+    from: SYM-m1-execution-scope-test-scopedrules
+    to: TEST-execution-scope
+    created_at: 2026-12-24T15:55:14.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed9bcf5cec1d
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-rig-wantstates
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T16:59:40.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-701bde365ca5
   - type: covered_by
     from: SYM-m1-cmd-core-fiefturnover-storedturnovers-turnover
     to: TEST-core-stored-turnover
@@ -1784,20 +1812,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4137d9cfde80
-  - type: covered_by
-    from: SYM-gateway-execution-order-order-value
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:12:02.674Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e9f0e0103271
-  - type: implements
-    from: SYM-gateway-execution-order-order-value
-    to: REQ-execution-unbooked-order-explains
-    created_at: 2026-12-24T17:12:02.763Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2617fe99310b
   - type: covered_by
     from: SYM-rights-internal-identity-spicedb-syncer-syncer-writeupdates
     to: TEST-identity-reconcile-at-once

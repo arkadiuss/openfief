@@ -1637,6 +1637,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-397f520cdd75
+  - type: covered_by
+    from: SYM-gateway-execution-app-events-onlytells
+    to: TEST-core-trading-audit
+    created_at: 2026-12-25T15:51:14.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3a119a9f17f
+  - type: implements
+    from: SYM-gateway-execution-app-events-onlytells
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T15:51:14.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd693f409efe
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handorders-readmarked
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:57:27.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9b6f45d028c
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handorders-readmarked
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:57:27.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-018134f44b59
   - type: executable_for
     from: SYM-gateway-cmd-core-auditwriter-test-testrefusedentryislogged
     to: TEST-core-audit-writer

@@ -576,7 +576,7 @@ func TestBudgetLedgerTakesAFiefFromProposalToHandOver(t *testing.T) {
 	buyPart(t, f)
 	revokeAndHandOver(t, f)
 	want := []string{
-		"fief.propose", "fief.approve", "fief.activate", "intent.awaiting_approval", "intent.routed", "order.working",
+		"fief.propose", "fief.approve", "fief.change_rules", "fief.activate", "intent.awaiting_approval", "intent.routed", "order.working",
 		"fill.booked", "order.partially_filled", "order.cancelled", "order.committed", "fief.revoke", "fief.hand_over",
 	}
 	if diff := cmp.Diff(want, f.events(t, "fief-1")); diff != "" {

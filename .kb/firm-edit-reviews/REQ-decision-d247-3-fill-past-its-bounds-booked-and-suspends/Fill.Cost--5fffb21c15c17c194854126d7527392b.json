@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d247-3-fill-past-its-bounds-booked-and-suspends",
+  "sourceFile": "internal/execution/order.go",
+  "symbol": "Fill.Cost",
+  "verdict": "keeps",
+  "note": "Keeps: the cost is the reported total, or quantity times price as before, so what is booked is what was charged. The author said yes on 2026-12-25 that a difference of less than one grosz from rounding isn't past the limit when an import gives only a total. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:7e2bec78880c002942f2c805dd9e426d2ddf63b454494f1c0e7620d46226ca91",
+  "codeHash": "sha256:6538b1150b0d21ad06f34e63e52ea5323d2f7a37a1ec240f8c2bae5efb1a178c",
+  "startLine": 34,
+  "endLine": 39,
+  "recordedAt": "2026-12-25T23:55:17.020Z"
+}

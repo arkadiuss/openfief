@@ -1259,20 +1259,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1c9d480e853
-  - type: covered_by
-    from: SYM-m1-execution-app-fiefrules-marketdata-market
-    to: TEST-execution-market-data
-    created_at: 2026-12-24T15:53:43.963Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-55120a7f2cda
-  - type: implements
-    from: SYM-m1-execution-app-fiefrules-marketdata-market
-    to: REQ-execution-latest-price
-    created_at: 2026-12-24T15:53:44.023Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8889454bcdd9
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-model-test-history-tradedirectly
     to: TEST-core-gateway-random-faults
@@ -1329,6 +1315,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-deac21d3b6a2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-marchday
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:52:04.210Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a007fb326c58
+  - type: covered_by
+    from: SYM-m1-execution-app-fiefrules-marketdata-market
+    to: TEST-execution-market-data
+    created_at: 2026-12-24T15:53:43.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55120a7f2cda
+  - type: implements
+    from: SYM-m1-execution-app-fiefrules-marketdata-market
+    to: REQ-execution-latest-price
+    created_at: 2026-12-24T15:53:44.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8889454bcdd9
   - type: executable_for
     from: SYM-m1-cmd-core-fiefrules-test-seen
     to: TEST-core-fief-rules

@@ -1637,6 +1637,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-445e8895aa2f
+  - type: verified_by
+    from: SCEN-execution-hand-held
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:50:16.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a93917f0f681
+  - type: verified_by
+    from: SCEN-execution-hand-held
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T15:50:16.761Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e99bb4c638f
   - type: covered_by
     from: SYM-m1-execution-app-submit-budgetledger-askmarket
     to: TEST-core-fief-rules-guards

@@ -246,7 +246,8 @@ func (l *BudgetLedger) Deny(ctx context.Context, id execution.IntentID, ownerSes
 // agent's, its fief's scope's, and releases its reservation. Both are read again here, with
 // the fief held and by the database's time, so one whose end the owner put off meanwhile
 // keeps waiting: nothing changes then, and Outcome.Released is empty. A routed one's expiry
-// cancels its order (Cancel).
+// cancels its order (Cancel). While a transaction is held for the intent it fails with
+// ErrHeldForOwner: only the owner ends that one.
 func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outcome, error) {
 	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
 		if _, err := p.Intent.Expire(); err != nil {
@@ -260,7 +261,8 @@ func (l *BudgetLedger) Expire(ctx context.Context, id execution.IntentID) (Outco
 			s.same = true
 			return nil
 		}
-		return s.release(p, (*execution.Intent).Expire)
+		s.why = string(execution.EventExpire)
+		return l.endUnheld(ctx, s, p, (*execution.Intent).Expire)
 	})
 }
 
@@ -279,12 +281,26 @@ func (l *BudgetLedger) over(ctx context.Context, p *Placed) (bool, error) {
 }
 
 // Withdraw ends an intent its agent withdrew before it was routed and releases its
-// reservation. A routed one's withdrawal cancels its order (Gateway.Cancel).
+// reservation. A routed one's withdrawal cancels its order (Gateway.Cancel). While a
+// transaction is held for the intent it fails with ErrHeldForOwner, as Expire does.
 func (l *BudgetLedger) Withdraw(ctx context.Context, id execution.IntentID) (Outcome, error) {
-	return l.onIntent(ctx, id, l.change, func(_ context.Context, s *step, p *Placed) error {
+	return l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
 		s.by = fiefsapp.PartyAgent
-		return s.release(p, (*execution.Intent).Withdraw)
+		return l.endUnheld(ctx, s, p, (*execution.Intent).Withdraw)
 	})
+}
+
+// endUnheld ends the intent p as end says and releases its reservation, unless a transaction
+// is held for it.
+func (l *BudgetLedger) endUnheld(ctx context.Context, s *step, p *Placed, end func(*execution.Intent) (execution.Intent, error)) error {
+	held, err := l.store.HeldByHand(ctx, p.Intent.ID)
+	if err != nil {
+		return fmt.Errorf("asking whether a transaction is held: %w", err)
+	}
+	if held {
+		return ErrHeldForOwner
+	}
+	return s.release(p, end)
 }
 
 // BrokerReject ends a routed intent whose order the broker refused and releases

@@ -1336,6 +1336,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d5041daa808
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-maybetraded
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:15:57.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b83b0f43d009
+  - type: implements
+    from: SYM-gateway-execution-unbooked-maybetraded
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:15:57.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d8b2df504f6
+  - type: verified_by
+    from: SCEN-core-trading-audit-foreign-ids
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:06.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08e0724488d8
+  - type: verified_by
+    from: SCEN-core-trading-audit-foreign-ids
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:17:06.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2138b8c9be5
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:19:54.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a6cbb9eea75
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:19:54.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41a47c1b2a95
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-finding-explained
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-25T07:40:11.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a06da88c4166
+  - type: implements
+    from: SYM-gateway-execution-reconcile-finding-explained
+    to: REQ-execution-masked-shortage-lasts
+    created_at: 2026-12-25T07:40:11.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f157a4996943
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:53.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7880f18ab93e
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:58:53.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98e57787af41
   - type: implements
     from: SYM-m1-views-ui-fiefs-fiefsdata
     to: REQ-ui-fief-pages-read-only
@@ -1427,62 +1497,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cfa633c5c3dd
-  - type: covered_by
-    from: SYM-gateway-execution-unbooked-maybetraded
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:15:57.138Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b83b0f43d009
-  - type: implements
-    from: SYM-gateway-execution-unbooked-maybetraded
-    to: REQ-execution-unbooked-order-explains
-    created_at: 2026-12-24T17:15:57.271Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8d8b2df504f6
-  - type: verified_by
-    from: SCEN-core-trading-audit-foreign-ids
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:17:06.520Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-08e0724488d8
-  - type: verified_by
-    from: SCEN-core-trading-audit-foreign-ids
-    to: TEST-identity-trading-audit-domain
-    created_at: 2026-12-24T20:17:06.633Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a2138b8c9be5
-  - type: covered_by
-    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:19:54.193Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9a6cbb9eea75
-  - type: implements
-    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
-    to: REQ-core-trading-audit-with-the-change
-    created_at: 2026-12-24T20:19:54.295Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-41a47c1b2a95
-  - type: covered_by
-    from: SYM-gateway-execution-reconcile-finding-explained
-    to: TEST-execution-compare-with-broker
-    created_at: 2026-12-25T07:40:11.676Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a06da88c4166
-  - type: implements
-    from: SYM-gateway-execution-reconcile-finding-explained
-    to: REQ-execution-masked-shortage-lasts
-    created_at: 2026-12-25T07:40:11.783Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f157a4996943
   - type: executable_for
     from: SYM-m1-plugins-eodhd-quota-test-refusalcase
     to: TEST-plugins-eodhd-quota
@@ -1539,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab7b418ea9d6
+  - type: covered_by
+    from: SYM-m1-execution-app-orders-budgetledger-expire
+    to: TEST-core-fief-rules
+    created_at: 2026-12-26T01:20:28.892Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3734de6d5293
+  - type: implements
+    from: SYM-m1-execution-app-orders-budgetledger-expire
+    to: REQ-core-trading-audit-expiry-cause
+    created_at: 2026-12-26T01:20:28.961Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6cb78b3d4c5

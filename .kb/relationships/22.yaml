@@ -1420,6 +1420,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8617ff9b5315
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:03.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf1b9831f14e
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: REQ-execution-hand-cancel
+    created_at: 2026-12-25T15:58:03.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7da2584b40bb
   - type: verified_by
     from: SCEN-execution-lag-of-zero
     to: TEST-execution-gateway-durations

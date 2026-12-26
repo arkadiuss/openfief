@@ -1329,6 +1329,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-38ea29c313b5
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-testmodeofacompoundingfiefisforitsceiling
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T17:05:29.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b7e16e41786c
+  - type: specified_by
+    from: REQ-execution-one-currency
+    to: SCEN-execution-one-currency
+    created_at: 2026-12-24T21:37:21.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f40a8a1d735
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-first
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:52:46.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a50950b00ed6
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-keephandanswer
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:06:26.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9e4fe284e01
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-keephandanswer
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T16:06:26.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb928d51c1b2
   - type: covered_by
     from: SYM-m1-execution-app-fiefrules-fiefrules-policyversion
     to: TEST-core-fief-rules
@@ -1371,20 +1406,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17a99636e7f3
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-test-testmodeofacompoundingfiefisforitsceiling
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T17:05:29.928Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b7e16e41786c
-  - type: specified_by
-    from: REQ-execution-one-currency
-    to: SCEN-execution-one-currency
-    created_at: 2026-12-24T21:37:21.123Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5f40a8a1d735
   - type: covered_by
     from: SYM-rights-cmd-core-authzwait-demofollower-step
     to: TEST-core-follows-tables

@@ -1554,20 +1554,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-24b46fc4c6ee
   - type: executable_for
-    from: SYM-m1-execution-latestprice-test-day
-    to: TEST-execution-latest-price
-    created_at: 2026-12-24T15:53:53.403Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-969e50826a5f
-  - type: executable_for
-    from: SYM-rights-internal-views-ui-afterlogin-test-testloginaddress
-    to: TEST-ui-after-login
-    created_at: 2026-12-24T16:10:46.860Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8ecc0e348131
-  - type: executable_for
     from: SYM-gateway-cmd-core-gateway-direct-test-testfillisbookedonce
     to: TEST-core-gateway-direct-trades
     created_at: 2026-12-24T12:56:15.303Z
@@ -1602,20 +1588,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9f11542faf5
-  - type: implements
-    from: SYM-tradeatt-internal-attention-trading-tradingaccount
-    to: REQ-attention-agent-trading
-    created_at: 2026-12-24T19:36:49.727Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d0ed8427596b
-  - type: covered_by
-    from: SYM-tradeatt-internal-attention-trading-tradingaccount
-    to: TEST-attention-trading-kinds
-    created_at: 2026-12-24T19:36:49.846Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e2eb5830b179
   - type: covered_by
     from: SYM-approval-fiefs-thesis-thesisversion-check
     to: TEST-fiefs-thesis-version
@@ -1665,6 +1637,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7b9708379d61
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:02:16.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0d0c5ade01b
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:02:16.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-029d32634b24
+  - type: implements
+    from: SYM-gateway-execution-handmatch-importedtrade
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T16:02:16.629Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2d3f65ee236
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-samekind
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:27:35.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07784cf6932b
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-samekind
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:27:36.016Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b43e28d570ae
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-samekind
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:27:36.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3303295a0cee
+  - type: implements
+    from: SYM-gateway-execution-handbook-handorder-samekind
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:27:36.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cc6afe3abc5
+  - type: executable_for
+    from: SYM-m1-execution-latestprice-test-day
+    to: TEST-execution-latest-price
+    created_at: 2026-12-24T15:53:53.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-969e50826a5f
+  - type: executable_for
+    from: SYM-rights-internal-views-ui-afterlogin-test-testloginaddress
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:10:46.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ecc0e348131
+  - type: implements
+    from: SYM-tradeatt-internal-attention-trading-tradingaccount
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:36:49.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0ed8427596b
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-trading-tradingaccount
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-24T19:36:49.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2eb5830b179
   - type: implements
     from: SYM-m1-views-fief-fiefhistorycursor-encode
     to: REQ-fiefs-transitions-kept

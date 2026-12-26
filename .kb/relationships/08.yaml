@@ -1574,6 +1574,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8449ac6ea41
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-placed-filled
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:42:09.754Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26aaebfce073
+  - type: covered_by
+    from: SYM-gateway-execution-app-settlingorder-placed-filled
+    to: TEST-core-gateway-races
+    created_at: 2026-12-24T13:42:09.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53b30a1cfb1b
+  - type: implements
+    from: SYM-gateway-execution-app-settlingorder-placed-filled
+    to: REQ-execution-settling-needs-proof
+    created_at: 2026-12-24T13:42:09.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-510d5ef3b20b
+  - type: executable_for
+    from: SYM-gateway-execution-account-test-testledgerthatlacksadeposit
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:10:28.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb7d60597b56
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-viewsoffiefs
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:47:29.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b7211fb119a
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-testmodechangesaysthemoney
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T17:11:03.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71488e358196
+  - type: verified_by
+    from: SCEN-execution-settings-conflict
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:23:37.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d8c63ee2004
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-placebyhand
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:57:55.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64b54fc8466e
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-budgetledger-placebyhand
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:57:56.100Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0eb8d02645a7
   - type: executable_for
     from: SYM-m1-fiefs-ruleset-test-testchangerules
     to: TEST-fiefs-rule-set
@@ -1679,55 +1742,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d14dff8e8a2b
-  - type: covered_by
-    from: SYM-gateway-execution-app-settlingorder-placed-filled
-    to: TEST-core-gateway-settling
-    created_at: 2026-12-24T13:42:09.754Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-26aaebfce073
-  - type: covered_by
-    from: SYM-gateway-execution-app-settlingorder-placed-filled
-    to: TEST-core-gateway-races
-    created_at: 2026-12-24T13:42:09.795Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-53b30a1cfb1b
-  - type: implements
-    from: SYM-gateway-execution-app-settlingorder-placed-filled
-    to: REQ-execution-settling-needs-proof
-    created_at: 2026-12-24T13:42:09.825Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-510d5ef3b20b
-  - type: executable_for
-    from: SYM-gateway-execution-account-test-testledgerthatlacksadeposit
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:10:28.035Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-eb7d60597b56
-  - type: executable_for
-    from: SYM-approval-views-ui-fiefapprovals-test-viewsoffiefs
-    to: TEST-ui-fief-approvals
-    created_at: 2026-12-24T14:47:29.291Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3b7211fb119a
-  - type: executable_for
-    from: SYM-approval-views-ui-fiefapprovals-test-testmodechangesaysthemoney
-    to: TEST-ui-fief-approvals
-    created_at: 2026-12-24T17:11:03.123Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-71488e358196
-  - type: verified_by
-    from: SCEN-execution-settings-conflict
-    to: TEST-core-gateway-settings
-    created_at: 2026-12-25T02:23:37.952Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8d8c63ee2004
   - type: covered_by
     from: SYM-fiefvalue-fiefs-worth-valueunknownerror-error
     to: TEST-fiefs-value

@@ -32,7 +32,7 @@ func eventOf(kind string) *fiefsapp.Event {
 		e.Intent, e.Policy, e.Approval = "buy-1", "rules-1", "00000000000000a2"
 	case "order", "placement":
 		e.Intent, e.Account = "buy-1", "account-1"
-	case "fill":
+	case "fill", "by_hand":
 		e.Intent, e.Fill, e.Account = "buy-1", "exec-1", "account-1"
 	case "kept_fill", "direct_trade":
 		e.Fief, e.Fill, e.Account = "", "exec-1", "account-1"
@@ -62,7 +62,7 @@ func TestEveryTradingEventHasItsEntry(t *testing.T) {
 			names = &fiefsapp.Names{}
 		}
 		e, err := tradingEntry(event, names)
-		if err != nil || (e == nil) != (kind == "kill.stands") {
+		if err != nil || (e == nil) != executionapp.OnlyTells(kind) {
 			t.Errorf("the entry of %s: %v, %v", kind, e, err)
 		}
 	}
@@ -113,6 +113,10 @@ func TestTradingEntryNamesWhoAndWhat(t *testing.T) {
 		"one the agent withdrew": {
 			fiefsapp.Event{Kind: "intent.released", Intent: "buy-1", By: fiefsapp.PartyAgent},
 			"agent/agent-1 intent_changed ok" + whose + " intent=buy-1 change=released",
+		},
+		"one that expired": {
+			fiefsapp.Event{Kind: "intent.released", Intent: "buy-1", Cause: "expire"},
+			"system/core intent_changed ok" + whose + " intent=buy-1 change=released cause=expire",
 		},
 		"one the owner denied": {
 			fiefsapp.Event{Kind: "intent.released", Intent: "buy-1", Session: ownerSessionID},

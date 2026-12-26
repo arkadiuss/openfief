@@ -1420,20 +1420,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-89817f787b88
-  - type: implements
-    from: SYM-m1-execution-simbroker-postgres-store-store
-    to: REQ-execution-simulated-broker-stored
-    created_at: 2026-12-24T17:13:29.741Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-13c353b82adb
-  - type: covered_by
-    from: SYM-m1-execution-simbroker-postgres-store-store
-    to: TEST-core-simulated-broker
-    created_at: 2026-12-24T17:13:29.762Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6b08c3cc5ff3
   - type: verified_by
     from: SCEN-execution-answered-fill-named
     to: TEST-core-kept-fill-answers
@@ -1455,6 +1441,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a5837fcfa6cb
+  - type: specified_by
+    from: REQ-execution-hand-doubtful
+    to: SCEN-execution-hand-doubtful
+    created_at: 2026-12-25T21:12:30.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06dbac82d86c
+  - type: implements
+    from: SYM-m1-execution-simbroker-postgres-store-store
+    to: REQ-execution-simulated-broker-stored
+    created_at: 2026-12-24T17:13:29.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-13c353b82adb
+  - type: covered_by
+    from: SYM-m1-execution-simbroker-postgres-store-store
+    to: TEST-core-simulated-broker
+    created_at: 2026-12-24T17:13:29.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b08c3cc5ff3
   - type: executable_for
     from: SYM-fiefvalue-cmd-core-fiefvalue-test-testanacknowledgedclosecountsforitsownday
     to: TEST-core-fief-value

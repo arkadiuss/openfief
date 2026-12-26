@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d236-2-trades-only-the-lease-currency",
+  "sourceFile": "internal/fiefs/lease.go",
+  "symbol": "Budget.Reserve",
+  "verdict": "keeps",
+  "note": "Keeps: the checks of the currency before it are unchanged; only what the units cost at the limit is rounded up to the minor unit. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:bf396884fb64b99dce6bac872ab1105672e79849efe2f71a27792bb76dc5f1e4",
+  "codeHash": "sha256:2ecaa8c6be53e9a7928ac8c869fded4beee422823a61a7fbfe73b9cf7ac3221a",
+  "startLine": 315,
+  "endLine": 333,
+  "recordedAt": "2026-12-25T23:55:17.020Z"
+}

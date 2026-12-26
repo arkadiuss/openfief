@@ -349,7 +349,9 @@ type Event struct {
 	// kind of difference, "broker_event.refused", "placement.unknown",
 	// "order.settled_by_owner", "order.ended_by_list", "order.sending" and
 	// "order.cancel_requested", "kept_fill.not_the_fiefs", and "direct_trade.booked" and
-	// "kept_fill.booked_outside", both of no fief. "kill.recorded", "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
+	// "kept_fill.booked_outside", both of no fief. "by_hand." and "held", "missing",
+	// "import_changed" or "not_the_order" are of an order the owner places by hand (D-291).
+	// "kill.recorded", "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
 	// intent.
 	Kind string
 	Fief fiefs.ID
@@ -384,7 +386,7 @@ type Event struct {
 	Policy string
 	Rules  []string
 	// Cause is why, in a word of the domain's, where Kind doesn't say it: what suspended
-	// the fief or what an order's cancel is asked for.
+	// the fief, what an order's cancel is asked for or that an intent expired.
 	Cause string
 	// Account is the account of what the broker reported of no order of ours, and of an
 	// order.

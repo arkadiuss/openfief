@@ -1259,6 +1259,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5008f8dc4f6c
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalview-approvalview-readsafely
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:06:56.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92a1ba1fe879
+  - type: implements
+    from: SYM-approval-views-ui-approvalview-approvalview-readsafely
+    to: REQ-ui-approval-only-what-it-reads
+    created_at: 2026-12-24T14:06:56.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e81d2c38dd9e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-asknew
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T14:54:00.178Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a36e7804c5b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-trade
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:52:31.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71905330999a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-handnotes
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:22:38.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68d7cb6e3128
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-handnotes
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:22:38.429Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-186fb6336313
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-handnotes
+    to: REQ-execution-hand-import-changed
+    created_at: 2026-12-25T21:22:38.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-835a499b9dc7
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-handnotes
+    to: REQ-execution-hand-missing
+    created_at: 2026-12-25T21:22:38.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42832702ec03
   - type: executable_for
     from: SYM-m1-execution-app-agentview-test-testagentistoldcodesalone
     to: TEST-execution-agent-view
@@ -1364,27 +1420,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-57f00a06e4cc
-  - type: covered_by
-    from: SYM-approval-views-ui-approvalview-approvalview-readsafely
-    to: TEST-ui-approvals
-    created_at: 2026-12-24T14:06:56.049Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-92a1ba1fe879
-  - type: implements
-    from: SYM-approval-views-ui-approvalview-approvalview-readsafely
-    to: REQ-ui-approval-only-what-it-reads
-    created_at: 2026-12-24T14:06:56.121Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e81d2c38dd9e
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-test-asknew
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:54:00.178Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3a36e7804c5b
   - type: executable_for
     from: SYM-fiefvalue-fiefs-worth-test-testbookoldestclose
     to: TEST-fiefs-value

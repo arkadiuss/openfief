@@ -23,11 +23,37 @@ type Fill struct {
 	Price    kernel.Money
 	Fee      kernel.Money
 	At       time.Time
+	// Total is what the units cost or brought in all, before the fee, where the report says
+	// that and no price: Price is then only worked out from it, and rounded. It is the zero
+	// value for a report that gives the price.
+	Total kernel.Money
 }
 
 // Cost returns what the fill's units cost, or bring for a sale, before its
-// fee: its quantity times its price.
-func (f *Fill) Cost() kernel.Money { return f.Price.Mul(f.Quantity.Decimal()) }
+// fee: the total reported, or else its quantity times its price.
+func (f *Fill) Cost() kernel.Money {
+	if !f.Total.Currency().IsZero() {
+		return f.Total
+	}
+	return f.Price.Mul(f.Quantity.Decimal())
+}
+
+// pastLimit says whether the fill of an order on side is priced past limit: a buy above it or a
+// sale below it. A total is compared with what the units come to at the limit, rounded to the
+// currency's minor unit in the order's favor, since an institution charges whole ones.
+func (f *Fill) pastLimit(side Side, limit kernel.Money) bool {
+	got, atLimit := f.Price, limit
+	if !f.Total.Currency().IsZero() {
+		got, atLimit = f.Total, limit.Mul(f.Quantity.Decimal())
+		if side == SideBuy {
+			atLimit = atLimit.MinorUp()
+		} else {
+			atLimit = atLimit.MinorDown()
+		}
+	}
+	beyond := got.Amount().Cmp(atLimit.Amount())
+	return (side == SideBuy && beyond > 0) || (side == SideSell && beyond < 0)
+}
 
 // Order is the broker order the gateway made of a routed intent (glossary:
 // Order; P-26): the intent it was made of and its side, the broker's ID, the
@@ -143,8 +169,7 @@ func (o *Order) Fill(f *Fill) (Order, FillBooking, error) {
 		return Order{}, FillBooking{}, err
 	}
 	var booking FillBooking
-	beyond := f.Price.Amount().Cmp(o.Limit.Amount())
-	if (o.Side == SideBuy && beyond > 0) || (o.Side == SideSell && beyond < 0) {
+	if f.pastLimit(o.Side, o.Limit) {
 		booking.Breaches = append(booking.Breaches, fiefs.BreachPastLimit)
 	}
 	if f.Quantity.Cmp(o.room()) > 0 {
@@ -322,6 +347,9 @@ func (o *Order) checkFill(f *Fill) error {
 	}
 	if f.Quantity.Sign() <= 0 || f.Price.Sign() <= 0 || f.Fee.Sign() < 0 {
 		return fmt.Errorf("%w: a fill needs a positive quantity and price and no negative fee", ErrInvalidFill)
+	}
+	if t := f.Total; !t.Currency().IsZero() && (t.Sign() <= 0 || !t.Currency().Equal(f.Price.Currency())) {
+		return fmt.Errorf("%w: a fill's total is positive and in its price's currency", ErrInvalidFill)
 	}
 	if !f.Price.Currency().Equal(o.Limit.Currency()) || !f.Fee.Currency().Equal(o.Limit.Currency()) {
 		return fmt.Errorf("%w: a fill is in the limit price's currency", ErrInvalidFill)

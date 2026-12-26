@@ -1519,6 +1519,55 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f7f6efc3c144
   - type: covered_by
+    from: SYM-gateway-execution-account-books-feefor
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:09:30.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4b75e5603f9
+  - type: implements
+    from: SYM-gateway-execution-account-books-feefor
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:09:30.655Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1721ba4234e0
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-refusedasvalue
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:07:15.146Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f33a36f4111f
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-same
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:21:08.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81970bdb1910
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-same
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:21:08.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a705a18151e
+  - type: covered_by
+    from: SYM-gateway-execution-handmatch-importedtrade-same
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:21:08.620Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d0a4961ac1c
+  - type: implements
+    from: SYM-gateway-execution-handmatch-importedtrade-same
+    to: REQ-execution-hand-returned
+    created_at: 2026-12-25T21:21:08.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e63c955fc96
+  - type: covered_by
     from: SYM-m1-execution-scope-scopenotional
     to: TEST-execution-scope
     created_at: 2026-12-24T15:57:01.739Z
@@ -1637,27 +1686,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b91d84a9663
-  - type: covered_by
-    from: SYM-gateway-execution-account-books-feefor
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:09:30.523Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a4b75e5603f9
-  - type: implements
-    from: SYM-gateway-execution-account-books-feefor
-    to: REQ-execution-unbooked-order-explains
-    created_at: 2026-12-24T17:09:30.655Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1721ba4234e0
-  - type: executable_for
-    from: SYM-approval-views-ui-approvals-test-refusedasvalue
-    to: TEST-ui-approvals
-    created_at: 2026-12-24T14:07:15.146Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f33a36f4111f
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-grants-contract-test-endedgrants-grants
     to: TEST-identity-grants-contract

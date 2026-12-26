@@ -1869,6 +1869,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-9dc6870aa005
   - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-knows
+    to: TEST-core-gateway-shortages
+    created_at: 2026-12-24T17:14:47.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4df2687e1b06
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:21:38.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c132ba1c47ab
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:21:38.927Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28b2693a917e
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-match
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:00:14.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-287360488471
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-match
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T16:00:14.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bc8fac91518f
+  - type: executable_for
     from: SYM-m1-fiefs-ruleset-test-ruleset
     to: TEST-fiefs-rule-set
     created_at: 2026-12-24T16:00:09.209Z
@@ -1994,27 +2029,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af44af0dc891
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-shortage-test-gatewayfixture-knows
-    to: TEST-core-gateway-shortages
-    created_at: 2026-12-24T17:14:47.977Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4df2687e1b06
-  - type: covered_by
-    from: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:21:38.764Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c132ba1c47ab
-  - type: implements
-    from: SYM-gateway-cmd-core-tradingaudit-auditstopped-auditlog
-    to: REQ-core-audit-log-stopped
-    created_at: 2026-12-24T20:21:38.927Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-28b2693a917e
   - type: executable_for
     from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofeachfillthatiskept
     to: TEST-core-fief-attention

@@ -1231,6 +1231,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42f586984769
+  - type: covered_by
+    from: SYM-gateway-execution-account-numbers-compare
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T12:58:51.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9aff6be661b
+  - type: implements
+    from: SYM-gateway-execution-account-numbers-compare
+    to: REQ-execution-account-compared-exactly
+    created_at: 2026-12-24T12:58:51.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57b1c7aeeb7f
+  - type: covered_by
+    from: SYM-gateway-execution-account-books-mayhavebought
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:38:07.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c2f3e4644ec
+  - type: implements
+    from: SYM-gateway-execution-account-books-mayhavebought
+    to: REQ-execution-open-fill
+    created_at: 2026-12-24T21:38:07.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d415417b748
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:24:48.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-800d6177a36e
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:24:48.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19e31113bbfe
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:24:48.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-646b80aed14f
+  - type: implements
+    from: SYM-gateway-execution-handbook-handorder
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:24:48.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12f1c9365226
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftermsdecision-descriptor
     to: REQ-fiefs-transitions-kept
@@ -1294,34 +1350,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e86bd9bd6fdf
-  - type: covered_by
-    from: SYM-gateway-execution-account-numbers-compare
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T12:58:51.022Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f9aff6be661b
-  - type: implements
-    from: SYM-gateway-execution-account-numbers-compare
-    to: REQ-execution-account-compared-exactly
-    created_at: 2026-12-24T12:58:51.059Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-57b1c7aeeb7f
-  - type: covered_by
-    from: SYM-gateway-execution-account-books-mayhavebought
-    to: TEST-execution-unbooked-orders
-    created_at: 2026-12-24T21:38:07.818Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4c2f3e4644ec
-  - type: implements
-    from: SYM-gateway-execution-account-books-mayhavebought
-    to: REQ-execution-open-fill
-    created_at: 2026-12-24T21:38:07.871Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4d415417b748
   - type: covered_by
     from: SYM-m1-execution-app-agentview-agentcode
     to: TEST-execution-agent-view
