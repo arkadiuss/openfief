@@ -1672,3 +1672,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-03e021e5ebb7
+  - type: implements
+    from: SYM-m1-fiefs-app-access-access-follow
+    to: REQ-core-thesis-edit-rights
+    created_at: 2026-12-26T07:53:52.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-434cb2358cc2
+  - type: covered_by
+    from: SYM-m1-fiefs-app-access-access-follow
+    to: TEST-fiefs-app-follow
+    created_at: 2026-12-26T07:53:52.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f850f3cce98f

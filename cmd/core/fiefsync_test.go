@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"slices"
 	"strings"
@@ -24,6 +25,8 @@ import (
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/identity/spicedb"
+	thesisapp "github.com/arkadiuss/openfief/internal/thesis/app"
+	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	"github.com/arkadiuss/openfief/internal/views"
 	viewsapp "github.com/arkadiuss/openfief/internal/views/app"
 )
@@ -110,7 +113,7 @@ func newPlacedFixture(t *testing.T) *placedFixture {
 	placing := fiefPlacing{next: f.outbox, insert: f.outbox.insert}
 	intents := executionpg.New(joined(f.pool))
 	f.agents = &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one"}}}
-	f.access = fiefAccess{store: f.store, agents: f.agents, log: quiet()}
+	f.access = fiefAccess{store: f.store, theses: thesispg.New(joined(f.pool)), agents: f.agents, log: quiet()}
 	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.sources, placing).WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.access)
 	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, f.sources, placing)
 	f.az = authorization{syncer: spicedb.NewSyncer(f.model)}
@@ -222,7 +225,7 @@ func TestFiefJoinsItsAccountsGrantWhenFirstApproved(t *testing.T) {
 	for name, steps := range map[string][]step{
 		"rejected":                {over("rejected", byOwner((*fiefsapp.Fiefs).Reject))},
 		"withdrawn":               {over("withdrawn", byOwner((*fiefsapp.Fiefs).Withdraw))},
-		"expired":                 {approved, over("expired", (*fiefsapp.Fiefs).Expire, account, followed, follows)},
+		"expired":                 {approved, over("expired", (*fiefsapp.Fiefs).Expire, account, followed)},
 		"voided by a kill":        {approved, kill},
 		"voided by a removed key": {approved, void, newer, over("its passkey removed", removed, account, followed, "2 fief")},
 		"rejected once voided":    {approved, void, over("rejected", byOwner((*fiefsapp.Fiefs).Reject), account, followed)},
@@ -233,7 +236,7 @@ func TestFiefJoinsItsAccountsGrantWhenFirstApproved(t *testing.T) {
 					_, err := f.ledger.Revoke(ctx, id, ownerSessionID)
 					return err //nolint:wrapcheck // the test wants the error itself
 				}
-			}, []string{account, followed, follows}},
+			}, []string{account, followed}},
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -586,4 +589,82 @@ func TestNoFiefIsLeasedToNobody(t *testing.T) {
 		_, againErr := executionapp.New(f.store, executionpg.New(joined(f.pool)), f.sources, s, f.sources, f.outbox).Reapprove(t.Context(), "f1", again)
 		return againErr //nolint:wrapcheck // the test wants the error itself
 	})
+}
+
+// nothingKept is an Auditor that keeps nothing.
+type nothingKept struct{}
+
+func (nothingKept) RecordChange(context.Context, *thesisapp.Change) error { return nil }
+
+// saves has the owner save the version after base of the fiefs' thesis, as the core's theses do.
+func (f *placedFixture) saves(t *testing.T, base int, within error) error {
+	t.Helper()
+	theses := thesispg.New(joined(f.pool))
+	told := (&access{authorization: f.az, fiefs: f.access}).tellingEdits(nothingKept{}, f.outbox.insert)
+	return theses.Save(t.Context(), fiefThesis, base, f.at, draftSaying(t, fmt.Sprintf("Demand lasts, as version %d says.", base+1)), func(ctx context.Context) error { //nolint:wrapcheck // the test reads the store's own error
+		if err := told.RecordChange(ctx, &thesisapp.Change{Thesis: fiefThesis, Version: base + 1, Edited: base > 0}); err != nil {
+			return err
+		}
+		return within
+	})
+}
+
+// TestAnEditReachesTheFiefsOfItsThesis edits a thesis under a leased fief, one that is over and
+// one that is only proposed: the leased one's agent may read the new version and no other from
+// then on, the versions before it stay for whoever may read the fief's thesis, and the fiefs that
+// don't follow it get nothing of what came after them.
+func TestAnEditReachesTheFiefsOfItsThesis(t *testing.T) {
+	t.Parallel()
+	f := newPlacedFixture(t)
+	later := func() { f.at = f.at.Add(time.Hour) }
+	noErr(t, "saving the thesis", f.saves(t, 0, nil))
+	later()
+	f.proposeOnAccount(t)
+	f.proposeOf(t, "over", "agent-1", "sleeve-1")
+	f.proposeOf(t, "proposed", "agent-1", "sleeve-1")
+	for _, id := range []fiefs.ID{"f1", "over"} {
+		noErr(t, "approving", f.fiefs.Approve(t.Context(), id, terms(fiefs.ModeApproveEach)))
+	}
+	later()
+	noErr(t, "closing", f.fiefs.Expire(t.Context(), "over"))
+	f.work(t)
+	later()
+	if err := f.saves(t, 1, errDown); !errors.Is(err, errDown) || len(f.work(t)) > 0 {
+		t.Errorf("an edit that is undone: %v, want errDown and no job", err)
+	}
+	const account, agent = "account@account:account-1", "agent@agent:agent-1"
+	f.wantHeld(t, "before the edit", "f1", account, agent, "1 fief", "1 follower")
+	for base := range 2 {
+		noErr(t, "editing", f.saves(t, base+1, nil))
+		later()
+	}
+	if placed := slices.Compact(f.work(t)); !slices.Equal(placed, []string{"f1"}) {
+		t.Errorf("the edits placed %q, want f1 alone", placed)
+	}
+	noErr(t, "repairing", f.access.repair(t.Context(), f.az))
+	f.wantHeld(t, "after the edits", "f1", account, agent, "1 fief", "2 fief", "3 fief", "3 follower")
+	f.wantHeld(t, "after the edits", "over", account, "1 fief")
+	f.wantHeld(t, "after the edits", "proposed")
+	f.wantViewed(t, "after the edits", []string{account, "1 fief", "2 fief"})
+	_, err := f.fiefs.VoidApprovals(t.Context(), []fiefs.ID{"f1"})
+	noErr(t, "voiding", err)
+	later()
+	noErr(t, "editing", f.saves(t, 3, nil))
+	f.work(t)
+	f.wantHeld(t, "proposed again", "f1", account, "1 fief", "2 fief", "3 fief")
+}
+
+// TestWithThePolicyAnEditTellsNobody checks that a core over the grants table enqueues nothing.
+func TestWithThePolicyAnEditTellsNobody(t *testing.T) {
+	t.Parallel()
+	f := newPlacedFixture(t)
+	noErr(t, "saving the thesis", f.saves(t, 0, nil))
+	f.proposeOnAccount(t)
+	noErr(t, "approving", f.fiefs.Approve(t.Context(), "f1", terms(fiefs.ModeApproveEach)))
+	f.work(t)
+	f.az = authorization{}
+	noErr(t, "editing", f.saves(t, 1, nil))
+	if placed := jobsOf(t, f.pool); len(placed) > 0 {
+		t.Errorf("the edit placed %q, want nothing", placed)
+	}
 }

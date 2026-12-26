@@ -260,7 +260,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		newSettings(recorder, vstore, valuationOwners(auth, cfg.Auth.Origins), cfg),
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
-		newTheses(pool, changes, auth, cfg.Auth.Origins, now), callers, log), callers, log)
+		newTheses(pool, changes, &acc, auth, cfg.Auth.Origins, now), callers, log), callers, log)
 	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(deps), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc, trading: agentTrading}, nil
 }
 

@@ -1798,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8ce0d1b7ee5
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsync-test-nothingkept-recordchange
+    to: TEST-core-thesis-edit-rights
+    created_at: 2026-12-26T07:54:33.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-baf1418fcd24

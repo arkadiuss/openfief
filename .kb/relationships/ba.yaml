@@ -1658,3 +1658,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd40ebadf01c
+  - type: implements
+    from: SYM-m1-cmd-core-fiefaccess-access-tellingedits
+    to: REQ-core-thesis-edit-rights
+    created_at: 2026-12-26T07:53:10.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44cce39e90f0
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefaccess-access-tellingedits
+    to: TEST-core-thesis-edit-rights
+    created_at: 2026-12-26T07:53:10.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a453f6b1c93

@@ -363041,3 +363041,214 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefaccess-savedversions
+    title: savedVersions
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-edit-rights
+      - type: implements
+        target: REQ-core-thesis-edit-rights
+  - id: SYM-m1-cmd-core-fiefaccess-access-tellingedits
+    title: access.tellingEdits
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-edit-rights
+      - type: implements
+        target: REQ-core-thesis-edit-rights
+  - id: SYM-m1-cmd-core-fiefaccess-fiefaccess-follow
+    title: fiefAccess.follow
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-edit-rights
+      - type: implements
+        target: REQ-core-thesis-edit-rights
+  - id: SYM-m1-cmd-core-fiefaccess-thesisplacing
+    title: thesisPlacing
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-edit-rights
+      - type: implements
+        target: REQ-core-thesis-edit-rights
+  - id: SYM-m1-cmd-core-fiefaccess-thesisplacing-recordchange
+    title: thesisPlacing.RecordChange
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-edit-rights
+      - type: implements
+        target: REQ-core-thesis-edit-rights
+  - id: SYM-m1-fiefs-app-access-span
+    title: Span
+    status: active
+    sourceFile: internal/fiefs/app/access.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-app-follow
+      - type: implements
+        target: REQ-core-thesis-edit-rights
+  - id: SYM-m1-fiefs-app-access-access-follow
+    title: Access.Follow
+    status: active
+    sourceFile: internal/fiefs/app/access.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-app-follow
+      - type: implements
+        target: REQ-core-thesis-edit-rights
+  - id: SYM-m1-fiefs-app-access-span-meets
+    title: Span.meets
+    status: active
+    sourceFile: internal/fiefs/app/access.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-app-follow
+      - type: implements
+        target: REQ-core-thesis-edit-rights
+  - id: SYM-m1-fiefs-postgres-access-scanaccess
+    title: scanAccess
+    status: active
+    sourceFile: internal/fiefs/postgres/access.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-edit-rights
+      - type: implements
+        target: REQ-core-thesis-edit-rights
+  - id: SYM-m1-thesis-postgres-store-store-savedat
+    title: Store.SavedAt
+    status: active
+    sourceFile: internal/thesis/postgres/store.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-thesis-edit-rights
+      - type: implements
+        target: REQ-core-thesis-edit-rights
+  - id: SYM-m1-cmd-core-fiefsync-test-nothingkept
+    title: nothingKept
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-edit-rights
+  - id: SYM-m1-cmd-core-fiefsync-test-nothingkept-recordchange
+    title: nothingKept.RecordChange
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-edit-rights
+  - id: SYM-m1-cmd-core-fiefsync-test-placedfixture-saves
+    title: placedFixture.saves
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-edit-rights
+  - id: SYM-m1-cmd-core-fiefsync-test-testaneditreachesthefiefsofitsthesis
+    title: TestAnEditReachesTheFiefsOfItsThesis
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-edit-rights
+  - id: SYM-m1-cmd-core-fiefsync-test-testwiththepolicyanedittellsnobody
+    title: TestWithThePolicyAnEditTellsNobody
+    status: active
+    sourceFile: cmd/core/fiefsync_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-thesis-edit-rights
+  - id: SYM-m1-fiefs-app-access-test-testfollow
+    title: TestFollow
+    status: active
+    sourceFile: internal/fiefs/app/access_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-229, D-261, D-297 and D-301 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the thesis a fief follows, 2026-12-26
+      recorded_at: 2026-12-26T07:52:48.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-app-follow

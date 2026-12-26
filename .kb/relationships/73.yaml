@@ -1329,3 +1329,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4ab2e355642b
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsync-test-placedfixture-saves
+    to: TEST-core-thesis-edit-rights
+    created_at: 2026-12-26T07:54:42.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de1db648dbc6

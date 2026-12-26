@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d026defe9a68
+  - type: implements
+    from: SYM-m1-fiefs-postgres-access-scanaccess
+    to: REQ-core-thesis-edit-rights
+    created_at: 2026-12-26T07:54:08.685Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d63d8ab2b0ee
+  - type: covered_by
+    from: SYM-m1-fiefs-postgres-access-scanaccess
+    to: TEST-core-thesis-edit-rights
+    created_at: 2026-12-26T07:54:08.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25d142ef0ee5
