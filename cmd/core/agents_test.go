@@ -53,15 +53,20 @@ func TestAgentsRunOnlyWhereTheirRightsHold(t *testing.T) {
 		sw         fakeSwitch
 		authorizer identityapp.Authorizer
 		// why is the reason MayRun gives, nil when agents may run.
-		why                error
+		why error
+		// unread says that the installed plugins aren't read yet.
+		unread             bool
 		on, onErr          bool
 		enforced, enforErr bool
 	}{
-		"the zero switch":           {authorizer: fiefKnower{}, why: errAgentsSwitchOff, enforced: true},
-		"the switch off":            {sw: fakeSwitch{sw: modelrouter.Switch{Toggles: agents}}, authorizer: fiefKnower{}, why: errAgentsSwitchOff, enforced: true},
-		"another toggle on":         {sw: fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: toggled(modelrouter.FeatureAsk, modelrouter.FeatureMaintainer, modelrouter.FeatureMCP)}}, authorizer: fiefKnower{}, why: errAgentsToggleOff, enforced: true},
-		"the switch can't be read":  {sw: fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: agents}, err: errMCPDown}, authorizer: fiefKnower{}, why: errMCPDown, onErr: true, enforced: true},
-		"on, under SpiceDB":         {sw: fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: agents}}, authorizer: fiefKnower{}, on: true, enforced: true},
+		"the zero switch":          {authorizer: fiefKnower{}, why: errAgentsSwitchOff, enforced: true},
+		"the switch off":           {sw: fakeSwitch{sw: modelrouter.Switch{Toggles: agents}}, authorizer: fiefKnower{}, why: errAgentsSwitchOff, enforced: true},
+		"another toggle on":        {sw: fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: toggled(modelrouter.FeatureAsk, modelrouter.FeatureMaintainer, modelrouter.FeatureMCP)}}, authorizer: fiefKnower{}, why: errAgentsToggleOff, enforced: true},
+		"the switch can't be read": {sw: fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: agents}, err: errMCPDown}, authorizer: fiefKnower{}, why: errMCPDown, onErr: true, enforced: true},
+		"on, under SpiceDB":        {sw: fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: agents}}, authorizer: fiefKnower{}, on: true, enforced: true},
+		"on, the plugins aren't read": {
+			sw: fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: agents}}, authorizer: fiefKnower{}, unread: true, why: errAgentsNotKnown, on: true, enforced: true,
+		},
 		"on, over the grants table": {sw: fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: agents}}, authorizer: policy, why: identityapp.ErrAgentsNeedSpiceDB, on: true},
 		"on, SpiceDB doesn't answer": {
 			sw: fakeSwitch{sw: modelrouter.Switch{Enabled: true, Toggles: agents}}, authorizer: fiefKnower{err: kernel.ErrAuthzUnavailable},
@@ -74,9 +79,11 @@ func TestAgentsRunOnlyWhereTheirRightsHold(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
-			g := newAgentGate(tt.sw, tt.authorizer)
+			g := newAgentGate(tt.sw, tt.authorizer, &fakePlugins{unsynced: tt.unread})
 			wantAnswer(t, "MayRun", g.MayRun, tt.why)
-			wantAnswer(t, "MayActivate", g.MayActivate, tt.why)
+			if !tt.unread { // Activating compares the install itself (fiefsapp.Fiefs.SameAgent).
+				wantAnswer(t, "MayActivate", g.MayActivate, tt.why)
+			}
 			if on, err := g.AgentsOn(t.Context()); on != tt.on || (err != nil) != tt.onErr {
 				t.Errorf("AgentsOn = %v, %v; want %v, error: %v", on, err, tt.on, tt.onErr)
 			}
@@ -107,10 +114,10 @@ func TestActivatingAsksNoSpiceDB(t *testing.T) {
 		"SpiceDB down": m.watch(authorization{authorizer: fiefKnower{err: errDown}}).authorizer,
 		"no key yet":   gatedAuthorization(gateFor(t, &out)).authorizer,
 	} {
-		if err := newAgentGate(fakeSwitch{sw: on}, a).MayActivate(t.Context()); err != nil {
+		if err := newAgentGate(fakeSwitch{sw: on}, a, nil).MayActivate(t.Context()); err != nil {
 			t.Errorf("%s: MayActivate = %v, want nil", name, err)
 		}
-		if err := newAgentGate(fakeSwitch{}, a).MayActivate(t.Context()); !errors.Is(err, errAgentsSwitchOff) {
+		if err := newAgentGate(fakeSwitch{}, a, nil).MayActivate(t.Context()); !errors.Is(err, errAgentsSwitchOff) {
 			t.Errorf("%s, switched off: MayActivate = %v, want errAgentsSwitchOff", name, err)
 		}
 	}

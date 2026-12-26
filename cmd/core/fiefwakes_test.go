@@ -11,6 +11,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/ledger"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 	"github.com/arkadiuss/openfief/internal/thesis"
@@ -157,7 +158,7 @@ func TestFiefsAsTheWakesSeeThem(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
 	theses := thesispg.New(joined(f.pool))
-	seen := &followedFiefs{fiefs: f.store, theses: theses}
+	seen := &followedFiefs{fiefs: f.store, theses: theses, agents: f.fiefs, rights: &scriptedRights{may: true}}
 	for _, id := range []fiefs.ID{"fief-1", "fief-2", "fief-3"} {
 		f.open(t, id, "500", fiefs.ModeAutotrade)
 	}
@@ -201,7 +202,7 @@ func TestFiefsAsTheWakesSeeThem(t *testing.T) {
 func TestAFiefWhoseRowsMakeNoSenseIsToldApart(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
-	seen := &followedFiefs{fiefs: f.store, theses: thesispg.New(joined(f.pool))}
+	seen := &followedFiefs{fiefs: f.store, theses: thesispg.New(joined(f.pool)), agents: f.fiefs, rights: &scriptedRights{may: true}}
 	f.open(t, "fief-1", "500", fiefs.ModeAutotrade)
 	f.byHand = true
 	if _, err := seen.View(t.Context(), "fief-9"); !errors.Is(err, fiefsapp.ErrUnknownFief) || errors.Is(err, orchestrationapp.ErrUnreadable) {
@@ -214,5 +215,45 @@ func TestAFiefWhoseRowsMakeNoSenseIsToldApart(t *testing.T) {
 	f.pool.Close()
 	if _, err := seen.View(t.Context(), "fief-1"); err == nil || errors.Is(err, orchestrationapp.ErrUnreadable) {
 		t.Errorf("without a database: %v, want an error that may pass", err)
+	}
+}
+
+// scriptedRights are what SpiceDB says of every agent and its fief.
+type scriptedRights struct {
+	may bool
+	err error
+}
+
+func (r *scriptedRights) AgentMayAct(_ context.Context, agent identity.AgentID, of identity.FiefRecord) (bool, error) {
+	return r.may && agent == "agent-1" && of.Kind == identity.FiefRecordFief && of.ID != "", r.err
+}
+
+// TestNoAgentIsWokenBeforeItMayAct has an active fief that SpiceDB doesn't have yet, or that it
+// can't be asked of: its agent isn't told of to the wakes, which try again. A suspended fief is
+// told of all the same, so that an agent that runs is stopped.
+func TestNoAgentIsWokenBeforeItMayAct(t *testing.T) {
+	t.Parallel()
+	f := newLedgerFixture(t)
+	theses, rights := thesispg.New(joined(f.pool)), &scriptedRights{}
+	seen := &followedFiefs{fiefs: f.store, theses: theses, agents: f.fiefs, rights: rights}
+	noErr(t, "saving the thesis", theses.Save(t.Context(), testThesis, 0, f.at, draftSaying(t, "Demand lasts."), nil))
+	f.open(t, "fief-1", "500", fiefs.ModeAutotrade)
+	f.byHand = true
+	f.exec(t, "UPDATE fiefs.fief SET thesis_id = '"+testThesis+"'")
+	if _, err := seen.View(t.Context(), "fief-1"); !errors.Is(err, errNoRights) || errors.Is(err, orchestrationapp.ErrUnreadable) {
+		t.Errorf("before SpiceDB has the fief: %v, want errNoRights, which may pass", err)
+	}
+	rights.err = errDown
+	if _, err := seen.View(t.Context(), "fief-1"); !errors.Is(err, errDown) || errors.Is(err, orchestrationapp.ErrUnreadable) {
+		t.Errorf("without SpiceDB: %v, want errDown, which may pass", err)
+	}
+	*rights = scriptedRights{may: true}
+	_, err := seen.View(t.Context(), "fief-1")
+	noErr(t, "once SpiceDB has it", err)
+	*rights = scriptedRights{}
+	_, err = f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
+	noErr(t, "suspending", err)
+	if view, err := seen.View(t.Context(), "fief-1"); err != nil || view.State != fiefs.StateSuspended {
+		t.Errorf("suspended: %+v, %v", view, err)
 	}
 }

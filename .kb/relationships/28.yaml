@@ -1812,3 +1812,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f89badcc9270
+  - type: implements
+    from: SYM-m1-attention-app-trading-sayidle
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:41:08.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-151bc65404bf
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-sayidle
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:41:08.748Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-469704cc2e78

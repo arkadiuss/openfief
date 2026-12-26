@@ -1770,3 +1770,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2dcee9394778
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivationraces-test-crossing-wantover
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:39:22.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2bd03ac61661

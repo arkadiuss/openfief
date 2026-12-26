@@ -51,6 +51,12 @@ type TradingAgents interface {
 	// UnwokenAgents returns the active fiefs whose planned wake is long overdue, or whose
 	// wakes reached nobody too many times in a row.
 	UnwokenAgents(ctx context.Context) ([]UnwokenAgent, error)
+	// LostAgents returns the approved and the active fiefs that no agent holds, since its
+	// plugin isn't the install the owner leased the fief to.
+	LostAgents(ctx context.Context) ([]LostAgent, error)
+	// IdleFiefs returns the fiefs approved some minutes ago that aren't active, but for those
+	// LostAgents tells of, and the fiefs closed because they never were.
+	IdleFiefs(ctx context.Context) ([]IdleFief, error)
 }
 
 // TradingGaps reads what of agent trading the core can't see, check or end.
@@ -199,6 +205,23 @@ type UnwokenAgent struct {
 	Unreadable bool
 }
 
+// LostAgent is a fief whose agent isn't the one the owner leased it to: Gone says that none of
+// its name is installed, and Active that the fief trades already.
+type LostAgent struct {
+	Account      ledger.AccountID
+	Fief, Agent  string
+	Gone, Active bool
+}
+
+// IdleFief is a fief that was approved and never became active. It can until Until, unless it is
+// Closed, as it is after that.
+type IdleFief struct {
+	Account ledger.AccountID
+	Fief    string
+	Until   time.Time
+	Closed  bool
+}
+
 // UnvaluedFief is a fief whose value isn't known around a flow of cash at Since, the first
 // of them.
 type UnvaluedFief struct {
@@ -246,6 +269,8 @@ func TradingChecks(t Trading) []Check {
 		tradingCheck(attention.KindAgentEventsSetAside, t.EventsSetAside, saySetAside),
 		tradingCheck(attention.KindAgentFailing, t.FailingAgents, sayFailing),
 		tradingCheck(attention.KindAgentNotWoken, t.UnwokenAgents, sayUnwoken),
+		tradingCheck(attention.KindFiefAgentLost, t.LostAgents, sayLostAgent),
+		tradingCheck(attention.KindFiefNotStarted, t.IdleFiefs, sayIdle),
 		tradingCheck(attention.KindFiefUnvalued, t.UnvaluedFiefs, sayUnvalued),
 		tradingCheck(attention.KindFiefUnwatched, t.UnwatchedFiefs, sayUnwatchedFief),
 		tradingCheck(attention.KindFiefUnjudged, t.UnjudgedDays, sayUnjudged),
@@ -573,6 +598,29 @@ func sayUnwoken(u *UnwokenAgent) saying {
 	return saying{hashedIfLong(u.Fief), fmt.Sprintf("The agent of fief %q %s. The fief keeps what it holds, and its orders stay as they are, "+
 		"but nobody looks after it. Check that OpenFief's workers run, that it can start agents, and that it can read the trading calendar and its switches. This closes once the agent has woken.",
 		cut(u.Fief, maxNameInText), what)}
+}
+
+func sayLostAgent(l *LostAgent) saying {
+	what := "was installed again since you approved the fief"
+	if l.Gone {
+		what = "isn't installed any more"
+	}
+	then := "The fief doesn't start, and closes by itself seven days after you approved it. Propose a new one if the agent that is installed may have the money."
+	if l.Active {
+		then = "It keeps what it holds, and its orders stay as they are, but nobody looks after it. Stop it with a kill of its agent. Then approve it again for the agent that is installed, or revoke it."
+	}
+	return saying{subjectOf(l.Account, l.Fief), fmt.Sprintf("The plugin of fief %q's agent, %q, %s, so the fief has no agent now. %s",
+		cut(l.Fief, maxNameInText), cut(l.Agent, maxNameInText), what, then)}
+}
+
+func sayIdle(f *IdleFief) saying {
+	if f.Closed {
+		return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("You approved fief %q, but it couldn't start before its approval ended at %s, so OpenFief closed it. "+
+			"It never traded, and its lease is back in the sleeve. Propose a new fief if you still want it.", cut(f.Fief, maxNameInText), atText(f.Until))}
+	}
+	return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("You approved fief %q, but it hasn't started yet. "+
+		"It starts by itself once agents and trading are switched on and no kill stands over it. "+
+		"After %s it can't start any more: OpenFief then closes it, and its lease goes back to the sleeve.", cut(f.Fief, maxNameInText), atText(f.Until))}
 }
 
 func sayUnvalued(f *UnvaluedFief) saying {

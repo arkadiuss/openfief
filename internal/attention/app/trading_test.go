@@ -33,12 +33,18 @@ type fakeTrading struct {
 	failing         []app.FailingAgent
 	unwoken         []app.UnwokenAgent
 	unvalued        []app.UnvaluedFief
+	lost            []app.LostAgent
+	idle            []app.IdleFief
 	err             error
 }
 
 func (f *fakeTrading) UnwokenAgents(context.Context) ([]app.UnwokenAgent, error) {
 	return f.unwoken, f.err
 }
+
+func (f *fakeTrading) LostAgents(context.Context) ([]app.LostAgent, error) { return f.lost, f.err }
+
+func (f *fakeTrading) IdleFiefs(context.Context) ([]app.IdleFief, error) { return f.idle, f.err }
 
 func (f *fakeTrading) UnvaluedFiefs(context.Context) ([]app.UnvaluedFief, error) {
 	return f.unvalued, f.err
@@ -153,6 +159,7 @@ func everything(name string) *fakeTrading {
 	}
 	f.failing = []app.FailingAgent{{Fief: name, Since: at}}
 	f.unwoken = []app.UnwokenAgent{{Fief: name, Planned: at}, {Fief: name + "1", Since: at}, {Fief: name + "2", Unreadable: true}}
+	f.lost = []app.LostAgent{{Account: "a", Fief: name, Agent: name, Active: true}, {Account: "a", Fief: name + "1", Agent: name, Gone: true}}
 	f.unvalued = []app.UnvaluedFief{{Account: "a", Fief: name, Since: at}}
 	for _, why := range []string{
 		"", "no_price", "price_too_old", "price_before_buy", "other_currency", "no_calendar", "price_disputed", "close_unconfirmed", "close_missing", "no_history", "flow_unvalued", "unheard_of",
@@ -188,7 +195,7 @@ func TestTradingItemsFit(t *testing.T) {
 	for _, name := range []string{"fief-of-tech", longest()} {
 		f := everything(name)
 		items := told(t, f)
-		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.left) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued) + len(f.unwatched) + len(f.unchecked) + len(f.unjudged) + len(f.stuck)
+		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.left) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued) + len(f.unwatched) + len(f.unchecked) + len(f.unjudged) + len(f.stuck) + len(f.lost) + len(f.idle)
 		if len(items) != want {
 			t.Errorf("%d items, want %d", len(items), want)
 		}
@@ -220,6 +227,10 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 		},
 		unjudged: []app.UnjudgedDays{{Account: "account-1", Fief: "fief-1", From: march(t, 2), Why: "close_missing", Symbol: "ETF1"}},
 		aside:    []app.EventsSetAside{{Fief: "fief-1", Events: 2, Latest: at}},
+		lost: []app.LostAgent{
+			{Account: "account-1", Fief: "fief-1", Agent: "agent-1", Active: true}, {Account: "account-1", Fief: "fief-2", Agent: "agent-1", Gone: true},
+		},
+		idle: []app.IdleFief{{Account: "account-1", Fief: "fief-1", Until: at}, {Account: "account-1", Fief: "fief-2", Until: at, Closed: true}},
 	})
 	for subject, want := range map[string]string{
 		"direct-trade account-1/order-7": "Somebody traded in this broker account directly, not through OpenFief: sold ETF1, 2 fills, the first 2026-03-02 09:04 UTC. " +
@@ -241,6 +252,15 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 			"Look at what it holds and decide whether it goes on. This closes once the days have their values.",
 		"intents-stuck account-1/fief-1": `OpenFief can't read the rules of fief "fief-1", so orders that its agent asked for are neither sent nor ended, and the budget they reserve stays taken. ` +
 			"No order gets past the rules meanwhile. Check the database's health, or kill the agent, which ends them. This closes once the rules are read again.",
+		"fief-agent-lost account-1/fief-1": `The plugin of fief "fief-1"'s agent, "agent-1", was installed again since you approved the fief, so the fief has no agent now. ` +
+			"It keeps what it holds, and its orders stay as they are, but nobody looks after it. Stop it with a kill of its agent. " +
+			"Then approve it again for the agent that is installed, or revoke it.",
+		"fief-agent-lost account-1/fief-2": `The plugin of fief "fief-2"'s agent, "agent-1", isn't installed any more, so the fief has no agent now. ` +
+			"The fief doesn't start, and closes by itself seven days after you approved it. Propose a new one if the agent that is installed may have the money.",
+		"fief-not-started account-1/fief-1": `You approved fief "fief-1", but it hasn't started yet. It starts by itself once agents and trading are switched on and no kill stands over it. ` +
+			"After 2026-03-02 09:04 UTC it can't start any more: OpenFief then closes it, and its lease goes back to the sleeve.",
+		"fief-not-started account-1/fief-2": `You approved fief "fief-2", but it couldn't start before its approval ended at 2026-03-02 09:04 UTC, so OpenFief closed it. ` +
+			"It never traded, and its lease is back in the sleeve. Propose a new fief if you still want it.",
 		"orders-unwatched account-1": "2 orders of this account may still be open at the broker, and OpenFief has no trading connection to it, " +
 			"so it neither cancels them, not even for a kill, nor books what fills. Cancel them at the broker, or start OpenFief with trading switched on again. " +
 			"This closes once it is, and has seen how each order ended.",

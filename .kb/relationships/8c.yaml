@@ -1812,3 +1812,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e447c2346743
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivation-test-testtheownerlearnsthatafiefdidnotstart
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:38:04.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faea2fb6e066

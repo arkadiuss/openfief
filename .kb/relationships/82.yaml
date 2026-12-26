@@ -1693,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9935ae81f47
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivationraces-test-crossing
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:38:47.888Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-812909fe272b

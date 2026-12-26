@@ -47,6 +47,8 @@ type fiefAttention struct {
 	// gateway knows which accounts this core has tried to compare; nil while trading is off.
 	gateway *executionapp.Gateway
 	books   accountLister
+	// activation knows the fiefs whose agent isn't theirs; nil while trading is off.
+	activation *fiefActivation
 	// trading are the trading connections the core is configured with, up or not: an item
 	// about an account stays while its broker is away.
 	trading tradingConnections
@@ -285,6 +287,47 @@ func (f *fiefAttention) StuckIntents(context.Context) ([]attentionapp.StuckInten
 		return nil, errNotDriven
 	}
 	return f.driver.stuckLong()
+}
+
+// errAgentsUnread reports that nothing looks at which agents are installed.
+var errAgentsUnread = fmt.Errorf("%w: trading is off, so no fief's agent is looked for", attentionapp.ErrUndecided)
+
+// LostAgents returns the fiefs whose agent isn't the one they are leased to. It fails with
+// errAgentsUnread while trading is off and a fief is approved or active.
+func (f *fiefAttention) LostAgents(ctx context.Context) ([]attentionapp.LostAgent, error) {
+	if f.activation == nil {
+		return nil, f.unless(ctx, errAgentsUnread, fiefs.StateApproved, fiefs.StateActive)
+	}
+	return f.activation.strangers(ctx)
+}
+
+// idleAfter is how long an approved fief may not be active before the owner is told: making it
+// active takes seconds.
+const idleAfter = 15 * time.Minute
+
+// IdleFiefs returns the approved fiefs that aren't active for longer than that takes, and those
+// closed for it. One whose agent is lost has an item that says so. While it can't be told
+// whose is, as before the installed plugins are read, none is left out.
+func (f *fiefAttention) IdleFiefs(ctx context.Context) ([]attentionapp.IdleFief, error) {
+	found, err := f.fiefs.NotStarted(ctx, f.now().Add(-idleAfter))
+	if err != nil {
+		return nil, fmt.Errorf("reading the fiefs that didn't start: %w", err)
+	}
+	var lost []attentionapp.LostAgent
+	if len(found) > 0 && f.activation != nil {
+		if lost, err = f.activation.strangers(ctx); err != nil {
+			lost = nil
+		}
+	}
+	out := make([]attentionapp.IdleFief, 0, len(found))
+	for i := range found {
+		n := &found[i]
+		if slices.ContainsFunc(lost, func(l attentionapp.LostAgent) bool { return l.Fief == string(n.Fief) }) {
+			continue
+		}
+		out = append(out, attentionapp.IdleFief{Account: n.Account, Fief: string(n.Fief), Until: n.Until(), Closed: n.Lapsed})
+	}
+	return out, nil
 }
 
 // UnwokenAgents returns the agents whose planned wake is long overdue.

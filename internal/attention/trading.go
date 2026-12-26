@@ -72,6 +72,16 @@ const (
 	// it was reached, whatever kept it, its own records included when they can't be read. It clears once one is, or agents are switched
 	// off. Subject: the fief.
 	KindAgentNotWoken = "agent-not-woken"
+	// KindFiefAgentLost is an approved or active fief whose agent's plugin was uninstalled or
+	// installed again, so that no agent holds it any more. It clears once the owner approved
+	// the fief for the agent there is, or the fief is neither. Subject: the account and the
+	// fief.
+	KindFiefAgentLost = "fief-agent-lost"
+	// KindFiefNotStarted is a fief that the owner approved and that isn't active some minutes
+	// later, or was closed because it never was (D-239). It clears once the fief is active or
+	// proposed again; that it was closed stays so, and the owner resolves it. Subject: the
+	// account and the fief.
+	KindFiefNotStarted = "fief-not-started"
 	// KindFiefUnvalued is a fief whose value around a flow of cash isn't known, so its
 	// peak isn't and its drawdown limit can't be measured (D-272). It clears once the
 	// flow has its value. Subject: the account and the fief.
@@ -92,14 +102,15 @@ func TradingKinds() []Kind {
 		KindDirectTrade, KindOutsideFiefFill, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
 		KindBrokerReportUnbooked, KindComparisonLate, KindOrdersUnwatched, KindIntentsStuck, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
 		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
-		KindAgentNotWoken, KindFiefUnvalued, KindFiefUnwatched, KindFiefUnjudged, KindOrderNotAsked,
+		KindAgentNotWoken, KindFiefAgentLost, KindFiefNotStarted, KindFiefUnvalued, KindFiefUnwatched, KindFiefUnjudged, KindOrderNotAsked,
 	}
 }
 
 // tradingEvent says whether k is a kind of something that happened and stays so: no
 // check clears its item, so the owner resolves it.
 func tradingEvent(k Kind) bool {
-	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft
+	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft ||
+		k == KindFiefNotStarted
 }
 
 // tradingAccount returns the account an item of a trading kind is tied to, empty for

@@ -37,6 +37,9 @@ type NeedsOwner interface {
 	// UnvaluedFiefs returns the fiefs that aren't over and had a flow at or before the time
 	// that still has no value (FlowStore.UnvaluedFlows), in the order of their IDs.
 	UnvaluedFiefs(ctx context.Context, before time.Time) ([]UnvaluedFief, error)
+	// NotStarted returns the fiefs that were approved at or before the time and aren't active
+	// yet, and those that were closed because they never were, in the order of their IDs.
+	NotStarted(ctx context.Context, before time.Time) ([]NotStarted, error)
 	// AnyIn reports whether a fief is in one of the states.
 	AnyIn(ctx context.Context, states ...fiefs.State) (bool, error)
 }
@@ -48,6 +51,18 @@ type UnvaluedFief struct {
 	Fief    fiefs.ID
 	Since   time.Time
 }
+
+// NotStarted is a fief that the owner approved, last at that time, and that never became active
+// on it. Lapsed says that it is closed for that (D-239).
+type NotStarted struct {
+	Account  ledger.AccountID
+	Fief     fiefs.ID
+	Approved time.Time
+	Lapsed   bool
+}
+
+// Until returns the time from which the fief can't become active any more on that approval.
+func (n *NotStarted) Until() time.Time { return n.Approved.Add(approvedLasts) }
 
 // Reaches says whether a kill of the scope is one over the fief.
 func (s Scope) Reaches(o *Owned) bool {

@@ -1392,3 +1392,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5d278c1017c2
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefactivationraces-test-movingcluster-mayactivate
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:38:30.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fafb2a3ec85

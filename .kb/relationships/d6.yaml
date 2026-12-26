@@ -2134,3 +2134,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f321eb8a0fa1
+  - type: implements
+    from: SYM-m1-attention-app-trading-idlefief
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:40:59.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e220c088cf5
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-idlefief
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:40:59.913Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a44fa20a4141

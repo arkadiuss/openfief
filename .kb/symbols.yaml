@@ -362486,3 +362486,558 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-attention
+  - id: SYM-m1-cmd-core-fiefactivation-lifecycle
+    title: lifecycle
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-leasedfiefs
+    title: leasedFiefs
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-fiefactivation
+    title: fiefActivation
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-fiefactivation-run
+    title: fiefActivation.run
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-fiefactivation-round
+    title: fiefActivation.round
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-fiefactivation-activate
+    title: fiefActivation.activate
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-fiefactivation-approved
+    title: fiefActivation.approved
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-whynoagent
+    title: whyNoAgent
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-fiefactivation-strangers
+    title: fiefActivation.strangers
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-fiefactivation-stranger
+    title: fiefActivation.stranger
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-test-activationfixture
+    title: activationFixture
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-test-newactivationfixture
+    title: newActivationFixture
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-test-activationfixture-round
+    title: activationFixture.round
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-test-testapprovedfiefsbecomeactive
+    title: TestApprovedFiefsBecomeActive
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-test-testafiefofanotherinstallistoldof
+    title: TestAFiefOfAnotherInstallIsToldOf
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-test-activationfixture-tells
+    title: activationFixture.tells
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-test-testtheownerlearnsthatafiefdidnotstart
+    title: TestTheOwnerLearnsThatAFiefDidNotStart
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-test-testalostagentstaystoldofwithtradingoff
+    title: TestALostAgentStaysToldOfWithTradingOff
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivationraces-test-movingcluster
+    title: movingCluster
+    status: active
+    sourceFile: cmd/core/fiefactivationraces_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation-races
+  - id: SYM-m1-cmd-core-fiefactivationraces-test-movingcluster-mayactivate
+    title: movingCluster.MayActivate
+    status: active
+    sourceFile: cmd/core/fiefactivationraces_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation-races
+  - id: SYM-m1-cmd-core-fiefactivationraces-test-movingcluster-agentinstall
+    title: movingCluster.AgentInstall
+    status: active
+    sourceFile: cmd/core/fiefactivationraces_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation-races
+  - id: SYM-m1-cmd-core-fiefactivationraces-test-crossing
+    title: crossing
+    status: active
+    sourceFile: cmd/core/fiefactivationraces_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation-races
+  - id: SYM-m1-cmd-core-fiefactivationraces-test-crossings
+    title: crossings
+    status: active
+    sourceFile: cmd/core/fiefactivationraces_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation-races
+  - id: SYM-m1-cmd-core-fiefactivationraces-test-testactivationmeetswhatforbidsit
+    title: TestActivationMeetsWhatForbidsIt
+    status: active
+    sourceFile: cmd/core/fiefactivationraces_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation-races
+  - id: SYM-m1-cmd-core-fiefactivationraces-test-crossing-meets
+    title: crossing.meets
+    status: active
+    sourceFile: cmd/core/fiefactivationraces_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation-races
+  - id: SYM-m1-cmd-core-fiefactivationraces-test-crossing-wantover
+    title: crossing.wantOver
+    status: active
+    sourceFile: cmd/core/fiefactivationraces_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation-races
+  - id: SYM-m1-fiefs-app-needsowner-notstarted
+    title: NotStarted
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-fiefs-app-needsowner-notstarted-until
+    title: NotStarted.Until
+    status: active
+    sourceFile: internal/fiefs/app/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-fiefs-postgres-needsowner-store-notstarted
+    title: Store.NotStarted
+    status: active
+    sourceFile: internal/fiefs/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-lostagents
+    title: fiefAttention.LostAgents
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-idlefiefs
+    title: fiefAttention.IdleFiefs
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefwakes-agentleases
+    title: agentLeases
+    status: active
+    sourceFile: cmd/core/fiefwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wakes-gate
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefwakes-agentrights
+    title: agentRights
+    status: active
+    sourceFile: cmd/core/fiefwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wakes-gate
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefwakes-followedfiefs-holds
+    title: followedFiefs.holds
+    status: active
+    sourceFile: cmd/core/fiefwakes.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-wakes-gate
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-trading-lostagent
+    title: LostAgent
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-trading-saylostagent
+    title: sayLostAgent
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-trading-idlefief
+    title: IdleFief
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-attention-app-trading-sayidle
+    title: sayIdle
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefwakes-test-scriptedrights
+    title: scriptedRights
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wakes-gate
+  - id: SYM-m1-cmd-core-fiefwakes-test-scriptedrights-agentmayact
+    title: scriptedRights.AgentMayAct
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wakes-gate
+  - id: SYM-m1-cmd-core-fiefwakes-test-testnoagentiswokenbeforeitmayact
+    title: TestNoAgentIsWokenBeforeItMayAct
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wakes-gate
+  - id: SYM-m1-attention-app-trading-test-faketrading-lostagents
+    title: fakeTrading.LostAgents
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-attention-app-trading-test-faketrading-idlefiefs
+    title: fakeTrading.IdleFiefs
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T07:35:26.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation

@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b1330c801d0
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-fiefactivation-run
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:36:12.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-653ff1b7e247
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefactivation-fiefactivation-run
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:36:12.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb88fcb31948

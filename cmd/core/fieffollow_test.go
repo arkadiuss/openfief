@@ -9,7 +9,9 @@ import (
 
 	"github.com/riverqueue/river"
 
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 )
 
 // TestServeTellsSpiceDBWhoseAFiefIs takes a fief through the parts that serve makes: the agent
@@ -31,7 +33,12 @@ func TestServeTellsSpiceDBWhoseAFiefIs(t *testing.T) {
 		t.Errorf("activating while agents are off: %v, want ErrAgentsOff", err)
 	}
 	b.switches(t, true)
-	noErr(t, "activating", b.fiefs.Activate(ctx, "fief-1"))
+	b.activation.round(ctx)
+	r, err := fiefspg.New(joined(b.pool)).Read(ctx, "fief-1")
+	noErr(t, "reading the fief", err)
+	if r.Fief.State != fiefs.StateActive {
+		t.Errorf("after a round of the activation the fief is %s, want it active", r.Fief.State)
+	}
 	b.places(t)
 	const holds = "fief:fief-1#agent@agent:agent-1"
 	if !slices.Contains(b.model.held, holds) {

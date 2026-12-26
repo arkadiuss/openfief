@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-55d33c221193
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-whynoagent
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T07:36:47.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b212e8ed9090
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefactivation-whynoagent
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:36:47.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9baf46a5fcca

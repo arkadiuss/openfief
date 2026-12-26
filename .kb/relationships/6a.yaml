@@ -1378,3 +1378,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d8b02a7c0ed3
+  - type: verified_by
+    from: SCEN-core-fief-activation
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T07:35:32.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38d2a09ede9c
+  - type: verified_by
+    from: SCEN-core-fief-activation
+    to: TEST-core-fief-activation-races
+    created_at: 2026-12-26T07:35:33.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ccdbf5b3cc0
+  - type: verified_by
+    from: SCEN-core-fief-activation
+    to: TEST-core-fief-wakes-gate
+    created_at: 2026-12-26T07:35:33.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6049f9a0eec3
