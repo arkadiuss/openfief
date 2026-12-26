@@ -1533,6 +1533,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7de2497f5e2d
   - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-testshortagewaitsforafillonitsway
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:40:02.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e29af524a5bb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-intentid-test-ledgerfixture-rename
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T13:24:13.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-087df07dab8e
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-look
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:49:24.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9af0d370244
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-look
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:49:25.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b488e09acd9
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-testakillholdsnofiefthatisover
     to: TEST-core-fief-pages
     created_at: 2026-12-25T02:20:52.036Z
@@ -1560,6 +1588,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6aa874012600
+  - type: implements
+    from: SYM-mp-ingest-missingpriceskind
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T06:07:48.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d278270b4ca
+  - type: covered_by
+    from: SYM-mp-ingest-missingpriceskind
+    to: TEST-ingest-missing-prices
+    created_at: 2026-12-25T06:07:48.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41c00d2898fe
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-contractlastweek
     to: TEST-execution-simulated-broker-contract

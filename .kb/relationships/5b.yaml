@@ -1336,6 +1336,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-966cc8b74525
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-drawdowns-check
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:59:08.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34bb33a634f8
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-drawdowns-check
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:59:08.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-855218741243
   - type: implements
     from: SYM-m1-fiefs-postgres-listing-scanlisted
     to: REQ-views-fief-damaged-hides-none
@@ -1350,3 +1364,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e9f78d19f21
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-postgres-store-store-reached
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:21:56.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a6d6d813f92
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-postgres-store-store-reached
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:21:56.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7edd0f09a37c

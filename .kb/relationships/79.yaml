@@ -1630,13 +1630,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01b5a3548f15
-  - type: executable_for
-    from: SYM-m1-cmd-core-fiefrulesguards-test-testintentneveroutlivesitsruleset
-    to: TEST-core-fief-rules-guards
-    created_at: 2026-12-24T19:50:00.245Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-adaaff456fab
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-viewsv1connect-fief-service-connect-newfiefservicehandler
     to: REQ-views-fiefs-owner-only
@@ -1742,3 +1735,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-75df4c0b2251
+  - type: executable_for
+    from: SYM-rights-cmd-core-authz-test-testnewauthorizationspicedb
+    to: TEST-core-authz-flags
+    created_at: 2026-12-25T02:54:01.089Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d14daaceb934
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-testnoreconcilewaitsforever
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:52.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d718bf9bb015

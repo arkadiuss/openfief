@@ -1483,6 +1483,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42bf3cd93e0f
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-guess-costs
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:39:24.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-879e4ab0ca16
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enum
     to: REQ-views-fief-page-whole-budget
@@ -1567,6 +1574,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4421f2fadeb9
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-wantsweepwaits
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T14:08:15.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2f38d692568
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-within
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T06:09:34.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8f836cb74a0
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-says
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:41:15.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e1233a63a2f
   - type: implements
     from: SYM-orch-internal-orchestration-wake-defaultlimits
     to: REQ-orchestration-stopping
@@ -1602,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af915a027f72
+  - type: implements
+    from: SYM-m1-execution-app-router-over
+    to: REQ-execution-routed-once-reserved
+    created_at: 2026-12-25T23:58:31.381Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5619bd93dcb5
+  - type: covered_by
+    from: SYM-m1-execution-app-router-over
+    to: TEST-core-fief-router
+    created_at: 2026-12-25T23:58:31.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf50ff6a2352

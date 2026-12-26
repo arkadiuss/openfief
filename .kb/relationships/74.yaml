@@ -1882,6 +1882,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3f432ec4831f
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-newworth
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:49:10.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b56c50e3b89
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-newworth
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:49:10.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c041aef8e5b
   - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-testafiefshistoryhaseverychangeofstate
     to: TEST-core-fief-pages

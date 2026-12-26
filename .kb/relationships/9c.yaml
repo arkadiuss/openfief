@@ -1456,6 +1456,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e13318bbef8f
   - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-unstoppedagent
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:30:42.536Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1afe4716ae3b
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unstoppedagent
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:30:42.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a67bf6c2da3
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-setaside
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:33:09.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bec45d153f2a
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-setaside
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:33:09.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b40da06fe081
+  - type: implements
     from: SYM-orch-internal-orchestration-app-forget-wakes-forget
     to: REQ-orchestration-keeping
     created_at: 2026-12-25T01:11:12.912Z
@@ -1490,3 +1518,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dad550caf9fc
+  - type: specified_by
+    from: REQ-core-audit-cancel-names-the-order
+    to: SCEN-core-audit-cancel-names-the-order
+    created_at: 2026-12-25T14:52:09.649Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8e12e582e55
+  - type: covered_by
+    from: SYM-m1-execution-beforemarket-ofsales-evaluate
+    to: TEST-core-fief-sales
+    created_at: 2026-12-25T09:48:05.516Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b467bb19bbd
+  - type: implements
+    from: SYM-m1-execution-beforemarket-ofsales-evaluate
+    to: REQ-execution-market-asked-last
+    created_at: 2026-12-25T09:48:05.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e049a8aca1a8

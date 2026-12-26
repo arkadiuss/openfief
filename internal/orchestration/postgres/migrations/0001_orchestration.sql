@@ -15,6 +15,8 @@ CREATE TABLE orchestration.fief (
     due_through  timestamptz,
     -- When a scheduled wake was due that waited when the owner changed the schedule, which it no longer follows from.
     owed_at      timestamptz,
+    -- When the next scheduled wake is due, or the first since that reached no agent: what the owner is told of.
+    planned_at   timestamptz,
     CONSTRAINT fief_weekly_has_weekday CHECK ((cadence IS NOT DISTINCT FROM 'weekly') = (weekday IS NOT NULL)),
     CONSTRAINT fief_begun_whole CHECK ((began_at IS NULL) = (due_through IS NULL))
 );

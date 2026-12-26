@@ -1,12 +1,14 @@
 package main
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
 	"github.com/arkadiuss/openfief/internal/valuation"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
@@ -46,4 +48,18 @@ func TestStoredLatestPrice(t *testing.T) {
 	ask("a close of yesterday and of tomorrow", "2026-10-27", "10")
 	today = demoDate(t, "2026-11-27")
 	ask("the last close long ago", "", "")
+}
+
+// TestStoredLatestSymbols asks for the symbols of a listed ISIN and of one that isn't.
+func TestStoredLatestSymbols(t *testing.T) {
+	t.Parallel()
+	_, in := demoVenue(t)
+	other, err := ledger.ParseISIN("PLTEST000028")
+	noErr(t, "the other ISIN", err)
+	latest := &storedLatest{lists: []ledger.Instrument{in}}
+	for isin, want := range map[ledger.ISIN][]string{in.ISIN: {in.Symbol}, other: nil} {
+		if got, err := latest.Symbols(t.Context(), isin); err != nil || !slices.Equal(got, want) {
+			t.Errorf("the symbols of %s are %q, %v; want %q", isin, got, err, want)
+		}
+	}
 }

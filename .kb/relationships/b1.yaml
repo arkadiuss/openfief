@@ -1238,6 +1238,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79e475a4a22f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-versioned
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T23:54:36.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f3ba7dfc3b5
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testentryofadeadcoreiswrittenbythenext
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:35:04.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c688b34ca71d
   - type: covered_by
     from: SYM-rights-internal-identity-app-fiefs-fiefauthorizer
     to: TEST-identity-fief-rights
@@ -1273,6 +1287,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93bcca183de3
+  - type: implements
+    from: SYM-mp-eodhd-missing-add
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:30.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99771a1787ae
+  - type: implements
+    from: SYM-mp-eodhd-missing-add
+    to: REQ-plugins-eodhd-sync
+    created_at: 2026-12-25T06:12:30.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40bfe065cf2b
+  - type: covered_by
+    from: SYM-mp-eodhd-missing-add
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:30.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f38010139422
+  - type: implements
+    from: SYM-tradeatt-internal-execution-app-needsowner-compared
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:37:39.150Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82c9c193758b
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-app-needsowner-compared
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:37:39.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebfa25a7fb23
   - type: executable_for
     from: SYM-orch-cmd-core-wakes-kill-test-laterunner-run
     to: TEST-core-wakes-kill

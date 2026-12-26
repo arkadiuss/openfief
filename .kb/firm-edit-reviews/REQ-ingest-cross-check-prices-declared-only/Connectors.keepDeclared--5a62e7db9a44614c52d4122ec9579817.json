@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-cross-check-prices-declared-only",
+  "sourceFile": "internal/ingest/app/connectors.go",
+  "symbol": "Connectors.keepDeclared",
+  "verdict": "keeps",
+  "note": "Cross-check prices still pass declaredCrossChecks first, unchanged; the added step drops missing prices of a connector that isn't market data. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:717218206a2ddc208b8dc76f35045563e3af11b3ee82b62d9cb84aa50af9e452",
+  "codeHash": "sha256:41fad61dbf7c833f445f78cdc6801176ed0a18c06a7fa2e1989d401a8c302f59",
+  "startLine": 724,
+  "endLine": 734,
+  "recordedAt": "2026-12-25T12:31:46.582Z"
+}

@@ -401,7 +401,7 @@ func (g *Gateway) endUnreported(ctx context.Context, o *settling, session fiefsa
 		}
 		e = doneWith(&execution.Sent{Ref: o.pl.Ref, Quantity: i.Quantity, Limit: i.Limit, Filled: order.Filled()}, known)
 		if o.byWord() {
-			e.Reference = "openfief:owner"
+			e.Reference = ownersWord
 		}
 	} else if ended, err := g.store.End(ctx, &o.pl, PlacementWithdrawn, at); err != nil || !ended {
 		return errors.Join(err, notEnded(ended))
@@ -415,6 +415,10 @@ func (g *Gateway) endUnreported(ctx context.Context, o *settling, session fiefsa
 	}
 	return g.publish(ctx, &fiefsapp.Event{Kind: kind, Fief: o.pl.Fief, Intent: string(o.pl.Intent), Session: session, At: at})
 }
+
+// ownersWord is the reference of the end of an order that nobody reported and the owner
+// settled.
+const ownersWord = "openfief:owner"
 
 // notEnded is ErrOrderOpen unless the placement ended.
 func notEnded(ended bool) error {

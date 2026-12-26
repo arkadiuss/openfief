@@ -1491,6 +1491,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-4cd78635445b
   - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-texts
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:38:12.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b004b9be2bea
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-texts
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:38:12.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4b8cc06da33
+  - type: implements
     from: SYM-orch-internal-orchestration-decide-block-stopsrunning
     to: REQ-orchestration-asleep
     created_at: 2026-12-24T19:03:41.213Z

@@ -141,6 +141,28 @@ func (s *Store) Now(ctx context.Context) (time.Time, error) {
 	return at.UTC(), nil
 }
 
+// Names returns whose the fief id is, or fails with app.ErrUnknownFief. It reads nothing
+// else of the fief, so it answers for one whose other columns can't be read too.
+func (s *Store) Names(ctx context.Context, id fiefs.ID) (app.Names, error) {
+	var (
+		n      app.Names
+		number *int
+		sum    *string
+	)
+	err := s.db.QueryRow(ctx, "SELECT agent_id, thesis_id, thesis_version, thesis_sha256 FROM fiefs.fief WHERE fief_id = $1", string(id)).
+		Scan(&n.Agent, &n.Thesis, &number, &sum)
+	switch {
+	case errors.Is(err, pgx.ErrNoRows):
+		return app.Names{}, app.ErrUnknownFief
+	case err != nil:
+		return app.Names{}, fmt.Errorf("reading whose the fief is: %w", err)
+	}
+	if number != nil && sum != nil {
+		n.Version = fiefs.ThesisVersion{Number: *number, SHA256: *sum}
+	}
+	return n, nil
+}
+
 // Insert stores a new fief, or fails with app.ErrFiefExists.
 func (s *Store) Insert(ctx context.Context, r *app.Record, at time.Time) error {
 	c, err := fiefColumns(&r.Fief)

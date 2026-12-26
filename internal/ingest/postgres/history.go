@@ -87,13 +87,17 @@ func (s *Store) SyncStatuses(ctx context.Context) ([]ingest.SyncStatus, error) {
 		), latest AS (
 			SELECT DISTINCT ON (instance) instance, ended_at, coalesce(error_class, '') AS error_class
 			FROM ingest.sync_attempts ORDER BY instance, id DESC
+		), priced AS (
+			SELECT instance, max(finished_at) AS finished_at FROM ingest.import_batches
+			WHERE prices > 0 GROUP BY instance
 		)
 		SELECT i.instance, l.ended_at, o.ended_at, coalesce(f.failures, 0), f.since, coalesce(l.error_class, ''),
-			i.next_sync_at
+			i.next_sync_at, p.finished_at
 		FROM ingest.connector_instances i
 		LEFT JOIN latest l ON l.instance = i.instance
 		LEFT JOIN last_ok o ON o.instance = i.instance
 		LEFT JOIN failing f ON f.instance = i.instance
+		LEFT JOIN priced p ON p.instance = i.instance
 		ORDER BY i.instance`)
 	if err != nil {
 		return nil, fmt.Errorf("loading sync statuses: %w", err)
@@ -102,18 +106,26 @@ func (s *Store) SyncStatuses(ctx context.Context) ([]ingest.SyncStatus, error) {
 	if err != nil {
 		return nil, fmt.Errorf("loading sync statuses: %w", err)
 	}
+	missing, err := s.standingMissingPrices(ctx)
+	if err != nil {
+		return nil, err
+	}
+	for i := range out {
+		out[i].MissingPrices = missing[out[i].Instance]
+	}
 	return out, nil
 }
 
 // scanStatus reads one instance's sync status.
 func scanStatus(row pgx.CollectableRow) (ingest.SyncStatus, error) {
 	var st ingest.SyncStatus
-	var last, ok, since, next *time.Time
+	var last, ok, since, next, priced *time.Time
 	var class string
-	if err := row.Scan(&st.Instance, &last, &ok, &st.Failures, &since, &class, &next); err != nil {
+	if err := row.Scan(&st.Instance, &last, &ok, &st.Failures, &since, &class, &next, &priced); err != nil {
 		return ingest.SyncStatus{}, fmt.Errorf("reading a sync status: %w", err)
 	}
 	st.LastAttempt, st.LastSuccess, st.FailingSince, st.NextSync = utc(last), utc(ok), utc(since), utc(next)
+	st.LastPrices = utc(priced)
 	if st.Failures > 0 {
 		c, err := ingest.ParseSyncErrorClass(class)
 		if err != nil {

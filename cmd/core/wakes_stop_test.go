@@ -51,12 +51,12 @@ func TestRunningWakeIsStopped(t *testing.T) {
 		"agents off": {func(_ context.Context, f *wakesFixture) error { f.sources.off = true; return nil }, true, "event failed blockedagents_off exec-1"},
 		"no SpiceDB": {func(_ context.Context, f *wakesFixture) error { f.sources.noSpiceDB = true; return nil }, true, "event failed blockedno_permissions exec-1"},
 		"a kill": {func(ctx context.Context, f *wakesFixture) error {
-			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"})
+			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 			return err //nolint:wrapcheck // the test reads it
 		}, true, "event failed blockedkill exec-1"},
 		"a kill cleared at once": {func(ctx context.Context, f *wakesFixture) error {
 			// The kill's event comes with it, whoever sends it.
-			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"})
+			_, err := f.ledger.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 			err = errors.Join(err, f.wakes.Receive(ctx, orchestration.Event{Fief: "fief-1", Kind: orchestration.EventKill, Ref: "kill-1"}))
 			return errors.Join(err, f.ledger.ClearKill(ctx, fiefsapp.Scope{Agent: "agent-1"}, one[fiefsapp.KillID](t, f.ledgerFixture, "SELECT max(kill_id) FROM fiefs.kill"), newApproval()))
 		}, true, "event failed blockedkill exec-1"},
@@ -188,21 +188,20 @@ func TestFloodIsOneWake(t *testing.T) {
 	for i := range flood {
 		f.receive(t, orchestration.EventPolicyDenied, fmt.Sprintf("intent-%d", i))
 	}
-	f.receive(t, orchestration.EventOwnerFeedback, "words")
 	if n := f.queued(t, jobs.Consider{}.Kind()); n != 1 {
 		t.Errorf("%d looks wait, want 1", n)
 	}
 	noErr(t, "working the queue", f.drain(t))
 	ran := f.runner.Ran()
-	if len(ran) != 1 || len(ran[0].Events) != full || f.told()["words"] != 1 {
-		t.Fatalf("%d wakes, the owner's words told %d times; want one full wake with them", len(ran), f.told()["words"])
+	if len(ran) != 1 || len(ran[0].Events) != full {
+		t.Fatalf("%d wakes, want one full wake", len(ran))
 	}
 	for _, at := range []string{"2026-03-02 17:00", "2026-03-03 17:00"} {
 		f.tick(t, at)
 	}
 	told := f.told()
-	if len(told) != flood+2 || len(f.runner.Ran()) != 3 {
-		t.Errorf("told of %d things in %d wakes, want %d in 3", len(told), len(f.runner.Ran()), flood+2)
+	if len(told) != flood+1 || len(f.runner.Ran()) != 3 {
+		t.Errorf("told of %d things in %d wakes, want %d in 3", len(told), len(f.runner.Ran()), flood+1)
 	}
 }
 
@@ -233,19 +232,19 @@ func TestEventThatBreaksTheAgentIsSetAside(t *testing.T) {
 	f.want(t, "event failed agent bad", "schedule failed agent bad", "schedule failed agent bad", "schedule done")
 }
 
-// TestFeedbackAfterANoIsntHeld has the owner's words arrive just as the switch is read as
-// off, and the switch go on: the next look wakes the agent for them.
-func TestFeedbackAfterANoIsntHeld(t *testing.T) {
+// TestEventAfterANoIsntHeld has the fief become active just as the switch is read as off,
+// and the switch go on: the next look wakes the agent for it.
+func TestEventAfterANoIsntHeld(t *testing.T) {
 	t.Parallel()
 	f := newWakesFixture(t)
 	f.tick(t, "2026-03-02 11:00")
 	f.receive(t, orchestration.EventFill, "exec-1")
 	f.sources.off = true
-	f.sources.onSwitch = func() { f.receive(t, orchestration.EventOwnerFeedback, "words") }
+	f.sources.onSwitch = func() { f.receive(t, orchestration.EventActivated, "approval-2") }
 	noErr(t, "considering", f.wakes.Consider(t.Context(), "fief-1"))
 	f.sources.off = false
 	f.tick(t, "2026-03-02 11:01")
-	f.want(t, "owner_feedback done exec-1 words")
+	f.want(t, "activation done exec-1 approval-2")
 }
 
 // TestOddReferenceLeavesTheSenderItsChange sends a reference that can't be stored in the

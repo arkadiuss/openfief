@@ -1225,6 +1225,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-2c9db89275af
   - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-onecause-suspendedfiefs
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:42:58.280Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0de021664807
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-unwoken
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:20:02.229Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd68635cdc08
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-unwoken
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:20:02.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19741c429ded
+  - type: executable_for
     from: SYM-approval-thesis-hash-test-testhashofadraftstays
     to: TEST-thesis-hash
     created_at: 2026-12-24T14:43:11.073Z

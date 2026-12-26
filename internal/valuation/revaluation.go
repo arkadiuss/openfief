@@ -331,6 +331,19 @@ type Revaluation struct {
 	From    kernel.Date
 }
 
+// ForPrices returns the revaluations that new or changed closes cause: one of
+// every account that held a price's instrument, as holders lists them by
+// instrument, from the earliest of its prices.
+func ForPrices(prices []Price, holders map[string][]ledger.AccountID) []Revaluation {
+	var out []Revaluation
+	for i := range prices {
+		for _, account := range holders[prices[i].Instrument] {
+			out = append(out, Revaluation{Account: account, From: prices[i].Date})
+		}
+	}
+	return Coalesce(out)
+}
+
 // Coalesce merges revaluations of one account into one from the earliest
 // date (D-36), in account order.
 func Coalesce(rs []Revaluation) []Revaluation {

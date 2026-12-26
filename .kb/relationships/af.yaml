@@ -1812,3 +1812,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3698b0401476
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingdays-test-testadirecttradekeepsitsitem
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:24:02.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-525b16abbb21
+  - type: executable_for
+    from: SYM-m1-cmd-core-tradingaudit-rebuild-test-rebuiltintent-changed
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-25T23:59:48.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3196c25fab73

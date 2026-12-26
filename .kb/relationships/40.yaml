@@ -1245,6 +1245,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b3a3058ec162
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-add
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:22:13.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b783dfd6a87d
   - type: specified_by
     from: REQ-valuation-price-volume
     to: SCEN-valuation-price-volume
@@ -1259,6 +1266,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a28789863e9
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-meteredeodhd-take
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:28:00.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89273ffd4951
   - type: executable_for
     from: SYM-m1-views-ui-fiefs-test-testthehistoryswordsforachangeofstate
     to: TEST-ui-fiefs
@@ -1308,3 +1322,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1399876e56ee
+  - type: verified_by
+    from: SCEN-attention-difference-left
+    to: TEST-core-fief-attention
+    created_at: 2026-12-25T09:18:43.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-008779b57262
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefprices-stored-test-teststoredlatestsymbols
+    to: TEST-core-stored-latest-price
+    created_at: 2026-12-25T23:59:30.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46cc85da8bc2

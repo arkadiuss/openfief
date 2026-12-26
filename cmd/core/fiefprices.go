@@ -37,17 +37,11 @@ var _ executionapp.LatestPrices = (*connectorPrices)(nil)
 // instrument's symbol too. A provider that writes the symbol another way than the broker
 // does has no price then: nothing maps one to the other, and it is never guessed.
 func (c *connectorPrices) LatestPrice(ctx context.Context, in ledger.Instrument) (*execution.LatestPrice, error) {
-	period, err := ingest.QuotePeriod(kernel.Date{}, kernel.Date{}, c.today())
+	answer, err := c.ask(ctx, in.ISIN)
 	if err != nil {
-		return nil, fmt.Errorf("the days to ask for: %w", err)
+		return nil, err
 	}
-	answer, err := c.quotes.Quote(ctx, ingest.QuoteRequest{Query: in.ISIN.String(), From: period.From, To: period.To})
-	switch {
-	case errors.Is(err, ingestapp.ErrQuoteNotFound):
-		return nil, nil //nolint:nilnil // the port says nil for none
-	case err != nil:
-		return nil, fmt.Errorf("asking the market-data connector: %w", err)
-	case answer.Quote == nil:
+	if answer.Quote == nil {
 		return nil, nil //nolint:nilnil // the port says nil for none
 	}
 	listing := ledger.Instrument{ISIN: answer.Quote.Listing.ISIN, Symbol: answer.Quote.Listing.Symbol}
@@ -70,6 +64,8 @@ const storedDays = 28
 // connector is asked (connectorPrices, D-243). Nothing in serve makes one yet either.
 type storedLatest struct {
 	prices pricesBetween
+	// lists are the demo's instruments, those its simulated broker trades.
+	lists []ledger.Instrument
 	// today is the date of a question, in the install's time zone.
 	today func() kernel.Date
 }
@@ -89,4 +85,48 @@ func (s *storedLatest) LatestPrice(ctx context.Context, in ledger.Instrument) (*
 	}
 	p := &stored[len(stored)-1]
 	return &execution.LatestPrice{Instrument: in, Price: p.Close, Session: p.Date, Source: p.Source}, nil
+}
+
+// Symbols returns the symbols the demo's instruments have for the ISIN, none for any other
+// (execution/app.Sources.Symbols). It reads neither the ledger nor the stored prices, which
+// know what the owner holds.
+func (s *storedLatest) Symbols(_ context.Context, isin ledger.ISIN) ([]string, error) {
+	var out []string
+	for _, in := range s.lists {
+		if in.ISIN == isin && in.Symbol != "" {
+			out = append(out, in.Symbol)
+		}
+	}
+	return out, nil
+}
+
+// Symbols returns the symbol of the listing that the connector answers the ISIN with, none
+// when it knows no listing or answers for another ISIN, and an error when it can't be asked
+// (execution/app.Sources.Symbols). It never says what the owner's ledger calls the
+// instrument. It is a lookup of its own, so an intent that is judged costs the provider two.
+func (c *connectorPrices) Symbols(ctx context.Context, isin ledger.ISIN) ([]string, error) {
+	answer, err := c.ask(ctx, isin)
+	if err != nil {
+		return nil, err
+	}
+	if answer.Quote == nil || answer.Quote.Listing.ISIN != isin || answer.Quote.Listing.Symbol == "" {
+		return nil, nil
+	}
+	return []string{answer.Quote.Listing.Symbol}, nil
+}
+
+// ask looks the instrument up by its ISIN. The answer has no quote when no connector lists it.
+func (c *connectorPrices) ask(ctx context.Context, isin ledger.ISIN) (ingest.QuoteAnswer, error) {
+	period, err := ingest.QuotePeriod(kernel.Date{}, kernel.Date{}, c.today())
+	if err != nil {
+		return ingest.QuoteAnswer{}, fmt.Errorf("the days to ask for: %w", err)
+	}
+	answer, err := c.quotes.Quote(ctx, ingest.QuoteRequest{Query: isin.String(), From: period.From, To: period.To})
+	if errors.Is(err, ingestapp.ErrQuoteNotFound) {
+		return ingest.QuoteAnswer{}, nil
+	}
+	if err != nil {
+		return ingest.QuoteAnswer{}, fmt.Errorf("asking the market-data connector: %w", err)
+	}
+	return answer, nil
 }

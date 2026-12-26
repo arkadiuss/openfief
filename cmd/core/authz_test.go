@@ -151,7 +151,7 @@ func TestNewAuthorizationPolicy(t *testing.T) {
 		if err != nil {
 			t.Fatalf("newAuthorization: %v", err)
 		}
-		if az.authorizer != (identityapp.Policy{}) || az.syncer != nil || az.closer != nil || len(az.registryOptions()) != 0 {
+		if az.authorizer != (identityapp.Policy{}) || az.syncer != nil || az.closer != nil || len(az.registryOptions(nil)) != 0 {
 			t.Errorf("newAuthorization(%q) = %+v, want the policy alone", cfg.Mode, az)
 		}
 	}
@@ -169,7 +169,7 @@ func TestNewAuthorizationSpiceDB(t *testing.T) {
 			t.Errorf("Close: %v", err)
 		}
 	}()
-	if _, isPolicy := az.authorizer.(identityapp.Policy); isPolicy || az.syncer == nil || len(az.registryOptions()) != 1 {
+	if _, isPolicy := az.authorizer.(identityapp.Policy); isPolicy || az.syncer == nil || len(az.registryOptions(nil)) != 1 {
 		t.Errorf("newAuthorization = %+v, want SpiceDB's authorizer and syncer", az)
 	}
 }

@@ -1581,6 +1581,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-125b99a00455
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-lacking
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:39:47.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c923717e8bb0
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-tradingactionkinds
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:26:23.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8779e721e4b0
+  - type: implements
+    from: SYM-gateway-identity-audittrading-tradingactionkinds
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:26:23.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8c21bce910c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-long
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:24:45.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef8538f09baa
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-wordy-openorders
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:25:26.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c85be0771bbd
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-postgres-worth-flowrow-flow
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:57:29.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9842e82438e3
+  - type: implements
+    from: SYM-fiefvalue-fiefs-postgres-worth-flowrow-flow
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:57:29.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cafe83516058
   - type: implements
     from: SYM-m1-views-ui-fiefs-fiefentry
     to: REQ-ui-fief-pages-read-only
@@ -1679,6 +1728,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9cccbdc00d4
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-directtrades
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:31:40.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a66c4059d50
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-directtrades
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:31:40.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a21a246ff82
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-whysuspended
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:35:27.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e58ff9dee43
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-whysuspended
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:35:27.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef50e4732549
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-whysuspended
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:35:27.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2c9d24ce8170
   - type: implements
     from: SYM-orch-internal-orchestration-decide-decision
     to: REQ-orchestration-event-wakes

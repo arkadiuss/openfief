@@ -481,7 +481,7 @@ const waiting = "('reserved', 'awaiting_approval')"
 // Waiting reads names, states and times only.
 func (s *Store) Waiting(ctx context.Context) ([]app.Waiting, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT intent_id, fief_id, state, submitted_at, expires_at FROM execution.intent
+		SELECT intent_id, fief_id, origin, state, submitted_at, expires_at FROM execution.intent
 		WHERE state IN `+waiting+` ORDER BY submitted_at, intent_id`)
 	if err != nil {
 		return nil, fmt.Errorf("listing the waiting intents: %w", err)
@@ -491,7 +491,7 @@ func (s *Store) Waiting(ctx context.Context) ([]app.Waiting, error) {
 		w       app.Waiting
 		expires *time.Time
 	)
-	_, err = pgx.ForEachRow(rows, []any{&w.Intent, &w.Fief, &w.State, &w.SubmittedAt, &expires}, func() error {
+	_, err = pgx.ForEachRow(rows, []any{&w.Intent, &w.Fief, &w.Origin, &w.State, &w.SubmittedAt, &expires}, func() error {
 		w.SubmittedAt, w.ExpiresAt = w.SubmittedAt.UTC(), timeOf(expires)
 		out = append(out, w)
 		return nil

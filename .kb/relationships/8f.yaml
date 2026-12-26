@@ -1399,3 +1399,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-165a4b273841
+  - type: verified_by
+    from: SCEN-execution-open-fill
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:36:40.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd0abe330977
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-testunitswaitforasaleonitsway
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:40:10.297Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffc41881f009
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-fullqueue
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:24:04.555Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-267761b892cf
+  - type: covered_by
+    from: SYM-gateway-execution-app-receiving-received-cancelledby
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:39:13.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5933d4580bcd
+  - type: implements
+    from: SYM-gateway-execution-app-receiving-received-cancelledby
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:39:13.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-099ba1dd68d3
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-history-follow
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:54:45.432Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36b8cc83dc0a
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-history-follow
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:54:45.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cef6d833441
+  - type: specified_by
+    from: REQ-plugins-eodhd-quota
+    to: SCEN-plugins-eodhd-quota
+    created_at: 2026-12-25T04:25:59.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47555e9e9e57
+  - type: constrains
+    from: REQ-plugins-eodhd-quota
+    to: FACT-SUBJECT-PLUGINS-EODHD-QUOTA
+    created_at: 2026-12-25T04:25:59.933Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33f830eac2d8

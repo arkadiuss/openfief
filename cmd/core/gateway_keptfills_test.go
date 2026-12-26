@@ -369,7 +369,7 @@ func killWithThePoolFull(t *testing.T, listed bool) {
 	}
 	killed := make(chan error, 1)
 	go func() {
-		_, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{})
+		_, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID)
 		killed <- err
 	}()
 	soon := 2 * time.Second

@@ -114,15 +114,15 @@ func checkRule(t *testing.T, id execution.RuleID, tests []ruleCase) {
 // sell makes i a sale.
 func sell(i *execution.Intent, _ *execution.RuleState) { i.Side = execution.SideSell }
 
-// TestAllowListRule checks that only a listed ISIN is allowed, to buy or sell,
-// whatever its symbol.
+// TestAllowListRule checks that only a listed instrument may be bought, its ISIN and its
+// symbol both, and that the list is nothing to a sale.
 func TestAllowListRule(t *testing.T) {
 	t.Parallel()
 	checkRule(t, execution.RuleAllowList, []ruleCase{
 		{"the only one listed", nil, nil, true},
 		{"one of two listed", execution.RuleParams{execution.ParamInstruments: "US0378331005/OTHER, PLTEST000010/TESTA"}, nil, true},
 		{"another is listed", execution.RuleParams{execution.ParamInstruments: "US0378331005/OTHER"}, nil, false},
-		{"a sale of one that isn't", execution.RuleParams{execution.ParamInstruments: "US0378331005/OTHER"}, sell, false},
+		{"a sale of one that isn't", execution.RuleParams{execution.ParamInstruments: "US0378331005/OTHER"}, sell, true},
 		{"another symbol of a listed ISIN", nil, func(i *execution.Intent, _ *execution.RuleState) { i.Instrument.Symbol = "TESTX" }, false},
 		{"no instrument", nil, func(i *execution.Intent, _ *execution.RuleState) { i.Instrument = ledger.Instrument{} }, false},
 	})

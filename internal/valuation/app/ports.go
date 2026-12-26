@@ -95,8 +95,10 @@ type Store interface {
 type Recorder interface {
 	// SavePricesChanged upserts prices, keyed by instrument, date and source,
 	// and returns how many were new or differed from the stored one: prices
-	// sent again unchanged are none.
-	SavePricesChanged(ctx context.Context, prices []valuation.Price, revals []valuation.Revaluation) (int, error)
+	// sent again unchanged are none. It enqueues what revals returns for the
+	// prices that were new or differed in their close or its currency, which
+	// it calls once, within the transaction: revals must only compute.
+	SavePricesChanged(ctx context.Context, prices []valuation.Price, revals func(revalued []valuation.Price) []valuation.Revaluation) (int, error)
 	// SaveFXRatesChanged upserts rates, keyed by currency, base, date and
 	// source, and returns how many were new or differed from the stored one.
 	SaveFXRatesChanged(ctx context.Context, rates []valuation.FXRate, revals []valuation.Revaluation) (int, error)

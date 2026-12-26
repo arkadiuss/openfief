@@ -44,6 +44,8 @@ func wakeLimits() orchestration.Limits {
 type wakeSources struct {
 	fiefs   *fiefsapp.Fiefs
 	horizon thesis.Horizon
+	// activeSince is when the fiefs last became active.
+	activeSince time.Time
 	// off, noSpiceDB and down are the switches: down has them unknown.
 	off, noSpiceDB, down bool
 	// noCalendar has the calendar unknown, and closed are the days the market is.
@@ -87,7 +89,7 @@ func (s *wakeSources) View(ctx context.Context, id fiefs.ID) (orchestrationapp.F
 	if err != nil {
 		return orchestrationapp.FiefView{}, err //nolint:wrapcheck // the test reads the fiefs' own error
 	}
-	return orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State, Horizon: s.horizon}, nil
+	return orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State, ActiveSince: s.activeSince, Horizon: s.horizon}, nil
 }
 
 func (s *wakeSources) Followable(context.Context) ([]fiefs.ID, error) {
@@ -165,7 +167,7 @@ func newWakesFixture(t *testing.T) *wakesFixture {
 	f := newLedgerFixture(t)
 	noErr(t, "migrating", errors.Join(orchestrationpg.Migrate(t.Context(), f.pool), orchestrationpg.Migrate(t.Context(), f.pool)))
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
-	w := &wakesFixture{ledgerFixture: f, sources: &wakeSources{fiefs: f.fiefs, horizon: thesis.HorizonShortTerm}, runner: &runnertest.Runner{}}
+	w := &wakesFixture{ledgerFixture: f, sources: &wakeSources{fiefs: f.fiefs, horizon: thesis.HorizonShortTerm, activeSince: f.at}, runner: &runnertest.Runner{}}
 	w.wakes = w.service(t, jobs.Queued{Client: f.outbox.insert, Tx: func(ctx context.Context) (pgx.Tx, bool) {
 		tx, ok := txOf(ctx)
 		return tx.Tx, ok
@@ -372,8 +374,8 @@ func TestEventsDuringAWakeCauseOneMore(t *testing.T) {
 	f.want(t, "event done exec-1", "event done exec-2 exec-3")
 }
 
-// TestCapOnEventWakes checks the day's three event wakes, with a schedule's and the
-// owner's feedback's beside them, and what becomes of an event over the cap (D-260).
+// TestCapOnEventWakes checks the day's three event wakes, with a schedule's and that
+// of a fief become active beside them, and what becomes of an event over the cap (D-260).
 func TestCapOnEventWakes(t *testing.T) {
 	t.Parallel()
 	f := newWakesFixture(t)
@@ -382,14 +384,14 @@ func TestCapOnEventWakes(t *testing.T) {
 		f.happen(t, orchestration.EventPolicyDenied, ref)
 	}
 	f.want(t, "event done a", "event done b", "event done c")
-	f.happen(t, orchestration.EventOwnerFeedback, "words")
-	f.want(t, "event done a", "event done b", "event done c", "owner_feedback done d words")
+	f.happen(t, orchestration.EventActivated, "approval-2")
+	f.want(t, "event done a", "event done b", "event done c", "activation done d approval-2")
 	f.happen(t, orchestration.EventPriceTrigger, "e")
 	f.tick(t, "2026-03-02 17:00")
 	f.happen(t, orchestration.EventApprovalDecided, "f")
 	f.tick(t, "2026-03-03 00:01") // what was over the cap wakes nobody the next day either
 	f.happen(t, orchestration.EventFill, "g")
-	f.want(t, "event done a", "event done b", "event done c", "owner_feedback done d words", "schedule done e", "event done f g")
+	f.want(t, "event done a", "event done b", "event done c", "activation done d approval-2", "schedule done e", "event done f g")
 }
 
 // TestNobodyIsWokenWhileItMayNotBe checks each switch that is in the way for a while, with
@@ -409,20 +411,20 @@ func TestNobodyIsWokenWhileItMayNotBe(t *testing.T) {
 			f.tick(t, "2026-03-02 11:00")
 			set(f.sources, true)
 			f.happen(t, orchestration.EventFill, "exec-1")
-			f.happen(t, orchestration.EventOwnerFeedback, "words")
+			f.happen(t, orchestration.EventActivated, "approval-2")
 			f.tick(t, "2026-03-02 17:00")
 			set(f.sources, false)
 			f.want(t)
 			f.tick(t, "2026-03-02 17:01")
-			f.want(t, "schedule done exec-1 words")
+			f.want(t, "schedule done exec-1 approval-2")
 			set(f.sources, true)
 			f.tick(t, "2026-03-03 17:00")
 			f.tick(t, "2026-03-03 19:00")
 			set(f.sources, false)
 			f.tick(t, "2026-03-03 19:01")
-			f.want(t, "schedule done exec-1 words")
+			f.want(t, "schedule done exec-1 approval-2")
 			f.tick(t, "2026-03-04 17:00")
-			f.want(t, "schedule done exec-1 words", "schedule done")
+			f.want(t, "schedule done exec-1 approval-2", "schedule done")
 		})
 	}
 }
@@ -445,7 +447,7 @@ func TestNobodyIsWokenWhileItIsntKnown(t *testing.T) {
 }
 
 // TestKillKeepsAgentsAsleep kills for real, also between a wake's record and its start,
-// and gives the owner's feedback to the first wake after (D-275).
+// and wakes nobody for what happens under the kill (D-275).
 func TestKillKeepsAgentsAsleep(t *testing.T) {
 	t.Parallel()
 	f := newWakesFixture(t)
@@ -453,11 +455,11 @@ func TestKillKeepsAgentsAsleep(t *testing.T) {
 	f.receive(t, orchestration.EventFill, "exec-1")
 	noErr(t, "considering", f.wakes.Consider(t.Context(), "fief-1"))
 	f.want(t, "event recorded exec-1")
-	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+	_, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 	noErr(t, "killing", err)
 	noErr(t, "working the queue", f.drain(t))
 	f.want(t, "event failed blockedkill exec-1")
-	f.happen(t, orchestration.EventOwnerFeedback, "words")
+	f.happen(t, orchestration.EventActivated, "approval-2")
 	f.tick(t, "2026-03-03 17:00")
 	f.want(t, "event failed blockedkill exec-1")
 	noErr(t, "clearing", f.ledger.ClearKill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, f.newest(t, fiefsapp.Scope{Agent: "agent-1"}).ID, newApproval()))
@@ -611,7 +613,7 @@ func TestLostJobIsAskedForAgain(t *testing.T) {
 	f := newWakesFixture(t)
 	f.receive(t, orchestration.EventFill, "exec-1")
 	noErr(t, "considering", f.wakes.Consider(t.Context(), "fief-1"))
-	_, err := f.pool.Exec(t.Context(), "DELETE FROM river.river_job")
+	_, err := f.pool.Exec(t.Context(), "DELETE FROM river.river_job WHERE kind LIKE 'orchestration.%'")
 	noErr(t, "losing the jobs", err)
 	f.tick(t, "2026-03-02 10:10")
 	f.want(t, "event recorded exec-1")

@@ -1637,6 +1637,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b2aecfb80de
+  - type: specified_by
+    from: REQ-execution-sale-average
+    to: SCEN-execution-sale-average
+    created_at: 2026-12-24T21:37:02.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71b97dc69a90
   - type: executable_for
     from: SYM-m1-execution-scope-test-testfiefpolicyneedseveryrule
     to: TEST-execution-scope
@@ -1700,6 +1707,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-543e823b5194
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-repair-run
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:40.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b6ee1a4415d
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-repair-run
+    to: REQ-identity-failed-grant-end
+    created_at: 2026-12-25T04:21:40.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-101bd991bee7
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-authorization-repairing
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:22:07.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-191b6db54aa0
   - type: specified_by
     from: REQ-orchestration-event-wakes
     to: SCEN-orchestration-event-wakes
@@ -1735,6 +1763,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c55f890286e
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unstoppedagents
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:32:20.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4c83a507303
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unstoppedagents
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:32:20.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2285c1055a12
   - type: specified_by
     from: REQ-orchestration-event-wakes
     to: SCEN-orchestration-blame

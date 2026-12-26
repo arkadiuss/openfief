@@ -1428,6 +1428,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f8e5a819fa76
   - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saying
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:58:26.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a9001476321
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saying
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:58:26.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4decf53ce6e
+  - type: implements
     from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
     to: REQ-orchestration-one-wake
     created_at: 2026-12-24T16:03:07.811Z
@@ -1469,3 +1483,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fb8d248384ea
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:21:28.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a42de4e7d0b9
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:21:28.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2680d1b6e7a
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-therest-named
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:22:57.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f41413571112
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-therest-named
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:22:57.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31ed4c885220

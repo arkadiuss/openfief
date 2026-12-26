@@ -1539,20 +1539,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3aa046e4bc44
-  - type: covered_by
-    from: SYM-m1-execution-app-submit-judge-expiresat
-    to: TEST-core-fief-rules-guards
-    created_at: 2026-12-24T19:54:20.189Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1457f6a463da
-  - type: implements
-    from: SYM-m1-execution-app-submit-judge-expiresat
-    to: REQ-execution-fief-scope-rules
-    created_at: 2026-12-24T19:54:20.276Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-467a4cbccba3
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-descriptor
     to: REQ-views-fief-page-whole-budget
@@ -1658,3 +1644,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-afa41abd621c
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-tradingneeds
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:26:32.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c709fe38a075
+  - type: implements
+    from: SYM-gateway-identity-audittrading-tradingneeds
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:26:32.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70f7957248b9
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-noticesof
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:28.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2ec787565e

@@ -64,7 +64,7 @@ Pin exact versions and commit lockfiles. Every new dependency needs a reason in 
 
 ## Definition of done
 
-- `task check` is green.
+- The affected checks pass locally (`task check:commit`, which the pre-commit hook runs), and CI, which runs the whole `task check` and the big suites, is green on the change before it reaches `main`.
 - New behavior has a kibi requirement with its scenario and test linked.
 - New domain terms are in [the glossary](../glossary.md).
 - The pages covering the changed code are updated, or the commit says why not in a `Docs-Unchanged:` trailer ([docs.md](docs.md)).

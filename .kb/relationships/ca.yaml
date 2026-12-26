@@ -1728,6 +1728,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-faeaaef6f915
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-testamarkthatcomeswiththetickisswept
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T05:11:24.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4396401d18db
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testalookafterafillraisesnopeak
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:06:36.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62f41d347f47
+  - type: implements
+    from: SYM-views-pb-missing-prices
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:39:55.746Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-767ce635bba7
+  - type: covered_by
+    from: SYM-views-pb-missing-prices
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:39:55.937Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07597b8deaac
   - type: covered_by
     from: SYM-m1-execution-simbroker-postgres-store-ondemo
     to: TEST-core-simulated-broker-database

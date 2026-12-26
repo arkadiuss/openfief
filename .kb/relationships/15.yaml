@@ -1518,6 +1518,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-93fd593add0b
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-tradingdays-unbookedreport-when
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:16:27.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1af8ef995d8e
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-tradingdays-unbookedreport-when
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:16:27.185Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bbde2a802b4
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-sayunvalued
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:18:18.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83edeb89fdb5
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayunvalued
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:18:18.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eed17eaf00b3
   - type: executable_for
     from: SYM-approval-views-ui-approvals-test-testlistwaitsonceforthecore
     to: TEST-ui-approvals
@@ -1525,6 +1553,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3378cc92b705
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-allowance-brought
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:38:38.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12bd5e7ab697
+  - type: implements
+    from: SYM-gateway-execution-unbooked-allowance-brought
+    to: REQ-execution-sale-average
+    created_at: 2026-12-24T21:38:38.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db26dda8de63
+  - type: covered_by
+    from: SYM-m1-execution-intent-submit
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T13:28:03.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e292ed36724
+  - type: implements
+    from: SYM-m1-execution-intent-submit
+    to: REQ-execution-agent-intent-plain-text
+    created_at: 2026-12-25T13:28:03.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d68881bfc554
+  - type: verified_by
+    from: SCEN-identity-audit-log-hangs
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:00:40.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dfd36296b865
   - type: covered_by
     from: SYM-rights-internal-identity-app-grants-grants-write
     to: TEST-identity-grants-at-once
@@ -1539,3 +1602,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e994d45b337e
+  - type: implements
+    from: SYM-m1-attention-app-trading-conditions
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:25:04.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45522f846b8a
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-conditions
+    to: TEST-attention-app-trading
+    created_at: 2026-12-25T09:25:05.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9988e461a1e
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-conditions
+    to: TEST-core-fief-attention
+    created_at: 2026-12-25T09:25:05.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9397292eeb7a

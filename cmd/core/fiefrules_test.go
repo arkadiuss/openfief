@@ -111,25 +111,129 @@ func TestLooseningNeedsAnApprovalUsedOnce(t *testing.T) {
 }
 
 // TestScopeExpires has the clock reach the rule set's expiry: from then on no intent is
-// taken, to sell neither, and one that waits isn't sent.
+// taken, to sell neither, and one that waits is released when it is about to be routed or
+// the owner approves it.
 func TestScopeExpires(t *testing.T) {
 	t.Parallel()
-	f := newRuledFixture(t)
-	f.propose(t, "fief-1", "5000")
-	brief := f.rules(t, func(s *fiefs.RuleSpec) { s.Expires = f.at.Add(time.Minute) })
-	noErr(t, "approving", f.fiefs.ApproveWithRules(t.Context(), "fief-1", terms(fiefs.ModeAutotrade), brief))
-	noErr(t, "activating", f.fiefs.Activate(t.Context(), "fief-1"))
-	waits := f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
-	f.at = f.at.Add(time.Minute)
-	f.wantRejected(t, "buy-2", execution.RuleScopeExpiry, 1)
-	if _, err := f.ledger.Route(t.Context(), waits.ID); !errors.Is(err, executionapp.ErrExpired) {
-		t.Errorf("routing the intent that waited: %v, want ErrExpired", err)
+	for name, route := range map[fiefs.Mode]func(*testing.T, *ledgerFixture, execution.IntentID) error{
+		fiefs.ModeAutotrade: func(t *testing.T, f *ledgerFixture, id execution.IntentID) error {
+			t.Helper()
+			_, err := f.ledger.Route(t.Context(), id)
+			return err //nolint:wrapcheck // the test reads the ledger's own error
+		},
+		fiefs.ModeApproveEach: func(t *testing.T, f *ledgerFixture, id execution.IntentID) error {
+			t.Helper()
+			got, err := f.ledger.Approve(t.Context(), id, newApproval())
+			if got.Result.Outcome != execution.ApprovalDenied {
+				t.Errorf("the approval came out as %s, want it denied", got.Result.Outcome)
+			}
+			return err //nolint:wrapcheck // the test reads the ledger's own error
+		},
+	} {
+		t.Run(string(name), func(t *testing.T) {
+			t.Parallel()
+			f := newRuledFixture(t)
+			f.openWith(t, func(s *fiefs.RuleSpec) { s.Expires = f.at.Add(time.Minute) })
+			f.buy(t, "fief-1", "held", 2)
+			_, err := f.ledger.ChangeMode(t.Context(), "fief-1", name, "")
+			noErr(t, "changing the mode", err)
+			waits := []execution.IntentID{
+				f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1).ID, f.submit(t, "fief-1", "sell-1", execution.SideSell, 1).ID,
+			}
+			f.at = f.at.Add(time.Minute)
+			f.wantRejected(t, "buy-2", execution.RuleScopeExpiry, 1)
+			sale, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "sell-2", execution.SideSell, 1))
+			noErr(t, "submitting a sale", err)
+			if sale.State != execution.StateRejected || !slices.Equal(sale.Decision.Rules, []execution.RuleID{execution.RuleScopeExpiry}) {
+				t.Errorf("the sale is %s by %v, want the scope's expiry to reject it", sale.State, sale.Decision.Rules)
+			}
+			for _, id := range waits {
+				noErr(t, "routing "+string(id), route(t, f, id))
+				if state := f.intentState(t, string(id)); state != string(execution.StateReleased) {
+					t.Errorf("%s, which waited, is %s after the expiry, want it released", id, state)
+				}
+			}
+		})
 	}
-	_, err := f.ledger.Expire(t.Context(), waits.ID)
+}
+
+// awaiting opens fief-1 with a scope that ends after a minute, and has an agent's intent and,
+// as the owner's own sale, a second one await the owner, neither with an expiry of its own.
+func (f *ledgerFixture) awaiting(t *testing.T) time.Time {
+	t.Helper()
+	ends := f.at.Add(time.Minute)
+	f.openWith(t, func(s *fiefs.RuleSpec) { s.Expires = ends })
+	_, err := f.ledger.ChangeMode(t.Context(), "fief-1", fiefs.ModeApproveEach, "")
+	noErr(t, "changing the mode", err)
+	f.submit(t, "fief-1", "agents", execution.SideBuy, 1)
+	f.submit(t, "fief-1", "owners", execution.SideBuy, 1)
+	f.byHand = true
+	f.exec(t, "UPDATE execution.intent SET origin = 'sell_all' WHERE intent_id = 'owners'")
+	return ends
+}
+
+// wantExpired expires the intent and fails the test unless that released it, or left it
+// awaiting the owner with its reservation.
+func (f *ledgerFixture) wantExpired(t *testing.T, when string, id execution.IntentID, released bool) {
+	t.Helper()
+	before := f.get(t, "fief-1")
+	out, err := f.ledger.Expire(t.Context(), id)
 	noErr(t, "expiring", err)
-	if state := f.intentState(t, "buy-1"); state != string(execution.StateReleased) {
-		t.Errorf("the intent that waited is %s after the expiry, want it released", state)
+	after := f.get(t, "fief-1")
+	gone := len(before.Fief.Budget.Reservations()) - len(after.Fief.Budget.Reservations())
+	state, want, less := f.intentState(t, string(id)), execution.StateAwaitingApproval, 0
+	if released {
+		want, less = execution.StateReleased, 1
 	}
+	if state != string(want) || gone != less || len(out.Released) != less {
+		t.Errorf("%s expiring %s left it %s, released %v and gave back %d reservations; want it %s", when, id, state, out.Released, gone, want)
+	}
+}
+
+// TestAnIntentThatAwaitsTheOwnerCanEndWithTheScope has an intent with no expiry of its own
+// await the owner when the scope expires. The list says when the scope ends, so whoever reads
+// it can end the intent. The owner's own sale has no such end, and a fief whose rules can't be
+// read keeps none from being listed, and ends none.
+func TestAnIntentThatAwaitsTheOwnerCanEndWithTheScope(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		sql string
+		end func(scope time.Time) time.Time
+	}{
+		"rules":    {"SELECT", func(scope time.Time) time.Time { return scope }},
+		"no rules": {"DELETE FROM fiefs.rule_set", func(time.Time) time.Time { return time.Time{} }},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newRuledFixture(t)
+			ends := f.awaiting(t)
+			f.changeRuleSets(t, tt.sql)
+			got, err := f.ledger.Waiting(t.Context())
+			noErr(t, "listing", err)
+			if len(got) != 2 || !got[0].ScopeEndsAt.Equal(tt.end(ends)) || !got[0].ExpiresAt.IsZero() || !got[1].ScopeEndsAt.IsZero() {
+				t.Errorf("the waiting intents are %+v, want the scope's end at %s for the agent's alone", got, tt.end(ends))
+			}
+			f.wantExpired(t, "in the scope", "agents", false)
+			f.at = ends
+			f.wantExpired(t, "after it", "owners", false)
+			f.wantExpired(t, "after it", "agents", name == "rules")
+		})
+	}
+}
+
+// TestAScopeExtendedMeanwhileEndsNoIntent has the owner extend a scope that had expired when
+// the waiting intents were listed, before the intent is ended: it keeps waiting until the
+// later end.
+func TestAScopeExtendedMeanwhileEndsNoIntent(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.at = f.awaiting(t)
+	later := f.at.Add(time.Hour)
+	longer := f.rules(t, func(s *fiefs.RuleSpec) { s.Expires = later })
+	noErr(t, "extending the scope", f.fiefs.ChangeRules(t.Context(), "fief-1", seen(1, longer), newApproval()))
+	f.wantExpired(t, "once the scope is extended", "agents", false)
+	f.at = later
+	f.wantExpired(t, "at the later end", "agents", true)
 }
 
 // TestNoActivationWithoutApprovedRules checks every way a fief comes to have no rule set
@@ -154,7 +258,7 @@ func TestNoActivationWithoutApprovedRules(t *testing.T) {
 
 	f.approved(t, "fief-2", "agent-2", "sleeve-1")
 	scope := fiefsapp.Scope{Agent: "agent-2"}
-	_, err := f.ledger.Kill(t.Context(), scope)
+	_, err := f.ledger.Kill(t.Context(), scope, ownerSessionID)
 	noErr(t, "killing", err)
 	noErr(t, "clearing", f.clear(t, scope, newApproval()))
 	noErr(t, "approving afresh without rules", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeDraftOnly)))

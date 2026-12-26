@@ -1463,6 +1463,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-65d7d9d1d097
   - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-testtradingchecksfailalone
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:45:22.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33997a9f1f01
+  - type: executable_for
     from: SYM-approval-views-ui-approvals-fakes-test-fakeapprovals-reads
     to: TEST-ui-approvals
     created_at: 2026-12-24T14:08:35.084Z
@@ -1497,6 +1504,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a851ddf65f1
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-storedbook
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:47:52.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6131fd650424
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-storedbook
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:47:52.088Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbcf3b33d575
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testanunknownvaluesuspendsnothing
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:05:06.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19ea31afc020
   - type: executable_for
     from: SYM-m1-cmd-core-fiefpages-test-testafiefspagehasitswholebudget
     to: TEST-core-fief-pages
@@ -1665,3 +1693,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e2bb415dae7
+  - type: implements
+    from: SYM-mp-ui-pluginrows
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T06:12:04.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccf226d6efd1
+  - type: covered_by
+    from: SYM-mp-ui-pluginrows
+    to: TEST-ui-plugins
+    created_at: 2026-12-25T06:12:04.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3c9a809587f
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-kind-type
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:32:58.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f1deb8b2502
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-kind-type
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:32:58.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddc6267ce52a

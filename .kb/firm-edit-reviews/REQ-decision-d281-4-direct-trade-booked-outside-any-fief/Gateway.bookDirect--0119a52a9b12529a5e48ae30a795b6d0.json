@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d281-4-direct-trade-booked-outside-any-fief",
+  "sourceFile": "internal/execution/app/receiving.go",
+  "symbol": "Gateway.bookDirect",
+  "verdict": "keeps",
+  "note": "The trade is booked outside any fief as before, once; only the event of it now also carries its account and that the broker reported it, for the audit entry. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:16b116d9479ad7e4994ca1d07018129965462ae9899a0c19ac9b8295a69add8a",
+  "codeHash": "sha256:e201c868e7fb4aad29e2059e6546c66e881231a28c4c6e18de5032ce0564e966",
+  "startLine": 141,
+  "endLine": 154,
+  "recordedAt": "2026-12-25T01:03:03.244Z"
+}

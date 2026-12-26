@@ -1413,6 +1413,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23ed00e93a4d
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-stays-test-testowneristoldofafiefwithnovalue
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:23:00.245Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53cd305c4c40
   - type: implements
     from: SYM-m1-execution-brokertest-lossy-lossy-cancel
     to: REQ-execution-simulated-broker-connection
@@ -1441,6 +1448,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e8586183354d
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofadirecttrade
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:41:29.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-856a2e224da8
   - type: specified_by
     from: REQ-decision-d280-1-account-compared-exactly
     to: SCEN-execution-account-compared-exactly
@@ -1469,6 +1483,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b5fe5cc6fbc
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzsync-test-insleeves-read
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T02:54:19.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71da4e0284da
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grants-test-fakedirectory-addsleeve
+    to: TEST-identity-gone-grants
+    created_at: 2026-12-25T05:12:57.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de10d9740e3d
   - type: implements
     from: SYM-m1-cmd-demo-seed-trading-tradingschemasthere
     to: REQ-demo-reset-empties-agent-trading

@@ -1553,6 +1553,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35e0e4bc518f
+  - type: specified_by
+    from: REQ-attention-agent-trading
+    to: SCEN-attention-agent-trading
+    created_at: 2026-12-24T19:31:20.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-339d72870a7e
   - type: covered_by
     from: SYM-approval-fiefs-app-asked-requestid
     to: TEST-core-fief-approvals
@@ -1581,6 +1588,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9ecd04f76997
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-freshness-reconciled
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:27:10.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e35f928f899
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-freshness-reconciled
+    to: REQ-execution-settings-conflict-stops-new-orders
+    created_at: 2026-12-25T02:27:10.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71038a6c0cc8
+  - type: covered_by
+    from: SYM-rights-cmd-core-authz-authorization-fellbehind
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T02:53:35.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9b8895656ad
+  - type: implements
+    from: SYM-rights-cmd-core-authz-authorization-fellbehind
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T02:53:35.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84b69ddbbe59
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-testarefusalinthemiddle
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:29:07.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d78475d3702
   - type: implements
     from: SYM-m1-cmd-core-fiefpages-fiefpages-fief
     to: REQ-views-fief-page-whole-budget
@@ -1623,6 +1665,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2e4b2f207f16
+  - type: specified_by
+    from: REQ-attention-agent-trading
+    to: SCEN-attention-agent-trading-few-items
+    created_at: 2026-12-25T03:16:07.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0eb7f29ae4d5
   - type: executable_for
     from: SYM-m1-execution-app-simbroker-book-test-testanaccountneverowesanything
     to: TEST-execution-simulated-account
@@ -1630,3 +1679,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6387e7dbc5ee
+  - type: specified_by
+    from: REQ-attention-agent-trading
+    to: SCEN-attention-flood-keeps-items
+    created_at: 2026-12-25T09:18:53.848Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f93764d2b8d
+  - type: specified_by
+    from: REQ-attention-agent-trading
+    to: SCEN-attention-difference-left
+    created_at: 2026-12-25T09:18:54.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32dc5f8817c3
+  - type: verified_by
+    from: SCEN-orchestration-activation
+    to: TEST-core-wakes-activation
+    created_at: 2026-12-25T11:52:23.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8da944751c43
+  - type: verified_by
+    from: SCEN-orchestration-activation
+    to: TEST-orchestration-decide
+    created_at: 2026-12-25T11:52:23.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f2d31ba22c2

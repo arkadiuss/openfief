@@ -29,14 +29,16 @@ const (
 // RuleSpec has the parameters of a rule set, for NewRuleSet to check. Each is
 // required.
 type RuleSpec struct {
-	// Instruments are the instruments the agent may trade, at least one, each whole: its
+	// Instruments are the instruments the agent may buy, at least one, each whole: its
 	// ISIN and the symbol of one listing, as the fief's holdings name it. Another listing
-	// of the same ISIN is another instrument.
+	// of the same ISIN is another instrument. What the fief holds may be sold also when it
+	// isn't among them.
 	Instruments []ledger.Instrument
 	// Sides are the sides it may trade on, at least one.
 	Sides []Side
-	// MaxNotional is the most one intent may be worth at its limit price, above zero. It
+	// MaxNotional is the most one buy may be worth at its limit price, above zero. It
 	// bounds each order alone: what all of them together may use is the lease's to bound.
+	// A sale isn't bounded by it, so that all a fief holds can go in one order.
 	MaxNotional kernel.Money
 	// Expires is the first moment the agent's intents are no longer accepted, to the
 	// second.

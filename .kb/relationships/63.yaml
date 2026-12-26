@@ -1154,6 +1154,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90b628b268d5
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-testwhatisgoneleavesnograntinthetable
+    to: TEST-identity-gone-grants
+    created_at: 2026-12-25T05:12:16.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2228245cea
   - type: implements
     from: SYM-m1-views-connectapi-fiefs-fiefservice-listfieforders
     to: REQ-views-fief-page-whole-budget
@@ -1231,6 +1238,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7656c8993ebc
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-trading
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:33:03.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a33f6d946b73
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-trading
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:33:03.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf81acd16511
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-trading
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:33:03.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2840b421fc41
   - type: implements
     from: SYM-orch-internal-orchestration-app-ports-failurestore
     to: REQ-orchestration-failing

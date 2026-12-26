@@ -1568,6 +1568,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5916f4eb00f1
   - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-eventssetaside
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T22:36:16.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59d87fa94468
+  - type: implements
+    from: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-unvaluedfiefs
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:19:40.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60efa8a42245
+  - type: covered_by
+    from: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-unvaluedfiefs
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:19:40.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-34137dde9115
+  - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-newsimulated
     to: TEST-core-simulated-broker
     created_at: 2026-12-24T16:56:37.743Z
@@ -1595,3 +1616,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-352401dc8ee8
+  - type: verified_by
+    from: SCEN-identity-audit-dead-core
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:27:50.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c8af7ec7f2b
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-peak
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:04:06.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-216d4d116b15
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-kind-descriptor
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:32:46.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aff2f449016e
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-kind-descriptor
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:32:46.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6356649dbff

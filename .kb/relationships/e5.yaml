@@ -1469,3 +1469,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea0c1e8181b7
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-refuse
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:01:23.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8e56f18bd70
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-refuse
+    to: REQ-identity-audit-refused-entry-logged
+    created_at: 2026-12-25T17:01:23.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d40d2868619
+  - type: verified_by
+    from: SCEN-attention-agent-trading-owner-only
+    to: TEST-views-app-uiv2
+    created_at: 2026-12-24T19:31:18.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b2a109929f7
+  - type: verified_by
+    from: SCEN-attention-agent-trading-owner-only
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:31:18.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec20e7ef0f42
+  - type: verified_by
+    from: SCEN-attention-agent-trading-owner-only
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-24T20:03:51.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb584314e59f
+  - type: covered_by
+    from: SYM-gateway-execution-app-submit-judge-nameof
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T19:19:20.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18eb1f0245a2
+  - type: covered_by
+    from: SYM-gateway-execution-app-submit-judge-nameof
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-25T19:19:20.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7f1ed6b6e5a
+  - type: implements
+    from: SYM-gateway-execution-app-submit-judge-nameof
+    to: REQ-execution-instrument-named-as-known
+    created_at: 2026-12-25T19:19:20.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5303d50fe637

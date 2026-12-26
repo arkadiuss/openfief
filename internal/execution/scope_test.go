@@ -56,7 +56,6 @@ func TestFiefPolicyReadsTheRuleSet(t *testing.T) {
 		"a sale where only buys are": {rules: func(s *fiefs.RuleSpec) { s.Sides = []fiefs.Side{fiefs.SideBuy} }, state: sell, deny: execution.RuleScopeSide},
 		"no side":                    {state: func(i *execution.Intent, _ *execution.RuleState) { i.Side = "" }, deny: execution.RuleScopeSide},
 		"a grosz over the notional":  {rules: func(s *fiefs.RuleSpec) { s.MaxNotional = pln(t, "999.99") }, deny: execution.RuleScopeNotional},
-		"a sale over the notional":   {rules: func(s *fiefs.RuleSpec) { s.MaxNotional = pln(t, "999.99") }, state: sell, deny: execution.RuleScopeNotional},
 		"at the expiry":              {rules: func(s *fiefs.RuleSpec) { s.Expires = ruleNow() }, deny: execution.RuleScopeExpiry},
 		"at no time":                 {state: func(_ *execution.Intent, s *execution.RuleState) { s.Now = time.Time{} }, deny: execution.RuleScopeExpiry},
 		"outside the band": {rules: func(s *fiefs.RuleSpec) { s.BandPercent = kernel.NewDecimal(1, 0) }, state: func(_ *execution.Intent, s *execution.RuleState) {
@@ -117,6 +116,54 @@ func isinOf(t *testing.T, code string) ledger.ISIN {
 		t.Fatal(err)
 	}
 	return i
+}
+
+// TestTheScopeLimitsWhatIsBought has a fief sell all it holds in one order under a rule set
+// that would let it buy none of it: the instrument is off the list and the order is over the
+// notional. Every other rule is judged for the sale as for a buy.
+func TestTheScopeLimitsWhatIsBought(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		rules func(*fiefs.RuleSpec)
+		state func(*execution.Intent, *execution.RuleState)
+		deny  []execution.RuleID
+	}{
+		"all it holds":        {},
+		"more than it holds":  {state: func(i *execution.Intent, _ *execution.RuleState) { i.Quantity = units(11) }, deny: []execution.RuleID{execution.RuleNoLeverage}},
+		"another listing":     {state: func(i *execution.Intent, s *execution.RuleState) { hasMarket(i, s, "TESTX") }, deny: []execution.RuleID{execution.RuleNoLeverage}},
+		"where only buys are": {rules: func(s *fiefs.RuleSpec) { s.Sides = []fiefs.Side{fiefs.SideBuy} }, deny: []execution.RuleID{execution.RuleScopeSide}},
+		"at the expiry":       {rules: func(s *fiefs.RuleSpec) { s.Expires = ruleNow() }, deny: []execution.RuleID{execution.RuleScopeExpiry}},
+		"at no limit":         {state: func(i *execution.Intent, _ *execution.RuleState) { i.Limit = kernel.Money{} }, deny: []execution.RuleID{execution.RuleLimitOnly, execution.RulePriceBand}},
+		"off the band":        {state: func(i *execution.Intent, _ *execution.RuleState) { i.Limit = pln(t, "94.99") }, deny: []execution.RuleID{execution.RulePriceBand}},
+		"too often":           {rules: func(s *fiefs.RuleSpec) { s.MaxIntents = 1 }, state: func(_ *execution.Intent, s *execution.RuleState) { s.Activity = ago(0) }, deny: []execution.RuleID{execution.RuleRateLimit}},
+		"too little traded":   {rules: func(s *fiefs.RuleSpec) { s.MinTurnover = pln(t, "50000.01") }, deny: []execution.RuleID{execution.RuleMinimumLiquidity}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			i, s := buying(t), ruleState(t)
+			sell(i, s)
+			s.Fief = holding(t, fiefs.ModeAutotrade)
+			if tt.state != nil {
+				tt.state(i, s)
+			}
+			got := ruled(t, func(r *fiefs.RuleSpec) {
+				r.Instruments, r.MaxNotional = []ledger.Instrument{{ISIN: isinOf(t, "PLTEST000028"), Symbol: "TESTB"}}, pln(t, "1")
+				if tt.rules != nil {
+					tt.rules(r)
+				}
+			}, i, s)
+			if want := outcomeOf(tt.deny); got.Outcome != want || want == execution.OutcomeDeny && !slices.Equal(got.Rules, tt.deny) {
+				t.Errorf("%s by %v, want %v to deny", got.Outcome, got.Rules, tt.deny)
+			}
+		})
+	}
+}
+
+// hasMarket makes i one for another listing of its ISIN, with the same market data.
+func hasMarket(i *execution.Intent, s *execution.RuleState, symbol string) {
+	was := i.Instrument
+	i.Instrument.Symbol = symbol
+	s.Quotes[i.Instrument], s.Turnovers[i.Instrument] = s.Quotes[was], s.Turnovers[was]
 }
 
 // TestFiefPolicyNeedsEveryRule checks that a policy lacking the parameters of any rule,
@@ -184,5 +231,18 @@ func TestPolicyVersionNamesTheRuleSetAndTheRules(t *testing.T) {
 	versions, ok := strings.CutPrefix(got, "rule-set-3/rules-")
 	if !ok || len(strings.Split(versions, ".")) != 9 || got == execution.PolicyVersion(4) {
 		t.Errorf("PolicyVersion(3) = %q, want the rule set's version and one of each of 9 rules", got)
+	}
+}
+
+// TestScopeEnds checks that the end read of the parameters is the first moment that the rule
+// denies, and that parameters without one give an error.
+func TestScopeEnds(t *testing.T) {
+	t.Parallel()
+	params := map[execution.RuleID]execution.RuleParams{execution.RuleScopeExpiry: {execution.ParamExpires: "2027-01-01T01:00:00+01:00"}}
+	if got, err := execution.ScopeEnds(params); err != nil || !got.Equal(time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC)) {
+		t.Errorf("the scope ends at %s, %v; want the start of 2027 in UTC", got, err)
+	}
+	if got, err := execution.ScopeEnds(nil); !errors.Is(err, execution.ErrInvalidParams) {
+		t.Errorf("without parameters the scope ends at %s, %v; want ErrInvalidParams", got, err)
 	}
 }

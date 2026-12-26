@@ -1834,6 +1834,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-060b2d95d8aa
   - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-sayunstopped
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:31:20.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-208a19bc9fe7
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayunstopped
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:31:20.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d30b5e0be4a2
+  - type: implements
     from: SYM-m1-execution-app-simbroker-broker-broker-openorders
     to: REQ-execution-simulated-broker-connection
     created_at: 2026-12-24T17:05:31.592Z
@@ -1868,6 +1882,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1586f84fdf5
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-listed
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:38:03.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9af59263fbf
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-listed
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:38:03.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b52ba6f69dc
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-mapping-test-leaves
     to: TEST-core-fief-approvals-mapping
@@ -1875,6 +1903,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3181463cd134
+  - type: specified_by
+    from: REQ-core-audit-kill-without-session
+    to: SCEN-core-audit-kill-without-session
+    created_at: 2026-12-25T07:39:55.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e82f714f99ec
   - type: covered_by
     from: SYM-m1-execution-postgres-attempts-store-giveback
     to: TEST-core-fief-rate-flood
@@ -1903,3 +1938,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5cb23f5d93c
+  - type: verified_by
+    from: SCEN-attention-agent-trading-groups
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-25T11:20:47.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bed1b2f4a886

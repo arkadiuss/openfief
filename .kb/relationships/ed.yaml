@@ -1645,6 +1645,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-dc849baf7475
   - type: covered_by
+    from: SYM-gateway-execution-unbooked-unitsof
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T22:03:24.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5380e3009d0a
+  - type: implements
+    from: SYM-gateway-execution-unbooked-unitsof
+    to: REQ-execution-stated-first
+    created_at: 2026-12-24T22:03:25.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebc96728d8ce
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditedof
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:20:24.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-933ed612a889
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditedof
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:20:25.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69a78e55cb36
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-auditedof
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:20:25.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2af68e84ed9c
+  - type: covered_by
     from: SYM-rights-internal-identity-app-grants-onceperside
     to: TEST-identity-grants-at-once
     created_at: 2026-12-25T01:45:57.357Z
@@ -1672,3 +1707,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-090babff52b8
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-in
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:56:23.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-937b70dbb65f
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-kind-string
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:32:28.307Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d75e6444d46
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-kind-string
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:32:28.456Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93d6faed44a2
+  - type: implements
+    from: SYM-views-pb-sync-status-get-last-prices-at
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:39:01.982Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-306c1e0c60de
+  - type: covered_by
+    from: SYM-views-pb-sync-status-get-last-prices-at
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:39:02.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04978bd518f6
+  - type: implements
+    from: SYM-tooling-kibi-coverage-keep-report
+    to: REQ-tooling-kibi-coverage-cache
+    created_at: 2026-12-25T14:03:22.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-672f38c8feec
+  - type: covered_by
+    from: SYM-tooling-kibi-coverage-keep-report
+    to: TEST-tooling-kibi-coverage
+    created_at: 2026-12-25T14:03:22.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4906f0c92a9

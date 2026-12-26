@@ -1315,6 +1315,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69cc53bbce62
+  - type: executable_for
+    from: SYM-gateway-identity-audittrading-test-testtradingentriesnametheirrecords
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:28:05.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b39935d2186c
+  - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-closehistory
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:01:07.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-045d34a38e6b
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-closehistory
+    to: REQ-execution-stored-closes
+    created_at: 2026-12-25T02:01:07.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-742d72c93838
   - type: implements
     from: SYM-m1-views-ui-fiefs-server-hasfiefs
     to: REQ-ui-fiefs-under-accounts
@@ -1399,6 +1420,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5e70f13b640e
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-wakeattention-unwoken-test-testnobodyistoldofanagentthatshouldsleep
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:23:26.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fdd70c365ef
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeattention-unwoken-test-testnobodyistoldofatrythatwasgivenup
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T07:31:53.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-240c3d0edff4
   - type: executable_for
     from: SYM-m1-execution-app-simbroker-market-test-testbrokerrefusesclosesitcantuse
     to: TEST-execution-simulated-market

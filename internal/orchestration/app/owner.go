@@ -41,12 +41,8 @@ func (s *Wakes) Plan(ctx context.Context, fief fiefs.ID) (Plan, error) {
 	if p.Schedule, err = s.scheduleOf(&f, view, now); err != nil {
 		return Plan{}, fmt.Errorf("planning a fief's wakes: %w", err)
 	}
-	cal, err := s.Calendar.Sessions(ctx, fief, now, now.Add(lookAhead))
-	if err != nil {
-		return Plan{}, fmt.Errorf("planning a fief's wakes: %w: %w", ErrNoCalendar, err)
-	}
-	if p.Next, err = p.Schedule.Next(now, cal); err != nil {
-		return Plan{}, fmt.Errorf("planning a fief's wakes: %w", err)
+	if p.Next, err = s.next(ctx, fief, p.Schedule, now); err != nil {
+		return Plan{}, err
 	}
 	return p, nil
 }
@@ -73,7 +69,7 @@ func (s *Wakes) SetSchedule(ctx context.Context, session fiefsapp.OwnerSessionID
 		if err := s.Store.PassDue(ctx, fief, now); err != nil {
 			return false, err //nolint:wrapcheck // set says what was being done
 		}
-		if err := s.Store.SetSchedule(ctx, fief, schedule, owed); err != nil {
+		if err := s.Store.SetSchedule(ctx, fief, schedule, owed, now); err != nil {
 			return false, err //nolint:wrapcheck // as above
 		}
 		return true, s.Queue.Consider(ctx, fief)

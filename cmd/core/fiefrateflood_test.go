@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"slices"
@@ -14,6 +15,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -261,20 +263,34 @@ func TestAWaitingIntentIsNotCalledRefused(t *testing.T) {
 }
 
 // TestAnOutageKeepsNoRejectionFromTheOwner sends far more intents over the limit than have
-// a place there, first while the ledger can't be used and then under an ID that is taken:
-// none of them keeps its place, so the next is still rejected and told.
+// a place there, first while the ledger can't be used, then while no intent can be stored
+// and then under an ID that is taken: none of them keeps its place, so the next is still
+// rejected and told. In the first case none even had one.
 func TestAnOutageKeepsNoRejectionFromTheOwner(t *testing.T) {
 	t.Parallel()
 	f := newRuledFixture(t)
 	f.openWith(t, func(s *fiefs.RuleSpec) { s.MaxIntents = 1 })
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
-	f.sources.down = "reconciliation"
-	for n := range 2 * executionapp.OverTries {
-		if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", fmt.Sprintf("out-%d", n), execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrUnavailable) {
-			t.Errorf("intent %d: %v, want ErrUnavailable", n, err)
+	fails := func(id string, want error) {
+		t.Helper()
+		for n := range 2 * executionapp.OverTries {
+			if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", fmt.Sprintf(id, n), execution.SideBuy, 1)); !errors.Is(err, want) || errors.Is(err, executionapp.ErrRateLimited) {
+				t.Errorf("sending "+id+": %v, want %v", n, err, want)
+			}
 		}
 	}
+	f.sources.down = "reconciliation"
+	fails("down-%d", executionapp.ErrUnavailable)
 	f.sources.down = ""
+	if n := one[int](t, f, "SELECT last_value FROM execution.attempt_attempt_id_seq"); n != 1 {
+		t.Errorf("%d attempts were recorded, want none while the ledger can't be used", n)
+	}
+	f.exec(t, "ALTER TABLE execution.intent ADD CONSTRAINT full_disk CHECK (intent_id NOT LIKE 'lost-%') NOT VALID")
+	for n := range 2 * executionapp.OverTries {
+		if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", fmt.Sprintf("lost-%d", n), execution.SideBuy, 1)); codeOf(err) != "23514" {
+			t.Errorf("sending lost-%d: %v, want it not stored", n, err)
+		}
+	}
 	for range 2 * executionapp.OverTries {
 		if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrIntentExists) {
 			t.Errorf("sending buy-1 again: %v, want ErrIntentExists", err)
@@ -282,6 +298,63 @@ func TestAnOutageKeepsNoRejectionFromTheOwner(t *testing.T) {
 	}
 	f.wantRows(t, 1, 1, 0)
 	f.wantRejected(t, "over", execution.RuleRateLimit, 1)
+	f.wantLimited(t, "after")
+}
+
+// errLost stands for a connection that was lost while its transaction committed.
+var errLost = errors.New("the connection was lost")
+
+// losingStore loses the connection of its next transaction once that has begun to commit,
+// which goes on in the database.
+type losingStore struct {
+	*clockedStore
+
+	landed chan error
+}
+
+// InTx returns errLost once do is done, and says in landed what became of the transaction.
+func (s *losingStore) InTx(ctx context.Context, do func(context.Context) error) error {
+	done := make(chan struct{})
+	go func() {
+		s.landed <- s.clockedStore.InTx(context.WithoutCancel(ctx), func(ctx context.Context) error {
+			defer close(done)
+			return do(ctx)
+		})
+	}()
+	<-done
+	return errLost
+}
+
+// TestAnIntentThatLandsLateKeepsItsAttempt has the database take its time over the commit
+// of an intent over the limit, whose connection is lost meanwhile, so that it seems to have
+// failed. The attempt isn't given back before the commit has landed, so it still counts.
+func TestAnIntentThatLandsLateKeepsItsAttempt(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.openWith(t, func(s *fiefs.RuleSpec) { s.MaxIntents = 1 })
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	f.exec(t, "CREATE FUNCTION execution.slow_commit() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM pg_advisory_xact_lock(4711); RETURN NULL; END $$",
+		"CREATE CONSTRAINT TRIGGER slow_commit AFTER INSERT ON execution.intent DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION execution.slow_commit()")
+	slow, err := f.pool.Begin(t.Context())
+	noErr(t, "beginning", err)
+	_, err = slow.Exec(t.Context(), "SELECT pg_advisory_xact_lock(4711)")
+	noErr(t, "holding up the commit", err)
+
+	losing := &losingStore{clockedStore: f.store, landed: make(chan error, 1)}
+	losingLedger := executionapp.New(losing, executionpg.New(joined(f.pool)), &ruledSources{ledgerSources: f.sources, FiefRules: executionapp.NewFiefRules(f.store)}, f.fiefs, f.outbox)
+	s, failed := f.submission(t, "fief-1", "over", execution.SideBuy, 1), make(chan error, 1)
+	go func() {
+		_, err := losingLedger.Submit(t.Context(), s)
+		failed <- err
+	}()
+	// The commit waits, and what gives the attempt back waits for it.
+	f.until(t, "SELECT count(*) = 2 FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'")
+	noErr(t, "letting the commit land", slow.Commit(t.Context()))
+	noErr(t, "committing", <-losing.landed)
+	if err := <-failed; !errors.Is(err, errLost) {
+		t.Errorf("the intent whose connection was lost: %v, want errLost", err)
+	}
+	f.wantRows(t, 2, 2, 1)
 	f.wantLimited(t, "after")
 }
 
@@ -311,7 +384,7 @@ func TestKillWaitsForNoFlood(t *testing.T) {
 			f.fillsTables(t, tt.stored)
 			stop := f.floods(t, submitters, tt.change)
 			begun := time.Now()
-			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 			took := time.Since(begun)
 			sent := stop()
 			noErr(t, "killing", err)
@@ -332,6 +405,7 @@ func TestKillWaitsForNoFlood(t *testing.T) {
 // fillsTables stores n intents of fief-1 that its rules rejected, each with its attempt.
 func (f *ledgerFixture) fillsTables(t *testing.T, n int) {
 	t.Helper()
+	f.byHand = f.byHand || n > 0
 	const each = " FROM generate_series(1, %d) n"
 	at := "'" + f.at.Format(time.RFC3339) + "'::timestamptz"
 	f.exec(t,

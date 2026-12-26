@@ -47,7 +47,7 @@ func TestOldEventsAndWakesAreForgotten(t *testing.T) {
 	}
 	f.recorded(t, "open")
 	f.sources.off = true
-	f.receive(t, orchestration.EventOwnerFeedback, "waits")
+	f.receive(t, orchestration.EventPolicyDenied, "waits")
 	f.forget(t, "2026-05-31 11:00", [3]int{4, 5, 5}) // 90 days to the minute
 	f.forget(t, "2026-05-31 11:01", [3]int{3, 5, 4})
 	f.forget(t, "2027-03-02 11:00", [3]int{3, 5, 4}) // a year to the minute

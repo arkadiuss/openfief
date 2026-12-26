@@ -162,6 +162,7 @@ func TestFiefsAsTheWakesSeeThem(t *testing.T) {
 		f.open(t, id, "500", fiefs.ModeAutotrade)
 	}
 	f.propose(t, "fief-4", "500")
+	f.byHand = true
 	f.exec(t, "UPDATE fiefs.fief SET thesis_id = '"+testThesis+"'")
 	noErr(t, "closing fief-3", f.fiefs.Close(t.Context(), "fief-3", ownerSessionID))
 	if _, err := seen.View(t.Context(), "fief-1"); !errors.Is(err, thesis.ErrNotFound) {
@@ -171,6 +172,10 @@ func TestFiefsAsTheWakesSeeThem(t *testing.T) {
 		t.Helper()
 		got, err := seen.View(t.Context(), id)
 		noErr(t, "reading "+string(id), err)
+		if got.ActiveSince.IsZero() == (state == fiefs.StateActive) {
+			t.Errorf("%s is %s and active since %v", id, state, got.ActiveSince)
+		}
+		got.ActiveSince = time.Time{}
 		if diff := cmp.Diff(orchestrationapp.FiefView{Agent: "agent-1", State: state, Horizon: horizon}, got); diff != "" {
 			t.Errorf("%s (-want +got):\n%s", id, diff)
 		}

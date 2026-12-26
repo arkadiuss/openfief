@@ -138,6 +138,7 @@ func dayIn(at time.Time, loc *time.Location) (kernel.Date, error) {
 type followableFiefs interface {
 	Read(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
 	Followable(ctx context.Context) ([]fiefs.ID, error)
+	Listed(ctx context.Context, id fiefs.ID) (fiefsapp.Listed, error)
 }
 
 // followedFiefs tell the agents' wakes of the fiefs, each with the horizon of its thesis's
@@ -168,6 +169,13 @@ func (f *followedFiefs) View(ctx context.Context, fief fiefs.ID) (orchestrationa
 		return orchestrationapp.FiefView{}, fmt.Errorf("the fief whose agent is woken: %w", err)
 	}
 	view := orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State}
+	if view.State == fiefs.StateActive {
+		listed, listErr := f.fiefs.Listed(ctx, fief)
+		if listErr != nil {
+			return orchestrationapp.FiefView{}, fmt.Errorf("since when the fief is active: %w", listErr)
+		}
+		view.ActiveSince = listed.Since
+	}
 	followed, err := f.theses.Get(ctx, r.Thesis)
 	switch {
 	case err == nil:

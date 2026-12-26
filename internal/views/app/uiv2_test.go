@@ -624,6 +624,33 @@ func TestPriceChecksOfAnInstrument(t *testing.T) {
 	}
 }
 
+// TestAgentTradingNeedsTheOwnerAlone checks that the items of agent trading are listed and
+// counted for the owner's own session alone, with a title that says what happened.
+func TestAgentTradingNeedsTheOwnerAlone(t *testing.T) {
+	t.Parallel()
+	f := newFixture(t)
+	kinds := attention.TradingKinds()
+	items := make(fakeItems, len(kinds))
+	for i, k := range kinds {
+		items[i] = item(int64(i), k, "account-1/x", attention.StateOpen, "what happened")
+	}
+	v, err := app.New(f.ledger, f.valuations, f.statuses, f.rates, cur(t, "PLN"), cur(t, "PLN"), app.WithAttention(items), app.WithAuthorizer(&denyingAuthorizer{}))
+	if err != nil {
+		t.Fatalf("app.New: %v", err)
+	}
+	for holder, want := range map[identity.Holder]int{
+		identity.HolderOwner: len(kinds), identity.HolderDemoSession: 0, identity.HolderViewer: 0, identity.HolderScriptToken: 0, identity.HolderViewPlugin: 0,
+	} {
+		list, err := v.Attention(identityapp.WithCaller(t.Context(), identity.Caller{Holder: holder, ID: "test"}), &app.AttentionQuery{})
+		if err != nil {
+			t.Fatalf("Attention: %v", err)
+		}
+		if len(list.Items) != want || list.Open != want {
+			t.Errorf("holder %v reads %d items and is told of %d, want %d", holder, len(list.Items), list.Open, want)
+		}
+	}
+}
+
 // TestNewPasskeysNoticeIsTheOwners checks that the notice of a new passkey is
 // listed and counted for the owner's own session alone (D-183).
 func TestNewPasskeysNoticeIsTheOwners(t *testing.T) {

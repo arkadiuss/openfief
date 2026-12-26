@@ -1497,6 +1497,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d00a6a118b43
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-test-testkillwithoutitsentrystillstops
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:24:43.030Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-acfbc8a11904
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-wordy-events
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:25:48.624Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a26e06beb94
   - type: implements
     from: SYM-demo-seed-load
     to: REQ-demo-real-pipelines

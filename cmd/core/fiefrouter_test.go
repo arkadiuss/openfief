@@ -135,6 +135,25 @@ func TestRoundEndsWhatIsTooLate(t *testing.T) {
 	}
 }
 
+// TestRoundEndsWhatIsPastItsScope has a fief's scope expire while an intent without an expiry
+// of its own awaits the owner: a round leaves it until then, and releases it after.
+func TestRoundEndsWhatIsPastItsScope(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	ends := f.awaiting(t)
+	r := executionapp.NewRouter(f.ledger, func(context.Context, execution.IntentID, error) {})
+	for _, tt := range []struct {
+		at   time.Time
+		want string
+	}{{f.at, "awaiting_approval"}, {ends, "released"}} {
+		f.at = tt.at
+		noErr(t, "a round", r.RouteWaiting(t.Context()))
+		if got := f.state(t, "agents"); got != tt.want {
+			t.Errorf("at %s the intent is %s, want it %s", tt.at, got, tt.want)
+		}
+	}
+}
+
 // TestTwoReplicasRouteAnIntentOnce runs a round on eight replicas at once.
 func TestTwoReplicasRouteAnIntentOnce(t *testing.T) {
 	t.Parallel()

@@ -104,7 +104,9 @@ type core struct {
 	// services, which only plugins call.
 	pluginPort http.Handler
 	river      *river.Client[pgx.Tx]
-	deps       *connectorDeps
+	// audit writes the outbox's audit entries to the log (D-211).
+	audit *auditWriter
+	deps  *connectorDeps
 	// connectors is closed when the connector scheduler has stopped; nil
 	// when it doesn't run.
 	connectors chan struct{}
@@ -252,7 +254,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 		newChartStarts(auth, cfg.Auth.Origins, authz, vstore, l), callers, log)
 	plugin = withPluginMetricsFromEnv(withThesisService(withLedgerEntries(plugin, l, ledgerOwners(auth, cfg.Auth.Origins, authz), attn.items, names, callers, log),
 		newTheses(pool, changes, auth, cfg.Auth.Origins, now), callers, log), callers, log)
-	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(pool, l, acc.sleeves, log), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc}, nil
+	return &core{agents: agents, browserPort: apis.browser, pluginPort: withFiefService(plugin, newFiefPages(pool, l, acc.sleeves, log), auth, cfg.Auth.Origins, askCallers, log), river: rv.client, audit: rv.audit, deps: deps, plugins: installed, attention: attn, authz: acc.closer, access: acc}, nil
 }
 
 // newViews returns the views over the ledger l and vstore with opts, and the
@@ -321,8 +323,9 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 		dir.plugins = installed
 	}
 	grants := newGrants(store, identityapp.NewTokens(store, now, nil), dir, az, now)
-	opts := append(az.registryOptions(), portfolioapp.WithPlacementObserver(grantCleanup{grants}))
-	sleeves := portfolioapp.NewRegistry(portfoliopg.New(joined(pool)), l, opts...)
+	placements := portfoliopg.New(joined(pool))
+	opts := append(az.registryOptions(placements.AccountSleeves), portfolioapp.WithPlacementObserver(grantCleanup{grants}))
+	sleeves := portfolioapp.NewRegistry(placements, l, opts...)
 	dir.sleeves = sleeves
 	if az.syncer == nil {
 		// Under the policy a viewer views what their grants cover (D-65, D-209); SpiceDB decides that when it answers.
@@ -335,9 +338,12 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if az.syncer != nil {
 		load := desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions)
 		acc.reconcile = az.startReconcile(ctx, load, log)
+		r := repair{start: az.start, sweep: sweepGone(grants, log), reconcile: acc.reconcile}
 		if cfg.Auth.DemoSessions {
 			// The demo's loader reseeds the ledger next to a running core, past the start's reconcile.
-			go az.followDemo(ctx, load, acc.reconcile, demoPollEvery, demoReconcileEvery, log)
+			go az.followDemo(ctx, load, r, demoPollEvery, reconcileEvery, log)
+		} else {
+			go az.followTables(ctx, r, reconcileEvery, reconcileAfter, log)
 		}
 	}
 	if installed != nil {

@@ -1763,3 +1763,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b99ca2cfaa5d
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeattention-unwoken-test-testowneristoldofawakeadeploystopped
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T09:28:15.577Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1de1302014f9

@@ -1567,27 +1567,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d7e0f0215a83
-  - type: implements
-    from: SYM-m1-orchestration-decide-feedbackroom
-    to: REQ-orchestration-event-wakes
-    created_at: 2026-12-25T06:36:47.419Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-1469c5c6bc84
-  - type: covered_by
-    from: SYM-m1-orchestration-decide-feedbackroom
-    to: TEST-orchestration-repeat
-    created_at: 2026-12-25T06:36:47.647Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-75abfb382ee3
-  - type: covered_by
-    from: SYM-m1-orchestration-decide-feedbackroom
-    to: TEST-core-wakes-repeat
-    created_at: 2026-12-25T06:36:47.828Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-da8163b07ca0
   - type: covered_by
     from: SYM-gateway-execution-unbooked-maybetraded-take
     to: TEST-execution-compare-account
@@ -1616,3 +1595,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9fc1d55d7c50
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-testshortageoutlivessteadytrading
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:39:55.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0ef44a45f25
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-grantfixture-viewer
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T02:55:31.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e7a42d82a4b8
+  - type: verified_by
+    from: SCEN-valuation-same-price-again
+    to: TEST-valuation-postgres-same-price-again
+    created_at: 2026-12-25T06:04:02.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-813acee4b799

@@ -1301,6 +1301,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6260d52da2d2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-intent
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:22:07.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da3a95ef7fbd
+  - type: covered_by
+    from: SYM-gateway-execution-app-brokerids-shortids
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:26:11.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8b791c767a5
+  - type: implements
+    from: SYM-gateway-execution-app-brokerids-shortids
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:26:12.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a053eb8b568
   - type: implements
     from: SYM-m1-views-ui-fiefwords-fiefneeds
     to: REQ-ui-fief-pages-read-only

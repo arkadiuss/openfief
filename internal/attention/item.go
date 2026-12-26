@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"slices"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -112,16 +114,19 @@ const (
 
 // OwnerResolves reports whether the owner may resolve an item of kind k by
 // hand: a flagged balance assertion the owner has explained, an import
-// batch's left-out rows, or a new passkey they know of. Every other kind resolves when its check clears,
-// such as when the owner maps the broker account or sets the setting.
+// batch's left-out rows, a new passkey they know of, or something that happened in
+// an account that agents trade on, such as a direct trade (tradingEvent). Every other
+// kind resolves when its check clears, such as when the owner maps the broker account
+// or sets the setting.
 func OwnerResolves(k Kind) bool {
-	return k == KindAssertionFlagged || k == KindImportProblems || k == KindPasskeyAdded
+	return k == KindAssertionFlagged || k == KindImportProblems || k == KindPasskeyAdded || tradingEvent(k)
 }
 
 // OwnerOnly reports whether an item of kind k is for the owner's own signed-in
 // sessions alone, not for viewers, demo sessions, tokens or view plugins: a new
-// passkey, whose notice says on which hosts the owner signs in (D-183).
-func OwnerOnly(k Kind) bool { return k == KindPasskeyAdded }
+// passkey, whose notice says on which hosts the owner signs in (D-183), and
+// everything about agent trading (TradingKinds).
+func OwnerOnly(k Kind) bool { return k == KindPasskeyAdded || slices.Contains(TradingKinds(), k) }
 
 // ReadSubject returns the subject of an item of kind k as read access may
 // see it (D-137): an unmapped broker account's item names only the
@@ -152,10 +157,18 @@ type Condition struct {
 	Kind    Kind
 	Subject string
 	Detail  string
+	// Count is how many things the condition is about, for one that only
+	// matters more when there are more of them: while its item is
+	// acknowledged, a count that isn't larger changes nothing (Observe).
+	// The detail then starts with it, such as "5 instruments ...", which is
+	// where the item keeps the count it was acknowledged at. Zero for a
+	// condition whose every change matters.
+	Count int
 }
 
 // Validate reports whether c has a valid kind, a subject of at most
-// MaxSubjectLen bytes and a detail of at most MaxDetailLen.
+// MaxSubjectLen bytes and a detail of at most MaxDetailLen, which starts with
+// its count when it has one.
 func (c *Condition) Validate() error {
 	if err := c.Kind.Validate(); err != nil {
 		return err
@@ -165,8 +178,37 @@ func (c *Condition) Validate() error {
 		return fmt.Errorf("%w: %s: subject must have 1 to %d bytes", ErrInvalidCondition, c.Kind, MaxSubjectLen)
 	case len(c.Detail) > MaxDetailLen:
 		return fmt.Errorf("%w: %s: detail must have at most %d bytes", ErrInvalidCondition, c.Kind, MaxDetailLen)
+	case c.Count != 0 && !c.startsWithCount():
+		return fmt.Errorf("%w: %s: the detail must start with the count %d", ErrInvalidCondition, c.Kind, c.Count)
 	}
 	return nil
+}
+
+// startsWithCount reports whether c's detail starts with its count, a
+// positive one.
+func (c *Condition) startsWithCount() bool {
+	n, ok := leadingCount(c.Detail)
+	return ok && c.Count > 0 && n == c.Count
+}
+
+// noMoreThan reports whether c counts something and counts no more of it
+// than detail, an earlier detail of it, starts with.
+func (c *Condition) noMoreThan(detail string) bool {
+	n, ok := leadingCount(detail)
+	return c.Count > 0 && ok && c.Count <= n
+}
+
+// alreadyIn reports whether cur, an item's current change, says all c would:
+// its detail is c's, or the owner acknowledged it with no smaller a count.
+func (c *Condition) alreadyIn(cur Change) bool {
+	return c.Detail == cur.Detail || (cur.State == StateAcknowledged && c.noMoreThan(cur.Detail))
+}
+
+// leadingCount reads the count a detail starts with, "5" of "5 instruments".
+func leadingCount(detail string) (int, bool) {
+	first, _, _ := strings.Cut(detail, " ")
+	n, err := strconv.Atoi(first)
+	return n, err == nil
 }
 
 // State is where an item stands.

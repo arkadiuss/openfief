@@ -1596,6 +1596,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-db3daf1495f5
   - type: covered_by
+    from: SYM-gateway-execution-app-ledger-step-cause
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:30.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbdab4a2dccc
+  - type: covered_by
+    from: SYM-gateway-execution-app-ledger-step-cause
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:17:30.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a557e50b8251
+  - type: implements
+    from: SYM-gateway-execution-app-ledger-step-cause
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:17:30.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-187f95c17fab
+  - type: covered_by
     from: SYM-rights-internal-identity-app-grants-gonemeanwhile
     to: TEST-identity-grants-at-once
     created_at: 2026-12-25T00:20:04.580Z

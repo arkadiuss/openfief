@@ -1462,6 +1462,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-013153ddc00e
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unwokenagents
+    to: TEST-attention-app-trading
+    created_at: 2026-12-25T03:22:19.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-806ec2340d1b
   - type: specified_by
     from: REQ-fiefs-thesis-version
     to: SCEN-fiefs-thesis-version
@@ -1469,3 +1476,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e76836f96d8a
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaysettings-setting
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:26:05.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a08e8e1642a9
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaysettings-setting
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-25T02:26:05.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea51b24033b8
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-worth-look
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:49:33.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c03f8461ee65
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-worth-look
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:49:33.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a699321aa271
+  - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-overdue
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:20:47.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12cafbf019e8
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-overdue
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T15:20:47.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c50fe349a871
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-therest-add
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:20:30.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-425ac3d6e204
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-therest-add
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:20:30.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14beeb387048

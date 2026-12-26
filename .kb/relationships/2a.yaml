@@ -1602,6 +1602,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3dcdc87ea9de
+  - type: covered_by
+    from: SYM-gateway-execution-app-brokerids-shortorders
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:27:26.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e51c0a3bbee
+  - type: implements
+    from: SYM-gateway-execution-app-brokerids-shortorders
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:27:26.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fa933beba53
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-run
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:33:36.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7879d58e4301
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-run
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:33:36.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ece6f8e08f34
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-run
+    to: REQ-identity-audit-log-catches-up
+    created_at: 2026-12-25T14:33:36.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-397f520cdd75
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testrefusedentryislogged
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:01:35.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b64549657b72
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-asunknown
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:59:30.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec4921579b82
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-asunknown
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:59:30.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3c6e6baf57a
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-testreconcilekeepswhatanotherprocessended
     to: TEST-identity-reconcile-at-once
@@ -1623,3 +1679,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2e779e51e6e
+  - type: constrains
+    from: REQ-ingest-missing-prices
+    to: FACT-SUBJECT-INGEST-MISSING-PRICES
+    created_at: 2026-12-25T06:06:36.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-780b29b53b6b
+  - type: specified_by
+    from: REQ-ingest-missing-prices
+    to: SCEN-ingest-missing-prices
+    created_at: 2026-12-25T06:06:36.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2240e3599752

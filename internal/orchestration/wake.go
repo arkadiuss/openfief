@@ -50,6 +50,13 @@ func BlamesEvents(state WakeState, failure Failure) bool {
 	return state == WakeTimedOut || (state == WakeFailed && failure == FailureAgent)
 }
 
+// Reached says whether a wake that ended so did what a wake is for: it reached the agent, or
+// something known was in its way. Else (Unheard) nobody knows why the agent slept, and the
+// owner has to.
+func Reached(state WakeState, failure Failure, block Block, awake bool) bool {
+	return state.Ended() && !Unheard(state, failure, block, awake)
+}
+
 // ErrWakeTransition reports a step a wake can't take from its state.
 var ErrWakeTransition = errors.New("the wake can't go from its state to that one")
 
@@ -120,6 +127,11 @@ func (l Limits) Check() error {
 	}
 	return nil
 }
+
+// Late is how long after it was due a scheduled wake may still end by itself: it waits for the
+// prices, then for its place, and runs its time, and its end is stored. One that hasn't by then
+// is late.
+func (l Limits) Late() time.Duration { return l.Prices + l.Start + l.Run + l.Stop + storing }
 
 // storing is what a core gets beside Run and Stop to store that a wake started and ended, so
 // that one that stops an agent slowly isn't taken for crashed.

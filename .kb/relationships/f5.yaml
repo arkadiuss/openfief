@@ -1574,6 +1574,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47cbf304a703
+  - type: covered_by
+    from: SYM-gateway-cmd-core-gatewaysettings-gatewayparamsfromenv
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:24:38.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c79e24232b13
+  - type: implements
+    from: SYM-gateway-cmd-core-gatewaysettings-gatewayparamsfromenv
+    to: REQ-execution-settings-conflict-stops-new-orders
+    created_at: 2026-12-25T02:24:39.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76586afbf6c1
+  - type: executable_for
+    from: SYM-gateway-valuation-postgres-changed-test-testjobsstuckcountsthejobsthatdontgetthrough
+    to: TEST-valuation-postgres-jobs-failed
+    created_at: 2026-12-25T14:31:19.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d789e93693fb
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-crossmoves
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:56:16.781Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32f4d5ca43a7
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefreservation-getside
     to: REQ-views-fief-page-whole-budget
@@ -1651,3 +1679,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c0db7db2b41
+  - type: implements
+    from: SYM-m1-attention-app-trading-sayleft
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:26:06.066Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d18eed1ca2a2
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-sayleft
+    to: TEST-attention-app-trading
+    created_at: 2026-12-25T09:26:06.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9dc8e2c7674
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-sayleft
+    to: TEST-core-fief-attention
+    created_at: 2026-12-25T09:26:06.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-adca0ba2efdc

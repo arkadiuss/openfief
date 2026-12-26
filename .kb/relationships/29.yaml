@@ -1539,3 +1539,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-58b443ca7bbb
+  - type: executable_for
+    from: SYM-gateway-identity-postgres-auditchange-test-testauditlogtakeseveryentrythedomaindoes
+    to: TEST-identity-audit-change-postgres
+    created_at: 2026-12-24T20:18:53.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6661307f434b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-testlongidsofabrokerstayapart
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:25:59.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24673ecbfd03
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeattention-unwoken-test-testnewschedulemakesupfornowake
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T09:28:56.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77f59b197f04
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeattention-unwoken-test-testanunreadablefiefhidesnoother
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T09:30:09.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43e12383a0b2

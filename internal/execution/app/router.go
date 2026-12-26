@@ -62,8 +62,8 @@ func (r *Router) Submit(ctx context.Context, s *Submission) (execution.Intent, e
 }
 
 // RouteWaiting goes once over the intents that hold a reservation and are no order yet,
-// oldest first. It routes those reserved, and ends those past their expiry, also when they
-// await the owner. One that fails is left as it is, waits longer each time before a round
+// oldest first. It routes those reserved, and ends those past their own expiry or their
+// fief's scope's, also when they await the owner. One that fails is left as it is, waits longer each time before a round
 // tries it again, and holds up no other, but a fief that is busy is left for the next round.
 // The error has every failure of the round.
 func (r *Router) RouteWaiting(ctx context.Context) error {
@@ -103,13 +103,16 @@ type intentStep func(ctx context.Context, id execution.IntentID) (Outcome, error
 // step returns what is to be done with w at the time at, nil for nothing.
 func (r *Router) step(w *Waiting, at time.Time) intentStep {
 	switch {
-	case !w.ExpiresAt.IsZero() && !at.Before(w.ExpiresAt):
+	case over(w.ExpiresAt, at), over(w.ScopeEndsAt, at):
 		return r.ledger.Expire
 	case w.State == execution.StateReserved:
 		return r.ledger.Route
 	}
 	return nil
 }
+
+// over reports whether the end has passed at the time at. The zero time is no end.
+func over(end, at time.Time) bool { return !end.IsZero() && !at.Before(end) }
 
 // settle does the step and returns the intent as it is then. A step that fails since the
 // intent has moved on, as when another replica did it first, is no error.

@@ -101,6 +101,9 @@ type Followed struct {
 	// Owed is when a scheduled wake was due that waited while the owner changed the
 	// schedule, zero when none does.
 	Owed time.Time
+	// Planned is when the next scheduled wake is due, or was due that no agent was reached
+	// for since (orchestration.Reached), zero while that isn't known.
+	Planned time.Time
 }
 
 // End is how a wake ends.
@@ -148,9 +151,13 @@ type FiefStore interface {
 	// SetSchedule and SetEventWakes store what the owner set, and PassDue until when
 	// scheduled wakes are dealt with, an owed one from before too, which changes nothing of a
 	// fief that hasn't begun. Owed is the wake still owed under the last schedule, zero for none.
-	SetSchedule(ctx context.Context, fief fiefs.ID, s orchestration.Schedule, owed time.Time) error
+	SetSchedule(ctx context.Context, fief fiefs.ID, s orchestration.Schedule, owed, now time.Time) error
 	SetEventWakes(ctx context.Context, fief fiefs.ID, eventWakes int) error
 	PassDue(ctx context.Context, fief fiefs.ID, through time.Time) error
+	// Plan stores when the next scheduled wake is due, and Reached that one planned until then
+	// is done with, or skipped for something known.
+	Plan(ctx context.Context, fief fiefs.ID, at time.Time) error
+	Reached(ctx context.Context, fief fiefs.ID, until time.Time) error
 }
 
 // EventStore keeps what happened to the fiefs.
@@ -179,8 +186,7 @@ type WakeStore interface {
 	AskStop(ctx context.Context, id WakeID, how End, at, before time.Time) (bool, error)
 	// EndWake ends a wake that is in state was, and says whether it did. The events of
 	// one that isn't done are held, for the next wake, or set aside once
-	// orchestration.MaxFailedTellings wakes failed with them (orchestration.BlamesEvents),
-	// but for the owner's feedback, which is always held.
+	// orchestration.MaxFailedTellings wakes failed with them (orchestration.BlamesEvents).
 	EndWake(ctx context.Context, id WakeID, was orchestration.WakeState, end End, at time.Time) (bool, error)
 	// Wake returns a wake, or ErrUnknownWake.
 	Wake(ctx context.Context, id WakeID) (Wake, error)
@@ -209,6 +215,10 @@ type FailureStore interface {
 	// FailingFiefs returns the fiefs with that many failed wakes
 	// (orchestration.BlamesEvents) since the last one that was done.
 	FailingFiefs(ctx context.Context, inARow int) ([]Failing, error)
+	// UnstoppedWakes returns the running wakes first asked to stop at or before the time.
+	UnstoppedWakes(ctx context.Context, before time.Time) ([]Unstopped, error)
+	// SetAsideEvents returns the fiefs with events that were set aside.
+	SetAsideEvents(ctx context.Context) ([]SetAside, error)
 	// UnreachedFiefs returns the fiefs with that many wakes that reached no agent
 	// (orchestration.Unheard) since the last one that did.
 	UnreachedFiefs(ctx context.Context, inARow int) ([]Unreached, error)
@@ -218,6 +228,8 @@ type FailureStore interface {
 type FiefView struct {
 	Agent fiefsapp.AgentID
 	State fiefs.State
+	// ActiveSince is when an active fief last became so.
+	ActiveSince time.Time
 	// Horizon is that of the thesis the fief follows.
 	Horizon thesis.Horizon
 }

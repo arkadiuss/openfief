@@ -557,6 +557,8 @@ type fakeRead struct {
 	pluginsUnavailable bool
 	// noAccounts makes ListAccounts list none, as on a fresh install.
 	noAccounts bool
+	// syncs are statuses ListSyncStatuses lists besides its own.
+	syncs []*viewsv1.SyncStatus
 	// syncsUnavailable makes ListSyncStatuses fail, as a core that can't
 	// read its database does.
 	syncsUnavailable bool

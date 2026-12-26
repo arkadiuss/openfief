@@ -1539,6 +1539,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dabc86b87916
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-latecomparison
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:33:55.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f663b6c33b0a
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-latecomparison
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:33:55.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7abd3de60a0
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-latecomparison
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:33:55.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-915313817a03
   - type: verified_by
     from: SCEN-fiefs-asked-change-exact
     to: TEST-core-fief-approvals
@@ -1560,6 +1581,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fa497c0f0aba
+  - type: covered_by
+    from: SYM-gateway-execution-app-gateway-newfreshness
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:27:23.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c7b3875898f
+  - type: implements
+    from: SYM-gateway-execution-app-gateway-newfreshness
+    to: REQ-execution-settings-conflict-stops-new-orders
+    created_at: 2026-12-25T02:27:23.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5031ea16d8f7
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-store-markrefused
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T15:31:47.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c35429765fc
+  - type: implements
+    from: SYM-gateway-valuation-postgres-status-store-markrefused
+    to: REQ-attention-audit-entry-refused
+    created_at: 2026-12-25T15:31:48.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1338d08376f1
   - type: specified_by
     from: REQ-execution-rate-limit-stops-a-flood
     to: SCEN-execution-rate-limit-stops-a-flood
@@ -1581,6 +1630,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a11e0bf17830
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-newest
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T13:16:53.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-549481e6d588
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-drawdown-unwatched
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T13:17:45.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9701448de31
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-drawdown-unwatched
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T13:17:45.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ff764fd47d2
   - type: implements
     from: SYM-m1-execution-app-simbroker-market-state-refusal
     to: REQ-execution-simulated-broker-cash

@@ -1105,6 +1105,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be913e1b8be3
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant
+    to: TEST-identity-sweep-without-schema
+    created_at: 2026-12-25T05:13:46.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ede701015e79
   - type: implements
     from: SYM-m1-views-fief-fiefusage-shares
     to: REQ-views-fief-page-whole-budget
@@ -1147,6 +1154,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-315c974d263e
+  - type: executable_for
+    from: SYM-mp-test-answer-testmissingpricestitles
+    to: TEST-ui-missing-prices-notes
+    created_at: 2026-12-25T06:16:49.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0249d4d9e556
   - type: implements
     from: SYM-orch-internal-orchestration-app-ports-changekind
     to: REQ-orchestration-one-wake

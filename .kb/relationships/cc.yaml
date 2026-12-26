@@ -1182,6 +1182,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-358d8909d303
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testnoentryovertakesonethatfails
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:35:51.981Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb177d7bd71c
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefgains
     to: REQ-views-fief-page-whole-budget
@@ -1231,10 +1238,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11b4990d5535
-  - type: executable_for
-    from: SYM-orch-cmd-core-wakes-blame-test-testfeedbackisneversetaside
-    to: TEST-core-wakes-blame
-    created_at: 2026-12-25T01:31:14.327Z
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-latecomparisons
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:32:33.537Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-ad5d7a1ba915
+    id: rel-e9704432b216
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-latecomparisons
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:32:33.580Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d74b703acf17
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-wakes-wakes-next
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:20:43.879Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a4e519a4955
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-wakes-wakes-next
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:20:43.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48583852ea12
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-wakeattention-unwoken-test-testowneristoldofanagentthatisneverwoken
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:23:06.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a495d0417394
+  - type: requires_property
+    from: REQ-tooling-kibi-coverage-cache
+    to: FACT-PROP-5D698AB02F11A723
+    created_at: 2026-12-25T14:16:49.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10c2e6b961d2
+  - type: requires_property
+    from: REQ-tooling-kibi-coverage-cache
+    to: FACT-PROP-C6D27A041D304AC1
+    created_at: 2026-12-25T14:16:49.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c9dbeb222b3

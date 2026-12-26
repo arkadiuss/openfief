@@ -90,7 +90,9 @@ func run(ctx context.Context, log *slog.Logger) error {
 	}
 	hc.Timeout = requestTimeout
 	log.Info("eodhd serving", "instruments", len(cfg.instruments), "indices", len(cfg.indices), "extra_ca", len(ep.CABundle) > 0)
-	if err := openfief.ServeConnector(ctx, newConnector(hc, ep.BaseURL, cfg)); err != nil {
+	c := newConnector(hc, ep.BaseURL, cfg)
+	c.log = log
+	if err := openfief.ServeConnector(ctx, c); err != nil {
 		return fmt.Errorf("eodhd: %w", err)
 	}
 	return nil

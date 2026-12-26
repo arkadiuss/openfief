@@ -97,7 +97,7 @@ func (l *BudgetLedger) answer(ctx context.Context, a *KeptAnswer) (Answered, err
 		return Answered{}, err
 	}
 	if out.Booked {
-		events = append(events, fiefsapp.Event{Kind: "kept_fill.booked_outside", Fill: a.Fill.Fill, At: a.At})
+		events = append(events, fiefsapp.Event{Kind: "kept_fill.booked_outside", Account: a.Fill.Account, Fill: a.Fill.Fill, Session: a.Session, At: a.At})
 	}
 	return out, l.publish(ctx, events)
 }
