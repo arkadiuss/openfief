@@ -226,7 +226,8 @@ type UnjudgedDays struct {
 }
 
 // TradingChecks are the checks of what agent trading needs the owner for: that nothing
-// of it stops, or trades past the agents, without the owner being told.
+// of it stops, or trades past the agents, without the owner being told. Orders that the owner
+// wasn't asked about have theirs in OrdersNotAsked.
 func TradingChecks(t Trading) []Check {
 	return []Check{
 		fewOfADay(attention.KindDirectTrade, t.DirectTrades, sayDirect, sayMoreDirect),

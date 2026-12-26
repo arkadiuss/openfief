@@ -1651,6 +1651,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8aef59d9a52f
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-rulechangeformat
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:22:43.224Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e29209629621
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-rulechangeformat
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T06:22:43.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-278fa7d55685
+  - type: implements
+    from: SYM-approval-cmd-core-fiefruleapproval-rulechangeformat
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:22:43.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aabcc747875d
   - type: executable_for
     from: SYM-rights-internal-fiefs-app-access-test-testtheagentofareinstalledplugin
     to: TEST-fiefs-access-condition

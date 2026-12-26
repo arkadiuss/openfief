@@ -1350,3 +1350,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8fc7277b75eb
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handparts-test-testorderbyhandinparts
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:46:10.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de3c9b282aee

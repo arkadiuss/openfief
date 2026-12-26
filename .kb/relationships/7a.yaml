@@ -1624,6 +1624,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-72f256f995ca
   - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-fiefapprovalworld-settles
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:11:03.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cde12b44d0f
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefreapproval-shortwords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T02:36:43.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10bfe2737243
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-shortwords
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:36:43.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc30d7f1bbb6
+  - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-grantfixture-grantbeforecommit
     to: TEST-identity-grants-at-once
     created_at: 2026-12-25T02:55:24.353Z
@@ -1693,6 +1714,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8f4dab289bc0
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-shortwords
+    to: REQ-fiefs-order-difference
+    created_at: 2026-12-25T11:08:16.864Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c441e62f717d
+  - type: covered_by
+    from: SYM-approval-fiefs-app-lapsing-fiefs-expiredue
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:32:19.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16e40ce63294
+  - type: implements
+    from: SYM-approval-fiefs-app-lapsing-fiefs-expiredue
+    to: REQ-fiefs-approval-lapses
+    created_at: 2026-12-25T16:32:19.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e417be8ba68
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-testcontracttwofiefsofonethesis
     to: TEST-identity-fief-sight
@@ -1742,3 +1784,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9420ac1e5a69
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-agentplugin
+    to: TEST-approval-formats
+    created_at: 2026-12-26T01:25:52.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99d6e5166e8c
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-agentplugin
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:25:52.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8ce0d1b7ee5

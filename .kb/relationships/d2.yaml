@@ -1659,6 +1659,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c9383d81e843
   - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderasking-readmarket
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:00:36.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-092adec3f953
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderasking-readmarket
+    to: REQ-execution-order-approval-taken
+    created_at: 2026-12-25T14:00:36.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17ae207dc076
+  - type: specified_by
+    from: REQ-fiefs-kill-holds-changes
+    to: SCEN-fiefs-kill-holds-changes
+    created_at: 2026-12-25T17:16:04.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-555ea1291ae5
+  - type: covered_by
     from: SYM-rights-internal-fiefs-app-agents-agentswitch
     to: TEST-core-activation-switch
     created_at: 2026-12-25T13:30:08.124Z

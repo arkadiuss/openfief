@@ -52,6 +52,8 @@ type memAuthStore struct {
 	// round is the round of approvals, and rounds when each was given.
 	round  int
 	rounds map[identity.ApprovalID]int
+	// voided are the requests that were open as the last round ended.
+	voided map[identity.ApprovalID]bool
 	// held are the approvals another transaction holds.
 	held map[identity.ApprovalID]bool
 	// owed are the owed ends of approvals.

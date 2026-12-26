@@ -1847,6 +1847,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05844de6c8de
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-killsseen
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:34:24.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74d28cd25f3a
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-asking-killsseen
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:34:24.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db95a19b0cef
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testonefiefleavesroomfortheothers
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:28:05.296Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-372c333de429
   - type: executable_for
     from: SYM-gateway-cmd-core-auditwriter-test-testagedentryisstuck
     to: TEST-core-audit-writer
@@ -1952,3 +1973,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7d30e7f4fd3
+  - type: executable_for
+    from: SYM-approval-fiefs-orderfee-test-testsettlingjudgesthefeesofwhatfilled
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T01:21:29.284Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-716ee4d62821
+  - type: executable_for
+    from: SYM-m1-cmd-core-trading-test-signingowner-signs
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T06:48:05.069Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c16924d9a4f

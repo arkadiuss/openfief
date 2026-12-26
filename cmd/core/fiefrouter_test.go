@@ -42,7 +42,7 @@ func (f *ledgerFixture) routerOf(questions int) (*executionapp.Router, *marketFo
 	market := &marketFor{ledgerSources: f.sources, left: questions}
 	intents := executionpg.New(joined(f.pool))
 	var told []string
-	return executionapp.NewRouter(executionapp.New(f.store, intents, market, f.fiefs, f.outbox), func(_ context.Context, fief fiefs.ID, err error) {
+	return executionapp.NewRouter(executionapp.New(f.store, intents, market, f.fiefs, f.sources, f.outbox), func(_ context.Context, fief fiefs.ID, err error) {
 		told = append(told, fmt.Sprintf("%s %t", fief, errors.Is(err, executionapp.ErrUnavailable)))
 	}), market, &told
 }
@@ -188,7 +188,7 @@ func TestNoLogLineHasTheIntentsID(t *testing.T) {
 	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
 	log := &bytes.Buffer{}
 	market := &marketFor{ledgerSources: f.sources, left: 1}
-	r := executionapp.NewRouter(executionapp.New(f.store, executionpg.New(joined(f.pool)), market, f.fiefs, f.outbox), unrouted(slog.New(slog.NewTextHandler(log, nil))))
+	r := executionapp.NewRouter(executionapp.New(f.store, executionpg.New(joined(f.pool)), market, f.fiefs, f.sources, f.outbox), unrouted(slog.New(slog.NewTextHandler(log, nil))))
 	id := f.in.ISIN.String() + "-5000PLN"
 	_, err := r.Submit(t.Context(), f.submission(t, "fief-1", id, execution.SideBuy, 2))
 	noErr(t, "submitting", err)

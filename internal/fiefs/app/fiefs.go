@@ -23,6 +23,7 @@ type Fiefs struct {
 	accounts Accounts
 	valuer   Valuer
 	kept     KeptFills
+	signers  Signers
 	outbox   Outbox
 	// agents says whether a fief may become active; without it none does.
 	agents AgentSwitch
@@ -31,10 +32,11 @@ type Fiefs struct {
 }
 
 // New returns the use cases over store, whose time is theirs, with the sleeves'
-// cash told by cash, their accounts by accounts, what a fief is worth by valuer, the fills its books lack by kept
-// and the events put in outbox.
-func New(store Store, cash SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, outbox Outbox) *Fiefs {
-	return &Fiefs{store: store, cash: cash, accounts: accounts, valuer: valuer, kept: kept, outbox: outbox}
+// cash told by cash, their accounts by accounts, what a fief is worth by valuer, the fills its books lack by kept,
+// whether the passkey behind an approval still works by signers, and the events put in
+// outbox.
+func New(store Store, cash SleeveCash, accounts Accounts, valuer Valuer, kept KeptFills, signers Signers, outbox Outbox) *Fiefs {
+	return &Fiefs{store: store, cash: cash, accounts: accounts, valuer: valuer, kept: kept, signers: signers, outbox: outbox}
 }
 
 // Proposal is a new fief as the owner or an agent proposes it: a lease of a
@@ -156,7 +158,7 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 	d := &Decision{
 		Event: fiefs.EventApprove, Approval: terms.Approval, Thesis: terms.Thesis,
 		Asked: Asked(string(terms.Mode), string(terms.Gains), AskedMoney(terms.Ceiling), terms.DrawdownLimit.String(), string(terms.Account),
-			strconv.Itoa(terms.Thesis.Number), terms.Thesis.SHA256),
+			strconv.Itoa(terms.Thesis.Number), terms.Thesis.SHA256, cmp.Or(terms.AgentUID, "-")),
 	}
 	return s.fund(ctx, id, terms.Account, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 		asked := *terms
@@ -167,10 +169,11 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 			}
 			asked.Connection, d.Connection = on.Connection, on.Connection
 		}
-		var err error
-		if d.AgentUID, err = s.AgentInstall(ctx, r); err != nil {
+		agent, err := s.AgentInstall(ctx, r, asked.AgentUID)
+		if err != nil {
 			return fiefs.Fief{}, nil, err
 		}
+		d.AgentUID = agent.UID
 		next, err := r.Fief.Approve(&asked)
 		return next, nil, err //nolint:wrapcheck // the caller says which change failed
 	})
@@ -178,7 +181,8 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 
 // ChangeLease changes an active fief's lease on the owner's approval by
 // (fiefs.Fief.ChangeLease). A raise is checked against the sleeve's cash and the
-// account's as a new fief is; lowering isn't, since it only makes room. The approval is used once,
+// account's as a new fief is, and only for the agent the fief is leased to (SameAgent);
+// lowering isn't, since it only makes room. The approval is used once,
 // as Approve says, so repeating an old change never undoes a later one.
 func (s *Fiefs) ChangeLease(ctx context.Context, id fiefs.ID, l fiefs.Lease, by fiefs.Approval) error {
 	d := &Decision{Event: fiefs.EventChangeLease, Approval: by, Asked: AskedMoney(l.Amount())}
@@ -188,7 +192,10 @@ func (s *Fiefs) ChangeLease(ctx context.Context, id fiefs.ID, l fiefs.Lease, by 
 			return fiefs.Fief{}, nil, err
 		}
 		next, after, err := r.Fief.ChangeLease(l, by, &now)
-		return next, ValueAround(&now, &after), err
+		if err != nil {
+			return fiefs.Fief{}, nil, err //nolint:wrapcheck // the caller says which change failed
+		}
+		return next, ValueAround(&now, &after), s.raiseFor(ctx, r, l)
 	})
 }
 
@@ -210,8 +217,13 @@ func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID, ownerSession OwnerSes
 
 // Activate opens an approved fief's lease. It fails with ErrNoRuleSet unless the
 // fief's approval gave it a rule set (ApproveWithRules), since its scope is set by then
-// (D-239), with ErrKilled while a kill stands over the fief, and with ErrAgentsOff
-// while agents are off (D-212).
+// (D-239), with ErrKilled while a kill stands over the fief, with ErrAgentsOff while agents
+// are off (D-212), and with ErrApprovalLapsed once it was approved seven days ago.
+//
+// It fails with ErrSignerGone once the passkey that signed the approval is removed, or the
+// owner took their approvals back, also while the approval isn't voided yet (D-276). Either of
+// these that comes meanwhile waits until the fief is active or isn't, so a fief never becomes
+// active on an approval already gone.
 func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
 	e := &Event{Kind: "fief." + string(fiefs.EventActivate)}
 	return s.inTx(ctx, fiefs.EventActivate, func(ctx context.Context) error {
@@ -223,13 +235,16 @@ func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
 			if err != nil {
 				return fiefs.Fief{}, nil, err //nolint:wrapcheck // the caller says which change failed
 			}
-			return next, nil, s.hasApprovedRules(ctx, id)
+			if lapsed := s.stillLasts(ctx, id); lapsed != nil {
+				return fiefs.Fief{}, nil, lapsed
+			}
+			return next, nil, s.standsApproved(ctx, id)
 		})
 	})
 }
 
-// Expire closes an approved fief that was not activated in time, which gives
-// its lease back to the sleeve.
+// Expire closes an approved fief that isn't to be activated, whenever it was approved, which
+// gives its lease back to the sleeve. ExpireDue closes those whose time is up.
 func (s *Fiefs) Expire(ctx context.Context, id fiefs.ID) error {
 	return s.move(ctx, id, &Event{Kind: "fief." + string(fiefs.EventExpire)}, fiefs.EventExpire, (*fiefs.Fief).Expire)
 }
@@ -242,9 +257,10 @@ func (s *Fiefs) Expire(ctx context.Context, id fiefs.ID) error {
 //
 // The caller says which fiefs, since nothing here knows whose passkey signed what,
 // and accepts no approval of that passkey any more by then: this can't see one
-// still under way. Called in a transaction, that of the removal, it joins it. Each
-// fief is a savepoint, so one that can't be read or stored keeps neither the others
-// nor the removal: the error names it, it is still approved, and the caller has to
+// still under way. The core calls it right after a removal, for one fief at a time
+// (VoidApprovalSignedAs). Called in a transaction it joins it. Each
+// fief is a savepoint, so one that can't be read or stored keeps none of the others:
+// the error names it, it is still approved, and the caller has to
 // call again for it once it is repaired. When the transaction fails nothing is
 // returned as voided.
 func (s *Fiefs) VoidApprovals(ctx context.Context, ids []fiefs.ID) ([]fiefs.ID, error) {
@@ -256,7 +272,7 @@ func (s *Fiefs) VoidApprovals(ctx context.Context, ids []fiefs.ID) ([]fiefs.ID, 
 	)
 	err := s.store.InTx(ctx, func(ctx context.Context) error {
 		for _, id := range ids {
-			switch err := s.voidApproval(ctx, id); {
+			switch err := s.voidApproval(ctx, id, fiefs.VoidingPasskeyRemoved); {
 			case err == nil:
 				voided = append(voided, id)
 			case !errors.Is(err, fiefs.ErrTransition):
@@ -337,9 +353,8 @@ func (s *Fiefs) CheckReapproval(ctx context.Context, was *Record, next *fiefs.Fi
 	return s.backed(ctx, next)
 }
 
-// voidApproval voids the approval of one fief for a removed passkey.
-func (s *Fiefs) voidApproval(ctx context.Context, id fiefs.ID) error {
-	const why = fiefs.VoidingPasskeyRemoved
+// voidApproval voids the approval of one fief for the cause why.
+func (s *Fiefs) voidApproval(ctx context.Context, id fiefs.ID, why fiefs.Voiding) error {
 	return s.inTx(ctx, fiefs.EventVoidApproval, func(ctx context.Context) error {
 		e := &Event{Kind: "fief." + string(fiefs.EventVoidApproval), Voiding: why}
 		return s.apply(ctx, id, e, nil, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
@@ -524,7 +539,9 @@ func (s *Fiefs) inTx(ctx context.Context, event fiefs.Event, fn func(context.Con
 // kills returns the kills over the fief for a change that gives it authority, the
 // event, and Unasked for any other, which has no reason to wait for them.
 func (s *Fiefs) kills(ctx context.Context, id fiefs.ID, event string) (Standing, error) {
-	if event != "fief."+string(fiefs.EventApprove) && event != "fief."+string(fiefs.EventActivate) {
+	switch event {
+	case "fief." + string(fiefs.EventApprove), "fief." + string(fiefs.EventActivate), "fief." + string(fiefs.EventReapprove):
+	default:
 		return Unasked(), nil
 	}
 	kills, err := s.store.KillsOver(ctx, id)
@@ -584,17 +601,8 @@ func (s *Fiefs) apply(ctx context.Context, id fiefs.ID, e *Event, d *Decision, c
 	if err = s.store.Save(ctx, &Change{Was: &r, Next: next, Lots: r.Lots, Decision: d, Value: value, At: at}); err != nil {
 		return fmt.Errorf("storing the fief: %w", err)
 	}
-	e.Fief, e.At, e.Thesis, e.ThesisVersion = id, at, r.Thesis, approvedVersion(&r, d)
+	e.Fief, e.At, e.Thesis = id, at, r.Thesis
 	return s.publish(ctx, e)
-}
-
-// approvedVersion returns the number of the thesis version the fief of r is approved with
-// once d is made, or 0 when it isn't.
-func approvedVersion(r *Record, d *Decision) int {
-	if d != nil && d.Event == fiefs.EventApprove {
-		return d.Thesis.Number
-	}
-	return r.ThesisVersion.Number
 }
 
 // publish puts e in the outbox.

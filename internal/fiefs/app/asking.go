@@ -23,6 +23,14 @@ var (
 	// ErrNoApprovalNeeded reports a change that needs no approval: a lease that stays as
 	// it is, or a mode that isn't more autonomous.
 	ErrNoApprovalNeeded = errors.New("the change needs no approval")
+	// ErrTooMuchByHand reports a suspended fief of which one approval can't name all that the
+	// owner has to judge: they settled too much by hand, or an agent or a broker gave an order
+	// or a fill too long an ID. Making the fief active again would leave some of it unsigned,
+	// so what is left to do is to revoke it.
+	ErrTooMuchByHand = errors.New("the orders and fills to judge are more than an approval can name")
+	// ErrTooManyRules reports a rule set, or a change of one, that says more than an approval
+	// can hold: it lists too many instruments.
+	ErrTooManyRules = errors.New("the rule set lists more than an approval can name")
 	// ErrIntentsWait reports a mode that can't change while an intent waits for the owner.
 	ErrIntentsWait = errors.New("an intent waits for the owner")
 )
@@ -34,8 +42,9 @@ var errRehearsed = errors.New("tried")
 const rehearsal fiefs.Approval = "0000000000000000"
 
 // Asking is how the owner asks for the changes of a fief that need their approval, a
-// new fief, a lease change and a move to a more autonomous mode (D-244), and how the
-// approval, once they give it, changes the fief.
+// new fief, a lease change, a move to a more autonomous mode, a looser rule set (D-244) and
+// making a suspended fief active again (D-270), and to clear a kill (D-275), and how the
+// approval, once they give it, makes the change.
 //
 // Only the owner asks: each needs the ID of the session they act in, and nothing an agent
 // reaches may call these. Nothing here can tell whose session an ID is, so the caller has
@@ -47,18 +56,22 @@ const rehearsal fiefs.Approval = "0000000000000000"
 type Asking struct {
 	fiefs    *Fiefs
 	theses   ThesisVersions
-	modes    ModeChanger
+	ledger   Ledger
 	requests Requests
 }
 
 // NewAsking returns the use cases over fiefs, with the versions of theses told by
-// theses, a mode changed by modes, and each request put before the owner by requests.
-func NewAsking(changes *Fiefs, theses ThesisVersions, modes ModeChanger, requests Requests) *Asking {
-	return &Asking{fiefs: changes, theses: theses, modes: modes, requests: requests}
+// theses, what touches a fief's intents as well changed by budgets, and each request put before
+// the owner by requests.
+func NewAsking(changes *Fiefs, theses ThesisVersions, budgets Ledger, requests Requests) *Asking {
+	return &Asking{fiefs: changes, theses: theses, ledger: budgets, requests: requests}
 }
 
 // FiefTerms are the owner's terms of a new fief, before they sign them.
 type FiefTerms struct {
+	// agentUID is the install of the agent's plugin the owner signed for, empty before they
+	// were asked.
+	agentUID string
 	// ThesisVersion is the number of the version of the fief's thesis they read.
 	ThesisVersion int
 	// Account may be empty when the fief names one already or its sleeve has only one that
@@ -69,6 +82,7 @@ type FiefTerms struct {
 	Gains         fiefs.Gains
 	Ceiling       kernel.Money
 	DrawdownLimit kernel.Decimal
+	Rules         fiefs.RuleSet
 }
 
 // AskNewFief asks for the approval of the proposed fief id on the terms.
@@ -107,8 +121,8 @@ func (a *Asking) AskModeChange(ctx context.Context, owner OwnerSessionID, id fie
 // whether a rule denied the change.
 func (a *Asking) TakeNewFief(ctx context.Context, by fiefs.Approval, signed *NewFief, approve func(context.Context, *NewFief) error) error {
 	c := a.newFief(signed.Fief, &FiefTerms{
-		ThesisVersion: signed.Version.Number, Account: signed.Account, Mode: signed.Mode,
-		Gains: signed.Gains, Ceiling: signed.Ceiling, DrawdownLimit: signed.DrawdownLimit,
+		agentUID: signed.Install.UID, ThesisVersion: signed.Version.Number, Account: signed.Account, Mode: signed.Mode,
+		Gains: signed.Gains, Ceiling: signed.Ceiling, DrawdownLimit: signed.DrawdownLimit, Rules: signed.Rules,
 	})
 	if err := take(ctx, a, by, signed, c, approve); err != nil {
 		return fmt.Errorf("taking the approval of a new fief: %w", err)
@@ -228,9 +242,13 @@ func (a *Asking) newFief(id fiefs.ID, terms *FiefTerms) *asked[NewFief] {
 			if err != nil {
 				return nil, fmt.Errorf("reading the thesis: %w", err)
 			}
+			agent, err := a.fiefs.AgentInstall(ctx, r, terms.agentUID)
+			if err != nil {
+				return nil, err
+			}
 			out := &NewFief{
-				Leased: leased(r), Lease: r.Fief.Budget.Lease().Amount(), Mode: terms.Mode, Gains: cmp.Or(terms.Gains, fiefs.GainsSweep),
-				DrawdownLimit: terms.DrawdownLimit,
+				Leased: leased(r), Install: agent, Lease: r.Fief.Budget.Lease().Amount(), Mode: terms.Mode, Gains: cmp.Or(terms.Gains, fiefs.GainsSweep),
+				DrawdownLimit: terms.DrawdownLimit, Rules: terms.Rules,
 			}
 			if !terms.Ceiling.IsZero() {
 				out.Ceiling = terms.Ceiling
@@ -239,10 +257,10 @@ func (a *Asking) newFief(id fiefs.ID, terms *FiefTerms) *asked[NewFief] {
 			return out, nil
 		},
 		apply: func(ctx context.Context, f *NewFief, by fiefs.Approval) error {
-			return a.fiefs.Approve(ctx, id, &fiefs.Terms{
-				Approval: by, Account: f.Account, Mode: f.Mode, Thesis: f.Version,
+			return a.fiefs.ApproveWithRules(ctx, id, &fiefs.Terms{
+				Approval: by, AgentUID: f.Install.UID, Account: f.Account, Mode: f.Mode, Thesis: f.Version,
 				Gains: f.Gains, Ceiling: f.Ceiling, DrawdownLimit: f.DrawdownLimit,
-			})
+			}, &f.Rules)
 		},
 		same: (*NewFief).Same,
 	}
@@ -256,7 +274,10 @@ func (a *Asking) leaseChange(id fiefs.ID, to kernel.Money) *asked[LeaseChange] {
 			if err != nil {
 				return Record{}, err
 			}
-			return a.hold(ctx, id, r.Sleeve, r.Fief.Account, fiefs.EventChangeLease)
+			if err := a.fiefs.lockCash(ctx, id, r.Sleeve, r.Fief.Account); err != nil {
+				return Record{}, err
+			}
+			return a.holdUnkilled(ctx, id)
 		},
 		content: func(_ context.Context, r *Record) (*LeaseChange, error) {
 			from := r.Fief.Budget.Lease().Amount()
@@ -280,8 +301,8 @@ func (a *Asking) leaseChange(id fiefs.ID, to kernel.Money) *asked[LeaseChange] {
 // modeChange is the move of the fief id to the mode to.
 func (a *Asking) modeChange(id fiefs.ID, to fiefs.Mode) *asked[ModeChange] {
 	return &asked[ModeChange]{
-		// It takes no cash, so it holds the fief alone, as every change of a mode does.
-		hold: func(ctx context.Context) (Record, error) { return a.fiefs.store.Lock(ctx, id) },
+		// It takes no cash, so it holds none.
+		hold: func(ctx context.Context) (Record, error) { return a.holdUnkilled(ctx, id) },
 		content: func(_ context.Context, r *Record) (*ModeChange, error) {
 			if !r.Fief.Mode.Raises(to) {
 				return nil, fmt.Errorf("%w: the mode is no more autonomous", ErrNoApprovalNeeded)
@@ -293,7 +314,7 @@ func (a *Asking) modeChange(id fiefs.ID, to fiefs.Mode) *asked[ModeChange] {
 			return out, nil
 		},
 		apply: func(ctx context.Context, c *ModeChange, by fiefs.Approval) error {
-			return a.modes.ChangeMode(ctx, id, c.To, by)
+			return a.ledger.ChangeMode(ctx, id, c.To, by)
 		},
 		same: (*ModeChange).Same,
 	}
@@ -307,6 +328,25 @@ func (a *Asking) hold(ctx context.Context, id fiefs.ID, sleeve SleeveID, account
 	}
 	if _, err := a.fiefs.kills(ctx, id, "fief."+string(event)); err != nil {
 		return Record{}, err
+	}
+	r, err := a.fiefs.store.Lock(ctx, id)
+	if err != nil {
+		return Record{}, fmt.Errorf("locking the fief: %w", err)
+	}
+	return r, nil
+}
+
+// holdUnkilled holds the kills over the fief and then the fief, and fails with ErrKilled
+// while one stands. A kill ends what waits for the owner about each fief as it reaches it
+// (D-275). Until then its record alone keeps a change from being asked for or taken, also one
+// that isn't authority by itself, such as a larger lease.
+func (a *Asking) holdUnkilled(ctx context.Context, id fiefs.ID) (Record, error) {
+	kills, err := a.fiefs.store.KillsOver(ctx, id)
+	if err != nil {
+		return Record{}, fmt.Errorf("reading the kills: %w", err)
+	}
+	if standing := kills.Check(); standing != nil {
+		return Record{}, fmt.Errorf("changing a fief: %w", standing)
 	}
 	r, err := a.fiefs.store.Lock(ctx, id)
 	if err != nil {

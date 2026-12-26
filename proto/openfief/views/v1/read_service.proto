@@ -1794,6 +1794,9 @@ message InstrumentPrice {
   // True when its source is the one the listing is valued at; another
   // source's price only cross-checks it (D-22, D-94).
   bool primary = 5;
+  // How many units were traded that day, a decimal string (D-273); empty when
+  // the source gave no volume, which isn't zero.
+  string volume = 6;
 }
 
 // InstrumentListing is one listing an instrument is held or traded under.

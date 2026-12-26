@@ -1630,6 +1630,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-76a5dd1f4f01
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefvoiding-test-testremovalcrossestheuse
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T02:38:04.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31112afccd3b
+  - type: executable_for
+    from: SYM-approval-cmd-core-budgetledger-test-ledgersources-latestversion
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-25T15:42:37.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aee90e3acf4
   - type: covered_by
     from: SYM-gateway-execution-app-handbook-handbook-ended
     to: TEST-core-hand-orders

@@ -1708,6 +1708,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d2e779e51e6e
   - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-readruleset
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:24:39.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-858ce9a8fd35
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-readruleset
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:24:39.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b10ce68fff1
+  - type: executable_for
+    from: SYM-approval-cmd-core-killapproval-test-fiefapprovalworld-kills
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:12:23.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fd2a3f4a20d
+  - type: covered_by
     from: SYM-rights-cmd-core-fiefaccess-placefiefargs
     to: TEST-core-fief-projection
     created_at: 2026-12-25T15:32:06.507Z

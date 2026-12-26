@@ -1490,6 +1490,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ffb4c03ee3fe
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-refusedas
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:02:28.980Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b642c32b2007
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-refusedas
+    to: REQ-fiefs-asked-change-refused
+    created_at: 2026-12-25T14:02:29.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07c93a44db59
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-orderfees
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T18:55:22.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7500de9cd022
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-orderfees
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-25T18:55:22.612Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c68c26a367c3
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-versionof
     to: TEST-identity-fief-sight
@@ -1574,6 +1602,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e3a1899d37a6
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-takenback
+    to: TEST-identity-approval-signer
+    created_at: 2026-12-26T01:17:55.631Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87a54decf350
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-takenback
+    to: TEST-core-approvals-taken-back
+    created_at: 2026-12-26T01:17:55.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4397351b2bff
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-takenback
+    to: REQ-identity-approvals-taken-back
+    created_at: 2026-12-26T01:17:55.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbc24228fe19
   - type: implements
     from: SYM-fp-connectorv1-missingprices-getsecondary
     to: REQ-ingest-secondary-missing-prices

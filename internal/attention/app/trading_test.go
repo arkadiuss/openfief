@@ -262,8 +262,9 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 func TestTradingChecksFailAlone(t *testing.T) {
 	t.Parallel()
 	checks := app.TradingChecks(&fakeTrading{err: errFake})
-	if len(checks) != len(attention.TradingKinds()) {
-		t.Errorf("%d checks, want one for each of the %d kinds", len(checks), len(attention.TradingKinds()))
+	// Orders nobody was asked about have a check of their own (OrdersNotAsked).
+	if want := len(attention.TradingKinds()) - 1; len(checks) != want {
+		t.Errorf("%d checks, want one for each of %d kinds", len(checks), want)
 	}
 	for _, c := range checks {
 		if _, err := c.Find(t.Context()); !errors.Is(err, errFake) {

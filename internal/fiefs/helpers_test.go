@@ -137,6 +137,12 @@ func (f feeTable) String() string {
 // noFees is a synthetic fee schedule that charges nothing.
 func noFees() feeTable { return feeTable{} }
 
+// flatFee is a synthetic fee schedule that charges amount PLN for any execution.
+func flatFee(t *testing.T, amount string) feeTable {
+	t.Helper()
+	return feeTable{minimum: pln(t, amount).Amount()}
+}
+
 // minFee is a synthetic fee schedule of 0.1% of an execution's value with a
 // 10 PLN minimum.
 func minFee() feeTable {

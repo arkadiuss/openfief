@@ -64,7 +64,7 @@ func suspensionWord(s viewsv1.FiefSuspension) fiefWord {
 	return wordFor(map[viewsv1.FiefSuspension]fiefWord{
 		viewsv1.FiefSuspension_FIEF_SUSPENSION_KILL:                    {Label: "A kill", Says: "You killed it, its agent, its sleeve or everything."},
 		viewsv1.FiefSuspension_FIEF_SUSPENSION_LEASE_BREACH:            {Label: "Lease breach", Says: "A fill took more than its order held of the lease, or took the usage past the lease."},
-		viewsv1.FiefSuspension_FIEF_SUSPENSION_DRAWDOWN_LIMIT:          {Label: "Drawdown limit", Says: "Its value fell to its drawdown limit. It can go on only with a wider limit, which you set when you approve it again."},
+		viewsv1.FiefSuspension_FIEF_SUSPENSION_DRAWDOWN_LIMIT:          {Label: limitLabel, Says: "Its value fell to its drawdown limit. It can go on only with a wider limit, which you set when you approve it again."},
 		viewsv1.FiefSuspension_FIEF_SUSPENSION_RECONCILIATION_MISMATCH: {Label: "Reconciliation mismatch", Says: "What the broker reported differs from what OpenFief's books and the fief's orders say."},
 	}, s)
 }
@@ -74,6 +74,7 @@ func voidingWord(v viewsv1.FiefVoiding) fiefWord {
 	return wordFor(map[viewsv1.FiefVoiding]fiefWord{
 		viewsv1.FiefVoiding_FIEF_VOIDING_KILL:            {Label: "A kill", Says: "A kill voided your approval before the fief opened."},
 		viewsv1.FiefVoiding_FIEF_VOIDING_PASSKEY_REMOVED: {Label: "Passkey removed", Says: "The passkey that approved it was removed before the fief opened."},
+		viewsv1.FiefVoiding_FIEF_VOIDING_TAKEN_BACK:      {Label: "Approval taken back", Says: "You took your approvals back as you signed out everywhere, before the fief opened."},
 	}, v)
 }
 

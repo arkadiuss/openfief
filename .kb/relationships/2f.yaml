@@ -1357,6 +1357,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fea95523d6b2
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-rulechange
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:24:00.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-736885e07df5
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-rulechange
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:24:00.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-650db816dbb0
   - type: executable_for
     from: SYM-mp-test-ingest-pg-syncedstatus
     to: TEST-ingest-pg-missing-prices
@@ -1364,6 +1378,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aae2e4c6783e
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieftakingback-test-fiefapprovalworld-returns
+    to: TEST-core-approvals-taken-back
+    created_at: 2026-12-26T01:19:52.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffc8e732720e
   - type: executable_for
     from: SYM-fp-test-core-troubled
     to: TEST-core-sync-checks

@@ -1742,6 +1742,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dd5904e6406b
+  - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderasking-askorder-private
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:26:09.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbd1737bad00
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderasking-askorder-private
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:26:09.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-691817d48dd8
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-move
     to: TEST-identity-reconcile-at-once
@@ -1763,6 +1777,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-282bc334c3c1
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-agentinstalls-fiefs-agentinstall
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:24:38.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e5c928399b9
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-agentinstalls-fiefs-agentinstall
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:24:38.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd05f3688981
   - type: executable_for
     from: SYM-rights-cmd-core-viewplugingate-test-policyaccess
     to: TEST-core-grants-repair-with-policy

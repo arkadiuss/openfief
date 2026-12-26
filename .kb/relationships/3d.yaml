@@ -1392,6 +1392,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48bbb5b01fd3
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-answeredfill
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:16:50.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a7e7df52a696
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-answeredfill
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:16:50.785Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb886d8ba6e8
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fief-getusage
     to: REQ-views-fief-page-whole-budget
@@ -1441,6 +1455,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-418b83f8d1a8
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefruleapproval-listedfacts
+    to: TEST-ui-fief-rule-approval
+    created_at: 2026-12-25T06:27:29.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24f02cc17478
+  - type: implements
+    from: SYM-approval-views-ui-fiefruleapproval-listedfacts
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-25T06:27:29.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fbd9d40e8a6
   - type: executable_for
     from: SYM-rights-internal-views-app-answer-toolbox-test-testtoolboxsaysitcantcheckwhatatokenmayread
     to: TEST-core-mcp-without-key
@@ -1518,3 +1546,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-545441fe3f79
+  - type: covered_by
+    from: SYM-approval-execution-app-settling-step-settled
+    to: TEST-core-order-fees
+    created_at: 2026-12-26T04:38:38.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-becf9ea3059f
+  - type: implements
+    from: SYM-approval-execution-app-settling-step-settled
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-26T04:38:38.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5664bfa9923f

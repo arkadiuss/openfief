@@ -16,7 +16,10 @@ import (
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
+	"github.com/arkadiuss/openfief/internal/identity"
+	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/identity/spicedb"
+	"github.com/arkadiuss/openfief/internal/identity/webauthn/virtual"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
@@ -42,6 +45,7 @@ type builtTrading struct {
 	// model is what SpiceDB holds, and agents are the installed plugins.
 	model  *heldModel
 	agents *fakePlugins
+	owner  *signingOwner
 }
 
 // buildTradingOn makes the parts over a database without the demo's marker.
@@ -67,7 +71,57 @@ func buildTradingOn(t *testing.T) *builtTrading {
 	b.trading, _, err = buildTrading(pool, cfg, books, entries, b.access, time.Now, quiet())
 	noErr(t, "the trading", err)
 	b.switches(t, true)
+	b.owner = ownerOf(t, pool)
 	return b
+}
+
+// signingOwner is the owner with a passkey, who signs approvals of nothing in particular.
+type signingOwner struct {
+	auth      *identityapp.Auth
+	approvals *identityapp.Approvals
+	dev       *virtual.Authenticator
+	session   string
+}
+
+// anyApproval is the kind of approval the tests' owner signs, which changes nothing.
+const anyApproval = "test.any"
+
+// ownerOf enrolls the owner of the core over pool.
+func ownerOf(t *testing.T, pool *pgxpool.Pool) *signingOwner {
+	t.Helper()
+	origins, err := identity.NewOrigins([]string{localUI})
+	noErr(t, "the origins", err)
+	kinds := identityapp.ApprovalKinds{anyApproval: {
+		Lifetime: time.Hour, MaxContent: 100, RecheckAtApproval: true,
+		Taker: takerFunc(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
+			return approve(ctx, &r.Item)
+		}),
+	}}
+	cfg := &authConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy(), ApprovalKinds: kinds}
+	auth, _, err := newAuthWithOutbox(pool, cfg, time.Now, nil, quiet())
+	noErr(t, "the owner's side", err)
+	approvals, err := newApprovals(pool, kinds, cfg.ApprovalCallbacks, time.Now)
+	noErr(t, "the approvals", err)
+	o := enrolled(t, pool, auth, time.Now(), origins)
+	o.approvals = approvals
+	return o
+}
+
+// signs returns an approval about the fief that the owner signed, and that is used.
+func (o *signingOwner) signs(t *testing.T, about fiefs.ID) fiefs.Approval {
+	t.Helper()
+	r, err := o.approvals.Request(t.Context(), &identity.ApprovalItem{
+		Kind: anyApproval, Subject: string(about), Content: identity.ApprovalContent{Format: "test.v1", Bytes: []byte("yes")},
+	}, time.Time{})
+	noErr(t, "asking", err)
+	shown := r.ShownDigest()
+	st, err := o.auth.BeginApproval(t.Context(), localUI, o.session, r.ID, shown[:])
+	noErr(t, "beginning to approve", err)
+	cred, err := o.dev.Get(st.Options, localUI)
+	noErr(t, "signing", err)
+	_, err = o.auth.FinishApproval(t.Context(), localUI, o.session, st.CeremonyID, cred)
+	noErr(t, "approving", err)
+	return fiefs.Approval(r.ID)
 }
 
 // switches has the owner switch agents on or off.
@@ -138,7 +192,7 @@ func (b *builtTrading) approves(t *testing.T, id fiefs.ID, in ledger.Instrument)
 	}, zloty(t, "0").Currency())
 	noErr(t, "the rules", err)
 	return b.fiefs.ApproveWithRules(t.Context(), id, &fiefs.Terms{ //nolint:wrapcheck // the test matches the error itself
-		Approval: newApproval(), Account: demo.AgentsAccount, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(20, 0), Thesis: thesisText(),
+		Approval: b.owner.signs(t, id), Account: demo.AgentsAccount, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(20, 0), Thesis: thesisText(),
 	}, &rules)
 }
 

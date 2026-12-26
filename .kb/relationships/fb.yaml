@@ -1784,6 +1784,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-27ca5e51d39e
+  - type: verified_by
+    from: SCEN-fiefs-signed-rules
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:21:24.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94a8939561d7
+  - type: verified_by
+    from: SCEN-fiefs-signed-rules
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:21:24.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3080302fab22
+  - type: verified_by
+    from: SCEN-fiefs-signed-rules
+    to: TEST-ui-fief-rule-approval
+    created_at: 2026-12-25T06:21:24.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47755692601c
+  - type: verified_by
+    from: SCEN-fiefs-signed-rules
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T06:21:24.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f19dc1a0824f
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testrecordedkillkeepseverychangeback
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:28:29.117Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21d381b01f3e
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-orderworld-settles
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T17:29:47.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-102f3a0f5d30
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokerdatabase-test-testsimulatedbrokerneverkeepsadebt
     to: TEST-core-simulated-broker-database

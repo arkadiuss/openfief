@@ -1575,6 +1575,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-b9c75392f262
   - type: executable_for
+    from: SYM-approval-views-ui-killapproval-test-killwords
+    to: TEST-ui-kill-clear
+    created_at: 2026-12-25T12:15:09.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c44ee3e28d1
+  - type: verified_by
+    from: SCEN-identity-removal-owes-unacted
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:15:41.706Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84558ff8752c
+  - type: verified_by
+    from: SCEN-identity-removal-owes-unacted
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-25T17:15:41.939Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-529b9f706ac8
+  - type: executable_for
     from: SYM-gateway-cmd-core-auditwriter-test-waitingjobs
     to: TEST-core-audit-writer
     created_at: 2026-12-25T14:33:57.184Z
@@ -1749,3 +1770,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-998688c85d3f
+  - type: covered_by
+    from: SYM-approval-cmd-core-tradingaudit-tradingaudit-followed
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T03:12:48.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8568a2ecc6d4
+  - type: implements
+    from: SYM-approval-cmd-core-tradingaudit-tradingaudit-followed
+    to: REQ-fiefs-event-names-thesis
+    created_at: 2026-12-26T03:12:48.923Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12739ace8ddb

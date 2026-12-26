@@ -1504,6 +1504,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3378cc92b705
+  - type: specified_by
+    from: REQ-fiefs-reapproval-names-by-hand
+    to: SCEN-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:07:59.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b258607d337
   - type: covered_by
     from: SYM-gateway-execution-unbooked-allowance-brought
     to: TEST-execution-unbooked-orders
@@ -1609,6 +1616,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e994d45b337e
+  - type: covered_by
+    from: SYM-approval-attention-app-unaskedorders-ordersnotasked
+    to: TEST-attention-order-not-asked
+    created_at: 2026-12-25T17:25:07.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48b84bb970f2
+  - type: covered_by
+    from: SYM-approval-attention-app-unaskedorders-ordersnotasked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:25:07.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28129f711b88
+  - type: implements
+    from: SYM-approval-attention-app-unaskedorders-ordersnotasked
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T17:25:07.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2217d580de5c
   - type: implements
     from: SYM-m1-attention-app-trading-conditions
     to: REQ-attention-agent-trading

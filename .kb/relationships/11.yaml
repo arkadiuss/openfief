@@ -1378,6 +1378,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-773c30090790
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-reapproval
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:14:22.065Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed43ad444213
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-asking-reapproval
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:14:22.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0123091376b
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-asking-reapproval
+    to: REQ-fiefs-reapproval-one-approval
+    created_at: 2026-12-24T23:14:22.252Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-437f304838d0
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-partifany
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:36:16.462Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3777e1bbf2a0
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-partifany
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:36:16.527Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ed3d0448e85
   - type: specified_by
     from: REQ-core-audit-log-stopped
     to: SCEN-core-audit-log-stopped
@@ -1546,6 +1581,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-624e7a556a3f
+  - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderrefusalof
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:00:06.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98876cc4d128
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderrefusalof
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:00:06.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb7db20f384c
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-checkedorder
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:09:14.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f58f0b60f33c
   - type: executable_for
     from: SYM-m1-cmd-core-fiefrules-test-testanintentthatawaitstheownercanendwiththescope
     to: TEST-core-fief-rules

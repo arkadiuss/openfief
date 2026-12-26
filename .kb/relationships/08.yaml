@@ -1764,6 +1764,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1dad8ea1fd88
   - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-orderworld-requests
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:08:31.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04b6abaf1de4
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-closesafter
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T18:57:46.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-327bc5ed93c6
+  - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-objectof
     to: TEST-identity-fief-sight
     created_at: 2026-12-25T11:53:52.655Z

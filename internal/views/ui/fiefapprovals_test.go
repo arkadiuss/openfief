@@ -18,11 +18,16 @@ func signedThesis() approvals.Thesis {
 	return approvals.Thesis{ID: "00000000000000a1", Version: 3, SHA256: strings.Repeat("0a", 32)}
 }
 
+// signedPlugin is the install of the agent's plugin in the tests' contents.
+func signedPlugin() approvals.AgentPlugin {
+	return approvals.AgentPlugin{UID: "uid-1", Image: `"registry.example/agent:1"`, Installed: "2026-10-01T09:00:00Z"}
+}
+
 func signedNewFief() approvals.NewFief {
 	return approvals.NewFief{
-		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: signedThesis(), Account: "account-1",
+		Fief: "fief-1", Agent: "agent-1", Plugin: signedPlugin(), Sleeve: "sleeve-1", Thesis: signedThesis(), Account: "account-1",
 		Lease: approvals.Amount{Amount: "5000", Currency: "PLN"}, Mode: "approve_each", Gains: "compound",
-		Ceiling: &approvals.Amount{Amount: "9000", Currency: "PLN"}, DrawdownLimit: "20",
+		Ceiling: &approvals.Amount{Amount: "9000", Currency: "PLN"}, DrawdownLimit: "20", RuleSet: signedRuleSet(""),
 	}
 }
 
@@ -95,9 +100,7 @@ func checkEveryPartSaid[T approvals.Content](t *testing.T, kind string, whole T,
 		seen[path] = true
 		changed := changedAt(whole, strings.Split(path, "."), reflect.ValueOf(other))
 		words, read := wordsOf(t, kind, changed)
-		// Another fief is another request's, and another gains setting goes with no such
-		// ceiling: neither can be approved.
-		if path == "Fief" || path == "Gains" {
+		if neverRead(path) {
 			if read {
 				t.Errorf("%s: the view reads a content with another %s", kind, path)
 			}
@@ -112,9 +115,15 @@ func checkEveryPartSaid[T approvals.Content](t *testing.T, kind string, whole T,
 	}
 }
 
+// neverRead says whether no content with another part at path alone can be approved: another
+// fief is another request's, and another gains setting goes with no such ceiling.
+func neverRead(path string) bool {
+	return path == "Fief" || path == "Gains" || strings.HasSuffix(path, ".Gains")
+}
+
 // partsOf returns the paths of the parts of a content of type t.
 func partsOf(t reflect.Type, prefix string) []string {
-	if t.Kind() == reflect.Pointer {
+	if t.Kind() == reflect.Pointer || t.Kind() == reflect.Slice {
 		t = t.Elem()
 	}
 	if t.Kind() != reflect.Struct {
@@ -136,6 +145,13 @@ func changedAt[T any](whole T, path []string, other reflect.Value) T { //nolint:
 			alone.Elem().Set(at.Elem())
 			at.Set(alone)
 			at = alone.Elem()
+		}
+		if at.Kind() == reflect.Slice {
+			// The first of several is as good as any.
+			alone := reflect.MakeSlice(at.Type(), at.Len(), at.Len())
+			reflect.Copy(alone, at)
+			at.Set(alone)
+			at = alone.Index(0)
 		}
 		at = at.FieldByName(name)
 	}
@@ -169,6 +185,7 @@ func TestFiefViewsSayAllThatIsSigned(t *testing.T) {
 	said, _ := wordsOf(t, approvals.KindNewFief, whole)
 	checkEveryPartSaid(t, approvals.KindNewFief, whole, with(map[string]any{
 		"Lease.Amount": "5000.01", "Lease.Currency": "EUR", "Mode": "autotrade", "Gains": "sweep", "DrawdownLimit": "20.5",
+		"Plugin.UID": "uid-2", "Plugin.Image": `"registry.example/agent:2"`, "Plugin.Installed": "2026-10-01T09:00:01Z", "RuleSet": signedRuleSet("max_intents=8"),
 		"Ceiling.Amount": "9000.01", "Ceiling.Currency": "EUR",
 	}))
 	whole.Gains, whole.Ceiling = "sweep", nil
@@ -228,5 +245,22 @@ func TestModeChangeSaysTheMoney(t *testing.T) {
 		if !ok || !slices.ContainsFunc(words.Facts, func(f ApprovalFact) bool { return f.Label == "Money it is about" && strings.HasPrefix(f.Value, want) }) {
 			t.Errorf("the view says %+v, want %q", words.Facts, want)
 		}
+	}
+}
+
+// TestInstallIsSaidToOutliveAnUpgrade checks that the pages of a new fief and of a reapproval
+// say that an upgrade of the agent's plugin keeps the fief, since the image they show is
+// compared only until the approval is taken.
+func TestInstallIsSaidToOutliveAnUpgrade(t *testing.T) {
+	t.Parallel()
+	p, thesis := signedPlugin(), signedThesis()
+	facts, err := leasedFacts("agent-1", &p, "sleeve-1", "Thesis", &thesis, "account-1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.ContainsFunc(facts, func(f ApprovalFact) bool {
+		return f.Label == "Agent installed" && strings.Contains(f.Value, "An upgrade of this one can change its image later, and it keeps the fief")
+	}) {
+		t.Errorf("the facts %v don't say what an upgrade does", facts)
 	}
 }

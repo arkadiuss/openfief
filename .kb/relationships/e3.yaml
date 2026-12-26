@@ -1539,6 +1539,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a763cc1eebfd
+  - type: specified_by
+    from: REQ-execution-order-approval-void
+    to: SCEN-execution-order-approval-void
+    created_at: 2026-12-25T13:55:37.983Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ac67282c4f0b
   - type: covered_by
     from: SYM-rights-internal-identity-app-thesisgrants-thesisgrants-withrepair
     to: TEST-core-thesis-grants-end
@@ -1567,6 +1574,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-12b78620451e
+  - type: specified_by
+    from: REQ-fiefs-signed-agent-install
+    to: SCEN-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:23:32.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a592b34ae030
   - type: executable_for
     from: SYM-fp-test-core-subjectsof
     to: TEST-core-sync-checks

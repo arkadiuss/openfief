@@ -1315,6 +1315,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-165a4b273841
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalthesis-server-thesissigned
+    to: TEST-ui-approval-thesis
+    created_at: 2026-12-24T18:52:36.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fc852f9c8ab
+  - type: implements
+    from: SYM-approval-views-ui-approvalthesis-server-thesissigned
+    to: REQ-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T18:52:36.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89ab4d5e38bb
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-testeventsnamethethesisversion
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T18:54:16.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3e7219718b1
+  - type: covered_by
+    from: SYM-approval-fiefs-app-askingkills-asking-killclear
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:07:52.626Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-59068793eb47
+  - type: implements
+    from: SYM-approval-fiefs-app-askingkills-asking-killclear
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:07:52.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21f521166ac1
+  - type: covered_by
+    from: SYM-approval-tools-archtest-approvals-namesuse
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-25T12:12:08.557Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-252dbc69daa6
+  - type: implements
+    from: SYM-approval-tools-archtest-approvals-namesuse
+    to: REQ-tooling-archtest-fief-approvals-taken
+    created_at: 2026-12-25T12:12:08.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32f44e13cca1
   - type: executable_for
     from: SYM-rights-cmd-core-fiefsync-test-placedfixture-wantviewed
     to: TEST-core-fief-projection
@@ -1546,3 +1595,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d784dfb44ef3
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-returned
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:49:11.770Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5a6d24d3e6e
+  - type: executable_for
+    from: SYM-gateway-cmd-core-fiefclose-test-testwhenanintentends
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:10:56.839Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b61e3404ba05

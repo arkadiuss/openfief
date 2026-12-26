@@ -1575,6 +1575,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-926c3d27b0bc
   - type: covered_by
+    from: SYM-approval-execution-app-askingorders-orderasking
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T13:56:49.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-525116060f40
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-orderasking
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T13:56:49.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd75505ae661
+  - type: covered_by
     from: SYM-gateway-execution-postgres-handorders-store-keephandfill
     to: TEST-core-hand-orders
     created_at: 2026-12-25T16:06:07.969Z

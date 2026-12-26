@@ -108,7 +108,7 @@
 <section class="card" id="thesis" aria-labelledby="thesis-title">
   <h2 id="thesis-title" class="eyebrow">Thesis</h2>
   {{with .Thesis}}
-  <p>{{if .Approved}}You approved version {{.Approved}}.{{if gt .Latest .Approved}} A newer version exists, version {{.Latest}}. It changes nothing for this fief.{{end}}{{else if $.Data.Proposed}}You haven't approved a version of it yet{{if not .Missing}}; this is the latest, version {{.Version}}{{end}}.{{else}}No version that you approved is recorded{{if not .Missing}}; this is the latest, version {{.Version}}{{end}}.{{end}}</p>
+  <p>{{if .Approved}}You read version {{.Approved}} when you approved this fief.{{if gt .Version .Approved}} The text has changed since: this is version {{.Version}}, which the fief follows now.{{end}}{{else if $.Data.Proposed}}You haven't approved a version of it yet{{if not .Missing}}; this is the latest, version {{.Version}}{{end}}.{{else}}No version that you approved is recorded{{if not .Missing}}; this is the latest, version {{.Version}}{{end}}.{{end}}</p>
   {{if .Missing}}
   <p class="alert alert-warn">Its text can't be read.</p>
   <p class="help">Thesis {{template "shown-id" .ID}}</p>

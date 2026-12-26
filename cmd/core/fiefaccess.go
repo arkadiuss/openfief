@@ -123,14 +123,24 @@ func (f fiefAccess) FiefsHolding(ctx context.Context, r identity.FiefRecord) ([]
 }
 
 // AgentInstall implements fiefsapp.AgentInstalls.
-func (f fiefAccess) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (string, error) {
-	installed, err := f.installed(ctx)
+func (f fiefAccess) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (fiefsapp.AgentInstall, error) {
+	installed, err := f.plugins(ctx)
 	return installed[string(agent)], err
 }
 
-// installed returns the UID of each plugin instance by its name, without those being
-// uninstalled. It fails while the plugins aren't known yet.
+// installed returns the UID of each plugin instance by its name, as plugins has them.
 func (f fiefAccess) installed(ctx context.Context) (map[string]string, error) {
+	of, err := f.plugins(ctx)
+	out := make(map[string]string, len(of))
+	for name := range of {
+		out[name] = of[name].UID
+	}
+	return out, err
+}
+
+// plugins returns the install of each plugin instance by its name, without those being
+// uninstalled. It fails while the plugins aren't known yet.
+func (f fiefAccess) plugins(ctx context.Context) (map[string]fiefsapp.AgentInstall, error) {
 	if f.agents == nil {
 		return nil, nil //nolint:nilnil // no cluster, no agents
 	}
@@ -138,10 +148,10 @@ func (f fiefAccess) installed(ctx context.Context) (map[string]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("reading which agents are installed: %w", err)
 	}
-	out := make(map[string]string, len(records))
+	out := make(map[string]fiefsapp.AgentInstall, len(records))
 	for i := range records {
 		if !records[i].Deleting {
-			out[records[i].Instance] = records[i].UID
+			out[records[i].Instance] = fiefsapp.AgentInstall{UID: records[i].UID, Image: records[i].Image, At: records[i].CreatedAt}
 		}
 	}
 	return out, nil

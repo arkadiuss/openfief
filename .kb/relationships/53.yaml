@@ -1364,6 +1364,104 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17aa6ebf5255
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-thesistext-thesistext
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T18:51:42.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42cb70dccdff
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-thesistext-thesistext
+    to: REQ-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T18:51:43.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f3cd9f933bf
+  - type: verified_by
+    from: SCEN-fiefs-reapproval-one-approval
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:07:48.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0821f2cc7d3f
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-changedsince
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:11:35.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6952a7519aaa
+  - type: verified_by
+    from: SCEN-fiefs-removed-passkey-voids
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:27:24.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2570a715734
+  - type: verified_by
+    from: SCEN-fiefs-removed-passkey-voids
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-25T01:27:24.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f43653b3f63
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-signednumber
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T11:07:18.852Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6375bc38c940
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-signednumber
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T11:07:18.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-058455fbca2d
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-signednumber
+    to: REQ-fiefs-order-difference
+    created_at: 2026-12-25T11:07:19.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b61f73e41ee4
+  - type: covered_by
+    from: SYM-approval-fiefs-postgres-store-store-proposed
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:30:03.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b377d394c1d7
+  - type: implements
+    from: SYM-approval-fiefs-postgres-store-store-proposed
+    to: REQ-fiefs-kill-ends-requests
+    created_at: 2026-12-25T16:30:03.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-128c4980aec7
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asking-asking-holdunkilled
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:25:19.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-914e4c8081f3
+  - type: implements
+    from: SYM-approval-fiefs-app-asking-asking-holdunkilled
+    to: REQ-fiefs-kill-holds-changes
+    created_at: 2026-12-25T17:25:19.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc289ed5ef83
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testownersignsthefeesetaside
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:28:41.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63d484777349
   - type: specified_by
     from: REQ-core-trading-audit-foreign-ids
     to: SCEN-core-trading-audit-foreign-ids
@@ -1546,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0988d87c4ea9
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieftakingback-test-testtakingbackstopsanunsentorder
+    to: TEST-core-approvals-taken-back
+    created_at: 2026-12-26T01:20:42.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11626058215c

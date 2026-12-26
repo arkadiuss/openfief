@@ -18,6 +18,7 @@ type Refusal struct {
 // The rules that more than one failure names, and the reason of several.
 const (
 	ruleFiefState         = "fief_state"
+	ruleKill              = "kill"
 	ruleFiefValue         = "fief_value"
 	ruleChangedSince      = "changed_since"
 	ruleSleeveCash        = "sleeve_cash"
@@ -49,14 +50,23 @@ func refusals() []refused {
 		{ErrAgentUnknown, Refusal{Rule: ruleAgentInstalled, Reason: "unknown"}},
 		// The owner can clear it: they decide on each intent that waits.
 		{ErrIntentsWait, Refusal{Rule: "waiting_intents", Reason: "undecided"}},
+		// The gateway goes on with the kill by itself.
+		{ErrKillUnfinished, Refusal{Rule: ruleKill, Reason: "unfinished"}},
 		// The owner can clear it: they turn agents on in Settings.
 		{ErrAgentsOff, Refusal{Rule: "agents", Reason: "off"}},
 		// Denied: the owner has to ask anew.
-		{ErrKilled, Refusal{Rule: "kill"}},
+		{ErrKilled, Refusal{Rule: ruleKill}},
+		{ErrKillChanged, Refusal{Rule: ruleChangedSince}},
 		// Once the agent's plugin is installed.
 		{ErrAgentNotInstalled, Refusal{Rule: ruleAgentInstalled}},
+		{ErrAgentReplaced, Refusal{Rule: "agent_replaced"}},
 		{ErrAskedOtherwise, Refusal{Rule: ruleChangedSince}},
 		{ErrNoApprovalNeeded, Refusal{Rule: ruleChangedSince}},
+		{ErrRulesChanged, Refusal{Rule: ruleChangedSince}},
+		{ErrNoRuleSet, Refusal{Rule: "rule_set"}},
+		{ErrRuleSetExpired, Refusal{Rule: "rule_set_expired"}},
+		{ErrTooManyRules, Refusal{Rule: "too_many_rules"}},
+		{ErrTooMuchByHand, Refusal{Rule: "too_much_by_hand"}},
 		{ErrNoThesisVersion, Refusal{Rule: "thesis_version"}},
 		{ErrSleeveCash, Refusal{Rule: ruleSleeveCash}},
 		{fiefs.ErrAccountCash, Refusal{Rule: ruleAccountCash}},
@@ -66,6 +76,10 @@ func refusals() []refused {
 		{fiefs.ErrModeConnection, Refusal{Rule: ruleAccountConnection}},
 		{fiefs.ErrAboveCeiling, Refusal{Rule: "lease_ceiling"}},
 		{fiefs.ErrNotAvailable, Refusal{Rule: "lease_usage"}},
+		{ErrFillKept, Refusal{Rule: "kept_fill"}},
+		{fiefs.ErrNotSettled, Refusal{Rule: "open_orders"}},
+		{fiefs.ErrLimitNotWider, Refusal{Rule: "drawdown_limit"}},
+		{fiefs.ErrExitUncovered, Refusal{Rule: "exit_reserve"}},
 		{fiefs.ErrNoValue, Refusal{Rule: ruleFiefValue}},
 		{fiefs.ErrAboveValue, Refusal{Rule: ruleFiefValue}},
 		{fiefs.ErrTransition, Refusal{Rule: ruleFiefState}},

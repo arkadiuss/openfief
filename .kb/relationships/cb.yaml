@@ -1420,3 +1420,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dfde6f3cf072
+  - type: executable_for
+    from: SYM-approval-cmd-core-budgetledger-test-ledgersources-holdsigner
+    to: TEST-core-fief-signer
+    created_at: 2026-12-25T10:26:57.085Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65e9f1fc7b1b
+  - type: covered_by
+    from: SYM-approval-views-ui-killapproval-killclearwords
+    to: TEST-ui-kill-clear
+    created_at: 2026-12-25T12:11:14.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec20c0211717
+  - type: implements
+    from: SYM-approval-views-ui-killapproval-killclearwords
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:11:14.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be4d666a0392
+  - type: specified_by
+    from: REQ-attention-order-not-asked
+    to: SCEN-execution-orders-asked-bounded
+    created_at: 2026-12-25T17:15:58.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37521ae141bc

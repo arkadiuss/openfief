@@ -1561,6 +1561,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7e39c96f1eb7
   - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-testnewfiefwhoserulesend
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:30:13.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe145557565a
+  - type: executable_for
     from: SYM-fp-test-eodhd-testatickereodhdneverknowsislookedforonce
     to: TEST-plugins-eodhd-listings
     created_at: 2026-12-25T17:11:14.968Z

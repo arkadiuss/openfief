@@ -100,7 +100,7 @@ func tradingActionKinds() map[AuditAction][]RefKind {
 	decided := of(RefIntent, RefPolicyVersion, RefRule, RefChange, RefCause, RefApproval)
 	return map[AuditAction][]RefKind{
 		ActionIntentSubmitted:   decided,
-		ActionIntentChanged:     decided,
+		ActionIntentChanged:     append(slices.Clone(decided), RefFill),
 		ActionOrderChanged:      of(RefIntent, RefAccount, RefOrder, RefChange, RefCause, RefApproval),
 		ActionFillBooked:        of(RefIntent, RefFill),
 		ActionFillKept:          of(RefIntent, RefFill, RefCause),
@@ -153,7 +153,7 @@ func ChangeWords() []string {
 func CauseWords() []string {
 	return []string{
 		// Of a suspension, a voided approval or a cancel.
-		"kill", "lease_breach", "drawdown_limit", "reconciliation_mismatch", "passkey_removed", "halt", "cancel", "expire",
+		"kill", "lease_breach", "drawdown_limit", "reconciliation_mismatch", "passkey_removed", "taken_back", "halt", "cancel", "expire",
 		// Of a breach.
 		"past_limit", "past_order", "past_reservation", "past_lease", "past_holdings", "past_fee_schedule", "fee_not_checked",
 		// Of a kept fill, and of a report of the broker's.

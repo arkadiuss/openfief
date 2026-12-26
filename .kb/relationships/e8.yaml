@@ -1337,6 +1337,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-80ad26d0a00d
   - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-testorderisaskedonlywhenitwaits
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:10:18.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c30fa0a46174
+  - type: executable_for
     from: SYM-tradeatt-cmd-core-fiefattention-test-newtoldledger
     to: TEST-core-fief-attention
     created_at: 2026-12-24T19:40:50.257Z

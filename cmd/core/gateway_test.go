@@ -266,13 +266,15 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	noErr(t, "the fiefs' accounts", err)
 	fresh := executionapp.NewFreshness(accounts, store, f.params, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
-	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.outbox).WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{}), f.outbox)
+	changes := fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, f.outbox).
+		WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
+	l := executionapp.New(fiefStore, store.Store, sources, changes, f.sources, f.outbox)
 	var broker executionapp.Broker = f.brokers
 	if f.through != nil {
 		broker = f.through
 	}
 	g := executionapp.NewGateway(&executionapp.GatewayDeps{
-		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: broker, Accounts: accounts, Books: f.sources,
+		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: broker, Accounts: accounts, Books: f.sources, Signers: f.sources,
 		Outbox: f.outbox, Now: now,
 	}, f.params)
 	return replica{gateway: g, ledger: l, fiefStore: fiefStore, gatewayStore: store}

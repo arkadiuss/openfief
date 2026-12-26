@@ -333,8 +333,8 @@ func (p *fiefPages) readFief(ctx context.Context, l fiefsapp.Listed, around *fie
 }
 
 // thesis returns the versions of the thesis id, or none when it can't be read:
-// the page then says so, and the fief still shows. The version approved is left out
-// when its text isn't the one the owner signed (D-244).
+// the page then says so, and the fief still shows. So it does when the text of the version
+// approved isn't the one the owner signed (D-244), since none of its versions can be trusted.
 func (p *fiefPages) thesis(ctx context.Context, id string, approved fiefs.ThesisVersion) []views.FiefThesisVersion {
 	t, err := p.theses.Get(ctx, id)
 	if err != nil {
@@ -346,7 +346,7 @@ func (p *fiefPages) thesis(ctx context.Context, id string, approved fiefs.Thesis
 		v := &t.Versions[i]
 		if v.Number == approved.Number && v.Draft.SHA256() != approved.SHA256 {
 			p.log.LogAttrs(ctx, slog.LevelError, "a fief's thesis isn't the text the owner approved")
-			continue
+			return nil
 		}
 		out = append(out, views.FiefThesisVersion{
 			Version: v.Number, Statement: v.Draft.Statement, Horizon: string(v.Draft.Horizon),

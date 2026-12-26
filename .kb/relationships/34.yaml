@@ -1511,6 +1511,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13d109af63be
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-difference-check
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-25T02:35:44.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-088b7b031124
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-difference-check
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:35:44.298Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7de9d66a5c5c
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-difference-check
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:35:44.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa6bede88a2c
+  - type: covered_by
+    from: SYM-approval-cmd-core-orderapproval-orderapprovals-unsent
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:25:43.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d15c39e10aa7
+  - type: implements
+    from: SYM-approval-cmd-core-orderapproval-orderapprovals-unsent
+    to: REQ-identity-removal-owes-unacted
+    created_at: 2026-12-25T17:25:43.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-065c80d99afd
   - type: implements
     from: SYM-fp-eodhd-watermark-listing
     to: REQ-plugins-eodhd-kept-listing
@@ -1553,3 +1588,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6e307067abe2
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefrequested-pendingrequests
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-26T03:28:54.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cf7296140e1
+  - type: implements
+    from: SYM-approval-cmd-core-fiefrequested-pendingrequests
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-26T03:28:55.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc2454f5228e

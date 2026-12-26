@@ -133,6 +133,78 @@ func oweEnd(ctx context.Context, store ApprovalEnds, kinds ApprovalKinds, next *
 	return nil
 }
 
+// oweVoids notes in the transaction ctx carries, which removes the passkey credentialID,
+// which used approvals it signed the contexts that asked are still to take back as far as
+// nothing acted on them (ApprovalRules.Voider), and returns those.
+func (a *Auth) oweVoids(ctx context.Context, credentialID []byte) ([]identity.ApprovalID, error) {
+	used, err := a.store.UsedApprovals(ctx, credentialID)
+	if err != nil {
+		return nil, fmt.Errorf("listing the used approvals of a passkey: %w", err)
+	}
+	return a.oweVoidsOf(ctx, used)
+}
+
+// endRound ends the round of approvals and every open request in the transaction ctx carries,
+// and is oweVoids for the used approvals of that round, whichever passkey signed them. Those of
+// an earlier round were taken back as that ended.
+func (a *Auth) endRound(ctx context.Context) ([]identity.ApprovalID, error) {
+	if err := a.store.EndApprovalRound(ctx); err != nil {
+		return nil, fmt.Errorf("taking every approval back: %w", err)
+	}
+	used, err := a.store.UsedInEndedRound(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("listing the used approvals: %w", err)
+	}
+	return a.oweVoidsOf(ctx, used)
+}
+
+// oweVoidsOf is oweVoids for the approvals used.
+func (a *Auth) oweVoidsOf(ctx context.Context, used []identity.ApprovalSummary) ([]identity.ApprovalID, error) {
+	var owed []identity.ApprovalID
+	acted := a.actedOn(ctx, used)
+	for i := range used {
+		if !a.kinds.voids(used[i].Kind) || acted(&used[i]) {
+			continue
+		}
+		if err := a.store.OweEnd(ctx, used[i].ID, a.now().UTC()); err != nil {
+			return nil, fmt.Errorf("noting the owed voiding of approval %s: %w", used[i].ID, err)
+		}
+		owed = append(owed, used[i].ID)
+	}
+	return owed, nil
+}
+
+// actedOn returns which of used the contexts say were acted on already, as far as the kind
+// says it (ApprovalRules.Unacted), asking each kind once. The passkey is gone from the
+// transaction ctx carries by then, so nothing is acted on any more that isn't already. A
+// context that can't tell keeps no passkey from being removed: none of its kind counts as
+// acted on then.
+func (a *Auth) actedOn(ctx context.Context, used []identity.ApprovalSummary) func(*identity.ApprovalSummary) bool {
+	open := map[identity.ApprovalKind]map[identity.ApprovalID]bool{}
+	for i := range used {
+		kind := used[i].Kind
+		unacted := a.kinds[kind].Unacted
+		if _, asked := open[kind]; asked || unacted == nil {
+			continue
+		}
+		open[kind] = nil
+		var ids []identity.ApprovalID
+		err := within(ctx, a.store, func(ctx context.Context) error {
+			var err error
+			ids, err = unacted(ctx)
+			return err
+		})
+		if err != nil {
+			continue
+		}
+		open[kind] = make(map[identity.ApprovalID]bool, len(ids))
+		for _, id := range ids {
+			open[kind][id] = true
+		}
+	}
+	return func(s *identity.ApprovalSummary) bool { return open[s.Kind] != nil && !open[s.Kind][s.ID] }
+}
+
 // letGoSoon has the contexts let go of ids, which the owner's call just ended
 // and committed, so what they hold isn't held until the job's next run. A
 // failure is no failure of that call: the end stands and stays owed, and the

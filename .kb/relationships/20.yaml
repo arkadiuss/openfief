@@ -1280,6 +1280,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-35f2b48f9380
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-signedautonomy
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:09:35.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-948c7e6750e4
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-signedautonomy
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:09:35.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ed9b6189155
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-signedautonomy
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:09:35.756Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1b7828d6d74
   - type: executable_for
     from: SYM-gateway-cmd-core-handholds-test-testtotalroundedtogrosze
     to: TEST-core-hand-holds
@@ -1441,6 +1462,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17edbf50eb8f
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalprices-server-pricesof
+    to: TEST-ui-approval-prices
+    created_at: 2026-12-25T07:47:54.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e97218c82b1f
+  - type: implements
+    from: SYM-approval-views-ui-approvalprices-server-pricesof
+    to: REQ-ui-approval-prices
+    created_at: 2026-12-25T07:47:54.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c076acefd8c
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-orderworld-notasked
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:27:26.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9952a5372a38
   - type: executable_for
     from: SYM-rights-cmd-core-authzsync-test-testplacementsyncpassesidson
     to: TEST-core-authz-sync

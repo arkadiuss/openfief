@@ -62,7 +62,7 @@ func newSaleFixture(t *testing.T) *saleFixture {
 	_, err = f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
 	noErr(t, "suspending", err)
 	f.ins, f.quotes = ins, &quotesOf{ledgerSources: f.sources, has: ins}
-	f.sales = executionapp.New(f.store, executionpg.New(joined(f.pool)), f.quotes, f.fiefs, f.outbox)
+	f.sales = executionapp.New(f.store, executionpg.New(joined(f.pool)), f.quotes, f.fiefs, f.sources, f.outbox)
 	return f
 }
 

@@ -1476,6 +1476,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f51314fcd77f
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-reapproval-test-testreapprovalrefuseswhatisnotwhole
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:18:37.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58da0b4345e3
+  - type: executable_for
+    from: SYM-approval-cmd-core-killapproval-test-testlaterkilloutlivestheclear
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:13:34.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d59663e0075
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefkillrequests-test-testkillendswhattheownerwasasked
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:30:31.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3367ad12a5af
   - type: covered_by
     from: SYM-gateway-execution-app-handorders-handanswer
     to: TEST-core-hand-orders

@@ -1826,6 +1826,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0a94fe1e4ac2
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-signedday
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:36:09.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2313103c3068
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-signedday
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:36:09.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8682da7132cf
   - type: executable_for
     from: SYM-gateway-cmd-core-auditwriter-test-testrefusedentryistoldfromanoutage
     to: TEST-core-audit-writer

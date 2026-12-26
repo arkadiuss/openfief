@@ -19,6 +19,9 @@ import (
 // fails with fiefs.ErrModeConnection, and any other one fails while that can't be read.
 // Only for draft_only it isn't asked for, since every account allows that: lowering a
 // fief to it waits for no account.
+// A more autonomous mode is only for the agent the fief is leased to
+// (fiefsapp.Fiefs.SameAgent).
+// In manual the owner places by hand what waits, so the requests to approve those orders end.
 // Moving out of manual fails with execution.ErrIntentWaits while an intent
 // awaits the owner; the fief's lock keeps one from being reserved meanwhile.
 //
@@ -36,14 +39,15 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 		if err != nil {
 			return fmt.Errorf("reading the fief's open intents: %w", err)
 		}
-		if to != fiefs.ModeDraftOnly {
-			if d.Connection, err = l.money.Connection(ctx, s.was); err != nil {
-				return fmt.Errorf("asking for the account's connection: %w", err)
-			}
+		if d.Connection, err = l.connectionFor(ctx, s.was, to); err != nil {
+			return err
 		}
 		next, moved, err := execution.ChangeMode(&s.was.Fief, to, d.Connection, by, intentsOf(open))
 		if err != nil {
 			return fmt.Errorf("the fief: %w", err)
+		}
+		if err := l.trusts(ctx, s.was, to); err != nil {
+			return err
 		}
 		s.next = next
 		s.decide(d)
@@ -51,8 +55,55 @@ func (l *BudgetLedger) ChangeMode(ctx context.Context, fief fiefs.ID, to fiefs.M
 			// Only an intent not yet routed moves, so it has no order.
 			s.changed = append(s.changed, Placed{Intent: moved[i]})
 		}
+		s.placed = placedByHand(to, open)
 		return nil
 	})
+}
+
+// connectionFor returns whether the account of was has a trading connection, empty for
+// draft_only, which every account allows.
+func (l *BudgetLedger) connectionFor(ctx context.Context, was *fiefsapp.Record, to fiefs.Mode) (fiefs.Connection, error) {
+	if to == fiefs.ModeDraftOnly {
+		return "", nil
+	}
+	c, err := l.money.Connection(ctx, was)
+	if err != nil {
+		return "", fmt.Errorf("asking for the account's connection: %w", err)
+	}
+	return c, nil
+}
+
+// trusts fails when to is more autonomous than the mode of the fief of was and its agent isn't
+// the one the fief is leased to.
+func (l *BudgetLedger) trusts(ctx context.Context, was *fiefsapp.Record, to fiefs.Mode) error {
+	if !was.Fief.Mode.Raises(to) {
+		return nil
+	}
+	if err := l.money.SameAgent(ctx, was); err != nil {
+		return fmt.Errorf("a more autonomous mode: %w", err)
+	}
+	return nil
+}
+
+// placedByHand returns the intents of open that wait and that the owner places by hand once
+// the fief is in mode to: none but in manual.
+func placedByHand(to fiefs.Mode, open []Placed) []execution.IntentID {
+	if to != fiefs.ModeManual {
+		return nil
+	}
+	return awaiting(open)
+}
+
+// awaiting returns those of the intents that wait for the owner's approval, the agent's alone,
+// in their order.
+func awaiting(open []Placed) []execution.IntentID {
+	var out []execution.IntentID
+	for i := range open {
+		if in := &open[i].Intent; in.State == execution.StateAwaitingApproval && in.Origin == execution.OriginAgent {
+			out = append(out, in.ID)
+		}
+	}
+	return out
 }
 
 // ChangeSettings changes a fief's gains setting, ceiling and drawdown limit, on
@@ -286,7 +337,7 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	if err != nil {
 		return fmt.Errorf("valuing the fief: %w", err)
 	}
-	if bad := l.leaseTo(ctx, s.was, d); bad != nil {
+	if bad := l.leaseTo(ctx, s.was, r.AgentUID, d); bad != nil {
 		return bad
 	}
 	asked := *r
@@ -314,15 +365,17 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 }
 
 // leaseTo keeps with the decision d the trading connection of the fief's account and the
-// install of its agent, as they are now.
-func (l *BudgetLedger) leaseTo(ctx context.Context, was *fiefsapp.Record, d *fiefsapp.Decision) error {
+// install of its agent, as they are now. signed is the UID of the one the owner signed for.
+func (l *BudgetLedger) leaseTo(ctx context.Context, was *fiefsapp.Record, signed string, d *fiefsapp.Decision) error {
 	var err error
 	if d.Connection, err = l.money.Connection(ctx, was); err != nil {
 		return fmt.Errorf("asking for the account's connection: %w", err)
 	}
-	if d.AgentUID, err = l.money.AgentInstall(ctx, was); err != nil {
+	agent, err := l.money.AgentInstall(ctx, was, signed)
+	if err != nil {
 		return fmt.Errorf("naming the agent: %w", err)
 	}
+	d.AgentUID = agent.UID
 	return nil
 }
 
@@ -400,6 +453,9 @@ func askedReactivation(r *fiefs.Reactivation) string {
 	}
 	for _, id := range sortedNames(namesOf(r.AnsweredFills)) {
 		asked = fiefsapp.Asked(asked, "fill:"+strconv.Quote(id))
+	}
+	if r.AgentUID != "" {
+		asked = fiefsapp.Asked(asked, "agent:"+r.AgentUID)
 	}
 	if r.Rules != nil {
 		// Left out otherwise, as in the decisions stored before a reactivation could bring rules.

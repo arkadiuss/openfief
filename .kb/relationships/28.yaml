@@ -1616,6 +1616,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c3b5000c1471
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-rulesetsaying
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:23:32.726Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-005342ab617a
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefruleapproval-rulesetsaying
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T06:23:32.795Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55e5a150281d
+  - type: implements
+    from: SYM-approval-cmd-core-fiefruleapproval-rulesetsaying
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:23:32.838Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ecfee68ce1b
   - type: executable_for
     from: SYM-gateway-cmd-core-budgetledger-test-ledgersources-symbols
     to: TEST-core-agent-intent-text
@@ -1777,3 +1798,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63776dbef4d1
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-submission
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:11:48.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84cc786aa37b
+  - type: implements
+    from: SYM-m1-execution-app-submit-submission
+    to: REQ-execution-intent-session-close
+    created_at: 2026-12-26T02:11:49.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f89badcc9270

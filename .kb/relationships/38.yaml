@@ -1575,6 +1575,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5f5c4b4de971
   - type: covered_by
+    from: SYM-approval-fiefs-app-valued-fiefs-valued
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:34:39.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fa360fd3d2f
+  - type: implements
+    from: SYM-approval-fiefs-app-valued-fiefs-valued
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:34:39.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58199b206feb
+  - type: covered_by
     from: SYM-gateway-cmd-core-auditwriter-auditwriter
     to: TEST-core-audit-writer
     created_at: 2026-12-25T14:32:21.748Z
@@ -1679,6 +1693,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07e18c201df0
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalprices-pricestate
+    to: TEST-ui-approval-prices
+    created_at: 2026-12-25T07:47:01.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80ad3cd1a2d1
+  - type: implements
+    from: SYM-approval-views-ui-approvalprices-pricestate
+    to: REQ-ui-approval-prices
+    created_at: 2026-12-25T07:47:01.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19d1d32f8016
+  - type: covered_by
+    from: SYM-approval-execution-app-placing-gateway-void
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:01:05.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b6514d037d1
+  - type: implements
+    from: SYM-approval-execution-app-placing-gateway-void
+    to: REQ-execution-order-approval-void
+    created_at: 2026-12-25T14:01:05.325Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eee7d5397fe
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-order-order
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T14:05:43.519Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c236c404d3cd
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-order-order
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:05:43.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-883ed00b398d
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderapproval-test-checkedorders
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:09:26.393Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92da06e74696
+  - type: executable_for
+    from: SYM-approval-views-ui-approvalthesisnow-test-orderpage
+    to: TEST-ui-order-thesis-since
+    created_at: 2026-12-25T15:37:47.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef13d9562ca2
+  - type: executable_for
+    from: SYM-approval-attention-app-unaskedorders-test-testordersnotaskedaretold
+    to: TEST-attention-order-not-asked
+    created_at: 2026-12-25T17:29:20.537Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5d4d10b8d43
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-budget-excess
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T18:55:53.036Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73ab8ea93699
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-budget-excess
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-25T18:55:53.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c98cb3d287da
   - type: implements
     from: SYM-mp-attention-leadingcount
     to: REQ-attention-missing-prices-item

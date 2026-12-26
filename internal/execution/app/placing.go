@@ -120,8 +120,10 @@ type attempt struct {
 	Placement
 
 	intent execution.Intent
+	// approval is the owner's approval that the intent was routed on, empty without one.
+	approval fiefs.Approval
 	// stopped says the order is to be placed no more. expired says that it was too late
-	// for it, and that it is withdrawn already.
+	// for it, or that its approval is void, and that it is withdrawn already.
 	stopped, expired bool
 	// held is why the order has to wait, nil when it doesn't (Gateway.held).
 	held error
@@ -448,7 +450,7 @@ func (g *Gateway) beginLocked(ctx context.Context, a *attempt, rec *fiefsapp.Rec
 	if err != nil {
 		return false, fmt.Errorf("reading the intent: %w", err)
 	}
-	a.intent, a.Account = p.Intent, rec.Fief.Account
+	a.intent, a.approval, a.Account = p.Intent, p.Approval, rec.Fief.Account
 	a.Ref = refOf(rec, &p.Intent)
 	if a.expired, err = g.expired(ctx, &p); err != nil {
 		return false, err
@@ -566,6 +568,9 @@ func (g *Gateway) beginFirst(ctx context.Context, a *attempt) (bool, error) {
 	if a.held != nil && !a.stopped {
 		return false, nil
 	}
+	if void, err := g.void(ctx, a); err != nil || void {
+		return false, err
+	}
 	mine, err := g.store.Begin(ctx, &a.Placement, g.now().UTC())
 	if err != nil {
 		return false, fmt.Errorf("storing the attempt: %w", err)
@@ -574,6 +579,55 @@ func (g *Gateway) beginFirst(ctx context.Context, a *attempt) (bool, error) {
 		return false, nil
 	}
 	return true, g.sending(ctx, a)
+}
+
+// void withdraws the order of a, the first attempt at it, when the passkey that signed its
+// approval is gone, and says whether it did. Otherwise a removal of that passkey waits until
+// the attempt is stored: an order goes out before the passkey does, or not at all (D-276).
+func (g *Gateway) void(ctx context.Context, a *attempt) (bool, error) {
+	if a.stopped || a.approval == "" {
+		return false, nil
+	}
+	err := g.signers.HoldSigner(ctx, a.approval)
+	if !errors.Is(err, fiefsapp.ErrSignerGone) {
+		return false, err //nolint:wrapcheck // the port says what failed
+	}
+	a.expired = true
+	return true, g.expire(ctx, a)
+}
+
+// VoidApproval withdraws the order of the routed intent id that the owner's approval by
+// routed, since the passkey that signed it was removed or the owner took their approvals back
+// (D-276). It ends as an expired one
+// does. An order that was tried already stands, whatever became of it: the approval was
+// acted on. Run books what comes of it.
+func (g *Gateway) VoidApproval(ctx context.Context, id execution.IntentID, by fiefs.Approval) error {
+	fief, err := g.intents.Fief(ctx, id)
+	if err != nil {
+		return fmt.Errorf("finding the intent: %w", err)
+	}
+	err = g.inTx(ctx, func(ctx context.Context) error { return g.voidLocked(ctx, fief, id, by) })
+	if err != nil {
+		return fmt.Errorf("voiding the approval of an order: %w", err)
+	}
+	return nil
+}
+
+// voidLocked does what VoidApproval does under the fief's lock, which it takes.
+func (g *Gateway) voidLocked(ctx context.Context, fief fiefs.ID, id execution.IntentID, by fiefs.Approval) error {
+	rec, err := g.fiefs.Lock(ctx, fief)
+	if err != nil {
+		return fmt.Errorf("locking the fief: %w", err)
+	}
+	p, err := g.intents.Intent(ctx, id)
+	if err != nil {
+		return fmt.Errorf("reading the intent: %w", err)
+	}
+	if p.Approval != by || p.Order != nil || p.Intent.State != execution.StateRouted || p.Intent.Route != execution.RouteBroker {
+		return nil
+	}
+	_, err = g.withdrawFirst(ctx, &p.Intent, refOf(&rec, &p.Intent), rec.Fief.Account, asked{event: execution.EventExpire})
+	return err
 }
 
 // held returns why the intent's order has to wait, nil when it doesn't, but for the audit

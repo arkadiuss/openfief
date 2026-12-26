@@ -192,8 +192,8 @@ func (a agentsOn) MayActivate(context.Context) error { return a.why }
 // everyAgent is a cluster in which every agent is installed, each once.
 type everyAgent struct{}
 
-func (everyAgent) AgentInstall(_ context.Context, agent fiefsapp.AgentID) (string, error) {
-	return "uid-of-" + string(agent), nil
+func (everyAgent) AgentInstall(_ context.Context, agent fiefsapp.AgentID) (fiefsapp.AgentInstall, error) {
+	return fiefsapp.AgentInstall{UID: "uid-of-" + string(agent), Image: "registry.example/" + string(agent) + ":1", At: time.Date(2026, time.November, 1, 9, 0, 0, 0, time.UTC)}, nil
 }
 
 // TestNoFiefBecomesActiveWhileAgentsAreOff checks D-212 on both steps that make a fief
@@ -206,7 +206,7 @@ func TestNoFiefBecomesActiveWhileAgentsAreOff(t *testing.T) {
 	f := newLedgerFixture(t)
 	f.approved(t, "f1", "agent-1", "sleeve-1")
 	intents := executionpg.New(joined(f.pool))
-	bare := fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.outbox).WithAgentInstalls(everyAgent{})
+	bare := fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.sources, f.outbox).WithAgentInstalls(everyAgent{})
 	on, off := f.fiefs, map[string]*fiefsapp.Fiefs{
 		"off": bare.WithAgentSwitch(agentsOn{errAgentsToggleOff}), "not known": bare.WithAgentSwitch(agentsOn{errMCPDown}), "no switch": bare,
 	}
@@ -231,7 +231,7 @@ func TestNoFiefBecomesActiveWhileAgentsAreOff(t *testing.T) {
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
 	again := &fiefs.Reactivation{Approval: newApproval(), Mode: fiefs.ModeApproveEach}
 	refused("approving again", fiefs.StateSuspended, func(s *fiefsapp.Fiefs) error {
-		_, againErr := executionapp.New(f.store, intents, f.sources, s, f.outbox).Reapprove(t.Context(), "f1", again)
+		_, againErr := executionapp.New(f.store, intents, f.sources, s, f.sources, f.outbox).Reapprove(t.Context(), "f1", again)
 		return againErr //nolint:wrapcheck // the test wants the error itself
 	})
 	l, err := fiefs.NewLease(zloty(t, "4000"))

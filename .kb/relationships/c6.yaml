@@ -1575,6 +1575,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-0f1fe1734473
   - type: executable_for
+    from: SYM-approval-cmd-core-killapproval-test-testownerclearsakill
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:13:05.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-971dfa2bb271
+  - type: executable_for
+    from: SYM-approval-fiefs-lease-test-testfeesofanorderarejudgedtogether
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T18:57:28.090Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35c32ccd8f4f
+  - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-contract-test-contract-wantnoagent
     to: TEST-identity-fief-rights
     created_at: 2026-12-25T11:53:40.463Z
@@ -1665,6 +1679,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-992c26d09774
+  - type: covered_by
+    from: SYM-approval-execution-postgres-judged-store-judgeddifferences
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-26T01:15:21.007Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4d677676ab9
+  - type: implements
+    from: SYM-approval-execution-postgres-judged-store-judgeddifferences
+    to: REQ-fiefs-order-difference
+    created_at: 2026-12-26T01:15:21.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5ce8667aeee
   - type: executable_for
     from: SYM-fp-test-plugins-fiefinstruments-outcome
     to: TEST-plugins-fief-instruments
@@ -1686,3 +1714,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2033556af3f9
+  - type: covered_by
+    from: SYM-gateway-cmd-core-fiefcalendar-simulatedvenue-nextclose
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:09:18.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a85d8ee731c1
+  - type: implements
+    from: SYM-gateway-cmd-core-fiefcalendar-simulatedvenue-nextclose
+    to: REQ-execution-intent-session-close
+    created_at: 2026-12-26T02:09:18.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1bd914d97bda
+  - type: covered_by
+    from: SYM-gateway-cmd-core-fiefcalendar-simulatedvenue-nextclose
+    to: TEST-core-order-approval
+    created_at: 2026-12-26T03:15:53.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-256e4ff5c016
+  - type: implements
+    from: SYM-gateway-cmd-core-fiefcalendar-simulatedvenue-nextclose
+    to: REQ-execution-order-asked
+    created_at: 2026-12-26T03:15:53.331Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba7861ed698f

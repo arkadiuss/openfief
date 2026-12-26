@@ -1477,6 +1477,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-58b443ca7bbb
   - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-testreapprovalsayswhenitwascompared
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T11:08:29.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b05d8858b4c
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testmanualmodeendstherequest
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:27:36.153Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51b1eb341940
+  - type: executable_for
     from: SYM-rights-internal-identity-app-thesisgrants-test-testthesisgrantsendwiththeirholdersaccess
     to: TEST-core-thesis-grants-end
     created_at: 2026-12-25T15:43:10.942Z

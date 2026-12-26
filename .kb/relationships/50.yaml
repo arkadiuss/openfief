@@ -1428,6 +1428,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d178d5a37c3d
   - type: covered_by
+    from: SYM-approval-views-ui-approvalprices-lateston
+    to: TEST-ui-approval-prices
+    created_at: 2026-12-25T07:48:32.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09d296a3ff8d
+  - type: implements
+    from: SYM-approval-views-ui-approvalprices-lateston
+    to: REQ-ui-approval-prices
+    created_at: 2026-12-25T07:48:32.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35e6a1959034
+  - type: covered_by
+    from: SYM-approval-fiefs-app-askingkills-clearedkill-same
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:06:25.241Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dc9258637fa
+  - type: implements
+    from: SYM-approval-fiefs-app-askingkills-clearedkill-same
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:06:25.540Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d84e1d110ab8
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-newfiefapprovalworldwith
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:12:08.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a841432f9ad
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testreleasedorderendsitsrequest
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:27:55.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-077fd4d6e319
+  - type: covered_by
     from: SYM-m1-execution-app-ports-attempted
     to: TEST-core-fief-rate-flood
     created_at: 2026-12-25T06:00:46.326Z
@@ -1462,6 +1504,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f447a0efdf6
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-newfiefapprovalworldwith
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:27:00.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-722794d77250
   - type: implements
     from: SYM-fp-viewsv1-fieftradable-protoreflect
     to: REQ-ui-fief-without-price

@@ -36,16 +36,11 @@ type noteKey struct {
 
 // match matches what isn't matched yet.
 func (b *handBook) match() execution.HandMatches {
-	book := execution.HandBook{Orders: b.open}
+	book := execution.HandBook{Orders: b.open, Lost: b.lost()}
 	taken := map[fiefs.FillID]bool{}
 	for i := range b.fills {
-		f := &b.fills[i]
-		names := b.names(f)
-		for _, id := range names {
+		for _, id := range b.names(&b.fills[i]) {
 			taken[id] = true
-		}
-		if !slices.ContainsFunc(names, b.has) {
-			book.Lost = append(book.Lost, execution.LostTrade{Intent: f.Intent, Trade: f.Import})
 		}
 	}
 	for id, t := range b.trades {
@@ -61,6 +56,80 @@ func (b *handBook) match() execution.HandMatches {
 	return book.Match()
 }
 
+// lost returns what the import lost of the matched transactions, for each intent the units that
+// it has under no name any more. A bank may bring back several as one, or one as several.
+func (b *handBook) lost() []execution.LostTrade {
+	var out []execution.LostTrade
+	for i := range b.fills {
+		f := &b.fills[i]
+		if b.has(f.Trade) {
+			continue
+		}
+		j := slices.IndexFunc(out, func(l execution.LostTrade) bool { return l.Intent == f.Intent })
+		if j < 0 {
+			j = len(out)
+			out = append(out, execution.LostTrade{Intent: f.Intent, Trade: f.Import})
+			out[j].Trade.Quantity = kernel.Quantity{}
+		}
+		units := out[j].Trade.Quantity.Add(f.Import.Quantity)
+		for _, id := range b.names(f) {
+			if t := b.trades[id]; t != nil {
+				units = units.Sub(t.Quantity)
+			}
+		}
+		out[j].Trade.Quantity = units
+	}
+	return slices.DeleteFunc(out, func(l execution.LostTrade) bool { return l.Trade.Quantity.Sign() <= 0 })
+}
+
+// lostLike returns which lost transaction of m's intent m's stands for: one of its units, or else
+// the first that has no other name yet, or the first.
+func (b *handBook) lostLike(m *execution.HandMatch) fiefs.FillID {
+	var gone, bare []*HandFill
+	for i := range b.fills {
+		if f := &b.fills[i]; f.Intent == m.Intent && !b.has(f.Trade) {
+			gone = append(gone, f)
+			if !slices.ContainsFunc(b.names(f), b.has) {
+				bare = append(bare, f)
+			}
+		}
+	}
+	if i := slices.IndexFunc(bare, func(f *HandFill) bool { return f.Import.Quantity.Equal(b.trades[m.Trade].Quantity) }); i >= 0 {
+		return bare[i].Trade
+	}
+	for _, f := range append(bare, gone...) {
+		return f.Trade
+	}
+	return ""
+}
+
+// placed takes the waiting intent id as marked at the time at as placed on the day on.
+func (b *handBook) placed(id execution.IntentID, on kernel.Date, at time.Time) {
+	for i := range b.open {
+		if o := &b.open[i]; o.Intent == id && o.Placed.IsZero() && !o.Ended {
+			o.Placed, o.Marked = on, at
+		}
+	}
+}
+
+// fitting returns what the import has for the intent id.
+func (b *handBook) fitting(id execution.IntentID) Fits {
+	var out Fits
+	found := b.match()
+	for _, f := range found.Fills {
+		if f.Intent == id {
+			out.Fills = append(out.Fills, *b.trades[f.Trade])
+		}
+	}
+	for i := range found.Held {
+		pair := execution.HandMatch{Intent: id, Trade: found.Held[i].Trade}
+		if slices.ContainsFunc(found.Held, func(h execution.HeldTrade) bool { return h.HandMatch == pair }) {
+			out.Held = append(out.Held, found.Held[i])
+		}
+	}
+	return out
+}
+
 // has says whether the import has the transaction.
 func (b *handBook) has(id fiefs.FillID) bool { return b.trades[id] != nil }
 
@@ -69,7 +138,7 @@ func (b *handBook) has(id fiefs.FillID) bool { return b.trades[id] != nil }
 func (b *handBook) names(f *HandFill) []fiefs.FillID {
 	out := []fiefs.FillID{f.Trade}
 	for i := range b.answers {
-		if a := &b.answers[i]; a.Is && a.Intent == f.Intent && a.Trade != f.Trade {
+		if a := &b.answers[i]; a.Is && a.Intent == f.Intent && a.InsteadOf == f.Trade {
 			out = append(out, a.Trade)
 		}
 	}
@@ -142,6 +211,10 @@ func (h *HandOrders) readOrders(ctx context.Context, b *handBook) error {
 			return err
 		}
 	}
+	asked := b.asked()
+	for i := range b.open {
+		b.open[i].Asked = asked[b.open[i].Intent]
+	}
 	return nil
 }
 
@@ -205,7 +278,10 @@ func (h *HandOrders) readWaiting(ctx context.Context, b *handBook) error {
 // readEnded adds the intents that ended while they waited, with the transactions held for them by
 // then: a suspension or a kill takes the owner's answer from no question.
 func (h *HandOrders) readEnded(ctx context.Context, b *handBook) error {
-	for id, trades := range b.asked() {
+	for id := range b.asked() {
+		if slices.ContainsFunc(b.open, func(o execution.HandOrder) bool { return o.Intent == id }) {
+			continue
+		}
 		p, err := h.ledger.store.Intent(ctx, id)
 		if err != nil {
 			return fmt.Errorf("reading an intent: %w", err)
@@ -214,14 +290,14 @@ func (h *HandOrders) readEnded(ctx context.Context, b *handBook) error {
 			continue
 		}
 		o := handOrderOf(&p.Intent)
-		o.Ended, o.Asked = true, trades
+		o.Ended = true
 		b.open = append(b.open, o)
 	}
 	return nil
 }
 
 // asked returns the transactions the owner was asked about and didn't say no to, for each intent
-// that isn't open or filled.
+// that isn't filled.
 func (b *handBook) asked() map[execution.IntentID][]fiefs.FillID {
 	out := map[execution.IntentID][]fiefs.FillID{}
 	for key := range b.notes {
@@ -229,9 +305,7 @@ func (b *handBook) asked() map[execution.IntentID][]fiefs.FillID {
 		if key.kind != eventHeld || !b.has(m.Trade) || b.filled(m.Intent) || b.answered(m, false) {
 			continue
 		}
-		if !slices.ContainsFunc(b.open, func(o execution.HandOrder) bool { return o.Intent == m.Intent }) {
-			out[m.Intent] = append(out[m.Intent], m.Trade)
-		}
+		out[m.Intent] = append(out[m.Intent], m.Trade)
 	}
 	return out
 }
@@ -284,21 +358,25 @@ func (l *BudgetLedger) placedAfterAll(ctx context.Context, p *PlacedByHand) (fie
 	return fief, err
 }
 
-// cancelByHand ends the marked intent id with nothing filled, in the transaction ctx carries.
+// cancelByHand ends the marked intent id with nothing filled but the parts booked already, in the transaction ctx carries.
 func (l *BudgetLedger) cancelByHand(ctx context.Context, id execution.IntentID, session fiefsapp.OwnerSessionID) error {
 	at, err := l.now(ctx)
 	if err != nil {
 		return err
 	}
 	_, err = l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
-		if p.Intent.Route != execution.RouteByHand || p.Order != nil {
+		var filled kernel.Quantity
+		if p.Order != nil {
+			filled = p.Order.Filled()
+		}
+		if p.Intent.Route != execution.RouteByHand || (p.Order != nil && p.Order.State != execution.OrderPartiallyFilled) {
 			return ErrNotByHand
 		}
 		if kept := l.noneKept(ctx, s.was.Fief.ID, p.names); kept != nil {
 			return kept
 		}
 		s.session = session
-		return s.cancel(p, execution.EventCancel, &execution.Confirmation{At: at.Truncate(time.Microsecond), Reference: "owner", Received: 1})
+		return s.cancel(p, execution.EventCancel, &execution.Confirmation{Filled: filled, At: at.Truncate(time.Microsecond), Reference: "owner", Received: 1})
 	})
 	if err != nil {
 		return err

@@ -88,7 +88,13 @@ func (f *handFixture) imported(t *testing.T, txs ...ledger.Transaction) {
 // lost has the import lose the transaction 7 of 3 March.
 func (f *handFixture) lost(t *testing.T) {
 	t.Helper()
-	gone, err := ledger.NewDeletion(imported(t, "7", 3))
+	f.gone(t, "7")
+}
+
+// gone has the import lose the transaction id of 3 March.
+func (f *handFixture) gone(t *testing.T, id string) {
+	t.Helper()
+	gone, err := ledger.NewDeletion(imported(t, id, 3))
 	noErr(t, "the deletion", err)
 	f.imported(t, gone)
 }
@@ -189,14 +195,14 @@ func TestTransactionImportedBeforeTheMarking(t *testing.T) {
 	t.Parallel()
 	f := newHandFixture(t)
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
-	if _, fits, err := f.hand.Fitting(t.Context(), "buy-1", marchDay(t, 2)); err != nil || fits {
-		t.Errorf("with nothing imported something fits: %t, %v", fits, err)
+	if fits, err := f.hand.Fitting(t.Context(), "buy-1", marchDay(t, 2)); err != nil || len(fits.Fills)+len(fits.Held) > 0 {
+		t.Errorf("with nothing imported something fits: %v, %v", fits, err)
 	}
 	f.bought(t, "7", 3, 10, "1000")
-	shown, fits, err := f.hand.Fitting(t.Context(), "buy-1", marchDay(t, 2))
+	shown, err := f.hand.Fitting(t.Context(), "buy-1", marchDay(t, 2))
 	noErr(t, "looking", err)
-	if !fits || shown.ID != trade(t, "7") {
-		t.Errorf("%s fits: %t, want the transaction 7", shown.ID, fits)
+	if len(shown.Fills) != 1 || shown.Fills[0].ID != trade(t, "7") {
+		t.Errorf("what fits is %v, want the transaction 7", shown)
 	}
 	f.want(t, "buy-1", "awaiting_approval")
 	wantMatched(t, f.mark(t, "buy-1"), &executionapp.Matched{Fills: []execution.HandMatch{first(t)}})

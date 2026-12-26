@@ -1623,6 +1623,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-523c38976d85
+  - type: verified_by
+    from: SCEN-execution-order-approval-taken
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T13:55:08.543Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58a84da1a918
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-wantsleeve
     to: TEST-identity-reconcile-at-once
@@ -1630,6 +1637,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7a637a5cc96
+  - type: covered_by
+    from: SYM-approval-fiefs-app-agentinstalls-agentinstall-same
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:24:01.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f665864da21
+  - type: implements
+    from: SYM-approval-fiefs-app-agentinstalls-agentinstall-same
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:24:02.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d24cbf0ce7f
   - type: executable_for
     from: SYM-fq-test-eodhd-testanunreadableusagewaitsfortheevening
     to: TEST-plugins-eodhd-later
@@ -1637,3 +1658,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79f96877fbb2
+  - type: covered_by
+    from: SYM-gateway-execution-handparts-matching-fillof
+    to: TEST-execution-hand-parts
+    created_at: 2026-12-26T01:47:44.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e956ea53eebc
+  - type: covered_by
+    from: SYM-gateway-execution-handparts-matching-fillof
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:47:44.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c3d584709bc
+  - type: implements
+    from: SYM-gateway-execution-handparts-matching-fillof
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:47:44.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a657cceddf2

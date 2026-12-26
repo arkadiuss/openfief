@@ -5,7 +5,7 @@ covers:
   - internal/kernel/**
 ---
 
-The kernel, `internal/kernel`, holds the few value types that every bounded context needs: exact decimal numbers, currencies, money, quantities and calendar dates, and the rule of what a record's ID looks like (`IsRecordID`). It exists so that no code anywhere does money arithmetic in `float64`, every amount carries its currency, and a date never drifts with a time zone. It is pure: no I/O, no clock, no logging.
+The kernel, `internal/kernel`, holds the few value types that every bounded context needs: exact decimal numbers, currencies, money, quantities and calendar dates, and the rule of what a record's ID looks like (`IsRecordID`), which nothing that starts as one of OpenFief's secrets meets. It exists so that no code anywhere does money arithmetic in `float64`, every amount carries its currency, and a date never drifts with a time zone. It is pure: no I/O, no clock, no logging.
 
 ## Concepts
 
@@ -25,7 +25,7 @@ The kernel never picks a mode or a number of places on its own. Tax rules, NBP t
 
 **Divide last, round once.** A quotient is rarely exact (1 / 3), so `Quo` always takes a number of places and a rounding mode. Callers keep the numerator exact and divide last, so a result is rounded exactly once. For example, a bond's accrued interest of 100 × 5.35% × 100 days / 365 is computed as 535 / 365 and rounded half-up to 1.47.
 
-**[Currency](../glossary.md).** An ISO 4217 alphabetic code such as PLN or USD. The kernel checks the format (three upper-case ASCII letters), not membership in the current ISO list, so a new or historic code in a broker statement doesn't stop an import.
+**[Currency](../glossary.md).** An ISO 4217 alphabetic code such as PLN or USD. The kernel checks the format (three upper-case ASCII letters), not membership in the current ISO list, so a new or historic code in a broker statement doesn't stop an import. `Currency.Places` says how many decimal places its smallest unit has: two, none for a currency such as JPY, or three for one such as KWD.
 
 **[Money](../glossary.md).** An exact amount in one currency. Money keeps its original currency (D-20): nothing in the kernel converts. Adding, subtracting or comparing amounts in two currencies is an error, not a silently wrong number. Converting is an explicit FX step in [valuation](valuation.md), with a rate and a date.
 
@@ -41,7 +41,7 @@ Each type is a small struct with unexported fields, so its contents can only be 
 |---|---|
 | [decimal.go](../../internal/kernel/decimal.go) | `Decimal`, `ParseDecimal`, `NewDecimal`, `RoundingMode` and `Round` |
 | [quotient.go](../../internal/kernel/quotient.go) | `Decimal.Quo`, division rounded once |
-| [currency.go](../../internal/kernel/currency.go) | `Currency`, `ParseCurrency` |
+| [currency.go](../../internal/kernel/currency.go) | `Currency`, `ParseCurrency`, `Currency.Places` |
 | [money.go](../../internal/kernel/money.go) | `Money`, `NewMoney`, `ParseMoney`, `CurrencyMismatchError` |
 | [quantity.go](../../internal/kernel/quantity.go) | `Quantity`, `NewQuantity`, `ParseQuantity` |
 | [date.go](../../internal/kernel/date.go) | `Date`, `NewDate`, `ParseDate` |
@@ -70,6 +70,7 @@ classDiagram
     -code string
     +Equal(o) bool
     +IsZero() bool
+    +Places() int32
   }
   class Money {
     -amount Decimal

@@ -1469,6 +1469,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-602bad757b48
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalprices-approvalprices
+    to: TEST-ui-approval-prices
+    created_at: 2026-12-25T07:46:41.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-970a5c716391
+  - type: implements
+    from: SYM-approval-views-ui-approvalprices-approvalprices
+    to: REQ-ui-approval-prices
+    created_at: 2026-12-25T07:46:41.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f980fea46283
   - type: executable_for
     from: SYM-gateway-cmd-core-handorders-test-testmanualmodefromintenttofill
     to: TEST-core-hand-orders

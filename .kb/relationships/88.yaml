@@ -1350,6 +1350,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d8b2df504f6
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-holdscommit
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T02:37:52.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd7ea963f1b6
   - type: verified_by
     from: SCEN-core-trading-audit-foreign-ids
     to: TEST-core-trading-audit
@@ -1560,6 +1567,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33b1bc13bbbb
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-parts-install
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-26T01:25:28.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-982aa2e75a81
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-parts-install
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:25:28.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c7e507c6db2
   - type: implements
     from: SYM-fq-eodhd-latermarks-step
     to: REQ-plugins-eodhd-holdings-all-day
@@ -1588,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d6cb78b3d4c5
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T03:13:00.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d0bc6580206
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
+    to: REQ-fiefs-event-names-thesis
+    created_at: 2026-12-26T03:13:00.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05167d0e7860

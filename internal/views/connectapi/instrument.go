@@ -73,6 +73,9 @@ func pbInstrumentPrice(p *views.InstrumentPrice) *viewsv1.InstrumentPrice {
 	if in, ok := views.ListingOf(p.Instrument); ok {
 		out.Instrument = pbInstrument(in)
 	}
+	if p.Volume != nil {
+		out.Volume = p.Volume.String()
+	}
 	return out
 }
 

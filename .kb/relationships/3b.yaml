@@ -1428,6 +1428,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8e46c34524d1
   - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-reapproval
+    to: TEST-approval-formats
+    created_at: 2026-12-24T23:16:04.497Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8b87f0c6c8b
+  - type: verified_by
+    from: SCEN-execution-order-request-ends
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:15:33.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c77c5cc9909
+  - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fiefs-test-testalateplacementendsnoagentanew
     to: TEST-identity-fief-placed-late
     created_at: 2026-12-25T13:27:57.613Z

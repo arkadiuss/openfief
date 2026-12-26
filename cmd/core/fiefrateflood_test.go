@@ -341,7 +341,7 @@ func TestAnIntentThatLandsLateKeepsItsAttempt(t *testing.T) {
 	noErr(t, "holding up the commit", err)
 
 	losing := &losingStore{clockedStore: f.store, landed: make(chan error, 1)}
-	losingLedger := executionapp.New(losing, executionpg.New(joined(f.pool)), &ruledSources{ledgerSources: f.sources, FiefRules: executionapp.NewFiefRules(f.store)}, f.fiefs, f.outbox)
+	losingLedger := executionapp.New(losing, executionpg.New(joined(f.pool)), &ruledSources{ledgerSources: f.sources, FiefRules: executionapp.NewFiefRules(f.store)}, f.fiefs, f.sources, f.outbox)
 	s, failed := f.submission(t, "fief-1", "over", execution.SideBuy, 1), make(chan error, 1)
 	go func() {
 		_, err := losingLedger.Submit(t.Context(), s)

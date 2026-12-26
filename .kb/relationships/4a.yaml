@@ -1462,6 +1462,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56cd8799fda9
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-holdsigner
+    to: TEST-core-fief-signer
+    created_at: 2026-12-25T10:24:05.313Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d7845f76aaf
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-holdsigner
+    to: TEST-identity-approval-signer
+    created_at: 2026-12-25T10:24:05.400Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbaa64d6a274
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-holdsigner
+    to: REQ-fiefs-activation-signer
+    created_at: 2026-12-25T10:24:05.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d953fd49709f
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-order-ordersubject
+    to: TEST-approval-order-format
+    created_at: 2026-12-25T14:06:03.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dfecf9b1df3
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-order-ordersubject
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:06:03.959Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-695c1b8214f1
   - type: executable_for
     from: SYM-gateway-execution-reconcile-test-testmaskeddifferenceisexplainedforawhile
     to: TEST-execution-compare-with-broker

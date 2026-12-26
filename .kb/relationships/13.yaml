@@ -1763,6 +1763,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e0df982cb2a5
+  - type: specified_by
+    from: REQ-fiefs-signed-rules
+    to: SCEN-fiefs-signed-rules
+    created_at: 2026-12-25T06:21:30.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdad00d51c80
   - type: executable_for
     from: SYM-rights-cmd-core-fiefsync-test-placedfixture-work
     to: TEST-core-fief-projection
@@ -1819,3 +1826,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7d000d19f42f
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-next
+    to: TEST-execution-hand-parts
+    created_at: 2026-12-26T01:48:52.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d7b55601fac
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-next
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:48:52.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a8ddff611c2
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-next
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:48:52.564Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ecdd39744552

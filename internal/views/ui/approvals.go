@@ -126,6 +126,9 @@ type approvalData struct {
 	// Requested is when it was asked for, and Rule the ID of the rule that refused
 	// it, if one did.
 	Requested, Rule string
+	// RuleSays is what the refusal means and what the owner can do, empty for a rule this UI
+	// has no words for.
+	RuleSays string
 	// NoPrices says why the instruments of the new fief it asks for would get no price;
 	// empty when a connector is told them, and for every other request.
 	NoPrices string
@@ -136,6 +139,22 @@ type approvalData struct {
 	Shown string
 	// Action is the path the page's forms and its script post under.
 	Action string
+	// Thesis is the text of the thesis version it names, nil when it names none, and
+	// named that version.
+	Thesis *approvalThesis
+	named  *approvals.Thesis
+	// Worth is what the fief worthOf is worth now, nil for a request that shows no worth or
+	// is over.
+	Worth   *approvalWorth
+	worthOf string
+	// ThesisSince says whether the thesis of the order it is about changed since, empty for a
+	// request that is about no order or is over, and written is the version the order names.
+	ThesisSince string
+	written     *writtenUnder
+	// Prices say of each instrument it names whether there is a close and a volume now, nil
+	// for a request that names none or is over, and listed are those instruments.
+	Prices *approvalPrices
+	listed []approvals.Listed
 }
 
 // approvalRoutes maps the approvals' pages and what the owner decides there, every
@@ -292,6 +311,7 @@ func (s *server) approvalPage(w http.ResponseWriter, r *http.Request, sess sessi
 		return
 	}
 	data := s.describeApproval(got)
+	s.readBeside(r.Context(), sess, data)
 	if r.URL.Query().Has(notWithdrawnParam) && data.Status.Unused {
 		data.Status = notWithdrawn(data.Status)
 	}
@@ -316,8 +336,36 @@ func (s *server) getApproval(ctx context.Context, sess session, id string) (*ide
 	return got.Msg, nil
 }
 
+// readBeside reads what stands on the page of a request beside its content: the text of the
+// thesis it names, without which it can't be approved there, and while it is open what the
+// fief is worth now, whether the thesis of an order changed since and what prices there are of
+// its instruments. None of these three holds the owner up for longer than a page's reads may take together.
+func (s *server) readBeside(ctx context.Context, sess session, data *approvalData) {
+	if data.named != nil {
+		data.Thesis = s.thesisSigned(ctx, sess, data.named)
+		if data.Thesis.Missing != "" {
+			data.Shown = ""
+		}
+	}
+	if !data.Status.Open {
+		return
+	}
+	ctx, cancel := context.WithTimeout(ctx, s.approvalsTime)
+	defer cancel()
+	if data.worthOf != "" {
+		data.Worth = s.worthNow(ctx, sess, data.worthOf)
+	}
+	if data.written != nil {
+		data.ThesisSince = s.thesisSince(ctx, sess, data.written)
+	}
+	if len(data.listed) > 0 {
+		data.Prices = s.pricesOf(ctx, sess, data.listed)
+	}
+}
+
 // describeApproval returns a request as its page shows it. It has a digest to
-// approve it with only when it is open and every part of it is in words.
+// approve it with only when it is open and every part of it is in words. When it names a
+// thesis, the caller takes the digest away again unless it shows the text.
 func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approvalData {
 	a, content := got.GetApproval(), got.GetContent()
 	hash := sha256.Sum256(content)
@@ -327,7 +375,7 @@ func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approval
 			Expires: when(a.GetExpiresAt().AsTime()), Status: statusOf(a, s.now()),
 		},
 		Hash: hex.EncodeToString(hash[:]), ID: a.GetId(), Subject: a.GetSubject(), Format: a.GetContentFormat(),
-		Requested: exactly(a.GetRequestedAt().AsTime()), Rule: a.GetRefusedByRule(), ExpiresExact: exactly(a.GetExpiresAt().AsTime()),
+		Requested: exactly(a.GetRequestedAt().AsTime()), Rule: a.GetRefusedByRule(), RuleSays: refusedWords(a.GetRefusedByRule()), ExpiresExact: exactly(a.GetExpiresAt().AsTime()),
 		Action: approvalPath(a.GetId()), NotText: !utf8.Valid(content),
 	}
 	if !d.NotText {
@@ -339,6 +387,7 @@ func (s *server) describeApproval(got *identityv1.GetApprovalResponse) *approval
 		return d
 	}
 	d.Known, d.Asks, d.About, d.Does = true, words.Asks, shownText(words.About), words.Does
+	d.named, d.worthOf, d.written, d.listed = words.Thesis, words.WorthOf, words.written, words.Instruments
 	for _, f := range words.Facts {
 		d.Facts = append(d.Facts, approvalFact{Label: f.Label, Value: shownText(f.Value)})
 	}
@@ -360,7 +409,7 @@ func approvalStatuses() map[identityv1.ApprovalState]approvalStatus {
 		identityv1.ApprovalState_APPROVAL_STATE_OPEN:        {Tone: answer.ToneWarn, Label: "Waiting for you", Says: "It waits for you until {expires}. Until you approve it, nothing is done.", Open: true},
 		identityv1.ApprovalState_APPROVAL_STATE_APPROVED:    {Tone: answer.ToneOK, Label: "Approved, not used yet", Says: "You approved it at {decided}. What it asks for is not done yet, and can be until {expires}. You can still take your approval back.", Unused: true},
 		identityv1.ApprovalState_APPROVAL_STATE_DENIED:      {Tone: answer.ToneNeutral, Label: "Denied", Says: "You denied it at {decided}. Nothing was done."},
-		identityv1.ApprovalState_APPROVAL_STATE_USED:        {Tone: answer.ToneOK, Label: "Done", Says: "What it asks for was done with your approval, once. The approval can't be used again."},
+		identityv1.ApprovalState_APPROVAL_STATE_USED:        {Tone: answer.ToneOK, Label: "Used", Says: "OpenFief acted on your approval at {decided}. It can't be used again. What became of it since isn't shown here: an order may still have been withdrawn before it was sent, and a fief stopped before it started."},
 		identityv1.ApprovalState_APPROVAL_STATE_EXPIRED:     {Tone: answer.ToneNeutral, Label: "Expired", Says: "Its time ran out at {expires} before it was done. Nothing was done, and it can't be approved any more."},
 		identityv1.ApprovalState_APPROVAL_STATE_SUPERSEDED:  {Tone: answer.ToneNeutral, Label: "Replaced", Says: "A newer request about the same record took its place. Nothing was done with this one, and it can't be approved any more."},
 		identityv1.ApprovalState_APPROVAL_STATE_WITHDRAWN:   {Tone: answer.ToneNeutral, Label: "Withdrawn", Says: "Either OpenFief no longer asks, or the approval was taken back: by you, by signing out everywhere, or by removing the passkey that signed it. Nothing was done, and it can't be approved any more."},
@@ -449,11 +498,105 @@ func (s *server) approvalFinish(w http.ResponseWriter, r *http.Request, sess ses
 		return
 	}
 	if why := got.Msg.GetNotTaken(); why != nil {
-		s.jsonError(w, r, http.StatusConflict, "Not approved: the rule “"+why.GetRule()+"” can't be checked now (“"+why.GetReason()+
-			"”). Nothing was done and your signature was dropped. The request still waits, so you can try again later.")
+		s.jsonError(w, r, http.StatusConflict, notTakenWords(why))
 		return
 	}
 	s.jsonRedirect(w, r, approvalPath(got.Msg.GetApproval().GetId()))
+}
+
+// refusedWords says what it means that the rule refused a request the owner signed, and what
+// they can do.
+func refusedWords(rule string) string {
+	switch rule {
+	case "changed_since":
+		return "Something this request names changed after you were asked, such as the fief itself or what you settled by hand. Nothing was done. Look at it as it is now, and ask again."
+	case "agent_installed":
+		return "The fief's agent isn't installed, so nobody would be there to use its money. Nothing was done. Install the agent's plugin, and ask again."
+	case "agent_replaced":
+		return "The plugin of the fief's agent was installed again, so it is another agent than the one you were asked about, or the one the fief is leased to. " +
+			"Nothing was done. The new one can do nothing with the fief unless you approve a request that names it. " +
+			"If the fief is active, kill the agent, clear the kill, and make the fief active again: that request names the new one."
+	case "too_much_by_hand":
+		return "One request can't name every order and fill you have to judge, so this fief can't be made active again. " +
+			"Either you settled too much by hand since you last approved it, or the name that an agent or a broker gave an order or a fill is too long. Nothing was done. " +
+			"What is left is to revoke the fief, take over what it holds, and lease a new one."
+	case "too_many_rules":
+		return "The rules name more instruments than one request can hold. Nothing was done. Ask again with fewer."
+	case "rule_set":
+		return "The fief has no rules that hold, so nothing its agent sends could be checked. Nothing was done. Ask again with new rules."
+	case "rule_set_expired":
+		return "The rules had ended by the time you approved, so they would allow nothing. Nothing was done. Ask again with a later end."
+	case "kept_fill":
+		return "The broker reported a fill that the fief's books lack. Nothing was done. Say whether it is the fief's, and then ask again."
+	case "drawdown_limit":
+		return "The fief is too far below its highest value for this drawdown limit. Nothing was done. Ask again with a wider limit, or once it has recovered."
+	}
+	return refusedOrderWords(rule)
+}
+
+// refusedOrderWords is refusedWords for an order.
+func refusedOrderWords(rule string) string {
+	switch rule {
+	case "order_expired":
+		return "It was too late for this order when you approved. Nothing was done, and it isn't sent."
+	case "order_state":
+		return "The order didn't wait for your approval any more, as when its agent withdrew it or a kill ended it, or the fief's mode has changed since. Nothing was done."
+	}
+	if words, ok := orderRules()[rule]; ok {
+		return "The fief's rules deny this order now: " + words + ". It isn't sent, and the money it held is free again. The agent is told which rule it was."
+	}
+	return ""
+}
+
+// orderRules say what an order that a pre-trade rule denies has against it, by the rule's ID.
+func orderRules() map[string]string {
+	return map[string]string{
+		"instrument.allow-list": "they no longer let the agent buy its instrument",
+		"price-band":            "its limit price is too far from the latest price",
+		"no-leverage":           "the fief hasn't the money, or the units, for it",
+		"minimum-liquidity":     "its instrument trades too little for its size",
+		"scope.side":            "they no longer allow its side",
+		"scope.max-notional":    "it is larger than one purchase may be",
+		"scope.expiry":          "they have ended",
+	}
+}
+
+// notTakenWords says why a request the owner signed still waits, and what to do about it.
+func notTakenWords(why *identityv1.ApprovalNotTaken) string {
+	if why.GetRule() == "waiting_intents" {
+		return "Not approved: the fief has orders that wait for your decision. Decide on each of those first, and then approve this request again. " +
+			"Nothing was done and your signature was dropped."
+	}
+	if why.GetRule() == "kill" && why.GetReason() == "unfinished" {
+		return "Not approved: the kill hasn't stopped every fief it reaches yet. It goes on by itself, so approve this request again a little later. " +
+			"Nothing was done and your signature was dropped."
+	}
+	if words := waitingForAgentWords(why.GetRule()); words != "" {
+		return "Not approved: " + words + " Then approve this request again. Nothing was done and your signature was dropped."
+	}
+	const again = "Nothing was done and your signature was dropped. The order still waits, so you can approve it again until this request ends."
+	switch {
+	case why.GetRule() == "pre_trade_rules":
+		return "Not approved: the fief's rules or the prices they need can't be read now. " + again
+	case why.GetRule() == "fief_state" && why.GetReason() == "not_active":
+		return "Not approved: the fief isn't active, so none of its orders goes out. " + again
+	case orderRules()[why.GetRule()] != "":
+		return "Not approved: OpenFief lacks the prices or the volumes that a rule of the fief needs for this order (“" + why.GetReason() + "”). " + again
+	}
+	return "Not approved: the rule “" + why.GetRule() + "” can't be checked now (“" + why.GetReason() +
+		"”). Nothing was done and your signature was dropped. The request still waits, so you can try again later."
+}
+
+// waitingForAgentWords says what the owner does first about a request that waits for its fief's
+// agent by the rule, and nothing for any other rule.
+func waitingForAgentWords(rule string) string {
+	switch rule {
+	case "agents":
+		return "agents are off. Turn them on in Settings first."
+	case "agent_installed":
+		return "OpenFief doesn't know yet which agents are installed. Wait a little."
+	}
+	return ""
 }
 
 // denyApproval denies an open request (DenyApproval). It takes no passkey, since a

@@ -1736,6 +1736,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8d4bfadc7883
   - type: covered_by
+    from: SYM-approval-views-ui-fiefreapproval-instrumentwords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:20:27.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7cd4e1ec5b3b
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-instrumentwords
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-24T23:20:27.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1591574007b0
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-approvesnew
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:28:51.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6dcd39cedea3
+  - type: covered_by
     from: SYM-gateway-execution-app-gateway-gateway-conflicts
     to: TEST-core-gateway-settings
     created_at: 2026-12-25T02:24:18.075Z
@@ -1861,13 +1882,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cbd3aeb05198
-  - type: executable_for
-    from: SYM-m1-cmd-core-fiefpages-test-testafiefshowsonlythethesisitsownerapproved
-    to: TEST-core-fief-pages
-    created_at: 2026-12-25T02:04:13.058Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-db56c4f2640a
   - type: covered_by
     from: SYM-rights-internal-identity-app-fiefs-grantpolicy-agentsenforced
     to: TEST-identity-fief-rights
@@ -1882,6 +1896,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94596c0a5739
+  - type: covered_by
+    from: SYM-approval-execution-app-orders-budgetledger-approvewith
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:00:50.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e52d43f0bf7e
+  - type: implements
+    from: SYM-approval-execution-app-orders-budgetledger-approvewith
+    to: REQ-execution-order-approval-taken
+    created_at: 2026-12-25T14:00:50.894Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd086e24ad20
+  - type: covered_by
+    from: SYM-approval-fiefs-app-lapsing-fiefs-stilllasts
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:32:40.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab84929a7127
+  - type: implements
+    from: SYM-approval-fiefs-app-lapsing-fiefs-stilllasts
+    to: REQ-fiefs-approval-lapses
+    created_at: 2026-12-25T16:32:40.405Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1be360ce634d
   - type: covered_by
     from: SYM-rights-cmd-core-fiefaccess-fiefaccess-repair
     to: TEST-core-fief-projection

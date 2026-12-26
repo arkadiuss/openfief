@@ -111,8 +111,8 @@ func newPlacedFixture(t *testing.T) *placedFixture {
 	intents := executionpg.New(joined(f.pool))
 	f.agents = &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one"}}}
 	f.access = fiefAccess{store: f.store, agents: f.agents, log: quiet()}
-	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, placing).WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.access)
-	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, placing)
+	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.sources, placing).WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.access)
+	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, f.sources, placing)
 	f.az = authorization{syncer: spicedb.NewSyncer(f.model)}
 	return f
 }
@@ -583,7 +583,7 @@ func TestNoFiefIsLeasedToNobody(t *testing.T) {
 	noErr(t, "clearing", f.clear(t, fiefsapp.Scope{Agent: "agent-1"}, newApproval()))
 	again := &fiefs.Reactivation{Approval: newApproval(), Mode: fiefs.ModeApproveEach}
 	refused("approving again", fiefs.StateSuspended, func(s *fiefsapp.Fiefs) error {
-		_, againErr := executionapp.New(f.store, executionpg.New(joined(f.pool)), f.sources, s, f.outbox).Reapprove(t.Context(), "f1", again)
+		_, againErr := executionapp.New(f.store, executionpg.New(joined(f.pool)), f.sources, s, f.sources, f.outbox).Reapprove(t.Context(), "f1", again)
 		return againErr //nolint:wrapcheck // the test wants the error itself
 	})
 }

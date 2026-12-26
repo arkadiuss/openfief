@@ -1448,6 +1448,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e9e9a8460c57
+  - type: executable_for
+    from: SYM-approval-views-ui-orderapproval-test-testrefusedordersayswhy
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T14:11:57.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-88c69f287cdc
+  - type: covered_by
+    from: SYM-approval-views-ui-approvalthesisnow-server-thesissince
+    to: TEST-ui-order-thesis-since
+    created_at: 2026-12-25T15:37:33.917Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba40586b73d7
+  - type: implements
+    from: SYM-approval-views-ui-approvalthesisnow-server-thesissince
+    to: REQ-ui-order-thesis-since
+    created_at: 2026-12-25T15:37:34.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c613d4daa656
+  - type: covered_by
+    from: SYM-approval-cmd-core-orderapproval-orderapprovals-ordersending
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T18:56:39.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52eb9d1539c1
+  - type: implements
+    from: SYM-approval-cmd-core-orderapproval-orderapprovals-ordersending
+    to: REQ-attention-order-not-asked
+    created_at: 2026-12-25T18:56:39.436Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d30fab6389a
   - type: specified_by
     from: REQ-decision-d250-4-rate-limit-counts-every-intent-taken
     to: SCEN-execution-rate-limit-stops-a-flood

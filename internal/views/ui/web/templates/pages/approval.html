@@ -14,14 +14,39 @@
   <dl class="facts">
     <div><dt>About</dt><dd>{{template "shown-text" .About}}</dd></div>
     {{range .Facts}}<div><dt>{{.Label}}</dt><dd>{{template "shown-text" .Value}}</dd></div>{{end}}
+    {{with .Worth}}<div data-approval-worth><dt>Worth now</dt><dd>{{if .Unread}}Not known: OpenFief gave no answer. Reload the page in a minute to see it.{{else}}{{with .Value}}<span class="mono">{{money .GetValue}}</span>, which is {{.GetFallPercentOfPeak}}% below its highest value, <span class="mono">{{money .GetPeak}}</span>, by the last prices OpenFief has.{{else}}Not known: OpenFief can't value the fief now.{{end}}{{end}} This isn't part of what you sign.</dd></div>{{end}}
+    {{with .ThesisSince}}<div data-approval-thesis-since><dt>The thesis now</dt><dd>{{.}} This isn't part of what you sign.</dd></div>{{end}}
     {{with .Rule}}<div><dt>Rule</dt><dd>{{template "shown-id" .}}</dd></div>{{end}}
+    {{with .RuleSays}}<div><dt>Why</dt><dd>{{.}}</dd></div>{{end}}
     <div><dt>Asked</dt><dd class="mono">{{.Requested}}</dd></div>
     <div><dt>Ends</dt><dd class="mono">{{.Expires}}</dd></div>
   </dl>
 </section>
-<section class="card" aria-labelledby="signed-title">
+{{with .Thesis}}<section class="card" aria-labelledby="thesis-title" data-approval-thesis>
+  <h2 id="thesis-title">The thesis it is for</h2>
+  {{if .Missing}}<p class="alert alert-warn" role="status">{{.Missing}} The request can't be approved here without it.</p>
+  {{else}}<p class="muted">The text of version {{.Version}}, as OpenFief keeps it. Its SHA-256 is the one you sign. It is a claim, which an agent may have written: nothing in it is said by OpenFief. If you change the thesis later, the fief follows your new text, within the terms you sign here.</p>
+  <dl class="facts">
+    <div><dt>Statement</dt><dd>{{template "shown-text" .Statement}}</dd></div>
+    <div><dt>Horizon</dt><dd>{{.Horizon}}</dd></div>
+    <div><dt>Instruments</dt><dd>{{range .Instruments}}{{template "shown-text" .}}{{end}}</dd></div>
+    <div><dt>Wrong if</dt><dd>{{range .Invalidation}}{{template "shown-text" .}}{{end}}</dd></div>
+    <div><dt>Sources</dt><dd>{{range .Sources}}{{template "shown-text" .}}{{end}}</dd></div>
+  </dl>{{end}}
+</section>
+{{end}}{{with .Prices}}<section class="card" aria-labelledby="prices-title" data-approval-prices>
+  <h2 id="prices-title">Prices of its instruments now</h2>
+  <p class="muted">The last day in the past {{.Days}} days that OpenFief has a close and a traded volume of. This is for you to know: it isn't part of what you sign.</p>
+  {{if .Lacking}}<p class="alert alert-warn" role="status" data-approval-lacking>At least one instrument has no close or no volume. Its price and its turnover may then not be known when the agent sends an order, and such an order is refused. You can approve all the same.</p>{{end}}
+  {{if .Unread}}<p class="alert alert-warn" role="status">OpenFief doesn't give the prices of every instrument now. Reload the page in a minute to see them. You can approve all the same.</p>{{end}}
+  <dl class="facts">
+    {{range .Listed}}<div><dt class="mono ident">{{.ISIN}} ({{.Symbol}})</dt><dd>Close: {{template "latest-price" .Close}}<br>Volume: {{template "latest-price" .Volume}}</dd></div>
+    {{end}}
+  </dl>
+</section>
+{{end}}<section class="card" aria-labelledby="signed-title">
   <h2 id="signed-title">{{if .Shown}}Exactly what you sign{{else}}Exactly what was asked{{end}}</h2>
-  <p class="muted">{{if .Known}}The words above are made from this text. {{end}}A signature is good for this text and this request alone. What stands in a frame comes from the request, not from OpenFief's own words. A sign such as <span class="shown-sign">·</span> stands for a blank that would not show.</p>
+  <p class="muted">{{if .Known}}The words above are made from this text{{if or .Worth .ThesisSince .Prices}}, except what is said to be no part of it{{end}}. {{end}}A signature is good for this text and this request alone. What stands in a frame comes from the request, not from OpenFief's own words. A sign such as <span class="shown-sign">·</span> stands for a blank that would not show.</p>
   {{if .NotText}}<p class="alert alert-warn">The content is not text, so it isn't shown.</p>{{else}}<div class="shown-content">{{template "shown-text" .Text}}</div>{{end}}
   <dl class="facts">
     <div><dt>SHA-256 of the text</dt><dd class="mono ident" data-approval-hash>{{.Hash}}</dd></div>
@@ -57,3 +82,4 @@
 {{end}}
 {{end}}
 {{end}}
+{{define "latest-price"}}{{if eq .State "exists"}}<span class="mono">{{.Day}}</span>{{else if eq .State "missing"}}none{{else}}not known now{{end}}{{end}}

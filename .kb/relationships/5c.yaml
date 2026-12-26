@@ -1568,6 +1568,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f0352ba58f0f
   - type: covered_by
+    from: SYM-approval-views-ui-approvalprices-latestprice
+    to: TEST-ui-approval-prices
+    created_at: 2026-12-25T07:47:18.758Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f02666d635b9
+  - type: implements
+    from: SYM-approval-views-ui-approvalprices-latestprice
+    to: REQ-ui-approval-prices
+    created_at: 2026-12-25T07:47:18.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-752f03eff6f7
+  - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-kill-test-testkillclearstays
+    to: TEST-approval-kill-clear-format
+    created_at: 2026-12-25T12:14:34.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6613f6c213f
+  - type: executable_for
+    from: SYM-approval-fiefs-lease-test-bookof
+    to: TEST-fiefs-budget
+    created_at: 2026-12-25T19:03:24.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db6f473a7928
+  - type: covered_by
     from: SYM-m1-execution-app-submit-budgetledger-holdattempt
     to: TEST-core-fief-rate-flood
     created_at: 2026-12-25T10:11:33.305Z
@@ -1637,3 +1665,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f7484e2a306c
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-asked
+    to: TEST-execution-hand-match
+    created_at: 2026-12-26T02:27:40.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fb708ec8467
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-asked
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:27:40.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9ee51e84c35
+  - type: implements
+    from: SYM-gateway-execution-handbook-handorder-asked
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-26T02:27:40.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0ee2b91811a

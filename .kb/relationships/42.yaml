@@ -1666,6 +1666,48 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-7876dd1cc3b5
   - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-notionalto
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:28:29.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b0740327391
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-signedtime
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T11:06:54.363Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8876c85bc892
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-signedtime
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T11:06:54.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55bb9807d967
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-signedtime
+    to: REQ-fiefs-comparison-seen
+    created_at: 2026-12-25T11:06:54.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f8ecc984d8e
+  - type: executable_for
+    from: SYM-approval-cmd-core-killapproval-test-fiefapprovalworld-wantcleared
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:13:20.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-19ba729c3473
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefkillrequests-test-testkillleavesotherfiefsrequests
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:30:55.353Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b163f51a1164
+  - type: executable_for
     from: SYM-rights-internal-identity-spicedb-grants-contract-test-countedschemas
     to: TEST-identity-schema-restored
     created_at: 2026-12-25T02:57:00.785Z

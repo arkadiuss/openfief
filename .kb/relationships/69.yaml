@@ -1253,6 +1253,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5ab687e969eb
   - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-answeredfill-same
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:15:30.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ff36cb64dfd
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-answeredfill-same
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T23:15:30.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-96b6a8c692cd
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-answeredfill-same
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:15:30.986Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b81b9feaba1
+  - type: covered_by
     from: SYM-m1-execution-app-agentview-agentanswer
     to: TEST-execution-agent-view
     created_at: 2026-12-24T19:51:53.306Z
@@ -1364,20 +1385,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-794c4fb1437e
-  - type: covered_by
-    from: SYM-approval-cmd-core-fiefapprovals-fiefmodes-changemode
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-24T14:51:43.958Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d2bdf988ff17
-  - type: implements
-    from: SYM-approval-cmd-core-fiefapprovals-fiefmodes-changemode
-    to: REQ-fiefs-asked-change-exact
-    created_at: 2026-12-24T14:51:43.993Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4c24540d0b49
   - type: implements
     from: SYM-m1-execution-app-selling-budgetledger-insertsales
     to: REQ-execution-owner-sale

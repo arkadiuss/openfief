@@ -49,9 +49,8 @@ func TestWhichVersionOfItsThesisAFiefShows(t *testing.T) {
 		approved int
 		want     views.FiefThesis
 	}{
-		"the approved one, though a newer exists": {[]views.FiefThesisVersion{one, two}, 1, views.FiefThesis{ID: "t", Text: one, Approved: 1, Latest: 2}},
+		"the latest, though an older is approved": {[]views.FiefThesisVersion{one, two}, 1, views.FiefThesis{ID: "t", Text: two, Approved: 1, Latest: 2}},
 		"the latest when none is recorded":        {[]views.FiefThesisVersion{one, two}, 0, views.FiefThesis{ID: "t", Text: two, Latest: 2}},
-		"no text rather than another version's":   {[]views.FiefThesisVersion{two}, 1, views.FiefThesis{ID: "t", Approved: 1, Latest: 2}},
 		"no text when it can't be read":           {nil, 1, views.FiefThesis{ID: "t", Approved: 1}},
 	} {
 		if diff := cmp.Diff(tt.want, views.NewFiefThesis("t", tt.versions, tt.approved)); diff != "" {

@@ -1364,6 +1364,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-68476bcbe5e9
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-rulechange-same
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:21:55.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f70b6ec19bb8
+  - type: covered_by
+    from: SYM-approval-fiefs-app-asked-rulechange-same
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-25T06:21:55.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b1f430d929e
+  - type: implements
+    from: SYM-approval-fiefs-app-asked-rulechange-same
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:21:55.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7d1601d3815
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-orderrules
+    to: TEST-ui-order-approval
+    created_at: 2026-12-25T14:07:06.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3c11ce3c41c
+  - type: implements
+    from: SYM-approval-views-ui-approvals-orderrules
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:07:07.077Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8df8328b83f
   - type: executable_for
     from: SYM-fq-test-eodhd-endof
     to: TEST-plugins-eodhd-later
@@ -1406,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-36e9817941d3
+  - type: covered_by
+    from: SYM-approval-execution-app-orders-budgetledger-feesofintent
+    to: TEST-core-order-fees
+    created_at: 2026-12-26T01:22:22.651Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05e62690fe46
+  - type: implements
+    from: SYM-approval-execution-app-orders-budgetledger-feesofintent
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-26T01:22:22.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5dc18cbfced8

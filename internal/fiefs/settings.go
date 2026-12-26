@@ -198,6 +198,10 @@ type Terms struct {
 	// Thesis is the version of the fief's thesis the owner approves it with. It is
 	// always named: the fief is stored with it (fiefs/app.Record).
 	Thesis ThesisVersion
+	// AgentUID is the install of the agent's plugin that the owner signed for, to which alone
+	// the fief is leased (fiefs/app.AgentInstalls). Empty names none, and leases it to the one
+	// there is: what the owner signs always names it (fiefs/app.Asking).
+	AgentUID string
 	// Gains is the fief's gains setting; empty takes GainsSweep.
 	Gains Gains
 	// Ceiling is the most the lease of a fief whose gains compound may grow

@@ -1357,6 +1357,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a48c490e1347
+  - type: specified_by
+    from: REQ-ui-refused-request-says-why
+    to: SCEN-ui-refused-request-says-why
+    created_at: 2026-12-24T23:08:02.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04534129b90b
+  - type: covered_by
+    from: SYM-approval-fiefs-app-reapproving-standingdifference-same
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:35:03.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bdda5345b55
+  - type: implements
+    from: SYM-approval-fiefs-app-reapproving-standingdifference-same
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:35:03.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bcd545a2981
   - type: covered_by
     from: SYM-fiefvalue-fiefs-app-worth-survey-look
     to: TEST-core-fief-value
@@ -1497,6 +1518,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e82dae015bf
+  - type: executable_for
+    from: SYM-approval-cmd-core-budgetledger-test-ledgersources-voidrequests
+    to: TEST-core-fief-kill-requests
+    created_at: 2026-12-25T16:31:54.600Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-394bf7e696e8
   - type: executable_for
     from: SYM-rights-cmd-core-thesisaccess-test-newthesesfixture
     to: TEST-core-thesis-grants-end

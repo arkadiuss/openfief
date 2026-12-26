@@ -1456,6 +1456,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e56c9eb6b5bf
   - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-askagainwith
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:28:54.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e58fae8a407e
+  - type: executable_for
     from: SYM-m1-cmd-core-simbrokerdatabase-test-everyday-closes
     to: TEST-core-simulated-broker-database
     created_at: 2026-12-25T01:05:49.970Z

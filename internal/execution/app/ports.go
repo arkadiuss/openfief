@@ -72,7 +72,7 @@ var (
 type Placed struct {
 	Intent execution.Intent
 	Order  *execution.Order
-	// ExpiresAt is the intent's own expiry (NewIntent), zero for none.
+	// ExpiresAt is the intent's end (NewIntent), zero for none.
 	ExpiresAt time.Time
 	// Approval is the owner's approval that the routing decision was made on, empty
 	// without one.
@@ -82,8 +82,9 @@ type Placed struct {
 // NewIntent is an intent to store for the first time.
 type NewIntent struct {
 	Intent execution.Intent
-	// ExpiresAt is its own expiry, zero for none and never its rule set's, and MaxFee the
-	// fee its agent expects, zero for the owner's own.
+	// ExpiresAt is its own expiry, or the end of the session it was meant for when its agent
+	// gave none (judge.ends), and never its rule set's. It is zero for one that has no end.
+	// MaxFee is the fee its agent expects, zero for the owner's own.
 	ExpiresAt time.Time
 	MaxFee    kernel.Money
 }
@@ -265,6 +266,9 @@ type Listings interface {
 	Unrouted(ctx context.Context, fief fiefs.ID) ([]execution.IntentID, error)
 	// OpenOrders returns the fief's orders that may still be filled.
 	OpenOrders(ctx context.Context, fief fiefs.ID) (OpenOrders, error)
+	// Unsent returns the owner's approvals of the intents that are routed and have no order
+	// at the broker yet, as far as the ledger knows: also of one just sent.
+	Unsent(ctx context.Context) ([]fiefs.Approval, error)
 	// Owners returns the fiefs that have the order o, by its broker ID and account, in no
 	// certain order: more than one when o names no account, and none when it has no
 	// broker ID.
@@ -297,6 +301,8 @@ type Fiefs interface {
 	Stopping
 
 	InTx(ctx context.Context, fn func(ctx context.Context) error) error
+	// InTxWaiting is InTx with no wait for any one lock longer than wait.
+	InTxWaiting(ctx context.Context, wait time.Duration, fn func(ctx context.Context) error) error
 	Read(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
 	Lock(ctx context.Context, id fiefs.ID) (fiefsapp.Record, error)
 	Save(ctx context.Context, c *fiefsapp.Change) error
@@ -316,6 +322,8 @@ type Stopping interface {
 	InTxToRecord(ctx context.Context, wait, all time.Duration, fn func(ctx context.Context) error) error
 	// InScope returns the fiefs a kill of scope has to stop, always in one order.
 	InScope(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
+	// Proposed returns the fiefs in scope that are only proposed, always in one order.
+	Proposed(ctx context.Context, scope fiefsapp.Scope) ([]fiefs.ID, error)
 	// Active says whether the fief is active, by its state alone, and false for one
 	// there is no row of.
 	Active(ctx context.Context, id fiefs.ID) (bool, error)
@@ -323,6 +331,16 @@ type Stopping interface {
 	// its rows can't be read, and for a kill voids the approval of one approved. It
 	// returns the state the fief is in then and whether that changed it.
 	Stop(ctx context.Context, id fiefs.ID, why fiefs.Suspension, at time.Time) (fiefs.State, bool, error)
+}
+
+// Requests are the approvals that wait for the owner, kept by who serves them.
+type Requests interface {
+	// VoidRequests ends every one about the fief itself, of whatever kind, so that none can be
+	// approved any more (D-275). It runs in the transaction ctx carries and takes the
+	// requests' locks, which come after the fief's, so it is called last.
+	VoidRequests(ctx context.Context, fief fiefs.ID) error
+	// VoidOrders does the same to those to approve an order of the intents.
+	VoidOrders(ctx context.Context, intents []execution.IntentID) error
 }
 
 // Money is what the use cases ask about a fief's money of the fiefs' own
@@ -339,8 +357,11 @@ type Money interface {
 	// ends. It comes before the kills over the fief and the fief itself.
 	LockCash(ctx context.Context, fief fiefs.ID) error
 	// AgentInstall returns the install of its agent's plugin that an approval leases the
-	// fief to, and fails when there is none and while it can't tell.
-	AgentInstall(ctx context.Context, r *fiefsapp.Record) (string, error)
+	// fief to, and fails when there is none, when it isn't the one signed names, if any, and
+	// while it can't tell.
+	AgentInstall(ctx context.Context, r *fiefsapp.Record, signed string) (fiefsapp.AgentInstall, error)
+	// SameAgent fails unless the agent installed now is the one the fief is leased to.
+	SameAgent(ctx context.Context, r *fiefsapp.Record) error
 	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't
 	// cover it as next, active again (D-285), and with fiefsapp.ErrSleeveCash when its
 	// sleeve can't afford the top-up in it, if there is one (D-238).
@@ -364,6 +385,9 @@ type Market struct {
 	Turnover *execution.Turnover
 	// Source is the connector instance the quote is from, empty with no quote.
 	Source string
+	// Closes is the end of the session that an order sent now would trade in, zero with no
+	// quote.
+	Closes time.Time
 }
 
 // Sources tells what an intent is checked against. Every method but PolicyVersion

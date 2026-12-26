@@ -1259,27 +1259,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eb772b0fb5da
-  - type: covered_by
-    from: SYM-gateway-fiefs-app-fiefs-approvedversion
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T23:14:39.482Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4353d621cfff
-  - type: covered_by
-    from: SYM-gateway-fiefs-app-fiefs-approvedversion
-    to: TEST-core-trading-audit-rebuild
-    created_at: 2026-12-24T23:14:39.579Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0fe9156c51f0
-  - type: implements
-    from: SYM-gateway-fiefs-app-fiefs-approvedversion
-    to: REQ-core-trading-audit-rebuilds
-    created_at: 2026-12-24T23:14:39.649Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-312fd0336381
   - type: executable_for
     from: SYM-gateway-execution-handmatch-test-handorder
     to: TEST-execution-hand-match
@@ -1427,6 +1406,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-870b141695c7
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-ruleset
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:24:19.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbf2f36844dd
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-ruleset
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:24:19.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30020f77d184
   - type: implements
     from: SYM-valuation-for-prices
     to: REQ-valuation-revaluation-triggers

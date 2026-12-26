@@ -72,6 +72,19 @@ func (s *Store) standing(ctx context.Context, agent string, sleeves []string) (a
 	return out, nil
 }
 
+// CountKills counts the kills of the scopes the fief is in, cleared or not.
+func (s *Store) CountKills(ctx context.Context, fief fiefs.ID) (int, error) {
+	var n int
+	err := s.db.QueryRow(ctx, `
+		SELECT count(*) FROM fiefs.kill k JOIN fiefs.fief f ON f.fief_id = $1
+		WHERE k.scope = 'global' OR (k.scope = 'agent' AND k.scope_id = f.agent_id) OR (k.scope = 'sleeve' AND k.scope_id = f.sleeve_id)`,
+		string(fief)).Scan(&n)
+	if err != nil {
+		return 0, fmt.Errorf("counting the kills: %w", err)
+	}
+	return n, nil
+}
+
 // scanScope reads the scope of a kill.
 func scanScope(row pgx.CollectableRow) (app.Scope, error) {
 	var (

@@ -25,6 +25,7 @@ import (
 	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
 	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
 	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
+	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
 
@@ -199,15 +200,20 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	cash := &fiefCash{
 		ledger: d.books, fills: intents, spent: store, sleeves: portfoliopg.New(db), connections: connections, today: valuationpg.TodayIn(d.loc, d.now),
 	}
-	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store}, d.changes.insert)
+	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store, theses: thesispg.New(db)}, d.changes.insert)
 	worth := fiefsapp.NewWorth(store, market.closes, d.loc)
-	f := fiefsapp.New(store, cash, cash, worth, intents, outbox).
+	asked, err := newApprovals(d.pool, nil, nil, d.now)
+	if err != nil {
+		return nil, err
+	}
+	signed := &fiefApprovals{approvals: asked}
+	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).
 		WithAgentInstalls(d.access.fiefs).WithAgentSwitch(newAgentGate(modelsapp.NewSettings(modelspg.New(db), nil), d.access.authorizer))
 	l := executionapp.New(store, intents, &tradingSources{
 		FiefRules: executionapp.NewFiefRules(store), MarketData: market.data, fiefFees: &fiefFees{fiefs: store, connections: connections},
 		Freshness:    executionapp.NewFreshness(accounts, intents, d.params, d.now),
 		auditStopped: &auditStopped{jobs: market.prices, log: identitypg.New(d.pool)},
-	}, f, outbox)
+	}, f, signed, outbox)
 	router := executionapp.NewRouter(l, unrouted(d.log))
 	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc}
 	return &trading{
@@ -215,7 +221,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 		driver: &intentDriver{rounds: router, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
 		broker: broker, connections: connections, fiefs: f, ledger: l, router: router, intents: &unnamedIntents{next: router, log: d.log},
 		gateway: executionapp.NewGateway(&executionapp.GatewayDeps{
-			Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Outbox: outbox, Now: d.now,
+			Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Signers: signed, Outbox: outbox, Now: d.now,
 			Broker: broker,
 		}, d.params),
 	}, nil

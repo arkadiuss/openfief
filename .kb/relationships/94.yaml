@@ -1595,6 +1595,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-214307cf4390
+  - type: verified_by
+    from: SCEN-ui-new-fief-shows-thesis
+    to: TEST-ui-approval-thesis
+    created_at: 2026-12-24T18:51:08.191Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba352577c6c8
+  - type: verified_by
+    from: SCEN-ui-new-fief-shows-thesis
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T18:51:08.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce583af4890a
+  - type: covered_by
+    from: SYM-m1-fiefs-app-fiefs-fiefs-apply
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-24T18:54:25.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3646a9e469df
+  - type: implements
+    from: SYM-m1-fiefs-app-fiefs-fiefs-apply
+    to: REQ-fiefs-event-names-thesis
+    created_at: 2026-12-24T18:54:25.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ded5ec06381c
   - type: implements
     from: SYM-m1-demo-prices-prices
     to: REQ-demo-prices-fixed-by-day
@@ -1665,6 +1693,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c2b895a50485
+  - type: covered_by
+    from: SYM-approval-execution-app-ledger-budgetledger-endorderrequests
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T17:21:43.868Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a5bc17c4726f
+  - type: implements
+    from: SYM-approval-execution-app-ledger-budgetledger-endorderrequests
+    to: REQ-execution-order-request-ends
+    created_at: 2026-12-25T17:21:44.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aeb7fd92143
   - type: implements
     from: SYM-mp-eodhd-missing
     to: REQ-plugins-eodhd-quota

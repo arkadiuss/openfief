@@ -1497,6 +1497,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5337676eee6e
+  - type: covered_by
+    from: SYM-approval-fiefs-app-askingkills-clearedkill
+    to: TEST-core-kill-clear-approval
+    created_at: 2026-12-25T12:06:02.385Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50a1cd505c42
+  - type: implements
+    from: SYM-approval-fiefs-app-askingkills-clearedkill
+    to: REQ-fiefs-kill-clear-approval
+    created_at: 2026-12-25T12:06:02.494Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9d27742077d
+  - type: covered_by
+    from: SYM-approval-fiefs-app-lapsing-approvedfiefs
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:33:10.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3cb5a46a0b1b
+  - type: implements
+    from: SYM-approval-fiefs-app-lapsing-approvedfiefs
+    to: REQ-fiefs-approval-lapses
+    created_at: 2026-12-25T16:33:10.922Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63684485936b
   - type: implements
     from: SYM-views-pb-missing-prices-kind-type
     to: REQ-ui-missing-prices
@@ -1539,3 +1567,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6fcec84c89ff
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: TEST-execution-hand-match
+    created_at: 2026-12-26T02:27:22.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efb5cf5e87a6
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:27:22.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72852110cf4e
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: REQ-execution-hand-match
+    created_at: 2026-12-26T02:27:22.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-deb6c5a729ca
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-26T02:27:22.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21efcfa37ee9

@@ -1378,6 +1378,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a97eb6d6609
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefreapproval-test-byhand
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:11:10.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80d8c9720502
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-refusedwords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:18:58.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3df7103a4f00
+  - type: implements
+    from: SYM-approval-views-ui-approvals-refusedwords
+    to: REQ-ui-refused-request-says-why
+    created_at: 2026-12-24T23:18:58.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9222c0079ea0
+  - type: implements
+    from: SYM-approval-views-ui-approvals-refusedwords
+    to: REQ-fiefs-too-much-by-hand
+    created_at: 2026-12-25T02:36:55.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6370ab12d67d
   - type: covered_by
     from: SYM-gateway-execution-app-asking-ending-why
     to: TEST-core-trading-audit
@@ -1595,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-aa425b951dac
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-requested
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-26T03:29:25.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df44fd4282b6
+  - type: implements
+    from: SYM-approval-cmd-core-fiefrequested-pricedforfiefs-requested
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-26T03:29:25.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dce8dcc76a56

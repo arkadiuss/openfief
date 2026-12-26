@@ -1372,6 +1372,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ea0c1e8181b7
   - type: covered_by
+    from: SYM-approval-execution-app-judged-judged
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-24T23:12:26.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d1332b3d32d
+  - type: implements
+    from: SYM-approval-execution-app-judged-judged
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-24T23:12:26.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bc1ea3ad7ae
+  - type: implements
+    from: SYM-approval-execution-app-judged-judged
+    to: REQ-fiefs-reapproval-names-by-hand
+    created_at: 2026-12-24T23:12:26.184Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d6983bb77ea
+  - type: covered_by
     from: SYM-gateway-cmd-core-auditwriter-auditwriter-refuse
     to: TEST-core-audit-writer
     created_at: 2026-12-25T17:01:23.308Z
@@ -1567,3 +1588,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d3911b07751e
+  - type: covered_by
+    from: SYM-approval-fiefs-app-agentinstalls-agentinstall
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:23:49.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed787f9596fa
+  - type: implements
+    from: SYM-approval-fiefs-app-agentinstalls-agentinstall
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:23:49.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cecd67d04766
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-waitingforagentwords
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-26T01:26:47.849Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42766f24636a
+  - type: implements
+    from: SYM-approval-views-ui-approvals-waitingforagentwords
+    to: REQ-ui-refused-request-says-why
+    created_at: 2026-12-26T01:26:47.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5381b901b58f
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefapprovals-test-signedplugin
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-26T01:27:43.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-615b7f7fa950

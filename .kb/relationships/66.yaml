@@ -1448,6 +1448,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0778d3e0ad54
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-holdsigner
+    to: TEST-core-fief-signer
+    created_at: 2026-12-25T10:24:18.286Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-869bd30b91f0
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-fiefapprovals-holdsigner
+    to: REQ-fiefs-activation-signer
+    created_at: 2026-12-25T10:24:18.428Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e106b87abc6
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testrequestthatranoutisntmissing
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T18:58:13.116Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2900c290f9dc
   - type: implements
     from: SYM-m1-execution-app-simbroker-broker-broker-open
     to: REQ-execution-simulated-broker-cash

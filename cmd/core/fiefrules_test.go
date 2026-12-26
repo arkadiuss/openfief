@@ -33,7 +33,7 @@ func newRuledFixture(t *testing.T) *ledgerFixture {
 	t.Helper()
 	f := newLedgerFixture(t)
 	sources := &ruledSources{ledgerSources: f.sources, FiefRules: executionapp.NewFiefRules(f.store)}
-	f.ledger = executionapp.New(f.store, executionpg.New(joined(f.pool)), sources, f.fiefs, f.outbox)
+	f.ledger = executionapp.New(f.store, executionpg.New(joined(f.pool)), sources, f.fiefs, f.sources, f.outbox)
 	return f
 }
 
@@ -158,7 +158,7 @@ func TestScopeExpires(t *testing.T) {
 }
 
 // awaiting opens fief-1 with a scope that ends after a minute, and has an agent's intent and,
-// as the owner's own sale, a second one await the owner, neither with an expiry of its own.
+// as the owner's own sale, a second one await the owner, neither with an expiry its sender gave.
 func (f *ledgerFixture) awaiting(t *testing.T) time.Time {
 	t.Helper()
 	ends := f.at.Add(time.Minute)
@@ -168,7 +168,7 @@ func (f *ledgerFixture) awaiting(t *testing.T) time.Time {
 	f.submit(t, "fief-1", "agents", execution.SideBuy, 1)
 	f.submit(t, "fief-1", "owners", execution.SideBuy, 1)
 	f.byHand = true
-	f.exec(t, "UPDATE execution.intent SET origin = 'sell_all' WHERE intent_id = 'owners'")
+	f.exec(t, "UPDATE execution.intent SET origin = 'sell_all', expires_at = NULL WHERE intent_id = 'owners'")
 	return ends
 }
 
@@ -214,7 +214,7 @@ func TestAnIntentThatAwaitsTheOwnerCanEndWithTheScope(t *testing.T) {
 			f.changeRuleSets(t, tt.sql)
 			got, err := f.ledger.Waiting(t.Context())
 			noErr(t, "listing", err)
-			if len(got) != 2 || !got[0].ScopeEndsAt.Equal(tt.end(ends)) || !got[0].ExpiresAt.IsZero() || !got[1].ScopeEndsAt.IsZero() {
+			if len(got) != 2 || !got[0].ScopeEndsAt.Equal(tt.end(ends)) || !got[0].ExpiresAt.Equal(f.sources.market.Closes) || !got[1].ScopeEndsAt.IsZero() {
 				t.Errorf("the waiting intents are %+v, want the scope's end at %s for the agent's alone", got, tt.end(ends))
 			}
 			f.wantExpired(t, "in the scope", "agents", false)

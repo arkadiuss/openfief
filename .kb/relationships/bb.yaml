@@ -1413,6 +1413,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-340e495d5ca9
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-changespasskey
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:29:14.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9e4bba4377b
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefreapproval-standingfacts
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T02:36:30.499Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e60ca97c05
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-standingfacts
+    to: REQ-fiefs-reapproval-suspension-seen
+    created_at: 2026-12-25T02:36:30.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-122888863de3
   - type: covered_by
     from: SYM-gateway-execution-app-handbook-handorders-read
     to: TEST-core-hand-orders
@@ -1595,6 +1616,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-34e419a7901c
+  - type: implements
+    from: SYM-approval-views-ui-fiefreapproval-standingfacts
+    to: REQ-fiefs-comparison-seen
+    created_at: 2026-12-25T11:07:54.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-763081c0da13
   - type: executable_for
     from: SYM-rights-internal-modelrouter-app-settings-test-testafeaturenothingrunsstaysoff
     to: TEST-models-unbuilt-feature
@@ -1644,3 +1672,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5c1bf6d6752c
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-fief-toldoffees
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T01:21:55.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e1ce73f1890
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-fief-toldoffees
+    to: TEST-core-order-fees
+    created_at: 2026-12-26T01:21:55.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db66156a03ac
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-fief-toldoffees
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-26T01:21:56.034Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31333ea66550

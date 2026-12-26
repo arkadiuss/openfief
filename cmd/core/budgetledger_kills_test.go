@@ -110,7 +110,7 @@ func (f *ledgerFixture) clear(t *testing.T, scope fiefsapp.Scope, by fiefs.Appro
 // replica returns the budget ledger as another replica of the core has it, over the
 // same stores.
 func (f *ledgerFixture) replica() *executionapp.BudgetLedger {
-	return executionapp.New(f.store, executionpg.New(joined(f.pool)), f.sources, f.fiefs, f.outbox)
+	return executionapp.New(f.store, executionpg.New(joined(f.pool)), f.sources, f.fiefs, f.sources, f.outbox)
 }
 
 // resume goes on in another replica with the kills that are unfinished, as the gateway

@@ -1784,3 +1784,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1a2d22f60ba3
+  - type: covered_by
+    from: SYM-approval-fiefs-lease-claimed
+    to: TEST-fiefs-budget
+    created_at: 2026-12-26T01:22:04.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8b2448733c2
+  - type: covered_by
+    from: SYM-approval-fiefs-lease-claimed
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T01:22:05.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8d857b05778
+  - type: implements
+    from: SYM-approval-fiefs-lease-claimed
+    to: REQ-fiefs-round-trip-reserve
+    created_at: 2026-12-26T01:22:05.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fd3dc4f5986
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefapprovals-test-enrolled
+    to: TEST-core-fief-projection
+    created_at: 2026-12-26T06:48:17.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d85172019cd3

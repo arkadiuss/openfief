@@ -1616,6 +1616,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-671d4b023052
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-reapproval-worth
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-24T23:16:35.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05ec304703fb
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-worth
+    to: REQ-approval-formats-one-text
+    created_at: 2026-12-24T23:16:35.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c782036e0b91
+  - type: executable_for
+    from: SYM-approval-views-ui-fiefreapproval-test-testreapprovalrefuseswhatitdoesntknow
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-24T23:20:49.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0ff667e9405
+  - type: covered_by
+    from: SYM-approval-identity-postgres-approvals-approvaltable-summaries
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T01:32:11.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3f1f3674a137
+  - type: implements
+    from: SYM-approval-identity-postgres-approvals-approvaltable-summaries
+    to: REQ-fiefs-removed-passkey-voids
+    created_at: 2026-12-25T01:32:11.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0bc3396c4a5b
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-reapproval-worth
+    to: REQ-fiefs-worth-shown
+    created_at: 2026-12-25T02:35:50.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02aa74005465
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-readbeside
+    to: TEST-ui-approval-worth
+    created_at: 2026-12-25T04:27:08.300Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1819edb78cb7
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-readbeside
+    to: REQ-ui-approval-worth
+    created_at: 2026-12-25T04:27:08.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2179190365e6
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-fiefapprovalworld-wantrules
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:29:10.905Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abec071b2253
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-readbeside
+    to: TEST-ui-approval-prices
+    created_at: 2026-12-25T07:48:45.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-210a04d868b6
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-readbeside
+    to: REQ-ui-approval-prices
+    created_at: 2026-12-25T07:48:45.903Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6234936896f
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieflapsing-test-ledgerfixture-approves
+    to: TEST-core-fief-lapsing
+    created_at: 2026-12-25T16:33:21.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-319f21d4ac3c
   - type: specified_by
     from: REQ-fiefs-activation-needs-agents-on
     to: SCEN-fiefs-activation-needs-agents-on

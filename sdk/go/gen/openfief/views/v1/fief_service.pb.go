@@ -246,6 +246,8 @@ const (
 	FiefVoiding_FIEF_VOIDING_KILL        FiefVoiding = 1
 	// The passkey that signed it was removed (D-276).
 	FiefVoiding_FIEF_VOIDING_PASSKEY_REMOVED FiefVoiding = 2
+	// The owner took their approvals back as they signed out everywhere (D-276).
+	FiefVoiding_FIEF_VOIDING_TAKEN_BACK FiefVoiding = 3
 )
 
 // Enum value maps for FiefVoiding.
@@ -254,11 +256,13 @@ var (
 		0: "FIEF_VOIDING_UNSPECIFIED",
 		1: "FIEF_VOIDING_KILL",
 		2: "FIEF_VOIDING_PASSKEY_REMOVED",
+		3: "FIEF_VOIDING_TAKEN_BACK",
 	}
 	FiefVoiding_value = map[string]int32{
 		"FIEF_VOIDING_UNSPECIFIED":     0,
 		"FIEF_VOIDING_KILL":            1,
 		"FIEF_VOIDING_PASSKEY_REMOVED": 2,
+		"FIEF_VOIDING_TAKEN_BACK":      3,
 	}
 )
 
@@ -917,8 +921,8 @@ func (x *FiefValue) GetFallPercentOfPeak() string {
 type FiefThesis struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// The version whose text this is, 0 when the thesis can't be read: only its ID
-	// is known then.
+	// The version whose text this is, which is the latest: the fief follows it.
+	// 0 when the thesis can't be read: only its ID is known then.
 	Version   int32  `protobuf:"varint,2,opt,name=version,proto3" json:"version,omitempty"`
 	Statement string `protobuf:"bytes,3,opt,name=statement,proto3" json:"statement,omitempty"`
 	// "long_term" or "short_term".
@@ -926,7 +930,8 @@ type FiefThesis struct {
 	Instruments  []string `protobuf:"bytes,5,rep,name=instruments,proto3" json:"instruments,omitempty"`
 	Invalidation []string `protobuf:"bytes,6,rep,name=invalidation,proto3" json:"invalidation,omitempty"`
 	Sources      []string `protobuf:"bytes,7,rep,name=sources,proto3" json:"sources,omitempty"`
-	// The version the owner approved the fief on, 0 when it isn't recorded.
+	// The version the owner read as they approved the fief, 0 when it isn't
+	// recorded.
 	ApprovedVersion int32 `protobuf:"varint,8,opt,name=approved_version,json=approvedVersion,proto3" json:"approved_version,omitempty"`
 	// The thesis's latest version.
 	LatestVersion int32 `protobuf:"varint,9,opt,name=latest_version,json=latestVersion,proto3" json:"latest_version,omitempty"`
@@ -3029,11 +3034,12 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x14FIEF_SUSPENSION_KILL\x10\x01\x12 \n" +
 	"\x1cFIEF_SUSPENSION_LEASE_BREACH\x10\x02\x12\"\n" +
 	"\x1eFIEF_SUSPENSION_DRAWDOWN_LIMIT\x10\x03\x12+\n" +
-	"'FIEF_SUSPENSION_RECONCILIATION_MISMATCH\x10\x04*d\n" +
+	"'FIEF_SUSPENSION_RECONCILIATION_MISMATCH\x10\x04*\x81\x01\n" +
 	"\vFiefVoiding\x12\x1c\n" +
 	"\x18FIEF_VOIDING_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11FIEF_VOIDING_KILL\x10\x01\x12 \n" +
-	"\x1cFIEF_VOIDING_PASSKEY_REMOVED\x10\x02*V\n" +
+	"\x1cFIEF_VOIDING_PASSKEY_REMOVED\x10\x02\x12\x1b\n" +
+	"\x17FIEF_VOIDING_TAKEN_BACK\x10\x03*V\n" +
 	"\tFiefGains\x12\x1a\n" +
 	"\x16FIEF_GAINS_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10FIEF_GAINS_SWEEP\x10\x01\x12\x17\n" +

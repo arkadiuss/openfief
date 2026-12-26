@@ -1750,6 +1750,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3c3378d8cc6b
   - type: verified_by
+    from: SCEN-fiefs-asking-locks
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:33:57.349Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e37096351da6
+  - type: verified_by
     from: SCEN-core-audit-log-stopped
     to: TEST-core-trading-audit
     created_at: 2026-12-24T20:17:07.577Z
@@ -1903,3 +1910,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11c00e0e9f2a
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-rules-check
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:26:48.442Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91624916e9e5
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-rules-check
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:26:48.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-373a8850d827
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefruleapproval-rulechangewords
+    to: TEST-ui-fief-rule-approval
+    created_at: 2026-12-25T06:27:06.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90b7a5f2ff3e
+  - type: implements
+    from: SYM-approval-views-ui-fiefruleapproval-rulechangewords
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-25T06:27:07.064Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77884cc84a2e

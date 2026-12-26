@@ -15,13 +15,13 @@ func TestRecordIDIsTheKernels(t *testing.T) {
 		long[i] = 'a'
 	}
 	const letters = 0x250
-	ids := append(make([]string, 0, 3*letters+5), "", string(long), string(long[1:]), "account-1", "A_b.c-1")
+	ids := append(make([]string, 0, 3*letters+8), SecretPrefix+"x1", SessionPrefix+"x1", EnrollmentPrefix+"x1", "", string(long), string(long[1:]), "account-1", "A_b.c-1")
 	for c := range rune(letters) {
 		ids = append(ids, string(c), "a"+string(c), string(c)+"a")
 	}
 	for _, s := range ids {
-		if isRecordID(s) != kernel.IsRecordID(s) {
-			t.Errorf("%q is an ID here: %v, and to the kernel: %v", s, isRecordID(s), kernel.IsRecordID(s))
+		if isPlainRecordID(s) != kernel.IsRecordID(s) {
+			t.Errorf("%q is an ID here: %v, and to the kernel: %v", s, isPlainRecordID(s), kernel.IsRecordID(s))
 		}
 	}
 }

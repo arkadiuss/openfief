@@ -143,6 +143,10 @@ type Kills interface {
 	// its own, and those of the sleeves its fiefs not yet over are leased from. It
 	// holds nothing.
 	KillsOnAgent(ctx context.Context, agent AgentID) (Standing, error)
+	// CountKills returns how many kills of the fief's scopes there ever were, cleared or
+	// not: it tells a kill that came and went, which leaves nothing on a fief that was
+	// suspended already. The highest ID wouldn't, since a kill may commit after a later one.
+	CountKills(ctx context.Context, fief fiefs.ID) (int, error)
 	// StandingKills returns every kill not cleared, oldest first.
 	StandingKills(ctx context.Context) ([]StandingKill, error)
 	// RecordKill stores a new kill of the scope. It takes no lock another change may

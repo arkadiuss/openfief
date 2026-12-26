@@ -1392,6 +1392,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-309e4d7b3d1d
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-testsignedrulesarethefiefsown
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:30:51.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-889b034b5f26
+  - type: covered_by
+    from: SYM-approval-cmd-core-orderapproval-ordertaker
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T14:03:18.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fc01303a5185
+  - type: implements
+    from: SYM-approval-cmd-core-orderapproval-ordertaker
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T14:03:18.635Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47ed8fe2621b
   - type: covered_by
     from: SYM-gateway-execution-app-asking-asked-by
     to: TEST-core-trading-audit
@@ -1504,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ef727be0aa0
+  - type: executable_for
+    from: SYM-approval-identity-app-approvalstore-test-memauthstore-usedwhere
+    to: TEST-identity-approval-voiding-app
+    created_at: 2026-12-26T01:18:47.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24e47bc67756

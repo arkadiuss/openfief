@@ -1406,6 +1406,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f8d56f7f699
+  - type: covered_by
+    from: SYM-approval-views-ui-approvals-server-approvalpage
+    to: TEST-ui-approval-thesis
+    created_at: 2026-12-24T18:53:13.978Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45c415a57e49
+  - type: implements
+    from: SYM-approval-views-ui-approvals-server-approvalpage
+    to: REQ-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T18:53:14.067Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4342a8b26395
   - type: executable_for
     from: SYM-gateway-execution-intent-test-testcheckinstrument
     to: TEST-execution-intent
@@ -1463,6 +1477,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e3d258d6a508
   - type: executable_for
+    from: SYM-approval-cmd-core-fiefruleapproval-test-testrulesnobodycanapprove
+    to: TEST-core-fief-rule-approval
+    created_at: 2026-12-25T06:30:30.960Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8e8a5e40ec9
+  - type: covered_by
+    from: SYM-approval-thesis-postgres-store-store-latestversion
+    to: TEST-thesis-store
+    created_at: 2026-12-25T15:42:24.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e332e268c50
+  - type: covered_by
+    from: SYM-approval-thesis-postgres-store-store-latestversion
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-25T15:42:24.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c9542000d2a
+  - type: implements
+    from: SYM-approval-thesis-postgres-store-store-latestversion
+    to: REQ-fiefs-event-names-thesis
+    created_at: 2026-12-25T15:42:25.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4125231cbfcc
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderrequests-test-testordersthatcantbeaskedtakenoplace
+    to: TEST-core-order-requests
+    created_at: 2026-12-25T18:58:04.480Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c661621fca23
+  - type: executable_for
     from: SYM-fp-test-ingest-pg-secondary
     to: TEST-ingest-pg-missing-prices
     created_at: 2026-12-25T17:16:21.465Z
@@ -1490,3 +1539,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51a14c289dd1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handparts-test-testequalpartsunderothernames
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:46:42.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-585daec327d5

@@ -1666,6 +1666,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1c1eee7bbcc7
   - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-rules-lines-must
+    to: TEST-approval-rule-text
+    created_at: 2026-12-25T06:25:03.501Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14c978b72945
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-rules-lines-must
+    to: REQ-fiefs-signed-rules
+    created_at: 2026-12-25T06:25:03.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa4b0bbe8f0f
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefruleapproval-windowwords
+    to: TEST-ui-fief-rule-approval
+    created_at: 2026-12-25T06:28:06.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e933ce008d05
+  - type: implements
+    from: SYM-approval-views-ui-fiefruleapproval-windowwords
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-25T06:28:06.875Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66715893da8f
+  - type: covered_by
     from: SYM-gateway-fiefs-app-ports-party
     to: TEST-core-trading-audit
     created_at: 2026-12-24T20:18:24.727Z
@@ -1707,3 +1735,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82e74ed09cd9
+  - type: covered_by
+    from: SYM-gateway-execution-handparts-matching-take
+    to: TEST-execution-hand-parts
+    created_at: 2026-12-26T01:47:53.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55c523de32a8
+  - type: covered_by
+    from: SYM-gateway-execution-handparts-matching-take
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:47:53.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66b761ea23ad
+  - type: implements
+    from: SYM-gateway-execution-handparts-matching-take
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:47:53.772Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df8d6e64ee23

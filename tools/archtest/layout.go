@@ -24,6 +24,7 @@ const (
 	RuleBench        = "bench"
 	RuleCoreNoUI     = "core-no-ui"
 	RulePluginOTLP   = "plugin-otlp"
+	RuleFiefsTaken   = "fief-approvals-taken"
 	RuleTestBroker   = "test-broker"
 	RuleTrading      = "trading"
 )
@@ -60,6 +61,7 @@ func ruleTitle(rule string) string {
 		RuleBench:        "Ask box bench",
 		RuleCoreNoUI:     "Core without the UI",
 		RulePluginOTLP:   "No OTLP exporter in a plugin",
+		RuleFiefsTaken:   "Approvals of a fief are taken",
 		RuleTestBroker:   "Test broker",
 		RuleTrading:      "One place for trading",
 	}
