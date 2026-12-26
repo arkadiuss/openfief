@@ -1903,3 +1903,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ccebcd912ee1
+  - type: implements
+    from: SYM-m1-plugins-operator-reinstall-pluginreconciler-removeleft
+    to: REQ-operator-installed-again
+    created_at: 2026-12-26T15:33:54.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de94755118a0
+  - type: covered_by
+    from: SYM-m1-plugins-operator-reinstall-pluginreconciler-removeleft
+    to: TEST-operator-installed-again
+    created_at: 2026-12-26T15:33:54.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92a9c44801c2

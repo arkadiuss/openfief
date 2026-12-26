@@ -1,0 +1,115 @@
+package operator_test
+
+import (
+	"context"
+	"testing"
+
+	appsv1 "k8s.io/api/apps/v1"
+	authenticationv1 "k8s.io/api/authentication/v1"
+	corev1 "k8s.io/api/core/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/types"
+	ctrl "sigs.k8s.io/controller-runtime"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+
+	"github.com/arkadiuss/openfief/internal/plugins/operator"
+)
+
+// testInstalledAgain deletes a plugin and installs another of its name before anything of the
+// first is collected, which envtest never does: the second takes over neither the ServiceAccount
+// nor the Deployment, so no token of the first passes any more. While the first's
+// ServiceAccount can't go yet, the second doesn't run. Reconciled again, it keeps its own.
+func testInstalledAgain(t *testing.T, tc *testCluster, r *operator.PluginReconciler) {
+	t.Helper()
+	ctx, name := t.Context(), "again"
+	create(ctx, t, tc.client, sampleGrant(name))
+	create(ctx, t, tc.client, samplePlugin(name, imageA))
+	tc.reconcile(ctx, t, r, name)
+	first := tc.identityOf(ctx, t, name)
+	// Another one than below: the API server remembers what it answered for ten seconds.
+	token := tc.tokenOf(ctx, t, name)
+	if !tc.accepts(ctx, t, tc.tokenOf(ctx, t, name)) {
+		t.Fatal("the first install's token is refused while it is installed")
+	}
+	tc.holds(ctx, t, name, "openfief.io/test")
+	if err := tc.client.Delete(ctx, samplePlugin(name, imageA)); err != nil {
+		t.Fatalf("delete the first install: %v", err)
+	}
+	create(ctx, t, tc.client, samplePlugin(name, imageA))
+	for range 2 {
+		if _, err := r.Reconcile(ctx, ctrl.Request{NamespacedName: types.NamespacedName{Namespace: "openfief", Name: name}}); err == nil {
+			t.Error("the second install runs while the first's ServiceAccount is still there")
+		}
+	}
+	if s := tc.state(ctx, t, name); s.DeployedImage != "" {
+		t.Errorf("the status says that %s runs", s.DeployedImage)
+	}
+	tc.holds(ctx, t, name)
+	tc.reconcile(ctx, t, r, name)
+	second := tc.identityOf(ctx, t, name)
+	if first.account == second.account || first.deployment == second.deployment {
+		t.Errorf("the second install took over what the first left: %+v, then %+v", first, second)
+	}
+	if tc.accepts(ctx, t, token) {
+		t.Error("the first install's token passes as the second's")
+	}
+	tc.reconcile(ctx, t, r, name)
+	if got := tc.identityOf(ctx, t, name); got != second {
+		t.Errorf("another reconcile replaced %+v with %+v", second, got)
+	}
+}
+
+// installed are the UIDs of what gives a plugin its identity.
+type installed struct{ account, deployment types.UID }
+
+// identityOf returns the UIDs of the plugin's ServiceAccount and Deployment.
+func (tc *testCluster) identityOf(ctx context.Context, t *testing.T, name string) installed {
+	t.Helper()
+	key := types.NamespacedName{Namespace: "openfief", Name: "plugin-" + name}
+	var (
+		sa corev1.ServiceAccount
+		d  appsv1.Deployment
+	)
+	if err := tc.client.Get(ctx, key, &sa); err != nil {
+		t.Fatalf("get the ServiceAccount: %v", err)
+	}
+	if err := tc.client.Get(ctx, key, &d); err != nil {
+		t.Fatalf("get the Deployment: %v", err)
+	}
+	return installed{account: sa.UID, deployment: d.UID}
+}
+
+// holds sets the finalizers of the plugin's ServiceAccount.
+func (tc *testCluster) holds(ctx context.Context, t *testing.T, name string, finalizers ...string) {
+	t.Helper()
+	var sa corev1.ServiceAccount
+	if err := tc.client.Get(ctx, types.NamespacedName{Namespace: "openfief", Name: "plugin-" + name}, &sa); err != nil {
+		t.Fatalf("get the ServiceAccount: %v", err)
+	}
+	before := sa.DeepCopy()
+	sa.Finalizers = finalizers
+	if err := tc.client.Patch(ctx, &sa, client.MergeFrom(before)); err != nil {
+		t.Fatalf("set the ServiceAccount's finalizers: %v", err)
+	}
+}
+
+// tokenOf requests a token of the plugin's ServiceAccount.
+func (tc *testCluster) tokenOf(ctx context.Context, t *testing.T, name string) string {
+	t.Helper()
+	req := &authenticationv1.TokenRequest{Spec: authenticationv1.TokenRequestSpec{Audiences: []string{"openfief-core"}}}
+	sa := &corev1.ServiceAccount{ObjectMeta: metav1.ObjectMeta{Name: "plugin-" + name, Namespace: "openfief"}}
+	if err := tc.client.SubResource("token").Create(ctx, sa, req); err != nil {
+		t.Fatalf("request a token: %v", err)
+	}
+	return req.Status.Token
+}
+
+// accepts says whether the API server vouches for the token.
+func (tc *testCluster) accepts(ctx context.Context, t *testing.T, token string) bool {
+	t.Helper()
+	review := &authenticationv1.TokenReview{Spec: authenticationv1.TokenReviewSpec{Token: token, Audiences: []string{"openfief-core"}}}
+	if err := tc.client.Create(ctx, review); err != nil {
+		t.Fatalf("review a token: %v", err)
+	}
+	return review.Status.Authenticated
+}

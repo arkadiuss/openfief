@@ -1700,3 +1700,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b99ad6a26c65
+  - type: implements
+    from: SYM-m1-plugins-app-tokencache-tokenissued
+    to: REQ-operator-installed-again
+    created_at: 2026-12-26T15:35:54.637Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e7ec4817cf9
+  - type: covered_by
+    from: SYM-m1-plugins-app-tokencache-tokenissued
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-26T15:35:55.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64e52ed1d902

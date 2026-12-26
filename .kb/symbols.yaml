@@ -358741,19 +358741,21 @@ symbols:
       - type: executable_for
         target: TEST-plugins-token-cache-by-install
   - id: SYM-rights-internal-views-kube-plugins-plugins-installuid
-    title: Plugins.InstallUID
+    title: Plugins.Install
     status: active
     sourceFile: internal/views/kube/plugins.go
     origin:
       kind: agent
-      ref: The security review's findings on the agents' rights, 2026-12-25
-      recorded_at: 2026-12-25T23:35:24.366Z
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-plugins-token-cache-by-install
       - type: implements
         target: REQ-identity-view-plugins-after-sweep
+      - type: implements
+        target: REQ-operator-installed-again
   - id: SYM-fq-eodhd-stopof
     title: stopOf
     status: active
@@ -363438,3 +363440,261 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-approval-lapses-untraded
+  - id: SYM-m1-plugins-operator-reinstall-pluginreconciler-applysurroundings
+    title: PluginReconciler.applySurroundings
+    status: active
+    sourceFile: internal/plugins/operator/reinstall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-installed-again
+      - type: covered_by
+        target: TEST-operator-reconcile
+      - type: implements
+        target: REQ-operator-installed-again
+      - type: implements
+        target: REQ-operator-workload-objects
+  - id: SYM-m1-plugins-operator-reinstall-pluginreconciler-removeleft
+    title: PluginReconciler.removeLeft
+    status: active
+    sourceFile: internal/plugins/operator/reinstall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-installed-again
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-pluginreconciler-removeunlessof
+    title: PluginReconciler.removeUnlessOf
+    status: active
+    sourceFile: internal/plugins/operator/reinstall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-installed-again
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-app-tokencache-tokeninstall
+    title: TokenInstall
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-app-tokencache-cachingtokenreviewer-review
+    title: CachingTokenReviewer.review
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-app-tokencache-tokenissued
+    title: tokenIssued
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testinstalledagain
+    title: testInstalledAgain
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-installed
+    title: installed
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testcluster-identityof
+    title: testCluster.identityOf
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testcluster-holds
+    title: testCluster.holds
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testcluster-tokenof
+    title: testCluster.tokenOf
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testcluster-accepts
+    title: testCluster.accepts
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-test-e2e-replacedplugin-test-testreplacedpluginstokensarerefused
+    title: TestReplacedPluginsTokensAreRefused
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-test-e2e-replacedplugin-test-kube-holdpod
+    title: kube.holdPod
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-test-e2e-replacedplugin-test-kube-podtoken
+    title: kube.podToken
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-test-e2e-replacedplugin-test-kube-review
+    title: kube.review
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-test-e2e-replacedplugin-test-kube-replacefx
+    title: kube.replaceFX
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-test-e2e-replacedplugin-test-kube-checkoldtokens
+    title: kube.checkOldTokens
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-plugins-app-tokencache-test-step
+    title: step
+    status: active
+    sourceFile: internal/plugins/app/tokencache_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-token-cache-by-install
+  - id: SYM-m1-plugins-app-tokencache-test-jwtissued
+    title: jwtIssued
+    status: active
+    sourceFile: internal/plugins/app/tokencache_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-token-cache-by-install
+  - id: SYM-m1-plugins-app-tokencache-test-testtokenofanearlierinstallisrefused
+    title: TestTokenOfAnEarlierInstallIsRefused
+    status: active
+    sourceFile: internal/plugins/app/tokencache_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-token-cache-by-install

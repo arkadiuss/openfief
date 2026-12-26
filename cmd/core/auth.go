@@ -164,20 +164,21 @@ func newCallers(cl *cluster, installed *viewskube.Plugins, now func() time.Time,
 }
 
 // cachedCallers are the callers next accepts, each remembered for as long as the plugin
-// installed under its name is the one it was reviewed for: a token of one that was
-// uninstalled never counts as that of another with its name.
+// installed under its name is the one it was reviewed for, and none from before that was
+// installed: a token of one that was uninstalled never counts as that of another with its name.
 func cachedCallers(next pluginsapp.TokenReviewer, installed *viewskube.Plugins, now func() time.Time) (callers, error) {
 	cached, err := pluginsapp.NewCachingTokenReviewer(next, pluginsapp.DefaultTokenCacheTTL, now)
 	if err != nil {
 		return callers{}, fmt.Errorf("the plugins that may call: %w", err)
 	}
 	if installed != nil {
-		cached.WithInstalls(func(username string) string {
+		cached.WithInstalls(func(username string) pluginsapp.TokenInstall {
 			name, ok := plugins.PluginForServiceAccount(username)
 			if !ok {
-				return ""
+				return pluginsapp.TokenInstall{}
 			}
-			return installed.InstallUID(name)
+			uid, at := installed.Install(name)
+			return pluginsapp.TokenInstall{UID: uid, At: at}
 		})
 	}
 	return callers{reviewer: cached}, nil
