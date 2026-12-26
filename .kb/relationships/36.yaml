@@ -1630,17 +1630,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8ec84d0cb7da
-  - type: implements
-    from: SYM-m1-plugins-app-tokencache-cachingtokenreviewer-review
-    to: REQ-operator-installed-again
-    created_at: 2026-12-26T15:35:24.278Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b678cbb5c5b8
-  - type: covered_by
-    from: SYM-m1-plugins-app-tokencache-cachingtokenreviewer-review
-    to: TEST-plugins-token-cache-by-install
-    created_at: 2026-12-26T15:35:24.550Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3cd6210db0dd

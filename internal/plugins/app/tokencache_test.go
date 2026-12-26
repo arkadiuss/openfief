@@ -297,44 +297,29 @@ func (r *installReviewer) ReviewToken(_ context.Context, token string) (string, 
 	return "sample", nil
 }
 
-// jwtIssued is a JWT-shaped token of sample issued at the time; a zero one says nothing of it.
-func jwtIssued(at time.Time) string {
-	enc, claims := base64.RawURLEncoding.EncodeToString, `{"sub":"sample"}`
-	if !at.IsZero() {
-		claims = `{"sub":"sample","iat":` + strconv.FormatInt(at.Unix(), 10) + `}`
-	}
-	return enc([]byte(`{"alg":"RS256"}`)) + "." + enc([]byte(claims)) + ".c2lnbmF0dXJl"
-}
-
-// TestTokenOfAnEarlierInstallIsRefused checks that a token the API server still accepts isn't
-// that of a plugin installed after it was issued, also when it is asked again, while one of the
-// second it was installed in is.
-func TestTokenOfAnEarlierInstallIsRefused(t *testing.T) {
+// TestIssuedBefore checks a token's issue time in whole seconds, and that one which doesn't
+// say when it was issued counts as issued before.
+func TestIssuedBefore(t *testing.T) {
 	t.Parallel()
 	at := start()
+	issued := func(claims string) string {
+		enc := base64.RawURLEncoding.EncodeToString
+		return enc([]byte(`{"alg":"RS256"}`)) + "." + enc([]byte(claims)) + ".c2lnbmF0dXJl"
+	}
 	for name, tt := range map[string]struct {
-		issued  time.Time
-		install app.TokenInstall
-		refused bool
+		token string
+		want  bool
 	}{
-		"issued before":           {issued: at.Add(-time.Second), install: app.TokenInstall{UID: "two", At: at}, refused: true},
-		"issued at some time":     {install: app.TokenInstall{UID: "two", At: at}, refused: true},
-		"issued in that second":   {issued: at, install: app.TokenInstall{UID: "two", At: at}},
-		"issued after":            {issued: at.Add(time.Minute), install: app.TokenInstall{UID: "two", At: at}},
-		"the install isn't known": {issued: at.Add(-time.Second)},
+		"a second before":      {issued(`{"iat":` + strconv.FormatInt(at.Unix()-1, 10) + `}`), true},
+		"in that second":       {issued(`{"iat":` + strconv.FormatInt(at.Unix(), 10) + `}`), false},
+		"after":                {issued(`{"iat":` + strconv.FormatInt(at.Unix()+60, 10) + `}`), false},
+		"it doesn't say":       {issued(`{}`), true},
+		"not a JSON Web Token": {"ofsess_synthetic", true},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
-			next := &installReviewer{gone: map[string]bool{}, during: func() {}}
-			cache, err := app.NewCachingTokenReviewer(next, app.DefaultTokenCacheTTL, start)
-			if err != nil {
-				t.Fatal(err)
-			}
-			cache.WithInstalls(func(string) app.TokenInstall { return tt.install })
-			for range 2 {
-				if _, err := cache.ReviewToken(t.Context(), jwtIssued(tt.issued)); errors.Is(err, app.ErrUnauthenticated) != tt.refused {
-					t.Errorf("the review = %v, want it refused = %v", err, tt.refused)
-				}
+			if got := app.IssuedBefore(tt.token, at); got != tt.want {
+				t.Errorf("IssuedBefore = %v, want %v", got, tt.want)
 			}
 		})
 	}
@@ -371,7 +356,7 @@ func TestCachingTokenReviewerWithInstalls(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			cache.WithInstalls(func(string) app.TokenInstall { return app.TokenInstall{UID: install} })
+			cache.WithInstalls(func(string) string { return install })
 			if got, err := cache.ReviewToken(t.Context(), tt.token); err != nil || got != "sample" {
 				t.Fatalf("the first review = %q, %v", got, err)
 			}

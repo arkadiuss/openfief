@@ -158,26 +158,26 @@ func newCallers(cl *cluster, installed *viewskube.Plugins, now func() time.Time,
 	view := &viewReviewer{
 		next:    pluginskube.NewTokenReviewer(cl.client, plugins.CoreAudience),
 		plugins: cl.dynamic.Resource(ingestkube.PluginResource()).Namespace(cl.namespace),
+		log:     log,
 	}
 	return cachedCallers(view, installed, now)
 }
 
 // cachedCallers are the callers next accepts, each remembered for as long as the plugin
-// installed under its name is the one it was reviewed for, and none from before that was
-// installed: a token of one that was uninstalled never counts as that of another with its name.
+// installed under its name is the one it was reviewed for: a token of one that was
+// uninstalled never counts as that of another with its name.
 func cachedCallers(next pluginsapp.TokenReviewer, installed *viewskube.Plugins, now func() time.Time) (callers, error) {
 	cached, err := pluginsapp.NewCachingTokenReviewer(next, pluginsapp.DefaultTokenCacheTTL, now)
 	if err != nil {
 		return callers{}, fmt.Errorf("the plugins that may call: %w", err)
 	}
 	if installed != nil {
-		cached.WithInstalls(func(username string) pluginsapp.TokenInstall {
+		cached.WithInstalls(func(username string) string {
 			name, ok := plugins.PluginForServiceAccount(username)
 			if !ok {
-				return pluginsapp.TokenInstall{}
+				return ""
 			}
-			uid, at := installed.Install(name)
-			return pluginsapp.TokenInstall{UID: uid, At: at}
+			return installed.InstallUID(name)
 		})
 	}
 	return callers{reviewer: cached}, nil
@@ -217,6 +217,7 @@ func newBrowserCallers(cl *cluster, installed *viewskube.Plugins, now func() tim
 		next:    pluginskube.NewTokenReviewer(cl.client, plugins.CoreAudience),
 		plugins: cl.dynamic.Resource(ingestkube.PluginResource()).Namespace(cl.namespace),
 		browser: true,
+		log:     log,
 	}
 	return cachedCallers(browser, installed, now)
 }
@@ -246,11 +247,13 @@ func (k kubeCallers) VerifyCaller(ctx context.Context, token string) (string, er
 // accepts it only when it is a plugin's whose Plugin resource is not being
 // deleted and has view among its effective capabilities, and, with browser
 // set, a browser path its grant approves: the plugin the core proxies
-// browsers to.
+// browsers to. It refuses a token issued before that Plugin resource was
+// created, which is one of an earlier install under the same name.
 type viewReviewer struct {
 	next    pluginsapp.TokenReviewer
 	plugins dynamic.ResourceInterface
 	browser bool
+	log     *slog.Logger
 }
 
 // ReviewToken implements pluginsapp.TokenReviewer.
@@ -270,6 +273,9 @@ func (v *viewReviewer) ReviewToken(ctx context.Context, token string) (string, e
 	if err != nil {
 		return "", fmt.Errorf("reading plugin %s: %w", name, err)
 	}
+	if v.ofAnEarlierInstall(ctx, token, u) {
+		return "", fmt.Errorf("%w: the token was issued before plugin %s was installed", pluginsapp.ErrUnauthenticated, name)
+	}
 	if !isView(u) {
 		return "", fmt.Errorf("%w: plugin %s is not a view plugin", pluginsapp.ErrUnauthenticated, name)
 	}
@@ -277,6 +283,24 @@ func (v *viewReviewer) ReviewToken(ctx context.Context, token string) (string, e
 		return "", fmt.Errorf("%w: plugin %s does not serve browsers", pluginsapp.ErrUnauthenticated, name)
 	}
 	return username, nil
+}
+
+// ofAnEarlierInstall reports whether token was issued before the Plugin resource u was created,
+// and logs it: also a clock that was ahead then shuts a plugin out this way. The API server
+// itself accepts a token for about ten seconds more after its ServiceAccount is gone, since it
+// remembers its answers.
+//
+// Both times are in whole seconds, and a token issued in that very second passes: a plugin's
+// own may be as young as it is, and the kubelet gives it no other because one was refused, only
+// once this one is old.
+func (v *viewReviewer) ofAnEarlierInstall(ctx context.Context, token string, u *unstructured.Unstructured) bool {
+	created := u.GetCreationTimestamp().Time
+	if created.IsZero() || !pluginsapp.IssuedBefore(token, created) {
+		return false
+	}
+	v.log.WarnContext(ctx, "a plugin's token is refused: it was issued before the plugin was installed, so it is an earlier install's, or the cluster's clock was ahead at the install",
+		slog.String("plugin", u.GetName()), slog.Time("installed", created))
+	return true
 }
 
 // servesBrowsers reports whether a Plugin resource's grant approves a browser

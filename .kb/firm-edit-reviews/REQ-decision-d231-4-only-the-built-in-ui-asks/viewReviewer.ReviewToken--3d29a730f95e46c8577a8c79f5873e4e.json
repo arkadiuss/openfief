@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-4-only-the-built-in-ui-asks",
+  "sourceFile": "cmd/core/auth.go",
+  "symbol": "viewReviewer.ReviewToken",
+  "verdict": "keeps",
+  "note": "Keeps: the browser path check is unchanged, and an old token is refused before it. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:651c7632093ef26be15898036bfcb6141e43922e6a526da787f7e5ee59c8c357",
+  "codeHash": "sha256:c93b854fbb8d2678fb518b997b5e08419793d9f02dbd8b12b99fdf5b82626820",
+  "startLine": 260,
+  "endLine": 286,
+  "recordedAt": "2026-12-26T17:48:43.580Z"
+}

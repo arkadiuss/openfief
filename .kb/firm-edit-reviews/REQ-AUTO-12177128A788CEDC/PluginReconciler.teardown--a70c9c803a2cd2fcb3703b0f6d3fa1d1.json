@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-12177128A788CEDC",
+  "sourceFile": "internal/plugins/operator/reconciler.go",
+  "symbol": "PluginReconciler.teardown",
+  "verdict": "keeps",
+  "note": "Keeps: a plugin that must not run still gets the deny-all policy first and loses everything the operator made for it; only an object someone else made stays. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:c6882ebb59cf656ba42ba90561602d53ed438f585d81cec5695360df77355be8",
+  "codeHash": "sha256:0c7ed9fbd4db023c74d8149c14bb8abd3fbb55065cf602f049009ed5b9efd172",
+  "startLine": 381,
+  "endLine": 404,
+  "recordedAt": "2026-12-26T17:48:43.580Z"
+}
