@@ -36,6 +36,10 @@ func TestWhatWaitsIsSentWhole(t *testing.T) {
 			{ID: "import-1", Reason: "past_limit", Order: "o-2", Trade: &views.FiefTrade{Sale: true, Instrument: in, Quantity: one, Total: eur("7"), Fee: eur("1"), Dated: day}},
 			{ID: "import-2", Reason: "lost", Order: "o-2"},
 		},
+		Changed: []views.FiefChangedTransaction{{
+			ID: "import-3", Order: "o-5", Booked: views.FiefTrade{Instrument: in, Quantity: one, Total: eur("7"), Fee: eur("1"), Dated: day},
+			Now: []views.FiefTrade{{Sale: true, Instrument: in, Quantity: one, Total: eur("8"), Fee: eur("0"), Dated: day}},
+		}},
 		Missing:     []views.FiefMissingTransaction{{Order: "o-3", Placed: day}},
 		Unaccounted: []views.FiefOrder{{ID: "o-4", Status: "routed", Unreadable: true, Unaccounted: "forgotten", SettledAt: at}},
 		More:        true,
@@ -62,6 +66,11 @@ func TestWhatWaitsIsSentWhole(t *testing.T) {
 			{Id: "import-2", OrderId: "o-2", Reason: viewsv1.FiefHeldReason_FIEF_HELD_REASON_LOST},
 		},
 		MissingTransactions: []*viewsv1.FiefMissingTransaction{{OrderId: "o-3", PlacedOn: "2026-03-03"}},
+		ChangedTransactions: []*viewsv1.FiefChangedTransaction{{
+			Id: "import-3", OrderId: "o-5",
+			Booked:   &viewsv1.FiefImportedTrade{Dated: "2026-03-03", Side: viewsv1.TradeSide_TRADE_SIDE_BUY, Instrument: pbIn, Quantity: "1", Total: pb("7"), Fee: pb("1")},
+			Imported: []*viewsv1.FiefImportedTrade{{Dated: "2026-03-03", Side: viewsv1.TradeSide_TRADE_SIDE_SELL, Instrument: pbIn, Quantity: "1", Total: pb("8"), Fee: pb("0")}},
+		}},
 		UnaccountedOrders: []*viewsv1.FiefOrder{{
 			Id: "o-4", Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_ROUTED, Unreadable: true,
 			Unaccounted: viewsv1.FiefUnaccounted_FIEF_UNACCOUNTED_FORGOTTEN, SettledByOwnerAt: timestamppb.New(at),

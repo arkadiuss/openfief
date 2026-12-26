@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f2ed007c3300
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-string
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:24:40.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b46ccfa07f9d
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-string
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:24:40.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9798df2437dc

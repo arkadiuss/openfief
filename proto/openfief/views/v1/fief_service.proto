@@ -655,6 +655,32 @@ message ListFiefHistoryResponse {
   string next_page_token = 2;
 }
 
+// FiefImportedTrade is a trade as an import has it.
+message FiefImportedTrade {
+  // The day it is dated, as 2026-03-02.
+  string dated = 1;
+  TradeSide side = 2;
+  Instrument instrument = 3;
+  string quantity = 4;
+  // What the units cost or brought in all, before the fee.
+  Money total = 5;
+  Money fee = 6;
+}
+
+// FiefChangedTransaction is a transaction booked as the fill of an order the owner
+// placed by hand, of which the import says something else now (D-291). The
+// fief's books keep what was matched.
+message FiefChangedTransaction {
+  // OpenFief's name for the transaction.
+  string id = 1;
+  string order_id = 2;
+  // What the import said when it was matched, by which it is booked.
+  FiefImportedTrade booked = 3;
+  // What the import says now: none when it doesn't have it any more, and more than
+  // one when it has it under several names.
+  repeated FiefImportedTrade imported = 4;
+}
+
 message GetFiefWaitingRequest {
   string origin = 1;
   string session_token = 2;
@@ -671,4 +697,5 @@ message GetFiefWaitingResponse {
   repeated FiefOrder unaccounted_orders = 4;
   // Whether there are more of any of them than these.
   bool more = 5;
+  repeated FiefChangedTransaction changed_transactions = 6;
 }

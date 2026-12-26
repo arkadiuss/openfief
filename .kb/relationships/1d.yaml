@@ -2092,3 +2092,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1cb7c726a3f
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-protoreflect
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:21:02.309Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77b7b5f6b640
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-protoreflect
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:21:02.659Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa5777414a6a

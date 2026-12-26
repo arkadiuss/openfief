@@ -3574,6 +3574,168 @@ func (x *ListFiefHistoryResponse) GetNextPageToken() string {
 	return ""
 }
 
+// FiefImportedTrade is a trade as an import has it.
+type FiefImportedTrade struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The day it is dated, as 2026-03-02.
+	Dated      string      `protobuf:"bytes,1,opt,name=dated,proto3" json:"dated,omitempty"`
+	Side       TradeSide   `protobuf:"varint,2,opt,name=side,proto3,enum=openfief.views.v1.TradeSide" json:"side,omitempty"`
+	Instrument *Instrument `protobuf:"bytes,3,opt,name=instrument,proto3" json:"instrument,omitempty"`
+	Quantity   string      `protobuf:"bytes,4,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	// What the units cost or brought in all, before the fee.
+	Total         *Money `protobuf:"bytes,5,opt,name=total,proto3" json:"total,omitempty"`
+	Fee           *Money `protobuf:"bytes,6,opt,name=fee,proto3" json:"fee,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FiefImportedTrade) Reset() {
+	*x = FiefImportedTrade{}
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FiefImportedTrade) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FiefImportedTrade) ProtoMessage() {}
+
+func (x *FiefImportedTrade) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FiefImportedTrade.ProtoReflect.Descriptor instead.
+func (*FiefImportedTrade) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *FiefImportedTrade) GetDated() string {
+	if x != nil {
+		return x.Dated
+	}
+	return ""
+}
+
+func (x *FiefImportedTrade) GetSide() TradeSide {
+	if x != nil {
+		return x.Side
+	}
+	return TradeSide_TRADE_SIDE_UNSPECIFIED
+}
+
+func (x *FiefImportedTrade) GetInstrument() *Instrument {
+	if x != nil {
+		return x.Instrument
+	}
+	return nil
+}
+
+func (x *FiefImportedTrade) GetQuantity() string {
+	if x != nil {
+		return x.Quantity
+	}
+	return ""
+}
+
+func (x *FiefImportedTrade) GetTotal() *Money {
+	if x != nil {
+		return x.Total
+	}
+	return nil
+}
+
+func (x *FiefImportedTrade) GetFee() *Money {
+	if x != nil {
+		return x.Fee
+	}
+	return nil
+}
+
+// FiefChangedTransaction is a transaction booked as the fill of an order the owner
+// placed by hand, of which the import says something else now (D-291). The
+// fief's books keep what was matched.
+type FiefChangedTransaction struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// OpenFief's name for the transaction.
+	Id      string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	OrderId string `protobuf:"bytes,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	// What the import said when it was matched, by which it is booked.
+	Booked *FiefImportedTrade `protobuf:"bytes,3,opt,name=booked,proto3" json:"booked,omitempty"`
+	// What the import says now: none when it doesn't have it any more, and more than
+	// one when it has it under several names.
+	Imported      []*FiefImportedTrade `protobuf:"bytes,4,rep,name=imported,proto3" json:"imported,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FiefChangedTransaction) Reset() {
+	*x = FiefChangedTransaction{}
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FiefChangedTransaction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FiefChangedTransaction) ProtoMessage() {}
+
+func (x *FiefChangedTransaction) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FiefChangedTransaction.ProtoReflect.Descriptor instead.
+func (*FiefChangedTransaction) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *FiefChangedTransaction) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *FiefChangedTransaction) GetOrderId() string {
+	if x != nil {
+		return x.OrderId
+	}
+	return ""
+}
+
+func (x *FiefChangedTransaction) GetBooked() *FiefImportedTrade {
+	if x != nil {
+		return x.Booked
+	}
+	return nil
+}
+
+func (x *FiefChangedTransaction) GetImported() []*FiefImportedTrade {
+	if x != nil {
+		return x.Imported
+	}
+	return nil
+}
+
 type GetFiefWaitingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Origin        string                 `protobuf:"bytes,1,opt,name=origin,proto3" json:"origin,omitempty"`
@@ -3585,7 +3747,7 @@ type GetFiefWaitingRequest struct {
 
 func (x *GetFiefWaitingRequest) Reset() {
 	*x = GetFiefWaitingRequest{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[30]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3597,7 +3759,7 @@ func (x *GetFiefWaitingRequest) String() string {
 func (*GetFiefWaitingRequest) ProtoMessage() {}
 
 func (x *GetFiefWaitingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[30]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3610,7 +3772,7 @@ func (x *GetFiefWaitingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFiefWaitingRequest.ProtoReflect.Descriptor instead.
 func (*GetFiefWaitingRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{30}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *GetFiefWaitingRequest) GetOrigin() string {
@@ -3644,14 +3806,15 @@ type GetFiefWaitingResponse struct {
 	// no submitted_at.
 	UnaccountedOrders []*FiefOrder `protobuf:"bytes,4,rep,name=unaccounted_orders,json=unaccountedOrders,proto3" json:"unaccounted_orders,omitempty"`
 	// Whether there are more of any of them than these.
-	More          bool `protobuf:"varint,5,opt,name=more,proto3" json:"more,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	More                bool                      `protobuf:"varint,5,opt,name=more,proto3" json:"more,omitempty"`
+	ChangedTransactions []*FiefChangedTransaction `protobuf:"bytes,6,rep,name=changed_transactions,json=changedTransactions,proto3" json:"changed_transactions,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *GetFiefWaitingResponse) Reset() {
 	*x = GetFiefWaitingResponse{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[31]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3663,7 +3826,7 @@ func (x *GetFiefWaitingResponse) String() string {
 func (*GetFiefWaitingResponse) ProtoMessage() {}
 
 func (x *GetFiefWaitingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[31]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3676,7 +3839,7 @@ func (x *GetFiefWaitingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFiefWaitingResponse.ProtoReflect.Descriptor instead.
 func (*GetFiefWaitingResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{31}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GetFiefWaitingResponse) GetKeptFills() []*FiefKeptFill {
@@ -3712,6 +3875,13 @@ func (x *GetFiefWaitingResponse) GetMore() bool {
 		return x.More
 	}
 	return false
+}
+
+func (x *GetFiefWaitingResponse) GetChangedTransactions() []*FiefChangedTransaction {
+	if x != nil {
+		return x.ChangedTransactions
+	}
+	return nil
 }
 
 var File_openfief_views_v1_fief_service_proto protoreflect.FileDescriptor
@@ -3962,18 +4132,33 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"page_token\x18\x05 \x01(\tR\tpageToken\"\x80\x01\n" +
 	"\x17ListFiefHistoryResponse\x12=\n" +
 	"\aentries\x18\x01 \x03(\v2#.openfief.views.v1.FiefHistoryEntryR\aentries\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"m\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x92\x02\n" +
+	"\x11FiefImportedTrade\x12\x14\n" +
+	"\x05dated\x18\x01 \x01(\tR\x05dated\x120\n" +
+	"\x04side\x18\x02 \x01(\x0e2\x1c.openfief.views.v1.TradeSideR\x04side\x12=\n" +
+	"\n" +
+	"instrument\x18\x03 \x01(\v2\x1d.openfief.views.v1.InstrumentR\n" +
+	"instrument\x12\x1a\n" +
+	"\bquantity\x18\x04 \x01(\tR\bquantity\x12.\n" +
+	"\x05total\x18\x05 \x01(\v2\x18.openfief.views.v1.MoneyR\x05total\x12*\n" +
+	"\x03fee\x18\x06 \x01(\v2\x18.openfief.views.v1.MoneyR\x03fee\"\xc3\x01\n" +
+	"\x16FiefChangedTransaction\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
+	"\border_id\x18\x02 \x01(\tR\aorderId\x12<\n" +
+	"\x06booked\x18\x03 \x01(\v2$.openfief.views.v1.FiefImportedTradeR\x06booked\x12@\n" +
+	"\bimported\x18\x04 \x03(\v2$.openfief.views.v1.FiefImportedTradeR\bimported\"m\n" +
 	"\x15GetFiefWaitingRequest\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x12#\n" +
 	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
-	"\afief_id\x18\x03 \x01(\tR\x06fiefId\"\xec\x02\n" +
+	"\afief_id\x18\x03 \x01(\tR\x06fiefId\"\xca\x03\n" +
 	"\x16GetFiefWaitingResponse\x12>\n" +
 	"\n" +
 	"kept_fills\x18\x01 \x03(\v2\x1f.openfief.views.v1.FiefKeptFillR\tkeptFills\x12S\n" +
 	"\x11held_transactions\x18\x02 \x03(\v2&.openfief.views.v1.FiefHeldTransactionR\x10heldTransactions\x12\\\n" +
 	"\x14missing_transactions\x18\x03 \x03(\v2).openfief.views.v1.FiefMissingTransactionR\x13missingTransactions\x12K\n" +
 	"\x12unaccounted_orders\x18\x04 \x03(\v2\x1c.openfief.views.v1.FiefOrderR\x11unaccountedOrders\x12\x12\n" +
-	"\x04more\x18\x05 \x01(\bR\x04more*\xb9\x01\n" +
+	"\x04more\x18\x05 \x01(\bR\x04more\x12\\\n" +
+	"\x14changed_transactions\x18\x06 \x03(\v2).openfief.views.v1.FiefChangedTransactionR\x13changedTransactions*\xb9\x01\n" +
 	"\tFiefState\x12\x1a\n" +
 	"\x16FIEF_STATE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13FIEF_STATE_PROPOSED\x10\x01\x12\x17\n" +
@@ -4104,7 +4289,7 @@ func file_openfief_views_v1_fief_service_proto_rawDescGZIP() []byte {
 }
 
 var file_openfief_views_v1_fief_service_proto_enumTypes = make([]protoimpl.EnumInfo, 15)
-var file_openfief_views_v1_fief_service_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
+var file_openfief_views_v1_fief_service_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_openfief_views_v1_fief_service_proto_goTypes = []any{
 	(FiefState)(0),                  // 0: openfief.views.v1.FiefState
 	(FiefMode)(0),                   // 1: openfief.views.v1.FiefMode
@@ -4151,119 +4336,128 @@ var file_openfief_views_v1_fief_service_proto_goTypes = []any{
 	(*ListFiefOrdersResponse)(nil),  // 42: openfief.views.v1.ListFiefOrdersResponse
 	(*ListFiefHistoryRequest)(nil),  // 43: openfief.views.v1.ListFiefHistoryRequest
 	(*ListFiefHistoryResponse)(nil), // 44: openfief.views.v1.ListFiefHistoryResponse
-	(*GetFiefWaitingRequest)(nil),   // 45: openfief.views.v1.GetFiefWaitingRequest
-	(*GetFiefWaitingResponse)(nil),  // 46: openfief.views.v1.GetFiefWaitingResponse
-	(*Money)(nil),                   // 47: openfief.views.v1.Money
-	(*Instrument)(nil),              // 48: openfief.views.v1.Instrument
-	(*timestamppb.Timestamp)(nil),   // 49: google.protobuf.Timestamp
+	(*FiefImportedTrade)(nil),       // 45: openfief.views.v1.FiefImportedTrade
+	(*FiefChangedTransaction)(nil),  // 46: openfief.views.v1.FiefChangedTransaction
+	(*GetFiefWaitingRequest)(nil),   // 47: openfief.views.v1.GetFiefWaitingRequest
+	(*GetFiefWaitingResponse)(nil),  // 48: openfief.views.v1.GetFiefWaitingResponse
+	(*Money)(nil),                   // 49: openfief.views.v1.Money
+	(*Instrument)(nil),              // 50: openfief.views.v1.Instrument
+	(*timestamppb.Timestamp)(nil),   // 51: google.protobuf.Timestamp
 }
 var file_openfief_views_v1_fief_service_proto_depIdxs = []int32{
-	47, // 0: openfief.views.v1.FiefUsage.reserved:type_name -> openfief.views.v1.Money
-	47, // 1: openfief.views.v1.FiefUsage.cost:type_name -> openfief.views.v1.Money
-	47, // 2: openfief.views.v1.FiefUsage.exit_reserve:type_name -> openfief.views.v1.Money
-	47, // 3: openfief.views.v1.FiefUsage.shortfall:type_name -> openfief.views.v1.Money
-	47, // 4: openfief.views.v1.FiefUsage.total:type_name -> openfief.views.v1.Money
-	47, // 5: openfief.views.v1.FiefUsage.left:type_name -> openfief.views.v1.Money
-	47, // 6: openfief.views.v1.FiefLatestValue.value:type_name -> openfief.views.v1.Money
-	47, // 7: openfief.views.v1.FiefLatestValue.peak:type_name -> openfief.views.v1.Money
-	5,  // 8: openfief.views.v1.FiefValueUnknown.reason:type_name -> openfief.views.v1.FiefValueUnknownReason
-	48, // 9: openfief.views.v1.FiefValueUnknown.instrument:type_name -> openfief.views.v1.Instrument
-	47, // 10: openfief.views.v1.FiefValue.value:type_name -> openfief.views.v1.Money
-	47, // 11: openfief.views.v1.FiefValue.peak:type_name -> openfief.views.v1.Money
-	48, // 12: openfief.views.v1.FiefTradable.instrument:type_name -> openfief.views.v1.Instrument
-	48, // 13: openfief.views.v1.FiefHolding.instrument:type_name -> openfief.views.v1.Instrument
-	47, // 14: openfief.views.v1.FiefHolding.cost:type_name -> openfief.views.v1.Money
-	47, // 15: openfief.views.v1.FiefHolding.exit_reserve:type_name -> openfief.views.v1.Money
-	6,  // 16: openfief.views.v1.FiefReservation.side:type_name -> openfief.views.v1.TradeSide
-	48, // 17: openfief.views.v1.FiefReservation.instrument:type_name -> openfief.views.v1.Instrument
-	47, // 18: openfief.views.v1.FiefReservation.limit_price:type_name -> openfief.views.v1.Money
-	47, // 19: openfief.views.v1.FiefReservation.held:type_name -> openfief.views.v1.Money
-	7,  // 20: openfief.views.v1.FiefKill.scope:type_name -> openfief.views.v1.FiefKillScope
-	49, // 21: openfief.views.v1.FiefKill.killed_at:type_name -> google.protobuf.Timestamp
-	0,  // 22: openfief.views.v1.Fief.state:type_name -> openfief.views.v1.FiefState
-	49, // 23: openfief.views.v1.Fief.state_since:type_name -> google.protobuf.Timestamp
-	1,  // 24: openfief.views.v1.Fief.mode:type_name -> openfief.views.v1.FiefMode
-	47, // 25: openfief.views.v1.Fief.lease:type_name -> openfief.views.v1.Money
-	4,  // 26: openfief.views.v1.Fief.gains:type_name -> openfief.views.v1.FiefGains
-	47, // 27: openfief.views.v1.Fief.ceiling:type_name -> openfief.views.v1.Money
-	15, // 28: openfief.views.v1.Fief.usage:type_name -> openfief.views.v1.FiefUsage
-	18, // 29: openfief.views.v1.Fief.value:type_name -> openfief.views.v1.FiefValue
-	19, // 30: openfief.views.v1.Fief.thesis:type_name -> openfief.views.v1.FiefThesis
-	21, // 31: openfief.views.v1.Fief.holdings:type_name -> openfief.views.v1.FiefHolding
-	22, // 32: openfief.views.v1.Fief.reservations:type_name -> openfief.views.v1.FiefReservation
-	2,  // 33: openfief.views.v1.Fief.suspension:type_name -> openfief.views.v1.FiefSuspension
-	3,  // 34: openfief.views.v1.Fief.voided:type_name -> openfief.views.v1.FiefVoiding
-	23, // 35: openfief.views.v1.Fief.kills:type_name -> openfief.views.v1.FiefKill
-	49, // 36: openfief.views.v1.Fief.handed_over_at:type_name -> google.protobuf.Timestamp
-	20, // 37: openfief.views.v1.Fief.tradable:type_name -> openfief.views.v1.FiefTradable
-	16, // 38: openfief.views.v1.Fief.latest_value:type_name -> openfief.views.v1.FiefLatestValue
-	17, // 39: openfief.views.v1.Fief.value_unknown:type_name -> openfief.views.v1.FiefValueUnknown
-	47, // 40: openfief.views.v1.FiefDecision.quote_price:type_name -> openfief.views.v1.Money
-	9,  // 41: openfief.views.v1.FiefDecision.quote_basis:type_name -> openfief.views.v1.FiefQuoteBasis
-	47, // 42: openfief.views.v1.FiefFill.price:type_name -> openfief.views.v1.Money
-	47, // 43: openfief.views.v1.FiefFill.fee:type_name -> openfief.views.v1.Money
-	49, // 44: openfief.views.v1.FiefFill.filled_at:type_name -> google.protobuf.Timestamp
-	8,  // 45: openfief.views.v1.FiefOrder.status:type_name -> openfief.views.v1.FiefOrderStatus
-	49, // 46: openfief.views.v1.FiefOrder.submitted_at:type_name -> google.protobuf.Timestamp
-	6,  // 47: openfief.views.v1.FiefOrder.side:type_name -> openfief.views.v1.TradeSide
-	48, // 48: openfief.views.v1.FiefOrder.instrument:type_name -> openfief.views.v1.Instrument
-	47, // 49: openfief.views.v1.FiefOrder.limit_price:type_name -> openfief.views.v1.Money
-	49, // 50: openfief.views.v1.FiefOrder.expires_at:type_name -> google.protobuf.Timestamp
-	25, // 51: openfief.views.v1.FiefOrder.decision:type_name -> openfief.views.v1.FiefDecision
-	25, // 52: openfief.views.v1.FiefOrder.routing_decision:type_name -> openfief.views.v1.FiefDecision
-	26, // 53: openfief.views.v1.FiefOrder.fills:type_name -> openfief.views.v1.FiefFill
-	10, // 54: openfief.views.v1.FiefOrder.unaccounted:type_name -> openfief.views.v1.FiefUnaccounted
-	49, // 55: openfief.views.v1.FiefOrder.settled_by_owner_at:type_name -> google.protobuf.Timestamp
-	11, // 56: openfief.views.v1.FiefKeptFill.reason:type_name -> openfief.views.v1.FiefKeptFillReason
-	6,  // 57: openfief.views.v1.FiefKeptFill.side:type_name -> openfief.views.v1.TradeSide
-	48, // 58: openfief.views.v1.FiefKeptFill.instrument:type_name -> openfief.views.v1.Instrument
-	47, // 59: openfief.views.v1.FiefKeptFill.price:type_name -> openfief.views.v1.Money
-	47, // 60: openfief.views.v1.FiefKeptFill.fee:type_name -> openfief.views.v1.Money
-	49, // 61: openfief.views.v1.FiefKeptFill.filled_at:type_name -> google.protobuf.Timestamp
-	12, // 62: openfief.views.v1.FiefHeldTransaction.reason:type_name -> openfief.views.v1.FiefHeldReason
-	6,  // 63: openfief.views.v1.FiefHeldTransaction.side:type_name -> openfief.views.v1.TradeSide
-	48, // 64: openfief.views.v1.FiefHeldTransaction.instrument:type_name -> openfief.views.v1.Instrument
-	47, // 65: openfief.views.v1.FiefHeldTransaction.total:type_name -> openfief.views.v1.Money
-	47, // 66: openfief.views.v1.FiefHeldTransaction.fee:type_name -> openfief.views.v1.Money
-	0,  // 67: openfief.views.v1.FiefTransition.from:type_name -> openfief.views.v1.FiefState
-	0,  // 68: openfief.views.v1.FiefTransition.to:type_name -> openfief.views.v1.FiefState
-	2,  // 69: openfief.views.v1.FiefTransition.suspension:type_name -> openfief.views.v1.FiefSuspension
-	3,  // 70: openfief.views.v1.FiefTransition.voided:type_name -> openfief.views.v1.FiefVoiding
-	13, // 71: openfief.views.v1.FiefTermsDecision.event:type_name -> openfief.views.v1.FiefTermsEvent
-	1,  // 72: openfief.views.v1.FiefTermsDecision.mode:type_name -> openfief.views.v1.FiefMode
-	47, // 73: openfief.views.v1.FiefTermsDecision.lease:type_name -> openfief.views.v1.Money
-	4,  // 74: openfief.views.v1.FiefTermsDecision.gains:type_name -> openfief.views.v1.FiefGains
-	47, // 75: openfief.views.v1.FiefTermsDecision.ceiling:type_name -> openfief.views.v1.Money
-	14, // 76: openfief.views.v1.FiefBreach.kind:type_name -> openfief.views.v1.FiefBreachKind
-	49, // 77: openfief.views.v1.FiefHistoryEntry.at:type_name -> google.protobuf.Timestamp
-	31, // 78: openfief.views.v1.FiefHistoryEntry.transition:type_name -> openfief.views.v1.FiefTransition
-	32, // 79: openfief.views.v1.FiefHistoryEntry.terms:type_name -> openfief.views.v1.FiefTermsDecision
-	33, // 80: openfief.views.v1.FiefHistoryEntry.breach:type_name -> openfief.views.v1.FiefBreach
-	24, // 81: openfief.views.v1.ListFiefsResponse.fiefs:type_name -> openfief.views.v1.Fief
-	24, // 82: openfief.views.v1.GetFiefResponse.fief:type_name -> openfief.views.v1.Fief
-	27, // 83: openfief.views.v1.ListFiefOrdersResponse.orders:type_name -> openfief.views.v1.FiefOrder
-	34, // 84: openfief.views.v1.ListFiefHistoryResponse.entries:type_name -> openfief.views.v1.FiefHistoryEntry
-	28, // 85: openfief.views.v1.GetFiefWaitingResponse.kept_fills:type_name -> openfief.views.v1.FiefKeptFill
-	29, // 86: openfief.views.v1.GetFiefWaitingResponse.held_transactions:type_name -> openfief.views.v1.FiefHeldTransaction
-	30, // 87: openfief.views.v1.GetFiefWaitingResponse.missing_transactions:type_name -> openfief.views.v1.FiefMissingTransaction
-	27, // 88: openfief.views.v1.GetFiefWaitingResponse.unaccounted_orders:type_name -> openfief.views.v1.FiefOrder
-	35, // 89: openfief.views.v1.FiefService.HasFiefs:input_type -> openfief.views.v1.HasFiefsRequest
-	37, // 90: openfief.views.v1.FiefService.ListFiefs:input_type -> openfief.views.v1.ListFiefsRequest
-	39, // 91: openfief.views.v1.FiefService.GetFief:input_type -> openfief.views.v1.GetFiefRequest
-	41, // 92: openfief.views.v1.FiefService.ListFiefOrders:input_type -> openfief.views.v1.ListFiefOrdersRequest
-	43, // 93: openfief.views.v1.FiefService.ListFiefHistory:input_type -> openfief.views.v1.ListFiefHistoryRequest
-	45, // 94: openfief.views.v1.FiefService.GetFiefWaiting:input_type -> openfief.views.v1.GetFiefWaitingRequest
-	36, // 95: openfief.views.v1.FiefService.HasFiefs:output_type -> openfief.views.v1.HasFiefsResponse
-	38, // 96: openfief.views.v1.FiefService.ListFiefs:output_type -> openfief.views.v1.ListFiefsResponse
-	40, // 97: openfief.views.v1.FiefService.GetFief:output_type -> openfief.views.v1.GetFiefResponse
-	42, // 98: openfief.views.v1.FiefService.ListFiefOrders:output_type -> openfief.views.v1.ListFiefOrdersResponse
-	44, // 99: openfief.views.v1.FiefService.ListFiefHistory:output_type -> openfief.views.v1.ListFiefHistoryResponse
-	46, // 100: openfief.views.v1.FiefService.GetFiefWaiting:output_type -> openfief.views.v1.GetFiefWaitingResponse
-	95, // [95:101] is the sub-list for method output_type
-	89, // [89:95] is the sub-list for method input_type
-	89, // [89:89] is the sub-list for extension type_name
-	89, // [89:89] is the sub-list for extension extendee
-	0,  // [0:89] is the sub-list for field type_name
+	49,  // 0: openfief.views.v1.FiefUsage.reserved:type_name -> openfief.views.v1.Money
+	49,  // 1: openfief.views.v1.FiefUsage.cost:type_name -> openfief.views.v1.Money
+	49,  // 2: openfief.views.v1.FiefUsage.exit_reserve:type_name -> openfief.views.v1.Money
+	49,  // 3: openfief.views.v1.FiefUsage.shortfall:type_name -> openfief.views.v1.Money
+	49,  // 4: openfief.views.v1.FiefUsage.total:type_name -> openfief.views.v1.Money
+	49,  // 5: openfief.views.v1.FiefUsage.left:type_name -> openfief.views.v1.Money
+	49,  // 6: openfief.views.v1.FiefLatestValue.value:type_name -> openfief.views.v1.Money
+	49,  // 7: openfief.views.v1.FiefLatestValue.peak:type_name -> openfief.views.v1.Money
+	5,   // 8: openfief.views.v1.FiefValueUnknown.reason:type_name -> openfief.views.v1.FiefValueUnknownReason
+	50,  // 9: openfief.views.v1.FiefValueUnknown.instrument:type_name -> openfief.views.v1.Instrument
+	49,  // 10: openfief.views.v1.FiefValue.value:type_name -> openfief.views.v1.Money
+	49,  // 11: openfief.views.v1.FiefValue.peak:type_name -> openfief.views.v1.Money
+	50,  // 12: openfief.views.v1.FiefTradable.instrument:type_name -> openfief.views.v1.Instrument
+	50,  // 13: openfief.views.v1.FiefHolding.instrument:type_name -> openfief.views.v1.Instrument
+	49,  // 14: openfief.views.v1.FiefHolding.cost:type_name -> openfief.views.v1.Money
+	49,  // 15: openfief.views.v1.FiefHolding.exit_reserve:type_name -> openfief.views.v1.Money
+	6,   // 16: openfief.views.v1.FiefReservation.side:type_name -> openfief.views.v1.TradeSide
+	50,  // 17: openfief.views.v1.FiefReservation.instrument:type_name -> openfief.views.v1.Instrument
+	49,  // 18: openfief.views.v1.FiefReservation.limit_price:type_name -> openfief.views.v1.Money
+	49,  // 19: openfief.views.v1.FiefReservation.held:type_name -> openfief.views.v1.Money
+	7,   // 20: openfief.views.v1.FiefKill.scope:type_name -> openfief.views.v1.FiefKillScope
+	51,  // 21: openfief.views.v1.FiefKill.killed_at:type_name -> google.protobuf.Timestamp
+	0,   // 22: openfief.views.v1.Fief.state:type_name -> openfief.views.v1.FiefState
+	51,  // 23: openfief.views.v1.Fief.state_since:type_name -> google.protobuf.Timestamp
+	1,   // 24: openfief.views.v1.Fief.mode:type_name -> openfief.views.v1.FiefMode
+	49,  // 25: openfief.views.v1.Fief.lease:type_name -> openfief.views.v1.Money
+	4,   // 26: openfief.views.v1.Fief.gains:type_name -> openfief.views.v1.FiefGains
+	49,  // 27: openfief.views.v1.Fief.ceiling:type_name -> openfief.views.v1.Money
+	15,  // 28: openfief.views.v1.Fief.usage:type_name -> openfief.views.v1.FiefUsage
+	18,  // 29: openfief.views.v1.Fief.value:type_name -> openfief.views.v1.FiefValue
+	19,  // 30: openfief.views.v1.Fief.thesis:type_name -> openfief.views.v1.FiefThesis
+	21,  // 31: openfief.views.v1.Fief.holdings:type_name -> openfief.views.v1.FiefHolding
+	22,  // 32: openfief.views.v1.Fief.reservations:type_name -> openfief.views.v1.FiefReservation
+	2,   // 33: openfief.views.v1.Fief.suspension:type_name -> openfief.views.v1.FiefSuspension
+	3,   // 34: openfief.views.v1.Fief.voided:type_name -> openfief.views.v1.FiefVoiding
+	23,  // 35: openfief.views.v1.Fief.kills:type_name -> openfief.views.v1.FiefKill
+	51,  // 36: openfief.views.v1.Fief.handed_over_at:type_name -> google.protobuf.Timestamp
+	20,  // 37: openfief.views.v1.Fief.tradable:type_name -> openfief.views.v1.FiefTradable
+	16,  // 38: openfief.views.v1.Fief.latest_value:type_name -> openfief.views.v1.FiefLatestValue
+	17,  // 39: openfief.views.v1.Fief.value_unknown:type_name -> openfief.views.v1.FiefValueUnknown
+	49,  // 40: openfief.views.v1.FiefDecision.quote_price:type_name -> openfief.views.v1.Money
+	9,   // 41: openfief.views.v1.FiefDecision.quote_basis:type_name -> openfief.views.v1.FiefQuoteBasis
+	49,  // 42: openfief.views.v1.FiefFill.price:type_name -> openfief.views.v1.Money
+	49,  // 43: openfief.views.v1.FiefFill.fee:type_name -> openfief.views.v1.Money
+	51,  // 44: openfief.views.v1.FiefFill.filled_at:type_name -> google.protobuf.Timestamp
+	8,   // 45: openfief.views.v1.FiefOrder.status:type_name -> openfief.views.v1.FiefOrderStatus
+	51,  // 46: openfief.views.v1.FiefOrder.submitted_at:type_name -> google.protobuf.Timestamp
+	6,   // 47: openfief.views.v1.FiefOrder.side:type_name -> openfief.views.v1.TradeSide
+	50,  // 48: openfief.views.v1.FiefOrder.instrument:type_name -> openfief.views.v1.Instrument
+	49,  // 49: openfief.views.v1.FiefOrder.limit_price:type_name -> openfief.views.v1.Money
+	51,  // 50: openfief.views.v1.FiefOrder.expires_at:type_name -> google.protobuf.Timestamp
+	25,  // 51: openfief.views.v1.FiefOrder.decision:type_name -> openfief.views.v1.FiefDecision
+	25,  // 52: openfief.views.v1.FiefOrder.routing_decision:type_name -> openfief.views.v1.FiefDecision
+	26,  // 53: openfief.views.v1.FiefOrder.fills:type_name -> openfief.views.v1.FiefFill
+	10,  // 54: openfief.views.v1.FiefOrder.unaccounted:type_name -> openfief.views.v1.FiefUnaccounted
+	51,  // 55: openfief.views.v1.FiefOrder.settled_by_owner_at:type_name -> google.protobuf.Timestamp
+	11,  // 56: openfief.views.v1.FiefKeptFill.reason:type_name -> openfief.views.v1.FiefKeptFillReason
+	6,   // 57: openfief.views.v1.FiefKeptFill.side:type_name -> openfief.views.v1.TradeSide
+	50,  // 58: openfief.views.v1.FiefKeptFill.instrument:type_name -> openfief.views.v1.Instrument
+	49,  // 59: openfief.views.v1.FiefKeptFill.price:type_name -> openfief.views.v1.Money
+	49,  // 60: openfief.views.v1.FiefKeptFill.fee:type_name -> openfief.views.v1.Money
+	51,  // 61: openfief.views.v1.FiefKeptFill.filled_at:type_name -> google.protobuf.Timestamp
+	12,  // 62: openfief.views.v1.FiefHeldTransaction.reason:type_name -> openfief.views.v1.FiefHeldReason
+	6,   // 63: openfief.views.v1.FiefHeldTransaction.side:type_name -> openfief.views.v1.TradeSide
+	50,  // 64: openfief.views.v1.FiefHeldTransaction.instrument:type_name -> openfief.views.v1.Instrument
+	49,  // 65: openfief.views.v1.FiefHeldTransaction.total:type_name -> openfief.views.v1.Money
+	49,  // 66: openfief.views.v1.FiefHeldTransaction.fee:type_name -> openfief.views.v1.Money
+	0,   // 67: openfief.views.v1.FiefTransition.from:type_name -> openfief.views.v1.FiefState
+	0,   // 68: openfief.views.v1.FiefTransition.to:type_name -> openfief.views.v1.FiefState
+	2,   // 69: openfief.views.v1.FiefTransition.suspension:type_name -> openfief.views.v1.FiefSuspension
+	3,   // 70: openfief.views.v1.FiefTransition.voided:type_name -> openfief.views.v1.FiefVoiding
+	13,  // 71: openfief.views.v1.FiefTermsDecision.event:type_name -> openfief.views.v1.FiefTermsEvent
+	1,   // 72: openfief.views.v1.FiefTermsDecision.mode:type_name -> openfief.views.v1.FiefMode
+	49,  // 73: openfief.views.v1.FiefTermsDecision.lease:type_name -> openfief.views.v1.Money
+	4,   // 74: openfief.views.v1.FiefTermsDecision.gains:type_name -> openfief.views.v1.FiefGains
+	49,  // 75: openfief.views.v1.FiefTermsDecision.ceiling:type_name -> openfief.views.v1.Money
+	14,  // 76: openfief.views.v1.FiefBreach.kind:type_name -> openfief.views.v1.FiefBreachKind
+	51,  // 77: openfief.views.v1.FiefHistoryEntry.at:type_name -> google.protobuf.Timestamp
+	31,  // 78: openfief.views.v1.FiefHistoryEntry.transition:type_name -> openfief.views.v1.FiefTransition
+	32,  // 79: openfief.views.v1.FiefHistoryEntry.terms:type_name -> openfief.views.v1.FiefTermsDecision
+	33,  // 80: openfief.views.v1.FiefHistoryEntry.breach:type_name -> openfief.views.v1.FiefBreach
+	24,  // 81: openfief.views.v1.ListFiefsResponse.fiefs:type_name -> openfief.views.v1.Fief
+	24,  // 82: openfief.views.v1.GetFiefResponse.fief:type_name -> openfief.views.v1.Fief
+	27,  // 83: openfief.views.v1.ListFiefOrdersResponse.orders:type_name -> openfief.views.v1.FiefOrder
+	34,  // 84: openfief.views.v1.ListFiefHistoryResponse.entries:type_name -> openfief.views.v1.FiefHistoryEntry
+	6,   // 85: openfief.views.v1.FiefImportedTrade.side:type_name -> openfief.views.v1.TradeSide
+	50,  // 86: openfief.views.v1.FiefImportedTrade.instrument:type_name -> openfief.views.v1.Instrument
+	49,  // 87: openfief.views.v1.FiefImportedTrade.total:type_name -> openfief.views.v1.Money
+	49,  // 88: openfief.views.v1.FiefImportedTrade.fee:type_name -> openfief.views.v1.Money
+	45,  // 89: openfief.views.v1.FiefChangedTransaction.booked:type_name -> openfief.views.v1.FiefImportedTrade
+	45,  // 90: openfief.views.v1.FiefChangedTransaction.imported:type_name -> openfief.views.v1.FiefImportedTrade
+	28,  // 91: openfief.views.v1.GetFiefWaitingResponse.kept_fills:type_name -> openfief.views.v1.FiefKeptFill
+	29,  // 92: openfief.views.v1.GetFiefWaitingResponse.held_transactions:type_name -> openfief.views.v1.FiefHeldTransaction
+	30,  // 93: openfief.views.v1.GetFiefWaitingResponse.missing_transactions:type_name -> openfief.views.v1.FiefMissingTransaction
+	27,  // 94: openfief.views.v1.GetFiefWaitingResponse.unaccounted_orders:type_name -> openfief.views.v1.FiefOrder
+	46,  // 95: openfief.views.v1.GetFiefWaitingResponse.changed_transactions:type_name -> openfief.views.v1.FiefChangedTransaction
+	35,  // 96: openfief.views.v1.FiefService.HasFiefs:input_type -> openfief.views.v1.HasFiefsRequest
+	37,  // 97: openfief.views.v1.FiefService.ListFiefs:input_type -> openfief.views.v1.ListFiefsRequest
+	39,  // 98: openfief.views.v1.FiefService.GetFief:input_type -> openfief.views.v1.GetFiefRequest
+	41,  // 99: openfief.views.v1.FiefService.ListFiefOrders:input_type -> openfief.views.v1.ListFiefOrdersRequest
+	43,  // 100: openfief.views.v1.FiefService.ListFiefHistory:input_type -> openfief.views.v1.ListFiefHistoryRequest
+	47,  // 101: openfief.views.v1.FiefService.GetFiefWaiting:input_type -> openfief.views.v1.GetFiefWaitingRequest
+	36,  // 102: openfief.views.v1.FiefService.HasFiefs:output_type -> openfief.views.v1.HasFiefsResponse
+	38,  // 103: openfief.views.v1.FiefService.ListFiefs:output_type -> openfief.views.v1.ListFiefsResponse
+	40,  // 104: openfief.views.v1.FiefService.GetFief:output_type -> openfief.views.v1.GetFiefResponse
+	42,  // 105: openfief.views.v1.FiefService.ListFiefOrders:output_type -> openfief.views.v1.ListFiefOrdersResponse
+	44,  // 106: openfief.views.v1.FiefService.ListFiefHistory:output_type -> openfief.views.v1.ListFiefHistoryResponse
+	48,  // 107: openfief.views.v1.FiefService.GetFiefWaiting:output_type -> openfief.views.v1.GetFiefWaitingResponse
+	102, // [102:108] is the sub-list for method output_type
+	96,  // [96:102] is the sub-list for method input_type
+	96,  // [96:96] is the sub-list for extension type_name
+	96,  // [96:96] is the sub-list for extension extendee
+	0,   // [0:96] is the sub-list for field type_name
 }
 
 func init() { file_openfief_views_v1_fief_service_proto_init() }
@@ -4283,7 +4477,7 @@ func file_openfief_views_v1_fief_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openfief_views_v1_fief_service_proto_rawDesc), len(file_openfief_views_v1_fief_service_proto_rawDesc)),
 			NumEnums:      15,
-			NumMessages:   32,
+			NumMessages:   34,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

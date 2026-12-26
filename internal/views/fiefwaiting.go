@@ -16,6 +16,7 @@ type FiefWaiting struct {
 	KeptFills []FiefKeptFill
 	Held      []FiefHeldTransaction
 	Missing   []FiefMissingTransaction
+	Changed   []FiefChangedTransaction
 	// Unaccounted are the orders whose end nobody can say, for the owner to settle.
 	Unaccounted []FiefOrder
 	// More says that there are more of any kind than these.
@@ -66,6 +67,14 @@ type FiefTrade struct {
 type FiefMissingTransaction struct {
 	Order  string
 	Placed kernel.Date
+}
+
+// FiefChangedTransaction is a transaction booked as the fill of the order Order, placed by hand, of
+// which the import says something else now. Now is empty for one it doesn't have any more.
+type FiefChangedTransaction struct {
+	ID, Order string
+	Booked    FiefTrade
+	Now       []FiefTrade
 }
 
 // CutFiefWaiting returns at most MaxFiefWaiting of rows, and whether there are more.

@@ -355554,3 +355554,618 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-waiting
+  - id: SYM-honest-cmd-core-fiefwaiting-fiefpages-imported
+    title: fiefPages.imported
+    status: active
+    sourceFile: cmd/core/fiefwaiting.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:02:28.820Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-cmd-core-fiefwaiting-tradeview
+    title: tradeView
+    status: active
+    sourceFile: cmd/core/fiefwaiting.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:02:39.737Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-cmd-core-fiefwaiting-fiefpages-changed
+    title: fiefPages.changed
+    status: active
+    sourceFile: cmd/core/fiefwaiting.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:02:52.768Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-execution-app-handbook-handfill-names
+    title: HandFill.names
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:03:04.455Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-execution-app-handbook-handfill-now
+    title: HandFill.now
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:03:15.191Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-execution-app-handbook-saysall
+    title: saysAll
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:03:25.464Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-execution-app-handbook-changedtrades
+    title: ChangedTrades
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:03:35.385Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-execution-app-handbook-changedtrade
+    title: ChangedTrade
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:03:44.663Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-execution-postgres-fiefneeds-store-bookedbyhand
+    title: Store.BookedByHand
+    status: active
+    sourceFile: internal/execution/postgres/fiefneeds.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:03:53.475Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-views-fiefwaiting-fiefchangedtransaction
+    title: FiefChangedTransaction
+    status: active
+    sourceFile: internal/views/fiefwaiting.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:04:02.048Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-views-connectapi-fiefwaiting-pbfieftrade
+    title: pbFiefTrade
+    status: active
+    sourceFile: internal/views/connectapi/fiefwaiting.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:04:10.922Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-views-ui-fiefwaiting-fakes-test-boughtfor
+    title: boughtFor
+    status: active
+    sourceFile: internal/views/ui/fiefwaiting_fakes_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:04:19.974Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-waiting
+  - id: SYM-honest-cmd-core-fiefwaiting-test-testabookedtransactionthattheimportchangeswaitsonthefiefspage
+    title: TestABookedTransactionThatTheImportChangesWaitsOnTheFiefsPage
+    status: active
+    sourceFile: cmd/core/fiefwaiting_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:04:28.432Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-waiting
+  - id: SYM-honest-cmd-core-fiefwaiting-test-testatransactionbookedoutsidethefiefisntitspages
+    title: TestATransactionBookedOutsideTheFiefIsntItsPages
+    status: active
+    sourceFile: cmd/core/fiefwaiting_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:04:36.999Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-waiting
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction
+    title: FiefChangedTransaction
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:19:02.982Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-descriptor
+    title: FiefChangedTransaction.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:19:19.236Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-getbooked
+    title: FiefChangedTransaction.GetBooked
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:19:32.824Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-getid
+    title: FiefChangedTransaction.GetId
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:19:47.639Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-getimported
+    title: FiefChangedTransaction.GetImported
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:20:02.892Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-getorderid
+    title: FiefChangedTransaction.GetOrderId
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:20:15.897Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-protomessage
+    title: FiefChangedTransaction.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:20:31.349Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-protoreflect
+    title: FiefChangedTransaction.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:20:51.702Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-reset
+    title: FiefChangedTransaction.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:21:15.272Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-string
+    title: FiefChangedTransaction.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:21:34.336Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade
+    title: FiefImportedTrade
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:21:51.847Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-descriptor
+    title: FiefImportedTrade.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:22:07.373Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getdated
+    title: FiefImportedTrade.GetDated
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:22:23.477Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getfee
+    title: FiefImportedTrade.GetFee
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:22:42.711Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getinstrument
+    title: FiefImportedTrade.GetInstrument
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:23:04.661Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getquantity
+    title: FiefImportedTrade.GetQuantity
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:23:18.814Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getside
+    title: FiefImportedTrade.GetSide
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:23:30.934Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-gettotal
+    title: FiefImportedTrade.GetTotal
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:23:48.756Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-protomessage
+    title: FiefImportedTrade.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:24:01.589Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-protoreflect
+    title: FiefImportedTrade.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:24:11.767Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-reset
+    title: FiefImportedTrade.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:24:22.652Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-string
+    title: FiefImportedTrade.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:24:34.159Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingrequest-descriptor
+    title: GetFiefWaitingRequest.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:24:45.446Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingrequest-protoreflect
+    title: GetFiefWaitingRequest.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:24:55.425Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingrequest-reset
+    title: GetFiefWaitingRequest.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:25:04.437Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse
+    title: GetFiefWaitingResponse
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:25:12.995Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-descriptor
+    title: GetFiefWaitingResponse.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:25:21.802Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-getchangedtransactions
+    title: GetFiefWaitingResponse.GetChangedTransactions
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:25:30.596Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-protoreflect
+    title: GetFiefWaitingResponse.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:25:39.213Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-reset
+    title: GetFiefWaitingResponse.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Coordinator session's message that a matched transaction the import changed or lost belongs on the fief's page, under author decision D-291 in section 4 of docs/DESIGN.md, 2026-12-26
+      recorded_at: 2026-12-26T06:25:47.828Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said

@@ -1476,3 +1476,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-346df2f0b069
+  - type: covered_by
+    from: SYM-honest-execution-app-handbook-changedtrades
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T06:03:40.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd1b1b5d197d
+  - type: implements
+    from: SYM-honest-execution-app-handbook-changedtrades
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:03:40.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-670efbc17378

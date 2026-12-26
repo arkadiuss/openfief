@@ -59,6 +59,16 @@ func (s *Store) MissingTransactions(ctx context.Context, fief fiefs.ID) ([]app.M
 	}, string(fief))
 }
 
+// BookedByHand returns the transactions matched to the fief's orders whose fill is booked to the
+// fief, as the import had them then.
+func (s *Store) BookedByHand(ctx context.Context, fief fiefs.ID) ([]app.HandFill, error) {
+	return listed(ctx, s, "the fief's matches", `
+		SELECT h.intent_id, h.trade_id, h.side, h.isin, h.symbol, h.units::text, h.total::text, h.currency, h.fee::text, h.fee_currency, h.dated::text
+		FROM execution.hand_fill h JOIN execution.intent i USING (intent_id)
+		WHERE i.fief_id = $1 AND EXISTS (SELECT FROM execution.fill f WHERE f.intent_id = h.intent_id AND f.execution_id = h.trade_id)
+		ORDER BY h.matched_at, h.trade_id`, scanHandFill, string(fief))
+}
+
 // SettledByOwner returns when the owner last settled each of the fief's orders on their word
 // (KeepSettled), whether an approval named it since or not.
 func (s *Store) SettledByOwner(ctx context.Context, fief fiefs.ID) (map[execution.IntentID]time.Time, error) {

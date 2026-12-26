@@ -61,7 +61,7 @@ func (p *fiefPages) Waiting(ctx context.Context, id string) (views.FiefWaiting, 
 		return views.FiefWaiting{}, err //nolint:wrapcheck // the store says what it did
 	}
 	var out views.FiefWaiting
-	for _, read := range []func(context.Context, fiefs.ID, ledger.AccountID, *views.FiefWaiting) error{p.keptFills, p.held, p.missing, p.unaccounted} {
+	for _, read := range []func(context.Context, fiefs.ID, ledger.AccountID, *views.FiefWaiting) error{p.keptFills, p.held, p.missing, p.changed, p.unaccounted} {
 		if err := read(ctx, fief, account, &out); err != nil {
 			return views.FiefWaiting{}, err
 		}
@@ -127,20 +127,63 @@ func (p *fiefPages) held(ctx context.Context, fief fiefs.ID, account ledger.Acco
 	if err != nil || len(found) == 0 {
 		return err //nolint:wrapcheck // the store says what it did
 	}
-	current, err := p.imports.CurrentTransactions(ctx, account)
+	trades, err := p.imported(ctx, account)
 	if err != nil {
-		return fmt.Errorf("reading the import: %w", err)
-	}
-	trades := map[fiefs.FillID]*views.FiefTrade{}
-	for i := range current {
-		if t, ok := execution.ImportedTradeOf(&current[i]); ok {
-			trades[t.ID] = &views.FiefTrade{
-				Sale: t.Side == execution.SideSell, Instrument: t.Instrument, Quantity: t.Quantity, Total: t.Total, Fee: t.Fee, Dated: t.Date,
-			}
-		}
+		return err
 	}
 	for _, h := range cutTo(out, found) {
-		out.Held = append(out.Held, views.FiefHeldTransaction{ID: string(h.Trade), Reason: string(h.Why), Order: string(h.Intent), Trade: trades[h.Trade]})
+		held := views.FiefHeldTransaction{ID: string(h.Trade), Reason: string(h.Why), Order: string(h.Intent)}
+		if t := trades[h.Trade]; t != nil {
+			trade := tradeView(t)
+			held.Trade = &trade
+		}
+		out.Held = append(out.Held, held)
+	}
+	return nil
+}
+
+// imported returns the trades that the account's import has now.
+func (p *fiefPages) imported(ctx context.Context, account ledger.AccountID) (map[fiefs.FillID]*execution.ImportedTrade, error) {
+	current, err := p.imports.CurrentTransactions(ctx, account)
+	if err != nil {
+		return nil, fmt.Errorf("reading the import: %w", err)
+	}
+	out := map[fiefs.FillID]*execution.ImportedTrade{}
+	for i := range current {
+		if t, ok := execution.ImportedTradeOf(&current[i]); ok {
+			out[t.ID] = &t
+		}
+	}
+	return out, nil
+}
+
+func tradeView(t *execution.ImportedTrade) views.FiefTrade {
+	return views.FiefTrade{Sale: t.Side == execution.SideSell, Instrument: t.Instrument, Quantity: t.Quantity, Total: t.Total, Fee: t.Fee, Dated: t.Date}
+}
+
+// changed adds the transactions booked to the fief of which the import says something else now. It
+// compares them itself, so it doesn't wait for a run over the import.
+func (p *fiefPages) changed(ctx context.Context, fief fiefs.ID, account ledger.AccountID, out *views.FiefWaiting) error {
+	fills, err := p.intents.BookedByHand(ctx, fief)
+	if err != nil || len(fills) == 0 {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	answers, err := p.intents.HandAnswers(ctx, account)
+	if err != nil {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	trades, err := p.imported(ctx, account)
+	if err != nil {
+		return err
+	}
+	changed := cutTo(out, executionapp.ChangedTrades(fills, answers, trades))
+	for i := range changed {
+		c := &changed[i]
+		view := views.FiefChangedTransaction{ID: string(c.Trade), Order: string(c.Intent), Booked: tradeView(&c.Import)}
+		for k := range c.Now {
+			view.Now = append(view.Now, tradeView(&c.Now[k]))
+		}
+		out.Changed = append(out.Changed, view)
 	}
 	return nil
 }

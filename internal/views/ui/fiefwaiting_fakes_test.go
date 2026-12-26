@@ -54,7 +54,8 @@ func manualOrders() []*viewsv1.FiefOrder {
 	return []*viewsv1.FiefOrder{placed, gone}
 }
 
-// manualWaits are two held transactions, one of which the import lost, and an order without one.
+// manualWaits are two held transactions, one of which the import lost, an order without one, and
+// booked ones that the import changed, lost and has twice.
 func manualWaits() *viewsv1.GetFiefWaitingResponse {
 	return &viewsv1.GetFiefWaitingResponse{
 		HeldTransactions: []*viewsv1.FiefHeldTransaction{
@@ -65,6 +66,18 @@ func manualWaits() *viewsv1.GetFiefWaitingResponse {
 			{Id: "import-2", OrderId: "intent-placed", Reason: viewsv1.FiefHeldReason_FIEF_HELD_REASON_OTHER_DAY},
 		},
 		MissingTransactions: []*viewsv1.FiefMissingTransaction{{OrderId: "intent-placed", PlacedOn: "2026-03-03"}},
-		More:                true,
+		ChangedTransactions: []*viewsv1.FiefChangedTransaction{
+			{Id: "import-3", OrderId: "intent-changed", Booked: boughtFor("50.00"), Imported: []*viewsv1.FiefImportedTrade{boughtFor("51.00")}},
+			{Id: "import-4", OrderId: "intent\u202e-gone", Booked: boughtFor("60.00")},
+			{Id: "import-5", OrderId: "intent-twice", Booked: boughtFor("70.00"), Imported: []*viewsv1.FiefImportedTrade{boughtFor("70.00"), boughtFor("70.00")}},
+		},
+		More: true,
+	}
+}
+
+// boughtFor is an imported buy of five made-up bonds for the total.
+func boughtFor(total string) *viewsv1.FiefImportedTrade {
+	return &viewsv1.FiefImportedTrade{
+		Dated: "2026-03-03", Side: viewsv1.TradeSide_TRADE_SIDE_BUY, Instrument: madeUpFund("SYNB", "Synthetic Bonds"), Quantity: "5", Total: eur(total), Fee: eur("0.20"),
 	}
 }

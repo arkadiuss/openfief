@@ -26,6 +26,14 @@ func (s *fiefService) GetFiefWaiting(ctx context.Context, req *connect.Request[v
 	for _, m := range got.Missing {
 		out.MissingTransactions = append(out.MissingTransactions, &viewsv1.FiefMissingTransaction{OrderId: m.Order, PlacedOn: m.Placed.String()})
 	}
+	for i := range got.Changed {
+		c := &got.Changed[i]
+		pb := &viewsv1.FiefChangedTransaction{Id: c.ID, OrderId: c.Order, Booked: pbFiefTrade(&c.Booked)}
+		for k := range c.Now {
+			pb.Imported = append(pb.Imported, pbFiefTrade(&c.Now[k]))
+		}
+		out.ChangedTransactions = append(out.ChangedTransactions, pb)
+	}
 	for i := range got.Unaccounted {
 		out.UnaccountedOrders = append(out.UnaccountedOrders, pbFiefOrder(&got.Unaccounted[i]))
 	}
@@ -54,6 +62,12 @@ func pbHeldTransaction(h *views.FiefHeldTransaction) *viewsv1.FiefHeldTransactio
 		out.Quantity, out.Total, out.Fee = t.Quantity.String(), pbMoney(t.Total), pbMoney(t.Fee)
 	}
 	return out
+}
+
+func pbFiefTrade(t *views.FiefTrade) *viewsv1.FiefImportedTrade {
+	return &viewsv1.FiefImportedTrade{
+		Dated: t.Dated.String(), Side: pbSide(t.Sale), Instrument: pbTraded(t.Instrument), Quantity: t.Quantity.String(), Total: pbMoney(t.Total), Fee: pbMoney(t.Fee),
+	}
 }
 
 func pbLatestValue(v *views.FiefLatestValue) *viewsv1.FiefLatestValue {

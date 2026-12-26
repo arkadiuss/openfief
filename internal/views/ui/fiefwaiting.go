@@ -17,13 +17,14 @@ type fiefWaits struct {
 	Kept          []fiefKeptRow
 	Held          []fiefHeldRow
 	Missing       []*viewsv1.FiefMissingTransaction
+	Changed       []*viewsv1.FiefChangedTransaction
 	Unaccounted   []fiefOrderRow
 	More          bool
 }
 
 // None reports that the core said that nothing waits.
 func (w *fiefWaits) None() bool {
-	return !w.Unread && !w.Older && !w.More && len(w.Kept)+len(w.Held)+len(w.Missing)+len(w.Unaccounted) == 0
+	return !w.Unread && !w.Older && !w.More && len(w.Kept)+len(w.Held)+len(w.Missing)+len(w.Changed)+len(w.Unaccounted) == 0
 }
 
 // fiefKeptRow is a fill that isn't booked. Side is empty when its report named none, and At when
@@ -56,7 +57,7 @@ func (s *server) fiefWaits(r *http.Request, sess session, id string) (fiefWaits,
 	if err != nil {
 		return fiefWaits{Unread: true}, s.partFailed(r, "GetFiefWaiting", err)
 	}
-	out := fiefWaits{Missing: got.Msg.GetMissingTransactions(), More: got.Msg.GetMore()}
+	out := fiefWaits{Missing: got.Msg.GetMissingTransactions(), Changed: got.Msg.GetChangedTransactions(), More: got.Msg.GetMore()}
 	for _, k := range got.Msg.GetKeptFills() {
 		row := fiefKeptRow{FiefKeptFill: k, Why: keptWords(k.GetReason()), At: stamp(k.GetFilledAt())}
 		if k.GetSide() != viewsv1.TradeSide_TRADE_SIDE_UNSPECIFIED {

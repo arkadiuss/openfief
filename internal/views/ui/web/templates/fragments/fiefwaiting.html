@@ -42,5 +42,19 @@
   <li><p>Placed on <span class="mono">{{.GetPlacedOn}}</span>. Order {{template "shown-id" .GetOrderId}}</p></li>{{end}}
 </ul>
 {{end}}
+{{if .Changed}}
+<h3>Booked transactions that the import changed</h3>
+<p class="muted">Each filled an order you placed by hand. This fief's books keep what the import said then, and OpenFief corrects neither. Check at the institution which is right. Each stays here until the import says again what was booked.</p>
+<ul class="plain fief-orders">{{range .Changed}}
+  <li>
+    <h4>{{template "fief-trade" .GetBooked}} <span class="pill pill-warn">{{if .GetImported}}Changed since{{else}}Gone from the import{{end}}</span></h4>
+    {{if .GetImported}}{{if gt (len .GetImported) 1}}<p>The import has it more than once now:</p>{{else}}<p>The import says now:</p>{{end}}
+    <ul class="bullets">{{range .GetImported}}<li>{{template "fief-trade" .}}</li>{{end}}</ul>
+    {{else}}<p>The import doesn't have this transaction any more.</p>{{end}}
+    <p class="help">Order {{template "shown-id" .GetOrderId}}</p>
+  </li>{{end}}
+</ul>
+{{end}}
 {{if .More}}<p class="alert alert-warn">There are more than this page shows.</p>{{end}}
 {{end}}
+{{define "fief-trade"}}{{sideWord .GetSide}} {{amount .GetQuantity}} {{template "fief-instrument" .GetInstrument}} for {{money .GetTotal}}, fee {{money .GetFee}}, <span class="mono">{{.GetDated}}</span>{{end}}

@@ -1952,3 +1952,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1a89e1c321a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-descriptor
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:19:26.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8698becdb72
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-descriptor
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:19:26.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a95d5142ab39

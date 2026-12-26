@@ -1784,3 +1784,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-78e4a34fde21
+  - type: covered_by
+    from: SYM-honest-execution-postgres-fiefneeds-store-bookedbyhand
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T06:03:58.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb459d81a0af
+  - type: implements
+    from: SYM-honest-execution-postgres-fiefneeds-store-bookedbyhand
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:03:58.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed1307bed2e9

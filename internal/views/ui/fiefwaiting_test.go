@@ -62,7 +62,8 @@ func TestAFiefsPageSaysWhatWaitsForTheOwner(t *testing.T) {
 	rec = h.serve(t, withSession(request(http.MethodGet, fiefsPath+"/"+manualFiefID, ""), ownerSession))
 	wantStatus(t, rec, http.StatusOK)
 	wantIn(t, part(t, rec.Body.String(), "waiting"),
-		"It has fewer units than the order", "9,80 EUR", "2026-03-04", "A transaction the import doesn't have now", "Orders without a transaction", "2026-03-03", "There are more than this page shows.",
+		"It has fewer units than the order", "9,80 EUR", "2026-03-04", "A transaction the import doesn't have now", "Orders without a transaction", "2026-03-03",
+		"Changed since", "50,00 EUR", "The import says now:", "51,00 EUR", "Gone from the import", "60,00 EUR", "The import has it more than once now:", "There are more than this page shows.",
 	)
 	wantIn(t, part(t, rec.Body.String(), "terms"), "OpenFief doesn't compare this account with a broker.")
 	wantIn(t, part(t, rec.Body.String(), "orders"), "Placed by hand", "Cancelled by you")
@@ -88,6 +89,9 @@ func TestNothingWaitsOnlyWhenTheCoreSaidSo(t *testing.T) {
 		"a missing transaction": {func(f *fakeFiefs, _ *viewsv1.Fief) {
 			f.waits[manualFiefID] = &viewsv1.GetFiefWaitingResponse{MissingTransactions: []*viewsv1.FiefMissingTransaction{{OrderId: "intent-9"}}}
 		}, "Orders without a transaction"},
+		"a booked transaction that changed": {func(f *fakeFiefs, _ *viewsv1.Fief) {
+			f.waits[manualFiefID] = &viewsv1.GetFiefWaitingResponse{ChangedTransactions: []*viewsv1.FiefChangedTransaction{{OrderId: "intent-9", Booked: boughtFor("50.00")}}}
+		}, "The import doesn't have this transaction any more."},
 		"an order nobody can account for": {func(f *fakeFiefs, _ *viewsv1.Fief) {
 			f.waits[manualFiefID] = &viewsv1.GetFiefWaitingResponse{UnaccountedOrders: []*viewsv1.FiefOrder{{Id: "intent-9", Unreadable: true, Unaccounted: viewsv1.FiefUnaccounted_FIEF_UNACCOUNTED_FORGOTTEN}}}
 		}, "An order whose record can't be read"},

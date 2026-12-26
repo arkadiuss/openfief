@@ -1756,3 +1756,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b1330c801d0
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefwaiting-fiefpages-changed
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T06:02:59.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-235d1bfd46b9
+  - type: implements
+    from: SYM-honest-cmd-core-fiefwaiting-fiefpages-changed
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:02:59.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51d1b63748e3

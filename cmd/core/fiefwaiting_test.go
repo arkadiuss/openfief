@@ -182,6 +182,67 @@ func TestAHeldTransactionThatIsMatchedWaitsNoMore(t *testing.T) {
 	wantWaiting(t, f.byHand(), "fief-1", &views.FiefWaiting{})
 }
 
+// TestABookedTransactionThatTheImportChangesWaitsOnTheFiefsPage has the import say something else of
+// a transaction that is booked, lose it, and have it again: the page says what is booked and what
+// the import says now, for as long as they differ, and no other fief's page does.
+func TestABookedTransactionThatTheImportChangesWaitsOnTheFiefsPage(t *testing.T) {
+	t.Parallel()
+	f := newHandFixture(t)
+	f.open(t, "fief-2", "1000", fiefs.ModeManual)
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	f.mark(t, "buy-1")
+	f.bought(t, "7", 3, 10, "1000")
+	f.match(t)
+	pages, nothing := f.byHand(), &views.FiefWaiting{}
+	wantWaiting(t, pages, "fief-1", nothing)
+	costing := func(total string) views.FiefTrade {
+		return views.FiefTrade{Instrument: f.in, Quantity: quantity(10), Total: zloty(t, total), Fee: zloty(t, "1"), Dated: marchDay(t, 3)}
+	}
+	says := func(now ...views.FiefTrade) *views.FiefWaiting {
+		return &views.FiefWaiting{Changed: []views.FiefChangedTransaction{{ID: string(trade(t, "7")), Order: "buy-1", Booked: costing("1000"), Now: now}}}
+	}
+
+	f.bought(t, "7", 3, 10, "1010")
+	wantWaiting(t, pages, "fief-1", says(costing("1010")))
+	f.match(t) // whether a run told the owner or not
+	wantWaiting(t, pages, "fief-1", says(costing("1010")))
+	wantWaiting(t, pages, "fief-2", nothing)
+	f.bought(t, "7", 3, 10, "1000")
+	wantWaiting(t, pages, "fief-1", nothing)
+
+	f.lost(t)
+	wantWaiting(t, pages, "fief-1", says())
+	// It comes back under another name, which the owner says is the same one.
+	f.bought(t, "8", 3, 10, "1000")
+	f.match(t)
+	f.answer(t, execution.HandMatch{Intent: "buy-1", Trade: trade(t, "8")}, true)
+	wantWaiting(t, pages, "fief-1", nothing)
+	// Then it is there under both names.
+	f.bought(t, "7", 3, 10, "1000")
+	wantWaiting(t, pages, "fief-1", says(costing("1000"), costing("1000")))
+}
+
+// TestATransactionBookedOutsideTheFiefIsntItsPages has the import lose a transaction that the owner
+// said isn't the fief's: the fief's books don't rest on it.
+func TestATransactionBookedOutsideTheFiefIsntItsPages(t *testing.T) {
+	t.Parallel()
+	f := newHandFixture(t)
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	f.mark(t, "buy-1")
+	fee, err := kernel.ParseCurrency("EUR")
+	noErr(t, "the currency", err)
+	tx, err := ledger.NewBuy(imported(t, "7", 3), f.in, quantity(10), zloty(t, "1000"), kernel.NewMoney(kernel.NewDecimal(1, 0), fee))
+	noErr(t, "the purchase", err)
+	f.imported(t, tx)
+	f.match(t)
+	f.lost(t)
+	got, err := f.byHand().Waiting(t.Context(), "fief-1")
+	noErr(t, "reading what waits", err)
+	if len(got.KeptFills) != 1 || len(got.Changed) != 0 {
+		t.Errorf("what waits is %+v, want the kept fill alone", got)
+	}
+}
+
 // TestAnOrderWithoutItsTransactionWaitsOnTheFiefsPage has the import go past the days a marked
 // order's transaction could have: the page says so until the owner ends the order.
 func TestAnOrderWithoutItsTransactionWaitsOnTheFiefsPage(t *testing.T) {

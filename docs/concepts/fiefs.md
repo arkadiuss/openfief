@@ -601,6 +601,7 @@ flowchart LR
 | Kept fills (D-294) | `Store.Unresolved`, with what the broker's report says | the owner has answered, or the fill is booked. One kept because OpenFief's own rows can't be read is marked: no answer ends that, only the repair. |
 | Held transactions (D-291) | the last note of each pair, with the transaction as the import has it now | the owner has answered, or a run over the import holds it no more |
 | Orders without a transaction (D-291) | the `by_hand.missing` note for the day the owner said last | a transaction matches, or the owner cancels the order |
+| Booked transactions that the import changed or lost (D-291) | the fills matched by hand and booked to the fief, compared with the import as it is now by the rule of `by_hand.import_changed` (`ChangedTrades`), so without waiting for a run | the import says again what was booked. The fief's books keep what was matched. |
 | Orders nobody can account for (D-292) | `Store.UnaccountedOrders` | the owner settles the order, or the broker's figures explain it |
 
 A page of orders says the same of each order (`FiefOrder.unaccounted`), and when the owner settled one on their word (`settled_by_owner_at`), so that it doesn't look like one the broker confirmed. A kill the core still goes on with is `unfinished`.
