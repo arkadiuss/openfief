@@ -346309,22 +346309,6 @@ symbols:
         target: TEST-execution-hand-parts
       - type: implements
         target: REQ-execution-hand-parts
-  - id: SYM-gateway-execution-handmatch-importedtrade-same
-    title: ImportedTrade.Same
-    status: active
-    sourceFile: internal/execution/handmatch.go
-    origin:
-      kind: agent
-      ref: Coordinator session's brief for orders placed by hand that are filled in parts, 2026-12-26
-      recorded_at: 2026-12-26T01:45:16.897Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-hand-parts
-      - type: covered_by
-        target: TEST-execution-hand-parts
-      - type: implements
-        target: REQ-execution-hand-returned
   - id: SYM-gateway-cmd-core-handparts-test-pair
     title: pair
     status: active
@@ -346680,3 +346664,152 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-intent-close
+  - id: SYM-gateway-cmd-core-handholds-test-testlosttransactiononanotherday
+    title: TestLostTransactionOnAnotherDay
+    status: active
+    sourceFile: cmd/core/handholds_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:26:13.158Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-holds
+  - id: SYM-gateway-cmd-core-handholds-test-testquestionofanotherfiefstaysopen
+    title: TestQuestionOfAnotherFiefStaysOpen
+    status: active
+    sourceFile: cmd/core/handholds_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:26:23.786Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-holds
+  - id: SYM-gateway-cmd-core-handparts-test-handfixture-buys
+    title: handFixture.buys
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:26:33.073Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-gateway-cmd-core-handparts-test-handfixture-answerslost
+    title: handFixture.answersLost
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:26:42.341Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-gateway-cmd-core-handparts-test-testlostfillinotherparts
+    title: TestLostFillInOtherParts
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:26:51.023Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-gateway-cmd-core-handparts-test-testpartsaskedaboutforanotherfief
+    title: TestPartsAskedAboutForAnotherFief
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:26:59.894Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-gateway-cmd-core-tradingaudit-tradingnamesfill
+    title: tradingNamesFill
+    status: active
+    sourceFile: cmd/core/tradingaudit.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:27:08.586Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-holds
+      - type: implements
+        target: REQ-core-trading-audit-with-the-change
+  - id: SYM-gateway-execution-app-handbook-handbook-fitting
+    title: handBook.fitting
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:27:17.675Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-holds
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-doubtful
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-app-handorders-fits
+    title: Fits
+    status: active
+    sourceFile: internal/execution/app/handorders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:27:26.559Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-holds
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-doubtful
+      - type: implements
+        target: REQ-execution-hand-match
+  - id: SYM-gateway-execution-handbook-handorder-asked
+    title: HandOrder.asked
+    status: active
+    sourceFile: internal/execution/handbook.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:27:35.319Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-holds
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-doubtful
+  - id: SYM-gateway-execution-handmatch-importedtrade-maybe
+    title: ImportedTrade.MayBe
+    status: active
+    sourceFile: internal/execution/handmatch.go
+    origin:
+      kind: agent
+      ref: Coordinator session's review of the orders placed by hand, 2026-12-26
+      recorded_at: 2026-12-26T02:27:44.380Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-holds
+      - type: covered_by
+        target: TEST-execution-hand-match
+      - type: implements
+        target: REQ-execution-hand-returned

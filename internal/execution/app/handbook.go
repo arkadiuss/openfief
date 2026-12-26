@@ -56,24 +56,49 @@ func (b *handBook) match() execution.HandMatches {
 	return book.Match()
 }
 
-// lost returns the matched transactions that the import has under no name any more.
+// lost returns what the import lost of the matched transactions, for each intent the units that
+// it has under no name any more. A bank may bring back several as one, or one as several.
 func (b *handBook) lost() []execution.LostTrade {
 	var out []execution.LostTrade
 	for i := range b.fills {
-		if f := &b.fills[i]; !slices.ContainsFunc(b.names(f), b.has) {
-			out = append(out, execution.LostTrade{Intent: f.Intent, Trade: f.Import})
+		f := &b.fills[i]
+		if b.has(f.Trade) {
+			continue
 		}
+		j := slices.IndexFunc(out, func(l execution.LostTrade) bool { return l.Intent == f.Intent })
+		if j < 0 {
+			j = len(out)
+			out = append(out, execution.LostTrade{Intent: f.Intent, Trade: f.Import})
+			out[j].Trade.Quantity = kernel.Quantity{}
+		}
+		units := out[j].Trade.Quantity.Add(f.Import.Quantity)
+		for _, id := range b.names(f) {
+			if t := b.trades[id]; t != nil {
+				units = units.Sub(t.Quantity)
+			}
+		}
+		out[j].Trade.Quantity = units
 	}
-	return out
+	return slices.DeleteFunc(out, func(l execution.LostTrade) bool { return l.Trade.Quantity.Sign() <= 0 })
 }
 
-// lostLike returns the first lost transaction of m's intent that m's may be under another name.
+// lostLike returns which lost transaction of m's intent m's stands for: one of its units, or else
+// the first that has no other name yet, or the first.
 func (b *handBook) lostLike(m *execution.HandMatch) fiefs.FillID {
-	lost := b.lost()
-	for i := range lost {
-		if lost[i].Intent == m.Intent && b.trades[m.Trade].Same(&lost[i].Trade) {
-			return lost[i].Trade.ID
+	var gone, bare []*HandFill
+	for i := range b.fills {
+		if f := &b.fills[i]; f.Intent == m.Intent && !b.has(f.Trade) {
+			gone = append(gone, f)
+			if !slices.ContainsFunc(b.names(f), b.has) {
+				bare = append(bare, f)
+			}
 		}
+	}
+	if i := slices.IndexFunc(bare, func(f *HandFill) bool { return f.Import.Quantity.Equal(b.trades[m.Trade].Quantity) }); i >= 0 {
+		return bare[i].Trade
+	}
+	for _, f := range append(bare, gone...) {
+		return f.Trade
 	}
 	return ""
 }
@@ -85,6 +110,24 @@ func (b *handBook) placed(id execution.IntentID, on kernel.Date, at time.Time) {
 			o.Placed, o.Marked = on, at
 		}
 	}
+}
+
+// fitting returns what the import has for the intent id.
+func (b *handBook) fitting(id execution.IntentID) Fits {
+	var out Fits
+	found := b.match()
+	for _, f := range found.Fills {
+		if f.Intent == id {
+			out.Fills = append(out.Fills, *b.trades[f.Trade])
+		}
+	}
+	for i := range found.Held {
+		pair := execution.HandMatch{Intent: id, Trade: found.Held[i].Trade}
+		if slices.ContainsFunc(found.Held, func(h execution.HeldTrade) bool { return h.HandMatch == pair }) {
+			out.Held = append(out.Held, found.Held[i])
+		}
+	}
+	return out
 }
 
 // has says whether the import has the transaction.
@@ -168,6 +211,10 @@ func (h *HandOrders) readOrders(ctx context.Context, b *handBook) error {
 			return err
 		}
 	}
+	asked := b.asked()
+	for i := range b.open {
+		b.open[i].Asked = asked[b.open[i].Intent]
+	}
 	return nil
 }
 
@@ -231,7 +278,10 @@ func (h *HandOrders) readWaiting(ctx context.Context, b *handBook) error {
 // readEnded adds the intents that ended while they waited, with the transactions held for them by
 // then: a suspension or a kill takes the owner's answer from no question.
 func (h *HandOrders) readEnded(ctx context.Context, b *handBook) error {
-	for id, trades := range b.asked() {
+	for id := range b.asked() {
+		if slices.ContainsFunc(b.open, func(o execution.HandOrder) bool { return o.Intent == id }) {
+			continue
+		}
 		p, err := h.ledger.store.Intent(ctx, id)
 		if err != nil {
 			return fmt.Errorf("reading an intent: %w", err)
@@ -240,14 +290,14 @@ func (h *HandOrders) readEnded(ctx context.Context, b *handBook) error {
 			continue
 		}
 		o := handOrderOf(&p.Intent)
-		o.Ended, o.Asked = true, trades
+		o.Ended = true
 		b.open = append(b.open, o)
 	}
 	return nil
 }
 
 // asked returns the transactions the owner was asked about and didn't say no to, for each intent
-// that isn't open or filled.
+// that isn't filled.
 func (b *handBook) asked() map[execution.IntentID][]fiefs.FillID {
 	out := map[execution.IntentID][]fiefs.FillID{}
 	for key := range b.notes {
@@ -255,9 +305,7 @@ func (b *handBook) asked() map[execution.IntentID][]fiefs.FillID {
 		if key.kind != eventHeld || !b.has(m.Trade) || b.filled(m.Intent) || b.answered(m, false) {
 			continue
 		}
-		if !slices.ContainsFunc(b.open, func(o execution.HandOrder) bool { return o.Intent == m.Intent }) {
-			out[m.Intent] = append(out[m.Intent], m.Trade)
-		}
+		out[m.Intent] = append(out[m.Intent], m.Trade)
 	}
 	return out
 }

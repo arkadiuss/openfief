@@ -215,14 +215,23 @@ func (h *HandOrders) CorrectDay(ctx context.Context, id execution.IntentID, on k
 	})
 }
 
-// Fitting returns the transactions that would be the fill of the intent if the owner marked it
-// as placed on the day on, several for one filled in parts, and none when the import has none yet.
-func (h *HandOrders) Fitting(ctx context.Context, id execution.IntentID, on kernel.Date) ([]execution.ImportedTrade, error) {
+// Fits is what the import has for an order the owner is about to mark as placed.
+type Fits struct {
+	// Fills would be its fill, several for one filled in parts.
+	Fills []execution.ImportedTrade
+	// Held are the transactions that would be held for it, with every other intent that each is
+	// held for too: the questions the owner would have to answer.
+	Held []execution.HeldTrade
+}
+
+// Fitting returns what would fit the intent if the owner marked it as placed on the day on, and
+// nothing when the import has nothing yet.
+func (h *HandOrders) Fitting(ctx context.Context, id execution.IntentID, on kernel.Date) (Fits, error) {
 	account, err := h.accountOf(ctx, id)
 	if err != nil {
-		return nil, fmt.Errorf("looking for the order's transaction: %w", err)
+		return Fits{}, fmt.Errorf("looking for the order's transaction: %w", err)
 	}
-	var found []execution.ImportedTrade
+	var found Fits
 	err = h.locked(ctx, account, func(ctx context.Context) error {
 		b, failed := h.read(ctx, account)
 		if failed != nil {
@@ -233,15 +242,11 @@ func (h *HandOrders) Fitting(ctx context.Context, id execution.IntentID, on kern
 			return failed
 		}
 		b.placed(id, on, at)
-		for _, f := range b.match().Fills {
-			if f.Intent == id {
-				found = append(found, *b.trades[f.Trade])
-			}
-		}
+		found = b.fitting(id)
 		return nil
 	})
 	if err != nil {
-		return nil, fmt.Errorf("looking for the order's transaction: %w", err)
+		return Fits{}, fmt.Errorf("looking for the order's transaction: %w", err)
 	}
 	return found, nil
 }

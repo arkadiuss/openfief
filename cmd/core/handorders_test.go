@@ -195,13 +195,13 @@ func TestTransactionImportedBeforeTheMarking(t *testing.T) {
 	t.Parallel()
 	f := newHandFixture(t)
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
-	if fits, err := f.hand.Fitting(t.Context(), "buy-1", marchDay(t, 2)); err != nil || len(fits) > 0 {
+	if fits, err := f.hand.Fitting(t.Context(), "buy-1", marchDay(t, 2)); err != nil || len(fits.Fills)+len(fits.Held) > 0 {
 		t.Errorf("with nothing imported something fits: %v, %v", fits, err)
 	}
 	f.bought(t, "7", 3, 10, "1000")
 	shown, err := f.hand.Fitting(t.Context(), "buy-1", marchDay(t, 2))
 	noErr(t, "looking", err)
-	if len(shown) != 1 || shown[0].ID != trade(t, "7") {
+	if len(shown.Fills) != 1 || shown.Fills[0].ID != trade(t, "7") {
 		t.Errorf("what fits is %v, want the transaction 7", shown)
 	}
 	f.want(t, "buy-1", "awaiting_approval")

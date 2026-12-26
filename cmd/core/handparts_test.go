@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"strconv"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -76,7 +77,7 @@ func TestPartsImportedBeforeTheMarking(t *testing.T) {
 	wantMatched(t, f.match(t), &executionapp.Matched{})
 	shown, err := f.hand.Fitting(t.Context(), "buy-1", marchDay(t, 2))
 	noErr(t, "looking", err)
-	if len(shown) != 2 {
+	if len(shown.Fills) != 2 || len(shown.Held) > 0 {
 		t.Errorf("what fits is %v, want both parts", shown)
 	}
 	f.mark(t, "buy-1")
@@ -166,4 +167,81 @@ func TestPartThatTheFiefsBooksCantTake(t *testing.T) {
 	if left := r.Fief.Budget.Reservations(); len(left) > 0 {
 		t.Errorf("%d reservations are left, want none", len(left))
 	}
+}
+
+// buys has the import bring purchases of the sizes at 99 PLN each, whose names begin at the
+// number from, and returns the names.
+func (f *handFixture) buys(t *testing.T, day, from int, sizes []int64) []string {
+	t.Helper()
+	out := make([]string, len(sizes))
+	for i, n := range sizes {
+		out[i] = strconv.Itoa(from + i)
+		f.bought(t, out[i], day, n, strconv.FormatInt(99*n, 10))
+	}
+	return out
+}
+
+// answersLost says yes to each of the transactions ids, and checks that those not answered yet
+// are held and that none is a fill.
+func (f *handFixture) answersLost(t *testing.T, ids []string) {
+	t.Helper()
+	for i, id := range ids {
+		if got := f.match(t); len(got.Held) != len(ids)-i || len(got.Fills) > 0 {
+			t.Errorf("before the answer for %s matched %+v, want those left held", id, got)
+		}
+		f.answer(t, pair(t, id), true)
+	}
+	if got := f.match(t); len(got.Held)+len(got.Fills) > 0 {
+		t.Errorf("after the answers matched %+v, want nothing", got)
+	}
+}
+
+// TestLostFillInOtherParts checks that a fill the import lost fills no other order when the bank
+// brings it back in other parts, on another day: each is asked about until its units are there.
+func TestLostFillInOtherParts(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct{ was, back []int64 }{
+		"one as two":                {[]int64{10}, []int64{4, 6}},
+		"two as one":                {[]int64{4, 6}, []int64{10}},
+		"two as two of other sizes": {[]int64{4, 6}, []int64{3, 7}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := inParts(t)
+			was := f.buys(t, 3, 20, tt.was)
+			f.match(t)
+			for _, id := range []string{"buy-2", "buy-3"} {
+				f.submit(t, "fief-1", id, execution.SideBuy, 10)
+				f.mark(t, execution.IntentID(id))
+			}
+			for _, id := range was {
+				f.gone(t, id)
+			}
+			f.answersLost(t, f.buys(t, 4, 30, tt.back))
+			f.want(t, "buy-2", "routed")
+			f.bought(t, "40", 4, 10, "990")
+			f.match(t)
+			f.want(t, "buy-2", "routed committed 10 at 99 fee 1")
+		})
+	}
+}
+
+// TestPartsAskedAboutForAnotherFief checks that parts one of which the owner was asked about for
+// another fief's intent fill nothing before they answer.
+func TestPartsAskedAboutForAnotherFief(t *testing.T) {
+	t.Parallel()
+	f := newHandFixture(t)
+	f.open(t, "fief-2", "5000", fiefs.ModeManual)
+	f.submit(t, "fief-2", "buy-2", execution.SideBuy, 4)
+	f.bought(t, "7", 3, 4, "396")
+	f.bought(t, "8", 3, 6, "600")
+	f.match(t)
+	f.told(t, "by_hand.held", 1)
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	if got := f.mark(t, "buy-1"); len(got.Fills) > 0 || len(got.Held) != 3 {
+		t.Errorf("matched %+v, want both parts held, and one for the other fief as well", got)
+	}
+	f.answer(t, execution.HandMatch{Intent: "buy-2", Trade: trade(t, "7")}, false)
+	f.fills(t, "2 2 10")
+	f.want(t, "buy-2", "awaiting_approval")
 }

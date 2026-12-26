@@ -1595,3 +1595,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1aeea6a57f7a
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-asked
+    to: TEST-execution-hand-match
+    created_at: 2026-12-26T02:27:40.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fb708ec8467
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handorder-asked
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:27:40.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9ee51e84c35
+  - type: implements
+    from: SYM-gateway-execution-handbook-handorder-asked
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-26T02:27:40.463Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0ee2b91811a

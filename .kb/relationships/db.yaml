@@ -1553,3 +1553,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9edbf35d044e
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingnamesfill
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:27:13.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c22456ad44b7
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingnamesfill
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-26T02:27:13.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ad1b1bcd653

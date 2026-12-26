@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4eb4ab5689c7
+  - type: verified_by
+    from: SCEN-execution-hand-asked-before
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:25:28.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cc2f0d6010e
+  - type: verified_by
+    from: SCEN-execution-hand-asked-before
+    to: TEST-execution-hand-match
+    created_at: 2026-12-26T02:25:28.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1077fc99e7a1

@@ -78,7 +78,15 @@ func TestMatchByHand(t *testing.T) {
 	limit := func(n int64) func(*execution.HandOrder) {
 		return func(o *execution.HandOrder) { o.Limit = money(t, n, "PLN") }
 	}
-	ended := func(o *execution.HandOrder) { o.Ended, o.Asked = true, []fiefs.FillID{"t"} }
+	asked := func(o *execution.HandOrder) { o.Asked = []fiefs.FillID{"t"} }
+	ended := func(o *execution.HandOrder) { asked(o); o.Ended = true }
+	severalAnd := func(why execution.HeldWhy) execution.HandMatches {
+		both := []execution.HeldTrade{held(execution.HeldSeveral, "a", "t").Held[0], held(why, "w", "t").Held[0]}
+		if why == execution.HeldWaiting {
+			slices.Reverse(both) // One that waits comes before those marked.
+		}
+		return execution.HandMatches{Held: both}
+	}
 	for name, tt := range map[string]struct {
 		book execution.HandBook
 		want execution.HandMatches
@@ -122,8 +130,22 @@ func TestMatchByHand(t *testing.T) {
 		"it may be the lost one": {
 			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 4)}}}, held(execution.HeldLost, "z", "t"),
 		},
-		"the lost one was of another day": {
-			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 5)}}}, fills("a", "t"),
+		"the lost one was five days later": {
+			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 9)}}}, held(execution.HeldLost, "z", "t"),
+		},
+		"the lost one was five days earlier": {
+			execution.HandBook{Orders: []execution.HandOrder{handOrder(t, "a", 9)}, Trades: []execution.ImportedTrade{handTrade(t, "t", 9)}, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 4)}}},
+			held(execution.HeldLost, "z", "t"),
+		},
+		"the lost one was six days later": {
+			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 10)}}}, fills("a", "t"),
+		},
+		"it may be a part of the lost one": {
+			execution.HandBook{Orders: []execution.HandOrder{order("a", 4, func(o *execution.HandOrder) { o.Quantity = units(4) })}, Trades: four, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 4)}}},
+			held(execution.HeldLost, "z", "t"),
+		},
+		"the lost one had fewer units": {
+			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: four[0]}}}, fills("a", "t"),
 		},
 		"the owner said it isn't the lost one": {
 			execution.HandBook{Orders: marked, Trades: one, Lost: []execution.LostTrade{{Intent: "z", Trade: handTrade(t, "old", 4)}}, Denied: pairs("z", "t")}, fills("a", "t"),
@@ -143,8 +165,20 @@ func TestMatchByHand(t *testing.T) {
 			execution.HandBook{Orders: append([]execution.HandOrder{handOrder(t, "v", 0)}, waiting...), Trades: one}, held(execution.HeldWaiting, "v", "t", "w", "t"),
 		},
 		"a marked one comes before one that waits": {execution.HandBook{Orders: append(waiting, marked...), Trades: one}, fills("a", "t")},
-		"the day before it was sent":               {execution.HandBook{Orders: waiting, Trades: []execution.ImportedTrade{handTrade(t, "t", 1)}}, held(execution.HeldWaiting, "w", "t")},
-		"long after it was sent":                   {execution.HandBook{Orders: waiting, Trades: []execution.ImportedTrade{handTrade(t, "t", 30)}}, held(execution.HeldWaiting, "w", "t")},
+		"it was asked about for the waiter of another fief": {
+			execution.HandBook{Orders: []execution.HandOrder{handOrder(t, "a", 4), order("w", 0, func(o *execution.HandOrder) { fief2(o); asked(o) })}, Trades: one}, severalAnd(execution.HeldWaiting),
+		},
+		"it was asked about for a waiter of the same fief": {
+			execution.HandBook{Orders: []execution.HandOrder{handOrder(t, "a", 4), order("w", 0, asked)}, Trades: one}, fills("a", "t"),
+		},
+		"it was asked about for the ended intent of another fief": {
+			execution.HandBook{Orders: []execution.HandOrder{handOrder(t, "a", 4), order("w", 0, func(o *execution.HandOrder) { fief2(o); ended(o) })}, Trades: one}, severalAnd(execution.HeldWaiting),
+		},
+		"it was asked about as past the limit of another fief's": {
+			execution.HandBook{Orders: []execution.HandOrder{handOrder(t, "a", 4), order("w", 4, func(o *execution.HandOrder) { fief2(o); limit(99)(o); asked(o) })}, Trades: one}, severalAnd(execution.HeldPastLimit),
+		},
+		"the day before it was sent": {execution.HandBook{Orders: waiting, Trades: []execution.ImportedTrade{handTrade(t, "t", 1)}}, held(execution.HeldWaiting, "w", "t")},
+		"long after it was sent":     {execution.HandBook{Orders: waiting, Trades: []execution.ImportedTrade{handTrade(t, "t", 30)}}, held(execution.HeldWaiting, "w", "t")},
 		"before the waiter was sent": {
 			execution.HandBook{Orders: []execution.HandOrder{order("w", 0, func(o *execution.HandOrder) { o.Sent = march(t, 6) })}, Trades: one}, execution.HandMatches{},
 		},

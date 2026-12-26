@@ -1,7 +1,9 @@
 package main
 
 import (
+	"cmp"
 	"errors"
+	"slices"
 	"testing"
 
 	"github.com/arkadiuss/openfief/internal/execution"
@@ -257,5 +259,73 @@ func TestInstrumentOfAFillByHand(t *testing.T) {
 	wantMatched(t, f.match(t), &executionapp.Matched{Fills: []execution.HandMatch{first(t)}})
 	if r := f.get(t, "fief-1"); len(r.Lots) != 1 || r.Lots[0].Instrument != f.in || r.Fief.State != fiefs.StateActive {
 		t.Errorf("the fief is %s with the lots %v, want it active with the intent's instrument", r.Fief.State, r.Lots)
+	}
+}
+
+// TestLostTransactionOnAnotherDay checks that one that comes back dated a day later fills no
+// second order by itself, and that the audit entry of the owner's yes names it.
+func TestLostTransactionOnAnotherDay(t *testing.T) {
+	t.Parallel()
+	f := newHandFixture(t)
+	for _, id := range []string{"buy-1", "buy-2"} {
+		f.submit(t, "fief-1", id, execution.SideBuy, 10)
+		f.mark(t, execution.IntentID(id))
+	}
+	f.bought(t, "7", 3, 10, "1000")
+	f.match(t)
+	f.lost(t)
+	f.bought(t, "8", 4, 10, "1000")
+	back := execution.HandMatch{Intent: "buy-1", Trade: trade(t, "8")}
+	wantMatched(t, f.match(t), &executionapp.Matched{Changed: []execution.HandMatch{first(t)}, Held: f.holds(back, execution.HeldLost)})
+	f.answer(t, back, true)
+	f.want(t, "buy-2", "routed")
+	if n := one[int](t, f.ledgerFixture, `
+		SELECT count(*) FROM river.river_job
+		WHERE kind = 'identity.audit_entry' AND args::text LIKE '%'||$1||'%' AND args::text LIKE '%routed%' AND args::text LIKE '%buy-1%'`, string(back.Trade)); n != 1 {
+		t.Errorf("%d audit entries name the transaction that the owner said is the order, want 1", n)
+	}
+}
+
+// TestQuestionOfAnotherFiefStaysOpen checks that a transaction the owner was asked about for one
+// fief's intent isn't given to another fief's order, marked after that, before they answer: also
+// when a suspension or a kill has ended the intent.
+func TestQuestionOfAnotherFiefStaysOpen(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		ended, is     bool
+		first, second string
+	}{
+		"it is the first's":         {is: true, first: "routed committed 10 at 100 fee 1", second: "routed"},
+		"it isn't":                  {first: "awaiting_approval", second: "routed committed 10 at 100 fee 1"},
+		"it isn't, ended meanwhile": {ended: true, first: "released", second: "routed committed 10 at 100 fee 1"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newHandFixture(t)
+			f.open(t, "fief-2", "5000", fiefs.ModeManual)
+			f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+			f.bought(t, "7", 3, 10, "1000")
+			wantMatched(t, f.match(t), &executionapp.Matched{Held: f.holds(first(t), execution.HeldWaiting)})
+			if tt.ended {
+				_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionReconciliation)
+				noErr(t, "suspending", err)
+			}
+			f.submit(t, "fief-2", "buy-2", execution.SideBuy, 10)
+			both := append(f.holds(execution.HandMatch{Intent: "buy-2", Trade: trade(t, "7")}, execution.HeldSeveral), f.holds(first(t), execution.HeldWaiting)...)
+			shown, err := f.hand.Fitting(t.Context(), "buy-2", marchDay(t, 2))
+			noErr(t, "looking", err)
+			bySubject := func(a, b execution.HeldTrade) int { return cmp.Compare(a.Intent, b.Intent) }
+			slices.SortFunc(shown.Held, bySubject)
+			slices.SortFunc(both, bySubject)
+			if len(shown.Fills) > 0 || !slices.Equal(shown.Held, both) {
+				t.Errorf("before the marking %+v is shown, want both questions", shown)
+			}
+			f.mark(t, "buy-2")
+			f.want(t, "buy-2", "routed")
+			f.told(t, "by_hand.held", 2)
+			f.answer(t, first(t), tt.is)
+			f.want(t, "buy-1", tt.first)
+			f.want(t, "buy-2", tt.second)
+		})
 	}
 }

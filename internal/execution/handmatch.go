@@ -112,10 +112,12 @@ func (t *ImportedTrade) Says() string {
 	return string(t.Side) + " " + t.Quantity.String() + " " + t.Instrument.ISIN.String() + " for " + t.Total.String() + ", fee " + t.Fee.String() + ", " + t.Date.String()
 }
 
-// Same says whether t may be o under another name: the same units of the same instrument, on
-// the same side and day.
-func (t *ImportedTrade) Same(o *ImportedTrade) bool {
-	return t.Instrument.ISIN == o.Instrument.ISIN && t.Side == o.Side && t.Quantity.Equal(o.Quantity) && t.Date == o.Date
+// MayBe says whether t may be o under another name, or a part of it: of the same instrument, on
+// the same side, with no more units and dated within DaysToMatch of it, since an institution may
+// report a trade anew by the day it settles.
+func (t *ImportedTrade) MayBe(o *ImportedTrade) bool {
+	return t.Instrument.ISIN == o.Instrument.ISIN && t.Side == o.Side && t.Quantity.Cmp(o.Quantity) <= 0 &&
+		!t.Date.Before(o.Date.AddDays(-DaysToMatch)) && !t.Date.After(o.Date.AddDays(DaysToMatch))
 }
 
 // price returns what one unit cost, rounded down where that has no end, and nothing for a trade

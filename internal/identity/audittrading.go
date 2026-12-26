@@ -100,7 +100,7 @@ func tradingActionKinds() map[AuditAction][]RefKind {
 	decided := of(RefIntent, RefPolicyVersion, RefRule, RefChange, RefCause, RefApproval)
 	return map[AuditAction][]RefKind{
 		ActionIntentSubmitted:   decided,
-		ActionIntentChanged:     decided,
+		ActionIntentChanged:     append(slices.Clone(decided), RefFill),
 		ActionOrderChanged:      of(RefIntent, RefAccount, RefOrder, RefChange, RefCause, RefApproval),
 		ActionFillBooked:        of(RefIntent, RefFill),
 		ActionFillKept:          of(RefIntent, RefFill, RefCause),

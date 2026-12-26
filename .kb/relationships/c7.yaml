@@ -1343,3 +1343,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-52d0c861b2f4
+  - type: specified_by
+    from: REQ-execution-hand-returned
+    to: SCEN-execution-hand-returned-later
+    created_at: 2026-12-26T02:25:31.173Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1792bf7f29dd

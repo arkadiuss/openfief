@@ -24,10 +24,11 @@ type HandOrder struct {
 	// zero for one that still waits for the owner.
 	Placed kernel.Date
 	Marked time.Time
-	// Ended says that the intent ended before the owner said anything of its order, and Asked
-	// are the trades they were asked about by then: those questions stay open.
-	Ended bool
+	// Asked are the trades the owner was asked about for it and hasn't answered no to.
 	Asked []fiefs.FillID
+	// Ended says that the intent ended before the owner said anything of its order. What they
+	// were asked by then stays open.
+	Ended bool
 }
 
 // HandMatch is an intent and a trade that fits it.
@@ -41,14 +42,15 @@ type HandBook struct {
 	// Orders and Trades are those no match was made of yet.
 	Orders []HandOrder
 	Trades []ImportedTrade
-	// Lost are the trades matched before that the import doesn't have any more, each with its
+	// Lost are the trades matched before that the import doesn't have any more, one for each
 	// intent.
 	Lost []LostTrade
 	// Denied are the pairs that the owner said don't belong together.
 	Denied []HandMatch
 }
 
-// LostTrade is a trade that is the fill of Intent and that the import lost.
+// LostTrade is what the import lost of the fill of Intent: a trade of all the units that it has
+// under no name any more, of one trade or of the parts of one day.
 type LostTrade struct {
 	Intent IntentID
 	Trade  ImportedTrade
@@ -80,8 +82,8 @@ type HeldWhy string
 const (
 	// HeldWaiting: it fits an intent that the owner hasn't marked as placed.
 	HeldWaiting HeldWhy = "waiting"
-	// HeldSeveral: it fits a marked order, and may be another one's too, of another fief or as
-	// a part of a larger order.
+	// HeldSeveral: it fits a marked order, and may be another one's too: of another fief, for
+	// which the owner may have been asked about it before, or as a part of a larger order.
 	HeldSeveral HeldWhy = "several"
 	// HeldPastLimit: it fits a marked order but for the price, which is past the limit.
 	HeldPastLimit HeldWhy = "past_limit"
@@ -90,8 +92,8 @@ const (
 	// HeldPart: it has fewer units than a marked order and may be a part of it, but it isn't
 	// certain which trades make up the order.
 	HeldPart HeldWhy = "part"
-	// HeldLost: a trade like it was the intent's fill and is gone from the import, so it may be
-	// that one under another name.
+	// HeldLost: the intent's fill is gone from the import, and it may be that one, or a part of
+	// it, under another name.
 	HeldLost HeldWhy = "lost"
 )
 
@@ -141,9 +143,7 @@ func (m *matching) returned(t *ImportedTrade, lost []LostTrade) []HeldTrade {
 	for i := range lost {
 		was := &lost[i]
 		pair := HandMatch{was.Intent, t.ID}
-		// Of two equal parts of an order, both lost, it is asked about once.
-		asked := slices.ContainsFunc(out, func(h HeldTrade) bool { return h.HandMatch == pair })
-		if t.Same(&was.Trade) && !asked && !slices.Contains(m.denied, pair) {
+		if t.MayBe(&was.Trade) && !slices.Contains(m.denied, pair) {
 			out = append(out, HeldTrade{pair, HeldLost, was.Trade.Instrument.Symbol, t.Instrument.Symbol})
 		}
 	}
@@ -162,16 +162,17 @@ func (m *matching) next() []HandMatch {
 }
 
 // doubtful says whether t, which fits an order of the fief, may as well be another's: it fits
-// one of another fief, or may be a part of one.
+// one of another fief, or the owner was asked about it for one, or it may be a part of any.
 func (m *matching) doubtful(fief fiefs.ID, t *ImportedTrade) bool {
 	return slices.ContainsFunc(m.orders, func(o HandOrder) bool {
 		how := m.fits(&o, t)
-		return how == HeldPart || (how == fitsAll && o.Fief != fief)
+		return how == HeldPart || (o.Fief != fief && (how == fitsAll || (how != fitsNot && o.asked(t))))
 	})
 }
 
 // held returns t for each order the owner has to say it isn't of. While it fits a marked one, only
-// those it fits or may be a part of are asked about.
+// those it fits or may be a part of are asked about, and those that were before: a question stays
+// until it is answered.
 func (m *matching) held(t *ImportedTrade) []HeldTrade {
 	var all, rest []HeldTrade
 	fitting := false
@@ -181,7 +182,7 @@ func (m *matching) held(t *ImportedTrade) []HeldTrade {
 		if h.Why == fitsNot {
 			continue
 		}
-		if h.Why != fitsAll && h.Why != HeldPart {
+		if h.Why != fitsAll && h.Why != HeldPart && !o.asked(t) {
 			rest = append(rest, h)
 			continue
 		}
@@ -215,13 +216,16 @@ func (o *HandOrder) Missing(latest kernel.Date) bool {
 	return !o.Placed.IsZero() && !latest.IsZero() && !latest.Before(o.Placed.AddDays(DaysToMatch))
 }
 
+// asked says whether the owner was asked about t for o.
+func (o *HandOrder) asked(t *ImportedTrade) bool { return slices.Contains(o.Asked, t.ID) }
+
 // earliest returns the first day the order can have been placed on: the day before the agent
 // sent it, since that day is UTC's and the institution's may be another.
 func (o *HandOrder) earliest() kernel.Date { return o.Sent.AddDays(-1) }
 
 // fitsWaiting is fits for an intent the owner said nothing of yet, whatever t cost.
 func (o *HandOrder) fitsWaiting(t *ImportedTrade) HeldWhy {
-	if !o.Quantity.Equal(t.Quantity) || t.Date.Before(o.earliest()) || (o.Ended && !slices.Contains(o.Asked, t.ID)) {
+	if !o.Quantity.Equal(t.Quantity) || t.Date.Before(o.earliest()) || (o.Ended && !o.asked(t)) {
 		return fitsNot
 	}
 	return HeldWaiting

@@ -212,8 +212,7 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 	if tradingNamesAccount(did.action) || e.Order != "" {
 		named(identity.RefAccount, string(e.Account))
 	}
-	if did.action != identity.ActionIntentChanged {
-		// The owner's yes to a transaction changes the intent; the entry of its fill names it.
+	if tradingNamesFill(e, did.action) {
 		named(identity.RefFill, string(e.Fill))
 	}
 	if e.Policy != "" {
@@ -227,6 +226,13 @@ func tradingRefs(e *fiefsapp.Event, names *fiefsapp.Names, did audited) []identi
 	add(identity.RefChange, did.change)
 	add(identity.RefCause, did.cause)
 	return refs
+}
+
+// tradingNamesFill says whether the entry of e names its fill. Of the owner's answers that change
+// an intent only a yes does: one that stands for a lost transaction books no fill, whose entry
+// would name it.
+func tradingNamesFill(e *fiefsapp.Event, action identity.AuditAction) bool {
+	return action != identity.ActionIntentChanged || e.Kind == "by_hand.the_order"
 }
 
 // tradingNamesAccount says whether the entries of action name an account: those of what the

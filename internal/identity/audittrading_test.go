@@ -42,6 +42,8 @@ func TestTradingEntriesNameTheirRecords(t *testing.T) {
 		{identity.ActionIntentSubmitted, identity.OutcomeOK, sent + "reserved change=routed", true},
 		{identity.ActionIntentSubmitted, identity.OutcomeRefused, sent + "rejected rule=Over_5,000", true},
 		{identity.ActionIntentChanged, identity.OutcomeOK, sent + "routed approval=00000000000000a2", false},
+		{identity.ActionIntentChanged, identity.OutcomeOK, sent + "routed fill=import-1", false},
+		{identity.ActionIntentSubmitted, identity.OutcomeOK, sent + "reserved fill=import-1", true},
 		{identity.ActionIntentChanged, identity.OutcomeOK, leased + "intent=buy-1", true},
 		{identity.ActionIntentChanged, identity.OutcomeRefused, sent + "released", true},
 		{identity.ActionOrderChanged, identity.OutcomeOK, leased + "intent=buy-1 change=cancel_requested cause=kill", false},

@@ -1518,3 +1518,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-97dfe740c150
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: TEST-execution-hand-match
+    created_at: 2026-12-26T02:27:22.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efb5cf5e87a6
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:27:22.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72852110cf4e
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: REQ-execution-hand-match
+    created_at: 2026-12-26T02:27:22.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-deb6c5a729ca
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-26T02:27:22.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21efcfa37ee9
