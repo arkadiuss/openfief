@@ -1596,6 +1596,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-128ecb53f5d4
   - type: covered_by
+    from: SYM-honest-valuation-postgres-crosscheck-store-crosscheckedpricessince
+    to: TEST-valuation-postgres-crosscheck
+    created_at: 2026-12-26T06:43:53.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7bdc77cd8d63
+  - type: implements
+    from: SYM-honest-valuation-postgres-crosscheck-store-crosscheckedpricessince
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:43:53.460Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41ba7c06d2e9
+  - type: covered_by
     from: SYM-gateway-execution-app-handorders-fits
     to: TEST-execution-hand-match
     created_at: 2026-12-26T02:27:31.551Z
@@ -1651,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a445ae8e6ce
+  - type: implements
+    from: SYM-m1-plugins-app-tokencache-issuedbefore
+    to: REQ-operator-installed-again
+    created_at: 2026-12-26T17:20:45.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c5d9e49f2a45
+  - type: covered_by
+    from: SYM-m1-plugins-app-tokencache-issuedbefore
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-26T17:20:45.818Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3a9fdb8d108

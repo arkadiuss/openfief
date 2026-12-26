@@ -1525,3 +1525,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd8be2a2fd7e
+  - type: constrains
+    from: REQ-ui-fief-waiting-said
+    to: FACT-SUBJECT-UI-FIEF-WAITING
+    created_at: 2026-12-26T04:59:01.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-24ef5f753f72
+  - type: specified_by
+    from: REQ-ui-fief-waiting-said
+    to: SCEN-ui-fief-waiting-said
+    created_at: 2026-12-26T04:59:01.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a29178b1a00
+  - type: verified_by
+    from: REQ-ui-fief-waiting-said
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T04:59:01.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa601efecb7b
+  - type: verified_by
+    from: REQ-ui-fief-waiting-said
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T04:59:01.377Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71ddb8fecd11
+  - type: verified_by
+    from: REQ-ui-fief-waiting-said
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T04:59:01.433Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57e494da883f

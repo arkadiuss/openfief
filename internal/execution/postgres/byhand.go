@@ -53,8 +53,11 @@ func (s *Store) KeptReports(ctx context.Context, account ledger.AccountID, fill 
 		out = append(out, u)
 		return d.err
 	})
+	if d.err != nil {
+		return nil, fmt.Errorf("reading the reports: %w: %w", app.ErrCorrupt, d.err)
+	}
 	if err != nil {
-		return nil, fmt.Errorf("reading the reports: %w", err)
+		return nil, fmt.Errorf("reading the reports: %w", asCorrupt(err))
 	}
 	return out, nil
 }

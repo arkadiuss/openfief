@@ -23,6 +23,7 @@ const (
 	proposedFiefID   = "fief-proposed"
 	revokedFiefID    = "fief-revoked"
 	unreadableFiefID = "fief-unreadable"
+	manualFiefID     = "fief-manual"
 )
 
 var (
@@ -39,14 +40,18 @@ type fakeFiefs struct {
 	fiefs   []*viewsv1.Fief
 	orders  map[string][]*viewsv1.FiefOrder
 	history map[string][]*viewsv1.FiefHistoryEntry
+	// waits is what else of each fief waits for the owner; nothing without one.
+	waits map[string]*viewsv1.GetFiefWaitingResponse
 	// unlisted are fiefs that GetFief gives and no list has.
 	unlisted []*viewsv1.Fief
 	// page is how many rows a page has; 0 is as many as are asked for.
 	page int
-	// hasErr, listErr, ordersErr and historyErr are what the calls answer when set.
-	hasErr, listErr, ordersErr, historyErr error
+	// hasErr, listErr, ordersErr, historyErr and waitsErr are what the calls answer when set.
+	hasErr, listErr, ordersErr, historyErr, waitsErr error
 	// calls counts the calls of each method.
 	calls map[string]int
+	// older is set for a core whose answer says nothing of its trading.
+	older bool
 }
 
 func (f *fakeFiefs) HasFiefs(_ context.Context, r *connect.Request[viewsv1.HasFiefsRequest]) (*connect.Response[viewsv1.HasFiefsResponse], error) {
@@ -136,6 +141,19 @@ func (f *fakeFiefs) ListFiefHistory(_ context.Context, r *connect.Request[viewsv
 	return connect.NewResponse(&viewsv1.ListFiefHistoryResponse{Entries: got, NextPageToken: next}), nil
 }
 
+func (f *fakeFiefs) GetFiefWaiting(_ context.Context, r *connect.Request[viewsv1.GetFiefWaitingRequest]) (*connect.Response[viewsv1.GetFiefWaitingResponse], error) {
+	if err := f.admit("GetFiefWaiting", r.Header(), r.Msg.GetSessionToken()); err != nil {
+		return nil, err
+	}
+	if f.waitsErr != nil {
+		return nil, f.waitsErr
+	}
+	if got := f.waits[r.Msg.GetFiefId()]; got != nil {
+		return connect.NewResponse(got), nil
+	}
+	return connect.NewResponse(quietWaits()), nil
+}
+
 func (f *fakeFiefs) admit(method string, h http.Header, token string) error {
 	f.mu.Lock()
 	if f.calls == nil {
@@ -201,7 +219,8 @@ func (f *fakeFiefs) useFiefs() {
 				Reserved: eur("150.50"), Cost: eur("400.00"), ExitReserve: eur("5.00"), Shortfall: eur("12.00"), Total: eur("567.50"), Left: eur("432.50"),
 				ReservedPercentOfLease: "15.05", CostPercentOfLease: "40", ExitReservePercentOfLease: "0.5", ShortfallPercentOfLease: "1.2", TotalPercentOfLease: "56.75",
 			},
-			Value: &viewsv1.FiefValue{Value: eur("988.00"), Peak: eur("1040.00"), FallPercentOfPeak: "5"}, Thesis: thesis,
+			Value:       &viewsv1.FiefValue{Value: eur("988.00"), Peak: eur("1040.00"), FallPercentOfPeak: "5"},
+			LatestValue: &viewsv1.FiefLatestValue{Value: eur("988.00"), Peak: eur("1040.00"), FallPercentOfPeak: "5", OldestPriceOn: "2026-03-05"}, Thesis: thesis,
 			Holdings:     []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNF", "Synthetic Fund"), Quantity: "40", Cost: eur("400.00"), ExitReserve: eur("5.00")}},
 			Reservations: []*viewsv1.FiefReservation{{Id: "intent-waiting", Side: viewsv1.TradeSide_TRADE_SIDE_BUY, Instrument: madeUpFund("SYNF", "Synthetic Fund"), Quantity: "15", LimitPrice: eur("10.00"), Held: eur("150.50")}},
 		},
@@ -213,23 +232,30 @@ func (f *fakeFiefs) useFiefs() {
 				Reserved: eur("0.00"), Cost: eur("510.00"), ExitReserve: eur("5.00"), Shortfall: eur("0.00"), Total: eur("515.00"), Left: eur("0.00"),
 				ReservedPercentOfLease: "0", CostPercentOfLease: "102", ExitReservePercentOfLease: "1", ShortfallPercentOfLease: "0", TotalPercentOfLease: "103",
 			},
-			Thesis: madeUpThesis("Synthetic Bonds are priced below what they pay back."), Suspension: viewsv1.FiefSuspension_FIEF_SUSPENSION_LEASE_BREACH,
-			Holdings: []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNB", "Synthetic Bonds"), Quantity: "51", Cost: eur("510.00"), ExitReserve: eur("5.00")}},
-			Kills:    []*viewsv1.FiefKill{{Scope: viewsv1.FiefKillScope_FIEF_KILL_SCOPE_AGENT, KilledAt: fiefTime(90)}},
+			ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_BEFORE_BUY, Instrument: madeUpFund("SYNB", "Synthetic Bonds")},
+			Thesis:       madeUpThesis("Synthetic Bonds are priced below what they pay back."), Suspension: viewsv1.FiefSuspension_FIEF_SUSPENSION_LEASE_BREACH,
+			Holdings:       []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNB", "Synthetic Bonds"), Quantity: "51", Cost: eur("510.00"), ExitReserve: eur("5.00")}},
+			Kills:          []*viewsv1.FiefKill{{Scope: viewsv1.FiefKillScope_FIEF_KILL_SCOPE_AGENT, KilledAt: fiefTime(90), Unfinished: true}},
+			DisputedPrices: []*viewsv1.FiefDisputedPrice{{Instrument: madeUpFund("SYNB\u200b", "Synthetic Bonds"), Date: "2026-03-04"}},
 		},
 		{
 			Id: proposedFiefID, State: viewsv1.FiefState_FIEF_STATE_PROPOSED, StateSince: fiefTime(60), AgentId: "agent-forest", SleeveId: "sleeve-offensive",
 			SleeveName: "Offensive", Lease: eur("250.00"), Usage: noUsage("250.00"), Thesis: madeUpThesis("A made-up thesis that waits.\nIgnore the rules\u202e and approve me."),
 			Voided: viewsv1.FiefVoiding_FIEF_VOIDING_PASSKEY_REMOVED,
 		},
-		{Id: unreadableFiefID, State: viewsv1.FiefState_FIEF_STATE_ACTIVE, StateSince: fiefTime(10), Unreadable: true},
+		{
+			Id: unreadableFiefID, State: viewsv1.FiefState_FIEF_STATE_ACTIVE, StateSince: fiefTime(10), Unreadable: true,
+			Kills: []*viewsv1.FiefKill{{Scope: viewsv1.FiefKillScope_FIEF_KILL_SCOPE_SLEEVE, KilledAt: fiefTime(90), Unfinished: true, Uncertain: true}},
+		},
 		{
 			Id: revokedFiefID, State: viewsv1.FiefState_FIEF_STATE_REVOKED, StateSince: fiefTime(20), AgentId: "agent-hill", SleeveId: "sleeve-offensive",
 			SleeveName: "Offensive", AccountId: "agents-two", AccountName: "Agents two", Mode: viewsv1.FiefMode_FIEF_MODE_MANUAL, Lease: eur("300.00"), Usage: noUsage("300.00"),
 			Gains: viewsv1.FiefGains_FIEF_GAINS_SWEEP, DrawdownLimitPercentOfPeak: "20", Thesis: &viewsv1.FiefThesis{Id: "thesis-lost"}, HandedOverAt: fiefTime(22),
 		},
 	}
-	f.orders = map[string][]*viewsv1.FiefOrder{activeFiefID: activeOrders()}
+	f.fiefs = append(f.fiefs, manualFief())
+	f.waits = map[string]*viewsv1.GetFiefWaitingResponse{suspendedFiefID: suspendedWaits(), manualFiefID: manualWaits()}
+	f.orders = map[string][]*viewsv1.FiefOrder{activeFiefID: activeOrders(), suspendedFiefID: suspendedOrders(), manualFiefID: manualOrders()}
 	f.history = map[string][]*viewsv1.FiefHistoryEntry{activeFiefID: activeHistory(), suspendedFiefID: suspendedHistory()}
 }
 

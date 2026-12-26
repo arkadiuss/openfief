@@ -228,12 +228,13 @@ type LostAgent struct {
 }
 
 // IdleFief is a fief that was approved and never became active. It can until Until, unless it is
-// Closed, as it is after that.
+// Closed, as it is after that. Kept is one that should have been closed by now and wasn't.
 type IdleFief struct {
 	Account ledger.AccountID
 	Fief    string
 	Until   time.Time
 	Closed  bool
+	Kept    bool
 }
 
 // UnvaluedFief is a fief whose value isn't known around a flow of cash at Since, the first
@@ -588,6 +589,10 @@ func sayUnstopped(u *UnstoppedAgent) saying {
 		why = " because it was killed"
 	case "fief_over":
 		why = " because its fief is revoked or closed"
+	case "agent_lost":
+		why = " because its plugin was uninstalled or installed again, and the fief is leased to the one before"
+	case "not_granted":
+		why = " because the permission service (SpiceDB) doesn't let it act on its fief"
 	case "core_lost", "core_stopped":
 		why = " because the OpenFief process it worked for ended"
 	case "agent", "not_started":
@@ -630,11 +635,12 @@ func sayUnwoken(u *UnwokenAgent) saying {
 }
 
 func sayLostAgent(l *LostAgent) saying {
-	what := "was installed again since you approved the fief"
+	what, now := "was installed again since you approved the fief", "the agent that is installed now"
 	if l.Gone {
-		what = "isn't installed any more"
+		what, now = "isn't installed any more", "an agent you have installed again"
 	}
-	then := "The fief doesn't start, and closes by itself seven days after you approved it. Propose a new one if the agent that is installed may have the money."
+	then := fmt.Sprintf("The fief doesn't start, and closes by itself seven days after you approved it. To let %s have it, end that approval: kill the agent and clear the kill, "+
+		"or take your approvals back as you sign out everywhere. The fief is then only proposed, and you can approve it again.", now)
 	if l.Active {
 		then = "It keeps what it holds, and its orders stay as they are, but nobody looks after it. Stop it with a kill of its agent. Then approve it again for the agent that is installed, or revoke it."
 	}
@@ -646,6 +652,11 @@ func sayIdle(f *IdleFief) saying {
 	if f.Closed {
 		return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("You approved fief %q, but it couldn't start before its approval ended at %s, so OpenFief closed it. "+
 			"It never traded, and its lease is back in the sleeve. Propose a new fief if you still want it.", cut(f.Fief, maxNameInText), atText(f.Until))}
+	}
+	if f.Kept {
+		return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("You approved fief %q, but it didn't start before its approval ended at %s, and OpenFief couldn't close it. "+
+			"It can't start any more, and its lease is still taken from the sleeve. OpenFief goes on trying to close it. "+
+			"If this stays, what is stored of the fief may be damaged: OpenFief's log says why it can't be closed.", cut(f.Fief, maxNameInText), atText(f.Until))}
 	}
 	return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("You approved fief %q, but it hasn't started yet. "+
 		"It starts by itself once agents and trading are switched on and no kill stands over it. "+
@@ -678,7 +689,7 @@ func whyNoValue(why, symbol string) string {
 	of := cut(symbol, maxNameInText)
 	said, known := map[string]string{
 		"":                  "the check fails",
-		"no_price":          "no recent price of " + of + " is stored",
+		"no_price":          "no price of " + of + " is stored",
 		"price_too_old":     "the latest price of " + of + " is too old",
 		"price_before_buy":  "the latest price of " + of + " is from before the fief last bought it, so it may show a loss there isn't",
 		"other_currency":    "the price of " + of + " is in another currency than the fief's lease",

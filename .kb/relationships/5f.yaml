@@ -1295,6 +1295,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-6e5ea885663f
   - type: executable_for
+    from: SYM-honest-cmd-core-fiefpages-test-worthnow-current
+    to: TEST-core-fief-pages
+    created_at: 2026-12-26T05:01:15.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81c17360c21f
+  - type: covered_by
+    from: SYM-honest-views-connectapi-fiefwaiting-pbfieftrade
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:04:16.072Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd0760a1e4fa
+  - type: implements
+    from: SYM-honest-views-connectapi-fiefwaiting-pbfieftrade
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:04:16.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7929f56bdf82
+  - type: executable_for
     from: SYM-gateway-cmd-core-handparts-test-testpartsimportedbeforethemarking
     to: TEST-core-hand-parts
     created_at: 2026-12-26T01:46:21.528Z
@@ -1350,3 +1371,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1630e60a3db8
+  - type: implements
+    from: SYM-m1-cmd-core-fiefwakes-followedfiefs-holds
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-26T14:34:09.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f6713760074f
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefwaitingparts-test-testpartsmergedareastheywerebooked
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T20:33:07.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e30a9afcf56

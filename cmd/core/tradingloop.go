@@ -39,21 +39,27 @@ func (t *trading) run(ctx context.Context, log *slog.Logger) {
 	loops.Wait()
 }
 
-// startTrading runs the trading's loops in the background, or says what trading that is off leaves
-// open at a broker.
+// startTrading runs the trading's loops in the background. With trading off it says what that
+// leaves open at a broker, and closes the approved fiefs whose time is over all the same.
 func (c *core) startTrading(ctx context.Context, pool *pgxpool.Pool, log *slog.Logger) {
 	if c.trading == nil {
 		warnOfOpenOrders(ctx, executionpg.New(joined(pool)), log)
+		c.runTrading(func() { newFiefLapsing(pool, c.deps.outbox, &c.access, c.deps.now, log).run(ctx) })
 		return
 	}
 	log.Info("trading at the simulated broker")
 	for _, conflict := range c.trading.gateway.Conflicts() {
 		log.Error("the order gateway's settings conflict, so no new order is taken or sent", slog.String("setting", conflict.String()))
 	}
+	c.runTrading(func() { c.trading.run(ctx, log) })
+}
+
+// runTrading has loops run in the background, and closes tradingDone once they return.
+func (c *core) runTrading(loops func()) {
 	c.tradingDone = make(chan struct{})
 	go func() {
 		defer close(c.tradingDone)
-		c.trading.run(ctx, log)
+		loops()
 	}()
 }
 
@@ -83,7 +89,7 @@ func tradingChecks(pool *pgxpool.Pool, books accountLister, t *trading, params e
 	db := joined(pool)
 	return attentionapp.TradingChecks(&fiefAttention{
 		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noWakes{}, limits: t.limits, driver: t.driver, activation: t.activation, gateway: t.gateway, books: books, trading: t.connections,
-		stale: fitting.Stale, now: now,
+		stale: fitting.Stale, now: now, started: now(),
 	})
 }
 
@@ -122,7 +128,7 @@ func newQuietFailures(log *slog.Logger, now func() time.Time) *quietFailures {
 // failed logs that what failed by the failure's kinds only, never its text, which may name an
 // ISIN or an amount (GR-12).
 func (r *quietFailures) failed(ctx context.Context, what string, err error) {
-	why := kernel.LogSafe(err, simbrokerpg.ErrNotDemo, executionapp.ErrSettings, executionapp.ErrUnavailable, fiefsapp.ErrBusy,
+	why := kernel.LogSafe(err, simbrokerpg.ErrNotDemo, fiefsapp.ErrCorrupt, executionapp.ErrSettings, executionapp.ErrUnavailable, fiefsapp.ErrBusy,
 		ledgerapp.ErrUnknownAccount, context.DeadlineExceeded)
 	r.say(ctx, what, why, slog.String("why", why))
 }

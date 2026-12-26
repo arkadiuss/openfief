@@ -58,6 +58,9 @@ type wakeSources struct {
 	over  bool
 	// unread is what reading the other fief fails with.
 	unread error
+	// lost is the fief whose agent isn't the one it is leased to, and early the one SpiceDB
+	// doesn't have yet.
+	lost, early fiefs.ID
 	// onSwitch and onCalendar, if set, run once, when the switch or the calendar is next read: what
 	// another replica does between that and what follows from it.
 	onSwitch, onCalendar func()
@@ -94,7 +97,14 @@ func (s *wakeSources) View(ctx context.Context, id fiefs.ID) (orchestrationapp.F
 	if err != nil {
 		return orchestrationapp.FiefView{}, err //nolint:wrapcheck // the test reads the fiefs' own error
 	}
-	return orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State, ActiveSince: s.activeSince, Horizon: s.horizon}, nil
+	view := orchestrationapp.FiefView{Agent: r.Agent, State: r.Fief.State, ActiveSince: s.activeSince, Horizon: s.horizon, Leased: orchestration.Yes, Granted: orchestration.Yes}
+	switch id {
+	case s.lost:
+		view.Leased, view.Granted = orchestration.No, orchestration.Unknown
+	case s.early:
+		view.Granted = orchestration.No
+	}
+	return view, nil
 }
 
 func (s *wakeSources) Followable(context.Context) ([]fiefs.ID, error) {

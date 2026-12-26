@@ -1819,3 +1819,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dca7bc9a310c
+  - type: specified_by
+    from: REQ-operator-name-taken
+    to: SCEN-operator-name-taken
+    created_at: 2026-12-26T17:16:03.288Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38345ab4b212
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefvalueunknownreason-type
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T20:59:38.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29fc989c2597
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefvalueunknownreason-type
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T20:59:38.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b79df89cbcf2
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefkeptfill-getside
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:18:11.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90b078eaa563
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefkeptfill-getside
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:18:12.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4cfb01fbfbd

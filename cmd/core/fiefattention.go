@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"slices"
 	"time"
@@ -55,6 +56,8 @@ type fiefAttention struct {
 	// stale is how long a completed comparison is good for (GatewayParams.Stale).
 	stale time.Duration
 	now   func() time.Time
+	// started is when this core started.
+	started time.Time
 }
 
 var _ attentionapp.Trading = (*fiefAttention)(nil)
@@ -307,13 +310,21 @@ func (f *fiefAttention) StuckIntents(context.Context) ([]attentionapp.StuckInten
 // errAgentsUnread reports that nothing looks at which agents are installed.
 var errAgentsUnread = fmt.Errorf("%w: trading is off, so no fief's agent is looked for", attentionapp.ErrUndecided)
 
+// pluginsWithin is how long after its start a core may take to read the installed plugins
+// before that is a failure.
+const pluginsWithin = 5 * time.Minute
+
+// errPluginsUnread reports a core that has just started and hasn't read the installed plugins.
+var errPluginsUnread = fmt.Errorf("%w: the installed plugins weren't read yet", attentionapp.ErrUndecided)
+
 // LostAgents returns the fiefs whose agent isn't the one they are leased to. It fails with
-// errAgentsUnread while trading is off and a fief is approved or active.
+// errAgentsUnread while trading is off and a fief is approved or active, and with
+// errPluginsUnread while a core that has just started doesn't know the installed plugins.
 func (f *fiefAttention) LostAgents(ctx context.Context) ([]attentionapp.LostAgent, error) {
 	if f.activation == nil {
 		return nil, f.unless(ctx, errAgentsUnread, fiefs.StateApproved, fiefs.StateActive)
 	}
-	return f.activation.strangers(ctx)
+	return f.strangers(ctx)
 }
 
 // idleAfter is how long an approved fief may not be active before the owner is told: making it
@@ -321,8 +332,8 @@ func (f *fiefAttention) LostAgents(ctx context.Context) ([]attentionapp.LostAgen
 const idleAfter = 15 * time.Minute
 
 // IdleFiefs returns the approved fiefs that aren't active for longer than that takes, and those
-// closed for it. One whose agent is lost has an item that says so. While it can't be told
-// whose is, as before the installed plugins are read, none is left out.
+// closed for it. One whose agent is lost has an item that says so, so it fails with errPluginsUnread
+// while a core that has just started can't tell whose is. Later none is left out for that.
 func (f *fiefAttention) IdleFiefs(ctx context.Context) ([]attentionapp.IdleFief, error) {
 	found, err := f.fiefs.NotStarted(ctx, f.now().Add(-idleAfter))
 	if err != nil {
@@ -330,17 +341,18 @@ func (f *fiefAttention) IdleFiefs(ctx context.Context) ([]attentionapp.IdleFief,
 	}
 	var lost []attentionapp.LostAgent
 	if len(found) > 0 && f.activation != nil {
-		if lost, err = f.activation.strangers(ctx); err != nil {
-			lost = nil
+		if lost, err = f.strangers(ctx); errors.Is(err, errPluginsUnread) {
+			return nil, err
 		}
 	}
+	overdue := f.now().Add(-idleAfter)
 	out := make([]attentionapp.IdleFief, 0, len(found))
 	for i := range found {
 		n := &found[i]
 		if slices.ContainsFunc(lost, func(l attentionapp.LostAgent) bool { return l.Fief == string(n.Fief) }) {
 			continue
 		}
-		out = append(out, attentionapp.IdleFief{Account: n.Account, Fief: string(n.Fief), Until: n.Until(), Closed: n.Lapsed})
+		out = append(out, attentionapp.IdleFief{Account: n.Account, Fief: string(n.Fief), Until: n.Until(), Closed: n.Lapsed, Kept: !n.Lapsed && n.Until().Before(overdue)})
 	}
 	return out, nil
 }
@@ -408,6 +420,16 @@ func (f *fiefAttention) EventsSetAside(ctx context.Context) ([]attentionapp.Even
 		out = append(out, attentionapp.EventsSetAside{Fief: string(a.Fief), Events: a.Events, Latest: a.Latest})
 	}
 	return out, nil
+}
+
+// strangers returns the fiefs whose agent isn't theirs. It fails with errPluginsUnread while the
+// installed plugins aren't known and this core started less than pluginsWithin ago.
+func (f *fiefAttention) strangers(ctx context.Context) ([]attentionapp.LostAgent, error) {
+	lost, err := f.activation.strangers(ctx)
+	if errors.Is(err, fiefsapp.ErrAgentUnknown) && f.now().Sub(f.started) < pluginsWithin {
+		return nil, errPluginsUnread
+	}
+	return lost, err
 }
 
 // unless returns off, which says that trading is off and what a check then can't say, or nil when

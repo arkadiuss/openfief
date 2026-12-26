@@ -47,7 +47,13 @@ func (f *valuedFixture) restart(t *testing.T) {
 	noErr(t, "the prices' store", err)
 	closes, err := newStoredCloses(f.pool, f.venue)
 	noErr(t, "the closes", err)
-	f.closes, f.worth = store, fiefsapp.NewWorth(f.store, closes, time.UTC)
+	f.closes = store
+	f.valuedBy(fiefsapp.NewWorth(f.store, closes, time.UTC))
+}
+
+// valuedBy makes the use cases that value a fief by worth.
+func (f *valuedFixture) valuedBy(worth *fiefsapp.Worth) {
+	f.worth = worth
 	intents := executionpg.New(joined(f.pool))
 	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.worth, intents, f.sources, f.outbox).
 		WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
@@ -249,8 +255,9 @@ func TestAnUnknownValueSuspendsNothing(t *testing.T) {
 				{Instrument: f.in.String(), Date: demoDate(t, "2026-03-04"), Close: kernel.NewMoney(kernel.NewDecimal(10, 0), euro), Source: "market-1"},
 			}, nil))
 		}, fiefs.UnknownOtherCurrency},
-		"no calendar, and bought since": {func(t *testing.T, f *valuedFixture) {
+		"no calendar, too old and bought since": {func(t *testing.T, f *valuedFixture) {
 			t.Helper()
+			f.on(t, "2026-03-11")
 			f.noCalendar(t)
 			f.buy(t, "fief-1", "buy-2", 5)
 		}, fiefs.UnknownPriceBeforeBuy},

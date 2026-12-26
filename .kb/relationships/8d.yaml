@@ -1679,3 +1679,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c8067b562cc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getdated
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:22:34.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1ad2ac387bf
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getdated
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:22:34.321Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-baf5d07bbb17
+  - type: verified_by
+    from: SCEN-core-fief-closes-read-once
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:56:57.682Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3599385aa7f5
+  - type: verified_by
+    from: SCEN-core-fief-closes-read-once
+    to: TEST-valuation-postgres-crosscheck
+    created_at: 2026-12-26T06:56:57.775Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3b30323e501

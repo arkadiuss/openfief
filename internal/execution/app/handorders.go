@@ -560,13 +560,19 @@ func (h *HandOrders) missing(ctx context.Context, b *handBook, found *execution.
 			named = []fiefs.FillID{""}
 		}
 		for _, id := range named {
-			n := &HandNote{HandMatch: execution.HandMatch{Intent: o.Intent, Trade: id}, Kind: eventMissing, Says: o.Placed.String() + ", " + o.Quantity.String() + " left"}
+			n := &HandNote{HandMatch: execution.HandMatch{Intent: o.Intent, Trade: id}, Kind: eventMissing, Says: missingSays(o.Placed, o.Quantity)}
 			if err := h.tell(ctx, b, n, at); err != nil {
 				return nil, err
 			}
 		}
 	}
 	return out, nil
+}
+
+// missingSays is the note of an order placed on a day with units left that no transaction is
+// matched to. The fief's page finds it by both (postgres.Store.MissingTransactions).
+func missingSays(placed kernel.Date, units kernel.Quantity) string {
+	return placed.String() + ", " + units.String() + " left"
 }
 
 // partsOf returns those of the held transactions that may be parts of the intent's order.
@@ -587,7 +593,7 @@ func (h *HandOrders) changed(ctx context.Context, b *handBook, at time.Time) (Ma
 	for i := range b.fills {
 		f := &b.fills[i]
 		n := &HandNote{HandMatch: f.HandMatch, Kind: eventImportChanged, Says: b.says(f)}
-		if b.asMatched(f) {
+		if f.asMatched(b.fills, b.answers, b.trades) {
 			// It is as it was matched. If it changes the same way again, that is news.
 			if _, told := b.notes[noteKey{n.Kind, n.HandMatch}]; told {
 				if err := h.note(ctx, b, n, at); err != nil {

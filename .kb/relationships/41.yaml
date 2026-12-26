@@ -1693,17 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-adac4d6c7f38
-  - type: covered_by
-    from: SYM-approval-execution-app-handbook-handbook-asmatched
-    to: TEST-core-hand-parts
-    created_at: 2026-12-26T17:36:07.559Z
+  - type: executable_for
+    from: SYM-m1-cmd-core-tradingapprovals-test-testnotradingwithouttheownersapproval
+    to: TEST-core-trading-approvals
+    created_at: 2026-12-26T16:29:14.432Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-9bd5f6d2e20f
-  - type: implements
-    from: SYM-approval-execution-app-handbook-handbook-asmatched
-    to: REQ-execution-hand-lost-part
-    created_at: 2026-12-26T17:36:07.730Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2ab20a044846
+    id: rel-96df1116cc47

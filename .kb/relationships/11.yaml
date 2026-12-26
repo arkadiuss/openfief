@@ -1665,3 +1665,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-92c03cfabb37
+  - type: executable_for
+    from: SYM-m1-plugins-operator-reinstall-test-testcluster-identityof
+    to: TEST-operator-installed-again
+    created_at: 2026-12-26T15:37:13.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-431c3f13e5a3

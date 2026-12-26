@@ -1567,6 +1567,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-553c3b34d302
+  - type: covered_by
+    from: SYM-honest-valuation-app-crosscheck-storesince-crosscheckedprices
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:52:48.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25ebd36148d2
+  - type: implements
+    from: SYM-honest-valuation-app-crosscheck-storesince-crosscheckedprices
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:52:48.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cdbb2f628fa6
   - type: implements
     from: SYM-m1-fiefs-app-access-span
     to: REQ-core-thesis-edit-rights
@@ -1581,3 +1595,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1519c3f9a7ac
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-strangers
+    to: REQ-core-fief-activation
+    created_at: 2026-12-26T14:55:01.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25dc570d4446
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-strangers
+    to: TEST-core-fief-activation
+    created_at: 2026-12-26T14:55:01.743Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbf0f01adbe7

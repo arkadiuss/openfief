@@ -47,32 +47,38 @@ type builtTrading struct {
 	model  *heldModel
 	agents *fakePlugins
 	owner  *signingOwner
+	// asking is what the owner's pages will call.
+	asking *fiefsapp.Asking
 }
 
 // buildTradingOn makes the parts over a database without the demo's marker.
 func buildTradingOn(t *testing.T) *builtTrading {
 	t.Helper()
 	dsn := emptyDatabase(t)
-	pool, err := pgxpool.New(t.Context(), dsn)
+	cfg := &serveConfig{Trading: tradingConfig{Mode: tradingSimulated}}
+	cfg.EndOfDay.Location = time.UTC
+	cfg.offerApprovals()
+	pool, err := newCorePool(t.Context(), dsn, len(cfg.Auth.ApprovalKinds)+1)
 	noErr(t, "connecting", err)
 	t.Cleanup(pool.Close)
 	noErr(t, "migrating", migrate(t.Context(), pool))
-	cfg := &serveConfig{Trading: tradingConfig{Mode: tradingSimulated}}
-	cfg.EndOfDay.Location = time.UTC
 	noErr(t, "the trading's pools", cfg.Trading.open(t.Context(), dsn))
 	t.Cleanup(cfg.Trading.Pools.Close)
 	entries, err := newOutbox(pool, time.Now)
 	noErr(t, "the audit outbox", err)
 	books := ledgerapp.New(ledgerpg.New(joined(pool)))
-	b := &builtTrading{pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Running: "made-up/agent:1"}}}}
+	b := &builtTrading{pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{
+		Instance: "agent-1", UID: "uid-one", Running: "registry.example/agent:1", CreatedAt: time.Now().UTC().Truncate(time.Second),
+	}}}}
 	b.access = &access{
 		authorization: authorization{authorizer: fiefKnower{}, syncer: spicedb.NewSyncer(b.model)},
 		fiefs:         fiefAccess{store: fiefspg.New(joined(pool)), theses: thesispg.New(joined(pool)), agents: b.agents, log: quiet()},
 	}
+	b.owner = ownerOf(t, pool, &cfg.Auth)
 	b.trading, _, err = buildTrading(pool, cfg, books, entries, b.access, time.Now, quiet())
 	noErr(t, "the trading", err)
+	b.asking = cfg.Trading.Approvals.fiefs.asking
 	b.switches(t, true)
-	b.owner = ownerOf(t, pool)
 	return b
 }
 
@@ -87,21 +93,21 @@ type signingOwner struct {
 // anyApproval is the kind of approval the tests' owner signs, which changes nothing.
 const anyApproval = "test.any"
 
-// ownerOf enrolls the owner of the core over pool.
-func ownerOf(t *testing.T, pool *pgxpool.Pool) *signingOwner {
+// ownerOf enrolls the owner of the core over pool, whose side cfg configures.
+func ownerOf(t *testing.T, pool *pgxpool.Pool, cfg *authConfig) *signingOwner {
 	t.Helper()
 	origins, err := identity.NewOrigins([]string{localUI})
 	noErr(t, "the origins", err)
-	kinds := identityapp.ApprovalKinds{anyApproval: {
+	cfg.Origins, cfg.Sessions = origins, identity.DefaultSessionPolicy()
+	cfg.ApprovalKinds[anyApproval] = identityapp.ApprovalRules{
 		Lifetime: time.Hour, MaxContent: 100, RecheckAtApproval: true,
 		Taker: takerFunc(func(ctx context.Context, r *identity.ApprovalRequest, approve identityapp.Approve) error {
 			return approve(ctx, &r.Item)
 		}),
-	}}
-	cfg := &authConfig{Origins: origins, Sessions: identity.DefaultSessionPolicy(), ApprovalKinds: kinds}
+	}
 	auth, _, err := newAuthWithOutbox(pool, cfg, time.Now, nil, quiet())
 	noErr(t, "the owner's side", err)
-	approvals, err := newApprovals(pool, kinds, cfg.ApprovalCallbacks, time.Now)
+	approvals, err := newApprovals(pool, cfg.ApprovalKinds, cfg.ApprovalCallbacks, time.Now)
 	noErr(t, "the approvals", err)
 	o := enrolled(t, pool, auth, time.Now(), origins)
 	o.approvals = approvals
@@ -115,6 +121,13 @@ func (o *signingOwner) signs(t *testing.T, about fiefs.ID) fiefs.Approval {
 		Kind: anyApproval, Subject: string(about), Content: identity.ApprovalContent{Format: "test.v1", Bytes: []byte("yes")},
 	}, time.Time{})
 	noErr(t, "asking", err)
+	o.approves(t, &r)
+	return fiefs.Approval(r.ID)
+}
+
+// approves has the owner sign the request.
+func (o *signingOwner) approves(t *testing.T, r *identity.ApprovalRequest) {
+	t.Helper()
 	shown := r.ShownDigest()
 	st, err := o.auth.BeginApproval(t.Context(), localUI, o.session, r.ID, shown[:])
 	noErr(t, "beginning to approve", err)
@@ -122,7 +135,6 @@ func (o *signingOwner) signs(t *testing.T, about fiefs.ID) fiefs.Approval {
 	noErr(t, "signing", err)
 	_, err = o.auth.FinishApproval(t.Context(), localUI, o.session, st.CeremonyID, cred)
 	noErr(t, "approving", err)
-	return fiefs.Approval(r.ID)
 }
 
 // switches has the owner switch agents on or off.
@@ -187,14 +199,9 @@ func (b *builtTrading) proposes(t *testing.T, id fiefs.ID) {
 // approves has the owner approve the fief with rules that let its agent trade in.
 func (b *builtTrading) approves(t *testing.T, id fiefs.ID, in ledger.Instrument) error {
 	t.Helper()
-	rules, err := fiefs.NewRuleSet(&fiefs.RuleSpec{
-		Instruments: []ledger.Instrument{in}, Sides: []fiefs.Side{fiefs.SideBuy, fiefs.SideSell}, MaxNotional: zloty(t, "2000"),
-		Expires: time.Now().UTC().Truncate(time.Hour).Add(24 * time.Hour), BandPercent: kernel.NewDecimal(10, 0), MaxIntents: 100, Window: time.Hour, MinTurnover: zloty(t, "1000"),
-	}, zloty(t, "0").Currency())
-	noErr(t, "the rules", err)
 	return b.fiefs.ApproveWithRules(t.Context(), id, &fiefs.Terms{ //nolint:wrapcheck // the test matches the error itself
 		Approval: b.owner.signs(t, id), Account: demo.AgentsAccount, Mode: fiefs.ModeAutotrade, DrawdownLimit: kernel.NewDecimal(20, 0), Thesis: thesisText(),
-	}, &rules)
+	}, tradingRules(t, in))
 }
 
 // asks is an agent's intent for two units at the instrument's latest price.

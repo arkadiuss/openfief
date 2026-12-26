@@ -1532,6 +1532,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f45ede9d4513
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testafillthatwaitsforarepairissaid
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:04:48.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7adf2cda69b9
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefvaluereads-test-valuedfixture-counted
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:45:29.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-507f36a3d6f4
   - type: implements
     from: SYM-m1-cmd-core-fiefattention-fiefattention-late
     to: REQ-attention-undecided-check
@@ -1560,3 +1574,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e6034dd3c3a9
+  - type: executable_for
+    from: SYM-m1-plugins-app-tokencache-test-testissuedbefore
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-26T17:26:09.103Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2780bcf8dba4

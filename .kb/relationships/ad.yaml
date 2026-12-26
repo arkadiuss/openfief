@@ -2043,3 +2043,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7256eed1d2a4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getinstrument
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:23:13.255Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-657d8e9cb4c4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getinstrument
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:23:13.383Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4084471e8270

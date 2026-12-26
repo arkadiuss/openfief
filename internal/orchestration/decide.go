@@ -57,6 +57,9 @@ type Authority struct {
 	Killed Answer
 	// State is the fief's state, empty while it isn't known.
 	State fiefs.State
+	// Leased is whether the agent installed now is the one an active fief is leased to, and
+	// Granted whether SpiceDB lets it act on the fief. Of any other fief neither counts.
+	Leased, Granted Answer
 }
 
 // Block is why an agent can't be woken.
@@ -73,16 +76,22 @@ const (
 	BlockFiefNotActive Block = "fief_not_active"
 	// BlockFiefOver is a fief that is revoked or closed, so its lease is gone for good.
 	BlockFiefOver Block = "fief_over"
+	// BlockAgentLost is an active fief whose agent isn't installed any more, or was installed
+	// again: the fief is leased to the one before, until the owner approves it again.
+	BlockAgentLost Block = "agent_lost"
+	// BlockNotGranted is an active fief that SpiceDB doesn't give its agent, as in the moment
+	// before it is told of the fief.
+	BlockNotGranted Block = "not_granted"
 )
 
 // StopsRunning says whether an agent that already runs is stopped once the block is
 // known, and its calls are refused from then on: nothing calls a model while agents are
-// off (D-212) or their permissions aren't enforced (D-261), a kill ends what it covers, and
-// an agent whose fief is over has nothing left to look after. A suspension stops nobody: the
-// agent is told of it, and its intents are refused.
+// off (D-212) or their permissions aren't enforced (D-261), a kill ends what it covers, an
+// agent whose fief is over has nothing left to look after, and none acts on a fief that isn't
+// its own. A suspension stops nobody: the agent is told of it, and its intents are refused.
 func (b Block) StopsRunning() bool {
 	switch b {
-	case BlockAgentsOff, BlockNoPermissions, BlockKill, BlockFiefOver:
+	case BlockAgentsOff, BlockNoPermissions, BlockKill, BlockFiefOver, BlockAgentLost, BlockNotGranted:
 		return true
 	case BlockNone, BlockUnknown, BlockFiefNotActive:
 	}
@@ -91,27 +100,27 @@ func (b Block) StopsRunning() bool {
 
 // SkipsAtOnce says whether a scheduled wake that is due is given up as soon as the block is
 // known, so that clearing a kill or approving a fief again starts no agent. One that is due
-// while agents are off or their permissions aren't enforced is given up only once it has
-// waited as long as one waits for prices: a switch that is off for a moment at the close
-// doesn't cost the day.
+// while agents are off, their permissions aren't enforced or SpiceDB hasn't the fief yet is
+// given up only once it has waited as long as one waits for prices: a switch that is off for a
+// moment at the close doesn't cost the day.
 func (b Block) SkipsAtOnce() bool {
 	switch b {
-	case BlockKill, BlockFiefNotActive, BlockFiefOver:
+	case BlockKill, BlockFiefNotActive, BlockFiefOver, BlockAgentLost:
 		return true
-	case BlockNone, BlockUnknown, BlockAgentsOff, BlockNoPermissions:
+	case BlockNone, BlockUnknown, BlockAgentsOff, BlockNoPermissions, BlockNotGranted:
 	}
 	return false
 }
 
 // Holds says whether an event of the kind that waits is held once the block is known, so that
-// it causes no wake after it. That a fief became active isn't while agents are off or their
-// permissions aren't enforced: its agent wakes once either is over, as D-260 has it wake at
-// once.
+// it causes no wake after it. That a fief became active isn't while agents are off, their
+// permissions aren't enforced or SpiceDB hasn't the fief yet: its agent wakes once that is
+// over, as D-260 has it wake at once.
 func (b Block) Holds(k EventKind) bool {
 	switch b {
-	case BlockAgentsOff, BlockNoPermissions:
+	case BlockAgentsOff, BlockNoPermissions, BlockNotGranted:
 		return k != EventActivated
-	case BlockKill, BlockFiefNotActive, BlockFiefOver:
+	case BlockKill, BlockFiefNotActive, BlockFiefOver, BlockAgentLost:
 		return true
 	case BlockNone, BlockUnknown:
 	}
@@ -120,7 +129,7 @@ func (b Block) Holds(k EventKind) bool {
 
 // Readiness returns why the agent can't be woken, BlockNone when it can. What is
 // known to be in the way counts before what isn't known.
-func (a Authority) Readiness() Block {
+func (a *Authority) Readiness() Block {
 	switch {
 	case a.AgentsOn == No:
 		return BlockAgentsOff
@@ -128,21 +137,29 @@ func (a Authority) Readiness() Block {
 		return BlockNoPermissions
 	case a.Killed == Yes:
 		return BlockKill
-	case a.AgentsOn == Yes && a.Permitted == Yes && a.Killed == No:
-		return stateBlock(a.State)
 	}
-	if b := stateBlock(a.State); b != BlockNone {
+	if b := a.stateBlock(); b != BlockNone {
 		return b
+	}
+	if a.AgentsOn == Yes && a.Permitted == Yes && a.Killed == No && a.Leased == Yes && a.Granted == Yes {
+		return BlockNone
 	}
 	return BlockUnknown
 }
 
-// stateBlock returns what a fief's state puts in the way of its agent.
-func stateBlock(s fiefs.State) Block {
-	switch s {
+// stateBlock returns what a fief's state puts in the way of its agent, and that an active
+// one isn't its agent's.
+func (a *Authority) stateBlock() Block {
+	switch a.State {
 	case "":
 		return BlockUnknown
 	case fiefs.StateActive:
+		switch {
+		case a.Leased == No:
+			return BlockAgentLost
+		case a.Granted == No:
+			return BlockNotGranted
+		}
 		return BlockNone
 	case fiefs.StateRevoked, fiefs.StateClosed:
 		return BlockFiefOver
@@ -238,7 +255,7 @@ func Decide(s *Situation) (Decision, error) {
 	case BlockNone:
 	case BlockUnknown:
 		return Decision{}, nil
-	case BlockAgentsOff, BlockNoPermissions, BlockKill, BlockFiefNotActive, BlockFiefOver:
+	case BlockAgentsOff, BlockNoPermissions, BlockKill, BlockFiefNotActive, BlockFiefOver, BlockAgentLost, BlockNotGranted:
 		return s.blocked(block), nil
 	}
 	if s.Running {

@@ -1441,3 +1441,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4ed423ea4b4e
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefpages-fiefpages-order
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:00:32.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98df690f9642
+  - type: implements
+    from: SYM-honest-cmd-core-fiefpages-fiefpages-order
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:00:32.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08db660fe8a7
+  - type: covered_by
+    from: SYM-honest-views-fiefwaiting-fiefheldtransaction
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:14:16.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4e6a29977cc
+  - type: implements
+    from: SYM-honest-views-fiefwaiting-fiefheldtransaction
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:14:16.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1521872562ac
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefkeptfillreason-string
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:01:33.834Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e93fb909821
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefkeptfillreason-string
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:01:33.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86d32221814d

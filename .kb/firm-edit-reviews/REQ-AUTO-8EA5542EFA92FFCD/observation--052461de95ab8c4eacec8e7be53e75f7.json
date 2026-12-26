@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-8EA5542EFA92FFCD",
+  "sourceFile": "internal/plugins/operator/status.go",
+  "symbol": "observation",
+  "verdict": "keeps",
+  "note": "Keeps: an upgrade that requests more still waits for its approval; the new field can only keep a version from running. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:9e31a7461ef8cfe6a1227e8925f0280f61ab28edc7a46ea0ba006dd97ed11d6f",
+  "codeHash": "sha256:9afbd2f3b9cd6ce8d116b86bd0710994ddf402a48b51a07ef5815daa67095a61",
+  "startLine": 47,
+  "endLine": 73,
+  "recordedAt": "2026-12-26T17:48:43.580Z"
+}

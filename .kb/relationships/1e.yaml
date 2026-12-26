@@ -1616,3 +1616,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-af407b048f24
+  - type: covered_by
+    from: SYM-honest-views-ui-fiefworth-worthof
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:24:28.840Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84bdac83ea9a
+  - type: implements
+    from: SYM-honest-views-ui-fiefworth-worthof
+    to: REQ-ui-fief-value-by-latest
+    created_at: 2026-12-26T05:24:29.031Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2650293fbf2d
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftradingconnection
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:54:41.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5654c6579125
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftradingconnection
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:54:41.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcca9c24d13f
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefpages-test-fiefnames-items
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T08:35:37.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-726299f29b8a
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-test-testafiefwithafieldofalatercoremayhavesomethingthatwaits
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T15:48:40.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf40c1984492

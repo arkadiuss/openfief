@@ -1588,3 +1588,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd6df49e3047
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-test-wantin
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:22:44.845Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6d9a665132e
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefvaluereads-test-countedreads-since
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:45:13.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b30df8100a34
+  - type: executable_for
+    from: SYM-m1-cmd-core-tradingapprovals-test-tradingrules
+    to: TEST-core-trading-approvals
+    created_at: 2026-12-26T16:28:59.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02f6ae8a8f4e
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefkeptfill-getid
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:16:57.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab25b5b2b063
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefkeptfill-getid
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:16:57.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4083cccf816
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefheldtransaction-getid
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:19:51.005Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af5dc7d5ee52
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefheldtransaction-getid
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:19:51.099Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd8c5ef4559c

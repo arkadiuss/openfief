@@ -2,6 +2,7 @@ package app_test
 
 import (
 	"context"
+	"slices"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -32,6 +33,17 @@ func (f *fakeCrossChecks) SaveCrossCheckPrices(_ context.Context, prices []valua
 
 func (f *fakeCrossChecks) CrossCheckedPrices(context.Context) ([]valuation.Price, []valuation.CrossCheckPrice, error) {
 	return f.prices, f.saved, f.err
+}
+
+// CrossCheckedPricesSince keeps to the instruments and the days as the store does.
+func (f *fakeCrossChecks) CrossCheckedPricesSince(_ context.Context, instruments []string, from kernel.Date) ([]valuation.Price, []valuation.CrossCheckPrice, error) {
+	prices := slices.DeleteFunc(slices.Clone(f.prices), func(p valuation.Price) bool {
+		return !slices.Contains(instruments, p.Instrument) || p.Date.Before(from)
+	})
+	saved := slices.DeleteFunc(slices.Clone(f.saved), func(c valuation.CrossCheckPrice) bool {
+		return !slices.Contains(instruments, c.Instrument) || c.Date.Before(from)
+	})
+	return prices, saved, f.err
 }
 
 func (f *fakeCrossChecks) PriceCheckThresholds(context.Context) (valuation.Thresholds, error) {

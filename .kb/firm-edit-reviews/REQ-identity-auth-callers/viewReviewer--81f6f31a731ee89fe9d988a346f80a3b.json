@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/auth.go",
   "symbol": "viewReviewer",
   "verdict": "keeps",
-  "note": "The browser flag only narrows the Ask door; the AuthService reviewer is unchanged. Author approved directly 27 Nov.",
+  "note": "Keeps: only a proven view plugin's token is accepted; the type also holds the logger that a refused old token is told to. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:75671b5881e24a5c11f41d32b87d734f7eba81c9d338fe623bba825e9ddaf38d",
-  "codeHash": "sha256:62d84c962248fd2e8cb3a7429709201210b65ca4fa58bc1a2fd3654954a72cd0",
-  "startLine": 193,
-  "endLine": 197,
-  "recordedAt": "2026-11-27T08:43:33.898Z"
+  "codeHash": "sha256:c943e4d0055c00fd1149acd7c27b965b9cc748eb66ad4322bd0b246d102e3a0a",
+  "startLine": 252,
+  "endLine": 257,
+  "recordedAt": "2026-12-26T17:48:43.580Z"
 }

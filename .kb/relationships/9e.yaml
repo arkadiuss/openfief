@@ -1819,3 +1819,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c4438f877de
+  - type: executable_for
+    from: SYM-m1-plugins-app-tokencache-test-step
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-26T15:41:11.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7724da7aaeca

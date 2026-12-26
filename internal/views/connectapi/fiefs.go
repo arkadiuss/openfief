@@ -198,6 +198,9 @@ func pbSide(sale bool) viewsv1.TradeSide {
 // shown as unreadable, as one whose record can't be read: it hides no other.
 func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	out := &viewsv1.Fief{Id: f.ID, State: pbState(f.State), StateSince: pbStamp(f.Since), Unreadable: true}
+	for i := range f.Kills {
+		out.Kills = append(out.Kills, pbKill(&f.Kills[i]))
+	}
 	if f.Unreadable {
 		return out
 	}
@@ -217,6 +220,7 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	if v := f.Value; v != nil {
 		out.Value = &viewsv1.FiefValue{Value: pbMoney(v.Value), Peak: pbMoney(v.Peak), FallPercentOfPeak: v.Fall.String()}
 	}
+	out.LatestValue, out.ValueUnknown, out.DisputedPrices = pbLatestValue(f.Latest), pbValueUnknown(f.Unvalued), pbDisputed(f.Disputed)
 	out.AgentImage, out.AgentImageSince = f.AgentImage, pbStamp(f.AgentImageSince)
 	out.Thesis = pbFiefThesis(&f.Thesis)
 	for i := range f.Holdings {
@@ -235,9 +239,6 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 		})
 	}
 	out.Suspension, out.Voided, out.HandedOverAt = pbSuspension(f.Suspension), pbVoided(f.Voided), pbStamp(f.HandedOverAt)
-	for i := range f.Kills {
-		out.Kills = append(out.Kills, pbKill(&f.Kills[i]))
-	}
 	return out
 }
 
@@ -270,11 +271,13 @@ func pbKill(k *views.FiefKill) *viewsv1.FiefKill {
 	case k.Sleeve != "":
 		scope = viewsv1.FiefKillScope_FIEF_KILL_SCOPE_SLEEVE
 	}
-	return &viewsv1.FiefKill{Scope: scope, KilledAt: pbStamp(k.At)}
+	return &viewsv1.FiefKill{Scope: scope, KilledAt: pbStamp(k.At), Unfinished: k.Unfinished, Uncertain: k.Uncertain}
 }
 
 func pbFiefOrder(o *views.FiefOrder) *viewsv1.FiefOrder {
 	out := &viewsv1.FiefOrder{Id: o.ID, Status: pbOrderStatus(o.Status), SubmittedAt: pbStamp(o.SubmittedAt), Unreadable: o.Unreadable}
+	out.Unaccounted = fiefWord[viewsv1.FiefUnaccounted](viewsv1.FiefUnaccounted_value, "FIEF_UNACCOUNTED_", o.Unaccounted)
+	out.SettledByOwnerAt = pbStamp(o.SettledAt)
 	if o.Unreadable {
 		return out
 	}

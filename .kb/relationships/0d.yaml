@@ -1434,3 +1434,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0b09e27afedf
+  - type: covered_by
+    from: SYM-honest-views-fiefwaiting-fiefwaiting
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:13:04.778Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ac2b67f3976
+  - type: implements
+    from: SYM-honest-views-fiefwaiting-fiefwaiting
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:13:05.170Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d066cea5593b
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-getorderid
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:20:23.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd3f58ebe627
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-getorderid
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:20:23.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9eddebe49d41
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-getfiefwaitingrequest
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:23:06.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28c7d513535a
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-getfiefwaitingrequest
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:23:06.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de510b8ea09c

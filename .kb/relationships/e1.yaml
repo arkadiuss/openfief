@@ -1561,9 +1561,30 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-3909d59843a0
   - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-fakes-test-suspendedwaits
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:21:15.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-514d037821c6
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefactivation-test-activationfixture-tells
     to: TEST-core-fief-activation
     created_at: 2026-12-26T07:37:56.796Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-13b7c74e52e9
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefmissingtransaction-protomessage
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:21:49.886Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaea30dbf7e1
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefmissingtransaction-protomessage
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:21:50.004Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aed04c3c0c1d

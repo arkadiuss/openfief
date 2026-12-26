@@ -219,6 +219,22 @@ func TestNobodyIsToldOfACloseThatNeverWas(t *testing.T) {
 	f.want(t, "schedule done")
 }
 
+// TestAFiefWithAnotherAgentHidesNoOther has a fief whose agent was replaced beside one nobody
+// wakes: the owner is told of that one here, and of the first by its own item. One that SpiceDB
+// doesn't give its agent waits like any other, so it is told of too.
+func TestAFiefWithAnotherAgentHidesNoOther(t *testing.T) {
+	t.Parallel()
+	f, told := newToldWakes(t)
+	f.open(t, "fief-0", "500", fiefs.ModeAutotrade)
+	f.sources.other, f.sources.lost = "fief-0", "fief-0"
+	f.tick(t, "2026-03-02 11:00")
+	f.tick(t, "2026-03-02 11:01")
+	f.setTime(t, "2026-03-02 21:42")
+	told.wantOpen(t, "agent-not-woken fief-1")
+	f.sources.lost, f.sources.early = "", "fief-0"
+	told.wantOpen(t, "agent-not-woken fief-0", "agent-not-woken fief-1")
+}
+
 // TestAnUnreadableFiefHidesNoOther has one fief whose records make no sense beside one nobody
 // wakes: the owner is told of both. While that fief can't be read for another reason, the
 // items stay as they are, since nobody can say what became of it.

@@ -1987,3 +1987,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edf1b3da61ad
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-handfixture-byhand
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:06:02.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1a89e1c321a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-descriptor
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:19:26.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8698becdb72
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefchangedtransaction-descriptor
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:19:26.641Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a95d5142ab39
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefvalue-storedcloses-read
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:42:04.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-432e587f00fa
+  - type: implements
+    from: SYM-honest-cmd-core-fiefvalue-storedcloses-read
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:42:04.535Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-181515a19e0e
+  - type: executable_for
+    from: SYM-m1-cmd-core-tradingapprovals-test-testtheownersignswhatagentstradewith
+    to: TEST-core-trading-approvals
+    created_at: 2026-12-26T16:28:13.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29251af5d147

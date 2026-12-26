@@ -29,8 +29,9 @@ var errStoreRow = errors.New("row 12345.67 of the store")
 // fiefPorts are the FiefService's ports: a fixed list of fiefs, and the error every
 // call returns when it is set.
 type fiefPorts struct {
-	fiefs []views.Fief
-	err   error
+	fiefs   []views.Fief
+	waiting views.FiefWaiting
+	err     error
 }
 
 func (*fiefPorts) CheckOwner(_ context.Context, _, token string) error {
@@ -57,6 +58,10 @@ func (p *fiefPorts) History(context.Context, string, *views.FiefHistoryCursor, i
 
 func (p *fiefPorts) Orders(context.Context, string, bool, string, int) ([]views.FiefOrder, error) {
 	return []views.FiefOrder{{ID: "o", Status: "awaiting_approval", Unreadable: true}}, p.err
+}
+
+func (p *fiefPorts) Waiting(context.Context, string) (views.FiefWaiting, error) {
+	return p.waiting, p.err
 }
 
 func fiefClient(t *testing.T, p *fiefPorts, log *bytes.Buffer) viewsv1connect.FiefServiceClient { //nolint:ireturn // the generated client is an interface

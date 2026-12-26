@@ -234,9 +234,18 @@ func tokenExpiry(token string) (time.Time, bool) {
 	return time.Unix(*claims.Expires, 0), true
 }
 
+// IssuedBefore reports whether token says that it was issued before at, by its "iat" claim in
+// whole seconds, and true for one that doesn't say when. The claim isn't verified: ask only
+// for a token that a TokenReviewer has accepted.
+func IssuedBefore(token string, at time.Time) bool {
+	claims, ok := claimsOf(token)
+	return !ok || claims.Issued == nil || time.Unix(*claims.Issued, 0).Before(at)
+}
+
 // tokenClaims are the claims of a token the cache reads.
 type tokenClaims struct {
 	Subject string `json:"sub"`
+	Issued  *int64 `json:"iat"`
 	Expires *int64 `json:"exp"`
 }
 

@@ -1624,6 +1624,27 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-e049a8aca1a8
   - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-fakes-test-manualwaits
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:22:17.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d8ef6bddcca
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefvalue-pricesread-within
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:42:43.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2195abb84994
+  - type: implements
+    from: SYM-honest-cmd-core-fiefvalue-pricesread-within
+    to: REQ-core-fief-closes-read-once
+    created_at: 2026-12-26T06:42:44.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3979001cf478
+  - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-testfiefisleasedtotheagentsigned
     to: TEST-core-fief-approvals
     created_at: 2026-12-26T01:27:22.536Z
@@ -1644,3 +1665,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-07698bdb9dc7
+  - type: covered_by
+    from: SYM-approval-execution-app-handbook-handfill-asmatched
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T20:30:53.205Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcb9e4a38352
+  - type: implements
+    from: SYM-approval-execution-app-handbook-handfill-asmatched
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T20:30:53.387Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ee67a26dd9a
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefvalueunknownreason-enumdescriptor
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:00:01.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4220c59b6a78
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefvalueunknownreason-enumdescriptor
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:00:01.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fd5a5c62ac1

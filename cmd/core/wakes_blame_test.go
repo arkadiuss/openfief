@@ -134,6 +134,28 @@ func TestAgentOfAFiefThatIsOverIsStopped(t *testing.T) {
 	f.want(t, "event failed blockedfief_over exec-1")
 }
 
+// TestAgentOfAFiefThatIsNotItsOwnIsStopped has another install take the agent's name while it
+// runs, or SpiceDB take its fief away: its calls are refused at once, and it is stopped.
+func TestAgentOfAFiefThatIsNotItsOwnIsStopped(t *testing.T) {
+	t.Parallel()
+	for block, take := range map[orchestration.Block]func(*wakeSources){
+		orchestration.BlockAgentLost:  func(s *wakeSources) { s.lost = "fief-1" },
+		orchestration.BlockNotGranted: func(s *wakeSources) { s.early = "fief-1" },
+	} {
+		t.Run(string(block), func(t *testing.T) {
+			t.Parallel()
+			f := newWakesFixture(t)
+			id := f.running(t, "fief-1", "exec-1")
+			take(f.sources)
+			if err := f.wakes.Call(t.Context(), id, func(context.Context) error { return nil }); !errors.Is(err, orchestrationapp.ErrCallRefused) {
+				t.Errorf("a call: %v, want ErrCallRefused", err)
+			}
+			noErr(t, "looking", f.look(t))
+			f.want(t, "event failed blocked"+string(block)+" exec-1")
+		})
+	}
+}
+
 // TestAgentThatEndsWhileItIsStopped has the agent end its wake itself after its stop was
 // stored: the wake ends for what it was stopped for.
 func TestAgentThatEndsWhileItIsStopped(t *testing.T) {

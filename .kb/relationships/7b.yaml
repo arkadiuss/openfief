@@ -1589,6 +1589,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-c32075cdb001
   - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-orderon
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T05:04:08.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c251779c0b5f
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefvalue-test-valuedfixture-valuedby
+    to: TEST-core-fief-value
+    created_at: 2026-12-26T06:46:48.441Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fefb90fab98
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefactivation-test-testafiefofanotherinstallistoldof
     to: TEST-core-fief-activation
     created_at: 2026-12-26T07:37:48.289Z

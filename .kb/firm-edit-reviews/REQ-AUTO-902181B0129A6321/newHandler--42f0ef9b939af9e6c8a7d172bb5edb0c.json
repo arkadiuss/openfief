@@ -4,10 +4,10 @@
   "sourceFile": "plugins/ui/main.go",
   "symbol": "newHandler",
   "verdict": "keeps",
-  "note": "One line gives the UI a client for the fiefs' service. It is still the built-in view plugin that ships and is installed by default. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the built-in UI still ships as the default view plugin; the only change is that its handler is given the pages for the kinds of approval the core can serve. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ecf0d99e061995859065836be190afe9726a21751e10f52d98e2fb7702410965",
-  "codeHash": "sha256:63c2d1439dad1d9ea37dfc14c3f367ee8a7abbea95f7d05f3729ad75c7c88e84",
+  "codeHash": "sha256:04f11aabe5b5f0a084bd2d49262e887b719743082ca5ef09f0513b4e66a998e7",
   "startLine": 118,
-  "endLine": 167,
-  "recordedAt": "2026-12-25T00:19:45.643Z"
+  "endLine": 168,
+  "recordedAt": "2026-12-26T17:01:16.402Z"
 }

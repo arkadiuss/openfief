@@ -235,12 +235,16 @@ type FiefView struct {
 	ActiveSince time.Time
 	// Horizon is that of the thesis the fief follows.
 	Horizon thesis.Horizon
+	// Leased is whether the agent installed now is the one an active fief is leased to, and
+	// Granted whether SpiceDB lets it act on the fief. Of any other fief neither is asked.
+	Leased, Granted orchestration.Answer
 }
 
 // Fiefs reads the fiefs.
 type Fiefs interface {
 	// Followable returns the fiefs that are active or suspended.
 	Followable(ctx context.Context) ([]fiefs.ID, error)
+	// View fails while it can't tell all of that, and not because a fief isn't its agent's.
 	View(ctx context.Context, fief fiefs.ID) (FiefView, error)
 }
 

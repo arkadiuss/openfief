@@ -1420,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e016d5edd979
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefpages-test-worthnow
+    to: TEST-core-fief-pages
+    created_at: 2026-12-26T05:00:59.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70a208ff82e8

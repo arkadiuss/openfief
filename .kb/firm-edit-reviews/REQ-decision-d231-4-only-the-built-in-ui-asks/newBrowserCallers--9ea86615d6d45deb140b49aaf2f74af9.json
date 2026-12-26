@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/auth.go",
   "symbol": "newBrowserCallers",
   "verdict": "keeps",
-  "note": "Keeps: the same reviewer still accepts the built-in UI alone; an accepted token is remembered only while the same install is there. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: still only the view plugin whose grant approves a browser path; the reviewer is only given the logger. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:651c7632093ef26be15898036bfcb6141e43922e6a526da787f7e5ee59c8c357",
-  "codeHash": "sha256:e0efc25b11cda1a3f5584c897953508196816667fa84657a8d7fd13ab92d0531",
+  "codeHash": "sha256:758d181fb3b4ea1f03ab44dfef9e53363cf7e55c7458a7fa50fe9cf55462f8eb",
   "startLine": 211,
-  "endLine": 222,
-  "recordedAt": "2026-12-26T00:03:39.328Z"
+  "endLine": 223,
+  "recordedAt": "2026-12-26T17:48:43.580Z"
 }

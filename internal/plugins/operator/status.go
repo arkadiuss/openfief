@@ -31,6 +31,7 @@ const (
 	ReasonInvalidImage         = "InvalidImage"
 	ReasonBrowserPathHeld      = "BrowserPathHeld"
 	ReasonSecretHeld           = "SecretHeld"
+	ReasonNameTaken            = "NameTaken"
 	// ReasonCABundleChecksumNotStamped and ReasonCABundleChecksumStamped
 	// are the reasons of the CABundleMissing condition, which the operator
 	// reads from the Plugin's spec alone.
@@ -53,6 +54,9 @@ type observation struct {
 	// secretErr says why a version that would run doesn't: another
 	// instance mounts a Secret it names (D-89, D-182).
 	secretErr error
+	// takenErr says why a version that would run doesn't: an object the
+	// operator didn't make has the name of one of its own.
+	takenErr error
 	// signature is the verification of spec.image.
 	signature Verification
 	// previousSignature is the verification of the kept previous version's
@@ -175,6 +179,7 @@ func readyCondition(o *observation) condition {
 		{o.planErr, ReasonInvalidPrevious},
 		{o.browserErr, ReasonBrowserPathHeld},
 		{o.secretErr, ReasonSecretHeld},
+		{o.takenErr, ReasonNameTaken},
 		{o.clusterErr, ReasonClusterUnavailable},
 	} {
 		if p.err != nil {

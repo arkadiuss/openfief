@@ -238,6 +238,7 @@ Don't create code for these before their milestone.
 | Kept fill | A fill the ledger can't book: it is kept, its fief is suspended, and the owner resolves it (D-294), so far by saying that it isn't the fief's (`BudgetLedger.NotTheFiefs`). |
 | Review | What an agent writes about its fief at the end of each wake: whether the thesis holds, what changed, what it holds and what it intends next (D-298). |
 | Conversation | The owner's talk with a fief's agent on the fief's page: a wake that stays open for its turns and ends in a review (D-299). |
+| Practice broker | The made-up broker of the demo's agents' account, whose trading connection is the simulated broker (D-300). |
 | External agent, core-routed agent | An agent that brings its own model, or one whose every model call goes through the core (D-254). |
 
 ### Rules

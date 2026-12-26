@@ -1588,6 +1588,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6e307067abe2
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-test-testafiefspagesayswhatwaitsfortheowner
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:22:58.286Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b46e2556575
   - type: covered_by
     from: SYM-approval-cmd-core-fiefrequested-pendingrequests
     to: TEST-core-fief-tradable
@@ -1623,3 +1630,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-60f35be1c025
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefmissingtransaction-getquantityleft
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:22:47.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e4a35e94149
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefmissingtransaction-getquantityleft
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:22:47.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-726785f19e13

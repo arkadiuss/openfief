@@ -58,7 +58,7 @@ func TestTheFiefsPagesAreTheOwnersAlone(t *testing.T) {
 			wantNoBody(t, rec, "agent-forest", "Synthetic Fund keeps")
 		}
 	}
-	for _, method := range []string{"HasFiefs", "ListFiefs", "GetFief", "ListFiefOrders", "ListFiefHistory"} {
+	for _, method := range []string{"HasFiefs", "ListFiefs", "GetFief", "ListFiefOrders", "ListFiefHistory", "GetFiefWaiting"} {
 		if n := h.fiefs.called(method); n != 0 {
 			t.Errorf("%s was called %d times for someone who isn't the owner", method, n)
 		}
@@ -108,7 +108,7 @@ func TestTheListShowsEachFiefWithItsBudget(t *testing.T) {
 		`<span class="shown-text mono ident">agent-forest</span>`, "Synthetic Fund keeps compounding",
 		// The parts lie side by side, and a breach's end at the lease.
 		`<rect class="fill series-1" x="0" width="40" height="4"/><rect class="fill series-2" x="40" width="15.05" height="4"/>`,
-		"103% of the lease used", `<rect class="fill series-1" x="0" width="100" height="4"/>`, "Not valued yet",
+		"103% of the lease used", `<rect class="fill series-1" x="0" width="100" height="4"/>`, "Not known: the latest price of",
 		`<span class="pill pill-danger">Suspended</span>`, `<span class="pill pill-neutral">Revoked</span>`, "canton canton-over",
 		// One that can't be read says so and hides no other.
 		"A fief that can't be read", "The core can't read this fief's record",
@@ -175,10 +175,10 @@ func TestAFiefsPageSaysWhyItIsHeld(t *testing.T) {
 		{activeFiefID, []string{"Waits for you", `title="character U&#43;200B"`}, []string{"Why it is suspended", "Why your approval no longer holds", "A kill holds it", "\u202e", "\u200b"}},
 		{
 			revokedFiefID,
-			[]string{"Handed over", "The lease is over, and nothing uses it.", "Its account took over what it held on", "Its text can't be read.", "No order waits for you.", "Its agent has asked for no trade yet.", "Nothing is recorded yet."},
+			[]string{"Handed over", "The lease is over, and nothing uses it.", "Its account took over what it held on", "Its text can't be read.", "Nothing waits for you.", "Its agent has asked for no trade yet.", "Nothing is recorded yet."},
 			[]string{"banner", "of the lease used", "<dt>Left"},
 		},
-		{unreadableFiefID, []string{"its terms, thesis and budget aren't here", "Orders and fills", "History"}, []string{`id="budget"`, `id="terms"`, `id="thesis"`}},
+		{unreadableFiefID, []string{"its terms, thesis and budget aren't here", "Orders and fills", "History", "Kills that stand", "A kill of an agent or a sleeve may hold it since", "The record has to be repaired first. It is active"}, []string{nothingWaits, "A kill holds it", `id="budget"`, `id="terms"`, `id="thesis"`}},
 	} {
 		rec := h.serve(t, withSession(request(http.MethodGet, fiefsPath+"/"+tt.id, ""), ownerSession))
 		wantStatus(t, rec, http.StatusOK)
@@ -223,7 +223,7 @@ func TestAPartOfAFiefsPageThatFailsTakesNothingElse(t *testing.T) {
 	wantStatus(t, rec, http.StatusOK)
 	wantBody(t, rec, "The core didn't give the orders just now.", "The core didn't give the orders that wait for you just now.", "The core didn't give the history just now.", "56,75% of the lease used")
 	// Nothing says that there is none.
-	wantNoBody(t, rec, "No order waits for you.", "Its agent has asked for no trade yet.", "Nothing is recorded yet.")
+	wantNoBody(t, rec, "Nothing waits for you.", "Its agent has asked for no trade yet.", "Nothing is recorded yet.")
 }
 
 // TestWhatThisUIDoesntKnowOfAFiefReadsAsUnknown opens the pages over a newer core's
@@ -261,9 +261,13 @@ func TestEveryWordOfTheFiefContractHasOneHere(t *testing.T) {
 		names map[int32]string
 		word  func(n int32) fiefWord
 	}{
-		"state":      {viewsv1.FiefState_name, func(n int32) fiefWord { return stateWord(viewsv1.FiefState(n)) }},
-		"mode":       {viewsv1.FiefMode_name, func(n int32) fiefWord { return modeWord(viewsv1.FiefMode(n)) }},
-		"gains":      {viewsv1.FiefGains_name, func(n int32) fiefWord { return gainsWord(viewsv1.FiefGains(n)) }},
+		"state": {viewsv1.FiefState_name, func(n int32) fiefWord { return stateWord(viewsv1.FiefState(n)) }},
+		"mode":  {viewsv1.FiefMode_name, func(n int32) fiefWord { return modeWord(viewsv1.FiefMode(n)) }},
+		"gains": {viewsv1.FiefGains_name, func(n int32) fiefWord { return gainsWord(viewsv1.FiefGains(n)) }},
+		"unaccounted": {viewsv1.FiefUnaccounted_name, func(n int32) fiefWord {
+			w, _ := endWord(&viewsv1.FiefOrder{Unaccounted: viewsv1.FiefUnaccounted(n)})
+			return w
+		}},
 		"suspension": {viewsv1.FiefSuspension_name, func(n int32) fiefWord { return suspensionWord(viewsv1.FiefSuspension(n)) }},
 		"voiding":    {viewsv1.FiefVoiding_name, func(n int32) fiefWord { return voidingWord(viewsv1.FiefVoiding(n)) }},
 		"order":      {viewsv1.FiefOrderStatus_name, func(n int32) fiefWord { return orderWord(&viewsv1.FiefOrder{Status: viewsv1.FiefOrderStatus(n)}) }},

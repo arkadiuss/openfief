@@ -1924,3 +1924,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c1d6ad9e6052
+  - type: implements
+    from: SYM-m1-plugins-operator-reinstall-pluginreconciler-removeleft
+    to: REQ-operator-installed-again
+    created_at: 2026-12-26T15:33:54.694Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de94755118a0
+  - type: covered_by
+    from: SYM-m1-plugins-operator-reinstall-pluginreconciler-removeleft
+    to: TEST-operator-installed-again
+    created_at: 2026-12-26T15:33:54.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92a9c44801c2
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefmissingtransaction-getorderid
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:22:09.209Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-324e32f75d12
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefmissingtransaction-getorderid
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:22:09.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb0178cda19b

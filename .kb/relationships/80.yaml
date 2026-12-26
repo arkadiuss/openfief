@@ -1539,6 +1539,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51a14c289dd1
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-protomessage
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:24:07.212Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2df239471912
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-protomessage
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:24:07.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e12e3b70a0e6
   - type: executable_for
     from: SYM-gateway-cmd-core-handparts-test-testequalpartsunderothernames
     to: TEST-core-hand-parts

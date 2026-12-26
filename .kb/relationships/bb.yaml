@@ -1673,6 +1673,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-5c1bf6d6752c
   - type: covered_by
+    from: SYM-honest-views-ui-fiefs-server-fiefparts
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:15:32.621Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edccf4b1ac44
+  - type: implements
+    from: SYM-honest-views-ui-fiefs-server-fiefparts
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:15:32.841Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c1630ee17cc
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:25:17.735Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cc219c505ad
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:25:17.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76c70634ba15
+  - type: covered_by
     from: SYM-approval-fiefs-orderfee-fief-toldoffees
     to: TEST-fiefs-order-fees-settled
     created_at: 2026-12-26T01:21:55.859Z

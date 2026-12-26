@@ -1791,3 +1791,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a3e97f0e44a
+  - type: validates
+    from: TEST-core-fief-waiting
+    to: SCEN-ui-fief-waiting-said
+    created_at: 2026-12-26T04:58:55.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-678ea27509f6
+  - type: validates
+    from: TEST-core-fief-waiting
+    to: SCEN-ui-fief-value-by-latest
+    created_at: 2026-12-26T04:58:55.741Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2261d3a3cf64
+  - type: validates
+    from: TEST-core-fief-waiting
+    to: SCEN-ui-fief-unconfirmed-said
+    created_at: 2026-12-26T04:58:55.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-013f2b123849
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-gettotal
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T06:23:57.196Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80fbbf1efda0
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-gettotal
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:23:57.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-788bf0d4596c
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-test-saysnothing
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T07:21:53.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c414c40ec3e2

@@ -297,6 +297,34 @@ func (r *installReviewer) ReviewToken(_ context.Context, token string) (string, 
 	return "sample", nil
 }
 
+// TestIssuedBefore checks a token's issue time in whole seconds, and that one which doesn't
+// say when it was issued counts as issued before.
+func TestIssuedBefore(t *testing.T) {
+	t.Parallel()
+	at := start()
+	issued := func(claims string) string {
+		enc := base64.RawURLEncoding.EncodeToString
+		return enc([]byte(`{"alg":"RS256"}`)) + "." + enc([]byte(claims)) + ".c2lnbmF0dXJl"
+	}
+	for name, tt := range map[string]struct {
+		token string
+		want  bool
+	}{
+		"a second before":      {issued(`{"iat":` + strconv.FormatInt(at.Unix()-1, 10) + `}`), true},
+		"in that second":       {issued(`{"iat":` + strconv.FormatInt(at.Unix(), 10) + `}`), false},
+		"after":                {issued(`{"iat":` + strconv.FormatInt(at.Unix()+60, 10) + `}`), false},
+		"it doesn't say":       {issued(`{}`), true},
+		"not a JSON Web Token": {"ofsess_synthetic", true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			if got := app.IssuedBefore(tt.token, at); got != tt.want {
+				t.Errorf("IssuedBefore = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
 // TestCachingTokenReviewerWithInstalls checks that an accepted token is trusted while its
 // plugin is the one it was reviewed for: after another was installed under the name it is
 // reviewed again, also when that happened during the review, and nothing is remembered while

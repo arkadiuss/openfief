@@ -1707,3 +1707,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94450f63ed6d
+  - type: covered_by
+    from: SYM-honest-views-ui-fiefwaiting-heldwords
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T05:19:12.469Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63e66203c04e
+  - type: implements
+    from: SYM-honest-views-ui-fiefwaiting-heldwords
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T05:19:12.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2169a0366991
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testanorderbyhandistheownerstowatch
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T07:22:42.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77c2f0c2bb4b

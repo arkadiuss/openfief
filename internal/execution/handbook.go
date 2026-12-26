@@ -108,6 +108,13 @@ const (
 	HeldMerged HeldWhy = "merged"
 )
 
+// HeldWhys returns every reason.
+func HeldWhys() []HeldWhy {
+	return []HeldWhy{
+		HeldWaiting, HeldSeveral, HeldPastLimit, HeldOtherDay, HeldPart, HeldWaitingPart, HeldPartPastLimit, HeldPartOtherDay, HeldMoreUnits, HeldOtherCurrency, HeldLost, HeldMerged,
+	}
+}
+
 // Match matches the trades of an account's import to the orders placed by hand on it (D-291).
 //
 // A trade is the fill of an intent marked as placed when the instrument's ISIN, the side, the

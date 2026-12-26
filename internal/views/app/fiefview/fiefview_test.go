@@ -70,6 +70,11 @@ func (r *records) Orders(_ context.Context, _ string, _ bool, after string, limi
 	return out, nil
 }
 
+func (r *records) Waiting(context.Context, string) (views.FiefWaiting, error) {
+	r.reads++
+	return views.FiefWaiting{Missing: []views.FiefMissingTransaction{{Order: "o"}}}, nil
+}
+
 func (r *records) from(after string) int {
 	if after == "" {
 		return 0
@@ -123,6 +128,9 @@ func TestNothingIsReadForAnyoneButTheOwner(t *testing.T) {
 		if _, err := v.Fief(t.Context(), by, "0"); !errors.Is(err, want) {
 			t.Errorf("%q, a fief: %v", token, err)
 		}
+		if got, err := v.Waiting(t.Context(), by, "0"); !errors.Is(err, want) || len(got.Missing) != 0 {
+			t.Errorf("%q, what waits: %v", token, err)
+		}
 		for name, list := range pages(v) {
 			// The refusal comes before what is wrong with the page.
 			if _, _, err := list(by, fiefview.Page{Size: -1}); !errors.Is(err, want) {
@@ -144,6 +152,9 @@ func TestAnIDNoFiefCanHaveNamesNone(t *testing.T) {
 	by, id := fiefview.Caller{SessionToken: "owner"}, "0\x00"
 	if _, err := v.Fief(t.Context(), by, id); !errors.Is(err, fiefview.ErrUnknownFief) {
 		t.Errorf("the fief: %v, want ErrUnknownFief", err)
+	}
+	if _, err := v.Waiting(t.Context(), by, id); !errors.Is(err, fiefview.ErrUnknownFief) {
+		t.Errorf("what waits: %v, want ErrUnknownFief", err)
 	}
 	if got, next, err := v.Orders(t.Context(), by, id, false, fiefview.Page{}); len(got) != 0 || next != "" || err != nil {
 		t.Errorf("its orders: %v, %q, %v, want none", got, next, err)

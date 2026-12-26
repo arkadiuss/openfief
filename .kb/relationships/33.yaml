@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-37ac967c2d55
+  - type: executable_for
+    from: SYM-m1-cmd-core-intentdriver-test-scriptedwaiting-askwaiting
+    to: TEST-core-intent-driver
+    created_at: 2026-12-26T16:29:43.771Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d378ae6b87e
+  - type: executable_for
+    from: SYM-m1-cmd-core-auth-test-testanearlierinstallstokenisrefused
+    to: TEST-core-earlier-installs-token
+    created_at: 2026-12-26T17:25:24.727Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4db421a6e95f

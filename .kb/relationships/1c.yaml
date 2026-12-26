@@ -1728,6 +1728,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be530b6c5f00
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefwaiting-tradeview
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T06:02:46.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbf40edac90c
+  - type: implements
+    from: SYM-honest-cmd-core-fiefwaiting-tradeview
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T06:02:46.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0da91aaa0973
+  - type: covered_by
+    from: SYM-honest-views-ui-fiefwaiting-fiefasks
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T07:21:20.690Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a408a5985fb0
+  - type: implements
+    from: SYM-honest-views-ui-fiefwaiting-fiefasks
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:21:20.750Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77e634528ba1
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-fakes-test-quietwaits
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T07:21:37.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ac26668b9c6
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftradingconnection-enum
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:43:30.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3694c735e870
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fieftradingconnection-enum
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:43:30.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b946e358dd9
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefunaccounted-type
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T07:44:43.941Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58ddcfac78c4
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefunaccounted-type
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T07:44:44.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-228f994670ae
   - type: specified_by
     from: REQ-core-thesis-edit-rights
     to: SCEN-core-thesis-edit-rights

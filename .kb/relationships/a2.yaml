@@ -1568,6 +1568,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-6b0877c6890a
   - type: executable_for
+    from: SYM-honest-views-ui-fiefs-fakes-test-fakefiefs-getfiefwaiting
+    to: TEST-ui-fiefs
+    created_at: 2026-12-26T05:16:17.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e71ed5260534
+  - type: executable_for
     from: SYM-m1-cmd-core-fiefactivationraces-test-movingcluster
     to: TEST-core-fief-activation-races
     created_at: 2026-12-26T07:38:21.569Z

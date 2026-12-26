@@ -28,8 +28,8 @@ timeout = '120s'
 [[params.nav]]
   title = 'Get started'
   open = true
-  blurb = 'What OpenFief is, a tour of it running, and how its parts fit together.'
-  pages = ['/docs/OVERVIEW.md', '/docs/quickstart.md', '/docs/architecture.md']
+  blurb = 'What OpenFief is, how an agent trades inside a fief, a tour of it running, and how its parts fit together.'
+  pages = ['/docs/OVERVIEW.md', '/docs/agents.md', '/docs/quickstart.md', '/docs/architecture.md']
 [[params.nav]]
   title = 'Guides'
   open = true

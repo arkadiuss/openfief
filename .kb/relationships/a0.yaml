@@ -1637,3 +1637,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-813acee4b799
+  - type: executable_for
+    from: SYM-m1-plugins-operator-reinstall-test-testcluster-accepts
+    to: TEST-operator-installed-again
+    created_at: 2026-12-26T15:38:18.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da072aa901a1
+  - type: validates
+    from: TEST-views-fief-waiting
+    to: SCEN-ui-fief-waiting-said
+    created_at: 2026-12-26T04:58:58.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-800fa4bd387c
+  - type: validates
+    from: TEST-views-fief-waiting
+    to: SCEN-ui-fief-value-by-latest
+    created_at: 2026-12-26T04:58:58.794Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8afef0675cd
+  - type: validates
+    from: TEST-views-fief-waiting
+    to: SCEN-ui-fief-unconfirmed-said
+    created_at: 2026-12-26T04:58:58.912Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8b90a77294f

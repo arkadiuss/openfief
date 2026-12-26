@@ -1910,6 +1910,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11c00e0e9f2a
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testafiefthatcantbereadhasitskills
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T07:22:51.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a94d6d3b577a
   - type: covered_by
     from: SYM-approval-views-app-answer-approvals-rules-rules-check
     to: TEST-approval-rule-text
@@ -1938,3 +1945,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-77884cc84a2e
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-newfieflapsing
+    to: REQ-core-approval-lapses-untraded
+    created_at: 2026-12-26T15:07:03.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-303310ed4285
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefactivation-newfieflapsing
+    to: TEST-core-approval-lapses-untraded
+    created_at: 2026-12-26T15:07:04.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0019b443aaa

@@ -1735,6 +1735,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fcd7c88bbb5b
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefvaluereads-test-countedreads-pricecheckssince
+    to: TEST-core-fief-closes-read
+    created_at: 2026-12-26T06:44:59.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fd650cc405c
   - type: specified_by
     from: REQ-attention-undecided-check
     to: SCEN-attention-undecided-check
@@ -1749,3 +1756,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fef3b2c097c2
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fieflatestvalue-descriptor
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:11:31.120Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cdefa218ad8
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fieflatestvalue-descriptor
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:11:31.413Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-20e674fb2d8b
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefvalueunknown-getreason
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:14:30.410Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a98a3d5098a2
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefvalueunknown-getreason
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:14:30.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f48e74afcc9c
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefkeptfill-getinstrument
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:18:23.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b9d46190b17
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefkeptfill-getinstrument
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:18:23.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0edc7ad03e2
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefheldtransaction-getside
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:20:31.265Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-849dcb19ec1d
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefheldtransaction-getside
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:20:31.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3e41d1fa8c1

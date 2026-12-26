@@ -25,6 +25,7 @@ func TestServeRunsTheGateway(t *testing.T) {
 	dsn := emptyDatabase(t)
 	c, _, pool := startCoreWith(t, dsn, func(cfg *serveConfig) {
 		cfg.Trading.Mode = tradingSimulated
+		cfg.offerApprovals()
 		noErr(t, "the trading's pools", cfg.Trading.open(t.Context(), dsn))
 		t.Cleanup(cfg.Trading.Pools.Close)
 	})

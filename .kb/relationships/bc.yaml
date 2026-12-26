@@ -1938,3 +1938,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eca7fa6e0ae4
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-getkind
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T08:45:00.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f019831f3afa
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-getkind
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T08:45:00.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c7eac583033
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-getfiefwaitingresponse-getunaccountedorders
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T21:29:35.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e880d7ac0ad7
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-getfiefwaitingresponse-getunaccountedorders
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T21:29:36.325Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c87a829a7a1

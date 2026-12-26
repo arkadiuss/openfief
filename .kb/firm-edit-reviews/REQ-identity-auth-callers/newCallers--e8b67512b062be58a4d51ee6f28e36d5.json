@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/auth.go",
   "symbol": "newCallers",
   "verdict": "keeps",
-  "note": "Keeps: view plugins are still proven by their projected token through TokenReview; the memory of it is only stricter. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: callers are still proven by the same reviewer for the core's audience; it is only given the logger. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:75671b5881e24a5c11f41d32b87d734f7eba81c9d338fe623bba825e9ddaf38d",
-  "codeHash": "sha256:45ea5bb563391f082efe8d768d3c386666d5bf87f1ee1c56d68f86adbf7d3ca6",
-  "startLine": 154,
+  "codeHash": "sha256:a7ac6fa42cedc76da2aa030d70ef1d05e4b0cde4e4d4d6bb908a1f68b1d10819",
+  "startLine": 153,
   "endLine": 164,
-  "recordedAt": "2026-12-26T00:03:39.328Z"
+  "recordedAt": "2026-12-26T17:48:43.580Z"
 }
