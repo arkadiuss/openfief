@@ -1651,3 +1651,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3a9fdb8d108
+  - type: implements
+    from: SYM-m1-cmd-core-serve-failedmigration
+    to: REQ-core-names-failed-migration
+    created_at: 2026-12-26T23:04:47.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1765fdf2781a
+  - type: covered_by
+    from: SYM-m1-cmd-core-serve-failedmigration
+    to: TEST-core-broken-migration-named
+    created_at: 2026-12-26T23:04:47.789Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cfa86b93805

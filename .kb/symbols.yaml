@@ -367953,3 +367953,39 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wake-name
+  - id: SYM-m1-cmd-core-serve-failedmigration
+    title: failedMigration
+    status: active
+    sourceFile: cmd/core/serve.go
+    origin:
+      kind: agent
+      ref: Ground rule GR-12 and author decision D-161 in section 4 of docs/DESIGN.md, with the review of the core's start, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T23:04:29.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-broken-migration-named
+      - type: implements
+        target: REQ-core-names-failed-migration
+  - id: SYM-m1-cmd-core-failedmigration-test-testabrokenmigrationisnamed
+    title: TestABrokenMigrationIsNamed
+    status: active
+    sourceFile: cmd/core/failedmigration_test.go
+    origin:
+      kind: agent
+      ref: Ground rule GR-12 and author decision D-161 in section 4 of docs/DESIGN.md, with the review of the core's start, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T23:04:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-broken-migration-named
+  - id: SYM-m1-cmd-core-failedmigration-test-forgetfirstmigration
+    title: forgetFirstMigration
+    status: active
+    sourceFile: cmd/core/failedmigration_test.go
+    origin:
+      kind: agent
+      ref: Ground rule GR-12 and author decision D-161 in section 4 of docs/DESIGN.md, with the review of the core's start, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T23:04:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-broken-migration-named

@@ -1749,3 +1749,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-34960c147703
+  - type: executable_for
+    from: SYM-m1-cmd-core-failedmigration-test-forgetfirstmigration
+    to: TEST-core-broken-migration-named
+    created_at: 2026-12-26T23:05:11.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0219837633ef
