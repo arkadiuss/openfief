@@ -76,7 +76,7 @@ type HandNote struct {
 	// Kind is one of the kinds of event that need the owner's attention.
 	Kind string
 	// Says is why the transaction is held, empty once it isn't any more; the day of an order
-	// whose transaction is missing; and what the import says of one that changed, empty for one
+	// whose transaction is missing, with the units left; and what the import says of one that changed, empty for one
 	// it lost.
 	Says string
 }
@@ -87,8 +87,11 @@ type HandAnswer struct {
 
 	Account ledger.AccountID
 	Is      bool
+	// Lost says that the question was whether it is a fill that the import had lost
+	// (execution.HeldLost). A no then says nothing of the rest of the order.
+	Lost bool
 	// InsteadOf is the lost transaction, a fill of the intent, that this one is under another
-	// name, empty for any other answer.
+	// name, by itself or with the rest of the order, empty for any other answer.
 	InsteadOf fiefs.FillID
 	Session   fiefsapp.OwnerSessionID
 	At        time.Time
@@ -112,7 +115,8 @@ type HandStore interface {
 	KeepHandFill(ctx context.Context, account ledger.AccountID, f *HandFill, at time.Time) error
 	// HandFills returns the account's matches.
 	HandFills(ctx context.Context, account ledger.AccountID) ([]HandFill, error)
-	// KeepHandAnswer stores the owner's answer, once for the transaction and the intent.
+	// KeepHandAnswer stores the owner's answer, once for the transaction and the intent, and
+	// once more where the first was that it isn't a lost one.
 	KeepHandAnswer(ctx context.Context, a *HandAnswer) error
 	// HandAnswers returns the owner's answers for the account.
 	HandAnswers(ctx context.Context, account ledger.AccountID) ([]HandAnswer, error)
@@ -258,11 +262,15 @@ func (h *HandOrders) Fitting(ctx context.Context, id execution.IntentID, on kern
 // transaction the import had lost (execution.HeldLost) is that one from then on, and no second
 // fill.
 //
-// It fails with ErrNotHeld once the transaction isn't held for the intent any more, but the same
-// answer again changes nothing.
-func (h *HandOrders) Answer(ctx context.Context, m execution.HandMatch, is bool, session fiefsapp.OwnerSessionID) (Matched, error) {
+// One held as the lost fills and the rest of the order in one (execution.HeldMerged) is both: the
+// rest is booked for what the transaction has besides the lost ones. A no to execution.HeldLost
+// says only that it isn't the lost one, so it may be held next as a part of what is left.
+//
+// why is what the owner was asked (Matched.Held). It fails with ErrNotHeld once the transaction
+// isn't held for the intent for that reason any more, but the same answer again changes nothing.
+func (h *HandOrders) Answer(ctx context.Context, m execution.HandMatch, why execution.HeldWhy, is bool, session fiefsapp.OwnerSessionID) (Matched, error) {
 	return h.onWord(ctx, "answering for a transaction", m.Intent, session, func(ctx context.Context, account ledger.AccountID) error {
-		return h.answered(ctx, &HandAnswer{HandMatch: m, Account: account, Is: is, Session: session})
+		return h.answered(ctx, &HandAnswer{HandMatch: m, Account: account, Is: is, Lost: why == execution.HeldLost, Session: session}, why)
 	})
 }
 
@@ -425,20 +433,20 @@ func (p *Placed) booked(id fiefs.FillID) bool {
 }
 
 // answered is Answer in the transaction ctx carries.
-func (h *HandOrders) answered(ctx context.Context, a *HandAnswer) error {
+func (h *HandOrders) answered(ctx context.Context, a *HandAnswer, why execution.HeldWhy) error {
 	b, err := h.read(ctx, a.Account)
 	if err != nil {
 		return err
 	}
 	held := b.match().Held
-	i := slices.IndexFunc(held, func(t execution.HeldTrade) bool { return t.HandMatch == a.HandMatch })
+	i := slices.IndexFunc(held, func(t execution.HeldTrade) bool { return t.HandMatch == a.HandMatch && t.Why == why })
 	if i < 0 {
-		if b.answered(&a.HandMatch, a.Is) {
+		if b.answered(&a.HandMatch, a.Is, a.Lost) {
 			return nil
 		}
 		return ErrNotHeld
 	}
-	return h.take(ctx, b, a, held[i].Why)
+	return h.take(ctx, b, a, why)
 }
 
 // take keeps the owner's answer for a transaction held for the reason why, and does what it says.
@@ -447,7 +455,7 @@ func (h *HandOrders) take(ctx context.Context, b *handBook, a *HandAnswer, why e
 	if a.At, err = h.ledger.now(ctx); err != nil {
 		return err
 	}
-	if a.Is && why == execution.HeldLost {
+	if a.Is && (why == execution.HeldLost || why == execution.HeldMerged) {
 		a.InsteadOf = b.lostLike(&a.HandMatch)
 	}
 	if err := h.store.KeepHandAnswer(ctx, a); err != nil {
@@ -464,7 +472,10 @@ func (h *HandOrders) accept(ctx context.Context, b *handBook, a *HandAnswer, why
 	if why == execution.HeldLost {
 		return h.publish(ctx, eventTheOrder, &a.HandMatch, a.Session, a.At)
 	}
-	t := b.trades[a.Trade]
+	t, ok := b.bookable(&a.HandMatch, why)
+	if !ok {
+		return ErrNotHeld
+	}
 	event := eventTheOrder
 	ended := b.ended(a.Intent)
 	if ended {
@@ -549,7 +560,7 @@ func (h *HandOrders) missing(ctx context.Context, b *handBook, found *execution.
 			named = []fiefs.FillID{""}
 		}
 		for _, id := range named {
-			n := &HandNote{HandMatch: execution.HandMatch{Intent: o.Intent, Trade: id}, Kind: eventMissing, Says: o.Placed.String()}
+			n := &HandNote{HandMatch: execution.HandMatch{Intent: o.Intent, Trade: id}, Kind: eventMissing, Says: o.Placed.String() + ", " + o.Quantity.String() + " left"}
 			if err := h.tell(ctx, b, n, at); err != nil {
 				return nil, err
 			}
@@ -576,7 +587,7 @@ func (h *HandOrders) changed(ctx context.Context, b *handBook, at time.Time) (Ma
 	for i := range b.fills {
 		f := &b.fills[i]
 		n := &HandNote{HandMatch: f.HandMatch, Kind: eventImportChanged, Says: b.says(f)}
-		if n.Says == f.Import.Says() {
+		if b.asMatched(f) {
 			// It is as it was matched. If it changes the same way again, that is news.
 			if _, told := b.notes[noteKey{n.Kind, n.HandMatch}]; told {
 				if err := h.note(ctx, b, n, at); err != nil {

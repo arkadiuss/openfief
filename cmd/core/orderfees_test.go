@@ -194,7 +194,7 @@ func TestOwnerIsToldOfFeesPastTheirReservation(t *testing.T) {
 	part(buy, "exec-3", 2)
 	items := told.sweep(t)
 	says(t, items, item+string(buy), "The fees of a buy of ")
-	says(t, items, item+string(buy), "it can still sell and not buy")
+	says(t, items, item+string(buy), "it can't buy, and it can still sell a holding whole")
 	_, err := told.items.Resolve(t.Context(), "origin", "session", items[item+string(buy)].ID)
 	noErr(t, "resolving", err)
 	_, err = f.ledger.Settle(t.Context(), buy)

@@ -1854,3 +1854,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-48b9f74a5d6c
+  - type: specified_by
+    from: REQ-execution-hand-lost-part
+    to: SCEN-execution-hand-lost-beside-rest
+    created_at: 2026-12-26T17:30:08.195Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74d7aec1f7e9
+  - type: specified_by
+    from: REQ-execution-hand-lost-part
+    to: SCEN-execution-hand-merged
+    created_at: 2026-12-26T17:30:08.606Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a44f2718887

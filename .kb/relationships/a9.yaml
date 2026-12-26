@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddef9405a69e
+  - type: executable_for
+    from: SYM-approval-execution-handlost-test-lostof
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-26T17:38:09.681Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea0e410abb98

@@ -18,10 +18,18 @@ import (
 
 // What isn't booked before the owner has answered (D-291).
 
-// answer answers for the pair and returns what the matching found after it.
+// why is what the owner was last asked about the pair.
+func (f *handFixture) why(t *testing.T, m execution.HandMatch) execution.HeldWhy {
+	t.Helper()
+	return execution.HeldWhy(one[string](t, f.ledgerFixture, `SELECT COALESCE((SELECT says FROM execution.hand_told
+		WHERE kind = 'by_hand.held' AND says <> '' AND intent_id = $1 AND trade_id = $2 ORDER BY seq DESC LIMIT 1), '')`, string(m.Intent), string(m.Trade)))
+}
+
+// answer answers for the pair what the owner was asked last, and returns what the matching found
+// after it.
 func (f *handFixture) answer(t *testing.T, m execution.HandMatch, is bool) *executionapp.Matched {
 	t.Helper()
-	out, err := f.hand.Answer(t.Context(), m, is, ownerSessionID)
+	out, err := f.hand.Answer(t.Context(), m, f.why(t, m), is, ownerSessionID)
 	noErr(t, "answering", err)
 	return &out
 }

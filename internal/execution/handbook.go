@@ -47,15 +47,9 @@ type HandBook struct {
 	// Lost are the trades matched before that the import doesn't have any more, one for each
 	// intent.
 	Lost []LostTrade
-	// Denied are the pairs that the owner said don't belong together.
-	Denied []HandMatch
-}
-
-// LostTrade is what the import lost of the fill of Intent: a trade of all the units that it has
-// under no name any more, of one trade or of the parts of one day.
-type LostTrade struct {
-	Intent IntentID
-	Trade  ImportedTrade
+	// Denied are the pairs that the owner said don't belong together, and NotLost those whose
+	// trade they said isn't the intent's lost fill, which says nothing of the rest of its order.
+	Denied, NotLost []HandMatch
 }
 
 // HandMatches is what HandBook.Match found.
@@ -109,6 +103,9 @@ const (
 	// HeldLost: the intent's fill is gone from the import, and it may be that one, or a part of
 	// it, under another name.
 	HeldLost HeldWhy = "lost"
+	// HeldMerged: the import lost fills of the intent and has one trade of their units and of what
+	// was left of the order together. It may be all of them.
+	HeldMerged HeldWhy = "merged"
 )
 
 // Match matches the trades of an account's import to the orders placed by hand on it (D-291).
@@ -122,21 +119,22 @@ const (
 // aren't compared: they are the institution's, and the fill is booked under the intent's own
 // instrument.
 //
+// A trade that may be a fill the import lost is held for that intent (returned, mergedInto), and
+// until the owner has answered none is matched to its order, or to another that may be of it.
+//
 // Any other trade of an order's instrument and side, dated on or after the first day the order can
 // have been placed on, is held for the owner's answer (HeldWhy), however little it looks like the
 // order. The rest are the owner's own.
 func (b *HandBook) Match() HandMatches {
-	m := matching{denied: b.Denied, orders: slices.Clone(b.Orders)}
+	m := matching{denied: b.Denied, notLost: b.NotLost, orders: slices.Clone(b.Orders)}
 	slices.SortFunc(m.orders, func(a, b HandOrder) int { return cmp.Or(a.Marked.Compare(b.Marked), cmp.Compare(a.Intent, b.Intent)) })
 	trades := slices.Clone(b.Trades)
 	slices.SortFunc(trades, func(a, b ImportedTrade) int { return cmp.Or(a.Date.Compare(b.Date), cmp.Compare(a.ID, b.ID)) })
-	var out HandMatches
+	out := HandMatches{Held: m.returned(trades, b.Lost)}
 	for i := range trades {
-		back := m.returned(&trades[i], b.Lost)
-		if len(back) == 0 {
+		if !slices.ContainsFunc(out.Held, func(h HeldTrade) bool { return h.Trade == trades[i].ID }) {
 			m.trades = append(m.trades, trades[i])
 		}
-		out.Held = append(out.Held, back...)
 	}
 	for f := m.next(); len(f) > 0; f = m.next() {
 		out.Fills = append(out.Fills, f...)
@@ -151,26 +149,19 @@ func (b *HandBook) Match() HandMatches {
 type matching struct {
 	orders []HandOrder
 	trades []ImportedTrade
-	denied []HandMatch
-}
-
-// returned returns t as held for each of the lost trades it may be.
-func (m *matching) returned(t *ImportedTrade, lost []LostTrade) []HeldTrade {
-	var out []HeldTrade
-	for i := range lost {
-		was := &lost[i]
-		pair := HandMatch{was.Intent, t.ID}
-		if t.MayBe(&was.Trade) && !slices.Contains(m.denied, pair) {
-			out = append(out, HeldTrade{pair, HeldLost, was.Trade.Instrument.Symbol, t.Instrument.Symbol})
-		}
-	}
-	return out
+	// denied and notLost are HandBook.Denied and HandBook.NotLost.
+	denied, notLost []HandMatch
+	// unsure are the intents that a trade is held for as a fill the import had lost.
+	unsure []IntentID
 }
 
 // next takes the next order with trades that can only be its own fill, and those trades. It
 // returns none when there is no such order.
 func (m *matching) next() []HandMatch {
 	for i := range m.orders {
+		if slices.Contains(m.unsure, m.orders[i].Intent) {
+			continue
+		}
 		if of := m.fillOf(&m.orders[i]); len(of) > 0 {
 			return m.take(i, of)
 		}
@@ -179,11 +170,12 @@ func (m *matching) next() []HandMatch {
 }
 
 // doubtful says whether t, which fits an order of the fief, may as well be another's: it fits
-// one of another fief, or the owner was asked about it for one, or it may be a part of any.
+// one of another fief or an unsure one, or the owner was asked about it for one, or it may be a
+// part of any.
 func (m *matching) doubtful(fief fiefs.ID, t *ImportedTrade) bool {
 	return slices.ContainsFunc(m.orders, func(o HandOrder) bool {
 		how := m.fits(&o, t)
-		return how == HeldPart || (o.Fief != fief && (how == fitsAll || (how != fitsNot && o.asked(t))))
+		return how == HeldPart || (how == fitsAll && slices.Contains(m.unsure, o.Intent)) || (o.Fief != fief && (how == fitsAll || (how != fitsNot && o.asked(t))))
 	})
 }
 
@@ -205,6 +197,9 @@ func (m *matching) held(t *ImportedTrade) []HeldTrade {
 		}
 		if h.Why == fitsAll {
 			h.Why, fitting = HeldSeveral, true
+			if slices.Contains(m.unsure, o.Intent) {
+				h.Why = HeldPart
+			}
 		}
 		all = append(all, h)
 	}
@@ -292,7 +287,7 @@ func (w HeldWhy) unlikely() bool {
 	switch w {
 	case fitsNot, HeldWaitingPart, HeldPartPastLimit, HeldPartOtherDay, HeldMoreUnits, HeldOtherCurrency:
 		return true
-	case fitsAll, HeldWaiting, HeldSeveral, HeldPastLimit, HeldOtherDay, HeldPart, HeldLost:
+	case fitsAll, HeldWaiting, HeldSeveral, HeldPastLimit, HeldOtherDay, HeldPart, HeldLost, HeldMerged:
 		return false
 	}
 	return false

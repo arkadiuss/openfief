@@ -5,6 +5,8 @@ import (
 	"strconv"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -226,6 +228,145 @@ func TestLostFillInOtherParts(t *testing.T) {
 			f.match(t)
 			f.want(t, "buy-2", "routed committed 10 at 99 fee 1")
 		})
+	}
+}
+
+// partBooked has a part of buy-1's ten units booked, which the import then loses.
+func partBooked(t *testing.T, units int64) *handFixture {
+	t.Helper()
+	f := inParts(t)
+	f.buys(t, 3, 7, []int64{units})
+	f.match(t)
+	f.answer(t, first(t), true)
+	f.gone(t, "7")
+	return f
+}
+
+// asks checks what the owner is asked: of each transaction why it is held, by their names.
+func (f *handFixture) asks(t *testing.T, want map[string]execution.HeldWhy) {
+	t.Helper()
+	got, names := map[string]execution.HeldWhy{}, map[fiefs.FillID]string{}
+	for n := range 30 {
+		names[trade(t, strconv.Itoa(20+n))] = strconv.Itoa(20 + n)
+	}
+	for _, h := range f.match(t).Held {
+		got[names[h.Trade]] = h.Why
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("the owner is asked (-want +got):\n%s", diff)
+	}
+}
+
+// TestLostPartBesideTheRest has the import bring back a booked part of six units under another
+// name together with the other four: true answers book ten units, in either order, and only the
+// one of six units is asked about as the lost one.
+func TestLostPartBesideTheRest(t *testing.T) {
+	t.Parallel()
+	for name, restFirst := range map[string]bool{"the lost one first": false, "the rest first": true} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := partBooked(t, 6)
+			f.buys(t, 3, 20, []int64{4, 6})
+			f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldPart, "21": execution.HeldLost})
+			if restFirst {
+				f.answer(t, pair(t, "20"), true)
+				f.fills(t, "2 2 10")
+			}
+			f.answer(t, pair(t, "21"), true)
+			f.fills(t, "2 2 10")
+			f.asks(t, map[string]execution.HeldWhy{})
+			f.state(t, "fief-1", fiefs.StateActive)
+		})
+	}
+}
+
+// TestNoToALostPartIsNoNoToTheRest has the owner say that a transaction isn't the lost part: it is
+// asked about, or taken, as what is left of the order, and the same no again changes nothing.
+func TestNoToALostPartIsNoNoToTheRest(t *testing.T) {
+	t.Parallel()
+	f := partBooked(t, 6)
+	f.buys(t, 3, 20, []int64{3})
+	f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldLost})
+	for range 2 {
+		_, err := f.hand.Answer(t.Context(), pair(t, "20"), execution.HeldLost, false, ownerSessionID)
+		noErr(t, "answering", err)
+		f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldPart})
+	}
+	if _, err := f.hand.Answer(t.Context(), pair(t, "20"), execution.HeldLost, true, ownerSessionID); !errors.Is(err, executionapp.ErrNotHeld) {
+		t.Errorf("a yes to the question before: %v, want ErrNotHeld", err)
+	}
+	f.answer(t, pair(t, "20"), true)
+	f.fills(t, "2 2 9")
+	f.answersLostAndLeft(t)
+}
+
+// answersLostAndLeft checks that nothing is asked and that one unit is left of the order, which a
+// transaction fills once the owner said that it isn't of the lost part either.
+func (f *handFixture) answersLostAndLeft(t *testing.T) {
+	t.Helper()
+	f.asks(t, map[string]execution.HeldWhy{})
+	if n := f.reservations(t); n != 1 {
+		t.Errorf("%d reservations are left, want that of the last unit", n)
+	}
+	f.buys(t, 3, 30, []int64{1})
+	f.asks(t, map[string]execution.HeldWhy{"30": execution.HeldLost})
+	_, err := f.hand.Answer(t.Context(), pair(t, "30"), execution.HeldLost, false, ownerSessionID)
+	noErr(t, "answering", err)
+	f.fills(t, "3 3 10")
+}
+
+// TestPartsMergedIntoOne has the import replace a booked part of four units by one transaction of
+// all ten: a yes books the other six, for what is left of its cost and fee, and a no nothing. It
+// fills no other order meanwhile.
+func TestPartsMergedIntoOne(t *testing.T) {
+	t.Parallel()
+	for name, tt := range map[string]struct {
+		is bool
+		// fee is that of one part, as the schedule has it, or of two.
+		fee string
+	}{"yes": {true, "2"}, "no": {false, "1"}} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := partBooked(t, 4)
+			f.submit(t, "fief-1", "buy-2", execution.SideBuy, 10)
+			f.mark(t, "buy-2")
+			tx, err := ledger.NewBuy(imported(t, "20", 3), f.in, quantity(10), zloty(t, "996"), zloty(t, tt.fee))
+			noErr(t, "the purchase", err)
+			f.imported(t, tx)
+			f.asks(t, map[string]execution.HeldWhy{"20": execution.HeldMerged})
+			f.want(t, "buy-2", "routed")
+			got := f.answer(t, pair(t, "20"), tt.is)
+			f.state(t, "fief-1", fiefs.StateActive)
+			if !tt.is {
+				f.want(t, "buy-1", "routed partially_filled 4 at 99 fee 1")
+				f.want(t, "buy-2", "routed committed 10 at 99.6 fee 1")
+				return
+			}
+			wantMatched(t, got, &executionapp.Matched{})
+			f.want(t, "buy-1", "routed committed 4 at 99 fee 1, 6 at 100 fee 1")
+			f.want(t, "buy-2", "routed")
+			f.told(t, "by_hand.import_changed", 1)
+			f.gone(t, "20")
+			f.buys(t, 3, 21, []int64{10})
+			f.asks(t, map[string]execution.HeldWhy{"21": execution.HeldLost})
+		})
+	}
+}
+
+// TestTheRestIsToldOfAgain checks that the owner is told once more that an order isn't in the
+// import in full, after a part of it was booked since they were told first.
+func TestTheRestIsToldOfAgain(t *testing.T) {
+	t.Parallel()
+	f := inParts(t)
+	noErr(t, "the import's later day", f.laterDay(t, 9))
+	f.match(t)
+	f.told(t, "by_hand.missing", 1)
+	f.bought(t, "7", 3, 4, "396")
+	f.match(t)
+	f.answer(t, first(t), true)
+	f.match(t)
+	if got := one[string](t, f.ledgerFixture, "SELECT string_agg(says, ' / ' ORDER BY seq) FROM execution.hand_told WHERE kind = 'by_hand.missing' AND trade_id = ''"); got != "2026-03-02, 10 left / 2026-03-02, 6 left" {
+		t.Errorf("the owner was told of %q, want the order and then the rest", got)
 	}
 }
 

@@ -49,8 +49,12 @@ func (b *handBook) match() execution.HandMatches {
 		}
 	}
 	for i := range b.answers {
-		if !b.answers[i].Is {
-			book.Denied = append(book.Denied, b.answers[i].HandMatch)
+		switch a := &b.answers[i]; {
+		case a.Is:
+		case a.Lost:
+			book.NotLost = append(book.NotLost, a.HandMatch)
+		default:
+			book.Denied = append(book.Denied, a.HandMatch)
 		}
 	}
 	return book.Match()
@@ -71,13 +75,16 @@ func (b *handBook) lost() []execution.LostTrade {
 			out = append(out, execution.LostTrade{Intent: f.Intent, Trade: f.Import})
 			out[j].Trade.Quantity = kernel.Quantity{}
 		}
-		units := out[j].Trade.Quantity.Add(f.Import.Quantity)
+		units, named := out[j].Trade.Quantity.Add(f.Import.Quantity), false
 		for _, id := range b.names(f) {
 			if t := b.trades[id]; t != nil {
-				units = units.Sub(t.Quantity)
+				units, named = units.Sub(t.Quantity), true
 			}
 		}
 		out[j].Trade.Quantity = units
+		if !named {
+			out[j].Fills = append(out[j].Fills, f.Import)
+		}
 	}
 	return slices.DeleteFunc(out, func(l execution.LostTrade) bool { return l.Trade.Quantity.Sign() <= 0 })
 }
@@ -101,6 +108,26 @@ func (b *handBook) lostLike(m *execution.HandMatch) fiefs.FillID {
 		return f.Trade
 	}
 	return ""
+}
+
+// restOf returns what the transaction of m has besides the lost fills of m's intent.
+func (b *handBook) restOf(m *execution.HandMatch) (execution.ImportedTrade, bool) {
+	lost := b.lost()
+	i := slices.IndexFunc(lost, func(l execution.LostTrade) bool { return l.Intent == m.Intent })
+	if i < 0 {
+		return execution.ImportedTrade{}, false
+	}
+	return lost[i].Rest(b.trades[m.Trade])
+}
+
+// bookable returns what a yes to the transaction of m, held as why, books: all of it, or what it has
+// besides the fills that the import lost.
+func (b *handBook) bookable(m *execution.HandMatch, why execution.HeldWhy) (*execution.ImportedTrade, bool) {
+	if why != execution.HeldMerged {
+		return b.trades[m.Trade], true
+	}
+	rest, ok := b.restOf(m)
+	return &rest, ok
 }
 
 // placed takes the waiting intent id as marked at the time at as placed on the day on.
@@ -145,6 +172,27 @@ func (b *handBook) names(f *HandFill) []fiefs.FillID {
 	return out
 }
 
+// asMatched says whether the import says of the fill f what it did when it was matched, or has it
+// with others of its order in one transaction that says the same of all of them.
+func (b *handBook) asMatched(f *HandFill) bool {
+	if b.says(f) == f.Import.Says() {
+		return true
+	}
+	return slices.ContainsFunc(b.names(f), func(id fiefs.FillID) bool {
+		t := b.trades[id]
+		if t == nil {
+			return false
+		}
+		var all []execution.ImportedTrade
+		for i := range b.fills {
+			if o := &b.fills[i]; o.Intent == f.Intent && slices.Contains(b.names(o), id) {
+				all = append(all, o.Import)
+			}
+		}
+		return len(all) > 1 && t.Together(all)
+	})
+}
+
 // says returns what the import says of the fill f now, empty when it has lost it. One that it
 // has under several names is more than the order's fill.
 func (b *handBook) says(f *HandFill) string {
@@ -157,9 +205,10 @@ func (b *handBook) says(f *HandFill) string {
 	return strings.Join(out, "; ")
 }
 
-// answered says whether the owner gave the answer before, or a match says the same.
-func (b *handBook) answered(m *execution.HandMatch, is bool) bool {
-	return slices.ContainsFunc(b.answers, func(a HandAnswer) bool { return a.HandMatch == *m && a.Is == is }) ||
+// answered says whether the owner gave the answer before, or a match says the same. A no to a
+// lost transaction is no answer to whether it is another part of the order.
+func (b *handBook) answered(m *execution.HandMatch, is, lost bool) bool {
+	return slices.ContainsFunc(b.answers, func(a HandAnswer) bool { return a.HandMatch == *m && a.Is == is && (is || lost || !a.Lost) }) ||
 		(is && slices.ContainsFunc(b.fills, func(f HandFill) bool { return f.HandMatch == *m }))
 }
 
@@ -316,7 +365,7 @@ func (b *handBook) asked() map[execution.IntentID][]fiefs.FillID {
 	out := map[execution.IntentID][]fiefs.FillID{}
 	for key := range b.notes {
 		m := &key.match
-		if key.kind != eventHeld || !b.has(m.Trade) || b.answered(m, false) || b.answered(m, true) {
+		if key.kind != eventHeld || !b.has(m.Trade) || b.answered(m, false, false) || b.answered(m, true, false) {
 			continue
 		}
 		out[m.Intent] = append(out[m.Intent], m.Trade)

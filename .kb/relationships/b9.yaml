@@ -1847,3 +1847,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-43b742cdd354
+  - type: covered_by
+    from: SYM-approval-execution-handlost-losttrade
+    to: TEST-execution-hand-lost
+    created_at: 2026-12-26T17:32:41.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09f37dc1d015
+  - type: covered_by
+    from: SYM-approval-execution-handlost-losttrade
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T17:32:41.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a83691fd38c
+  - type: implements
+    from: SYM-approval-execution-handlost-losttrade
+    to: REQ-execution-hand-lost-part
+    created_at: 2026-12-26T17:32:41.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6083040ae452

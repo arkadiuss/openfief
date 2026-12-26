@@ -235,12 +235,12 @@ func (f *handFixture) holds(m execution.HandMatch, why execution.HeldWhy) []exec
 func (f *handFixture) answered(t *testing.T, is bool, want string) {
 	t.Helper()
 	for range 2 {
-		got, err := f.hand.Answer(t.Context(), first(t), is, ownerSessionID)
+		got, err := f.hand.Answer(t.Context(), first(t), execution.HeldWaiting, is, ownerSessionID)
 		noErr(t, "answering", err)
 		wantMatched(t, &got, &executionapp.Matched{})
 		f.want(t, "buy-1", want)
 	}
-	if _, err := f.hand.Answer(t.Context(), first(t), !is, ownerSessionID); !errors.Is(err, executionapp.ErrNotHeld) {
+	if _, err := f.hand.Answer(t.Context(), first(t), execution.HeldWaiting, !is, ownerSessionID); !errors.Is(err, executionapp.ErrNotHeld) {
 		t.Errorf("the other answer after that: %v, want ErrNotHeld", err)
 	}
 }
@@ -297,7 +297,7 @@ func TestMarkedOrderWaitsForItsTransaction(t *testing.T) {
 		})
 	}
 	f.told(t, "by_hand.missing", 1)
-	_, err = f.hand.Answer(t.Context(), part[0].HandMatch, false, ownerSessionID)
+	_, err = f.hand.Answer(t.Context(), part[0].HandMatch, execution.HeldPart, false, ownerSessionID)
 	noErr(t, "answering that it is no part", err)
 	if got := f.usage(t, "fief-1"); got != "1002 0 0 0" {
 		t.Errorf("usage is %s, want the reservation kept", got)

@@ -134,9 +134,9 @@ func scanHandFill(row pgx.CollectableRow) (app.HandFill, error) {
 // KeepHandAnswer adds the owner's answer.
 func (s *Store) KeepHandAnswer(ctx context.Context, a *app.HandAnswer) error {
 	_, err := s.db.Exec(ctx, `
-		INSERT INTO execution.hand_answer (account_id, trade_id, intent_id, is_the_order, session_id, answered_at, instead_of)
-		VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, ''))`,
-		string(a.Account), string(a.Trade), string(a.Intent), a.Is, string(a.Session), a.At, string(a.InsteadOf))
+		INSERT INTO execution.hand_answer (account_id, trade_id, intent_id, is_the_order, session_id, answered_at, instead_of, lost)
+		VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, ''), $8)`,
+		string(a.Account), string(a.Trade), string(a.Intent), a.Is, string(a.Session), a.At, string(a.InsteadOf), a.Lost)
 	if err != nil {
 		return fmt.Errorf("writing the answer: %w", err)
 	}
@@ -146,7 +146,7 @@ func (s *Store) KeepHandAnswer(ctx context.Context, a *app.HandAnswer) error {
 // HandAnswers reads the owner's answers.
 func (s *Store) HandAnswers(ctx context.Context, account ledger.AccountID) ([]app.HandAnswer, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT intent_id, trade_id, is_the_order, session_id, answered_at, COALESCE(instead_of, '') FROM execution.hand_answer WHERE account_id = $1 ORDER BY answered_at, trade_id, intent_id`,
+		SELECT intent_id, trade_id, is_the_order, session_id, answered_at, COALESCE(instead_of, ''), lost FROM execution.hand_answer WHERE account_id = $1 ORDER BY answered_at, trade_id, intent_id`,
 		string(account))
 	if err != nil {
 		return nil, fmt.Errorf("listing the answers: %w", err)
@@ -155,7 +155,7 @@ func (s *Store) HandAnswers(ctx context.Context, account ledger.AccountID) ([]ap
 		out []app.HandAnswer
 		a   = app.HandAnswer{Account: account}
 	)
-	_, err = pgx.ForEachRow(rows, []any{&a.Intent, &a.Trade, &a.Is, &a.Session, &a.At, &a.InsteadOf}, func() error {
+	_, err = pgx.ForEachRow(rows, []any{&a.Intent, &a.Trade, &a.Is, &a.Session, &a.At, &a.InsteadOf, &a.Lost}, func() error {
 		a.At = a.At.UTC()
 		out = append(out, a)
 		return nil
@@ -207,7 +207,7 @@ func (s *Store) HeldByHand(ctx context.Context, id execution.IntentID) (bool, er
 				SELECT DISTINCT ON (trade_id) account_id, trade_id, says FROM execution.hand_told
 				WHERE intent_id = $1 AND kind = 'by_hand.held' ORDER BY trade_id, seq DESC) t
 			WHERE t.says <> '' AND NOT EXISTS (
-				SELECT FROM execution.hand_answer a WHERE a.account_id = t.account_id AND a.trade_id = t.trade_id AND a.intent_id = $1))`,
+				SELECT FROM execution.hand_answer a WHERE a.account_id = t.account_id AND a.trade_id = t.trade_id AND a.intent_id = $1 AND (NOT a.lost OR t.says = 'lost')))`,
 		string(id)).Scan(&held)
 	if err != nil {
 		return false, fmt.Errorf("looking for a transaction held for the intent: %w", err)

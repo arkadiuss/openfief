@@ -390,7 +390,8 @@ func sayOutside(t *OutsideTrade) saying {
 		"Check it at the broker, decide what to do with it, then resolve this."}
 }
 
-// sayFees says the same whatever comes later of the order, so one the owner resolved stays so.
+// sayFees says the same whatever comes later of the order, a fee the table doesn't explain
+// included, so one the owner resolved stays so.
 func sayFees(o *FeesPastReserved) saying {
 	what := "buy"
 	if o.Sold {
@@ -398,9 +399,9 @@ func sayFees(o *FeesPastReserved) saying {
 	}
 	return saying{subjectOf(o.Account, o.Order), fmt.Sprintf(
 		"The fees of a %s of %s by fief %q came to more than was reserved for it, as when the broker charges its minimum fee on each part of an order. "+
-			"The broker's fee table explains each fee, so they are booked and the fief isn't suspended for them. "+
-			"They count toward its lease: once it uses more than the lease, it can still sell and not buy. "+
-			"There is nothing to correct; resolve this once you have seen it.", what, o.Symbol, o.Fief)}
+			"What the broker's fee table explains of that is booked and suspends nothing. If a fee was above the table too, the fief is suspended, and another item says so. "+
+			"The fees count toward its lease: once it uses more than the lease, it can't buy, and it can still sell a holding whole, in one order. "+
+			"Resolve this once you have seen it.", what, cut(o.Symbol, maxNameInText), cut(o.Fief, maxNameInText))}
 }
 
 func sayReport(r *UnbookedReport) saying {

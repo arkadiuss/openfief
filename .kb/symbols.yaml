@@ -359455,8 +359455,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-core-hand-parts
       - type: implements
         target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-lost-part
   - id: SYM-gateway-execution-app-handorders-handstore
     title: HandStore
     status: active
@@ -359562,10 +359566,14 @@ symbols:
         target: TEST-core-hand-holds
       - type: covered_by
         target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-core-hand-parts
       - type: implements
         target: REQ-execution-hand-doubtful
       - type: implements
         target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-lost-part
       - type: implements
         target: REQ-execution-hand-question
       - type: implements
@@ -360223,8 +360231,12 @@ symbols:
         target: TEST-core-hand-holds
       - type: covered_by
         target: TEST-core-hand-orders
+      - type: covered_by
+        target: TEST-core-hand-parts
       - type: implements
         target: REQ-execution-hand-held
+      - type: implements
+        target: REQ-execution-hand-lost-part
   - id: SYM-gateway-execution-app-handbook-handbook-ended
     title: handBook.ended
     status: active
@@ -360854,25 +360866,6 @@ symbols:
         target: TEST-execution-hand-match
       - type: implements
         target: REQ-execution-hand-match
-  - id: SYM-gateway-execution-handbook-losttrade
-    title: LostTrade
-    status: active
-    sourceFile: internal/execution/handbook.go
-    origin:
-      kind: agent
-      ref: Coordinator session's review of the matching of orders placed by hand, 2026-12-25
-      recorded_at: 2026-12-25T21:25:11.086Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-core-hand-holds
-      - type: covered_by
-        target: TEST-core-hand-orders
-      - type: covered_by
-        target: TEST-execution-hand-match
-      - type: implements
-        target: REQ-execution-hand-returned
   - id: SYM-gateway-execution-handbook-handmatches
     title: HandMatches
     status: active
@@ -360973,26 +360966,6 @@ symbols:
         target: TEST-execution-hand-match
       - type: implements
         target: REQ-execution-hand-match
-  - id: SYM-gateway-execution-handbook-matching-returned
-    title: matching.returned
-    status: active
-    sourceFile: internal/execution/handbook.go
-    origin:
-      kind: agent
-      ref: Coordinator session's review of the matching of orders placed by hand, 2026-12-25
-      recorded_at: 2026-12-25T21:26:14.379Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-core-hand-holds
-      - type: covered_by
-        target: TEST-core-hand-orders
-      - type: covered_by
-        target: TEST-core-hand-parts
-      - type: covered_by
-        target: TEST-execution-hand-match
-      - type: implements
-        target: REQ-execution-hand-returned
   - id: SYM-gateway-execution-handbook-matching-next
     title: matching.next
     status: active
@@ -361737,6 +361710,8 @@ symbols:
         target: TEST-core-hand-parts
       - type: covered_by
         target: TEST-execution-hand-parts
+      - type: implements
+        target: REQ-execution-hand-lost-part
       - type: implements
         target: REQ-execution-hand-returned
   - id: SYM-gateway-execution-app-handbook-handbook-lostlike
@@ -364489,3 +364464,306 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-views-kube-running-image
+  - id: SYM-approval-execution-handlost-losttrade
+    title: LostTrade
+    status: active
+    sourceFile: internal/execution/handlost.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:32:27.640Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-handlost-matching-returned
+    title: matching.returned
+    status: active
+    sourceFile: internal/execution/handlost.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:32:52.150Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-handlost-matching-denies
+    title: matching.denies
+    status: active
+    sourceFile: internal/execution/handlost.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:33:20.927Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-handlost-matching-lostones
+    title: matching.lostOnes
+    status: active
+    sourceFile: internal/execution/handlost.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:33:52.524Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-handlost-losttrade-fillbyfill
+    title: LostTrade.fillByFill
+    status: active
+    sourceFile: internal/execution/handlost.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:34:26.743Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-handlost-matching-mergedinto
+    title: matching.mergedInto
+    status: active
+    sourceFile: internal/execution/handlost.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:34:57.124Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-handlost-losttrade-rest
+    title: LostTrade.Rest
+    status: active
+    sourceFile: internal/execution/handlost.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:35:18.616Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-handlost-importedtrade-together
+    title: ImportedTrade.Together
+    status: active
+    sourceFile: internal/execution/handlost.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:35:38.796Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: covered_by
+        target: TEST-execution-hand-lost
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-app-handbook-handbook-asmatched
+    title: handBook.asMatched
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:35:57.929Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-app-handbook-handbook-restof
+    title: handBook.restOf
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:36:14.196Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: implements
+        target: REQ-execution-hand-lost-part
+  - id: SYM-approval-execution-handlost-test-decimal
+    title: decimal
+    status: active
+    sourceFile: internal/execution/handlost_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:37:36.413Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-lost
+  - id: SYM-approval-execution-handlost-test-lostof
+    title: lostOf
+    status: active
+    sourceFile: internal/execution/handlost_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:37:56.825Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-lost
+  - id: SYM-approval-execution-handlost-test-testlostfillsbesidetherest
+    title: TestLostFillsBesideTheRest
+    status: active
+    sourceFile: internal/execution/handlost_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:38:18.073Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-lost
+  - id: SYM-approval-execution-handlost-test-testrestofamergedtrade
+    title: TestRestOfAMergedTrade
+    status: active
+    sourceFile: internal/execution/handlost_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:38:32.244Z
+    relationships:
+      - type: executable_for
+        target: TEST-execution-hand-lost
+  - id: SYM-approval-cmd-core-handparts-test-testlostpartbesidetherest
+    title: TestLostPartBesideTheRest
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:38:46.917Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-testnotoalostpartisnonototherest
+    title: TestNoToALostPartIsNoNoToTheRest
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:39:09.820Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-testpartsmergedintoone
+    title: TestPartsMergedIntoOne
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:39:31.329Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-testtherestistoldofagain
+    title: TestTheRestIsToldOfAgain
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:39:46.910Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-partbooked
+    title: partBooked
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:40:04.081Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-handfixture-asks
+    title: handFixture.asks
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:40:27.836Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handparts-test-handfixture-answerslostandleft
+    title: handFixture.answersLostAndLeft
+    status: active
+    sourceFile: cmd/core/handparts_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:40:50.618Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-cmd-core-handholds-test-handfixture-why
+    title: handFixture.why
+    status: active
+    sourceFile: cmd/core/handholds_test.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T17:41:13.655Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-hand-parts
+  - id: SYM-approval-execution-app-handbook-handbook-bookable
+    title: handBook.bookable
+    status: active
+    sourceFile: internal/execution/app/handbook.go
+    origin:
+      kind: agent
+      ref: D-291 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's review of that day of the parts of an order placed by hand
+      recorded_at: 2026-12-26T18:14:10.259Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-hand-parts
+      - type: implements
+        target: REQ-execution-hand-lost-part
