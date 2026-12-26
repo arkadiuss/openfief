@@ -1385,3 +1385,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1e4b16aa61c6
+  - type: verified_by
+    from: SCEN-ingest-watermark-owner
+    to: TEST-ingest-watermark-origin
+    created_at: 2026-12-25T22:08:38.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa105af1d682
+  - type: verified_by
+    from: SCEN-ingest-watermark-owner
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T22:08:38.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-974a28bd189b
+  - type: verified_by
+    from: SCEN-ingest-watermark-owner
+    to: TEST-ingest-kube
+    created_at: 2026-12-25T22:08:38.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-220a9b0e2964
+  - type: verified_by
+    from: SCEN-ingest-watermark-owner
+    to: TEST-ingest-pg-watermark-origin
+    created_at: 2026-12-25T22:08:38.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4eb8922f010

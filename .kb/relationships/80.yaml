@@ -1441,3 +1441,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e995dbefb69a
+  - type: executable_for
+    from: SYM-fp-test-ingest-pg-secondary
+    to: TEST-ingest-pg-missing-prices
+    created_at: 2026-12-25T17:16:21.465Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12632107518d
+  - type: implements
+    from: SYM-fp-core-pricedcloses
+    to: REQ-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:51:10.657Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dffc1b19ac62
+  - type: covered_by
+    from: SYM-fp-core-pricedcloses
+    to: TEST-core-priced-closes
+    created_at: 2026-12-25T18:51:10.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46aea1b4e1a0
+  - type: executable_for
+    from: SYM-fp-test-core-testafiefspagehaswhatitmaytrade
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-25T19:32:56.675Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-51a14c289dd1

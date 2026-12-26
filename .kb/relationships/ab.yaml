@@ -1637,3 +1637,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9e93981c1454
+  - type: implements
+    from: SYM-fp-viewsv1-missingprices-getsecondaryonly
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T18:10:14.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e62d0c7986fa
+  - type: covered_by
+    from: SYM-fp-viewsv1-missingprices-getsecondaryonly
+    to: TEST-ui-missing-prices-notes
+    created_at: 2026-12-25T18:10:15.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-466d29a4b4dc
+  - type: implements
+    from: SYM-fp-ingest-pricingscope-scope
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-25T19:31:39.097Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97a883ed9a6b
+  - type: covered_by
+    from: SYM-fp-ingest-pricingscope-scope
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T19:31:39.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-794aec5939b7
+  - type: executable_for
+    from: SYM-fp-test-ingest-fixedscope-withfiefs
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T19:33:51.728Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65bc58b79a05
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-bounded
+    to: REQ-plugins-eodhd-later-answers
+    created_at: 2026-12-25T21:14:15.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f88ab6107e2
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-bounded
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:14:16.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d24b6f70d78
+  - type: implements
+    from: SYM-fq-ingest-watermarkorigin-next
+    to: REQ-ingest-watermark-owner
+    created_at: 2026-12-25T22:08:56.645Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f5af3c23f90
+  - type: covered_by
+    from: SYM-fq-ingest-watermarkorigin-next
+    to: TEST-ingest-watermark-origin
+    created_at: 2026-12-25T22:08:56.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9c5a69f6956

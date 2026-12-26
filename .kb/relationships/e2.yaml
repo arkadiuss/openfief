@@ -1987,3 +1987,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9672f7103a4b
+  - type: executable_for
+    from: SYM-fp-test-ingest-tradable
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T19:33:08.166Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3caa4d85ca77
+  - type: implements
+    from: SYM-fq-eodhd-roomin
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:13:17.001Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0fb27f1e2595
+  - type: covered_by
+    from: SYM-fq-eodhd-roomin
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:13:17.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1fa5fa1f3327

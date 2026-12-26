@@ -100,6 +100,9 @@ type PluginRecord struct {
 	RequestsMarketData bool
 	// MarketData: the running version is one the grant approves.
 	MarketData bool
+	// RequestsFiefInstruments: its manifest asks to be told what fiefs may
+	// trade too; FiefInstruments: the grant approves that (D-123).
+	RequestsFiefInstruments, FiefInstruments bool
 	// RequestsBondTerms and RequestsIndexLevels: the manifest declares that
 	// it delivers them; BondTerms and IndexLevels: the grant approves that
 	// for the running version (spec.manifest and status.effective, D-179).
@@ -141,6 +144,9 @@ type Plugin struct {
 	RequestsMarketData bool
 	// MarketData: it is one, as the grant approves (D-123).
 	MarketData bool
+	// RequestsFiefInstruments: its manifest asks to be told what fiefs may
+	// trade too; FiefInstruments: the grant approves that (D-123).
+	RequestsFiefInstruments, FiefInstruments bool
 	// BondTerms and IndexLevels: the core stores the treasury bond series
 	// terms and market index levels it delivers, as the grant approves;
 	// RequestsBondTerms and RequestsIndexLevels: its manifest declares them
@@ -177,7 +183,10 @@ func PluginOf(r *PluginRecord) Plugin {
 
 		RequestsMarketData: r.RequestsMarketData,
 		MarketData:         r.MarketData,
-		Institutions:       slices.Clone(r.Institutions),
+
+		RequestsFiefInstruments: r.RequestsFiefInstruments,
+		FiefInstruments:         r.FiefInstruments,
+		Institutions:            slices.Clone(r.Institutions),
 
 		ApprovedInstitutions: slices.Clone(r.ApprovedInstitutions),
 

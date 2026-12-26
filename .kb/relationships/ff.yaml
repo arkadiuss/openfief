@@ -1840,3 +1840,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-072934e411a3
+  - type: implements
+    from: SYM-fq-eodhd-missing-total
+    to: REQ-plugins-eodhd-later-answers
+    created_at: 2026-12-25T21:15:15.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da9bafed6203
+  - type: covered_by
+    from: SYM-fq-eodhd-missing-total
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:15:15.551Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d7c0ee3fd28
+  - type: executable_for
+    from: SYM-fq-test-usage-testusage
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:21:05.995Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14068c5677e4

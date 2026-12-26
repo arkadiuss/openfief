@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-cli-upgrade",
+  "sourceFile": "internal/plugins/kube/upgrade.go",
+  "symbol": "pluginOf",
+  "verdict": "keeps",
+  "note": "Keeps: the new part is read back, so the difference shown covers it. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:125b44d8a9e22556c20ad400ed3d8cdec86c09e54b4d0ac22f4f3bdecae60607",
+  "codeHash": "sha256:309aa1f7a5b28043ad42572ff95be99a5a90a9a2da372da06ff5304ca004a1c3",
+  "startLine": 84,
+  "endLine": 134,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

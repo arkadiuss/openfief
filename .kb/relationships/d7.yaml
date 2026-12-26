@@ -1434,3 +1434,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-53d33b57c763
+  - type: executable_for
+    from: SYM-fp-test-cli-renderfiefinstruments
+    to: TEST-plugins-cli-render
+    created_at: 2026-12-25T19:30:28.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41d031591312

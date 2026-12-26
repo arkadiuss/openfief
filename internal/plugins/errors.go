@@ -28,6 +28,9 @@ var (
 	// ErrMarketDataNeedsConnector: only a connector can be a market-data
 	// connector (D-123).
 	ErrMarketDataNeedsConnector = errors.New("only a connector may declare itself a market-data connector")
+	// ErrFiefInstrumentsNeedMarketData: what fiefs may trade is a part of what a
+	// market-data connector is told (D-123).
+	ErrFiefInstrumentsNeedMarketData = errors.New("only a market-data connector may ask for the instruments fiefs may trade")
 	// ErrDeliveryNeedsConnector: only a connector delivers bond terms,
 	// index levels (D-179) or index readings (D-186).
 	ErrDeliveryNeedsConnector = errors.New("only a connector may declare that it delivers bond terms, index levels or index readings")

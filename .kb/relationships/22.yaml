@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd5bb09b485a
+  - type: constrains
+    from: REQ-plugins-eodhd-later-answers
+    to: FACT-SUBJECT-PLUGINS-EODHD-LATER-ANSWERS
+    created_at: 2026-12-25T21:10:34.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd469559d478
+  - type: specified_by
+    from: REQ-plugins-eodhd-later-answers
+    to: SCEN-plugins-eodhd-later-answers
+    created_at: 2026-12-25T21:10:34.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23c13a330cb0

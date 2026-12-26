@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-statement-files-declared-in-manifest",
+  "sourceFile": "internal/ingest/kube/discovery.go",
+  "symbol": "DeployedDeclarations",
+  "verdict": "keeps",
+  "note": "Keeps: one field is new, whether a version is deployed; every other flag is read from the same place as before. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:8da813ee92ddb99db80b364c5e42d8b08057f0827294cba6ea72eed32ef12f93",
+  "codeHash": "sha256:a0675b62bd39acce6359ee000ba0df51c2205e16167f92de0b9851325ba784ca",
+  "startLine": 200,
+  "endLine": 225,
+  "recordedAt": "2026-12-25T23:13:09.923Z"
+}

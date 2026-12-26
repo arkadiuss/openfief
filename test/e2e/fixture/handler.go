@@ -96,6 +96,9 @@ func newHandler(creds credentials, log *slog.Logger) http.Handler {
 	mux.HandleFunc("GET "+EODHDPath+"/api/search/{query}", func(w http.ResponseWriter, r *http.Request) {
 		eodhdSearch(w, r, creds.eodhdToken)
 	})
+	mux.HandleFunc("GET "+EODHDPath+"/api/user", func(w http.ResponseWriter, r *http.Request) {
+		eodhdUsage(w, r, creds.eodhdToken)
+	})
 	mux.HandleFunc("GET "+EODHDPath+"/api/eod/{ticker}", func(w http.ResponseWriter, r *http.Request) {
 		eodhdCloses(w, r, creds.eodhdToken)
 	})
@@ -178,6 +181,21 @@ func eodhdSearch(w http.ResponseWriter, r *http.Request, token string) {
 		}
 	}
 	writeJSON(w, out)
+}
+
+// eodhdDailyLimit is the requests a day of the fixture's plan: more than any test sends.
+const eodhdDailyLimit = 100_000
+
+// eodhdUsage answers EODHD's usage endpoint for a large plan of which nothing is used yet
+// today. The name and address are made up, as everything here.
+func eodhdUsage(w http.ResponseWriter, r *http.Request, token string) {
+	if !eodhdAuthorized(w, r, token) {
+		return
+	}
+	writeJSON(w, map[string]any{
+		"name": "Made-Up Name", "email": "made-up@example.invalid",
+		"apiRequests": 0, "apiRequestsDate": time.Now().UTC().Format(isoDate), "dailyRateLimit": eodhdDailyLimit,
+	})
 }
 
 // eodhdBar is one day of EODHD's end-of-day API.

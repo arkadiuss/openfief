@@ -1420,6 +1420,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7e45f1cff39c
+  - type: implements
+    from: SYM-fq-eodhd-latermarks
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:11:12.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdc032bbd582
+  - type: covered_by
+    from: SYM-fq-eodhd-latermarks
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:11:12.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8b7805a0b2d
+  - type: constrains
+    from: REQ-ingest-watermark-owner
+    to: FACT-SUBJECT-INGEST-WATERMARK-OWNER
+    created_at: 2026-12-25T22:08:39.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f9bdc17ff73
+  - type: specified_by
+    from: REQ-ingest-watermark-owner
+    to: SCEN-ingest-watermark-owner
+    created_at: 2026-12-25T22:08:39.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08d0e952ff51
   - type: executable_for
     from: SYM-gateway-cmd-core-fiefprices-test-testconnectorsymbols
     to: TEST-core-connector-prices

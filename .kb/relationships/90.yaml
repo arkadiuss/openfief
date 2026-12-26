@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-144d86c40d03
+  - type: constrains
+    from: REQ-valuation-eodhd-usage
+    to: FACT-SUBJECT-VALUATION-EODHD-USAGE
+    created_at: 2026-12-25T21:10:42.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76aaa95d593f
+  - type: specified_by
+    from: REQ-valuation-eodhd-usage
+    to: SCEN-valuation-eodhd-usage
+    created_at: 2026-12-25T21:10:43.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fcec84c89ff

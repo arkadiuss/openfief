@@ -24,6 +24,8 @@ type EffectivePermissions struct {
 	clusterService *ClusterService
 	// marketData: the plugin is a market-data connector (D-123).
 	marketData bool
+	// fiefInstruments: it is also told what fiefs may trade (D-123).
+	fiefInstruments bool
 	// bondTerms and indexLevels: the connector may deliver treasury bond
 	// series terms and market index levels (D-179).
 	bondTerms, indexLevels bool
@@ -123,6 +125,11 @@ func (e *EffectivePermissions) BrowserPath() string { return e.browserPath }
 // instruments the owner holds and the model portfolio's targets (D-93).
 func (e *EffectivePermissions) MarketData() bool { return e.marketData }
 
+// FiefInstruments reports whether each sync also tells the plugin the
+// instruments fiefs may trade: it is a market-data connector (MarketData), its
+// manifest asks for them and the grant approves that on its own (D-123).
+func (e *EffectivePermissions) FiefInstruments() bool { return e.fiefInstruments }
+
 // BondTerms reports whether the plugin may deliver treasury bond series
 // terms: its manifest declares them, the grant approves that and it may
 // act as a connector (D-179).
@@ -173,10 +180,10 @@ func (e *EffectivePermissions) samePermissions(o *EffectivePermissions) bool {
 }
 
 // sameDeliveries reports whether e and o enforce the same connector
-// permissions: market data (D-123), bond terms, index levels (D-179),
+// permissions: market data, what fiefs may trade (D-123), bond terms, index levels (D-179),
 // index readings (D-186) and institutions (D-185).
 func (e *EffectivePermissions) sameDeliveries(o *EffectivePermissions) bool {
-	return e.marketData == o.marketData && e.bondTerms == o.bondTerms && e.indexLevels == o.indexLevels &&
+	return e.marketData == o.marketData && e.fiefInstruments == o.fiefInstruments && e.bondTerms == o.bondTerms && e.indexLevels == o.indexLevels &&
 		e.indexReadings == o.indexReadings && slices.Equal(e.institutions, o.institutions)
 }
 
@@ -192,7 +199,7 @@ func equalPtr[T comparable](a, b *T) bool {
 // browser path, when the grant approves it and the plugin may act as a
 // view (D-81); the in-cluster service (D-74); and market data, when the
 // manifest declares it, the grant approves it and the plugin may act as a
-// connector (D-123), and so bond terms and index levels (grantDeliveries).
+// connector (D-123), with what fiefs may trade when both hold that too, and so bond terms and index levels (grantDeliveries).
 func (e *EffectivePermissions) grantSingles(p *Plugin, g *Grant, req *Permissions) {
 	if bp := p.Manifest.BrowserPath; bp != "" && slices.Contains(g.Permissions.BrowserPaths, bp) &&
 		slices.Contains(e.capabilities, CapabilityView) {
@@ -202,6 +209,7 @@ func (e *EffectivePermissions) grantSingles(p *Plugin, g *Grant, req *Permission
 		e.clusterService = &cs[0]
 	}
 	e.marketData = req.MarketData && g.Permissions.MarketData && slices.Contains(e.capabilities, CapabilityConnector)
+	e.fiefInstruments = e.marketData && req.FiefInstruments && g.Permissions.FiefInstruments
 	e.grantDeliveries(g, req)
 }
 

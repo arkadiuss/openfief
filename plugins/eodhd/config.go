@@ -52,6 +52,7 @@ type config struct {
 // of them. A volume is one venue's, so it goes only with the symbol of the listing it is
 // read from: own, the one the config names for it, or without one the listing's code.
 type instrument struct {
+	class    class
 	isin     ledger.ISIN
 	exchange string
 	symbols  []string
@@ -61,6 +62,7 @@ type instrument struct {
 // index is one market index to fetch levels for: its name in OpenFief and
 // its EODHD ticker, such as "FAKE20.INDX".
 type index struct {
+	class  class
 	name   string
 	ticker string
 }
@@ -90,7 +92,7 @@ func (r *rawConfig) parse() (config, error) {
 			return config{}, fmt.Errorf("%w: indices[%d]: needs a unique name and a ticker", errBadConfig, i)
 		}
 		names[ix.Name] = true
-		c.indices = append(c.indices, index{name: ix.Name, ticker: ix.Ticker})
+		c.indices = append(c.indices, index{class: watched, name: ix.Name, ticker: ix.Ticker})
 	}
 	return c, nil
 }
@@ -109,7 +111,7 @@ func (r rawInstrument) parse(seen map[ledger.ISIN]bool) (instrument, error) {
 		return instrument{}, fmt.Errorf("%w: %s", errListedTwice, isin)
 	}
 	seen[isin] = true
-	in := instrument{isin: isin, exchange: r.Exchange}
+	in := instrument{class: watched, isin: isin, exchange: r.Exchange}
 	if r.Symbol != "" {
 		in.symbols, in.own = []string{r.Symbol}, r.Symbol
 	}

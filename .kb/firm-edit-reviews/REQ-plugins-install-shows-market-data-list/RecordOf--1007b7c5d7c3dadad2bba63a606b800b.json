@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/kube/plugins.go",
   "symbol": "RecordOf",
   "verdict": "keeps",
-  "note": "Keeps: the record gains the resource's UID; what it says of market data is read as before. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the record still says whether the manifest asks for the list of holdings and whether the grant approves it; it only also has the same two for what fiefs may trade, and the instance's UID and installation time. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:4254f58525cab9947eefd46de8f80aeb96713ebfb4f40b6e970f564c85ce0d20",
-  "codeHash": "sha256:c9211863d755e7512d8f5e257165938f47f4a3b6500d8c5244a7a5bc1d638bdb",
-  "startLine": 130,
-  "endLine": 180,
-  "recordedAt": "2026-12-25T22:43:32.863Z"
+  "codeHash": "sha256:a4829ec6925a594ea2da6cd607778fbfb8d816c5d8cc536a154a30355b13e1dd",
+  "startLine": 147,
+  "endLine": 201,
+  "recordedAt": "2026-12-26T01:51:17.271Z"
 }

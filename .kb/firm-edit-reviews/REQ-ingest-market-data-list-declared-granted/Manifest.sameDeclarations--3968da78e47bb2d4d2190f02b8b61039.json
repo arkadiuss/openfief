@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-market-data-list-declared-granted",
+  "sourceFile": "internal/plugins/manifest_label.go",
+  "symbol": "Manifest.sameDeclarations",
+  "verdict": "keeps",
+  "note": "Keeps: marketDataOf returns nothing for an instance that isn't declared and approved as market data, and told gives it no scope then. Fiefs' instruments need a flag of their own, effective only when requested, granted and market data is; read from the manifest to Scheduler.told. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:7bda23181349bce041748fc5ecdf57c6183b0d47a8cf2f1eee14e6a060105557",
+  "codeHash": "sha256:2e636f89140c9497cc02f4082961bcf03ec75e5b3127726ed03ed3c55a267e3b",
+  "startLine": 109,
+  "endLine": 114,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

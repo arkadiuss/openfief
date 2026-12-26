@@ -1735,3 +1735,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56b54090ab8f
+  - type: implements
+    from: SYM-fp-viewsv1-fieftradable-getinstrument
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:36:58.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74e61fc75e23
+  - type: covered_by
+    from: SYM-fp-viewsv1-fieftradable-getinstrument
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:36:58.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-925508553b9c
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-over
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T23:08:38.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df5b5f5dc041
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-over
+    to: REQ-plugins-eodhd-later-answers
+    created_at: 2026-12-25T23:08:38.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a63ee51bb572
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-over
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T23:08:38.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5aa82eaf61ad

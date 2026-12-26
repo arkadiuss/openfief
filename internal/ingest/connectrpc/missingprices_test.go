@@ -61,6 +61,10 @@ func TestMissingPricesFrom(t *testing.T) {
 			name: "too many entries", in: slices.Repeat([]*connectorv1.MissingPrices{missing(quota, 1)}, 10_000),
 			want: []ingest.MissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: ingest.MaxMissingPricesEntries}},
 		},
+		{
+			name: "secondary ones", in: []*connectorv1.MissingPrices{{Kind: quota, Count: 5, Secondary: 2}},
+			want: []ingest.MissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: 5, Secondary: 2}},
+		},
 	} {
 		if diff := cmp.Diff(tt.want, missingPricesFrom(tt.in)); diff != "" {
 			t.Errorf("%s (-want +got):\n%s", tt.name, diff)

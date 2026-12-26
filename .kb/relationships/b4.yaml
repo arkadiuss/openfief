@@ -1630,3 +1630,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd984c37c58e
+  - type: implements
+    from: SYM-fp-eodhd-targets-addindices
+    to: REQ-plugins-eodhd-index-by-name
+    created_at: 2026-12-25T17:13:50.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f520d6ce1b0c
+  - type: covered_by
+    from: SYM-fp-eodhd-targets-addindices
+    to: TEST-plugins-eodhd-connector
+    created_at: 2026-12-25T17:13:50.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6de3ce7a6fce
+  - type: implements
+    from: SYM-fq-eodhd-watermark-quiet
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T22:09:53.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90fd1d46de50
+  - type: covered_by
+    from: SYM-fq-eodhd-watermark-quiet
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T22:09:53.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-082e092a109a

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-market-data-list-declared-granted",
+  "sourceFile": "internal/ingest/app/tickers.go",
+  "symbol": "marketDataOf",
+  "verdict": "keeps",
+  "note": "Keeps: a connector without approved marketData still counts as declaring nothing, so it gets no list; the answer only says as well whether it runs. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:7bda23181349bce041748fc5ecdf57c6183b0d47a8cf2f1eee14e6a060105557",
+  "codeHash": "sha256:e07dc2ec7fcf02b53e48e21ecd906911838b9e3cccd1288ddb25ca6dbf0ac416",
+  "startLine": 196,
+  "endLine": 208,
+  "recordedAt": "2026-12-25T23:13:09.923Z"
+}

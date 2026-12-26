@@ -1539,3 +1539,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c616bdbadd16
+  - type: executable_for
+    from: SYM-fp-test-eodhd-testatickereodhdneverknowsislookedforonce
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:11:14.968Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1912785f022
+  - type: implements
+    from: SYM-fp-ledger-endedholdingson
+    to: REQ-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:50:58.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-492e1c21860e
+  - type: covered_by
+    from: SYM-fp-ledger-endedholdingson
+    to: TEST-ledger-ended-holdings
+    created_at: 2026-12-25T18:50:58.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80c517c4c0ac
+  - type: executable_for
+    from: SYM-fq-test-eodhd-plan-take
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:18:02.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d34424770ce

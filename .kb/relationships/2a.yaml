@@ -1693,3 +1693,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2240e3599752
+  - type: relates_to
+    from: REQ-ingest-missing-prices
+    to: REQ-ingest-secondary-missing-prices
+    created_at: 2026-12-25T20:36:18.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b1330c801d0

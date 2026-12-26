@@ -1532,3 +1532,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14beeb387048
+  - type: constrains
+    from: REQ-attention-secondary-missing-prices
+    to: FACT-SUBJECT-ATTENTION-PRICES-MISSING
+    created_at: 2026-12-25T17:16:29.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbeeb4a94b25
+  - type: specified_by
+    from: REQ-attention-secondary-missing-prices
+    to: SCEN-attention-secondary-missing-prices
+    created_at: 2026-12-25T17:16:29.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b42c79f9d362
+  - type: relates_to
+    from: REQ-attention-secondary-missing-prices
+    to: REQ-attention-missing-prices-item
+    created_at: 2026-12-25T17:17:24.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7f92fc1c3f4

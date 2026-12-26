@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: only the read API's callers are wrapped; revaluations still run through River. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: revaluations still run through the River client that newRevaluation returns. The merge puts the fief pages' dependencies and the price checks of one branch beside the other's gate for view plugins. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:62a06938f2b9d6f3f1d022580f4c096e9dc369f56135fc86ef932d5d06041d83",
+  "codeHash": "sha256:33cabbbd15f48479b4d1f80883482ff15af893c489e6c4a6a48465b49f5fae29",
   "startLine": 198,
   "endLine": 260,
-  "recordedAt": "2026-12-26T00:03:39.328Z"
+  "recordedAt": "2026-12-26T01:51:17.271Z"
 }

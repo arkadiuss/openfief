@@ -101,6 +101,7 @@ func TestFixtureServesEODHD(t *testing.T) {
 		t.Errorf("Listings = %+v, %v; want TSTB on XETRA", found, err)
 	}
 	checkCloses(t, c)
+	checkUsage(t, c)
 	if _, err := c.Closes(t.Context(), "NONE.XETRA", day(t, "2026-03-06"), day(t, "2026-03-10")); !errors.Is(err, eodhd.ErrNotFound) {
 		t.Errorf("Closes of an unknown ticker = %v, want ErrNotFound", err)
 	}
@@ -108,6 +109,23 @@ func TestFixtureServesEODHD(t *testing.T) {
 	if _, err := other.Listings(t.Context(), isin); !errors.Is(err, eodhd.ErrUnexpectedStatus) {
 		t.Errorf("Listings with another token = %v, want an unexpected status", err)
 	}
+}
+
+// checkUsage checks that c reads the usage of today, which a test that runs over midnight
+// GMT may just have missed.
+func checkUsage(t *testing.T, c *eodhd.Client) {
+	t.Helper()
+	var err error
+	for range 2 {
+		var u eodhd.Usage
+		if u, err = c.Usage(t.Context(), day(t, time.Now().UTC().Format(time.DateOnly))); err == nil {
+			if u.Requests != 0 || u.DailyLimit != eodhdDailyLimit {
+				t.Errorf("Usage = %+v, want none of 100000", u)
+			}
+			return
+		}
+	}
+	t.Errorf("Usage: %v", err)
 }
 
 // TestFixtureServesModelSeries checks that the connectors' own EODHD client

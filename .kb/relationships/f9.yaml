@@ -1672,3 +1672,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ca2ec787565e
+  - type: implements
+    from: SYM-fp-connectorv1-syncrequest-getfiefisins
+    to: REQ-ingest-secondary-missing-prices
+    created_at: 2026-12-25T18:18:37.946Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3293549f72b2
+  - type: covered_by
+    from: SYM-fp-connectorv1-syncrequest-getfiefisins
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T18:18:38.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee18d2d1c343

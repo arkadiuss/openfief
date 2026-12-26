@@ -2,12 +2,12 @@ package main
 
 import (
 	"testing"
+	"time"
 
 	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/testing/protocmp"
 
-	"github.com/arkadiuss/openfief/internal/kernel"
 	connectorv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/connector/v1"
 )
 
@@ -17,7 +17,7 @@ func lookupWith(t *testing.T, key string, failure error, tickers []*connectorv1.
 	t.Helper()
 	var src *fakeEODHD
 	c := &connector{
-		secrets: secretsDir(t, key), today: func() kernel.Date { return day(t, "2025-01-06") },
+		secrets: secretsDir(t, key), now: func() time.Time { return endOf(day(t, "2025-01-06")) },
 		source: func(token string) marketData { src = newFakeEODHD(token); src.err = failure; return src },
 	}
 	resp, err := c.LookupInstruments(t.Context(), connect.NewRequest(&connectorv1.LookupInstrumentsRequest{Tickers: tickers}))

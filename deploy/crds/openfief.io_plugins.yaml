@@ -194,6 +194,12 @@ spec:
                     maxItems: 8
                     type: array
                     x-kubernetes-list-type: set
+                  fiefInstruments:
+                    description: |-
+                      FiefInstruments declares that a market-data connector is also told the
+                      instruments the owner's fiefs may trade (D-93). The PluginGrant
+                      approves it on its own (D-123).
+                    type: boolean
                   indexLevels:
                     description: |-
                       IndexLevels declares that a connector delivers market index levels.
@@ -479,6 +485,12 @@ spec:
                         maxItems: 8
                         type: array
                         x-kubernetes-list-type: set
+                      fiefInstruments:
+                        description: |-
+                          FiefInstruments declares that a market-data connector is also told the
+                          instruments the owner's fiefs may trade (D-93). The PluginGrant
+                          approves it on its own (D-123).
+                        type: boolean
                       indexLevels:
                         description: |-
                           IndexLevels declares that a connector delivers market index levels.
@@ -640,6 +652,12 @@ spec:
                     maxItems: 64
                     type: array
                     x-kubernetes-list-type: set
+                  fiefInstruments:
+                    description: |-
+                      FiefInstruments lets a market-data connector also receive the
+                      instruments fiefs may trade; it means nothing without MarketData
+                      (D-93, D-123).
+                    type: boolean
                   indexLevels:
                     description: |-
                       IndexLevels lets a connector deliver market index levels, which the
@@ -766,6 +784,12 @@ spec:
                     maxItems: 64
                     type: array
                     x-kubernetes-list-type: set
+                  fiefInstruments:
+                    description: |-
+                      FiefInstruments lets a market-data connector also receive the
+                      instruments fiefs may trade; it means nothing without MarketData
+                      (D-93, D-123).
+                    type: boolean
                   indexLevels:
                     description: |-
                       IndexLevels lets a connector deliver market index levels, which the

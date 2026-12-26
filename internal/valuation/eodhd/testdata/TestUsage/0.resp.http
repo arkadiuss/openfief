@@ -1,0 +1,6 @@
+HTTP/1.1 200 OK
+Content-Length: 203
+Content-Type: application/json
+Date: Tue, 07 Jan 2025 22:00:00 GMT
+
+{"name":"Made-Up Name","email":"made-up@example.invalid","subscriptionType":"monthly","paymentMethod":"Not Available","apiRequests":15,"apiRequestsDate":"2025-01-07","dailyRateLimit":20,"extraLimit":500}

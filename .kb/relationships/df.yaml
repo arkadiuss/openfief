@@ -1638,6 +1638,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-1d3dc2287db3
   - type: executable_for
+    from: SYM-fp-test-plugins-testfiefinstrumentslabelanddiff
+    to: TEST-plugins-fief-instruments
+    created_at: 2026-12-25T19:29:38.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c682e6bb8cd
+  - type: executable_for
     from: SYM-gateway-execution-unbooked-test-guess
     to: TEST-execution-unbooked-orders
     created_at: 2026-12-24T21:39:17.588Z

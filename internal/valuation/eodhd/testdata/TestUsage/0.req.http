@@ -1,0 +1,5 @@
+GET https://eodhd.com/api/user?api_token=SANITIZED&fmt=json HTTP/1.1
+Host: eodhd.com
+User-Agent: openfief
+Accept: application/json
+

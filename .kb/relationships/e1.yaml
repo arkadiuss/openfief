@@ -1476,3 +1476,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-212b20bfb466
+  - type: implements
+    from: SYM-fp-ledger-query-endedholdings
+    to: REQ-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:50:36.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f859c7f5ee3c
+  - type: covered_by
+    from: SYM-fp-ledger-query-endedholdings
+    to: TEST-ledger-ended-holdings
+    created_at: 2026-12-25T18:50:36.188Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c776cb63baf2
+  - type: executable_for
+    from: SYM-fq-test-pg-keepwatermark
+    to: TEST-ingest-pg-watermark-origin
+    created_at: 2026-12-25T22:10:34.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3909d59843a0

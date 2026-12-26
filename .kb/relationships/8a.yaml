@@ -1609,6 +1609,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ea08a919ded
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testanotherprogramusesthekey
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:19:39.665Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9579e05bb98e
   - type: covered_by
     from: SYM-gateway-cmd-core-tradingaudit-namesoffiefs
     to: TEST-core-trading-audit

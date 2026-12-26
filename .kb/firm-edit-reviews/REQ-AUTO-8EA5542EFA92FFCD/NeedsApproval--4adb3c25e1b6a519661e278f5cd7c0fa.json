@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-8EA5542EFA92FFCD",
+  "sourceFile": "internal/plugins/permissions.go",
+  "symbol": "NeedsApproval",
+  "verdict": "keeps",
+  "note": "Keeps: a requested part the grant lacks is reported as missing, so the upgrade waits for it like for any other. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:9e31a7461ef8cfe6a1227e8925f0280f61ab28edc7a46ea0ba006dd97ed11d6f",
+  "codeHash": "sha256:c5595659b55c556fde75640ada68d24d989704cf0eff2f795fe001dc317833d4",
+  "startLine": 262,
+  "endLine": 282,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

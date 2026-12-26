@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce30e4a79bd8
+  - type: implements
+    from: SYM-fq-eodhd-latermarks-step
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:12:29.747Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cab0c6ea99c
+  - type: covered_by
+    from: SYM-fq-eodhd-latermarks-step
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:12:29.890Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab7b418ea9d6

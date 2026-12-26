@@ -1525,6 +1525,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-abce7a0d5775
+  - type: implements
+    from: SYM-fq-attention-partof
+    to: REQ-attention-missing-prices-item
+    created_at: 2026-12-25T22:10:17.533Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6bcf6ae3a38
+  - type: covered_by
+    from: SYM-fq-attention-partof
+    to: TEST-attention-rules
+    created_at: 2026-12-25T22:10:17.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b856ad2bfc2
   - type: specified_by
     from: REQ-core-audit-cancel-names-the-order
     to: SCEN-core-audit-cancel-names-the-order

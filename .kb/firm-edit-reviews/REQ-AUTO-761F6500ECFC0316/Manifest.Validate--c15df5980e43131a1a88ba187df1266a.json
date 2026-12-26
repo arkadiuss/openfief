@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-761F6500ECFC0316",
+  "sourceFile": "internal/plugins/manifest.go",
+  "symbol": "Manifest.Validate",
+  "verdict": "keeps",
+  "note": "Keeps: one more declaration, valid only with marketData; what is compiled is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:9ac2289c7edef27860b18e709ac1971635481e01ad7d21301d69ad0776d16ce9",
+  "codeHash": "sha256:3ee3420b9d221d5c7786a6077a899b8f07ccc6809afd859271f8b70d3f48476a",
+  "startLine": 145,
+  "endLine": 170,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

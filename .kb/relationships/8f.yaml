@@ -1469,3 +1469,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33f830eac2d8
+  - type: relates_to
+    from: REQ-plugins-eodhd-quota
+    to: REQ-plugins-eodhd-holdings-first
+    created_at: 2026-12-25T17:27:06.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3347d9bcac5d
+  - type: executable_for
+    from: SYM-fq-test-sched-memstore-keepwatermark
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T22:10:48.900Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c684640dcccc
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testslowanswersleavetimefortheimport
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T23:08:56.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d784dfb44ef3

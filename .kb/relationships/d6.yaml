@@ -2050,3 +2050,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-11290539a451
+  - type: executable_for
+    from: SYM-fp-test-plugins-testfiefinstruments
+    to: TEST-plugins-fief-instruments
+    created_at: 2026-12-25T19:29:28.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f321eb8a0fa1

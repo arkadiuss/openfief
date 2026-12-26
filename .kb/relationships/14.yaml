@@ -1672,3 +1672,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-abf230fd8d03
+  - type: executable_for
+    from: SYM-fq-test-eodhd-plan-listings
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:17:30.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8353ba3343a

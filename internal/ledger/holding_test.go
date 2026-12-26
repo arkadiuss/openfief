@@ -116,3 +116,38 @@ func TestHoldingsOnInvalidLog(t *testing.T) {
 		}
 	}
 }
+
+// TestEndedHoldingsOn checks which holdings ended by a day and when: one sold whole, one
+// bought and sold on one day, and none that is held, held again, or only had a dividend.
+func TestEndedHoldingsOn(t *testing.T) {
+	t.Parallel()
+	b, c := instrument(t, isinB, "TSTB"), instrument(t, isinA, "TSTC")
+	none := kernel.Money{}
+	first := func(tx ledger.Transaction) ledger.VersionedTransaction {
+		return ledger.VersionedTransaction{Transaction: tx, Version: 1}
+	}
+	log := append(holdingLog(t),
+		first(must(t)(ledger.NewBuy(header(t, "b-3", "2026-03-08"), c, qty(t, "2"), money(t, "20", "EUR"), none))),
+		first(must(t)(ledger.NewSell(header(t, "s-3", "2026-03-08"), c, qty(t, "2"), money(t, "21", "EUR"), none))),
+		first(must(t)(ledger.NewBuy(header(t, "b-4", "2026-03-10"), b, qty(t, "1"), money(t, "11", "EUR"), none))),
+	)
+	endedB := ledger.EndedHolding{Instrument: b, Last: date(t, "2026-03-07")}
+	endedC := ledger.EndedHolding{Instrument: c, Last: date(t, "2026-03-08")}
+	for _, tt := range []struct {
+		on   string
+		want []ledger.EndedHolding
+	}{
+		{on: "2026-03-06"},
+		{on: "2026-03-07", want: []ledger.EndedHolding{endedB}},
+		{on: "2026-03-09", want: []ledger.EndedHolding{endedC, endedB}},
+		{on: "2026-03-10", want: []ledger.EndedHolding{endedC}},
+	} {
+		got, err := ledger.EndedHoldingsOn(log, testAccount, date(t, tt.on))
+		if err != nil {
+			t.Fatalf("%s: %v", tt.on, err)
+		}
+		if diff := cmp.Diff(tt.want, got, cmpopts.EquateEmpty(), cmpopts.SortSlices(func(x, y ledger.EndedHolding) bool { return x.Last.Before(y.Last) })); diff != "" {
+			t.Errorf("%s (-want +got):\n%s", tt.on, diff)
+		}
+	}
+}

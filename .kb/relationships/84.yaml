@@ -1750,6 +1750,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-23741675da1b
   - type: executable_for
+    from: SYM-fp-test-ui-testfiefpricesource
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:35:12.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b4a02af540e
+  - type: executable_for
     from: SYM-gateway-execution-app-fiefrules-test-testmarketdatasymbols
     to: TEST-execution-market-data
     created_at: 2026-12-25T19:19:03.940Z

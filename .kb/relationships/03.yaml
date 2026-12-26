@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a3a21728fc3d
+  - type: executable_for
+    from: SYM-fq-test-eodhd-testtheroomgoesround
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:19:16.043Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1878d709f830

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-12177128A788CEDC",
+  "sourceFile": "internal/plugins/effective.go",
+  "symbol": "EffectivePermissions",
+  "verdict": "keeps",
+  "note": "Keeps: the new part is effective only when the manifest requests it, the grant approves it and market data is effective. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:c6882ebb59cf656ba42ba90561602d53ed438f585d81cec5695360df77355be8",
+  "codeHash": "sha256:6f5c8d33a125f9d7a7f4fc5721304fa44dd04b762c4222eb7a57c1017139680b",
+  "startLine": 14,
+  "endLine": 38,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

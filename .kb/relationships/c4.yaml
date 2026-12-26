@@ -1700,3 +1700,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-09342c31b632
+  - type: constrains
+    from: REQ-ingest-ended-holdings-priced
+    to: FACT-SUBJECT-INGEST-ENDED-HOLDINGS
+    created_at: 2026-12-25T18:50:08.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f86f1aeba87e
+  - type: specified_by
+    from: REQ-ingest-ended-holdings-priced
+    to: SCEN-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:50:08.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8cede43e5460
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-takelater
+    to: REQ-plugins-eodhd-later-answers
+    created_at: 2026-12-25T21:14:26.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fec60218852d
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-takelater
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:14:26.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fcd7c88bbb5b

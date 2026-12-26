@@ -1455,3 +1455,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b2961c756bdf
+  - type: constrains
+    from: REQ-attention-uninstalled-syncs
+    to: FACT-SUBJECT-ATTENTION-UNINSTALLED-SYNCS
+    created_at: 2026-12-25T13:07:45.639Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84bc4c31a334
+  - type: specified_by
+    from: REQ-attention-uninstalled-syncs
+    to: SCEN-attention-uninstalled-syncs
+    created_at: 2026-12-25T13:07:45.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5b3725c7597

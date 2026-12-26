@@ -1350,3 +1350,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-df7909327d07
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-share
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:13:40.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-499776f9f2d5
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-share
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:13:40.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-627d599d4606
+  - type: executable_for
+    from: SYM-fq-test-sched-testunreadablefiefskeepthewatermark
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T22:11:04.670Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b81b2ce2c3b

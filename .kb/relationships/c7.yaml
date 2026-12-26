@@ -1294,6 +1294,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4d52d6e7db4a
+  - type: verified_by
+    from: SCEN-plugins-eodhd-holdings-first
+    to: TEST-plugins-eodhd-classes
+    created_at: 2026-12-25T17:14:02.182Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1a70c89eb53
   - type: covered_by
     from: SYM-gateway-cmd-core-unnamedintents-unnamedintents-submit
     to: TEST-core-agent-intent-text

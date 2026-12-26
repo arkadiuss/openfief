@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-61c1392a9515
+  - type: executable_for
+    from: SYM-fp-test-ui-testafiefspagesayswhythereisnoprice
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:35:21.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83c09bc804c9

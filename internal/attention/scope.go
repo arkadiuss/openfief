@@ -12,8 +12,15 @@ const KindSyncFailing Kind = "connector-sync-failing"
 // KindPricesMissing is one reason why a market-data connector instance got no
 // new prices of some instruments and indices in the last day (D-130, D-196,
 // ingest.SyncStatus.MissingPrices). Subject: the instance and the reason, such
-// as "eodhd/quota-used-up".
+// as "eodhd/quota-used-up", and then SecondaryPrices when the owner neither holds
+// nor targets any of them.
 const KindPricesMissing Kind = "prices-missing"
+
+// SecondaryPrices ends the subject of a KindPricesMissing item about
+// instruments and indices the owner neither holds nor targets
+// (ingest.StandingMissingPrices.SecondaryOnly), such as
+// "eodhd/quota-used-up/secondary".
+const SecondaryPrices = "secondary"
 
 // Kinds other contexts raise through their own ports, named here so the
 // read API can group and scope their items; a test checks them against

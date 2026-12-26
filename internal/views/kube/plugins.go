@@ -164,7 +164,11 @@ func RecordOf(u *unstructured.Unstructured) views.PluginRecord {
 
 		RequestsMarketData: nestedBool(u, "spec", "manifest", "marketData"),
 		MarketData:         nestedBool(u, "status", "effective", "marketData"),
-		Institutions:       nestedStrings(u, "spec", "manifest", "institutions"),
+
+		RequestsFiefInstruments: nestedBool(u, "spec", "manifest", "fiefInstruments"),
+		FiefInstruments:         nestedBool(u, "status", "effective", "fiefInstruments"),
+
+		Institutions: nestedStrings(u, "spec", "manifest", "institutions"),
 
 		ApprovedInstitutions: nestedStrings(u, "status", "effective", "institutions"),
 

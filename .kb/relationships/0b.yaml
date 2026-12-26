@@ -1539,3 +1539,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e93f0933d659
+  - type: executable_for
+    from: SYM-fp-test-core-testsyncchecksneverguess
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:09:50.592Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-146a8c128e95
+  - type: implements
+    from: SYM-fq-eodhd-connector-loglater
+    to: REQ-plugins-eodhd-later-answers
+    created_at: 2026-12-25T21:15:26.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4489e09287f5
+  - type: covered_by
+    from: SYM-fq-eodhd-connector-loglater
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:15:26.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80fc26777c6f
