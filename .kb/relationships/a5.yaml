@@ -1357,6 +1357,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-70031df4e270
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saylate
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:36:00.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23039cc466ec
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saylate
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:36:00.203Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-596560f19ea1
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saylate
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:36:00.241Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec39710581dd
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-date
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:08:28.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd60bab570f1
   - type: specified_by
     from: REQ-identity-approval-asker
     to: SCEN-identity-approval-asker
@@ -1434,3 +1462,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c3eb6c7f5ee
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-sleeveof
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:56:44.217Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06a7958b0c7d
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-everyaccount-grants
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:33:34.590Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30c9c39e5606
+  - type: covered_by
+    from: SYM-rights-cmd-core-inmodel-paused
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:38:35.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c8b5ebe67d28
+  - type: implements
+    from: SYM-rights-cmd-core-inmodel-paused
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:38:35.824Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a870a333684
+  - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-disputed
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:00:52.422Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-556b68629fbd
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-storedcloses-disputed
+    to: REQ-execution-stored-closes
+    created_at: 2026-12-25T02:00:52.563Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-046b90a85c1d
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefsales-test-testthescopesexpirystopsnoroutedorder
+    to: TEST-core-fief-sales
+    created_at: 2026-12-25T09:59:35.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e90149e02267
+  - type: implements
+    from: SYM-mp-ui-pluginrow
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T06:11:50.012Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05e591780eee
+  - type: covered_by
+    from: SYM-mp-ui-pluginrow
+    to: TEST-ui-plugins
+    created_at: 2026-12-25T06:11:50.114Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-994a58979f9c
+  - type: constrains
+    from: REQ-plugins-fief-instruments-permission
+    to: FACT-SUBJECT-PLUGINS-FIEF-INSTRUMENTS
+    created_at: 2026-12-25T19:29:08.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38318cf30bae
+  - type: specified_by
+    from: REQ-plugins-fief-instruments-permission
+    to: SCEN-plugins-fief-instruments-permission
+    created_at: 2026-12-25T19:29:08.389Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6480744f6e63
+  - type: executable_for
+    from: SYM-gateway-cmd-core-budgetledger-intentid-test-testnosymboloftheagentsiskept
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T19:16:05.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a566028dc13a

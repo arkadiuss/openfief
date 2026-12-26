@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-authz-spicedb-schema",
+  "sourceFile": "internal/identity/spicedb/authorizer.go",
+  "symbol": "Schemas",
+  "verdict": "keeps",
+  "note": "The same embedded schema; SpiceDB now compares it with its own instead of giving a text back. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:be099bfcfdcc554b482c96097cd8c11dd2c19209b16867168c61190bd8ee1b6b",
+  "codeHash": "sha256:e9ad086a1efd3fceb1d6e216c9a36d26b18ff8052693e1992eb610116d0e68ac",
+  "startLine": 36,
+  "endLine": 39,
+  "recordedAt": "2026-12-25T04:44:34.818Z"
+}

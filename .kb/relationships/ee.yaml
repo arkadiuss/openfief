@@ -1288,6 +1288,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-36b4208ef072
   - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handorderof
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:57:46.246Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d136989deed
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handorderof
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:57:46.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5992074983de
+  - type: covered_by
     from: SYM-m1-fiefs-app-rulesets-fiefs-hasapprovedrules
     to: TEST-core-fief-rules
     created_at: 2026-12-24T15:58:29.128Z
@@ -1322,6 +1336,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8d05f6fb49df
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-postgres-worth-queuebook
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:55:45.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d52a2076550
+  - type: implements
+    from: SYM-fiefvalue-fiefs-postgres-worth-queuebook
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:55:45.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44e8f98aaf94
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-descriptor
     to: REQ-views-fief-page-whole-budget
@@ -1428,6 +1456,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-8ea25ea6d52e
   - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule-check
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:46:33.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-895a9ba6df91
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-schedule-check
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:46:33.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81433abb94c8
+  - type: implements
     from: SYM-m1-execution-app-simbroker-market-close
     to: REQ-execution-simulated-market
     created_at: 2026-12-24T17:09:00.300Z
@@ -1469,3 +1511,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7098b962c760
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-repairtimer-restart
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T05:11:00.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9094fd36a1f
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-repairtimer-restart
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T05:11:00.539Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7c3f8117aea
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-testasweepgoesonpastagrantitcannotend
+    to: TEST-identity-gone-grants
+    created_at: 2026-12-25T05:12:04.929Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3edbc57e59f3
+  - type: executable_for
+    from: SYM-mp-test-answer-testnopricesnote
+    to: TEST-ui-missing-prices-notes
+    created_at: 2026-12-25T06:16:40.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a98c0afc6f27
+  - type: constrains
+    from: REQ-plugins-eodhd-kept-listing
+    to: FACT-SUBJECT-PLUGINS-EODHD-LISTING
+    created_at: 2026-12-25T17:09:57.322Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b02bc78498f
+  - type: specified_by
+    from: REQ-plugins-eodhd-kept-listing
+    to: SCEN-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:09:57.467Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-073d1efad6a2
+  - type: implements
+    from: SYM-fp-ingest-pricing-ended
+    to: REQ-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:50:18.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ad5bffc7f13
+  - type: covered_by
+    from: SYM-fp-ingest-pricing-ended
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T18:50:18.157Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fe1a833f315
+  - type: constrains
+    from: REQ-ui-fief-without-price
+    to: FACT-SUBJECT-UI-FIEF-PRICES
+    created_at: 2026-12-25T19:34:21.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-828f38212ed0
+  - type: specified_by
+    from: REQ-ui-fief-without-price
+    to: SCEN-ui-fief-without-price
+    created_at: 2026-12-25T19:34:21.570Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddf27091f3f2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handparts-test-testpartthatthefiefsbookscanttake
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:46:51.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c986845b62c9

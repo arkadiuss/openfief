@@ -1511,6 +1511,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fccfa34e9af1
+  - type: verified_by
+    from: SCEN-orchestration-asleep
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:44:53.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f88377ea49c
+  - type: verified_by
+    from: SCEN-orchestration-asleep
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:44:53.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b285fe680088
+  - type: verified_by
+    from: SCEN-orchestration-asleep
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:01:38.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b14969ba9df7
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-unwoken
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:19:51.039Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8a1e6af6a97
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-unwoken
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:19:51.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-828b10353752
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-wakeattention-unwoken-test-testowneristoldofafiefnobodylooksat
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:23:19.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0aade33cd15d
   - type: covered_by
     from: SYM-gateway-execution-unbooked-maybetraded-paidfor
     to: TEST-execution-compare-account
@@ -1525,6 +1567,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-927f4c34c8b2
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-newtold
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:42.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e915cf4f8324
   - type: covered_by
     from: SYM-approval-fiefs-thesis-thesisversion
     to: TEST-fiefs-thesis-version
@@ -1553,20 +1602,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a55d8d0a4fa8
-  - type: covered_by
-    from: SYM-m1-execution-app-submit-activityof
-    to: TEST-core-fief-rules-guards
-    created_at: 2026-12-25T03:36:15.553Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-82c788d7ad05
-  - type: implements
-    from: SYM-m1-execution-app-submit-activityof
-    to: REQ-execution-market-asked-last
-    created_at: 2026-12-25T03:36:15.596Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-803e1e2ebb86
   - type: executable_for
     from: SYM-rights-internal-identity-app-grantrace-test-testagrantthatendedtwice
     to: TEST-identity-grants-at-once
@@ -1588,3 +1623,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddd67a8621dc
+  - type: covered_by
+    from: SYM-rights-internal-identity-grant-plugininstall-got
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:33.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78e93e4b4302
+  - type: implements
+    from: SYM-rights-internal-identity-grant-plugininstall-got
+    to: REQ-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:33.050Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-161a0e8f7d30
+  - type: verified_by
+    from: SCEN-identity-view-plugins-after-sweep
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:29:44.546Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8719eef1743d
+  - type: verified_by
+    from: SCEN-identity-view-plugins-after-sweep
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:29:44.622Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c972b33f2e78
+  - type: verified_by
+    from: SCEN-identity-view-plugins-after-sweep
+    to: TEST-core-grants-repair-with-policy
+    created_at: 2026-12-25T23:29:44.701Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb915a7ee9fa
+  - type: constrains
+    from: REQ-ingest-unreadable-fief-scope
+    to: FACT-SUBJECT-INGEST-UNREADABLE-FIEF-SCOPE
+    created_at: 2026-12-25T21:10:51.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f0b295e999b5
+  - type: specified_by
+    from: REQ-ingest-unreadable-fief-scope
+    to: SCEN-ingest-unreadable-fief-scope
+    created_at: 2026-12-25T21:10:52.048Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6932817a4408
+  - type: implements
+    from: SYM-fq-eodhd-counteddata-listings
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:12:02.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d0832008c67
+  - type: covered_by
+    from: SYM-fq-eodhd-counteddata-listings
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:12:02.384Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-901a9005acf8

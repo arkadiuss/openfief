@@ -37,10 +37,12 @@ type FiefAuthorizer interface {
 // fiefs context owns. *identity/spicedb.Syncer implements it. Every call is
 // idempotent, and none may run inside a change's transaction.
 type FiefProjector interface {
-	// PlaceFief makes the model hold what l says of its fief and nothing else of
+	// PlaceFief makes the model hold what load says of the fief id and nothing else of
 	// it. It is called once a change of the fief has committed, and before an agent
-	// may act on it.
-	PlaceFief(ctx context.Context, l identity.FiefLinks) error
+	// may act on it. load reads the fief as it is committed by then, and is called
+	// again until nothing changed meanwhile, so a call that comes late never puts back
+	// what a later change ended.
+	PlaceFief(ctx context.Context, id string, load func(context.Context) (identity.FiefLinks, error)) error
 	// ReconcileFiefs makes the model hold exactly the fiefs load returns.
 	ReconcileFiefs(ctx context.Context, load func(context.Context) ([]identity.FiefLinks, error)) error
 }
@@ -56,8 +58,8 @@ func FiefRights(a Authorizer) FiefAuthorizer { //nolint:ireturn // the authorize
 
 // FiefReader reads what the fiefs context holds of the fiefs, for the policy.
 type FiefReader interface {
-	// FiefsHolding returns the fiefs that r is, or is the thesis of; none when
-	// there is no such record.
+	// FiefsHolding returns the fiefs that r is, or that are for the thesis r is or is
+	// a version of; none when there is no such record.
 	FiefsHolding(ctx context.Context, r identity.FiefRecord) ([]identity.FiefLinks, error)
 }
 
@@ -114,13 +116,17 @@ func (p *GrantPolicy) MayOnFief(ctx context.Context, c identity.Caller, a identi
 }
 
 // sight returns the accounts the grants that a on r follows cover for c. The
-// owner needs none, and a demo's sessions see every account and thesis.
+// owner needs none. A demo's sessions see every account, and no thesis: no grant of
+// theses can name them yet.
 func (p *GrantPolicy) sight(ctx context.Context, c identity.Caller, a identity.FiefAction, r identity.FiefRecord) (identity.FiefSight, error) {
 	if a == identity.FiefActionChange || c.Holder == identity.HolderOwner {
 		return identity.FiefSight{}, nil
 	}
 	grants := p.grants
 	if a.NeedsThesisGrant(r) {
+		if c.Holder == identity.HolderDemoSession {
+			return identity.FiefSight{}, nil
+		}
 		grants = p.theses
 	}
 	accounts, err := NewGrantPolicy(grants, p.cover).ActableAccounts(ctx, c, identity.ActionView)

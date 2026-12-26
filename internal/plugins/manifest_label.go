@@ -35,6 +35,7 @@ type manifestDoc struct {
 	CrossCheckPrices bool     `json:"crossCheckPrices,omitempty"`
 	StatementFiles   bool     `json:"statementFiles,omitempty"`
 	MarketData       bool     `json:"marketData,omitempty"`
+	FiefInstruments  bool     `json:"fiefInstruments,omitempty"`
 	Institutions     []string `json:"institutions,omitempty"`
 	BondTerms        bool     `json:"bondTerms,omitempty"`
 	IndexLevels      bool     `json:"indexLevels,omitempty"`
@@ -45,7 +46,7 @@ type manifestDoc struct {
 // ManifestLabel: a JSON object with the fields of spec.manifest
 // (capabilities, egress, secrets, dataTiers, configSchema, browserPath,
 // egressFromConfig, clusterService, crossCheckPrices, statementFiles,
-// marketData, institutions, bondTerms, indexLevels, indexReadings).
+// marketData, fiefInstruments, institutions, bondTerms, indexLevels, indexReadings).
 // Unknown fields are refused, so a
 // manifest is never half-read. The manifest is validated.
 func ParseManifestLabel(value string) (Manifest, error) {
@@ -56,7 +57,7 @@ func ParseManifestLabel(value string) (Manifest, error) {
 	m := Manifest{
 		Capabilities: doc.Capabilities, DataTiers: doc.DataTiers, BrowserPath: doc.BrowserPath,
 		EgressFromConfig: doc.EgressFromConfig, CrossCheckPrices: doc.CrossCheckPrices, StatementFiles: doc.StatementFiles,
-		MarketData: doc.MarketData, Institutions: doc.Institutions, BondTerms: doc.BondTerms, IndexLevels: doc.IndexLevels,
+		MarketData: doc.MarketData, FiefInstruments: doc.FiefInstruments, Institutions: doc.Institutions, BondTerms: doc.BondTerms, IndexLevels: doc.IndexLevels,
 		IndexReadings: doc.IndexReadings,
 	}
 	if doc.ClusterService != nil {
@@ -107,6 +108,7 @@ func (m *Manifest) Equal(o *Manifest) bool {
 // institutions, in any order (D-182).
 func (m *Manifest) sameDeclarations(o *Manifest) bool {
 	return m.CrossCheckPrices == o.CrossCheckPrices && m.StatementFiles == o.StatementFiles && m.MarketData == o.MarketData &&
+		m.FiefInstruments == o.FiefInstruments &&
 		m.BondTerms == o.BondTerms && m.IndexLevels == o.IndexLevels && m.IndexReadings == o.IndexReadings &&
 		slices.Equal(sortedCopy(m.Institutions, strings.Compare), sortedCopy(o.Institutions, strings.Compare))
 }

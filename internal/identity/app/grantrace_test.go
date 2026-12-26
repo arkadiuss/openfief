@@ -21,6 +21,8 @@ type heldGrants struct {
 	held map[identity.GrantMatch]bool
 	// before runs once, before the first write lands; every, before each write or removal.
 	before, every func()
+	// fail fails every write and removal.
+	fail error
 }
 
 func (h *heldGrants) ProjectGrants(ctx context.Context, grants []identity.Grant) error {
@@ -47,6 +49,9 @@ func (h *heldGrants) UnprojectGrants(ctx context.Context, grants []identity.Gran
 func (h *heldGrants) set(ctx context.Context, grants []identity.Grant, held bool) error {
 	h.mu.Lock()
 	defer h.mu.Unlock()
+	if h.fail != nil {
+		return h.fail
+	}
 	if err := refuseTwice(grants); err != nil {
 		return err
 	}
@@ -78,6 +83,9 @@ type interrupted struct {
 	*memAuthStore
 
 	saving, ending func()
+	// endErr fails the end of the grants that keep selects, or of any without it.
+	endErr error
+	keep   identity.GrantMatch
 }
 
 func (i *interrupted) SaveGrant(ctx context.Context, g *identity.Grant) (bool, error) {
@@ -89,6 +97,9 @@ func (i *interrupted) SaveGrant(ctx context.Context, g *identity.Grant) (bool, e
 }
 
 func (i *interrupted) RevokeGrants(ctx context.Context, m identity.GrantMatch, at time.Time) ([]identity.Grant, error) {
+	if i.endErr != nil && (i.keep == identity.GrantMatch{} || i.keep == m) {
+		return nil, i.endErr
+	}
 	if before := i.ending; before != nil {
 		i.ending = nil
 		before()
@@ -273,7 +284,10 @@ func TestARevokedViewersGrantWrittenLateGoes(t *testing.T) {
 	viewer := identity.Person{ID: "00000000000000cc", Kind: identity.PersonViewer, Name: "A viewer", Handle: make([]byte, 32), CreatedAt: f.clock.now()}
 	must(t, "SavePerson", f.store.SavePerson(t.Context(), &viewer))
 	g := f.created(t, &owner, viewer.GrantHolder(), account(accountMain))
-	f.store.beforeCommit = func() { must(t, "the late write", f.model.ProjectGrants(t.Context(), []identity.Grant{g})) }
+	f.store.beforeCommit = func() {
+		f.store.beforeCommit = nil
+		must(t, "the late write", f.model.ProjectGrants(t.Context(), []identity.Grant{g}))
+	}
 	_, err := f.auth.RevokePerson(t.Context(), local, owner.Token, viewer.ID)
 	must(t, "RevokePerson", err)
 	if got := f.model.lines(); !strings.HasPrefix(got[len(got)-1], "unproject person:"+viewer.ID) {
@@ -393,4 +407,216 @@ func TestAGrantThatEndedTwice(t *testing.T) {
 			t.Errorf("the model holds %v, want the grant given meanwhile", got)
 		}
 	})
+}
+
+// grantBeforeCommit has f's store give holder a grant, and the model its relationship, just
+// before the outermost change commits, which holds nested others inside it: as a Create in another process that still sees the
+// holder active, since what revokes them isn't committed yet.
+func (f *grantFixture) grantBeforeCommit(t *testing.T, model app.GrantProjector, holder identity.GrantHolder, nested int) {
+	t.Helper()
+	f.store.beforeCommit = func() {
+		nested--
+		if nested >= 0 {
+			return
+		}
+		f.store.beforeCommit = nil
+		g, err := identity.NewGrant(holder, account(accountMain), f.clock.now())
+		must(t, "NewGrant", err)
+		_, err = f.store.SaveGrant(t.Context(), &g)
+		must(t, "SaveGrant", err)
+		must(t, "ProjectGrants", model.ProjectGrants(t.Context(), []identity.Grant{g}))
+	}
+}
+
+// TestARevocationEndsWhatWasGivenWhileItWasOpen checks a token and a viewer revoked while
+// another process, which doesn't see that yet, gives them a grant: it ends too.
+func TestARevocationEndsWhatWasGivenWhileItWasOpen(t *testing.T) {
+	t.Parallel()
+	t.Run("a token", func(t *testing.T) {
+		t.Parallel()
+		f := newGrantFixture(t, demoConfig{})
+		r, holder := f.racing(), f.token(t)
+		f.grantBeforeCommit(t, r.model, holder, 1)
+		must(t, "RevokeToken", r.one.RevokeToken(t.Context(), testSystem(), identity.ScriptTokenID(holder.ID)))
+		if inForce := mustInForce(t, f); len(inForce) != 0 || len(r.model.relationships()) != 0 {
+			t.Errorf("in force %v, the model holds %v; want neither", inForce, r.model.relationships())
+		}
+	})
+	t.Run("a viewer", func(t *testing.T) {
+		t.Parallel()
+		f := newGrantFixture(t, demoConfig{})
+		_, owner := f.enroll(t)
+		viewer := f.viewer(t)
+		f.grantBeforeCommit(t, f.model, viewer.GrantHolder(), 0)
+		out, err := f.auth.RevokePerson(t.Context(), local, owner.Token, viewer.ID)
+		must(t, "RevokePerson", err)
+		got := f.model.lines()
+		if inForce := mustInForce(t, f); len(inForce) != 0 || out.Grants != 1 || !strings.HasPrefix(got[len(got)-1], "unproject person:"+viewer.ID) {
+			t.Errorf("in force %v, %d ended, told the model %v; want the one grant ended and removed", inForce, out.Grants, got)
+		}
+	})
+}
+
+// viewer stores an active viewer.
+func (f *grantFixture) viewer(t *testing.T) identity.Person {
+	t.Helper()
+	p := identity.Person{ID: "00000000000000cc", Kind: identity.PersonViewer, Name: "A viewer", Handle: make([]byte, 32), CreatedAt: f.clock.now()}
+	must(t, "SavePerson", f.store.SavePerson(t.Context(), &p))
+	return p
+}
+
+// TestTheSweepEndsARevokedViewersGrants checks what a core that stopped between a viewer's
+// revocation and the end of a late grant left: the next start ends it, and leaves an
+// active viewer's.
+func TestTheSweepEndsARevokedViewersGrants(t *testing.T) {
+	t.Parallel()
+	f := newGrantFixture(t, demoConfig{})
+	r, viewer := f.racing(), f.viewer(t)
+	_, err := r.one.Create(t.Context(), testSystem(), viewer.GrantHolder(), account(accountMain))
+	must(t, "Create", err)
+	if n, sweepErr := r.one.Sweep(t.Context(), testSystem()); n != 0 || sweepErr != nil {
+		t.Fatalf("Sweep ended %d grants of an active viewer, %v", n, sweepErr)
+	}
+	_, _, err = f.store.RevokePerson(t.Context(), viewer.ID, f.clock.now())
+	must(t, "RevokePerson", err)
+	if n, sweepErr := r.one.Sweep(t.Context(), testSystem()); n != 1 || sweepErr != nil || len(r.model.relationships()) != 0 {
+		t.Errorf("Sweep ended %d grants, %v, and the model holds %v; want the one ended", n, sweepErr, r.model.relationships())
+	}
+}
+
+// TestACallerWhoLeavesStillGetsTheChecks checks that a grant whose target is deleted while
+// it is stored ends although the caller has gone by then.
+func TestACallerWhoLeavesStillGetsTheChecks(t *testing.T) {
+	t.Parallel()
+	f := newGrantFixture(t, demoConfig{})
+	r := f.racing()
+	ctx, leave := context.WithCancel(t.Context())
+	r.first.saving = func() {
+		f.dir.remove(accountMain)
+		leave()
+	}
+	if _, err := r.one.Create(ctx, testSystem(), plugin(pluginGhost), account(accountMain)); !errors.Is(err, app.ErrNotFound) {
+		t.Errorf("Create = %v, want ErrNotFound", err)
+	}
+	if inForce := mustInForce(t, f); len(inForce) != 0 || len(r.model.relationships()) != 0 {
+		t.Errorf("in force %v, the model holds %v; want neither", inForce, r.model.relationships())
+	}
+}
+
+// TestARevocationThatFailsGivesTheAccessBack checks that when the table can't end a grant,
+// the model has its relationship again, and that either one failing has whoever repairs them
+// told.
+func TestARevocationThatFailsGivesTheAccessBack(t *testing.T) {
+	t.Parallel()
+	f := newGrantFixture(t, demoConfig{})
+	r := f.racing()
+	_, err := r.one.Create(t.Context(), testSystem(), plugin(pluginGhost), account(accountMain))
+	must(t, "Create", err)
+	r.first.endErr = errStore
+	told := 0
+	r.one.WithRepair(func() { told++ })
+	if err = r.one.Revoke(t.Context(), testSystem(), plugin(pluginGhost), account(accountMain)); !errors.Is(err, errStore) || told == 0 {
+		t.Errorf("Revoke = %v with the repair asked for %d times, want the store's error and once", err, told)
+	}
+	if got := r.model.relationships(); len(got) != 1 || len(mustInForce(t, f)) != 1 {
+		t.Errorf("the model holds %v, want the grant that is still in force", got)
+	}
+	told = 0
+	f.grants.WithRepair(func() { told++ })
+	f.model.failWith(errModelDown)
+	if err = f.grants.Revoke(t.Context(), testSystem(), plugin(pluginGhost), account(accountMain)); !errors.Is(err, errModelDown) || told == 0 {
+		t.Errorf("Revoke = %v with the repair asked for %d times, want the model's error and once", err, told)
+	}
+}
+
+// TestWhatIsGoneLeavesNoGrantInTheTable checks that the grants of a deleted sleeve, of an
+// uninstalled plugin and those a sweep finds end in the table although the authorization
+// model doesn't answer, and that the repair is told: what gets the same name later inherits
+// nothing, whether or not the model answers by then.
+func TestWhatIsGoneLeavesNoGrantInTheTable(t *testing.T) {
+	t.Parallel()
+	for name, end := range map[string]func(context.Context, *app.Grants) (int, error){
+		"the sleeve deleted": func(ctx context.Context, g *app.Grants) (int, error) {
+			return g.RevokeTarget(ctx, testSystem(), sleeve(sleeveCore))
+		},
+		"the plugin uninstalled": func(ctx context.Context, g *app.Grants) (int, error) {
+			return g.RevokeHolder(ctx, testSystem(), plugin(pluginGhost))
+		},
+		"swept": func(ctx context.Context, g *app.Grants) (int, error) { return g.Sweep(ctx, testSystem()) },
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := newGrantFixture(t, demoConfig{})
+			_, owner := f.enroll(t)
+			f.created(t, &owner, plugin(pluginGhost), sleeve(sleeveCore))
+			f.dir.remove(sleeveCore)
+			if name == "the plugin uninstalled" {
+				f.dir.remove(pluginGhost)
+			}
+			told := 0
+			f.grants.WithRepair(func() { told++ })
+			f.model.failWith(errModelDown)
+			if n, err := end(t.Context(), f.grants); n != 1 || !errors.Is(err, app.ErrGrantNotProjected) || told == 0 {
+				t.Errorf("ended %d, %v, with the repair told %d times; want 1, ErrGrantNotProjected and told", n, err, told)
+			}
+			if left := mustInForce(t, f); len(left) != 0 {
+				t.Errorf("grants in force = %v, want none for the next of that name", left)
+			}
+		})
+	}
+}
+
+// TestASweepGoesOnPastAGrantItCannotEnd checks that one grant the table can't end keeps no
+// other, and that the sweep then reports the table's failure and not ErrGrantNotProjected,
+// which would say that none was left.
+func TestASweepGoesOnPastAGrantItCannotEnd(t *testing.T) {
+	t.Parallel()
+	f := newGrantFixture(t, demoConfig{})
+	r := f.racing()
+	for _, target := range []identity.GrantTarget{account(accountMain), account(accountOther)} {
+		_, err := r.one.Create(t.Context(), testSystem(), plugin(pluginUI), target)
+		must(t, "Create", err)
+	}
+	f.dir.remove(accountMain)
+	f.dir.remove(accountOther)
+	r.first.endErr, r.first.keep = errStore, identity.GrantMatch{Target: account(accountMain)}
+	r.model.fail = errModelDown
+	n, err := r.one.Sweep(t.Context(), testSystem())
+	if n != 1 || !errors.Is(err, errStore) || errors.Is(err, app.ErrGrantNotProjected) {
+		t.Errorf("Sweep = %d, %v; want the second ended and the table's error alone", n, err)
+	}
+	if left := mustInForce(t, f); len(left) != 1 || left[0].Target != account(accountMain) {
+		t.Errorf("grants in force = %v, want the one that couldn't be ended", left)
+	}
+	r.first.endErr, r.model.fail = nil, nil
+	if n, err = r.one.Sweep(t.Context(), testSystem()); n != 1 || err != nil {
+		t.Errorf("the next Sweep = %d, %v; want the other ended", n, err)
+	}
+}
+
+// TestASweepAsksAgainBeforeItEnds checks that a sleeve made again and granted while a sweep
+// ends other grants keeps the new one.
+func TestASweepAsksAgainBeforeItEnds(t *testing.T) {
+	t.Parallel()
+	f := newGrantFixture(t, demoConfig{})
+	r := f.racing()
+	for _, target := range []identity.GrantTarget{account(accountMain), sleeve(sleeveCore)} {
+		_, err := r.one.Create(t.Context(), testSystem(), plugin(pluginUI), target)
+		must(t, "Create", err)
+	}
+	f.dir.remove(accountMain)
+	f.dir.remove(sleeveCore)
+	r.first.ending = func() { // the sweep ends the account's grant
+		_, err := r.two.RevokeTarget(t.Context(), testSystem(), sleeve(sleeveCore))
+		must(t, "RevokeTarget", err)
+		f.dir.addSleeve(sleeveCore)
+		_, err = r.two.Create(t.Context(), testSystem(), plugin(pluginUI), sleeve(sleeveCore))
+		must(t, "Create", err)
+	}
+	if n, err := r.one.Sweep(t.Context(), testSystem()); n != 1 || err != nil {
+		t.Errorf("Sweep = %d, %v; want the account's grant ended", n, err)
+	}
+	if left := mustInForce(t, f); len(left) != 1 || left[0].Target != sleeve(sleeveCore) || len(r.model.relationships()) != 1 {
+		t.Errorf("grants in force = %v and the model holds %v; want the new sleeve's", left, r.model.relationships())
+	}
 }

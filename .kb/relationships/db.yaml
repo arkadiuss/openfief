@@ -1476,6 +1476,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7aee92c2c528
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-seteventwakes
+    to: REQ-orchestration-owner-settings
+    created_at: 2026-12-24T15:57:58.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9513f49d6cf7
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-seteventwakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:57:58.762Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4de2c6a1711
   - type: covered_by
     from: SYM-gateway-execution-app-answering-keptanswer
     to: TEST-core-kept-fill-answers
@@ -1490,20 +1504,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47a2afc77c7c
-  - type: covered_by
-    from: SYM-gateway-execution-unbooked-taken
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:58:58.379Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-dd4642abdea8
-  - type: implements
-    from: SYM-gateway-execution-unbooked-taken
-    to: REQ-execution-unbooked-order-explains
-    created_at: 2026-12-24T17:58:58.499Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8d61e0b9dac9
   - type: verified_by
     from: SCEN-identity-approval-asker
     to: TEST-core-fief-approvals
@@ -1532,3 +1532,108 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90660b292e5d
+  - type: covered_by
+    from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    to: TEST-core-budget-ledger
+    created_at: 2026-12-24T20:39:21.200Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-732c51800337
+  - type: implements
+    from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    to: REQ-fiefs-lifecycle
+    created_at: 2026-12-24T20:39:21.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3a0ad960ccf
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-worth-waits
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T13:17:32.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc789be50291
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-worth-waits
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T13:17:32.924Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d5e0eaf2ce2
+  - type: constrains
+    from: REQ-attention-missing-prices-item
+    to: FACT-SUBJECT-ATTENTION-PRICES-MISSING
+    created_at: 2026-12-25T06:06:49.565Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75e943dc886c
+  - type: specified_by
+    from: REQ-attention-missing-prices-item
+    to: SCEN-attention-missing-prices
+    created_at: 2026-12-25T06:06:49.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9edbf35d044e
+  - type: covered_by
+    from: SYM-rights-cmd-core-grants-pluginsread
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:20.104Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a497a590c03c
+  - type: implements
+    from: SYM-rights-cmd-core-grants-pluginsread
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:20.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-93fb05430dbb
+  - type: relates_to
+    from: REQ-attention-missing-prices-item
+    to: REQ-attention-secondary-missing-prices
+    created_at: 2026-12-25T20:36:14.713Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4603ad4c1176
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingnamesfill
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:27:13.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c22456ad44b7
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingnamesfill
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-26T02:27:13.896Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ad1b1bcd653
+  - type: covered_by
+    from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    to: TEST-core-budget-ledger-races
+    created_at: 2026-12-26T03:19:01.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e696f8f19d73
+  - type: covered_by
+    from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    to: TEST-core-fief-accounts
+    created_at: 2026-12-26T03:19:02.051Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff8700e3d07c
+  - type: implements
+    from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    to: REQ-fiefs-account-cash
+    created_at: 2026-12-26T03:19:02.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b10d6b21ca8e
+  - type: implements
+    from: SYM-gateway-fiefs-app-fiefs-fiefs-lockcash
+    to: REQ-fiefs-sleeve-cash
+    created_at: 2026-12-26T03:19:02.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a72b4564e836

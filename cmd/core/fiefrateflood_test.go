@@ -1,9 +1,11 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -13,6 +15,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/kernel"
@@ -40,8 +43,7 @@ func (f *ledgerFixture) wantRows(t *testing.T, attempts, intents, rejected int) 
 
 // TestAFloodLeavesOneRejection keeps sending over the limit: the first intent is rejected
 // as any other, and the rest leave nothing. An ID that was taken is still told so. What
-// was refused doesn't count, so the next window is as large as the first, and the
-// attempts of the one before go.
+// was refused doesn't count, so the next window is as large as the first.
 func TestAFloodLeavesOneRejection(t *testing.T) {
 	t.Parallel()
 	f := newRuledFixture(t)
@@ -69,7 +71,7 @@ func TestAFloodLeavesOneRejection(t *testing.T) {
 		f.submit(t, "fief-1", fmt.Sprintf("next-%d", n), execution.SideBuy, 1)
 	}
 	f.wantRejected(t, "over-again", execution.RuleRateLimit, 1)
-	f.wantRows(t, 4, 8, 2)
+	f.wantRows(t, 8, 8, 2)
 }
 
 // TestEveryRefusalCounts repeats one intent that fails each time for another reason than the
@@ -161,18 +163,19 @@ func TestCrossingIntentsAreBounded(t *testing.T) {
 	f.wantRows(t, 1+executionapp.OverTries, 1+executionapp.OverTries, executionapp.OverTries)
 }
 
-// TestAnAttemptStaysWhileItCounts tries to change the attempts behind the store's back:
-// only one whose window a later attempt ended can be deleted.
-func TestAnAttemptStaysWhileItCounts(t *testing.T) {
+// TestAnAttemptStaysWhileAWindowMayCountIt tries to change the attempts behind the store's
+// back: only one older than the longest window there is can be deleted, and the store does
+// so with the next.
+func TestAnAttemptStaysWhileAWindowMayCountIt(t *testing.T) {
 	t.Parallel()
 	f := newRuledFixture(t)
 	f.openWith(t, func(s *fiefs.RuleSpec) { s.Window = time.Minute })
 	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
-	f.at = f.at.Add(time.Minute)
+	f.at = f.at.Add(fiefs.MaxRateWindow)
 	f.submit(t, "fief-1", "buy-2", execution.SideBuy, 1)
 	for _, sql := range []string{
 		"DELETE FROM execution.attempt WHERE intent_id = 'buy-1'", "DELETE FROM execution.attempt",
-		"UPDATE execution.attempt SET counts_until = counts_until", "TRUNCATE execution.attempt",
+		"UPDATE execution.attempt SET over_limit = over_limit", "TRUNCATE execution.attempt",
 	} {
 		if _, err := f.pool.Exec(t.Context(), sql); codeOf(err) != "23001" {
 			t.Errorf("%s: %v, want it refused", sql, err)
@@ -183,6 +186,176 @@ func TestAnAttemptStaysWhileItCounts(t *testing.T) {
 	if got := one[string](t, f, "SELECT string_agg(intent_id, ' ' ORDER BY attempt_id) FROM execution.attempt"); got != "buy-2 buy-3" {
 		t.Errorf("the attempts are %s, want the first deleted", got)
 	}
+}
+
+// TestALongerWindowCountsWhatWasSentBefore has the owner shorten the window and lengthen it
+// again: what the agent sent before counts at once, also what the shorter one let go.
+func TestALongerWindowCountsWhatWasSentBefore(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	window := func(d time.Duration) func(*fiefs.RuleSpec) {
+		return func(s *fiefs.RuleSpec) { s.MaxIntents, s.Window = 3, d }
+	}
+	day, hour := f.rules(t, window(24*time.Hour)), f.rules(t, window(time.Hour))
+	f.openWith(t, window(24*time.Hour))
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	f.submit(t, "fief-1", "buy-2", execution.SideBuy, 1)
+	noErr(t, "shortening the window", f.fiefs.ChangeRules(t.Context(), "fief-1", seen(1, hour), newApproval()))
+	f.at = f.at.Add(61 * time.Minute)
+	f.submit(t, "fief-1", "buy-3", execution.SideBuy, 1)
+	noErr(t, "lengthening it", f.fiefs.TightenRules(t.Context(), "fief-1", seen(2, day), ownerSessionID))
+	f.wantRejected(t, "buy-4", execution.RuleRateLimit, 3)
+}
+
+// TestAnAttemptHasAShortID stores no attempt under an ID of more than 128 bytes, whatever
+// sends it.
+func TestAnAttemptHasAShortID(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	for id, code := range map[string]string{
+		strings.Repeat("a", 128): "", strings.Repeat("a", 129): "23514", strings.Repeat("ą", 65): "23514", "": "23514",
+	} {
+		_, err := f.pool.Exec(t.Context(), "INSERT INTO execution.attempt (fief_id, intent_id, attempted_at, over_limit) VALUES ('fief-1', $1, now(), false)", id)
+		if (err != nil || code != "") && codeOf(err) != code {
+			t.Errorf("an attempt under the ID %q: %v, want the code %q", id, err, code)
+		}
+	}
+}
+
+// TestAWaitingIntentIsNotCalledRefused holds the fief's row, so that an intent the limit
+// allows waits to be reserved while others fill the places over the limit. Sent again
+// meanwhile, it is told that it can't be checked now, never that it wasn't taken: it
+// becomes an order.
+func TestAWaitingIntentIsNotCalledRefused(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.openWith(t, func(s *fiefs.RuleSpec) { s.MaxIntents = 1 })
+	letGo := f.holdRow(t, "fief-1")
+	errs := make(chan error, 1+executionapp.OverTries)
+	send := func(id string) {
+		s := f.submission(t, "fief-1", id, execution.SideBuy, 1)
+		go func() {
+			_, err := f.ledger.Submit(t.Context(), s)
+			errs <- err
+		}()
+	}
+	send("waits")
+	f.until(t, "SELECT count(*) = 1 FROM execution.attempt")
+	for n := range executionapp.OverTries {
+		send(fmt.Sprintf("crosses-%d", n))
+	}
+	f.until(t, fmt.Sprintf("SELECT count(*) = %d FROM execution.attempt WHERE over_limit", executionapp.OverTries))
+	s := f.submission(t, "fief-1", "waits", execution.SideBuy, 1)
+	if _, err := f.ledger.Submit(t.Context(), s); !errors.Is(err, executionapp.ErrUnavailable) {
+		t.Errorf("sending the one that waits again: %v, want ErrUnavailable", err)
+	}
+	f.wantLimited(t, "another")
+	letGo()
+	for range cap(errs) {
+		noErr(t, "submitting", <-errs)
+	}
+	if state := one[string](t, f, "SELECT state FROM execution.intent WHERE intent_id = 'waits'"); state != string(execution.StateReserved) {
+		t.Errorf("the one that waited is %s, want it reserved", state)
+	}
+	if _, err := f.ledger.Submit(t.Context(), s); !errors.Is(err, executionapp.ErrIntentExists) {
+		t.Errorf("sending it once more: %v, want ErrIntentExists", err)
+	}
+}
+
+// TestAnOutageKeepsNoRejectionFromTheOwner sends far more intents over the limit than have
+// a place there, first while the ledger can't be used, then while no intent can be stored
+// and then under an ID that is taken: none of them keeps its place, so the next is still
+// rejected and told. In the first case none even had one.
+func TestAnOutageKeepsNoRejectionFromTheOwner(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.openWith(t, func(s *fiefs.RuleSpec) { s.MaxIntents = 1 })
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	fails := func(id string, want error) {
+		t.Helper()
+		for n := range 2 * executionapp.OverTries {
+			if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", fmt.Sprintf(id, n), execution.SideBuy, 1)); !errors.Is(err, want) || errors.Is(err, executionapp.ErrRateLimited) {
+				t.Errorf("sending "+id+": %v, want %v", n, err, want)
+			}
+		}
+	}
+	f.sources.down = "reconciliation"
+	fails("down-%d", executionapp.ErrUnavailable)
+	f.sources.down = ""
+	if n := one[int](t, f, "SELECT last_value FROM execution.attempt_attempt_id_seq"); n != 1 {
+		t.Errorf("%d attempts were recorded, want none while the ledger can't be used", n)
+	}
+	f.exec(t, "ALTER TABLE execution.intent ADD CONSTRAINT full_disk CHECK (intent_id NOT LIKE 'lost-%') NOT VALID")
+	for n := range 2 * executionapp.OverTries {
+		if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", fmt.Sprintf("lost-%d", n), execution.SideBuy, 1)); codeOf(err) != "23514" {
+			t.Errorf("sending lost-%d: %v, want it not stored", n, err)
+		}
+	}
+	for range 2 * executionapp.OverTries {
+		if _, err := f.ledger.Submit(t.Context(), f.submission(t, "fief-1", "buy-1", execution.SideBuy, 1)); !errors.Is(err, executionapp.ErrIntentExists) {
+			t.Errorf("sending buy-1 again: %v, want ErrIntentExists", err)
+		}
+	}
+	f.wantRows(t, 1, 1, 0)
+	f.wantRejected(t, "over", execution.RuleRateLimit, 1)
+	f.wantLimited(t, "after")
+}
+
+// errLost stands for a connection that was lost while its transaction committed.
+var errLost = errors.New("the connection was lost")
+
+// losingStore loses the connection of its next transaction once that has begun to commit,
+// which goes on in the database.
+type losingStore struct {
+	*clockedStore
+
+	landed chan error
+}
+
+// InTx returns errLost once do is done, and says in landed what became of the transaction.
+func (s *losingStore) InTx(ctx context.Context, do func(context.Context) error) error {
+	done := make(chan struct{})
+	go func() {
+		s.landed <- s.clockedStore.InTx(context.WithoutCancel(ctx), func(ctx context.Context) error {
+			defer close(done)
+			return do(ctx)
+		})
+	}()
+	<-done
+	return errLost
+}
+
+// TestAnIntentThatLandsLateKeepsItsAttempt has the database take its time over the commit
+// of an intent over the limit, whose connection is lost meanwhile, so that it seems to have
+// failed. The attempt isn't given back before the commit has landed, so it still counts.
+func TestAnIntentThatLandsLateKeepsItsAttempt(t *testing.T) {
+	t.Parallel()
+	f := newRuledFixture(t)
+	f.openWith(t, func(s *fiefs.RuleSpec) { s.MaxIntents = 1 })
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
+	f.exec(t, "CREATE FUNCTION execution.slow_commit() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM pg_advisory_xact_lock(4711); RETURN NULL; END $$",
+		"CREATE CONSTRAINT TRIGGER slow_commit AFTER INSERT ON execution.intent DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION execution.slow_commit()")
+	slow, err := f.pool.Begin(t.Context())
+	noErr(t, "beginning", err)
+	_, err = slow.Exec(t.Context(), "SELECT pg_advisory_xact_lock(4711)")
+	noErr(t, "holding up the commit", err)
+
+	losing := &losingStore{clockedStore: f.store, landed: make(chan error, 1)}
+	losingLedger := executionapp.New(losing, executionpg.New(joined(f.pool)), &ruledSources{ledgerSources: f.sources, FiefRules: executionapp.NewFiefRules(f.store)}, f.fiefs, f.sources, f.outbox)
+	s, failed := f.submission(t, "fief-1", "over", execution.SideBuy, 1), make(chan error, 1)
+	go func() {
+		_, err := losingLedger.Submit(t.Context(), s)
+		failed <- err
+	}()
+	// The commit waits, and what gives the attempt back waits for it.
+	f.until(t, "SELECT count(*) = 2 FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'")
+	noErr(t, "letting the commit land", slow.Commit(t.Context()))
+	noErr(t, "committing", <-losing.landed)
+	if err := <-failed; !errors.Is(err, errLost) {
+		t.Errorf("the intent whose connection was lost: %v, want errLost", err)
+	}
+	f.wantRows(t, 2, 2, 1)
+	f.wantLimited(t, "after")
 }
 
 // TestKillWaitsForNoFlood kills a fief whose agent sends from 8 places at once without a
@@ -211,7 +384,7 @@ func TestKillWaitsForNoFlood(t *testing.T) {
 			f.fillsTables(t, tt.stored)
 			stop := f.floods(t, submitters, tt.change)
 			begun := time.Now()
-			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+			out, err := f.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 			took := time.Since(begun)
 			sent := stop()
 			noErr(t, "killing", err)
@@ -232,10 +405,11 @@ func TestKillWaitsForNoFlood(t *testing.T) {
 // fillsTables stores n intents of fief-1 that its rules rejected, each with its attempt.
 func (f *ledgerFixture) fillsTables(t *testing.T, n int) {
 	t.Helper()
+	f.byHand = f.byHand || n > 0
 	const each = " FROM generate_series(1, %d) n"
 	at := "'" + f.at.Format(time.RFC3339) + "'::timestamptz"
 	f.exec(t,
-		fmt.Sprintf("INSERT INTO execution.attempt (fief_id, intent_id, attempted_at, counts_until, over_limit) SELECT 'fief-1', 'old-' || n, "+at+", "+at+" + interval '1 hour', false"+each, n),
+		fmt.Sprintf("INSERT INTO execution.attempt (fief_id, intent_id, attempted_at, over_limit) SELECT 'fief-1', 'old-' || n, "+at+", false"+each, n),
 		fmt.Sprintf(`INSERT INTO execution.intent (intent_id, fief_id, origin, side, isin, symbol, units, limit_price, currency, thesis_version, state, route, submitted_at, changed_at)
 			SELECT 'old-' || n, 'fief-1', 'agent', 'buy', 'PLTEST000010', 'TESTA', 1, 100, 'PLN', 1, 'rejected', '', `+at+", "+at+each, n),
 		fmt.Sprintf(`INSERT INTO execution.policy_decision (intent_id, outcome, rules, policy_version, decided_at)

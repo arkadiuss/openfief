@@ -28,11 +28,11 @@ type Judged struct {
 	// zero when there never was one. One that failed since says nothing of the fief.
 	Compared time.Time
 	// Standing are the confirmed ones that it found, in a fixed order.
-	Standing []StandingDifference
+	Standing []JudgedDifference
 }
 
-// StandingDifference is a confirmed difference that the latest complete comparison found.
-type StandingDifference struct {
+// JudgedDifference is a confirmed difference that the latest complete comparison found.
+type JudgedDifference struct {
 	execution.Difference
 
 	// Units and Limit are what was sent, for a difference in the order itself
@@ -48,9 +48,9 @@ type JudgedReader interface {
 	AnsweredReports(ctx context.Context, fief fiefs.ID) ([]UnbookedFill, error)
 	// Differences counts the fief's confirmed differences.
 	Differences(ctx context.Context, fief fiefs.ID) (int, error)
-	// StandingDifferences returns when the latest complete comparison of the account began
+	// JudgedDifferences returns when the latest complete comparison of the account began
 	// to read, zero for none, with the fief's confirmed differences that it found.
-	StandingDifferences(ctx context.Context, account ledger.AccountID, fief fiefs.ID) (time.Time, []execution.Difference, error)
+	JudgedDifferences(ctx context.Context, account ledger.AccountID, fief fiefs.ID) (time.Time, []execution.Difference, error)
 }
 
 // Judged returns what the owner judges when they approve the fief again (Reapprove). The
@@ -86,13 +86,13 @@ func (l *BudgetLedger) differing(ctx context.Context, fief fiefs.ID, out *Judged
 	if err != nil {
 		return fmt.Errorf("reading the fief: %w", err)
 	}
-	at, found, err := l.store.StandingDifferences(ctx, r.Fief.Account, fief)
+	at, found, err := l.store.JudgedDifferences(ctx, r.Fief.Account, fief)
 	if err != nil {
 		return err //nolint:wrapcheck // the caller says what is read
 	}
-	out.Compared, out.Standing = at, make([]StandingDifference, 0, len(found))
+	out.Compared, out.Standing = at, make([]JudgedDifference, 0, len(found))
 	for i := range found {
-		d := StandingDifference{Difference: found[i]}
+		d := JudgedDifference{Difference: found[i]}
 		if d.Kind.OfOrder() && d.Intent != "" {
 			p, err := l.store.Intent(ctx, d.Intent)
 			if err != nil {

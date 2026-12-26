@@ -1378,6 +1378,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da687165a9be
+  - type: specified_by
+    from: REQ-fiefs-thesis-version
+    to: SCEN-fiefs-thesis-version
+    created_at: 2026-12-24T14:35:32.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e76836f96d8a
+  - type: covered_by
+    from: SYM-gateway-execution-app-gatewaysettings-setting
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T02:26:05.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a08e8e1642a9
+  - type: implements
+    from: SYM-gateway-execution-app-gatewaysettings-setting
+    to: REQ-execution-gateway-durations
+    created_at: 2026-12-25T02:26:05.853Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea51b24033b8
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-keepnote
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:22:27.016Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ddcf5d8490c
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-keepnote
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:22:27.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a7608ed95f4
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-keepnote
+    to: REQ-execution-hand-import-changed
+    created_at: 2026-12-25T21:22:27.315Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-435b8fa60013
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-keepnote
+    to: REQ-execution-hand-missing
+    created_at: 2026-12-25T21:22:27.388Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1c495289dc8
   - type: covered_by
     from: SYM-m1-cmd-core-fiefprices-connectorprices-latestprice
     to: TEST-core-connector-prices
@@ -1462,10 +1511,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-013153ddc00e
-  - type: specified_by
-    from: REQ-fiefs-thesis-version
-    to: SCEN-fiefs-thesis-version
-    created_at: 2026-12-24T14:35:32.523Z
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-faketrading-unwokenagents
+    to: TEST-attention-app-trading
+    created_at: 2026-12-25T03:22:19.452Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-e76836f96d8a
+    id: rel-806ec2340d1b
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-worth-look
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:49:33.700Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c03f8461ee65
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-worth-look
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:49:33.823Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a699321aa271
+  - type: covered_by
+    from: SYM-fiefvalue-cmd-core-fiefvalue-overdue
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:20:47.496Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12cafbf019e8
+  - type: implements
+    from: SYM-fiefvalue-cmd-core-fiefvalue-overdue
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T15:20:47.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c50fe349a871
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-therest-add
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:20:30.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-425ac3d6e204
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-therest-add
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:20:30.312Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14beeb387048
+  - type: constrains
+    from: REQ-attention-secondary-missing-prices
+    to: FACT-SUBJECT-ATTENTION-PRICES-MISSING
+    created_at: 2026-12-25T17:16:29.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bbeeb4a94b25
+  - type: specified_by
+    from: REQ-attention-secondary-missing-prices
+    to: SCEN-attention-secondary-missing-prices
+    created_at: 2026-12-25T17:16:29.866Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b42c79f9d362
+  - type: relates_to
+    from: REQ-attention-secondary-missing-prices
+    to: REQ-attention-missing-prices-item
+    created_at: 2026-12-25T17:17:24.788Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7f92fc1c3f4
+  - type: executable_for
+    from: SYM-gateway-cmd-core-fiefclose-test-testanorderwithoutanendgoesoutinitssessionalone
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:10:40.522Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e20d243a81ca

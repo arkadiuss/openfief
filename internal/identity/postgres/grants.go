@@ -24,10 +24,10 @@ func (s *Store) SaveGrant(ctx context.Context, g *identity.Grant) (bool, error) 
 		return false, fmt.Errorf("saving a grant: %w", err)
 	}
 	tag, err := s.db(ctx).Exec(ctx, `
-		INSERT INTO identity.grants (holder_kind, holder_id, target_kind, target_id, created_at)
-		VALUES ($1, $2, $3, $4, $5)
+		INSERT INTO identity.grants (holder_kind, holder_id, target_kind, target_id, created_at, holder_uid)
+		VALUES ($1, $2, $3, $4, $5, NULLIF($6::text, ''))
 		ON CONFLICT (holder_kind, holder_id, target_kind, target_id) WHERE revoked_at IS NULL DO NOTHING`,
-		string(g.Holder.Kind), g.Holder.ID, string(g.Target.Kind), g.Target.ID, g.CreatedAt)
+		string(g.Holder.Kind), g.Holder.ID, string(g.Target.Kind), g.Target.ID, g.CreatedAt, g.HolderUID)
 	if err != nil {
 		return false, fmt.Errorf("saving a grant: %w", err)
 	}
@@ -35,7 +35,7 @@ func (s *Store) SaveGrant(ctx context.Context, g *identity.Grant) (bool, error) 
 }
 
 // grantColumns are the columns scanGrant reads, in its order.
-const grantColumns = `holder_kind, holder_id, target_kind, target_id, created_at, revoked_at`
+const grantColumns = `holder_kind, holder_id, target_kind, target_id, created_at, revoked_at, COALESCE(holder_uid, '')`
 
 // grantFilter is the WHERE condition of the holder and target m selects, over
 // the arguments $1 to $4: a zero side matches every row.
@@ -94,6 +94,37 @@ func (s *Store) Grants(ctx context.Context, m identity.GrantMatch, inForceOnly b
 	return grants, nil
 }
 
+// RevokeReplaced ends, as of at, every grant in force of the view plugin holder that
+// install didn't get, returns them as ended, in creation order, and names install in each
+// of the others that names none.
+func (s *Store) RevokeReplaced(ctx context.Context, holder identity.GrantHolder, install identity.PluginInstall, at time.Time) ([]identity.Grant, error) {
+	return s.revokeReplaced(ctx, "identity.grants", holder, install, at)
+}
+
+// revokeReplaced is RevokeReplaced over table. Both changes see the rows as they were
+// before, and no row is in both.
+func (s *Store) revokeReplaced(ctx context.Context, table string, holder identity.GrantHolder, install identity.PluginInstall, at time.Time) ([]identity.Grant, error) {
+	rows, err := s.db(ctx).Query(ctx, `
+		WITH named AS (
+			UPDATE `+table+` SET holder_uid = $3
+			WHERE revoked_at IS NULL AND holder_kind = $1 AND holder_id = $2 AND holder_uid IS NULL AND created_at >= $4),
+		ended AS (
+			UPDATE `+table+` SET revoked_at = GREATEST($5, created_at)
+			WHERE revoked_at IS NULL AND holder_kind = $1 AND holder_id = $2
+				AND (holder_uid <> $3 OR (holder_uid IS NULL AND created_at < $4))
+			RETURNING *)
+		SELECT `+grantColumns+` FROM ended ORDER BY created_at, id`,
+		string(holder.Kind), holder.ID, install.UID, install.OldestGrant(), at)
+	if err != nil {
+		return nil, fmt.Errorf("revoking the grants of a replaced plugin: %w", err)
+	}
+	ended, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (identity.Grant, error) { return scanGrant(row) })
+	if err != nil {
+		return nil, fmt.Errorf("revoking the grants of a replaced plugin: %w", err)
+	}
+	return ended, nil
+}
+
 // GrantCutoverDone reports whether the cutover to SpiceDB was recorded.
 func (s *Store) GrantCutoverDone(ctx context.Context) (bool, error) {
 	var done bool
@@ -122,7 +153,7 @@ func scanGrant(row pgx.Row, extra ...any) (identity.Grant, error) {
 		created                time.Time
 		revoked                *time.Time
 	)
-	dest := append([]any{&holderKind, &g.Holder.ID, &targetKind, &g.Target.ID, &created, &revoked}, extra...)
+	dest := append([]any{&holderKind, &g.Holder.ID, &targetKind, &g.Target.ID, &created, &revoked, &g.HolderUID}, extra...)
 	if err := row.Scan(dest...); err != nil {
 		return identity.Grant{}, fmt.Errorf("scanning a grant: %w", err)
 	}

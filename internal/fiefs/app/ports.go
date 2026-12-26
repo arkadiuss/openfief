@@ -140,6 +140,10 @@ type Decision struct {
 	// Thesis is the version of its thesis a new fief is approved with, zero for any
 	// other decision.
 	Thesis fiefs.ThesisVersion
+	// AgentUID is the install of the agent's plugin that an approval of the fief, or its
+	// approval again after a stop, leases it to (AgentInstalls), and empty for any
+	// other decision.
+	AgentUID string
 	// Asked is what was asked for, as Asked writes it, so that the same change asked
 	// for again on its approval is known from another one.
 	Asked string
@@ -362,14 +366,18 @@ type Event struct {
 	// "order.settled_at_booked", "fill.booked", or "fill." with why no fief took
 	// it, "breach." with the breach, "flow.valued", "reconciliation." with the
 	// kind of difference, "broker_event.refused", "placement.unknown",
-	// "order.settled_by_owner", "order.ended_by_list", "kept_fill.not_the_fiefs", and "direct_trade.booked" and
-	// "kept_fill.booked_outside", both of no fief. "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
+	// "order.settled_by_owner", "order.ended_by_list", "order.sending" and
+	// "order.cancel_requested", "kept_fill.not_the_fiefs", and "direct_trade.booked" and
+	// "kept_fill.booked_outside", both of no fief. "by_hand." and "held", "missing",
+	// "import_changed" or "not_the_order" are of an order the owner places by hand (D-291).
+	// "kill.recorded", "kill.stands" and "kill.cleared" are of a Scope and of no one fief, as is a fill of an unknown
 	// intent.
 	Kind string
 	Fief fiefs.ID
-	// Thesis is the ID of the fief's thesis and ThesisVersion the number of the version the
-	// fief followed as the change was made, its latest (D-250), 0 when it has none:
-	// for the changes that Fiefs makes.
+	// Thesis is the ID of the fief's thesis and ThesisVersion the number of the version of it
+	// that the fief followed as the change was made, its latest, 0 for none (D-250). Whoever
+	// publishes the event leaves the version out: the core's outbox reads it, for every event
+	// of a fief alike.
 	Thesis        string
 	ThesisVersion int
 	// Voiding is why the fief's approval was voided, for "fief.void_approval". The
@@ -385,24 +393,63 @@ type Event struct {
 	Fill fiefs.FillID
 	// Approval is the owner's approval of the change, if it had one.
 	Approval fiefs.Approval
-	// Session is the owner's session behind a revoke, a close, an order settled at
-	// what is booked or the answer to a kept fill, which need no approval, for the
-	// audit entry (D-250).
+	// Session is the owner's session behind a change that needs no approval, for the
+	// audit entry (D-250): a revoke, a close, a rejection, a denied intent, a kill, the
+	// cancel of their sale, an order settled at what is booked or the answer to a kept
+	// fill.
 	Session OwnerSessionID
+	// By is who made the change when no session of the owner's did: with an approval, too,
+	// it is the core that acts on it.
+	By Party
+	// Policy is the version of the rules an intent was judged by, and Rules those that
+	// denied it, if the change is such a decision (D-242).
+	Policy string
+	Rules  []string
+	// Cause is why, in a word of the domain's, where Kind doesn't say it: what suspended
+	// the fief, what an order's cancel is asked for or that an intent expired.
+	Cause string
+	// Account is the account of what the broker reported of no order of ours, and of an
+	// order.
+	Account ledger.AccountID
+	// Order is our reference of the order at the broker, for the cancel of one whose intent
+	// isn't known.
+	Order string
 	// Reconciliation is the ID of the record that says what differed from the
 	// broker, if the change is one. The numbers are in the record alone.
 	Reconciliation string
 	At             time.Time
 }
 
-// Theses says which version of a thesis the fiefs on it follow, which the thesis context
-// knows.
-type Theses interface {
-	// LatestVersion returns the number of the latest version of the thesis id, or 0 when
-	// there is no such thesis: whoever proposed the fief named it, and an event is made all
-	// the same. It is asked in the transaction of a change, so it makes no network call.
-	LatestVersion(ctx context.Context, id string) (int, error)
+// EventKinds returns every kind of event the use cases of the fiefs publish, for whoever
+// has to handle each.
+func EventKinds() []string {
+	others := []string{"fief.propose", "flow.valued"}
+	events := fiefs.Events()
+	out := make([]string, 0, len(events)+len(others))
+	out = append(out, others...)
+	for _, e := range events {
+		out = append(out, "fief."+string(e))
+	}
+	return out
 }
+
+// Names are whose a fief is, as a record of its changes names it.
+type Names struct {
+	Agent  AgentID
+	Thesis string
+	// Version is zero while no approval holds, as Record's.
+	Version fiefs.ThesisVersion
+}
+
+// Party is who made a change that no session of the owner's did.
+type Party string
+
+// The parties. The zero one is the core itself, acting by its rules or on an approval.
+const (
+	PartyCore   Party = ""
+	PartyAgent  Party = "agent"
+	PartyBroker Party = "broker"
+)
 
 // Outbox takes a change's events into the core's outbox (D-241), in the
 // transaction ctx carries: they are published if and only if the change is

@@ -1330,6 +1330,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-0f8aa9b24074
   - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testeventiskeptwithwhatittellsof
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:17:17.632Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2c432cdc5cf
+  - type: executable_for
     from: SYM-gateway-execution-account-test-account
     to: TEST-execution-compare-account
     created_at: 2026-12-24T12:59:02.783Z
@@ -1392,6 +1399,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da3f125ea71e
+  - type: verified_by
+    from: SCEN-attention-agent-trading-few-items
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:16:04.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5f3212257a22
+  - type: verified_by
+    from: SCEN-attention-agent-trading-few-items
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T03:16:04.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99dd58f0756d
   - type: covered_by
     from: SYM-approval-views-app-answer-approvals-content-checkamount
     to: TEST-approval-formats
@@ -1420,3 +1441,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bb058ebbb3db
+  - type: verified_by
+    from: SCEN-views-mcp-rights-unknown
+    to: TEST-core-mcp-without-key
+    created_at: 2026-12-25T14:44:52.214Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41dbb1676040
+  - type: verified_by
+    from: SCEN-models-unbuilt-feature
+    to: TEST-models-unbuilt-feature
+    created_at: 2026-12-25T15:37:27.414Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-988d951b00c7
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-causeof
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:20:34.829Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-add20cc79599
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-causeof
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:20:34.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1cc5bd71fc35
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-causeof
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:20:34.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26a7f480c948
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-longids-test-wordy-place
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:25:02.483Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-37bcffba8949
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-change-booked
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:48:02.889Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1c9fcf6ef9ae
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-change-booked
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:48:02.991Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a65a85bc5018
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-outsidetrade-filled
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:19:18.786Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca1bea2ac48b
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-outsidetrade-filled
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:19:18.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-789caf1953b7
+  - type: executable_for
+    from: SYM-fp-test-ingest-closeson
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T18:52:16.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c0bd2e865862

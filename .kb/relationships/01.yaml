@@ -1721,6 +1721,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1da2d1d2dd31
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-distinct
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:32:57.006Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44ec988512c7
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-distinct
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:32:57.056Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2fba02136bb7
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-notices-sweep
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:58.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9ac9c2206524
   - type: covered_by
     from: SYM-approval-fiefs-app-asking-fiefterms
     to: TEST-core-fief-approvals
@@ -1763,3 +1784,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f119f5f794e9
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-testareinstalledagentinheritsnofief
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:32:39.796Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73766d2380f5
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-finish
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:33:03.876Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1b776acd8c6
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-finish
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:33:04.062Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ebe71a3d346
+  - type: verified_by
+    from: SCEN-execution-intent-session-close
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:08:57.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b3cbcde4e7f2
+  - type: verified_by
+    from: SCEN-execution-intent-session-close
+    to: TEST-execution-simulated-close
+    created_at: 2026-12-26T02:08:57.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a30f3d58659

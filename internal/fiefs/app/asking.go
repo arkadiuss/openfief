@@ -39,7 +39,7 @@ var (
 var errRehearsed = errors.New("tried")
 
 // rehearsal is the approval a change is tried on. Nothing of it is ever kept.
-const rehearsal fiefs.Approval = "rehearsal"
+const rehearsal fiefs.Approval = "0000000000000000"
 
 // Asking is how the owner asks for the changes of a fief that need their approval, a
 // new fief, a lease change, a move to a more autonomous mode, a looser rule set (D-244) and

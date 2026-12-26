@@ -376,26 +376,6 @@ func (v thesisVersions) ThesisVersion(ctx context.Context, id string, number int
 	return fiefs.ThesisVersion{}, fiefsapp.ErrNoThesisVersion
 }
 
-// latestReader reads the number of a thesis's latest version: the thesis context's store.
-type latestReader interface {
-	LatestVersion(ctx context.Context, id string) (int, error)
-}
-
-// followedTheses tells the fiefs which version of a thesis they follow.
-type followedTheses struct{ theses latestReader }
-
-var _ fiefsapp.Theses = followedTheses{}
-
-// LatestVersion returns the number of the latest version of the thesis id, or 0 when there
-// is no such thesis.
-func (f followedTheses) LatestVersion(ctx context.Context, id string) (int, error) {
-	latest, err := f.theses.LatestVersion(ctx, id)
-	if err != nil && !errors.Is(err, thesis.ErrNotFound) {
-		return 0, fmt.Errorf("reading the thesis: %w", err)
-	}
-	return latest, nil
-}
-
 // fiefLedger makes the changes that touch a fief's intents through the budget ledger.
 type fiefLedger struct{ ledger *executionapp.BudgetLedger }
 

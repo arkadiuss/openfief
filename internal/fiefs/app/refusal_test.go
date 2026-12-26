@@ -33,6 +33,9 @@ func TestRefusalOf(t *testing.T) {
 		{fiefs.ErrNotSettled, app.Refusal{Rule: "open_orders"}, true},
 		{fiefs.ErrLimitNotWider, app.Refusal{Rule: "drawdown_limit"}, true},
 		{fiefs.ErrExitUncovered, app.Refusal{Rule: "exit_reserve"}, true},
+		{fmt.Errorf("activating: %w", app.ErrAgentsOff), app.Refusal{Rule: "agents", Reason: "off"}, true},
+		{app.ErrAgentNotInstalled, app.Refusal{Rule: "agent_installed"}, true},
+		{fmt.Errorf("naming the agent: %w", app.ErrAgentUnknown), app.Refusal{Rule: "agent_installed", Reason: "unknown"}, true},
 		{app.ErrFlowUnvalued, app.Refusal{Rule: "fief_value", Reason: "unvalued"}, true},
 		{&fiefs.TransitionError{}, app.Refusal{Rule: "fief_state"}, true},
 		// Waiting for a lock too long is no denial, whatever the change would have said.

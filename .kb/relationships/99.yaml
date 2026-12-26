@@ -1427,6 +1427,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a2ca9da1011d
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-wakeattention-test-testowneristoldofanagentthatisnotstopped
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:36:56.495Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02526ae1c7c0
   - type: specified_by
     from: REQ-decision-d281-5-shortage-suspends-every-fief-it-may-be-of
     to: SCEN-execution-account-compared-exactly
@@ -1462,3 +1469,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-90eb6ff47bcb
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-beginload
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T06:21:13.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b9b8fb3f337
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-unbookedreport-filled
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:19:47.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec1ae0248f9a
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-unbookedreport-filled
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:19:48.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c958fac4644
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-testapluginreplacedwhilethecorewasdownstartswithnothing
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:51:17.452Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2737d8181529
+  - type: verified_by
+    from: SCEN-valuation-eodhd-usage
+    to: TEST-valuation-eodhd-usage
+    created_at: 2026-12-25T21:10:20.242Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-789193b86693

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-market-data-sync-instruments",
+  "sourceFile": "internal/ingest/app/scheduler.go",
+  "symbol": "ScopeSource",
+  "verdict": "keeps",
+  "note": "Keeps: held and targeted instruments go into both scopes; the second method only adds fiefs' instruments for a connector approved for them. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:be0ae03c3f4f1e8052bf453ecf3a53b4a796fd8a6c8900b98532010b944d9fb1",
+  "codeHash": "sha256:07aebc5a61fb7aa2972c5da4d731e7243758e085d33324baf8bbe0cdcd54fe99",
+  "startLine": 94,
+  "endLine": 101,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

@@ -28,10 +28,7 @@ type simulatedVenue struct {
 	loc *time.Location
 }
 
-var (
-	_ executionapp.Calendars = (*simulatedVenue)(nil)
-	_ executionapp.Closes    = (*simulatedVenue)(nil)
-)
+var _ executionapp.Calendars = (*simulatedVenue)(nil)
 
 // Sessions returns the venue's sessions from the price's own to the one of the day it is
 // at the time at. The calendar has no end, since every Monday to Friday is a trading day,

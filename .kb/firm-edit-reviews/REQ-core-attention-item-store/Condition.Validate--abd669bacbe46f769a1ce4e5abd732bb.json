@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-core-attention-item-store",
+  "sourceFile": "internal/attention/item.go",
+  "symbol": "Condition.Validate",
+  "verdict": "keeps",
+  "note": "Keeps: kind, subject, state and history are kept as before; a condition may also say how many of its count matter more, so an acknowledged item opens again for more of those. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:ed7e398af7d40da043c115b5a0f7747af6edcc9b348b8dd7ab7c020b6e6d4293",
+  "codeHash": "sha256:3fb4ca95330600a2fd6d64329605e630d608cdefffc691e64bcb57f88870236b",
+  "startLine": 176,
+  "endLine": 189,
+  "recordedAt": "2026-12-25T22:17:53.327Z"
+}

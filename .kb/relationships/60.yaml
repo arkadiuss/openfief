@@ -1609,3 +1609,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-95dbe0f4d1a3
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-testschedulecheck
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:09:15.163Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c923a255ce6
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-testdayofistheownersday
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:10:07.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-be342a45bf5f
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testlostjobisaskedforagain
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:19:44.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-91733aa57b43
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-manykills-standingkills
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T22:35:17.068Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edd889b1fb08
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-forget-forget
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:11:36.884Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df0c6afc9681
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-forget-forget
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:11:37.059Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-478833853a90
+  - type: verified_by
+    from: SCEN-plugins-eodhd-kept-listing
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:09:55.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8467d85d0a4c
+  - type: implements
+    from: SYM-fq-ingest-scheduler-marketdatascope
+    to: REQ-ingest-unreadable-fief-scope
+    created_at: 2026-12-25T21:16:21.906Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bed24112d934
+  - type: implements
+    from: SYM-fq-ingest-scheduler-marketdatascope
+    to: REQ-ingest-fief-instruments
+    created_at: 2026-12-25T21:16:22.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc24f15c28be
+  - type: covered_by
+    from: SYM-fq-ingest-scheduler-marketdatascope
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T21:16:22.073Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd9f22ea71a0

@@ -92,6 +92,18 @@ func nums(ds ...kernel.Decimal) ([]string, error) {
 	return out, nil
 }
 
+// totalOf returns the total that the report of f says, nil when it gives the price.
+func totalOf(f *execution.Fill) (*string, error) {
+	if f.Total.Currency().IsZero() {
+		return nil, nil //nolint:nilnil // the function says nil for none
+	}
+	n, err := nums(f.Total.Amount())
+	if err != nil {
+		return nil, err
+	}
+	return &n[0], nil
+}
+
 // names returns the rules' names, never nil.
 func names(rules []execution.RuleID) []string {
 	out := make([]string, 0, len(rules))
@@ -273,12 +285,16 @@ func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.T
 		isin, symbol = &code, &i.Instrument.Symbol
 	}
 	trade := said(u.Order.Side, u.Order.Instrument)
+	total, err := totalOf(f)
+	if err != nil {
+		return false, err
+	}
 	tag, err := s.db.Exec(ctx, `
 		INSERT INTO execution.unbooked_fill (
 			account_id, execution_id, intent_id, why, fief_id, broker_order_id, side, isin, symbol,
-			units, price, fee, order_units, order_limit, currency, filled_at, kept_at, fee_currency, said_side, said_isin, said_symbol)
+			units, price, fee, order_units, order_limit, currency, filled_at, kept_at, fee_currency, said_side, said_isin, said_symbol, total)
 		SELECT $1, $2, $3, $4, NULLIF($5, ''), $6, NULLIF($7, ''), $8, $9,
-			$10::numeric, $11::numeric, $12::numeric, $13::numeric, $14::numeric, $15, $16::timestamptz, $17::timestamptz, NULLIF($18, ''), $19, $20, $21
+			$10::numeric, $11::numeric, $12::numeric, $13::numeric, $14::numeric, $15, $16::timestamptz, $17::timestamptz, NULLIF($18, ''), $19, $20, $21, $22::numeric
 		WHERE $4 IN ('outside_fief', 'unexplained') OR NOT EXISTS (
 			SELECT FROM execution.fill f JOIN execution.broker_order o USING (intent_id) WHERE f.account_id = $1 AND f.execution_id = $2
 				AND ($4 NOT IN ('execution_id_taken', 'unknown_intent') OR f.intent_id = $3 OR o.broker_order_id = $6)
@@ -288,7 +304,7 @@ func (s *Store) KeepUnbooked(ctx context.Context, u *app.UnbookedFill, at time.T
 		ON CONFLICT DO NOTHING`,
 		string(u.Order.Account), string(f.ID), string(i.ID), string(u.Why), string(i.Fief), string(u.Order.BrokerID), string(i.Side),
 		isin, symbol, n[0], n[1], n[2], order[0], order[1], f.Price.Currency().String(), storable(f.At), at, f.Fee.Currency().String(),
-		trade[0], trade[1], trade[2])
+		trade[0], trade[1], trade[2], total)
 	if err != nil {
 		return false, fmt.Errorf("writing the fill: %w", err)
 	}
@@ -360,7 +376,7 @@ func (s *Store) Unreadable(ctx context.Context, fief fiefs.ID) ([]app.UnbookedFi
 	rows, err := s.db.Query(ctx, `
 		SELECT u.intent_id, u.account_id, u.broker_order_id, u.order_units::text, u.order_limit::text, u.currency,
 			u.execution_id, u.units::text, u.price::text, u.fee::text, u.filled_at,
-			COALESCE(u.said_side, ''), COALESCE(u.said_isin, ''), COALESCE(u.said_symbol, '')
+			COALESCE(u.said_side, ''), COALESCE(u.said_isin, ''), COALESCE(u.said_symbol, ''), u.total::text
 		FROM execution.unbooked_fill u
 		WHERE u.fief_id = $1 AND u.why = 'unreadable'
 			AND NOT EXISTS (SELECT FROM execution.fill f
@@ -455,7 +471,7 @@ func scanUnbooked(row pgx.CollectableRow) (app.UnbookedFill, error) {
 		f                  fillRow
 	)
 	if err := row.Scan(&intent, &o.Account, &o.Broker, &o.Units, &o.Limit, &currency, &f.ID, &f.Units, &f.Price, &f.Fee, &f.At,
-		&side, &isin, &symbol); err != nil {
+		&side, &isin, &symbol, &f.Total); err != nil {
 		return app.UnbookedFill{}, fmt.Errorf("scanning a kept fill: %w", err)
 	}
 	d := &decoder{}
@@ -481,7 +497,7 @@ const waiting = "('reserved', 'awaiting_approval')"
 // Waiting reads names, states and times only.
 func (s *Store) Waiting(ctx context.Context) ([]app.Waiting, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT intent_id, fief_id, state, submitted_at, expires_at FROM execution.intent
+		SELECT intent_id, fief_id, origin, state, submitted_at, expires_at FROM execution.intent
 		WHERE state IN `+waiting+` ORDER BY submitted_at, intent_id`)
 	if err != nil {
 		return nil, fmt.Errorf("listing the waiting intents: %w", err)
@@ -491,7 +507,7 @@ func (s *Store) Waiting(ctx context.Context) ([]app.Waiting, error) {
 		w       app.Waiting
 		expires *time.Time
 	)
-	_, err = pgx.ForEachRow(rows, []any{&w.Intent, &w.Fief, &w.State, &w.SubmittedAt, &expires}, func() error {
+	_, err = pgx.ForEachRow(rows, []any{&w.Intent, &w.Fief, &w.Origin, &w.State, &w.SubmittedAt, &expires}, func() error {
 		w.SubmittedAt, w.ExpiresAt = w.SubmittedAt.UTC(), timeOf(expires)
 		out = append(out, w)
 		return nil
@@ -548,7 +564,7 @@ const readIntents = `
 		(SELECT json_build_object('account', o.account_id, 'broker', o.broker_order_id, 'units', o.units::text, 'limit', o.limit_price::text,
 				'state', o.state, 'confirmed', o.confirmed_filled::text, 'settled', o.settled, 'forReconciler', o.for_reconciler)
 			FROM execution.broker_order o WHERE o.intent_id = i.intent_id),
-		(SELECT COALESCE(json_agg(json_build_object('id', f.execution_id, 'units', f.units::text, 'price', f.price::text, 'fee', f.fee::text,
+		(SELECT COALESCE(json_agg(json_build_object('id', f.execution_id, 'units', f.units::text, 'price', f.price::text, 'fee', f.fee::text, 'total', f.total::text,
 				'at', f.filled_at) ORDER BY f.seq), '[]')
 			FROM execution.fill f WHERE f.intent_id = i.intent_id),
 		(SELECT COALESCE(json_agg(json_build_object('filled', c.filled::text, 'reference', c.reference, 'at', c.broker_at, 'received', c.received)
@@ -661,10 +677,14 @@ func (s *Store) queueOrder(ctx context.Context, b *pgx.Batch, o *execution.Order
 		if err != nil {
 			return err
 		}
+		total, err := totalOf(f)
+		if err != nil {
+			return err
+		}
 		b.Queue(`
-			INSERT INTO execution.fill (account_id, execution_id, intent_id, seq, units, price, fee, filled_at, booked_at)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-			string(o.Account), string(f.ID), string(o.Intent), j+1, n[0], n[1], n[2], f.At, at)
+			INSERT INTO execution.fill (account_id, execution_id, intent_id, seq, units, price, fee, filled_at, booked_at, total)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+			string(o.Account), string(f.ID), string(o.Intent), j+1, n[0], n[1], n[2], f.At, at, total)
 	}
 	return nil
 }
@@ -757,6 +777,7 @@ type fillRow struct {
 	Units string    `json:"units"`
 	Price string    `json:"price"`
 	Fee   string    `json:"fee"`
+	Total *string   `json:"total"`
 	At    time.Time `json:"at"`
 }
 
@@ -826,8 +847,13 @@ func (r *intentRow) confirm(d *decoder, o *execution.Order) {
 
 // fill decodes the row.
 func (r *fillRow) fill(d *decoder) execution.Fill {
+	var total kernel.Money
+	if r.Total != nil {
+		total = d.money(*r.Total)
+	}
 	return execution.Fill{
-		ID: fiefs.FillID(r.ID), Quantity: decode(d, r.Units, kernel.ParseQuantity), Price: d.money(r.Price), Fee: d.money(r.Fee), At: r.At.UTC(),
+		Total: total,
+		ID:    fiefs.FillID(r.ID), Quantity: decode(d, r.Units, kernel.ParseQuantity), Price: d.money(r.Price), Fee: d.money(r.Fee), At: r.At.UTC(),
 	}
 }
 

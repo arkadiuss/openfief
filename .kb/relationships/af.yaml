@@ -1827,16 +1827,16 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-305eb3944170
   - type: executable_for
-    from: SYM-m1-cmd-core-fiefrateflood-test-testanattemptstayswhileitcounts
-    to: TEST-core-fief-rate-flood
-    created_at: 2026-12-25T03:38:03.481Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5dd8ae76cc02
-  - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fake-test-stream-recv
     to: TEST-identity-reconcile-at-once
     created_at: 2026-12-25T01:46:15.418Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3698b0401476
+  - type: executable_for
+    from: SYM-m1-attention-app-tradingdays-test-testadirecttradekeepsitsitem
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:24:02.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-525b16abbb21

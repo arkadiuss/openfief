@@ -1028,6 +1028,61 @@ func (x *FiefThesis) GetLatestVersion() int32 {
 	return 0
 }
 
+// FiefTradable is an instrument a fief may trade.
+type FiefTradable struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Instrument *Instrument            `protobuf:"bytes,1,opt,name=instrument,proto3" json:"instrument,omitempty"`
+	// Whether a close of it from the last 30 days is stored. Without one its
+	// rules and its value have no price to go by.
+	Priced        bool `protobuf:"varint,2,opt,name=priced,proto3" json:"priced,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FiefTradable) Reset() {
+	*x = FiefTradable{}
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FiefTradable) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FiefTradable) ProtoMessage() {}
+
+func (x *FiefTradable) ProtoReflect() protoreflect.Message {
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FiefTradable.ProtoReflect.Descriptor instead.
+func (*FiefTradable) Descriptor() ([]byte, []int) {
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *FiefTradable) GetInstrument() *Instrument {
+	if x != nil {
+		return x.Instrument
+	}
+	return nil
+}
+
+func (x *FiefTradable) GetPriced() bool {
+	if x != nil {
+		return x.Priced
+	}
+	return false
+}
+
 // FiefHolding is what a fief holds of an instrument.
 type FiefHolding struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
@@ -1043,7 +1098,7 @@ type FiefHolding struct {
 
 func (x *FiefHolding) Reset() {
 	*x = FiefHolding{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[3]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1055,7 +1110,7 @@ func (x *FiefHolding) String() string {
 func (*FiefHolding) ProtoMessage() {}
 
 func (x *FiefHolding) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[3]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1068,7 +1123,7 @@ func (x *FiefHolding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefHolding.ProtoReflect.Descriptor instead.
 func (*FiefHolding) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{3}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *FiefHolding) GetInstrument() *Instrument {
@@ -1118,7 +1173,7 @@ type FiefReservation struct {
 
 func (x *FiefReservation) Reset() {
 	*x = FiefReservation{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[4]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1130,7 +1185,7 @@ func (x *FiefReservation) String() string {
 func (*FiefReservation) ProtoMessage() {}
 
 func (x *FiefReservation) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[4]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1143,7 +1198,7 @@ func (x *FiefReservation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefReservation.ProtoReflect.Descriptor instead.
 func (*FiefReservation) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{4}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *FiefReservation) GetId() string {
@@ -1199,7 +1254,7 @@ type FiefKill struct {
 
 func (x *FiefKill) Reset() {
 	*x = FiefKill{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[5]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1211,7 +1266,7 @@ func (x *FiefKill) String() string {
 func (*FiefKill) ProtoMessage() {}
 
 func (x *FiefKill) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[5]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1224,7 +1279,7 @@ func (x *FiefKill) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefKill.ProtoReflect.Descriptor instead.
 func (*FiefKill) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{5}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *FiefKill) GetScope() FiefKillScope {
@@ -1277,14 +1332,17 @@ type Fief struct {
 	Voided FiefVoiding `protobuf:"varint,21,opt,name=voided,proto3,enum=openfief.views.v1.FiefVoiding" json:"voided,omitempty"`
 	Kills  []*FiefKill `protobuf:"bytes,22,rep,name=kills,proto3" json:"kills,omitempty"`
 	// When a revoked fief handed its holdings over to the owner (D-239).
-	HandedOverAt  *timestamppb.Timestamp `protobuf:"bytes,23,opt,name=handed_over_at,json=handedOverAt,proto3" json:"handed_over_at,omitempty"`
+	HandedOverAt *timestamppb.Timestamp `protobuf:"bytes,23,opt,name=handed_over_at,json=handedOverAt,proto3" json:"handed_over_at,omitempty"`
+	// The instruments it may trade, by the rule set that holds (D-240). Only
+	// GetFief gives them; empty while it has none or is over.
+	Tradable      []*FiefTradable `protobuf:"bytes,24,rep,name=tradable,proto3" json:"tradable,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Fief) Reset() {
 	*x = Fief{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[6]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1296,7 +1354,7 @@ func (x *Fief) String() string {
 func (*Fief) ProtoMessage() {}
 
 func (x *Fief) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[6]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1309,7 +1367,7 @@ func (x *Fief) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Fief.ProtoReflect.Descriptor instead.
 func (*Fief) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{6}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Fief) GetId() string {
@@ -1473,6 +1531,13 @@ func (x *Fief) GetHandedOverAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Fief) GetTradable() []*FiefTradable {
+	if x != nil {
+		return x.Tradable
+	}
+	return nil
+}
+
 // FiefDecision is a decision of the rules on an order (D-242).
 type FiefDecision struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
@@ -1492,7 +1557,7 @@ type FiefDecision struct {
 
 func (x *FiefDecision) Reset() {
 	*x = FiefDecision{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[7]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1504,7 +1569,7 @@ func (x *FiefDecision) String() string {
 func (*FiefDecision) ProtoMessage() {}
 
 func (x *FiefDecision) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[7]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1517,7 +1582,7 @@ func (x *FiefDecision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefDecision.ProtoReflect.Descriptor instead.
 func (*FiefDecision) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{7}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *FiefDecision) GetAllowed() bool {
@@ -1576,7 +1641,7 @@ type FiefFill struct {
 
 func (x *FiefFill) Reset() {
 	*x = FiefFill{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[8]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1588,7 +1653,7 @@ func (x *FiefFill) String() string {
 func (*FiefFill) ProtoMessage() {}
 
 func (x *FiefFill) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[8]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1601,7 +1666,7 @@ func (x *FiefFill) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefFill.ProtoReflect.Descriptor instead.
 func (*FiefFill) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{8}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *FiefFill) GetId() string {
@@ -1675,7 +1740,7 @@ type FiefOrder struct {
 
 func (x *FiefOrder) Reset() {
 	*x = FiefOrder{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[9]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1687,7 +1752,7 @@ func (x *FiefOrder) String() string {
 func (*FiefOrder) ProtoMessage() {}
 
 func (x *FiefOrder) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[9]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1700,7 +1765,7 @@ func (x *FiefOrder) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefOrder.ProtoReflect.Descriptor instead.
 func (*FiefOrder) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{9}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *FiefOrder) GetId() string {
@@ -1829,7 +1894,7 @@ type FiefTransition struct {
 
 func (x *FiefTransition) Reset() {
 	*x = FiefTransition{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[10]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1841,7 +1906,7 @@ func (x *FiefTransition) String() string {
 func (*FiefTransition) ProtoMessage() {}
 
 func (x *FiefTransition) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[10]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1854,7 +1919,7 @@ func (x *FiefTransition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefTransition.ProtoReflect.Descriptor instead.
 func (*FiefTransition) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{10}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *FiefTransition) GetFrom() FiefState {
@@ -1906,7 +1971,7 @@ type FiefTermsDecision struct {
 
 func (x *FiefTermsDecision) Reset() {
 	*x = FiefTermsDecision{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[11]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1918,7 +1983,7 @@ func (x *FiefTermsDecision) String() string {
 func (*FiefTermsDecision) ProtoMessage() {}
 
 func (x *FiefTermsDecision) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[11]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1931,7 +1996,7 @@ func (x *FiefTermsDecision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefTermsDecision.ProtoReflect.Descriptor instead.
 func (*FiefTermsDecision) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{11}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *FiefTermsDecision) GetEvent() FiefTermsEvent {
@@ -2002,7 +2067,7 @@ type FiefBreach struct {
 
 func (x *FiefBreach) Reset() {
 	*x = FiefBreach{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[12]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2014,7 +2079,7 @@ func (x *FiefBreach) String() string {
 func (*FiefBreach) ProtoMessage() {}
 
 func (x *FiefBreach) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[12]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2027,7 +2092,7 @@ func (x *FiefBreach) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefBreach.ProtoReflect.Descriptor instead.
 func (*FiefBreach) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{12}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *FiefBreach) GetKind() FiefBreachKind {
@@ -2060,7 +2125,7 @@ type FiefHistoryEntry struct {
 
 func (x *FiefHistoryEntry) Reset() {
 	*x = FiefHistoryEntry{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[13]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2072,7 +2137,7 @@ func (x *FiefHistoryEntry) String() string {
 func (*FiefHistoryEntry) ProtoMessage() {}
 
 func (x *FiefHistoryEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[13]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2085,7 +2150,7 @@ func (x *FiefHistoryEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FiefHistoryEntry.ProtoReflect.Descriptor instead.
 func (*FiefHistoryEntry) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{13}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *FiefHistoryEntry) GetAt() *timestamppb.Timestamp {
@@ -2161,7 +2226,7 @@ type HasFiefsRequest struct {
 
 func (x *HasFiefsRequest) Reset() {
 	*x = HasFiefsRequest{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[14]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2173,7 +2238,7 @@ func (x *HasFiefsRequest) String() string {
 func (*HasFiefsRequest) ProtoMessage() {}
 
 func (x *HasFiefsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[14]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2186,7 +2251,7 @@ func (x *HasFiefsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HasFiefsRequest.ProtoReflect.Descriptor instead.
 func (*HasFiefsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{14}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *HasFiefsRequest) GetOrigin() string {
@@ -2212,7 +2277,7 @@ type HasFiefsResponse struct {
 
 func (x *HasFiefsResponse) Reset() {
 	*x = HasFiefsResponse{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[15]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2224,7 +2289,7 @@ func (x *HasFiefsResponse) String() string {
 func (*HasFiefsResponse) ProtoMessage() {}
 
 func (x *HasFiefsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[15]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2237,7 +2302,7 @@ func (x *HasFiefsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HasFiefsResponse.ProtoReflect.Descriptor instead.
 func (*HasFiefsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{15}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *HasFiefsResponse) GetAny() bool {
@@ -2261,7 +2326,7 @@ type ListFiefsRequest struct {
 
 func (x *ListFiefsRequest) Reset() {
 	*x = ListFiefsRequest{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[16]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2273,7 +2338,7 @@ func (x *ListFiefsRequest) String() string {
 func (*ListFiefsRequest) ProtoMessage() {}
 
 func (x *ListFiefsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[16]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2286,7 +2351,7 @@ func (x *ListFiefsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFiefsRequest.ProtoReflect.Descriptor instead.
 func (*ListFiefsRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{16}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ListFiefsRequest) GetOrigin() string {
@@ -2328,7 +2393,7 @@ type ListFiefsResponse struct {
 
 func (x *ListFiefsResponse) Reset() {
 	*x = ListFiefsResponse{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[17]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2340,7 +2405,7 @@ func (x *ListFiefsResponse) String() string {
 func (*ListFiefsResponse) ProtoMessage() {}
 
 func (x *ListFiefsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[17]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2353,7 +2418,7 @@ func (x *ListFiefsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFiefsResponse.ProtoReflect.Descriptor instead.
 func (*ListFiefsResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{17}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ListFiefsResponse) GetFiefs() []*Fief {
@@ -2381,7 +2446,7 @@ type GetFiefRequest struct {
 
 func (x *GetFiefRequest) Reset() {
 	*x = GetFiefRequest{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[18]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2393,7 +2458,7 @@ func (x *GetFiefRequest) String() string {
 func (*GetFiefRequest) ProtoMessage() {}
 
 func (x *GetFiefRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[18]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2406,7 +2471,7 @@ func (x *GetFiefRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFiefRequest.ProtoReflect.Descriptor instead.
 func (*GetFiefRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{18}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetFiefRequest) GetOrigin() string {
@@ -2439,7 +2504,7 @@ type GetFiefResponse struct {
 
 func (x *GetFiefResponse) Reset() {
 	*x = GetFiefResponse{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[19]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2451,7 +2516,7 @@ func (x *GetFiefResponse) String() string {
 func (*GetFiefResponse) ProtoMessage() {}
 
 func (x *GetFiefResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[19]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2464,7 +2529,7 @@ func (x *GetFiefResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFiefResponse.ProtoReflect.Descriptor instead.
 func (*GetFiefResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{19}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *GetFiefResponse) GetFief() *Fief {
@@ -2491,7 +2556,7 @@ type ListFiefOrdersRequest struct {
 
 func (x *ListFiefOrdersRequest) Reset() {
 	*x = ListFiefOrdersRequest{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[20]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2503,7 +2568,7 @@ func (x *ListFiefOrdersRequest) String() string {
 func (*ListFiefOrdersRequest) ProtoMessage() {}
 
 func (x *ListFiefOrdersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[20]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2516,7 +2581,7 @@ func (x *ListFiefOrdersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFiefOrdersRequest.ProtoReflect.Descriptor instead.
 func (*ListFiefOrdersRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{20}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListFiefOrdersRequest) GetOrigin() string {
@@ -2572,7 +2637,7 @@ type ListFiefOrdersResponse struct {
 
 func (x *ListFiefOrdersResponse) Reset() {
 	*x = ListFiefOrdersResponse{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[21]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2584,7 +2649,7 @@ func (x *ListFiefOrdersResponse) String() string {
 func (*ListFiefOrdersResponse) ProtoMessage() {}
 
 func (x *ListFiefOrdersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[21]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2597,7 +2662,7 @@ func (x *ListFiefOrdersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFiefOrdersResponse.ProtoReflect.Descriptor instead.
 func (*ListFiefOrdersResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{21}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ListFiefOrdersResponse) GetOrders() []*FiefOrder {
@@ -2629,7 +2694,7 @@ type ListFiefHistoryRequest struct {
 
 func (x *ListFiefHistoryRequest) Reset() {
 	*x = ListFiefHistoryRequest{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[22]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2641,7 +2706,7 @@ func (x *ListFiefHistoryRequest) String() string {
 func (*ListFiefHistoryRequest) ProtoMessage() {}
 
 func (x *ListFiefHistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[22]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2654,7 +2719,7 @@ func (x *ListFiefHistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFiefHistoryRequest.ProtoReflect.Descriptor instead.
 func (*ListFiefHistoryRequest) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{22}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListFiefHistoryRequest) GetOrigin() string {
@@ -2703,7 +2768,7 @@ type ListFiefHistoryResponse struct {
 
 func (x *ListFiefHistoryResponse) Reset() {
 	*x = ListFiefHistoryResponse{}
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[23]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2715,7 +2780,7 @@ func (x *ListFiefHistoryResponse) String() string {
 func (*ListFiefHistoryResponse) ProtoMessage() {}
 
 func (x *ListFiefHistoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[23]
+	mi := &file_openfief_views_v1_fief_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2728,7 +2793,7 @@ func (x *ListFiefHistoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFiefHistoryResponse.ProtoReflect.Descriptor instead.
 func (*ListFiefHistoryResponse) Descriptor() ([]byte, []int) {
-	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{23}
+	return file_openfief_views_v1_fief_service_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ListFiefHistoryResponse) GetEntries() []*FiefHistoryEntry {
@@ -2777,7 +2842,12 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\finvalidation\x18\x06 \x03(\tR\finvalidation\x12\x18\n" +
 	"\asources\x18\a \x03(\tR\asources\x12)\n" +
 	"\x10approved_version\x18\b \x01(\x05R\x0fapprovedVersion\x12%\n" +
-	"\x0elatest_version\x18\t \x01(\x05R\rlatestVersion\"\xd3\x01\n" +
+	"\x0elatest_version\x18\t \x01(\x05R\rlatestVersion\"e\n" +
+	"\fFiefTradable\x12=\n" +
+	"\n" +
+	"instrument\x18\x01 \x01(\v2\x1d.openfief.views.v1.InstrumentR\n" +
+	"instrument\x12\x16\n" +
+	"\x06priced\x18\x02 \x01(\bR\x06priced\"\xd3\x01\n" +
 	"\vFiefHolding\x12=\n" +
 	"\n" +
 	"instrument\x18\x01 \x01(\v2\x1d.openfief.views.v1.InstrumentR\n" +
@@ -2797,7 +2867,7 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x04held\x18\x06 \x01(\v2\x18.openfief.views.v1.MoneyR\x04held\"{\n" +
 	"\bFiefKill\x126\n" +
 	"\x05scope\x18\x01 \x01(\x0e2 .openfief.views.v1.FiefKillScopeR\x05scope\x127\n" +
-	"\tkilled_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bkilledAt\"\xe2\b\n" +
+	"\tkilled_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bkilledAt\"\x9f\t\n" +
 	"\x04Fief\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x122\n" +
 	"\x05state\x18\x02 \x01(\x0e2\x1c.openfief.views.v1.FiefStateR\x05state\x12;\n" +
@@ -2829,7 +2899,8 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"suspension\x126\n" +
 	"\x06voided\x18\x15 \x01(\x0e2\x1e.openfief.views.v1.FiefVoidingR\x06voided\x121\n" +
 	"\x05kills\x18\x16 \x03(\v2\x1b.openfief.views.v1.FiefKillR\x05kills\x12@\n" +
-	"\x0ehanded_over_at\x18\x17 \x01(\v2\x1a.google.protobuf.TimestampR\fhandedOverAt\"\x99\x02\n" +
+	"\x0ehanded_over_at\x18\x17 \x01(\v2\x1a.google.protobuf.TimestampR\fhandedOverAt\x12;\n" +
+	"\btradable\x18\x18 \x03(\v2\x1f.openfief.views.v1.FiefTradableR\btradable\"\x99\x02\n" +
 	"\fFiefDecision\x12\x18\n" +
 	"\aallowed\x18\x01 \x01(\bR\aallowed\x12\x14\n" +
 	"\x05rules\x18\x02 \x03(\tR\x05rules\x12%\n" +
@@ -3033,7 +3104,7 @@ func file_openfief_views_v1_fief_service_proto_rawDescGZIP() []byte {
 }
 
 var file_openfief_views_v1_fief_service_proto_enumTypes = make([]protoimpl.EnumInfo, 11)
-var file_openfief_views_v1_fief_service_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_openfief_views_v1_fief_service_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_openfief_views_v1_fief_service_proto_goTypes = []any{
 	(FiefState)(0),                  // 0: openfief.views.v1.FiefState
 	(FiefMode)(0),                   // 1: openfief.views.v1.FiefMode
@@ -3049,111 +3120,114 @@ var file_openfief_views_v1_fief_service_proto_goTypes = []any{
 	(*FiefUsage)(nil),               // 11: openfief.views.v1.FiefUsage
 	(*FiefValue)(nil),               // 12: openfief.views.v1.FiefValue
 	(*FiefThesis)(nil),              // 13: openfief.views.v1.FiefThesis
-	(*FiefHolding)(nil),             // 14: openfief.views.v1.FiefHolding
-	(*FiefReservation)(nil),         // 15: openfief.views.v1.FiefReservation
-	(*FiefKill)(nil),                // 16: openfief.views.v1.FiefKill
-	(*Fief)(nil),                    // 17: openfief.views.v1.Fief
-	(*FiefDecision)(nil),            // 18: openfief.views.v1.FiefDecision
-	(*FiefFill)(nil),                // 19: openfief.views.v1.FiefFill
-	(*FiefOrder)(nil),               // 20: openfief.views.v1.FiefOrder
-	(*FiefTransition)(nil),          // 21: openfief.views.v1.FiefTransition
-	(*FiefTermsDecision)(nil),       // 22: openfief.views.v1.FiefTermsDecision
-	(*FiefBreach)(nil),              // 23: openfief.views.v1.FiefBreach
-	(*FiefHistoryEntry)(nil),        // 24: openfief.views.v1.FiefHistoryEntry
-	(*HasFiefsRequest)(nil),         // 25: openfief.views.v1.HasFiefsRequest
-	(*HasFiefsResponse)(nil),        // 26: openfief.views.v1.HasFiefsResponse
-	(*ListFiefsRequest)(nil),        // 27: openfief.views.v1.ListFiefsRequest
-	(*ListFiefsResponse)(nil),       // 28: openfief.views.v1.ListFiefsResponse
-	(*GetFiefRequest)(nil),          // 29: openfief.views.v1.GetFiefRequest
-	(*GetFiefResponse)(nil),         // 30: openfief.views.v1.GetFiefResponse
-	(*ListFiefOrdersRequest)(nil),   // 31: openfief.views.v1.ListFiefOrdersRequest
-	(*ListFiefOrdersResponse)(nil),  // 32: openfief.views.v1.ListFiefOrdersResponse
-	(*ListFiefHistoryRequest)(nil),  // 33: openfief.views.v1.ListFiefHistoryRequest
-	(*ListFiefHistoryResponse)(nil), // 34: openfief.views.v1.ListFiefHistoryResponse
-	(*Money)(nil),                   // 35: openfief.views.v1.Money
-	(*Instrument)(nil),              // 36: openfief.views.v1.Instrument
-	(*timestamppb.Timestamp)(nil),   // 37: google.protobuf.Timestamp
+	(*FiefTradable)(nil),            // 14: openfief.views.v1.FiefTradable
+	(*FiefHolding)(nil),             // 15: openfief.views.v1.FiefHolding
+	(*FiefReservation)(nil),         // 16: openfief.views.v1.FiefReservation
+	(*FiefKill)(nil),                // 17: openfief.views.v1.FiefKill
+	(*Fief)(nil),                    // 18: openfief.views.v1.Fief
+	(*FiefDecision)(nil),            // 19: openfief.views.v1.FiefDecision
+	(*FiefFill)(nil),                // 20: openfief.views.v1.FiefFill
+	(*FiefOrder)(nil),               // 21: openfief.views.v1.FiefOrder
+	(*FiefTransition)(nil),          // 22: openfief.views.v1.FiefTransition
+	(*FiefTermsDecision)(nil),       // 23: openfief.views.v1.FiefTermsDecision
+	(*FiefBreach)(nil),              // 24: openfief.views.v1.FiefBreach
+	(*FiefHistoryEntry)(nil),        // 25: openfief.views.v1.FiefHistoryEntry
+	(*HasFiefsRequest)(nil),         // 26: openfief.views.v1.HasFiefsRequest
+	(*HasFiefsResponse)(nil),        // 27: openfief.views.v1.HasFiefsResponse
+	(*ListFiefsRequest)(nil),        // 28: openfief.views.v1.ListFiefsRequest
+	(*ListFiefsResponse)(nil),       // 29: openfief.views.v1.ListFiefsResponse
+	(*GetFiefRequest)(nil),          // 30: openfief.views.v1.GetFiefRequest
+	(*GetFiefResponse)(nil),         // 31: openfief.views.v1.GetFiefResponse
+	(*ListFiefOrdersRequest)(nil),   // 32: openfief.views.v1.ListFiefOrdersRequest
+	(*ListFiefOrdersResponse)(nil),  // 33: openfief.views.v1.ListFiefOrdersResponse
+	(*ListFiefHistoryRequest)(nil),  // 34: openfief.views.v1.ListFiefHistoryRequest
+	(*ListFiefHistoryResponse)(nil), // 35: openfief.views.v1.ListFiefHistoryResponse
+	(*Money)(nil),                   // 36: openfief.views.v1.Money
+	(*Instrument)(nil),              // 37: openfief.views.v1.Instrument
+	(*timestamppb.Timestamp)(nil),   // 38: google.protobuf.Timestamp
 }
 var file_openfief_views_v1_fief_service_proto_depIdxs = []int32{
-	35, // 0: openfief.views.v1.FiefUsage.reserved:type_name -> openfief.views.v1.Money
-	35, // 1: openfief.views.v1.FiefUsage.cost:type_name -> openfief.views.v1.Money
-	35, // 2: openfief.views.v1.FiefUsage.exit_reserve:type_name -> openfief.views.v1.Money
-	35, // 3: openfief.views.v1.FiefUsage.shortfall:type_name -> openfief.views.v1.Money
-	35, // 4: openfief.views.v1.FiefUsage.total:type_name -> openfief.views.v1.Money
-	35, // 5: openfief.views.v1.FiefUsage.left:type_name -> openfief.views.v1.Money
-	35, // 6: openfief.views.v1.FiefValue.value:type_name -> openfief.views.v1.Money
-	35, // 7: openfief.views.v1.FiefValue.peak:type_name -> openfief.views.v1.Money
-	36, // 8: openfief.views.v1.FiefHolding.instrument:type_name -> openfief.views.v1.Instrument
-	35, // 9: openfief.views.v1.FiefHolding.cost:type_name -> openfief.views.v1.Money
-	35, // 10: openfief.views.v1.FiefHolding.exit_reserve:type_name -> openfief.views.v1.Money
-	5,  // 11: openfief.views.v1.FiefReservation.side:type_name -> openfief.views.v1.TradeSide
-	36, // 12: openfief.views.v1.FiefReservation.instrument:type_name -> openfief.views.v1.Instrument
-	35, // 13: openfief.views.v1.FiefReservation.limit_price:type_name -> openfief.views.v1.Money
-	35, // 14: openfief.views.v1.FiefReservation.held:type_name -> openfief.views.v1.Money
-	6,  // 15: openfief.views.v1.FiefKill.scope:type_name -> openfief.views.v1.FiefKillScope
-	37, // 16: openfief.views.v1.FiefKill.killed_at:type_name -> google.protobuf.Timestamp
-	0,  // 17: openfief.views.v1.Fief.state:type_name -> openfief.views.v1.FiefState
-	37, // 18: openfief.views.v1.Fief.state_since:type_name -> google.protobuf.Timestamp
-	1,  // 19: openfief.views.v1.Fief.mode:type_name -> openfief.views.v1.FiefMode
-	35, // 20: openfief.views.v1.Fief.lease:type_name -> openfief.views.v1.Money
-	4,  // 21: openfief.views.v1.Fief.gains:type_name -> openfief.views.v1.FiefGains
-	35, // 22: openfief.views.v1.Fief.ceiling:type_name -> openfief.views.v1.Money
-	11, // 23: openfief.views.v1.Fief.usage:type_name -> openfief.views.v1.FiefUsage
-	12, // 24: openfief.views.v1.Fief.value:type_name -> openfief.views.v1.FiefValue
-	13, // 25: openfief.views.v1.Fief.thesis:type_name -> openfief.views.v1.FiefThesis
-	14, // 26: openfief.views.v1.Fief.holdings:type_name -> openfief.views.v1.FiefHolding
-	15, // 27: openfief.views.v1.Fief.reservations:type_name -> openfief.views.v1.FiefReservation
-	2,  // 28: openfief.views.v1.Fief.suspension:type_name -> openfief.views.v1.FiefSuspension
-	3,  // 29: openfief.views.v1.Fief.voided:type_name -> openfief.views.v1.FiefVoiding
-	16, // 30: openfief.views.v1.Fief.kills:type_name -> openfief.views.v1.FiefKill
-	37, // 31: openfief.views.v1.Fief.handed_over_at:type_name -> google.protobuf.Timestamp
-	35, // 32: openfief.views.v1.FiefDecision.quote_price:type_name -> openfief.views.v1.Money
-	8,  // 33: openfief.views.v1.FiefDecision.quote_basis:type_name -> openfief.views.v1.FiefQuoteBasis
-	35, // 34: openfief.views.v1.FiefFill.price:type_name -> openfief.views.v1.Money
-	35, // 35: openfief.views.v1.FiefFill.fee:type_name -> openfief.views.v1.Money
-	37, // 36: openfief.views.v1.FiefFill.filled_at:type_name -> google.protobuf.Timestamp
-	7,  // 37: openfief.views.v1.FiefOrder.status:type_name -> openfief.views.v1.FiefOrderStatus
-	37, // 38: openfief.views.v1.FiefOrder.submitted_at:type_name -> google.protobuf.Timestamp
-	5,  // 39: openfief.views.v1.FiefOrder.side:type_name -> openfief.views.v1.TradeSide
-	36, // 40: openfief.views.v1.FiefOrder.instrument:type_name -> openfief.views.v1.Instrument
-	35, // 41: openfief.views.v1.FiefOrder.limit_price:type_name -> openfief.views.v1.Money
-	37, // 42: openfief.views.v1.FiefOrder.expires_at:type_name -> google.protobuf.Timestamp
-	18, // 43: openfief.views.v1.FiefOrder.decision:type_name -> openfief.views.v1.FiefDecision
-	18, // 44: openfief.views.v1.FiefOrder.routing_decision:type_name -> openfief.views.v1.FiefDecision
-	19, // 45: openfief.views.v1.FiefOrder.fills:type_name -> openfief.views.v1.FiefFill
-	0,  // 46: openfief.views.v1.FiefTransition.from:type_name -> openfief.views.v1.FiefState
-	0,  // 47: openfief.views.v1.FiefTransition.to:type_name -> openfief.views.v1.FiefState
-	2,  // 48: openfief.views.v1.FiefTransition.suspension:type_name -> openfief.views.v1.FiefSuspension
-	3,  // 49: openfief.views.v1.FiefTransition.voided:type_name -> openfief.views.v1.FiefVoiding
-	9,  // 50: openfief.views.v1.FiefTermsDecision.event:type_name -> openfief.views.v1.FiefTermsEvent
-	1,  // 51: openfief.views.v1.FiefTermsDecision.mode:type_name -> openfief.views.v1.FiefMode
-	35, // 52: openfief.views.v1.FiefTermsDecision.lease:type_name -> openfief.views.v1.Money
-	4,  // 53: openfief.views.v1.FiefTermsDecision.gains:type_name -> openfief.views.v1.FiefGains
-	35, // 54: openfief.views.v1.FiefTermsDecision.ceiling:type_name -> openfief.views.v1.Money
-	10, // 55: openfief.views.v1.FiefBreach.kind:type_name -> openfief.views.v1.FiefBreachKind
-	37, // 56: openfief.views.v1.FiefHistoryEntry.at:type_name -> google.protobuf.Timestamp
-	21, // 57: openfief.views.v1.FiefHistoryEntry.transition:type_name -> openfief.views.v1.FiefTransition
-	22, // 58: openfief.views.v1.FiefHistoryEntry.terms:type_name -> openfief.views.v1.FiefTermsDecision
-	23, // 59: openfief.views.v1.FiefHistoryEntry.breach:type_name -> openfief.views.v1.FiefBreach
-	17, // 60: openfief.views.v1.ListFiefsResponse.fiefs:type_name -> openfief.views.v1.Fief
-	17, // 61: openfief.views.v1.GetFiefResponse.fief:type_name -> openfief.views.v1.Fief
-	20, // 62: openfief.views.v1.ListFiefOrdersResponse.orders:type_name -> openfief.views.v1.FiefOrder
-	24, // 63: openfief.views.v1.ListFiefHistoryResponse.entries:type_name -> openfief.views.v1.FiefHistoryEntry
-	25, // 64: openfief.views.v1.FiefService.HasFiefs:input_type -> openfief.views.v1.HasFiefsRequest
-	27, // 65: openfief.views.v1.FiefService.ListFiefs:input_type -> openfief.views.v1.ListFiefsRequest
-	29, // 66: openfief.views.v1.FiefService.GetFief:input_type -> openfief.views.v1.GetFiefRequest
-	31, // 67: openfief.views.v1.FiefService.ListFiefOrders:input_type -> openfief.views.v1.ListFiefOrdersRequest
-	33, // 68: openfief.views.v1.FiefService.ListFiefHistory:input_type -> openfief.views.v1.ListFiefHistoryRequest
-	26, // 69: openfief.views.v1.FiefService.HasFiefs:output_type -> openfief.views.v1.HasFiefsResponse
-	28, // 70: openfief.views.v1.FiefService.ListFiefs:output_type -> openfief.views.v1.ListFiefsResponse
-	30, // 71: openfief.views.v1.FiefService.GetFief:output_type -> openfief.views.v1.GetFiefResponse
-	32, // 72: openfief.views.v1.FiefService.ListFiefOrders:output_type -> openfief.views.v1.ListFiefOrdersResponse
-	34, // 73: openfief.views.v1.FiefService.ListFiefHistory:output_type -> openfief.views.v1.ListFiefHistoryResponse
-	69, // [69:74] is the sub-list for method output_type
-	64, // [64:69] is the sub-list for method input_type
-	64, // [64:64] is the sub-list for extension type_name
-	64, // [64:64] is the sub-list for extension extendee
-	0,  // [0:64] is the sub-list for field type_name
+	36, // 0: openfief.views.v1.FiefUsage.reserved:type_name -> openfief.views.v1.Money
+	36, // 1: openfief.views.v1.FiefUsage.cost:type_name -> openfief.views.v1.Money
+	36, // 2: openfief.views.v1.FiefUsage.exit_reserve:type_name -> openfief.views.v1.Money
+	36, // 3: openfief.views.v1.FiefUsage.shortfall:type_name -> openfief.views.v1.Money
+	36, // 4: openfief.views.v1.FiefUsage.total:type_name -> openfief.views.v1.Money
+	36, // 5: openfief.views.v1.FiefUsage.left:type_name -> openfief.views.v1.Money
+	36, // 6: openfief.views.v1.FiefValue.value:type_name -> openfief.views.v1.Money
+	36, // 7: openfief.views.v1.FiefValue.peak:type_name -> openfief.views.v1.Money
+	37, // 8: openfief.views.v1.FiefTradable.instrument:type_name -> openfief.views.v1.Instrument
+	37, // 9: openfief.views.v1.FiefHolding.instrument:type_name -> openfief.views.v1.Instrument
+	36, // 10: openfief.views.v1.FiefHolding.cost:type_name -> openfief.views.v1.Money
+	36, // 11: openfief.views.v1.FiefHolding.exit_reserve:type_name -> openfief.views.v1.Money
+	5,  // 12: openfief.views.v1.FiefReservation.side:type_name -> openfief.views.v1.TradeSide
+	37, // 13: openfief.views.v1.FiefReservation.instrument:type_name -> openfief.views.v1.Instrument
+	36, // 14: openfief.views.v1.FiefReservation.limit_price:type_name -> openfief.views.v1.Money
+	36, // 15: openfief.views.v1.FiefReservation.held:type_name -> openfief.views.v1.Money
+	6,  // 16: openfief.views.v1.FiefKill.scope:type_name -> openfief.views.v1.FiefKillScope
+	38, // 17: openfief.views.v1.FiefKill.killed_at:type_name -> google.protobuf.Timestamp
+	0,  // 18: openfief.views.v1.Fief.state:type_name -> openfief.views.v1.FiefState
+	38, // 19: openfief.views.v1.Fief.state_since:type_name -> google.protobuf.Timestamp
+	1,  // 20: openfief.views.v1.Fief.mode:type_name -> openfief.views.v1.FiefMode
+	36, // 21: openfief.views.v1.Fief.lease:type_name -> openfief.views.v1.Money
+	4,  // 22: openfief.views.v1.Fief.gains:type_name -> openfief.views.v1.FiefGains
+	36, // 23: openfief.views.v1.Fief.ceiling:type_name -> openfief.views.v1.Money
+	11, // 24: openfief.views.v1.Fief.usage:type_name -> openfief.views.v1.FiefUsage
+	12, // 25: openfief.views.v1.Fief.value:type_name -> openfief.views.v1.FiefValue
+	13, // 26: openfief.views.v1.Fief.thesis:type_name -> openfief.views.v1.FiefThesis
+	15, // 27: openfief.views.v1.Fief.holdings:type_name -> openfief.views.v1.FiefHolding
+	16, // 28: openfief.views.v1.Fief.reservations:type_name -> openfief.views.v1.FiefReservation
+	2,  // 29: openfief.views.v1.Fief.suspension:type_name -> openfief.views.v1.FiefSuspension
+	3,  // 30: openfief.views.v1.Fief.voided:type_name -> openfief.views.v1.FiefVoiding
+	17, // 31: openfief.views.v1.Fief.kills:type_name -> openfief.views.v1.FiefKill
+	38, // 32: openfief.views.v1.Fief.handed_over_at:type_name -> google.protobuf.Timestamp
+	14, // 33: openfief.views.v1.Fief.tradable:type_name -> openfief.views.v1.FiefTradable
+	36, // 34: openfief.views.v1.FiefDecision.quote_price:type_name -> openfief.views.v1.Money
+	8,  // 35: openfief.views.v1.FiefDecision.quote_basis:type_name -> openfief.views.v1.FiefQuoteBasis
+	36, // 36: openfief.views.v1.FiefFill.price:type_name -> openfief.views.v1.Money
+	36, // 37: openfief.views.v1.FiefFill.fee:type_name -> openfief.views.v1.Money
+	38, // 38: openfief.views.v1.FiefFill.filled_at:type_name -> google.protobuf.Timestamp
+	7,  // 39: openfief.views.v1.FiefOrder.status:type_name -> openfief.views.v1.FiefOrderStatus
+	38, // 40: openfief.views.v1.FiefOrder.submitted_at:type_name -> google.protobuf.Timestamp
+	5,  // 41: openfief.views.v1.FiefOrder.side:type_name -> openfief.views.v1.TradeSide
+	37, // 42: openfief.views.v1.FiefOrder.instrument:type_name -> openfief.views.v1.Instrument
+	36, // 43: openfief.views.v1.FiefOrder.limit_price:type_name -> openfief.views.v1.Money
+	38, // 44: openfief.views.v1.FiefOrder.expires_at:type_name -> google.protobuf.Timestamp
+	19, // 45: openfief.views.v1.FiefOrder.decision:type_name -> openfief.views.v1.FiefDecision
+	19, // 46: openfief.views.v1.FiefOrder.routing_decision:type_name -> openfief.views.v1.FiefDecision
+	20, // 47: openfief.views.v1.FiefOrder.fills:type_name -> openfief.views.v1.FiefFill
+	0,  // 48: openfief.views.v1.FiefTransition.from:type_name -> openfief.views.v1.FiefState
+	0,  // 49: openfief.views.v1.FiefTransition.to:type_name -> openfief.views.v1.FiefState
+	2,  // 50: openfief.views.v1.FiefTransition.suspension:type_name -> openfief.views.v1.FiefSuspension
+	3,  // 51: openfief.views.v1.FiefTransition.voided:type_name -> openfief.views.v1.FiefVoiding
+	9,  // 52: openfief.views.v1.FiefTermsDecision.event:type_name -> openfief.views.v1.FiefTermsEvent
+	1,  // 53: openfief.views.v1.FiefTermsDecision.mode:type_name -> openfief.views.v1.FiefMode
+	36, // 54: openfief.views.v1.FiefTermsDecision.lease:type_name -> openfief.views.v1.Money
+	4,  // 55: openfief.views.v1.FiefTermsDecision.gains:type_name -> openfief.views.v1.FiefGains
+	36, // 56: openfief.views.v1.FiefTermsDecision.ceiling:type_name -> openfief.views.v1.Money
+	10, // 57: openfief.views.v1.FiefBreach.kind:type_name -> openfief.views.v1.FiefBreachKind
+	38, // 58: openfief.views.v1.FiefHistoryEntry.at:type_name -> google.protobuf.Timestamp
+	22, // 59: openfief.views.v1.FiefHistoryEntry.transition:type_name -> openfief.views.v1.FiefTransition
+	23, // 60: openfief.views.v1.FiefHistoryEntry.terms:type_name -> openfief.views.v1.FiefTermsDecision
+	24, // 61: openfief.views.v1.FiefHistoryEntry.breach:type_name -> openfief.views.v1.FiefBreach
+	18, // 62: openfief.views.v1.ListFiefsResponse.fiefs:type_name -> openfief.views.v1.Fief
+	18, // 63: openfief.views.v1.GetFiefResponse.fief:type_name -> openfief.views.v1.Fief
+	21, // 64: openfief.views.v1.ListFiefOrdersResponse.orders:type_name -> openfief.views.v1.FiefOrder
+	25, // 65: openfief.views.v1.ListFiefHistoryResponse.entries:type_name -> openfief.views.v1.FiefHistoryEntry
+	26, // 66: openfief.views.v1.FiefService.HasFiefs:input_type -> openfief.views.v1.HasFiefsRequest
+	28, // 67: openfief.views.v1.FiefService.ListFiefs:input_type -> openfief.views.v1.ListFiefsRequest
+	30, // 68: openfief.views.v1.FiefService.GetFief:input_type -> openfief.views.v1.GetFiefRequest
+	32, // 69: openfief.views.v1.FiefService.ListFiefOrders:input_type -> openfief.views.v1.ListFiefOrdersRequest
+	34, // 70: openfief.views.v1.FiefService.ListFiefHistory:input_type -> openfief.views.v1.ListFiefHistoryRequest
+	27, // 71: openfief.views.v1.FiefService.HasFiefs:output_type -> openfief.views.v1.HasFiefsResponse
+	29, // 72: openfief.views.v1.FiefService.ListFiefs:output_type -> openfief.views.v1.ListFiefsResponse
+	31, // 73: openfief.views.v1.FiefService.GetFief:output_type -> openfief.views.v1.GetFiefResponse
+	33, // 74: openfief.views.v1.FiefService.ListFiefOrders:output_type -> openfief.views.v1.ListFiefOrdersResponse
+	35, // 75: openfief.views.v1.FiefService.ListFiefHistory:output_type -> openfief.views.v1.ListFiefHistoryResponse
+	71, // [71:76] is the sub-list for method output_type
+	66, // [66:71] is the sub-list for method input_type
+	66, // [66:66] is the sub-list for extension type_name
+	66, // [66:66] is the sub-list for extension extendee
+	0,  // [0:66] is the sub-list for field type_name
 }
 
 func init() { file_openfief_views_v1_fief_service_proto_init() }
@@ -3162,7 +3236,7 @@ func file_openfief_views_v1_fief_service_proto_init() {
 		return
 	}
 	file_openfief_views_v1_read_service_proto_init()
-	file_openfief_views_v1_fief_service_proto_msgTypes[13].OneofWrappers = []any{
+	file_openfief_views_v1_fief_service_proto_msgTypes[14].OneofWrappers = []any{
 		(*FiefHistoryEntry_Transition)(nil),
 		(*FiefHistoryEntry_Terms)(nil),
 		(*FiefHistoryEntry_Breach)(nil),
@@ -3173,7 +3247,7 @@ func file_openfief_views_v1_fief_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openfief_views_v1_fief_service_proto_rawDesc), len(file_openfief_views_v1_fief_service_proto_rawDesc)),
 			NumEnums:      11,
-			NumMessages:   24,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

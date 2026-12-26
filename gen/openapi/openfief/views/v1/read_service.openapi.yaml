@@ -2180,6 +2180,47 @@ components:
           title: close
       title: MarketQuotePoint
       additionalProperties: false
+    openfief.views.v1.MissingPrices:
+      type: object
+      properties:
+        kind:
+          allOf:
+            - $ref: '#/components/schemas/openfief.views.v1.MissingPricesKind'
+          title: kind
+        count:
+          type: integer
+          title: count
+          format: int32
+        lastAt:
+          type: string
+          title: last_at
+          description: When the latest sync that missed any for this reason ended.
+        secondaryOnly:
+          type: boolean
+          title: secondary_only
+          description: |-
+            None of the 24 hours' syncs missed one the owner holds or targets in
+             the model portfolio for this reason: only ones that a fief may trade or
+             that the connector's configuration alone lists.
+      title: MissingPrices
+      additionalProperties: false
+      description: |-
+        MissingPrices is one reason for missing prices, and how many instruments
+         and indices the worst sync of the 24 hours missed for it.
+    openfief.views.v1.MissingPricesKind:
+      type: string
+      title: MissingPricesKind
+      enum:
+        - MISSING_PRICES_KIND_UNSPECIFIED
+        - MISSING_PRICES_KIND_OTHER
+        - MISSING_PRICES_KIND_QUOTA_USED_UP
+        - MISSING_PRICES_KIND_TOO_MANY_REQUESTS
+        - MISSING_PRICES_KIND_NOT_LISTED
+        - MISSING_PRICES_KIND_SEVERAL_LISTINGS
+        - MISSING_PRICES_KIND_CURRENCY
+      description: |-
+        MissingPricesKind says why a market-data connector got no new prices of
+         some instruments and indices.
     openfief.views.v1.ModelHistoryGap:
       type: string
       title: ModelHistoryGap
@@ -2480,6 +2521,19 @@ components:
           type: boolean
           title: requested_index_readings
           description: Whether its signed manifest declares index readings, approved or not.
+        fiefInstruments:
+          type: boolean
+          title: fief_instruments
+          description: |-
+            Whether each sync also tells it the instruments fiefs may trade: it is a
+             market-data connector, its signed manifest asks for them and its
+             PluginGrant approves that (D-93, D-123).
+        requestedFiefInstruments:
+          type: boolean
+          title: requested_fief_instruments
+          description: |-
+            Whether its signed manifest asks for the instruments fiefs may trade,
+             approved or not.
       title: Plugin
       additionalProperties: false
       description: Plugin is one installed plugin instance.
@@ -2758,6 +2812,28 @@ components:
             Whether the sync keeps failing: at least three attempts in a row
              failed, spanning at least fifteen minutes, which raises an attention
              item of kind "connector-sync-failing" (D-196).
+        lastPricesAt:
+          type: string
+          title: last_prices_at
+          description: |-
+            When the latest successful sync that brought a price or an index level
+             ended, RFC 3339, UTC; empty when none has, or none since the core keeps
+             it.
+        broughtNoPrices:
+          type: boolean
+          title: brought_no_prices
+          description: |-
+            True when the latest successful sync brought no price at all and said
+             that some are missing.
+        missingPrices:
+          type: array
+          items:
+            $ref: '#/components/schemas/openfief.views.v1.MissingPrices'
+          title: missing_prices
+          description: |-
+            Why prices were missing in the 24 hours before the latest successful
+             sync, each kind once; each raises an attention item of kind
+             "prices-missing". Empty when none were.
       title: SyncStatus
       additionalProperties: false
       description: SyncStatus is where a connector instance's syncs stand.

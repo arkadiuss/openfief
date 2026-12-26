@@ -129,6 +129,9 @@ type approvalData struct {
 	// RuleSays is what the refusal means and what the owner can do, empty for a rule this UI
 	// has no words for.
 	RuleSays string
+	// NoPrices says why the instruments of the new fief it asks for would get no price;
+	// empty when a connector is told them, and for every other request.
+	NoPrices string
 	// Unsure reports that the core's answer to the owner's decision never came.
 	Unsure bool
 	// Shown is the digest of what the page shows, which the core checks before the
@@ -314,6 +317,11 @@ func (s *server) approvalPage(w http.ResponseWriter, r *http.Request, sess sessi
 	}
 	// What became of it is known once it has ended, whatever the owner's decision came to.
 	data.Unsure = r.URL.Query().Has(unsureParam) && (data.Status.Open || data.Status.Unused)
+	if data.Status.Open && data.KindID == approvals.KindNewFief {
+		if source := s.fiefPrices(r, sess); !source.Asked {
+			data.NoPrices = source.Says
+		}
+	}
 	s.show(w, r, http.StatusOK, "approval", page{Title: "Approval request", Session: &sess, Data: data})
 }
 

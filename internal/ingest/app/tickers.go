@@ -160,25 +160,28 @@ func (c *Connectors) proposeISINs(ctx context.Context, instance string, tickers 
 }
 
 // marketDataInstances returns the running market-data connector
-// instances, in name order (marketData).
+// instances, in name order (marketDataOf).
 func (c *Connectors) marketDataInstances(ctx context.Context) ([]string, error) {
-	return marketDataInstances(ctx, c.Instances, c.Declarations)
+	return marketDataInstances(ctx, c.Instances, c.Declarations, isMarketData)
 }
 
-// marketDataInstances returns the instances of lister whose declarations say
-// they are market-data connectors, in name order.
-func marketDataInstances(ctx context.Context, lister InstanceLister, decl ConnectorDeclarations) ([]string, error) {
+// isMarketData accepts every market-data connector.
+func isMarketData(d *ingest.Declarations) bool { return d.MarketData }
+
+// marketDataInstances returns the instances of lister that are market-data
+// connectors and that accept takes, in name order.
+func marketDataInstances(ctx context.Context, lister InstanceLister, decl ConnectorDeclarations, accept func(*ingest.Declarations) bool) ([]string, error) {
 	all, err := lister.ConnectorInstances(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("connector instances: %w", err)
 	}
 	var out []string
 	for _, inst := range all {
-		ok, err := marketDataDeclared(ctx, decl, inst)
+		d, err := marketDataOf(ctx, decl, inst)
 		if err != nil {
 			return nil, err
 		}
-		if ok {
+		if accept(&d) {
 			out = append(out, inst)
 		}
 	}
@@ -186,23 +189,22 @@ func marketDataInstances(ctx context.Context, lister InstanceLister, decl Connec
 	return out, nil
 }
 
-// marketData reports whether instance is a market-data connector: its
-// running version's manifest declares it and its grant approves that
-// (D-123). Without Declarations no instance is one.
-func (c *Connectors) marketData(ctx context.Context, instance string) (bool, error) {
-	return marketDataDeclared(ctx, c.Declarations, instance)
-}
-
-// marketDataDeclared is marketData over decl.
-func marketDataDeclared(ctx context.Context, decl ConnectorDeclarations, instance string) (bool, error) {
+// marketDataOf returns what instance declares as a market-data connector: its
+// running version's manifest declares it and its grant approves that (D-123).
+// For any other instance, and without decl, that is nothing, whatever else
+// it declares, but whether it runs.
+func marketDataOf(ctx context.Context, decl ConnectorDeclarations, instance string) (ingest.Declarations, error) {
 	if decl == nil {
-		return false, nil
+		return ingest.Declarations{}, nil
 	}
 	d, err := decl.Declarations(ctx, instance)
 	if err != nil {
-		return false, fmt.Errorf("manifest declarations: %w", err)
+		return ingest.Declarations{}, fmt.Errorf("manifest declarations: %w", err)
 	}
-	return d.MarketData, nil
+	if !d.MarketData {
+		return ingest.Declarations{Runs: d.Runs}, nil
+	}
+	return d, nil
 }
 
 // Tickers is the owner's service for the tickers that connectors report

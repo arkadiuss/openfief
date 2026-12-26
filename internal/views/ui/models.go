@@ -75,7 +75,8 @@ func modelRoles() []roleInfo {
 }
 
 // modelFeatures describes each feature's toggle. NotBuilt is true for one that
-// is stored and does nothing yet, as the agents' does.
+// nothing runs yet, as the agents': the core refuses to turn it on, so the page has no
+// button for it.
 func modelFeatures() []featureInfo {
 	return []featureInfo{
 		{roleAsk, "Ask box model", "Sends the Ask box's questions that are not one of its commands to the model on its route (D-203).", false},

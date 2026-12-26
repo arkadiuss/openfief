@@ -20,7 +20,8 @@ const (
 	// atOnce is how many cancels are sent to the broker at the same time, for each
 	// account.
 	atOnce = 8
-	// dbPatience is how long a halt waits for the database where it can do without.
+	// dbPatience is how long a halt waits for the database where it can do without: any
+	// longer only keeps orders open that the broker's own list can cancel.
 	dbPatience = 2 * time.Second
 )
 
@@ -68,7 +69,7 @@ type OpenSale struct {
 //   - Any other: it stands, and Run goes on, in any replica, with what isn't done: the
 //     fiefs not stopped (ResumeKills), and the orders not cancelled yet (CancelOrders).
 //     Sales may be missing from the list.
-func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (Killed, error) {
+func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope, by fiefsapp.OwnerSessionID) (Killed, error) {
 	if err := scope.Check(); err != nil {
 		return Killed{}, fmt.Errorf("killing: %w", err)
 	}
@@ -82,7 +83,7 @@ func (g *Gateway) Kill(ctx context.Context, scope fiefsapp.Scope) (Killed, error
 			var killed error
 			for range killTries {
 				killed = g.stopAsTold(ctx, func(tell Told) error {
-					return g.ledger.KillEach(ctx, scope, func(fief fiefs.ID, o Outcome) {
+					return g.ledger.KillEach(ctx, scope, by, func(fief fiefs.ID, o Outcome) {
 						out[fief] = o
 						tell(fief, o)
 					})
@@ -250,8 +251,11 @@ func (g *Gateway) Revoke(ctx context.Context, fief fiefs.ID, ownerSession fiefsa
 // confirms unfilled goes back to the fief as units it may sell.
 //
 // It goes out whatever is unavailable, as Cancel does.
-func (g *Gateway) CancelSale(ctx context.Context, s *OpenSale) error {
-	e := &ending{event: execution.EventCancel, sale: true}
+func (g *Gateway) CancelSale(ctx context.Context, s *OpenSale, ownerSession fiefsapp.OwnerSessionID) error {
+	if _, err := ownerSession.Actor(); err != nil {
+		return fmt.Errorf("cancelling an order: %w", err)
+	}
+	e := &ending{event: execution.EventCancel, sale: true, session: ownerSession}
 	switch {
 	case s.Intent != "":
 		e.fief, e.intent = s.Fief, s.Intent
@@ -269,7 +273,8 @@ func (g *Gateway) CancelSale(ctx context.Context, s *OpenSale) error {
 // over already is left as it is, and one the owner placed by hand is refused with
 // ErrNoConnection.
 //
-// An intent not routed yet is released, and so is a routed one whose order was never
+// An intent not routed yet is released, at EventExpire only once it is over
+// (BudgetLedger.Expire), and so is a routed one whose order was never
 // tried. An order the broker has is cancelled, and what it confirms unfilled is
 // released. While a call to the broker has no answer nothing is: the order is cancelled
 // once it turns up, or the intent released once the broker has shown that it never took
@@ -297,6 +302,8 @@ type ending struct {
 	order  OrderKey
 	event  execution.Event
 	sale   bool
+	// session is the owner's, for the cancel of a sale.
+	session fiefsapp.OwnerSessionID
 }
 
 // end does what Cancel and CancelSale do, and keeps what isn't done for Run to go on with
@@ -317,7 +324,7 @@ func (g *Gateway) end(ctx context.Context, e *ending) error {
 // in booking what came of it.
 func (g *Gateway) tryEnd(ctx context.Context, e *ending) (bool, error) {
 	if e.intent == "" {
-		stored, asked := g.request(ctx, []OrderKey{e.order}, e.event), g.cancelAll(ctx, []OrderKey{e.order})
+		stored, asked := g.request(ctx, []OrderKey{e.order}, e.why()), g.cancelAll(ctx, []OrderKey{e.order})
 		return stored == nil, errors.Join(stored, asked)
 	}
 	p, err := g.known(ctx, e.intent)
@@ -331,7 +338,7 @@ func (g *Gateway) tryEnd(ctx context.Context, e *ending) (bool, error) {
 		return true, err
 	}
 	if !p.over() {
-		err = g.stopIntent(ctx, e.intent, e.event)
+		err = g.stopIntent(ctx, e.intent, e.why())
 	}
 	return true, err
 }
@@ -351,7 +358,7 @@ func (g *Gateway) endListed(ctx context.Context, e *ending) error {
 // refusesEnd says whether err is the ledger's no to a cancel, which asking again
 // doesn't change.
 func refusesEnd(err error) bool {
-	for _, no := range []error{ErrUnknownIntent, ErrOwnersSale, ErrNotOwnersSale, ErrNoConnection, execution.ErrTransition} {
+	for _, no := range []error{ErrUnknownIntent, ErrOwnersSale, ErrNotOwnersSale, ErrNoConnection, ErrHeldForOwner, execution.ErrTransition} {
 		if errors.Is(err, no) {
 			return true
 		}
@@ -483,7 +490,7 @@ func (g *Gateway) stopKilled(ctx context.Context, fief fiefs.ID) error {
 // stopOpen has the orders cancelled for a kill.
 func (g *Gateway) stopOpen(ctx context.Context, open openOrders) error {
 	return together(
-		func() error { return g.stopAll(ctx, open.sent, execution.EventKill) },
+		func() error { return g.stopAll(ctx, open.sent, stopped()) },
 		func() error { return g.stopRouted(ctx, open.unsent) },
 	)
 }
@@ -503,7 +510,7 @@ func (g *Gateway) stopRouted(ctx context.Context, intents []Routed) error {
 		on[account] = append(on[account], r)
 	}
 	return errors.Join(append(failed, all(slices.Collect(maps.Values(on)), func(of []Routed) error {
-		return each(of, func(r Routed) error { return g.stopIntent(ctx, r.Intent, execution.EventKill) })
+		return each(of, func(r Routed) error { return g.stopIntent(ctx, r.Intent, stopped()) })
 	}))...)
 }
 
@@ -516,12 +523,12 @@ func (g *Gateway) stopStray(ctx context.Context, ids []fiefs.ID) error {
 	return err
 }
 
-// stopIntent has the intent's order cancelled on event, or sees to it that none
+// stopIntent has the intent's order cancelled as why asks, or sees to it that none
 // is ever placed when none was tried.
-func (g *Gateway) stopIntent(ctx context.Context, id execution.IntentID, event execution.Event) error {
+func (g *Gateway) stopIntent(ctx context.Context, id execution.IntentID, why asked) error {
 	p, err := g.store.Placement(ctx, id)
 	if errors.Is(err, ErrNoPlacement) {
-		p, err = g.forestall(ctx, id, event)
+		p, err = g.forestall(ctx, id, why)
 	}
 	if errors.Is(err, ErrReferenceTaken) {
 		return g.giveUp(ctx, id)
@@ -532,7 +539,7 @@ func (g *Gateway) stopIntent(ctx context.Context, id execution.IntentID, event e
 	if p.State == PlacementWithdrawn || p.Ref == "" {
 		return nil
 	}
-	return g.stopAll(ctx, []OrderKey{p.order()}, event)
+	return g.stopAll(ctx, []OrderKey{p.order()}, why)
 }
 
 // forestall withdraws an intent no order was placed for. Its row is the one an
@@ -541,7 +548,7 @@ func (g *Gateway) stopIntent(ctx context.Context, id execution.IntentID, event e
 // to withdraw: its expiry or its agent's withdrawal releases it, a kill leaves it
 // to the ledger, and there is no placement to return. The broker isn't asked, so it takes
 // no trading connection.
-func (g *Gateway) forestall(ctx context.Context, id execution.IntentID, event execution.Event) (Placement, error) {
+func (g *Gateway) forestall(ctx context.Context, id execution.IntentID, why asked) (Placement, error) {
 	fief, err := g.intents.Fief(ctx, id)
 	if err != nil {
 		return Placement{}, fmt.Errorf("finding the intent: %w", err)
@@ -549,7 +556,7 @@ func (g *Gateway) forestall(ctx context.Context, id execution.IntentID, event ex
 	var p Placement
 	err = g.inTx(ctx, func(ctx context.Context) error {
 		var bad error
-		p, bad = g.withdrawLocked(ctx, fief, id, event)
+		p, bad = g.withdrawLocked(ctx, fief, id, why)
 		return bad
 	})
 	if err != nil {
@@ -560,7 +567,7 @@ func (g *Gateway) forestall(ctx context.Context, id execution.IntentID, event ex
 
 // withdrawLocked does what forestall does under the fief's lock, which it takes. It
 // gives no authority, so it asks for no kill.
-func (g *Gateway) withdrawLocked(ctx context.Context, fief fiefs.ID, id execution.IntentID, event execution.Event) (Placement, error) {
+func (g *Gateway) withdrawLocked(ctx context.Context, fief fiefs.ID, id execution.IntentID, why asked) (Placement, error) {
 	rec, err := g.fiefs.Lock(ctx, fief)
 	if err != nil {
 		return Placement{}, fmt.Errorf("locking the fief: %w", err)
@@ -572,12 +579,12 @@ func (g *Gateway) withdrawLocked(ctx context.Context, fief fiefs.ID, id executio
 	i := &p.Intent
 	switch {
 	case i.State == execution.StateRouted && i.Route == execution.RouteBroker:
-		return g.withdrawFirst(ctx, i, refOf(&rec, i), rec.Fief.Account, event)
-	case i.State == execution.StateRouted && event != execution.EventKill:
+		return g.withdrawFirst(ctx, i, refOf(&rec, i), rec.Fief.Account, why)
+	case i.State == execution.StateRouted && why.event != execution.EventKill:
 		// The owner placed it by hand, maybe just now.
 		return Placement{}, ErrNoConnection
 	case i.State == execution.StateReserved || i.State == execution.StateAwaitingApproval:
-		return Placement{}, g.releaseUnrouted(ctx, id, event)
+		return Placement{}, g.releaseUnrouted(ctx, id, why.event)
 	}
 	return Placement{}, nil
 }
@@ -598,7 +605,7 @@ func (g *Gateway) releaseUnrouted(ctx context.Context, id execution.IntentID, ev
 // withdrawFirst stores that the order of the routed intent i is withdrawn before
 // any attempt at it, or returns the placement an attempt has stored.
 func (g *Gateway) withdrawFirst(
-	ctx context.Context, i *execution.Intent, ref execution.ClientRef, account ledger.AccountID, event execution.Event,
+	ctx context.Context, i *execution.Intent, ref execution.ClientRef, account ledger.AccountID, why asked,
 ) (Placement, error) {
 	at := g.now().UTC()
 	p := Placement{
@@ -611,26 +618,26 @@ func (g *Gateway) withdrawFirst(
 	if !mine {
 		return g.store.Placement(ctx, i.ID) //nolint:wrapcheck // the caller says what failed
 	}
-	return p, errors.Join(g.store.Request(ctx, p.order(), event, at), g.store.Finish(ctx, p.order(), at),
+	return p, errors.Join(g.ask(ctx, p.order(), why, at), g.store.Finish(ctx, p.order(), at),
 		g.store.Receive(ctx, account, &Reading{Events: []BrokerEvent{*notSent(ref, i)}}, at))
 }
 
 // stopAll asks the broker at once to cancel the orders, and stores that they are
 // to be cancelled, so that Run goes on asking until the broker is done with them.
 // Neither waits for the other.
-func (g *Gateway) stopAll(ctx context.Context, orders []OrderKey, event execution.Event) error {
+func (g *Gateway) stopAll(ctx context.Context, orders []OrderKey, why asked) error {
 	return together(
-		func() error { return g.request(ctx, orders, event) },
+		func() error { return g.request(ctx, orders, why) },
 		func() error { return g.cancelAll(ctx, orders) },
 	)
 }
 
 // request stores that the orders are to be cancelled. The database is given only so
 // long.
-func (g *Gateway) request(ctx context.Context, orders []OrderKey, event execution.Event) error {
+func (g *Gateway) request(ctx context.Context, orders []OrderKey, why asked) error {
 	quick, cancel := context.WithTimeout(ctx, dbPatience)
 	defer cancel()
-	return each(orders, func(o OrderKey) error { return g.store.Request(quick, o, event, g.now().UTC()) })
+	return each(orders, func(o OrderKey) error { return g.ask(quick, o, why, g.now().UTC()) })
 }
 
 // cancelAll asks the broker to cancel the orders.
@@ -748,7 +755,7 @@ func (g *Gateway) cancelOpen(ctx context.Context, event execution.Event, wanted 
 			}
 		}
 		count.Add(int64(len(found)))
-		return g.stopAll(ctx, found, event)
+		return g.stopAll(ctx, found, asked{event: event})
 	})
 	return int(count.Load()), err
 }

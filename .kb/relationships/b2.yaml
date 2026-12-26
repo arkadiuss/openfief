@@ -1427,6 +1427,55 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f8e5a819fa76
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-saying
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:58:26.636Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a9001476321
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-saying
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:58:26.691Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4decf53ce6e
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:07.811Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-712f10b92462
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:07.833Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af7ca29f9c42
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-work
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:07.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e16ae85734e3
+  - type: implements
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-break
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:06:01.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f2afc5045b5
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-runnertest-runnertest-runner-break
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:06:01.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2ccfcaca8d80
   - type: specified_by
     from: REQ-ui-fief-approval-words
     to: SCEN-ui-fief-approval-words
@@ -1456,16 +1505,65 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-07d7d9b28506
   - type: covered_by
-    from: SYM-approval-cmd-core-fiefapprovals-followedtheses
-    to: TEST-core-fief-approvals
-    created_at: 2026-12-25T15:41:46.168Z
+    from: SYM-rights-internal-identity-fief-fieflinks-follows
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-25T11:52:51.478Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-002caa2fe359
+    id: rel-dbf6e14830a3
   - type: implements
-    from: SYM-approval-cmd-core-fiefapprovals-followedtheses
-    to: REQ-fiefs-event-names-thesis
-    created_at: 2026-12-25T15:41:46.317Z
+    from: SYM-rights-internal-identity-fief-fieflinks-follows
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-25T11:52:51.538Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-e012c1a603e2
+    id: rel-9741469b276d
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-grants-grants-withtheses
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:42:27.749Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a71246befee5
+  - type: implements
+    from: SYM-rights-internal-identity-app-grants-grants-withtheses
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:42:27.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c3941088296b
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:21:28.791Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a42de4e7d0b9
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-auditstopped
+    to: REQ-core-audit-log-stopped
+    created_at: 2026-12-24T20:21:28.951Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2680d1b6e7a
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-therest-named
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:22:57.587Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f41413571112
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-therest-named
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:22:57.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-31ed4c885220
+  - type: executable_for
+    from: SYM-rights-internal-plugins-app-tokencache-test-installreviewer
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:35:00.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c587ce971e38

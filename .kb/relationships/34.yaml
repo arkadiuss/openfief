@@ -1441,6 +1441,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-072c11119517
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-outsidefieffills
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:31:48.809Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f59dc9d5cc8
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-outsidefieffills
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:31:48.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d04f1d9e7db
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-refuse
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-24T19:02:28.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-576d047c7a9c
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-wakes-wakes-refuse
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:02:28.994Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2daddef2575c
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testslowstopatthelimitisnocrash
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:35:33.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-472d386c71ed
   - type: executable_for
     from: SYM-approval-thesis-hash-test-hashed
     to: TEST-thesis-hash
@@ -1511,3 +1546,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-065c80d99afd
+  - type: implements
+    from: SYM-fp-eodhd-watermark-listing
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:10:18.523Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85be8f63f3d7
+  - type: covered_by
+    from: SYM-fp-eodhd-watermark-listing
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:18.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec9fc72856ac
+  - type: executable_for
+    from: SYM-fp-test-operator-testreconcilefiefinstruments
+    to: TEST-operator-fief-instruments
+    created_at: 2026-12-25T19:29:58.202Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69350b7be2ea
+  - type: specified_by
+    from: REQ-identity-audit-refused-entry
+    to: SCEN-identity-audit-refused-entry
+    created_at: 2026-12-25T14:28:06.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98099dd3bdeb

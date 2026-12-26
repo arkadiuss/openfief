@@ -1301,6 +1301,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1b7828d6d74
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handholds-test-testtotalroundedtogrosze
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:24:04.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dd128e271d5
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-unknownwhy
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:46:20.526Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8177e9b65467
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-unknownwhy
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:46:20.625Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a65827e7d2ee
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-close-unusable
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:47:44.646Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-849c8f3d6781
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-close-unusable
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:47:44.737Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3995fa55ca0c
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-valuedflow
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:48:22.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63517389ced4
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-valuedflow
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:48:22.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4807161ffeaf
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testthepeakiskeptoverarestart
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:04:40.247Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09f63e877f8f
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testanacknowledgedfallfrombeforeareactivationispast
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:05:54.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd4f7bb6c9c5
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefvoiding-enumdescriptor
     to: REQ-views-fief-page-whole-budget
@@ -1358,6 +1421,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d79fd8b8558e
   - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-hashediflong
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:31:49.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7275dc3ab73d
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-hashediflong
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:31:49.239Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb94b81402e1
+  - type: implements
     from: SYM-m1-execution-app-simbroker-market-state-fill
     to: REQ-execution-simulated-market
     created_at: 2026-12-24T17:10:39.848Z
@@ -1399,3 +1476,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9952a5372a38
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzsync-test-testplacementsyncpassesidson
+    to: TEST-core-authz-sync
+    created_at: 2026-12-25T02:54:06.949Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abd602a7b54a
+  - type: executable_for
+    from: SYM-rights-internal-identity-postgres-approvalforce-test-approvalworld-awaitheldatmost
+    to: TEST-identity-approval-force-postgres
+    created_at: 2026-12-25T07:14:22.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32cb3c6b6bcc
+  - type: verified_by
+    from: SCEN-fiefs-reinstalled-agent
+    to: TEST-fiefs-access-condition
+    created_at: 2026-12-25T15:29:51.654Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e4503fa783
+  - type: verified_by
+    from: SCEN-fiefs-reinstalled-agent
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:29:51.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94e12ef8377a
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-access-accessstore
+    to: TEST-fiefs-access-condition
+    created_at: 2026-12-25T15:36:30.744Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87f8572ae118
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-access-accessstore
+    to: REQ-fiefs-shared-from-first-approval
+    created_at: 2026-12-25T15:36:30.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-054edceada46
+  - type: executable_for
+    from: SYM-m1-cmd-demo-seed-trading-test-testthedocumentedwaytoemptyademo
+    to: TEST-demo-seed-trading
+    created_at: 2026-12-25T01:03:56.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355716de2bc4
+  - type: executable_for
+    from: SYM-m1-cmd-core-simbrokercontract-test-contractcancelwithoutprices
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:09:37.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81128bd0e4ae
+  - type: covered_by
+    from: SYM-rights-internal-plugins-app-tokencache-claimsof
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:34:50.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e02806cafc23
+  - type: implements
+    from: SYM-rights-internal-plugins-app-tokencache-claimsof
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:34:50.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d70ceebb331

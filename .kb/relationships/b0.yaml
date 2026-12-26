@@ -1476,6 +1476,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-fd0d007051f6
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-valueunknownerror
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:46:27.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aab462da1d93
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-valueunknownerror
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:46:27.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dda2329250aa
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefkillscope-number
     to: REQ-views-fief-page-whole-budget
@@ -1539,3 +1553,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5bf43e948b9
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-everyaccount
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:33:25.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a6655472f61
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-blamesevents
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T19:06:45.026Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d6ce14208905
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-blamesevents
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T19:06:45.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4da10d9e0870
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-blamesevents
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:06:45.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7dea2a6d482f
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-reinstalled-test-leaving-viewplugininstalled
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:54:11.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1752ee6e3129
+  - type: implements
+    from: SYM-fp-plugins-effective-fiefinstruments
+    to: REQ-plugins-fief-instruments-permission
+    created_at: 2026-12-25T19:29:19.154Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3629ed6f4158
+  - type: covered_by
+    from: SYM-fp-plugins-effective-fiefinstruments
+    to: TEST-plugins-fief-instruments
+    created_at: 2026-12-25T19:29:19.279Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a010ee1fc133

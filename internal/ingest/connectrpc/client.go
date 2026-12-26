@@ -71,7 +71,8 @@ func (c *Client) Sync(ctx context.Context, instance string, sc *app.SyncCall) (a
 	req := connect.NewRequest(&connectorv1.SyncRequest{
 		BatchId: string(sc.ID), Mode: m, Watermark: sc.Watermark,
 		Instruments: instrumentsTo(sc.Scope.Instruments), Indices: sc.Scope.Indices,
-		Accounts: heldTo(sc.Held), BondTerms: bondTermsTo(sc.BondTerms),
+		FiefIsins: isinsTo(sc.Scope.FiefOnly),
+		Accounts:  heldTo(sc.Held), BondTerms: bondTermsTo(sc.BondTerms),
 		ProvisionalInstruments: instrumentsTo(sc.Provisional),
 	})
 	req.Header().Set("Authorization", call.auth)

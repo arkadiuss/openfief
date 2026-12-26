@@ -85,6 +85,7 @@ func TestRuleSetNeedsEveryParameterInRange(t *testing.T) {
 		"a band of 100":                  func(s *fiefs.RuleSpec) { s.BandPercent = percent(100) },
 		"no number of intents":           func(s *fiefs.RuleSpec) { s.MaxIntents = 0 },
 		"no window":                      func(s *fiefs.RuleSpec) { s.Window = 0 },
+		"a window past a week":           func(s *fiefs.RuleSpec) { s.Window = fiefs.MaxRateWindow + time.Second },
 		"a negative window":              func(s *fiefs.RuleSpec) { s.Window = -time.Hour },
 		"a window within a second":       func(s *fiefs.RuleSpec) { s.Window = 1500 * time.Millisecond },
 		"no minimum turnover":            func(s *fiefs.RuleSpec) { s.MinTurnover = kernel.Money{} },

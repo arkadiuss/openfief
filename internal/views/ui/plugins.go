@@ -3,22 +3,40 @@ package ui
 import (
 	"fmt"
 	"net/http"
+	"slices"
 
 	"connectrpc.com/connect"
 
+	"github.com/arkadiuss/openfief/internal/views/app/answer"
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
 )
 
 // pluginList is the installed plugins as the read API lists them (D-46,
 // D-56), or that the core can't read them now.
 type pluginList struct {
-	Plugins     []*viewsv1.Plugin
+	Plugins     []pluginRow
 	Unavailable bool
+	// PricesUnknown reports that the core couldn't say how the syncs stand, so that nobody
+	// can tell now whether prices of a listed market-data connector are missing.
+	PricesUnknown bool
 }
 
-// loadPlugins reads the installed plugins with the session's token. A core
+// pluginRow is an installed plugin and, for a market-data connector whose
+// last day of syncs missed prices, why, and that its latest sync brought none,
+// if so.
+type pluginRow struct {
+	*viewsv1.Plugin
+
+	MissingPrices []string
+	NoPrices      string
+}
+
+// loadPlugins reads the installed plugins with the session's token, and what
+// their syncs missed of the instances whose syncs the session may see. A core
 // that can't read its cluster answers unavailable, which the page shows as
-// a sentence; any other failure is returned.
+// a sentence; any other failure is returned. One that can't say how the syncs
+// stand leaves the plugins without those notes, which the page then says, since
+// who signed them and what they may do matters without.
 func (s *server) loadPlugins(r *http.Request, sess session) (pluginList, error) {
 	resp, err := s.read.ListPlugins(r.Context(), bearer(&viewsv1.ListPluginsRequest{}, sess))
 	if connect.CodeOf(err) == connect.CodeUnavailable {
@@ -27,7 +45,27 @@ func (s *server) loadPlugins(r *http.Request, sess session) (pluginList, error) 
 	if err != nil {
 		return pluginList{}, fmt.Errorf("listing plugins: %w", err)
 	}
-	return pluginList{Plugins: resp.Msg.GetPlugins()}, nil
+	syncs, err := s.read.ListSyncStatuses(r.Context(), bearer(&viewsv1.ListSyncStatusesRequest{}, sess))
+	if err != nil {
+		s.log.WarnContext(r.Context(), "listing the sync statuses for the plugins", "code", connect.CodeOf(err).String())
+		plugins := resp.Msg.GetPlugins()
+		return pluginList{Plugins: pluginRows(plugins, nil), PricesUnknown: slices.ContainsFunc(plugins, (*viewsv1.Plugin).GetMarketData)}, nil
+	}
+	return pluginList{Plugins: pluginRows(resp.Msg.GetPlugins(), syncs.Msg.GetStatuses())}, nil
+}
+
+// pluginRows joins plugins with the statuses of their syncs.
+func pluginRows(plugins []*viewsv1.Plugin, statuses []*viewsv1.SyncStatus) []pluginRow {
+	of := make(map[string]*viewsv1.SyncStatus, len(statuses))
+	for _, st := range statuses {
+		of[st.GetConnectorInstance()] = st
+	}
+	out := make([]pluginRow, 0, len(plugins))
+	for _, p := range plugins {
+		st := of[p.GetInstance()]
+		out = append(out, pluginRow{Plugin: p, MissingPrices: answer.MissingPricesNotes(st), NoPrices: answer.NoPricesNote(st)})
+	}
+	return out
 }
 
 // pluginsPage shows the installed plugins to a session of either scope. It

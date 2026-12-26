@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"sort"
+	"strings"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
@@ -26,6 +27,13 @@ type TransactionKey struct {
 	// ExternalID is the institution's own ID for the transaction.
 	ExternalID string
 }
+
+// ownerSource starts the source of every transaction that the owner entered. Connectors'
+// sources start with "plugin:".
+const ownerSource = "owner:"
+
+// EnteredByOwner says whether the owner entered the transaction, and no import brought it.
+func (k TransactionKey) EnteredByOwner() bool { return strings.HasPrefix(k.Source, ownerSource) }
 
 // String returns "source/external ID".
 func (k TransactionKey) String() string { return k.Source + "/" + k.ExternalID }

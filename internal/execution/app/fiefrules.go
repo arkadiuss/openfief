@@ -54,6 +54,9 @@ type LatestPrices interface {
 	// LatestPrice returns nil when the connector has no price of the instrument, and an
 	// error when it can't say.
 	LatestPrice(ctx context.Context, in ledger.Instrument) (*execution.LatestPrice, error)
+	// Symbols returns what the connector calls the instrument with the ISIN, none when it
+	// lists none, and an error when it can't say.
+	Symbols(ctx context.Context, isin ledger.ISIN) ([]string, error)
 }
 
 // Calendars tell when the markets of instruments are open.
@@ -62,6 +65,10 @@ type Calendars interface {
 	// for the price p at the time at, and until when it knows them all. It fails when it
 	// doesn't know them.
 	Sessions(ctx context.Context, in ledger.Instrument, p *execution.LatestPrice, at time.Time) (execution.Calendar, error)
+	// NextClose returns the end of the session that an order for the instrument sent at the
+	// time at would trade in: the one that is on, or else the next one. It fails when it
+	// doesn't know.
+	NextClose(ctx context.Context, in ledger.Instrument, at time.Time) (time.Time, error)
 }
 
 // Turnovers tell what an instrument traded on its last trading days (D-273).
@@ -88,10 +95,19 @@ func NewMarketData(prices LatestPrices, calendars Calendars, turnovers Turnovers
 // is closed for that long, so a date of long ago costs no walk through every session since.
 const priceWithin = 31
 
+// Symbols returns the symbols the connector has for the ISIN (Sources.Symbols).
+func (m *MarketData) Symbols(ctx context.Context, isin ledger.ISIN) ([]string, error) {
+	symbols, err := m.prices.Symbols(ctx, isin)
+	if err != nil {
+		return nil, fmt.Errorf("the instrument's symbols: %w", err)
+	}
+	return symbols, nil
+}
+
 // Market returns the instrument's market data. An instrument the connector has no price
 // of, or answers for another listing of, has no quote, which the price band makes a refusal, or an approval not taken
-// (D-277, D-278). A price that can't be asked for, or that can't be told how old it is,
-// is an error, and never a quote. One of a session more than priceWithin ago is no price at
+// (D-277, D-278). A price that can't be asked for, or that can't be told how old it is or
+// when its market closes, is an error, and never a quote. One of a session more than priceWithin ago is no price at
 // all, and the calendar isn't asked how old it is. A turnover that can't be read is left out, for the
 // minimum-liquidity rule to judge: with a minimum of zero it reads none.
 func (m *MarketData) Market(ctx context.Context, in ledger.Instrument) (Market, error) {
@@ -120,6 +136,9 @@ func (m *MarketData) Market(ctx context.Context, in ledger.Instrument) (Market, 
 	q, err := execution.QuoteAt(p, &calendar, at)
 	if err != nil {
 		return Market{}, fmt.Errorf("the latest price: %w", err)
+	}
+	if out.Closes, err = m.calendars.NextClose(ctx, in, at); err != nil {
+		return Market{}, fmt.Errorf("the end of the session: %w", err)
 	}
 	out.Quote, out.Source = &q, p.Source
 	return out, nil

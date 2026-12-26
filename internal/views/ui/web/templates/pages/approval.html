@@ -60,6 +60,7 @@
 {{if .Status.Open}}
 <section class="card notice" aria-labelledby="decide-title">
   <div class="decide-head"><picture><source srcset="/static/design/marks/seal-reversed.svg" media="(prefers-color-scheme: dark)"><img src="/static/design/marks/seal.svg" alt="" width="40" height="40"></picture><h2 id="decide-title">Your decision</h2></div>
+  {{with .NoPrices}}<p class="alert alert-warn" data-no-prices>The instruments of this fief may get no price, and its rules let no order through without one. {{.}}</p>{{end}}
   {{if .Shown}}<p><strong>If you approve:</strong> {{.Does}} It is done once, and only before <span class="mono">{{.Expires}}</span>.</p>{{end}}
   <p><strong>If you deny:</strong> nothing is done, and this request ends. OpenFief may ask again with a new one.</p>
   <form method="post" action="{{.Action}}/deny">

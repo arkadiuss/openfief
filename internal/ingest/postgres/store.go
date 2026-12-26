@@ -57,7 +57,8 @@ func (s *Store) ClaimSync(ctx context.Context, instance string, now, until time.
 		INSERT INTO ingest.connector_instances AS i (instance, lease_until) VALUES ($1, $3)
 		ON CONFLICT (instance) DO UPDATE SET lease_until = EXCLUDED.lease_until
 			WHERE i.lease_until IS NULL OR i.lease_until <= $2
-		RETURNING watermark, failures, open_batch,
+		RETURNING watermark, watermark_repository, watermark_signer, watermark_market_data, watermark_fief_instruments,
+			failures, open_batch,
 			(SELECT b.mode FROM ingest.import_batches b WHERE b.id = i.open_batch)`,
 		instance, now, until)
 	if err != nil {
@@ -84,13 +85,26 @@ func (s *Store) ReleaseSync(ctx context.Context, instance string, until time.Tim
 	return nil
 }
 
+// KeepWatermark stores origin as instance's, and empties its watermark unless
+// keep.
+func (s *Store) KeepWatermark(ctx context.Context, instance string, origin ingest.WatermarkOrigin, keep bool) error {
+	if _, err := s.pool.Exec(ctx, `
+		UPDATE ingest.connector_instances SET watermark = CASE WHEN $6 THEN watermark ELSE '' END, watermark_repository = $2,
+			watermark_signer = $3, watermark_market_data = $4, watermark_fief_instruments = $5
+		WHERE instance = $1`,
+		instance, origin.Repository, origin.Signer, origin.MarketData, origin.FiefInstruments, keep); err != nil {
+		return fmt.Errorf("storing the origin of %s's watermark: %w", instance, err)
+	}
+	return nil
+}
+
 // scanClaim reads one row of ClaimSync's RETURNING.
 func scanClaim(row pgx.CollectableRow) (app.SyncClaim, error) {
 	var (
 		c          app.SyncClaim
 		open, mode *string
 	)
-	if err := row.Scan(&c.Watermark, &c.Failures, &open, &mode); err != nil {
+	if err := row.Scan(&c.Watermark, &c.Origin.Repository, &c.Origin.Signer, &c.Origin.MarketData, &c.Origin.FiefInstruments, &c.Failures, &open, &mode); err != nil {
 		return app.SyncClaim{}, fmt.Errorf("scanning: %w", err)
 	}
 	if open != nil && mode != nil {
@@ -140,7 +154,8 @@ func (s *Store) StartBatch(ctx context.Context, instance string, b app.OpenBatch
 	return nil
 }
 
-// CompleteSync records b as completed when a ended, stores the instance's
+// CompleteSync records b as completed when a ended, with the missing prices it
+// tells of, stores the instance's
 // watermark, next sync and released claim, or with a non-zero hold its
 // claim renewed until hold (D-154), and appends a to its sync history, in
 // one database transaction.
@@ -155,16 +170,19 @@ func (s *Store) CompleteSync(ctx context.Context, b *ingest.Batch, watermark str
 			UPDATE ingest.import_batches SET state = 'completed', attempts = attempts + 1, last_attempt_at = $3,
 				finished_at = $3, institution = $4, transactions = $5, assertions = $6, new = $7, new_versions = $8,
 				unchanged = $9, failed_assertions = $10, problems = $11, unsupported = $12, accounts = $13,
-				account_counts = $14
+				account_counts = $14, prices = $15
 			WHERE id = $1 AND instance = $2 AND state = 'open'`,
 			string(b.ID), instance, at, string(b.Institution), b.Transactions, b.Assertions, b.Imported.New,
 			b.Imported.NewVersions, b.Imported.Unchanged, b.Imported.FailedAssertions, len(b.Problems),
-			ingest.CountUnsupported(b.Problems), batchAccounts(b), accountCounts(b.PerAccount))
+			ingest.CountUnsupported(b.Problems), batchAccounts(b), accountCounts(b.PerAccount), b.Prices)
 		if err != nil {
 			return fmt.Errorf("completing: %w", err)
 		}
 		if tag.RowsAffected() == 0 {
 			return ErrBatchNotOpen
+		}
+		if err := appendMissingPrices(ctx, tx, b); err != nil {
+			return err
 		}
 		if _, err := tx.Exec(ctx, `
 			UPDATE ingest.connector_instances SET watermark = $2, failures = 0,

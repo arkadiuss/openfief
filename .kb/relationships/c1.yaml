@@ -1532,48 +1532,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f19042f4dc95
-  - type: implements
-    from: SYM-m1-views-fief-fiefbreach
-    to: REQ-fiefs-transitions-kept
-    created_at: 2026-12-24T20:38:49.201Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6290e8e1724f
-  - type: covered_by
-    from: SYM-m1-views-fief-fiefbreach
-    to: TEST-views-fief
-    created_at: 2026-12-24T20:38:49.227Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5c03a524c66a
-  - type: covered_by
-    from: SYM-m1-views-fief-fiefbreach
-    to: TEST-core-fief-pages
-    created_at: 2026-12-24T20:38:49.248Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c92cea721bb6
-  - type: implements
-    from: SYM-m1-views-ui-fiefwords-transitionwords
-    to: REQ-ui-fief-pages-read-only
-    created_at: 2026-12-24T20:47:17.425Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b74ed684d3a7
-  - type: covered_by
-    from: SYM-m1-views-ui-fiefwords-transitionwords
-    to: TEST-ui-fiefs
-    created_at: 2026-12-24T20:47:17.448Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-aedc3592bafd
-  - type: covered_by
-    from: SYM-m1-views-ui-fiefwords-transitionwords
-    to: TEST-ui-fiefs-browser
-    created_at: 2026-12-24T20:47:17.475Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-083f60be8a2c
   - type: covered_by
     from: SYM-gateway-execution-app-gatewaystore-outsidefill-whole
     to: TEST-core-kept-fill-answers
@@ -1630,3 +1588,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dd75505ae661
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-keephandfill
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T16:06:07.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53b80c7676be
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-keephandfill
+    to: REQ-execution-hand-once
+    created_at: 2026-12-25T16:06:08.061Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fd3ac4145ebb
+  - type: implements
+    from: SYM-m1-views-fief-fiefbreach
+    to: REQ-fiefs-transitions-kept
+    created_at: 2026-12-24T20:38:49.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6290e8e1724f
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefbreach
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:38:49.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c03a524c66a
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefbreach
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:38:49.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c92cea721bb6
+  - type: implements
+    from: SYM-m1-views-ui-fiefwords-transitionwords
+    to: REQ-ui-fief-pages-read-only
+    created_at: 2026-12-24T20:47:17.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b74ed684d3a7
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-transitionwords
+    to: TEST-ui-fiefs
+    created_at: 2026-12-24T20:47:17.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aedc3592bafd
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-transitionwords
+    to: TEST-ui-fiefs-browser
+    created_at: 2026-12-24T20:47:17.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-083f60be8a2c
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-testregisterneedseverything
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:12:38.075Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-247a356474b7
+  - type: specified_by
+    from: REQ-identity-placements-at-once
+    to: SCEN-identity-placements-at-once
+    created_at: 2026-12-25T02:53:15.448Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7c58dd4d6a0
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testmanycorescheckafiefatonce
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:04:53.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-289f853b9f7f

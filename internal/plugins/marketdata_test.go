@@ -68,6 +68,68 @@ func TestMarketData(t *testing.T) {
 	}
 }
 
+// TestFiefInstruments checks that what fiefs may trade is approved on its own (D-123): a
+// grant from before the part existed leaves it waiting and not enforced, while the
+// connector stays a market-data connector, and it never holds without that one.
+func TestFiefInstruments(t *testing.T) {
+	t.Parallel()
+	type outcome struct {
+		ManifestErrs                                 []fieldError
+		Requested, NeedsApproval, Effective, Markets bool
+	}
+	for _, tt := range []struct {
+		name                                   string
+		markets, declared, grantMarkets, grant bool
+		want                                   outcome
+	}{
+		{name: "declared and approved", markets: true, declared: true, grantMarkets: true, grant: true, want: outcome{Requested: true, Effective: true, Markets: true}},
+		{name: "a grant from before it", markets: true, declared: true, grantMarkets: true, want: outcome{Requested: true, NeedsApproval: true, Markets: true}},
+		{name: "approved, not declared", markets: true, grantMarkets: true, grant: true, want: outcome{Markets: true}},
+		{name: "approved without market data", markets: true, declared: true, grant: true, want: outcome{Requested: true}},
+		{
+			name: "declared by no market-data connector", declared: true, grantMarkets: true, grant: true,
+			want: outcome{ManifestErrs: []fieldError{{Field: "fiefInstruments", Err: plugins.ErrFiefInstrumentsNeedMarketData}}, Requested: true},
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			p, g := samplePlugin(), fullGrant()
+			p.Manifest.MarketData, p.Manifest.FiefInstruments = tt.markets, tt.declared
+			g.Permissions.MarketData, g.Permissions.FiefInstruments = tt.grantMarkets, tt.grant
+			got := outcome{ManifestErrs: fieldErrors(p.Manifest.Validate()), Requested: p.Requested().FiefInstruments}
+			if pending, err := plugins.NeedsApproval(&g, &p); err == nil {
+				got.NeedsApproval = pending.FiefInstruments
+			}
+			if e, err := plugins.Effective(&p, &g); err == nil {
+				got.Effective, got.Markets = e.FiefInstruments(), e.MarketData()
+			}
+			if diff := cmp.Diff(tt.want, got, cmpopts.EquateErrors()); diff != "" {
+				t.Errorf("what fiefs may trade (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+// TestFiefInstrumentsLabelAndDiff checks that a manifest label carries the declaration,
+// and that an upgrade that adds or drops it shows that (D-90).
+func TestFiefInstrumentsLabelAndDiff(t *testing.T) {
+	t.Parallel()
+	m, err := plugins.ParseManifestLabel(`{"capabilities":["connector"],"marketData":true,"fiefInstruments":true}`)
+	if err != nil || !m.FiefInstruments {
+		t.Fatalf("the label gives %+v, %v", m, err)
+	}
+	if m.Equal(&plugins.Manifest{Capabilities: m.Capabilities, MarketData: true}) {
+		t.Error("manifests differing in fiefInstruments are equal")
+	}
+	from, to := plugins.Permissions{MarketData: true}, plugins.Permissions{MarketData: true, FiefInstruments: true}
+	if d := plugins.DiffPermissions(&from, &to); !d.Added.FiefInstruments || d.Added.MarketData || d.IsEmpty() {
+		t.Errorf("adding it: diff %+v", d)
+	}
+	if d := plugins.DiffPermissions(&to, &from); !d.Removed.FiefInstruments || !d.Added.IsEmpty() {
+		t.Errorf("dropping it: diff %+v", d)
+	}
+}
+
 // TestMarketDataLabelAndDiff checks that a manifest label carries the
 // declaration (marketData), that two manifests differing only in it are
 // not equal, and that an upgrade adding or dropping it shows in the

@@ -50,15 +50,16 @@ func seededGrants(t *testing.T) *postgres.Store {
 	t.Helper()
 	store := postgres.New(newPool(t))
 	tok := identity.GrantHolderScriptToken
-	for i, g := range []identity.Grant{
+	made := []identity.Grant{
 		newGrant(t, tok, grantTokenID, mainAccount(), grantTime()),
 		newGrant(t, tok, grantTokenID, slv("core"), grantTime().Add(time.Minute)),
 		newGrant(t, tok, grantTokenID, identity.Household(), grantTime().Add(2*time.Minute)),
 		newGrant(t, identity.GrantHolderViewPlugin, "ui", identity.Household(), grantTime().Add(3*time.Minute)),
 		newGrant(t, identity.GrantHolderPerson, grantPersonID, mainAccount(), grantTime().Add(4*time.Minute)),
 		newGrant(t, tok, grantOtherID, mainAccount(), grantTime().Add(5*time.Minute)),
-	} {
-		if saved, err := store.SaveGrant(t.Context(), &g); err != nil || !saved {
+	}
+	for i := range made {
+		if saved, err := store.SaveGrant(t.Context(), &made[i]); err != nil || !saved {
 			t.Fatalf("SaveGrant #%d = %v, %v", i, saved, err)
 		}
 	}
@@ -252,8 +253,8 @@ func (grantDirectory) TargetExists(_ context.Context, t identity.GrantTarget) (b
 	return t.Kind == identity.GrantTargetHousehold || t.ID == "main" || t.ID == "core", nil
 }
 
-func (grantDirectory) ViewPluginInstalled(_ context.Context, name string) (bool, error) {
-	return name == "ui", nil
+func (grantDirectory) ViewPluginInstalled(_ context.Context, name string) (identity.PluginInstall, bool, error) {
+	return identity.PluginInstall{UID: "uid-ui"}, name == "ui", nil
 }
 
 func (grantDirectory) ViewPlugins(context.Context) ([]string, error) { return []string{"ui"}, nil }

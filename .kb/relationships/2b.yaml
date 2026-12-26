@@ -1434,6 +1434,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f9ed6490e45e
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditupgrade-test-prechainlog-appendauditbatch
+    to: TEST-core-audit-outbox
+    created_at: 2026-12-25T14:30:42.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef65d49aa3c0
   - type: covered_by
     from: SYM-m1-fiefs-app-rulesets-rulesets
     to: TEST-core-fief-rules
@@ -1469,6 +1476,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-374b7b89b442
+  - type: executable_for
+    from: SYM-m1-plugins-eodhd-quota-test-testausedupquotakeepswhatwasfetched
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T04:28:48.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d18b987b3a65
   - type: executable_for
     from: SYM-m1-views-ui-fiefs-fakes-test-nousage
     to: TEST-ui-fiefs
@@ -1546,3 +1560,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d0e5eb3d18b9
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-testthesisgrantsarerepaired
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:41:19.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed6fbe7467bd
+  - type: implements
+    from: SYM-valuation-postgres-upsert-prices
+    to: REQ-valuation-inputs-report-changes
+    created_at: 2026-12-25T06:04:34.719Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-789de0e20d4a
+  - type: implements
+    from: SYM-valuation-postgres-upsert-prices
+    to: REQ-valuation-revaluation-triggers
+    created_at: 2026-12-25T06:04:34.855Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4752fc41dce0
+  - type: covered_by
+    from: SYM-valuation-postgres-upsert-prices
+    to: TEST-valuation-postgres-same-price-again
+    created_at: 2026-12-25T06:04:34.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ce3eea2a931
+  - type: implements
+    from: SYM-m1-attention-app-trading-brokerdifference-subject
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:25:34.365Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1da3f907255a
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-brokerdifference-subject
+    to: TEST-attention-app-trading
+    created_at: 2026-12-25T09:25:34.561Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-36d198ca09fc
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-brokerdifference-subject
+    to: TEST-core-fief-attention
+    created_at: 2026-12-25T09:25:34.679Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab1dac48088f

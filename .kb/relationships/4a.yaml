@@ -889,20 +889,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-25f13faf42fe
   - type: implements
-    from: SYM-grants-internal-identity-app-grants-grants-gonesides
-    to: REQ-identity-grants-per-account-sleeve-household
-    created_at: 2026-11-13T10:05:54.321Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f4ce18e1d129
-  - type: covered_by
-    from: SYM-grants-internal-identity-app-grants-grants-gonesides
-    to: TEST-identity-grants-app
-    created_at: 2026-11-13T10:05:54.339Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7e2489d445c5
-  - type: implements
     from: SYM-grants-internal-identity-grant-grantmatch-validate
     to: REQ-identity-grants-per-account-sleeve-household
     created_at: 2026-11-13T10:13:17.862Z
@@ -1393,6 +1379,34 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-699f2f40d438
   - type: implements
+    from: SYM-m1-orchestration-app-ports-repeatstore
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:37:46.729Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25d60cf1c3d4
+  - type: covered_by
+    from: SYM-m1-orchestration-app-ports-repeatstore
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:37:46.844Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16f627c2110d
+  - type: implements
+    from: SYM-m1-orchestration-app-wakes-wakes-lastwake
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:38:12.183Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5adaa555095
+  - type: covered_by
+    from: SYM-m1-orchestration-app-wakes-wakes-lastwake
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:38:12.236Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92b2cb7de269
+  - type: implements
     from: SYM-m1-execution-app-simbroker-broker-broker-place-any
     to: REQ-execution-simulated-broker-connection
     created_at: 2026-12-24T17:48:14.547Z
@@ -1483,3 +1497,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-695c1b8214f1
+  - type: executable_for
+    from: SYM-gateway-execution-reconcile-test-testmaskeddifferenceisexplainedforawhile
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-25T07:40:38.721Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-85a93f75a401
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testasweepisvaluedbyitsownday
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:06:53.862Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba892382a11c
+  - type: implements
+    from: SYM-connector-gen-pb-missing-prices-descriptor
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:35:10.230Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a7e06ea5aab
+  - type: covered_by
+    from: SYM-connector-gen-pb-missing-prices-descriptor
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:35:10.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05a0ea01529c
+  - type: covered_by
+    from: SYM-rights-internal-plugins-app-tokencache-tokenclaims
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:34:41.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72cddcb63422
+  - type: implements
+    from: SYM-rights-internal-plugins-app-tokencache-tokenclaims
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:34:41.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-264fab9b4bbd
+  - type: verified_by
+    from: SCEN-attention-uninstalled-syncs
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:07:43.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-546dfe3aeec9
+  - type: implements
+    from: SYM-fp-ledger-endedholding
+    to: REQ-ingest-ended-holdings-priced
+    created_at: 2026-12-25T18:50:47.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8d8a954a6a8
+  - type: covered_by
+    from: SYM-fp-ledger-endedholding
+    to: TEST-ledger-ended-holdings
+    created_at: 2026-12-25T18:50:47.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0a141a736bd
+  - type: executable_for
+    from: SYM-fq-test-eodhd-meteredeodhd-usage
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:16:55.603Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fcc047ebadb

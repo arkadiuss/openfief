@@ -905,6 +905,8 @@ func TestSubmitRefusesInvalidRequests(t *testing.T) {
 		change func(*execution.Request)
 	}{
 		{"no ID", func(r *execution.Request) { r.ID = "" }},
+		{"no plain ID", func(r *execution.Request) { r.ID = "buy 1" }},
+		{"no plain symbol", func(r *execution.Request) { r.Instrument.Symbol = "A\nB" }},
 		{"no fief", func(r *execution.Request) { r.Fief = "" }},
 		{"no instrument", func(r *execution.Request) { r.Instrument = ledger.Instrument{} }},
 		{"no side", func(r *execution.Request) { r.Side = "" }},
@@ -920,6 +922,33 @@ func TestSubmitRefusesInvalidRequests(t *testing.T) {
 			tt.change(r)
 			if _, err := execution.Submit(r, fiefWith(t, fiefs.ModeAutotrade)); !errors.Is(err, execution.ErrInvalidIntent) {
 				t.Fatalf("err = %v; want ErrInvalidIntent", err)
+			}
+		})
+	}
+}
+
+// TestCheckInstrument checks that an intent names its instrument by a symbol OpenFief knows,
+// or as the fief holds it.
+func TestCheckInstrument(t *testing.T) {
+	t.Parallel()
+	holds := holding(t, fiefs.ModeAutotrade)
+	for name, tt := range map[string]struct {
+		known []string
+		fief  *fiefs.Fief
+		want  error
+	}{
+		"its symbol":              {known: []string{"TESTA"}, fief: fiefWith(t, fiefs.ModeAutotrade)},
+		"one of its symbols":      {known: []string{"TESTB", "TESTA"}, fief: fiefWith(t, fiefs.ModeAutotrade)},
+		"another symbol":          {known: []string{"TESTB", "testa", "TESTA.PL"}, fief: fiefWith(t, fiefs.ModeAutotrade), want: execution.ErrOtherSymbol},
+		"nothing known":           {fief: fiefWith(t, fiefs.ModeAutotrade), want: execution.ErrNoSymbol},
+		"held, and renamed since": {known: []string{"TESTB"}, fief: holds},
+		"held, nothing known":     {fief: holds},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			err := request(t).CheckInstrument(tt.known, tt.fief)
+			if !errors.Is(err, tt.want) || (tt.want != nil && !errors.Is(err, execution.ErrInvalidIntent)) {
+				t.Errorf("err = %v; want %v", err, tt.want)
 			}
 		})
 	}

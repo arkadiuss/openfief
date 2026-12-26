@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-decision-d231-4-only-the-built-in-ui-asks",
+  "sourceFile": "cmd/core/auth.go",
+  "symbol": "newBrowserCallers",
+  "verdict": "keeps",
+  "note": "Keeps: the same reviewer still accepts the built-in UI alone; an accepted token is remembered only while the same install is there. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:651c7632093ef26be15898036bfcb6141e43922e6a526da787f7e5ee59c8c357",
+  "codeHash": "sha256:e0efc25b11cda1a3f5584c897953508196816667fa84657a8d7fd13ab92d0531",
+  "startLine": 211,
+  "endLine": 222,
+  "recordedAt": "2026-12-26T00:03:39.328Z"
+}

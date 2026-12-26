@@ -5,17 +5,17 @@ firmness: exploratory
 origin:
   kind: agent
   ref: Author decisions D-51, D-240, D-242, D-249, D-250 and D-273 in section 4 of docs/DESIGN.md, with the review of the rule set's branch, 2026-12-25
-  recorded_at: '2026-12-25T03:35:31.136Z'
+  recorded_at: '2026-12-25T10:11:22.154Z'
 tags:
   - control-plane
   - decision:D-242
   - decision:D-249
   - decision:D-250
-semantic_text: A fief's rate limit counts every intent its agent sends that the gateway takes, whatever becomes of it; the first intent over the limit in a window is rejected with its decision and its event; an intent sent after that isn't taken and stores nothing while the window is full; an intent that isn't taken for that doesn't count for the limit; an intent sent again under an ID that was taken is told so, also while the window is full; a window holds at most ten attempts over the limit; an attempt is deleted only once a later one of its fief came after its window; an intent that isn't taken is counted by the code its agent is told and by nothing else; a kill doesn't wait for an agent that keeps sending.
+semantic_text: A fief's rate limit counts every intent its agent sends that the gateway takes, whatever becomes of it; the first intent over the limit in a window is rejected with its decision and its event; an intent sent after that isn't taken and stores nothing while the window is full; an intent that isn't taken for that doesn't count for the limit; an intent sent again under an ID that was taken is told so, also while the window is full; an intent sent again under an ID whose earlier attempt has no answer is told that it can't be checked now; a window holds at most ten attempts over the limit; an attempt over the limit isn't recorded while the gateway takes no intent of the fief; an attempt over the limit that no intent came of keeps no other out; an attempt is never given back while its intent may still be stored; an attempt is kept for seven days, so a longer window holds at once for what was sent before; an attempt's ID has at most 128 bytes; an intent that isn't taken is counted by the code its agent is told and by nothing else; a kill doesn't wait for an agent that keeps sending.
 rationale: An agent that keeps sending must not fill the owner's database or hold up the kill that is meant to stop it.
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: 3638509e8d84bc64cafa16872778c0e6db5aea59559a3e0133a51874c626d1a7
+semantic_source_hash: bb55aeb75fad1685b43c05b1f7620db7b8b6b9ebd7be098f63054297c608540f
 semantic_inventory:
   - claim_key: CLAIM-E97781579A41B4FC
     claim_text: A fief's rate limit counts every intent its agent sends that the gateway takes, whatever becomes of it
@@ -62,22 +62,67 @@ semantic_inventory:
       end: 430
     subjects:
       - execution.rate_limit_flood
+  - claim_key: CLAIM-C18B387CDEE4B25C
+    claim_text: an intent sent again under an ID whose earlier attempt has no answer is told that it can't be checked now
+    role: normative
+    status: missing
+    span:
+      start: 432
+      end: 537
+    subjects:
+      - execution.rate_limit_flood
   - claim_key: CLAIM-87CC480FDC56433B
     claim_text: a window holds at most ten attempts over the limit
     role: descriptive
     status: missing
     span:
-      start: 432
-      end: 482
+      start: 539
+      end: 589
     subjects:
       - execution.rate_limit_flood
-  - claim_key: CLAIM-32FC0A6048E275CF
-    claim_text: an attempt is deleted only once a later one of its fief came after its window
+  - claim_key: CLAIM-58055BA246C0B6AE
+    claim_text: an attempt over the limit isn't recorded while the gateway takes no intent of the fief
     role: descriptive
     status: missing
     span:
-      start: 484
-      end: 561
+      start: 591
+      end: 677
+    subjects:
+      - execution.rate_limit_flood
+  - claim_key: CLAIM-476B2D8D1A27A239
+    claim_text: an attempt over the limit that no intent came of keeps no other out
+    role: descriptive
+    status: missing
+    span:
+      start: 679
+      end: 746
+    subjects:
+      - execution.rate_limit_flood
+  - claim_key: CLAIM-DCF52C22088CF078
+    claim_text: an attempt is never given back while its intent may still be stored
+    role: descriptive
+    status: missing
+    span:
+      start: 748
+      end: 815
+    subjects:
+      - execution.rate_limit_flood
+  - claim_key: CLAIM-5EC40F0CB646F942
+    claim_text: an attempt is kept for seven days, so a longer window holds at once for what was sent before
+    role: normative
+    status: ontology_gap
+    span:
+      start: 817
+      end: 909
+    subjects:
+      - execution.rate_limit_flood
+  - claim_key: CLAIM-4A3B05F8AFCFD45C
+    claim_text: an attempt's ID has at most 128 bytes
+    role: descriptive
+    status: missing
+    span:
+      start: 911
+      end: 948
     subjects:
       - execution.rate_limit_flood
   - claim_key: CLAIM-9E930061DCE17430
@@ -85,8 +130,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 563
-      end: 650
+      start: 950
+      end: 1037
     subjects:
       - execution.rate_limit_flood
   - claim_key: CLAIM-521EE7F3DF0427F1
@@ -94,8 +139,8 @@ semantic_inventory:
     role: descriptive
     status: missing
     span:
-      start: 652
-      end: 703
+      start: 1039
+      end: 1090
     subjects:
       - execution.rate_limit_flood
 logic_claims:
@@ -104,14 +149,19 @@ logic_claims:
   - CLAIM-463F67D6A415AE2F
   - CLAIM-F95C25EE20FADEBD
   - CLAIM-04688FD09B3BA103
+  - CLAIM-C18B387CDEE4B25C
   - CLAIM-87CC480FDC56433B
-  - CLAIM-32FC0A6048E275CF
+  - CLAIM-58055BA246C0B6AE
+  - CLAIM-476B2D8D1A27A239
+  - CLAIM-DCF52C22088CF078
+  - CLAIM-5EC40F0CB646F942
+  - CLAIM-4A3B05F8AFCFD45C
   - CLAIM-9E930061DCE17430
   - CLAIM-521EE7F3DF0427F1
 id: REQ-execution-rate-limit-stops-a-flood
 type: req
 ---
-A fief's rate limit counts every intent its agent sends that the gateway takes, whatever becomes of it; the first intent over the limit in a window is rejected with its decision and its event; an intent sent after that isn't taken and stores nothing while the window is full; an intent that isn't taken for that doesn't count for the limit; an intent sent again under an ID that was taken is told so, also while the window is full; a window holds at most ten attempts over the limit; an attempt is deleted only once a later one of its fief came after its window; an intent that isn't taken is counted by the code its agent is told and by nothing else; a kill doesn't wait for an agent that keeps sending.
+A fief's rate limit counts every intent its agent sends that the gateway takes, whatever becomes of it; the first intent over the limit in a window is rejected with its decision and its event; an intent sent after that isn't taken and stores nothing while the window is full; an intent that isn't taken for that doesn't count for the limit; an intent sent again under an ID that was taken is told so, also while the window is full; an intent sent again under an ID whose earlier attempt has no answer is told that it can't be checked now; a window holds at most ten attempts over the limit; an attempt over the limit isn't recorded while the gateway takes no intent of the fief; an attempt over the limit that no intent came of keeps no other out; an attempt is never given back while its intent may still be stored; an attempt is kept for seven days, so a longer window holds at once for what was sent before; an attempt's ID has at most 128 bytes; an intent that isn't taken is counted by the code its agent is told and by nothing else; a kill doesn't wait for an agent that keeps sending.
 
 ## Context
 

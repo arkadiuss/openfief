@@ -1553,6 +1553,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a002a396362
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-neverawake-run
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:27.944Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c0c69dc640f
   - type: covered_by
     from: SYM-gateway-execution-account-books
     to: TEST-execution-compare-account
@@ -1588,6 +1595,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db3daf1495f5
+  - type: covered_by
+    from: SYM-gateway-execution-app-ledger-step-cause
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:30.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbdab4a2dccc
+  - type: covered_by
+    from: SYM-gateway-execution-app-ledger-step-cause
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:17:30.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a557e50b8251
+  - type: implements
+    from: SYM-gateway-execution-app-ledger-step-cause
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:17:30.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-187f95c17fab
   - type: covered_by
     from: SYM-rights-internal-identity-app-grants-gonemeanwhile
     to: TEST-identity-grants-at-once
@@ -1644,3 +1672,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-69599a33d152
+  - type: implements
+    from: SYM-fq-eodhd-latermarks-next
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:12:41.716Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c084dd0ead6
+  - type: covered_by
+    from: SYM-fq-eodhd-latermarks-next
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:12:41.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d85ec44d3c51

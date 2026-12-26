@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/grants.go",
   "symbol": "Grants.Create",
   "verdict": "keeps",
-  "note": "A grant is still of one account, one sleeve or the household. After it is stored, its holder and target are looked at again and SpiceDB is made to agree with the table. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: a grant is still for an account, a sleeve or the household; it also names the install of the view plugin that got it, and one of an earlier install ends. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
-  "codeHash": "sha256:d078505b0797014330bf073c75496ab95d18ef8d1ef9eb80326f81565a92680d",
-  "startLine": 164,
-  "endLine": 183,
-  "recordedAt": "2026-12-25T00:40:28.490Z"
+  "codeHash": "sha256:fa832d5e15d6256c730fa4f000b35e82905c5d480d1027d670dd9c7eda911d82",
+  "startLine": 188,
+  "endLine": 213,
+  "recordedAt": "2026-12-25T22:43:32.863Z"
 }

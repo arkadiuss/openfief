@@ -10,6 +10,7 @@ import (
 
 	"github.com/arkadiuss/openfief/sdk/go/gen/openfief/ingest/v1/ingestv1connect"
 
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identityconnect "github.com/arkadiuss/openfief/internal/identity/connectapi"
@@ -37,7 +38,7 @@ func newAccounts(d *connectorDeps, owners ingestapp.Owners, terms accountTerms) 
 	store := ingestpg.New(joined(d.pool))
 	accounts := &ingestapp.Accounts{
 		Owners: owners, Ledger: d.ledger, Bindings: store, Brokers: store, Terms: terms, Pack: jurisdictionPack(), Now: d.now,
-		Deletions: d.ledger, Connections: store, Forget: terms, Payouts: ledgerImporter{ledger: d.ledger},
+		Deletions: unlessFiefs{AccountDeletions: d.ledger, fiefs: fiefspg.New(joined(d.pool))}, Connections: store, Forget: terms, Payouts: ledgerImporter{ledger: d.ledger},
 		Sleeves: d.sleeves, PayoutSettings: store,
 	}
 	// The owners the core builds enter each change in the audit log; the tools that build the use cases

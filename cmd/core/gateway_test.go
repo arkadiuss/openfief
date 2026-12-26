@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"maps"
 	"slices"
-	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -92,9 +91,9 @@ func (s *flakyStore) Booked(ctx context.Context, r *executionapp.Received, o exe
 	return s.Store.Booked(ctx, r, o, at) //nolint:wrapcheck // as the store itself
 }
 
-func (s *flakyStore) Request(ctx context.Context, o executionapp.OrderKey, e execution.Event, at time.Time) error {
+func (s *flakyStore) Request(ctx context.Context, o executionapp.OrderKey, e execution.Event, at time.Time) (bool, error) {
 	if err := s.enter(ctx, "Request"); err != nil {
-		return err
+		return false, err
 	}
 	return s.Store.Request(ctx, o, e, at) //nolint:wrapcheck // as the store itself
 }
@@ -224,6 +223,8 @@ type gatewayFixture struct {
 	// brokers has conn for account-1, and another for each account a test adds
 	// (secondAccount), whose fiefs accounts names.
 	brokers brokertest.Connections
+	// through is the connection a new replica uses in place of brokers, if any.
+	through executionapp.Broker
 	params  executionapp.GatewayParams
 }
 
@@ -263,15 +264,19 @@ func (f *gatewayFixture) newReplicaAt(t *testing.T, now func() time.Time) replic
 	fiefStore, store := &clockedStore{Store: fiefspg.New(db, fiefspg.WithKillPools(joined(f.kills.recording), joined(f.kills.stopping))), now: now}, &flakyStore{Store: executionpg.New(db)}
 	accounts, err := executionapp.NewStoredAccounts(fiefStore, f.tradingAccounts)
 	noErr(t, "the fiefs' accounts", err)
-	fresh, err := executionapp.NewFreshness(accounts, store, f.params, now)
-	noErr(t, "the check of the comparisons", err)
+	fresh := executionapp.NewFreshness(accounts, store, f.params, now)
 	sources := reconciledSources{ledgerSources: f.sources, fresh: fresh}
-	l := executionapp.New(fiefStore, store.Store, sources, fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, followedTheses{f.sources}, f.outbox), f.sources, f.outbox)
-	g, err := executionapp.NewGateway(&executionapp.GatewayDeps{
-		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: f.brokers, Accounts: accounts, Books: f.sources, Signers: f.sources,
+	changes := fiefsapp.New(fiefStore, f.sources, f.sources, f.sources, store.Store, f.sources, f.outbox).
+		WithAgentSwitch(agentsOn{}).WithAgentInstalls(everyAgent{})
+	l := executionapp.New(fiefStore, store.Store, sources, changes, f.sources, f.outbox)
+	var broker executionapp.Broker = f.brokers
+	if f.through != nil {
+		broker = f.through
+	}
+	g := executionapp.NewGateway(&executionapp.GatewayDeps{
+		Ledger: l, Fiefs: fiefStore, Intents: store.Store, Store: store, Broker: broker, Accounts: accounts, Books: f.sources, Signers: f.sources,
 		Outbox: f.outbox, Now: now,
 	}, f.params)
-	noErr(t, "the gateway", err)
 	return replica{gateway: g, ledger: l, fiefStore: fiefStore, gatewayStore: store}
 }
 
@@ -529,7 +534,7 @@ func TestOrderTheBrokerRejectsReleasesItsIntent(t *testing.T) {
 func (f *gatewayFixture) halts() map[string]func(context.Context) error {
 	return map[string]func(context.Context) error{
 		"kill": func(ctx context.Context) error {
-			_, err := f.gateway.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"})
+			_, err := f.gateway.Kill(ctx, fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 			return err //nolint:wrapcheck // the test reads the gateway's own error
 		},
 		"revoke": func(ctx context.Context) error {
@@ -537,7 +542,7 @@ func (f *gatewayFixture) halts() map[string]func(context.Context) error {
 			return err //nolint:wrapcheck // the test reads the gateway's own error
 		},
 		"ledger kill": func(ctx context.Context) error {
-			_, err := f.replica.ledger.Kill(ctx, fiefsapp.Scope{})
+			_, err := f.replica.ledger.Kill(ctx, fiefsapp.Scope{}, ownerSessionID)
 			return err //nolint:wrapcheck // the test reads the ledger's own error
 		},
 	}
@@ -709,7 +714,7 @@ func TestKillEndsEveryIntentWhereverItIs(t *testing.T) {
 	f.waitingToo(t)
 	f.placed(t, "open", execution.SideBuy, 1)
 	f.routed(t, "fief-1", "routed", execution.SideBuy, 1)
-	_, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+	_, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 	noErr(t, "killing", err)
 	f.wantBroker(t, 1, 0)
 	f.want(t, "waits", "released")
@@ -737,7 +742,7 @@ func TestKillVoidsAnApprovedFief(t *testing.T) {
 	f.placed(t, "buy-1", execution.SideBuy, 1)
 	f.propose(t, "fief-2", "5000")
 	noErr(t, "approving", f.fiefs.Approve(t.Context(), "fief-2", terms(fiefs.ModeAutotrade)))
-	out, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"})
+	out, err := f.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID)
 	noErr(t, "killing", err)
 	if got := [2]fiefs.State{out.Fiefs["fief-1"].Fief, out.Fiefs["fief-2"].Fief}; got != [2]fiefs.State{fiefs.StateSuspended, fiefs.StateProposed} {
 		t.Errorf("the kill left the fiefs %v, want them suspended and proposed", got)
@@ -802,11 +807,12 @@ func TestCancelsGoOutWithoutTheLedger(t *testing.T) {
 		"outbox": func(_ *testing.T, f *gatewayFixture) { f.outbox.fails = "fief.suspend" },
 		"kill's own event": func(_ *testing.T, f *gatewayFixture) {
 			f.outbox.before = func(kind string) {
-				if strings.HasPrefix(kind, "kill") {
+				if kind == "kill.stands" {
 					f.outbox.fails = kind
 				}
 			}
 		},
+		"kill's audit entry": func(_ *testing.T, f *gatewayFixture) { f.outbox.fails = "kill.recorded" },
 		"ledger that hangs": func(t *testing.T, f *gatewayFixture) {
 			t.Helper()
 			f.outbox.before = func(string) {
@@ -851,7 +857,7 @@ func wantKillSays(t *testing.T, what string, killed error) {
 	if fine := what == "rules" || what == "ledger that hangs" || what == "unreadable fief"; fine != (killed == nil) {
 		t.Errorf("the kill says %v", killed)
 	}
-	if stored := what != "database"; stored == errors.Is(killed, fiefsapp.ErrKillUnrecorded) {
+	if stored := what != "database" && what != "kill's audit entry"; stored == errors.Is(killed, fiefsapp.ErrKillUnrecorded) {
 		t.Errorf("the kill says %v, and that it is stored is %t", killed, stored)
 	}
 }

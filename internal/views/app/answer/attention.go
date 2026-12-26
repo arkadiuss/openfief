@@ -2,6 +2,7 @@ package answer
 
 import (
 	"fmt"
+	"maps"
 	"strings"
 
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
@@ -22,6 +23,7 @@ const (
 	KindTransferSuggested = "transfer-suggested"
 	KindUnclassified      = "instrument-unclassified"
 	KindSyncFailing       = "connector-sync-failing"
+	KindPricesMissing     = "prices-missing"
 	KindCashCheckpoint    = "cash-checkpoint-mismatch"
 	KindBondFeeAssumed    = "bond-fee-assumed"
 	KindBondSeries        = "bond-series-incomplete"
@@ -57,6 +59,7 @@ func KindLabel(kind string) string {
 		"market-data-gap":                       "Market data stopped arriving",
 		"bond-terms-or-index-levels-undeclared": "Bond terms, index levels or readings dropped",
 		KindSyncFailing:                         "Sync keeps failing",
+		KindPricesMissing:                       "Prices missing",
 		KindCashCheckpoint:                      "Cash balance differs",
 		KindBondFeeAssumed:                      "Bond fee to confirm",
 		KindBondSeries:                          "Bond series still without its ISIN or terms",
@@ -75,9 +78,9 @@ func KindLabel(kind string) string {
 }
 
 // fixedTitles are the titles of the kinds whose title names nothing of
-// their item.
+// their item, those of agent trading (tradingTitles) among them.
 func fixedTitles() map[string]string {
-	return map[string]string{ //nolint:gosec // G101: a title that says "passkey", no credential
+	titles := map[string]string{ //nolint:gosec // G101: a title that says "passkey", no credential
 		KindImportProblems:    "An import left rows out",
 		KindTransferBroken:    "A confirmed transfer no longer matches",
 		KindTransferSuggested: "Confirm a transfer between your accounts",
@@ -85,6 +88,8 @@ func fixedTitles() map[string]string {
 		KindMaintainerFailing: "The maintainer's weekly run keeps failing",
 		KindPasskeyAdded:      "A new passkey can sign in as you",
 	}
+	maps.Copy(titles, tradingTitles())
+	return titles
 }
 
 // subjectTitles are the titles of the kinds whose subject says what they are
@@ -97,6 +102,15 @@ func subjectTitles() map[string]string {
 	}
 }
 
+// instanceTitles are the titles of the kinds that are about a connector
+// instance, as formats of it.
+func instanceTitles() map[string]string {
+	return map[string]string{
+		KindBrokerUnmapped: "Map a broker account %s reported",
+		KindSyncFailing:    "The %s sync keeps failing",
+	}
+}
+
 // ItemTitle says in a few words what an item asks of the owner.
 func ItemTitle(it *viewsv1.AttentionItem) string {
 	if title, ok := fixedTitles()[it.GetKind()]; ok {
@@ -106,14 +120,15 @@ func ItemTitle(it *viewsv1.AttentionItem) string {
 	if format, ok := subjectTitles()[it.GetKind()]; ok {
 		return fmt.Sprintf(format, subject)
 	}
+	if format, ok := instanceTitles()[it.GetKind()]; ok {
+		return fmt.Sprintf(format, it.GetConnectorInstance())
+	}
 	switch it.GetKind() {
 	case KindTicker:
 		_, symbol, _ := strings.Cut(subject, "/")
 		return "Confirm the ISIN of " + symbol
-	case KindBrokerUnmapped:
-		return "Map a broker account " + it.GetConnectorInstance() + " reported"
-	case KindSyncFailing:
-		return "The " + it.GetConnectorInstance() + " sync keeps failing"
+	case KindPricesMissing:
+		return missingPricesTitle(it.GetConnectorInstance(), subject)
 	case KindPriceCheck:
 		return "The price of " + subject + " differs"
 	case KindAssertion:
@@ -124,6 +139,39 @@ func ItemTitle(it *viewsv1.AttentionItem) string {
 		return settingTitle(subject)
 	}
 	return KindLabel(it.GetKind())
+}
+
+// secondaryPrices ends the subject of an item about missing prices of nothing
+// the owner holds or targets (attention.SecondaryPrices).
+const secondaryPrices = "secondary"
+
+// missingPricesTitle titles the item of instance's missing prices by its
+// subject, "<instance>/<reason>" or "<instance>/<reason>/secondary".
+func missingPricesTitle(instance, subject string) string {
+	_, reason, _ := strings.Cut(subject, "/")
+	reason, class, _ := strings.Cut(reason, "/")
+	title := missingPricesReason(instance, reason)
+	if class == secondaryPrices {
+		return "Nothing you hold is affected: " + strings.ToLower(title[:1]) + title[1:]
+	}
+	return title
+}
+
+// missingPricesReason titles a reason (ingest.MissingPricesKind).
+func missingPricesReason(instance, reason string) string {
+	switch reason {
+	case "quota-used-up":
+		return "The request limit of " + instance + " for the day was used up"
+	case "too-many-requests":
+		return "A sync of " + instance + " made too many requests at once"
+	case "not-listed":
+		return "Prices " + instance + " doesn't have"
+	case "several-listings":
+		return "Listed on several exchanges at " + instance
+	case "currency":
+		return "Quoted by " + instance + " in a currency OpenFief can't use"
+	}
+	return "Prices " + instance + " didn't get"
 }
 
 // settingTitle titles a missing setting's item by its subject: an IKE's

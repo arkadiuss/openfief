@@ -1238,6 +1238,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e56d29759966
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-migrate-migration
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:01:07.893Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dae6ca628c87
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-migrate-migration
+    to: TEST-orchestration-migrations
+    created_at: 2026-12-24T16:01:07.930Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a159303d45ea
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-migrate-migration
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:01:07.976Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-572b1f01bbe6
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-testeventsduringawakecauseonemore
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:17:27.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5dd68f9bb4b
   - type: covered_by
     from: SYM-gateway-execution-app-receiving-storabletext
     to: TEST-core-gateway-direct-trades
@@ -1273,6 +1301,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6260d52da2d2
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuilt-intent
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:22:07.521Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da3a95ef7fbd
+  - type: covered_by
+    from: SYM-gateway-execution-app-brokerids-shortids
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:26:11.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8b791c767a5
+  - type: implements
+    from: SYM-gateway-execution-app-brokerids-shortids
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:26:12.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a053eb8b568
+  - type: verified_by
+    from: SCEN-execution-hand-cancel
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:50:49.549Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1aa52b805d4a
   - type: implements
     from: SYM-m1-views-ui-fiefwords-fiefneeds
     to: REQ-ui-fief-pages-read-only
@@ -1336,6 +1392,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-73a4a39737b5
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-forgetworker-timeout
+    to: REQ-orchestration-keeping
+    created_at: 2026-12-25T01:13:45.411Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-975152947aae
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-forgetworker-timeout
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-25T01:13:45.579Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ba3c4dff399
   - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-everycall
     to: TEST-core-simulated-broker
@@ -1378,3 +1448,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bce6ef13b01d
+  - type: covered_by
+    from: SYM-rights-cmd-core-viewplugingate-grantsswept-report
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:17.156Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3019f5ff560
+  - type: implements
+    from: SYM-rights-cmd-core-viewplugingate-grantsswept-report
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:17.187Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50794e69306e
+  - type: implements
+    from: SYM-fp-viewsv1-fieftradable-protomessage
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:36:29.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8702c9617958
+  - type: covered_by
+    from: SYM-fp-viewsv1-fieftradable-protomessage
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:36:29.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50749a5ca817

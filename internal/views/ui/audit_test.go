@@ -230,6 +230,37 @@ func TestAuditLogReadsChangesAsSentencesOfIDs(t *testing.T) {
 	}
 }
 
+// TestAuditLogReadsTheAgentsTrading checks that an agent's denied intent and what the
+// broker reported read as who, what and the records by ID (D-250).
+func TestAuditLogReadsTheAgentsTrading(t *testing.T) {
+	t.Parallel()
+	ref := func(k identityv1.AuditRefKind, id string) *identityv1.AuditRef {
+		return &identityv1.AuditRef{Kind: k, Id: id}
+	}
+	denied := &identityv1.AuditEntry{
+		Actor:   &identityv1.AuditActor{Kind: identityv1.AuditActorKind_AUDIT_ACTOR_KIND_AGENT, Id: "agent-1"},
+		Action:  identityv1.AuditAction_AUDIT_ACTION_INTENT_SUBMITTED,
+		Outcome: identityv1.AuditOutcome_AUDIT_OUTCOME_REFUSED,
+		Refs: []*identityv1.AuditRef{
+			ref(identityv1.AuditRefKind_AUDIT_REF_KIND_INTENT, "buy-1"), ref(identityv1.AuditRefKind_AUDIT_REF_KIND_RULE, "price-band"),
+			ref(identityv1.AuditRefKind_AUDIT_REF_KIND_CHANGE, "rejected"),
+		},
+	}
+	if row := (&auditNames{}).row(denied); row.Who != "Agent agent-1" || row.What != "Intent decided" || row.Records != "Intent buy-1, Rule price-band, rejected" {
+		t.Errorf("the agent's denied intent reads %+v", row)
+	}
+	kept := &identityv1.AuditEntry{
+		Actor:   &identityv1.AuditActor{Kind: identityv1.AuditActorKind_AUDIT_ACTOR_KIND_BROKER, Id: "broker"},
+		Action:  identityv1.AuditAction_AUDIT_ACTION_FILL_KEPT,
+		Outcome: identityv1.AuditOutcome_AUDIT_OUTCOME_OK,
+		Refs:    []*identityv1.AuditRef{ref(identityv1.AuditRefKind_AUDIT_REF_KIND_FILL, "exec-1"), ref(identityv1.AuditRefKind_AUDIT_REF_KIND_CAUSE, "no_time")},
+	}
+	kept.Refs = append(kept.Refs, ref(identityv1.AuditRefKind_AUDIT_REF_KIND_ORDER, "of1s2ab"))
+	if row := (&auditNames{}).row(kept); row.Who != "The broker" || row.What != "Fill kept aside" || row.Records != "Fill exec-1, because of no time, Order of1s2ab" {
+		t.Errorf("the broker's fill reads %+v", row)
+	}
+}
+
 // TestAuditLogFilters checks the filters of D-211 reach the core as the owner
 // set them, by actor kind, action, outcome and range of days (the last day
 // included), alone and together, and show the matching entries; and that a

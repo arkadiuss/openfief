@@ -1406,6 +1406,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f1172d515637
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-migrate-migrate
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:00:28.594Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-83f436a89143
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-migrate-migrate
+    to: TEST-orchestration-migrations
+    created_at: 2026-12-24T16:00:28.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad6e5743eb53
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-migrate-migrate
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:00:28.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0e3d6871cfd3
+  - type: implements
+    from: SYM-m1-orchestration-repeat-attempt-again
+    to: REQ-orchestration-repeat
+    created_at: 2026-12-25T06:32:56.779Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-115d7a2a396d
+  - type: covered_by
+    from: SYM-m1-orchestration-repeat-attempt-again
+    to: TEST-orchestration-repeat
+    created_at: 2026-12-25T06:32:56.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c875bd193f7c
+  - type: covered_by
+    from: SYM-m1-orchestration-repeat-attempt-again
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:32:57.009Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-53163987b42f
   - type: covered_by
     from: SYM-m1-execution-app-orders-placed-fill
     to: TEST-core-kept-fill-answers
@@ -1441,3 +1483,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1d6983bb77ea
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-refuse
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:01:23.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8e56f18bd70
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-refuse
+    to: REQ-identity-audit-refused-entry-logged
+    created_at: 2026-12-25T17:01:23.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d40d2868619
+  - type: specified_by
+    from: REQ-execution-hand-stored
+    to: SCEN-execution-hand-stored
+    created_at: 2026-12-25T21:12:50.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4739c8a2fafb
+  - type: verified_by
+    from: SCEN-attention-agent-trading-owner-only
+    to: TEST-views-app-uiv2
+    created_at: 2026-12-24T19:31:18.512Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b2a109929f7
+  - type: verified_by
+    from: SCEN-attention-agent-trading-owner-only
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:31:18.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec20e7ef0f42
+  - type: verified_by
+    from: SCEN-attention-agent-trading-owner-only
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-24T20:03:51.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cb584314e59f
+  - type: implements
+    from: SYM-fq-eodhd-counteddata
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:11:45.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe9005d7db98
+  - type: covered_by
+    from: SYM-fq-eodhd-counteddata
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:11:45.583Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98d2d603342c
+  - type: covered_by
+    from: SYM-gateway-execution-app-submit-judge-nameof
+    to: TEST-core-agent-intent-text
+    created_at: 2026-12-25T19:19:20.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-18eb1f0245a2
+  - type: covered_by
+    from: SYM-gateway-execution-app-submit-judge-nameof
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-25T19:19:20.678Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d7f1ed6b6e5a
+  - type: implements
+    from: SYM-gateway-execution-app-submit-judge-nameof
+    to: REQ-execution-instrument-named-as-known
+    created_at: 2026-12-25T19:19:20.819Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5303d50fe637

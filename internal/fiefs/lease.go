@@ -321,6 +321,9 @@ func (b *Budget) FreeUnits(in ledger.Instrument) kernel.Quantity {
 // ErrNotAvailable when the two together are more than is available, so two
 // intents can never both be funded past the lease, and a fief never uses its
 // whole lease without the exit of what it holds covered.
+//
+// What the units cost at the limit is reserved up to the next whole minor unit, such as a
+// grosz, since that is what an institution can charge for them.
 func (b *Budget) Reserve(id ReservationID, r *BuyReservation, fees FeeSchedule) (Budget, error) {
 	if err := b.positive(r.Limit); err != nil {
 		return Budget{}, err
@@ -337,7 +340,7 @@ func (b *Budget) Reserve(id ReservationID, r *BuyReservation, fees FeeSchedule) 
 		return Budget{}, err
 	}
 	fee := larger(r.Fee, scheduled)
-	res := Reservation{ID: id, Instrument: r.Instrument, Units: r.Units, Limit: r.Limit, Notional: sum(r.Limit.Mul(r.Units.Decimal()), fee), Exit: scheduled}
+	res := Reservation{ID: id, Instrument: r.Instrument, Units: r.Units, Limit: r.Limit, Notional: sum(r.Limit.Mul(r.Units.Decimal()).MinorUp(), fee), Exit: scheduled}
 	return b.add(&res, res.Uses())
 }
 

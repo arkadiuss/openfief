@@ -1589,6 +1589,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-f0bb3e8e9ad2
   - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:13:07.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-054bcca58c86
+  - type: executable_for
     from: SYM-approval-views-ui-fiefapprovals-test-testfiefviewssayallthatissigned
     to: TEST-ui-fief-approvals
     created_at: 2026-12-24T14:48:10.146Z
@@ -1651,3 +1658,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-558465d1f80a
+  - type: specified_by
+    from: REQ-execution-broker-ids-bounded
+    to: SCEN-execution-broker-long-ids
+    created_at: 2026-12-25T13:22:59.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a48cc27f6b9
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-app-worth-flowvalue-scale
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:55:07.566Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64279b249e0e
+  - type: implements
+    from: SYM-fiefvalue-fiefs-app-worth-flowvalue-scale
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:55:07.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d563f930dbe
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testasweepabovethelastcloseisnolooserlimit
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T02:07:06.609Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd984c37c58e
+  - type: implements
+    from: SYM-fp-eodhd-targets-addindices
+    to: REQ-plugins-eodhd-index-by-name
+    created_at: 2026-12-25T17:13:50.668Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f520d6ce1b0c
+  - type: covered_by
+    from: SYM-fp-eodhd-targets-addindices
+    to: TEST-plugins-eodhd-connector
+    created_at: 2026-12-25T17:13:50.828Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6de3ce7a6fce
+  - type: implements
+    from: SYM-fq-eodhd-watermark-quiet
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T22:09:53.578Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-90fd1d46de50
+  - type: covered_by
+    from: SYM-fq-eodhd-watermark-quiet
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T22:09:53.647Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-082e092a109a

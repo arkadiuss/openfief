@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ui-statement-upload-file-connectors-only",
+  "sourceFile": "internal/ingest/declarations.go",
+  "symbol": "Declarations",
+  "verdict": "keeps",
+  "note": "Keeps: one field is new, whether a version is deployed; every other flag is read from the same place as before. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:b9f98625d0deda269e94fa00e1c3c6f1d64097aac386ea7ad13a4cd5a144a6f5",
+  "codeHash": "sha256:af175885a2baac99d17f6f3f66597ea0dc0571ccb87933f9772b924405f86c9e",
+  "startLine": 19,
+  "endLine": 47,
+  "recordedAt": "2026-12-25T23:13:09.923Z"
+}

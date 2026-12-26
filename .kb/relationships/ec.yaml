@@ -1813,6 +1813,41 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-44094dea862e
   - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-readfief
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T17:24:10.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c327ae53312
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-readfief
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T17:24:10.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4167285d4984
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-readfief
+    to: TEST-core-wakes
+    created_at: 2026-12-24T17:24:10.911Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-060b2d95d8aa
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-sayunstopped
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:31:20.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-208a19bc9fe7
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayunstopped
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:31:20.709Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d30b5e0be4a2
+  - type: implements
     from: SYM-m1-execution-app-simbroker-broker-broker-openorders
     to: REQ-execution-simulated-broker-connection
     created_at: 2026-12-24T17:05:31.592Z
@@ -1847,6 +1882,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1586f84fdf5
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-listed
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:38:03.856Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9af59263fbf
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-listed
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:38:03.971Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b52ba6f69dc
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-mapping-test-leaves
     to: TEST-core-fief-approvals-mapping
@@ -1889,3 +1938,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e4f5e9fd9ded
+  - type: specified_by
+    from: REQ-core-audit-kill-without-session
+    to: SCEN-core-audit-kill-without-session
+    created_at: 2026-12-25T07:39:55.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e82f714f99ec
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-fitting
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:59:36.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-489805400d1d
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-fitting
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:59:36.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4605f618feb
+  - type: covered_by
+    from: SYM-m1-execution-postgres-attempts-store-giveback
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:02:08.299Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc224f8b1d40
+  - type: implements
+    from: SYM-m1-execution-postgres-attempts-store-giveback
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T06:02:08.479Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-385f45c4e8d5
+  - type: verified_by
+    from: SCEN-attention-agent-trading-groups
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-25T11:20:47.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bed1b2f4a886
+  - type: covered_by
+    from: SYM-rights-cmd-core-viewplugingate-grantsswept-done
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:52.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9cb63d245f5
+  - type: implements
+    from: SYM-rights-cmd-core-viewplugingate-grantsswept-done
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:52.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a80e34565824
+  - type: executable_for
+    from: SYM-fp-test-ingest-tradable-tradableinstruments
+    to: TEST-ingest-app-pricing
+    created_at: 2026-12-25T19:33:21.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-148b5788af6f
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-fitting
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:49:21.096Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b73791c29e12
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-fitting
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:49:21.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16be56598b4b

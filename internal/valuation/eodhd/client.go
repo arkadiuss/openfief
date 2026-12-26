@@ -38,8 +38,15 @@ var (
 	// ErrNotFound reports a ticker EODHD doesn't know (HTTP 404).
 	ErrNotFound = errors.New("EODHD has no such ticker")
 	// ErrUnexpectedStatus reports any other HTTP status than 200 or 404,
-	// such as 401 for a wrong API key or 402 when its plan's limit is used up.
+	// such as 401 for a wrong API key. ErrQuotaUsedUp and ErrTooManyRequests
+	// are such statuses too.
 	ErrUnexpectedStatus = errors.New("unexpected EODHD response status")
+	// ErrQuotaUsedUp reports that the plan's requests of the day and any extra
+	// ones are used up (HTTP 402): EODHD answers none until midnight GMT.
+	ErrQuotaUsedUp = errors.New("EODHD's request limit for the day is used up")
+	// ErrTooManyRequests reports too many requests in one minute (HTTP 429):
+	// EODHD answers again after a pause.
+	ErrTooManyRequests = errors.New("EODHD asks for a pause after too many requests in a minute")
 	// ErrMalformedResponse reports a body that is not what EODHD documents.
 	ErrMalformedResponse = errors.New("malformed EODHD response")
 )
@@ -148,13 +155,25 @@ func (c *Client) get(ctx context.Context, path string, query url.Values) ([]byte
 	case resp.StatusCode == http.StatusNotFound:
 		return nil, ErrNotFound
 	case resp.StatusCode != http.StatusOK:
-		return nil, fmt.Errorf("%w: %d", ErrUnexpectedStatus, resp.StatusCode)
+		return nil, refusal(resp.StatusCode)
 	case readErr != nil:
 		return nil, fmt.Errorf("read response: %w", readErr)
 	case closeErr != nil:
 		return nil, fmt.Errorf("close response: %w", closeErr)
 	}
 	return body, nil
+}
+
+// refusal is the error of a response with status, which is neither 200 nor 404.
+func refusal(status int) error {
+	err := fmt.Errorf("%w: %d", ErrUnexpectedStatus, status)
+	switch status {
+	case http.StatusPaymentRequired:
+		return fmt.Errorf("%w: %w", ErrQuotaUsedUp, err)
+	case http.StatusTooManyRequests:
+		return fmt.Errorf("%w: %w", ErrTooManyRequests, err)
+	}
+	return err
 }
 
 // withoutURL returns err without the request URL a *url.Error carries,

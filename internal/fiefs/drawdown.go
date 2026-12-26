@@ -18,6 +18,13 @@ type DrawdownCheck struct {
 	RaiseSellAll bool
 }
 
+// SuspendedAtLimit says whether the fief is suspended for its drawdown limit, so that the
+// owner is to be offered a sell-all. It is read from what is stored with the fief, however
+// long ago that was, so whoever died before raising the attention item can still raise it.
+func (f *Fief) SuspendedAtLimit() bool {
+	return f.State == StateSuspended && f.Suspension == SuspensionDrawdownLimit
+}
+
 // CheckDrawdown checks the fief's value against its drawdown limit (glossary:
 // Drawdown limit): the percentage below its peak value at which it is
 // suspended. The peak and the value are inputs, in the lease's currency, a

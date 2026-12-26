@@ -142,8 +142,8 @@ type askedChange struct {
 	ask, other func(t *testing.T, w *fiefApprovalWorld) (fiefsapp.RequestID, error)
 	// fits says whether the fief is as other asked.
 	fits func(t *testing.T, r *fiefsapp.Record) bool
-	// event is the fief's event of the change.
-	event string
+	// events are the fief's events of the change, in their order.
+	events []string
 }
 
 // askLease asks for a lease of amount PLN of fief-1.
@@ -207,7 +207,7 @@ func (c *askedChange) asks(t *testing.T, w *fiefApprovalWorld) fiefsapp.RequestI
 func askedChanges() map[string]askedChange {
 	return map[string]askedChange{
 		"new fief": {
-			before: proposed, ask: askNew(fiefTerms(1)), other: askNew(fiefTerms(2)), event: "fief.approve",
+			before: proposed, ask: askNew(fiefTerms(1)), other: askNew(fiefTerms(2)), events: []string{"fief.approve", "fief.change_rules"},
 			fits: func(t *testing.T, r *fiefsapp.Record) bool {
 				t.Helper()
 				want := fiefs.ThesisVersion{Number: 2, SHA256: draftSaying(t, "Demand for chips grows.").SHA256()}
@@ -215,22 +215,22 @@ func askedChanges() map[string]askedChange {
 			},
 		},
 		"lease change": {
-			before: openIn(fiefs.ModeApproveEach), ask: askLease("6000"), other: askLease("7000"), event: "fief.change_lease",
+			before: openIn(fiefs.ModeApproveEach), ask: askLease("6000"), other: askLease("7000"), events: []string{"fief.change_lease"},
 			fits: func(t *testing.T, r *fiefsapp.Record) bool {
 				t.Helper()
 				return r.Fief.Budget.Lease().Amount().Amount().Equal(kernel.NewDecimal(7000, 0))
 			},
 		},
 		"mode change": {
-			before: openIn(fiefs.ModeDraftOnly), ask: askMode(fiefs.ModeApproveEach), other: askMode(fiefs.ModeAutotrade), event: "fief.change_mode",
+			before: openIn(fiefs.ModeDraftOnly), ask: askMode(fiefs.ModeApproveEach), other: askMode(fiefs.ModeAutotrade), events: []string{"fief.change_mode"},
 			fits: func(_ *testing.T, r *fiefsapp.Record) bool { return r.Fief.Mode == fiefs.ModeAutotrade },
 		},
 		"rule change": {
-			before: openIn(fiefs.ModeAutotrade), ask: askRules(1, notionalTo("3000")), other: askRules(1, notionalTo("4000")), event: "fief.change_rules",
+			before: openIn(fiefs.ModeAutotrade), ask: askRules(1, notionalTo("3000")), other: askRules(1, notionalTo("4000")), events: []string{"fief.change_rules"},
 			fits: func(_ *testing.T, r *fiefsapp.Record) bool { return r.Fief.State == fiefs.StateActive },
 		},
 		"reapproval": {
-			before: suspended, event: "fief.reapprove",
+			before: suspended, events: []string{"fief.reapprove"},
 			ask: func(t *testing.T, w *fiefApprovalWorld) (fiefsapp.RequestID, error) {
 				t.Helper()
 				return askAgain(&fiefsapp.ReapprovalTerms{TopUp: zloty(t, "10")})(t, w)
@@ -246,7 +246,8 @@ func askedChanges() map[string]askedChange {
 // TestOwnerAsksAndApproves goes through each kind (D-244, D-276): the request waits seven
 // days for the exact change and changes nothing by itself, asking for the same is the
 // same request, asking for another replaces it, and the owner's approval of that one
-// makes the change, once and with its event.
+// makes the change, once and with its events: the
+// approval of a new fief is told beside its first rules.
 func TestOwnerAsksAndApproves(t *testing.T) {
 	t.Parallel()
 	for name, tt := range askedChanges() {
@@ -274,8 +275,8 @@ func (c *askedChange) check(t *testing.T) {
 	if !c.fits(t, &now) || now.Version != was.Version+1 {
 		t.Errorf("the fief is now %+v", now)
 	}
-	if got := w.events(t, "fief-1"); !slices.Equal(got, append(before, c.event)) {
-		t.Errorf("the events are %q, want one more %s", got, c.event)
+	if got := w.events(t, "fief-1"); !slices.Equal(got, slices.Concat(before, c.events)) {
+		t.Errorf("the events are %q, want %q added", got, c.events)
 	}
 	if ref := one[string](t, w.ledgerFixture, "SELECT approval_ref FROM fiefs.decision ORDER BY decision_id DESC LIMIT 1"); ref != string(second) {
 		t.Errorf("the decision is on the approval %q, want %q", ref, second)
@@ -364,7 +365,7 @@ func refusedChanges() map[string]refusedChange {
 		}, "kill", ""},
 		"new: withdrawn": {"new fief", func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
-			noErr(t, "withdrawing", w.fiefs.Withdraw(t.Context(), "fief-1"))
+			noErr(t, "withdrawing", w.fiefs.Withdraw(t.Context(), "fief-1", ""))
 		}, "fief_state", ""},
 		"new: another text under the version": {"new fief", func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
@@ -479,7 +480,7 @@ func TestLeavingManualWaitsForItsIntents(t *testing.T) {
 	if mode := w.get(t, "fief-1").Fief.Mode; mode != fiefs.ModeManual {
 		t.Errorf("the fief is in %s, want manual", mode)
 	}
-	_, err = w.ledger.Deny(t.Context(), "buy-1")
+	_, err = w.ledger.Deny(t.Context(), "buy-1", ownerSessionID)
 	noErr(t, "denying the intent", err)
 	w.wantTaken(t, id)
 }
@@ -638,6 +639,7 @@ func TestFiefKeepsTheVersionItWasApprovedWith(t *testing.T) {
 func TestThesisVersionMigration(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
+	f.byHand = true
 	f.propose(t, "proposed", "5000")
 	f.open(t, "active", "5000", fiefs.ModeApproveEach)
 	f.exec(t, "ALTER TABLE fiefs.fief DROP COLUMN thesis_version CASCADE, DROP COLUMN thesis_sha256 CASCADE",
@@ -669,8 +671,9 @@ func TestEventsNameTheThesisVersion(t *testing.T) {
 	w.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
 	w.sources.latest = 3
 	noErr(t, "changing the lease", leaseTo("6000")(t.Context(), t, w.ledgerFixture, "fief-1", newApproval()))
+	w.submit(t, "fief-1", "buy-1", execution.SideBuy, 1)
 	r := w.get(t, "fief-1")
-	for kind, version := range map[string]int{"fief.propose": 0, "fief.approve": 0, "fief.change_lease": 3} {
+	for kind, version := range map[string]int{"fief.propose": 0, "fief.approve": 0, "fief.change_lease": 3, "intent.awaiting_approval": 3} {
 		const named = `SELECT count(*) FROM river.river_job WHERE args->'event'->>'Kind' = $1 AND args->'event'->>'Thesis' = $2 AND (args->'event'->>'ThesisVersion')::int = $3`
 		if n := one[int](t, w.ledgerFixture, named, kind, r.Thesis, version); n != 1 {
 			t.Errorf("%d events %s name version %d of the thesis, want 1", n, kind, version)

@@ -59,6 +59,10 @@ var (
 	// ErrRateLimited reports an intent that wasn't taken because its agent sent as many as
 	// its rules allow, and an earlier one was rejected for that already (Attempts).
 	ErrRateLimited = errors.New("the agent sent as many intents as its rules allow")
+	// ErrOverLimit reports an attempt over the limit that isn't recorded before it is known
+	// whether the gateway takes an intent now (Attempt.Open). No caller of BudgetLedger
+	// sees it.
+	ErrOverLimit = errors.New("the attempt is over the rate limit")
 	// ErrExpired reports an intent past its own expiry, which is neither approved nor
 	// routed any more. It holds its reservation until BudgetLedger.Expire.
 	ErrExpired = errors.New("the intent has expired")
@@ -68,7 +72,7 @@ var (
 type Placed struct {
 	Intent execution.Intent
 	Order  *execution.Order
-	// ExpiresAt is the intent's own expiry (NewIntent), zero for none.
+	// ExpiresAt is the intent's end (NewIntent), zero for none.
 	ExpiresAt time.Time
 	// Approval is the owner's approval that the routing decision was made on, empty
 	// without one.
@@ -78,22 +82,28 @@ type Placed struct {
 // NewIntent is an intent to store for the first time.
 type NewIntent struct {
 	Intent execution.Intent
-	// ExpiresAt is its own expiry, or its rule set's when that is earlier, and zero for
-	// none, and MaxFee the fee its agent expects,
-	// zero for the owner's own.
+	// ExpiresAt is its own expiry, or the end of the session it was meant for when its agent
+	// gave none (judge.ends), and never its rule set's. It is zero for one that has no end.
+	// MaxFee is the fee its agent expects, zero for the owner's own.
 	ExpiresAt time.Time
 	MaxFee    kernel.Money
 }
 
 // Waiting is an intent that holds a reservation and is no order yet: reserved, and
-// to be routed, or awaiting the owner. ExpiresAt is zero for one with no expiry of
-// its own.
+// to be routed, or awaiting the owner.
 type Waiting struct {
 	Intent      execution.IntentID
 	Fief        fiefs.ID
+	Origin      execution.Origin
 	State       execution.State
 	SubmittedAt time.Time
-	ExpiresAt   time.Time
+	// ExpiresAt is the intent's own expiry, zero for one with none.
+	ExpiresAt time.Time
+	// ScopeEndsAt is when its fief's scope expires, as its rules say now. No rule lets the
+	// intent through from then on, unless the owner sets a later expiry. It is zero for the
+	// owner's own sale, which no scope limits, and for a fief whose rules can't be read. The
+	// store leaves it out (BudgetLedger.Waiting).
+	ScopeEndsAt time.Time
 }
 
 // Why says why no fief took a fill. A fill kept for any of these reasons that is
@@ -127,6 +137,13 @@ const (
 	WhyTaken Why = "execution_id_taken"
 )
 
+// Whys returns every one.
+func Whys() []Why {
+	return []Why{
+		WhyOutsideFief, WhyUnexplained, WhyUnreadable, WhyOtherAccount, WhyUnknownIntent, WhyInvalidOrder, WhyFee, WhyNoTime, WhyTaken,
+	}
+}
+
 // UnbookedFill is a fill no fief took, kept with all that booking it to the
 // account's ledger, or later to its fief, takes: the broker's order it names,
 // with its account, and the intent with its fief, side and instrument. Of an
@@ -151,6 +168,19 @@ type Attempt struct {
 	At     time.Time
 	Most   int
 	Window time.Duration
+	// Open says that the gateway takes an intent of the fief now, as it was asked just
+	// before. Only an attempt over the limit needs it.
+	Open bool
+}
+
+// Attempted is an attempt that was recorded.
+type Attempted struct {
+	Number int64
+	// Over says that the window had as many as the agent may send already.
+	Over bool
+	// Before are the times the agent sent an intent in the window before it, the latest ones
+	// and at most one more than it may send.
+	Before []time.Time
 }
 
 // OverTries is how many attempts over the limit one window holds at the most. One is
@@ -159,16 +189,32 @@ const OverTries = 10
 
 // Attempts keeps the times agents sent an intent, which the rate limit counts.
 type Attempts interface {
-	// Attempt records a, which stays whatever comes of it for as long as a rate limit
-	// counts it, and returns the times the agent sent an intent in the window before a, the
-	// latest ones and at most Most+1. An ID sent more than once is in it as often. A fief's
-	// attempts are recorded one after another, so each sees every one before it.
+	// Attempt records a, which stays whatever comes of it for fiefs.MaxRateWindow, and
+	// returns it with those before it. A fief's attempts are recorded one after another, so
+	// each sees every one before it.
 	//
-	// It fails with ErrRateLimited, and records nothing, once the window has Most of them
-	// and either an intent rejected for that or OverTries attempts over the limit. So the
-	// window's first intent over the limit is one like any other, with its decision and its
-	// event, and a flood behind it costs no row and not the fief's lock.
-	Attempt(ctx context.Context, a *Attempt) ([]execution.Submission, error)
+	// Once the window has Most of them it is the door that a flood ends at: it records
+	// nothing and costs neither the fief's lock nor a row. It fails with
+	//
+	//   - ErrIntentExists when an intent has the ID,
+	//   - ErrRateLimited when an intent was rejected for the limit in the window, or OverTries
+	//     attempts over the limit are there,
+	//   - ErrUnavailable in place of that when the ID was sent before and no intent has it:
+	//     that attempt may still become one,
+	//   - ErrOverLimit when none of these holds and a isn't Open: nothing would come of it, and
+	//     its place is for one the owner is told of.
+	//
+	// So the window's first intent over the limit is one like any other, with its decision
+	// and its event.
+	Attempt(ctx context.Context, a *Attempt) (Attempted, error)
+	// Hold keeps an attempt from being given back until the transaction that ctx carries ends,
+	// which is how GiveBack knows whether an intent came of it.
+	Hold(ctx context.Context, number int64) error
+	// GiveBack takes back an attempt over the limit that no intent came of, so that it doesn't
+	// keep out the one the owner is to be told of. It waits for a transaction that holds the
+	// attempt (Hold), which may commit though whoever began it was told that it failed. It does
+	// nothing for any other attempt.
+	GiveBack(ctx context.Context, number int64) error
 }
 
 // Store keeps the intents, their policy decisions, orders and fills. Its
@@ -310,6 +356,9 @@ type Money interface {
 	// LockCash holds the cash of the fief's sleeve and account until the transaction
 	// ends. It comes before the kills over the fief and the fief itself.
 	LockCash(ctx context.Context, fief fiefs.ID) error
+	// AgentInstall returns the install of its agent's plugin that an approval leases the
+	// fief to, and fails when there is none and while it can't tell.
+	AgentInstall(ctx context.Context, r *fiefsapp.Record) (string, error)
 	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't
 	// cover it as next, active again (D-285), and with fiefsapp.ErrSleeveCash when its
 	// sleeve can't afford the top-up in it, if there is one (D-238).
@@ -333,6 +382,9 @@ type Market struct {
 	Turnover *execution.Turnover
 	// Source is the connector instance the quote is from, empty with no quote.
 	Source string
+	// Closes is the end of the session that an order sent now would trade in, zero with no
+	// quote.
+	Closes time.Time
 }
 
 // Sources tells what an intent is checked against. Every method but PolicyVersion
@@ -346,6 +398,12 @@ type Sources interface {
 	Policy(ctx context.Context, fief fiefs.ID) (Policy, error)
 	// Market returns the market data of the instrument.
 	Market(ctx context.Context, in ledger.Instrument) (Market, error)
+	// Symbols returns the symbols that OpenFief knows for the ISIN, none when it knows of no
+	// listing. An intent under any other is refused, since the owner reads it as the
+	// instrument's name. They come from market data: never from an agent, a thesis or an
+	// earlier intent, and not from the owner's ledger, or an agent could find out by trying
+	// what the owner holds.
+	Symbols(ctx context.Context, isin ledger.ISIN) ([]string, error)
 	// Fees returns the fee schedule of the fief's broker.
 	Fees(ctx context.Context, fief fiefs.ID) (fiefs.FeeSchedule, error)
 	// Reconciled fails unless the fief's account was compared with the broker's

@@ -1379,6 +1379,90 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-6e907de7ddd5
   - type: covered_by
+    from: SYM-gateway-identity-audittrading-validatetradingentry
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:27:15.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd1071354a3c
+  - type: implements
+    from: SYM-gateway-identity-audittrading-validatetradingentry
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:27:15.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccf477d9c49c
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-imported
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:53:08.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da15b1f13d08
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-note
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:20:39.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-feeef6c27095
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-note
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:20:39.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-577c3996c7c2
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-note
+    to: REQ-execution-hand-import-changed
+    created_at: 2026-12-25T21:20:39.401Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ef54ff42b1f
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-note
+    to: REQ-execution-hand-missing
+    created_at: 2026-12-25T21:20:39.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98318d2562cc
+  - type: implements
+    from: SYM-tradeatt-internal-attention-trading-tradingkinds
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:36:30.342Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16cdd434c531
+  - type: implements
+    from: SYM-tradeatt-internal-attention-trading-tradingkinds
+    to: REQ-attention-agent-trading-owner-only
+    created_at: 2026-12-24T19:36:30.455Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-487978362177
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-trading-tradingkinds
+    to: TEST-attention-trading-kinds
+    created_at: 2026-12-24T19:36:30.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c951dfb46a96
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-outsidefills
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:38:28.192Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f35a9863ecce
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-outsidefills
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:38:28.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d68113ba350b
+  - type: covered_by
     from: SYM-m1-cmd-core-intentrefusals-intenttaker
     to: TEST-core-fief-rate-flood
     created_at: 2026-12-25T03:36:48.752Z
@@ -1420,3 +1504,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c1caa0506d11
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-unstopped
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:33:00.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a786a9b467e
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-unstopped
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:33:00.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-425e74ba136a
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-reinstalled-test-testthecutovernamestheinstall
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:53:49.752Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a72578404cb0
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-reinstalled-test-leaving
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:53:59.531Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d555fd4504e9
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-answeredtoday
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T21:13:52.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6776b2f028dc
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-answeredtoday
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T21:13:52.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-560637dd471b
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-lost
+    to: TEST-execution-hand-parts
+    created_at: 2026-12-26T01:44:35.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e406b3041fb9
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-lost
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:44:35.663Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de1a0cd876a9
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-lost
+    to: REQ-execution-hand-returned
+    created_at: 2026-12-26T01:44:35.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df2d05bc2c9d

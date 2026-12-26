@@ -11,11 +11,12 @@ CREATE TABLE simbroker.account (
     stream       text NOT NULL UNIQUE DEFAULT left(replace(gen_random_uuid()::text, '-', ''), 12),
     currency     text NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
     opening_cash simbroker.amount NOT NULL CHECK (opening_cash >= 0),
-    -- By trade date, what working buys hold included. A sale's fee can take it below zero.
-    cash         simbroker.amount NOT NULL,
+    -- By trade date, what working orders hold included.
+    cash         simbroker.amount NOT NULL CHECK (cash >= 0),
     fee          simbroker.amount NOT NULL CHECK (fee >= 0),
     opened_at    timestamptz NOT NULL,
-    -- The latest time the broker has seen, and the last day its working orders were tried on. Neither goes back.
+    -- The latest time the broker has seen, which never goes back, and the last day that every working order was tried
+    -- on: a day that is over, or one with a price for each of them.
     clock_at     timestamptz NOT NULL,
     through      date NOT NULL,
     orders       bigint NOT NULL DEFAULT 0 CHECK (orders >= 0),

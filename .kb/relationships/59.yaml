@@ -1246,6 +1246,20 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ec7466a06d91
   - type: executable_for
+    from: SYM-approval-views-app-answer-approvals-content-test-newfief
+    to: TEST-approval-formats
+    created_at: 2026-12-24T14:45:17.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f90a4e7bc186
+  - type: executable_for
+    from: SYM-gateway-execution-handmatch-test-testhandorderdays
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:05:03.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1af64d282e94
+  - type: executable_for
     from: SYM-m1-demo-volume-test-testeverydemopricehasavolume
     to: TEST-demo-day-volume
     created_at: 2026-12-24T18:38:16.475Z
@@ -1343,10 +1357,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-da5afad7467d
-  - type: executable_for
-    from: SYM-approval-views-app-answer-approvals-content-test-newfief
-    to: TEST-approval-formats
-    created_at: 2026-12-24T14:45:17.826Z
+  - type: covered_by
+    from: SYM-m1-execution-scope-ruleparams-expires
+    to: TEST-execution-scope
+    created_at: 2026-12-25T15:21:17.400Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-f90a4e7bc186
+    id: rel-6b0de5ac1de0
+  - type: implements
+    from: SYM-m1-execution-scope-ruleparams-expires
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-25T15:21:17.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-485def48449a
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-repairtimer-takes
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T05:11:11.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fdf3e665af24
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-repairtimer-takes
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T05:11:11.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-26160d04d99f
+  - type: executable_for
+    from: SYM-rights-internal-modelrouter-connectapi-settings-test-testafeaturenothingrunsisrefused
+    to: TEST-models-unbuilt-feature
+    created_at: 2026-12-25T15:37:48.611Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-443d8909515b
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-broker-broker-clock
+    to: REQ-execution-simulated-broker-days
+    created_at: 2026-12-25T01:00:20.141Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9d4d6f6ff8f5
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-clock
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-25T01:00:20.343Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a67f727cb47a
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-broker-broker-clock
+    to: TEST-core-simulated-broker-database
+    created_at: 2026-12-25T01:00:20.514Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-717beddf3231
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-reinstalled-test-giveghost
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:52:51.693Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9e990267c380
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-revokereplaced
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:54:40.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a6a074ed3d1
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrants-thesisstore-revokereplaced
+    to: REQ-identity-grants-end-with-install
+    created_at: 2026-12-25T21:54:40.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f20dd99085cb

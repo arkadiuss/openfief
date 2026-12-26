@@ -138,6 +138,7 @@ func checkedOrders() map[string]checkedOrder {
 			rule: "fief_state", reason: "not_active", state: waits,
 			breaks: func(t *testing.T, w *orderWorld) {
 				t.Helper()
+				w.byHand = true
 				w.exec(t, "UPDATE fiefs.fief SET state = 'suspended', suspension = '"+string(fiefs.SuspensionReconciliation)+"'")
 			},
 		},

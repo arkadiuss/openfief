@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-only-view",
+  "sourceFile": "internal/identity/spicedb/syncer.go",
+  "symbol": "Syncer.ProjectGrants",
+  "verdict": "keeps",
+  "note": "It writes the same viewer and reader relations. The same relationships are written and removed; only a wait for another write now ends with the caller's context. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:9e532dbb0203673802a32b633814959a61a256ecd1fe445e010aa090d4dccb12",
+  "codeHash": "sha256:c5311e0167d42e22a9438f7702b3e2f60357165460a7e5d56fe705e4b6d53b24",
+  "startLine": 253,
+  "endLine": 266,
+  "recordedAt": "2026-12-25T04:44:34.818Z"
+}

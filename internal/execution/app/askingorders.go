@@ -47,27 +47,19 @@ type OrderRequests interface {
 	OrdersEnding(ctx context.Context) (func(execution.IntentID) bool, error)
 }
 
-// Closes tells when the markets of instruments close.
-type Closes interface {
-	// NextClose returns the end of the session that an order for the instrument sent at the
-	// time at would trade in: the one that is on, or else the next one. It fails when it
-	// doesn't know.
-	NextClose(ctx context.Context, in ledger.Instrument, at time.Time) (time.Time, error)
-}
-
 // OrderAsking is how the orders of a fief in approve-each mode get the owner's approval
 // (D-244), and how that routes them (D-277). The core asks by itself, once an intent waits:
 // no agent and nobody else has a way to.
 type OrderAsking struct {
-	ledger   *BudgetLedger
-	closes   Closes
-	requests OrderRequests
+	ledger    *BudgetLedger
+	calendars Calendars
+	requests  OrderRequests
 }
 
 // NewOrderAsking returns the use cases over l, with the ends of the trading sessions told
-// by closes and each request put before the owner by requests.
-func NewOrderAsking(l *BudgetLedger, closes Closes, requests OrderRequests) *OrderAsking {
-	return &OrderAsking{ledger: l, closes: closes, requests: requests}
+// by calendars and each request put before the owner by requests.
+func NewOrderAsking(l *BudgetLedger, calendars Calendars, requests OrderRequests) *OrderAsking {
+	return &OrderAsking{ledger: l, calendars: calendars, requests: requests}
 }
 
 // AskWaiting asks for the approval of every intent that waits for the owner's. One that
@@ -220,7 +212,7 @@ func (a *OrderAsking) askOrder(ctx context.Context, id execution.IntentID) error
 	if err != nil {
 		return err
 	}
-	until, err := a.closes.NextClose(ctx, was.Intent.Instrument, at)
+	until, err := a.calendars.NextClose(ctx, was.Intent.Instrument, at)
 	if err != nil {
 		return fmt.Errorf("finding the end of the session: %w", err)
 	}

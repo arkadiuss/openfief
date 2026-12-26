@@ -1000,6 +1000,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e95c58b5b5ac
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-newfiefwords
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-24T14:46:10.784Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f350c261a775
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-newfiefwords
+    to: REQ-ui-fief-approval-words
+    created_at: 2026-12-24T14:46:10.822Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f2896ec79cae
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-newfiefwords
+    to: TEST-ui-approval-thesis
+    created_at: 2026-12-24T18:53:23.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94d059b03e06
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-newfiefwords
+    to: REQ-ui-new-fief-shows-thesis
+    created_at: 2026-12-24T18:53:23.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6babe9579a65
+  - type: specified_by
+    from: REQ-fiefs-kill-ends-requests
+    to: SCEN-fiefs-kill-ends-requests
+    created_at: 2026-12-25T16:29:24.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2542f29fd618
+  - type: specified_by
+    from: REQ-fiefs-reinstalled-agent
+    to: SCEN-fiefs-reinstalled-agent
+    created_at: 2026-12-25T15:29:54.439Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3580033b333d
+  - type: depends_on
+    from: REQ-fiefs-reinstalled-agent
+    to: REQ-identity-agent-rights
+    created_at: 2026-12-25T15:29:54.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bfa75b91240
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handmatch
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:24:56.063Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6095fa1aa4ba
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handmatch
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:24:56.113Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97ec88d7b7b6
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handmatch
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:24:56.149Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf1c35174381
+  - type: implements
+    from: SYM-gateway-execution-handbook-handmatch
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:24:56.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-028628fb498d
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefbreachkind-type
     to: REQ-fiefs-transitions-kept
@@ -1063,6 +1140,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c47a629eaf7a
+  - type: implements
+    from: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-accountsinuse
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:40:03.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b58c872a2463
+  - type: covered_by
+    from: SYM-tradeatt-internal-fiefs-postgres-needsowner-store-accountsinuse
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:03.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25b85a9dc91f
+  - type: executable_for
+    from: SYM-m1-orchestration-repeat-test-testunheard
+    to: TEST-orchestration-repeat
+    created_at: 2026-12-25T06:33:18.020Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-12ef40b3fba1
   - type: executable_for
     from: SYM-m1-execution-app-simbroker-market-test-pln
     to: TEST-execution-simulated-market
@@ -1070,38 +1168,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f7f01036d96
-  - type: covered_by
-    from: SYM-approval-views-ui-fiefapprovals-newfiefwords
-    to: TEST-ui-fief-approvals
-    created_at: 2026-12-24T14:46:10.784Z
+  - type: executable_for
+    from: SYM-mp-test-ingest-rpc-testmissingpricesfrom
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T06:13:53.344Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-f350c261a775
+    id: rel-8dcc8bc80628
   - type: implements
-    from: SYM-approval-views-ui-fiefapprovals-newfiefwords
-    to: REQ-ui-fief-approval-words
-    created_at: 2026-12-24T14:46:10.822Z
+    from: SYM-m1-attention-app-tradingdays-saidstep
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:22:16.909Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-f2896ec79cae
+    id: rel-9568aab43750
   - type: covered_by
-    from: SYM-approval-views-ui-fiefapprovals-newfiefwords
-    to: TEST-ui-approval-thesis
-    created_at: 2026-12-24T18:53:23.334Z
+    from: SYM-m1-attention-app-tradingdays-saidstep
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:22:17.115Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-94d059b03e06
-  - type: implements
-    from: SYM-approval-views-ui-fiefapprovals-newfiefwords
-    to: REQ-ui-new-fief-shows-thesis
-    created_at: 2026-12-24T18:53:23.421Z
+    id: rel-887502e3db40
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-reinstalled-test-testareinstalledplugininheritsnogrant
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:53:10.876Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-6babe9579a65
-  - type: specified_by
-    from: REQ-fiefs-kill-ends-requests
-    to: SCEN-fiefs-kill-ends-requests
-    created_at: 2026-12-25T16:29:24.902Z
+    id: rel-456504f6844a
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handparts-test-testcrashbetweentheparts
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:46:32.806Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-2542f29fd618
+    id: rel-d1d9f4e3c745

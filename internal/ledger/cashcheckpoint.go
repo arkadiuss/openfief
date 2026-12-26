@@ -18,7 +18,7 @@ var ErrNotCheckpoint = errors.New("not a cash checkpoint")
 // CashCheckpointSource is the key source of the transactions the owner
 // books from a cash checkpoint (D-158). Connectors' sources start with
 // "plugin:", so no connector can write or supersede one.
-const CashCheckpointSource = "owner:cash-checkpoint"
+const CashCheckpointSource = ownerSource + "cash-checkpoint"
 
 // CashCheckpoint returns the cash checkpoint that account held cash at the
 // end of on, as the institution showed it and the owner entered it

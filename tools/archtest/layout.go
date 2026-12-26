@@ -25,6 +25,7 @@ const (
 	RuleCoreNoUI     = "core-no-ui"
 	RulePluginOTLP   = "plugin-otlp"
 	RuleFiefsTaken   = "fief-approvals-taken"
+	RuleTestBroker   = "test-broker"
 )
 
 // Violation is one break of a rule. Key identifies it stably across edits
@@ -60,6 +61,7 @@ func ruleTitle(rule string) string {
 		RuleCoreNoUI:     "Core without the UI",
 		RulePluginOTLP:   "No OTLP exporter in a plugin",
 		RuleFiefsTaken:   "Approvals of a fief are taken",
+		RuleTestBroker:   "Test broker",
 	}
 	if title, ok := titles[rule]; ok {
 		return title
@@ -69,21 +71,22 @@ func ruleTitle(rule string) string {
 
 // The contexts and the kernel, by their directory under internal/.
 const (
-	ctxKernel       = "kernel"
-	ctxLedger       = "ledger"
-	ctxValuation    = "valuation"
-	ctxIngest       = "ingest"
-	ctxViews        = "views"
-	ctxPlugins      = "plugins"
-	ctxIdentity     = "identity"
-	ctxAttention    = "attention"
-	ctxPortfolio    = "portfolio"
-	ctxModelRouter  = "modelrouter"
-	ctxAsk          = "ask"
-	ctxThesis       = "thesis"
-	ctxFiefs        = "fiefs"
-	ctxExecution    = "execution"
-	ctxJurisdiction = "jurisdiction"
+	ctxKernel        = "kernel"
+	ctxLedger        = "ledger"
+	ctxValuation     = "valuation"
+	ctxIngest        = "ingest"
+	ctxViews         = "views"
+	ctxPlugins       = "plugins"
+	ctxIdentity      = "identity"
+	ctxAttention     = "attention"
+	ctxPortfolio     = "portfolio"
+	ctxModelRouter   = "modelrouter"
+	ctxAsk           = "ask"
+	ctxThesis        = "thesis"
+	ctxFiefs         = "fiefs"
+	ctxExecution     = "execution"
+	ctxOrchestration = "orchestration"
+	ctxJurisdiction  = "jurisdiction"
 )
 
 // Layer is where a package sits in a bounded context.
@@ -154,7 +157,10 @@ func contextMap() map[string][]string {
 		ctxAttention: {ctxLedger, ctxValuation, ctxIngest, ctxJurisdiction},
 		ctxFiefs:     {ctxLedger},
 		ctxExecution: {ctxLedger, ctxFiefs},
-		ctxViews:     {ctxLedger, ctxValuation, ctxPortfolio, ctxAttention, ctxIngest, ctxPlugins, ctxIdentity, ctxJurisdiction},
+		// orchestration reads a fief's state, its kills and its thesis's horizon, to decide whether its agent wakes
+		// (D-260, D-275).
+		ctxOrchestration: {ctxFiefs, ctxThesis},
+		ctxViews:         {ctxLedger, ctxValuation, ctxPortfolio, ctxAttention, ctxIngest, ctxPlugins, ctxIdentity, ctxJurisdiction},
 	}
 }
 

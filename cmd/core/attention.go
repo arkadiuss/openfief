@@ -84,12 +84,11 @@ func attentionOwners(auth *identityapp.Auth, origins identity.Origins) *ownerSes
 // newAttention wires the attention items over pool (D-130, D-131) with the
 // core's checks: flagged balance assertions and price checks, import
 // problems, unmapped broker accounts, unconfirmed tickers, the missing
-// marginal rate, broken and suggested transfers, syncs that keep failing,
-// mismatched cash checkpoints (D-158), instruments to classify for a
+// marginal rate, broken and suggested transfers, mismatched cash checkpoints (D-158), instruments to classify for a
 // yearly tax (D-148), held bonds whose early-redemption fee is assumed
 // (D-97) and held bond series still without their ISIN or terms after a
 // week (D-214), the owner's new passkeys (D-183), the extra checks other contexts bring, such as the model
-// routes in use (D-196), and hands the items to l, which raises a mismatched
+// routes in use (D-196) and the connectors' syncs (syncChecks), and hands the items to l, which raises a mismatched
 // cash checkpoint's at once. Its events go to a log publisher.
 func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.Store, checks *valuationapp.CrossChecks,
 	auth *identityapp.Auth, owners *ownerSessions, now func() time.Time, log *slog.Logger, extra ...attentionapp.Check,
@@ -105,7 +104,6 @@ func newAttention(pool *pgxpool.Pool, l *ledgerapp.Ledger, vstore *valuationpg.S
 		attentionapp.MissingSettings(l, vstore, jurisdictionPack()),
 		attentionapp.BrokenTransfers(l),
 		attentionapp.SuggestedTransfers(transferSuggestions{ledger: l}),
-		attentionapp.FailingSyncs(imports),
 		attentionapp.AuditLogBehind(auditBacklog{jobs: vstore}),
 		attentionapp.CashCheckpoints(l),
 		attentionapp.UnclassifiedInstruments(l, vstore, vstore, jurisdictionPack()),

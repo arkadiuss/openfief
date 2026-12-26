@@ -1651,6 +1651,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d5e1a98f3e26
+  - type: specified_by
+    from: REQ-execution-sale-average
+    to: SCEN-execution-sale-average
+    created_at: 2026-12-24T21:37:02.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71b97dc69a90
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-partsof
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:20:28.275Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2e30de39cdf9
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-partsof
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:20:28.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c847d355e3a4
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-partsof
+    to: REQ-execution-hand-part
+    created_at: 2026-12-25T21:20:28.446Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-410e2c67274e
   - type: executable_for
     from: SYM-m1-execution-scope-test-testfiefpolicyneedseveryrule
     to: TEST-execution-scope
@@ -1715,34 +1743,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-543e823b5194
   - type: covered_by
-    from: SYM-approval-fiefs-app-fiefs-fiefs-lockcash
-    to: TEST-core-fief-accounts
-    created_at: 2026-12-25T10:29:02.134Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3e8c564a0451
-  - type: covered_by
-    from: SYM-approval-fiefs-app-fiefs-fiefs-lockcash
-    to: TEST-core-budget-ledger-races
-    created_at: 2026-12-25T10:29:02.298Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-27707d67597d
-  - type: implements
-    from: SYM-approval-fiefs-app-fiefs-fiefs-lockcash
-    to: REQ-fiefs-account-cash
-    created_at: 2026-12-25T10:29:02.448Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-24c893ce2cf8
-  - type: implements
-    from: SYM-approval-fiefs-app-fiefs-fiefs-lockcash
-    to: REQ-fiefs-sleeve-cash
-    created_at: 2026-12-25T10:29:02.521Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-6a5e70b1a80a
-  - type: covered_by
     from: SYM-approval-fiefs-postgres-lapsing-store-approveduntil
     to: TEST-core-fief-lapsing
     created_at: 2026-12-25T16:32:50.158Z
@@ -1756,3 +1756,115 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f088f448bb0b
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-repair-run
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:40.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b6ee1a4415d
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-repair-run
+    to: REQ-identity-failed-grant-end
+    created_at: 2026-12-25T04:21:40.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-101bd991bee7
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-authorization-repairing
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:22:07.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-191b6db54aa0
+  - type: executable_for
+    from: SYM-rights-cmd-core-agents-test-agentson
+    to: TEST-core-activation-switch
+    created_at: 2026-12-25T13:29:36.403Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-705296fa81a2
+  - type: specified_by
+    from: REQ-orchestration-event-wakes
+    to: SCEN-orchestration-event-wakes
+    created_at: 2026-12-24T15:45:02.671Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ef54bbae8c2
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:05:48.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a4899d6ddb6
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:05:48.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d83d0868514
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-tickworker
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:05:48.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4c2469d7d87
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-consider
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:11:58.304Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c55f890286e
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unstoppedagents
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-24T22:32:20.211Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4c83a507303
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefattention-unstoppedagents
+    to: TEST-core-wake-attention
+    created_at: 2026-12-24T22:32:20.368Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2285c1055a12
+  - type: specified_by
+    from: REQ-orchestration-event-wakes
+    to: SCEN-orchestration-blame
+    created_at: 2026-12-25T01:27:33.288Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b35737fa0c32
+  - type: implements
+    from: SYM-fp-eodhd-tally
+    to: REQ-plugins-eodhd-holdings-first
+    created_at: 2026-12-25T17:14:28.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9bd79d83d14d
+  - type: covered_by
+    from: SYM-fp-eodhd-tally
+    to: TEST-plugins-eodhd-classes
+    created_at: 2026-12-25T17:14:28.293Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e2fb6d3c5a
+  - type: implements
+    from: SYM-fp-ui-server-fiefprices
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:34:52.476Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2330d8874a99
+  - type: covered_by
+    from: SYM-fp-ui-server-fiefprices
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:34:52.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-16d9a5fb2c71

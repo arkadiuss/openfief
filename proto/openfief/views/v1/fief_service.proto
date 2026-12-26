@@ -169,6 +169,14 @@ message FiefThesis {
   int32 latest_version = 9;
 }
 
+// FiefTradable is an instrument a fief may trade.
+message FiefTradable {
+  Instrument instrument = 1;
+  // Whether a close of it from the last 30 days is stored. Without one its
+  // rules and its value have no price to go by.
+  bool priced = 2;
+}
+
 // FiefHolding is what a fief holds of an instrument.
 message FiefHolding {
   Instrument instrument = 1;
@@ -254,6 +262,9 @@ message Fief {
   repeated FiefKill kills = 22;
   // When a revoked fief handed its holdings over to the owner (D-239).
   google.protobuf.Timestamp handed_over_at = 23;
+  // The instruments it may trade, by the rule set that holds (D-240). Only
+  // GetFief gives them; empty while it has none or is over.
+  repeated FiefTradable tradable = 24;
 }
 
 // FiefOrderStatus is what became of what an agent asked to trade (D-249).

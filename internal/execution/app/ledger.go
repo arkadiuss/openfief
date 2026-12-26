@@ -62,8 +62,17 @@ type step struct {
 	approval fiefs.Approval
 	// session is the owner's session behind a revoke or a settling.
 	session fiefsapp.OwnerSessionID
+	// by is who made the change, when no session of the owner's did, and swept are the
+	// intents that stopping the fief released, which the core did.
+	by fiefsapp.Party
+	// judged says that the rules decided anew on the intents it moved.
+	judged bool
+	swept  []execution.IntentID
 	// voiding is why it voided the fief's approval, if it did.
 	voiding fiefs.Voiding
+	// why is the cause of what became of the intents it moved, where their state doesn't say
+	// it.
+	why string
 	// note is an event of the order it changed besides those of the states, if
 	// any, and unmoved says that no state changed.
 	note    string
@@ -226,7 +235,7 @@ func (l *BudgetLedger) sweep(ctx context.Context, s *step, id execution.IntentID
 	case err != nil || s.release(&p, (*execution.Intent).Kill) != nil:
 		s.unreleased = append(s.unreleased, id)
 	default:
-		s.same = false
+		s.same, s.swept = false, append(s.swept, id)
 	}
 	return nil
 }
@@ -331,16 +340,18 @@ func (l *BudgetLedger) publish(ctx context.Context, events []fiefsapp.Event) err
 func (s *step) events(at time.Time) []fiefsapp.Event {
 	var out []fiefsapp.Event
 	add := func(e fiefsapp.Event) {
-		e.Fief, e.At = s.next.ID, at
+		e.Fief, e.At, e.Thesis = s.next.ID, at, s.was.Thesis
 		out = append(out, e)
 	}
 	var fill fiefs.FillID
 	if s.fill != nil {
 		fill = s.fill.ID
-		add(fiefsapp.Event{Kind: "fill.booked", Intent: string(s.fill.Reservation), Fill: fill})
+		add(fiefsapp.Event{Kind: "fill.booked", Intent: string(s.fill.Reservation), Fill: fill, By: s.by})
 	}
 	if s.unbooked != nil {
-		add(s.unbooked.event())
+		kept := s.unbooked.event()
+		kept.By = s.by
+		add(kept)
 	}
 	for i := range s.changed {
 		done := s.changes(&s.changed[i])
@@ -357,9 +368,17 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 	}
 	suspend := string(fiefs.EventSuspend)
 	if s.next.State == fiefs.StateSuspended && s.was.Fief.State != fiefs.StateSuspended && s.event != suspend {
-		add(fiefsapp.Event{Kind: "fief." + suspend, Fill: fill})
+		add(fiefsapp.Event{Kind: "fief." + suspend, Fill: fill, Cause: s.cause()})
 	}
 	return out
+}
+
+// cause returns why the step suspended the fief, empty when it didn't.
+func (s *step) cause() string {
+	if s.next.State == fiefs.StateSuspended && s.was.Fief.State != fiefs.StateSuspended {
+		return string(s.next.Suspension)
+	}
+	return ""
 }
 
 // told returns what the step says of the fief itself: its own event, and that it brought
@@ -367,7 +386,7 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 func (s *step) told() []fiefsapp.Event {
 	var out []fiefsapp.Event
 	if s.event != "" {
-		out = append(out, fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval, Session: s.session, Voiding: s.voiding})
+		out = append(out, fiefsapp.Event{Kind: "fief." + s.event, Approval: s.approval, Session: s.session, Voiding: s.voiding, Cause: s.cause()})
 	}
 	if s.rules {
 		out = append(out, fiefsapp.Event{Kind: "fief." + string(fiefsapp.EventChangeRules), Approval: s.approval})
@@ -378,12 +397,20 @@ func (s *step) told() []fiefsapp.Event {
 // changes returns what the step did to p: its note, if it has one, and where p is
 // now, if it moved.
 func (s *step) changes(p *Placed) []fiefsapp.Event {
+	if slices.Contains(s.swept, p.Intent.ID) {
+		return []fiefsapp.Event{p.event("")}
+	}
 	var out []fiefsapp.Event
 	if s.note != "" {
-		out = append(out, fiefsapp.Event{Kind: s.note, Intent: string(p.Intent.ID), Session: s.session})
+		out = append(out, fiefsapp.Event{Kind: s.note, Intent: string(p.Intent.ID), Session: s.session, By: s.by})
 	}
 	if !s.unmoved {
-		out = append(out, p.event(s.approval))
+		e := p.event(s.approval)
+		e.Session, e.By, e.Cause = s.session, s.by, s.why
+		if s.judged {
+			judged(&e, &p.Intent.RoutingDecision)
+		}
+		out = append(out, e)
 	}
 	return out
 }
@@ -391,6 +418,17 @@ func (s *step) changes(p *Placed) []fiefsapp.Event {
 // event says that no fief took u, and why.
 func (u *UnbookedFill) event() fiefsapp.Event {
 	return fiefsapp.Event{Kind: "fill." + string(u.Why), Intent: string(u.Intent.ID), Fill: u.Fill.ID}
+}
+
+// judged says in e with which rules d was made, and which of them denied.
+func judged(e *fiefsapp.Event, d *execution.PolicyDecision) {
+	e.Policy = d.PolicyVersion
+	if d.Outcome != execution.OutcomeDeny {
+		return
+	}
+	for _, r := range d.Rules {
+		e.Rules = append(e.Rules, string(r))
+	}
 }
 
 // event returns what p is now: the state of its order once it has one, but for

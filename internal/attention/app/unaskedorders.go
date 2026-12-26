@@ -29,7 +29,7 @@ func OrdersNotAsked(orders UnaskedOrders) Check {
 			out = append(out, attention.Condition{Kind: attention.KindOrderNotAsked, Subject: fief, Detail: fmt.Sprintf(
 				"Fief %q has an order that waits for your approval, and OpenFief couldn't ask you for it. "+
 					"Only so many of a fief's orders are put before you at once: decide on those that wait, and the next ones follow. "+
-					"If none of its orders is among your approvals, something keeps OpenFief from asking, and the core's log says what.",
+					"If none of its orders is among your approvals, something keeps OpenFief from asking, or from ending an order you denied or didn't answer in time, and the core's log says what.",
 				cut(fief, maxNameShown))})
 		}
 		return out, nil

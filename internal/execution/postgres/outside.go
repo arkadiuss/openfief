@@ -22,19 +22,23 @@ func (s *Store) BookOutside(ctx context.Context, f *app.OutsideFill, at time.Tim
 	if err != nil {
 		return false, err
 	}
+	total, err := totalOf(&f.Fill)
+	if err != nil {
+		return false, err
+	}
 	feeIn := f.Fill.Fee.Currency()
 	if feeIn.IsZero() {
 		feeIn = f.Fill.Price.Currency()
 	}
 	booked, err := s.changed(ctx, "booking a fill outside any fief", `
 		INSERT INTO execution.outside_fill (
-			account_id, execution_id, broker_order_id, side, isin, symbol, units, price, currency, fee, fee_currency, filled_at, booked_at)
-		SELECT $1, $2, $3, $4, $5, $6, $7::numeric, $8::numeric, $9, $10::numeric, $11, $12::timestamptz, $13::timestamptz
+			account_id, execution_id, broker_order_id, side, isin, symbol, units, price, currency, fee, fee_currency, filled_at, booked_at, total)
+		SELECT $1, $2, $3, $4, $5, $6, $7::numeric, $8::numeric, $9, $10::numeric, $11, $12::timestamptz, $13::timestamptz, $15::numeric
 		WHERE NOT EXISTS (SELECT FROM execution.fill WHERE account_id = $1 AND execution_id = $2)
 			AND NOT EXISTS (SELECT FROM execution.broker_order WHERE account_id = $1 AND broker_order_id = $3 AND broker_order_id <> '' AND NOT $14)
 		ON CONFLICT DO NOTHING`,
 		string(f.Account), string(f.Fill.ID), string(f.BrokerID), string(f.Side), f.Instrument.ISIN.String(), f.Instrument.Symbol,
-		n[0], n[1], f.Fill.Price.Currency().String(), n[2], feeIn.String(), f.Fill.At, at, f.Answered)
+		n[0], n[1], f.Fill.Price.Currency().String(), n[2], feeIn.String(), f.Fill.At, at, f.Answered, total)
 	if err != nil || booked {
 		return booked, err
 	}
@@ -58,11 +62,11 @@ func (s *Store) BookOutside(ctx context.Context, f *app.OutsideFill, at time.Tim
 // and in that of the fee. ours is false for the latter.
 const changes = `(
 	SELECT f.execution_id, true AS ours, f.booked_at, i.isin, i.symbol, CASE i.side WHEN 'sell' THEN -f.units ELSE f.units END AS units,
-		i.currency, CASE i.side WHEN 'sell' THEN f.units * f.price ELSE -f.units * f.price END AS cash, i.currency AS fee_currency, f.fee
+		i.currency, COALESCE(f.total, f.units * f.price) * CASE i.side WHEN 'sell' THEN 1 ELSE -1 END AS cash, i.currency AS fee_currency, f.fee
 	FROM execution.fill f JOIN execution.intent i USING (intent_id) WHERE f.account_id = $1
 	UNION ALL
 	SELECT execution_id, false, booked_at, isin, symbol, CASE side WHEN 'sell' THEN -units ELSE units END,
-		currency, CASE side WHEN 'sell' THEN units * price ELSE -units * price END, fee_currency, fee
+		currency, COALESCE(total, units * price) * CASE side WHEN 'sell' THEN 1 ELSE -1 END, fee_currency, fee
 	FROM execution.outside_fill WHERE account_id = $1)`
 
 // Traded adds up the account's fills in one statement, so of one moment.

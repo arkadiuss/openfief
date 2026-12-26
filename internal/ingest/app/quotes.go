@@ -64,16 +64,33 @@ type Quotes struct {
 	Ranking PriceRanking
 	// Held finds the source of an instrument the owner holds; nil knows none.
 	Held HeldSources
+	// fiefsOnly: only the connectors that may be told what fiefs may trade are
+	// asked (ForFiefs).
+	fiefsOnly bool
+}
+
+// ForFiefs returns the lookup of the quotes fiefs' orders are judged by, which
+// asks only the connectors whose grant approves that they are told what fiefs may
+// trade (D-123): the question names an instrument one of them trades.
+func (q *Quotes) ForFiefs() *Quotes {
+	out := *q
+	out.fiefsOnly = true
+	return &out
 }
 
 // Sources returns the running market-data connector instances in the order
 // the owner ranks the sources of prices (D-94): the ranked ones first, in
-// their order, then the others by name.
+// their order, then the others by name. For fiefs they are those that may be
+// told what fiefs may trade (ForFiefs).
 func (q *Quotes) Sources(ctx context.Context) ([]string, error) {
 	if q.Instances == nil {
 		return nil, nil
 	}
-	found, err := marketDataInstances(ctx, q.Instances, q.Declarations)
+	accept := isMarketData
+	if q.fiefsOnly {
+		accept = func(d *ingest.Declarations) bool { return d.FiefInstruments }
+	}
+	found, err := marketDataInstances(ctx, q.Instances, q.Declarations, accept)
 	if err != nil {
 		return nil, err
 	}

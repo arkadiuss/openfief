@@ -280,3 +280,12 @@ func TestInvalidInputIsRefused(t *testing.T) {
 		t.Errorf("settings changed (-want +got):\n%s", diff)
 	}
 }
+
+func TestAFeatureNothingRunsIsRefused(t *testing.T) {
+	t.Parallel()
+	c, _ := newClient(t)
+	_, err := c.SetFeatureEnabled(t.Context(), connect.NewRequest(&modelsv1.SetFeatureEnabledRequest{Origin: "o", SessionToken: "owner", Feature: "agents", Enabled: true}))
+	if got := connect.CodeOf(err); got != connect.CodeFailedPrecondition {
+		t.Errorf("turning agents on = %v, want FailedPrecondition", err)
+	}
+}

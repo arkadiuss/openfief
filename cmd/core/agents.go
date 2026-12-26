@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	"github.com/arkadiuss/openfief/internal/identity/spicedb"
@@ -28,6 +29,8 @@ type agentGate struct {
 	rights   identityapp.FiefAuthorizer
 }
 
+var _ fiefsapp.AgentSwitch = agentGate{}
+
 // newAgentGate returns the gate over the owner's settings and the authorizer
 // every read path asks.
 func newAgentGate(settings mcpSettings, a identityapp.Authorizer) agentGate {
@@ -38,16 +41,26 @@ func newAgentGate(settings mcpSettings, a identityapp.Authorizer) agentGate {
 // errAgentsSwitchOff or errAgentsToggleOff, identityapp.ErrAgentsNeedSpiceDB on
 // a core over the grants table, or what kept it from telling.
 func (g agentGate) MayRun(ctx context.Context) error {
-	s, err := g.settings.Switch(ctx)
-	switch {
-	case err != nil:
-		return fmt.Errorf("whether agents are switched on isn't known: %w", err)
-	case !s.Enabled:
-		return errAgentsSwitchOff
-	case !agentsToggled(s):
-		return errAgentsToggleOff
+	if err := g.toggled(ctx); err != nil {
+		return err
 	}
 	return g.enforced(ctx)
+}
+
+// MayActivate implements fiefsapp.AgentSwitch: a fief may become active while the
+// switch and the Agents toggle are on and this core enforces agents' rights at all. It
+// is asked inside a change's transaction, where nothing calls SpiceDB, so whether
+// SpiceDB answers right now is not part of it: activating starts nothing, and whoever
+// starts the agent asks MayRun first.
+func (g agentGate) MayActivate(ctx context.Context) error {
+	if err := g.toggled(ctx); err != nil {
+		return err
+	}
+	switch g.rights.(type) {
+	case monitored, gatedAuthorizer, *spicedb.Authorizer:
+		return nil
+	}
+	return g.enforced(ctx) // the others answer without a call
 }
 
 // agentsToggled reports whether the one switch and the Agents toggle are on. The
@@ -75,6 +88,21 @@ func (g agentGate) PermissionsEnforced(ctx context.Context) (bool, error) {
 		return false, nil
 	}
 	return err == nil, err
+}
+
+// toggled returns nil while the switch and the Agents toggle are on, and otherwise
+// which is off, or what kept it from telling.
+func (g agentGate) toggled(ctx context.Context) error {
+	s, err := g.settings.Switch(ctx)
+	switch {
+	case err != nil:
+		return fmt.Errorf("whether agents are switched on isn't known: %w", err)
+	case !s.Enabled:
+		return errAgentsSwitchOff
+	case !agentsToggled(s):
+		return errAgentsToggleOff
+	}
+	return nil
 }
 
 // enforced returns why agents' rights aren't enforced now, nil when they are.
@@ -152,12 +180,12 @@ func (a gatedAuthorizer) MayOnFief(ctx context.Context, c identity.Caller, act i
 var _ identityapp.FiefProjector = gatedSyncer{}
 
 // PlaceFief passes the fief on once the gate has connected.
-func (s gatedSyncer) PlaceFief(ctx context.Context, l identity.FiefLinks) error {
+func (s gatedSyncer) PlaceFief(ctx context.Context, id string, load func(context.Context) (identity.FiefLinks, error)) error {
 	z, err := s.syncer()
 	if err != nil {
 		return err
 	}
-	return z.PlaceFief(ctx, l) //nolint:wrapcheck // the Syncer says which write failed
+	return z.PlaceFief(ctx, id, load) //nolint:wrapcheck // the Syncer says which write failed
 }
 
 // ReconcileFiefs reconciles the fiefs once the gate has connected.

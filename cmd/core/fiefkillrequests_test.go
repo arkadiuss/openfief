@@ -47,7 +47,7 @@ func TestKillEndsWhatTheOwnerWasAsked(t *testing.T) {
 func (w *fiefApprovalWorld) killsAndClears(t *testing.T, scope fiefsapp.Scope) {
 	t.Helper()
 	was := w.get(t, "fief-1").Fief.State
-	_, err := w.ledger.Kill(t.Context(), scope)
+	_, err := w.ledger.Kill(t.Context(), scope, ownerSessionID)
 	noErr(t, "killing", err)
 	noErr(t, "clearing", w.clear(t, scope, newApproval()))
 	if was != fiefs.StateActive {
@@ -65,7 +65,7 @@ func TestKillLeavesOtherFiefsRequests(t *testing.T) {
 	w.open(t, "fief-1", "5000", fiefs.ModeApproveEach)
 	id, err := askLease("6000")(t, w)
 	noErr(t, "asking", err)
-	_, err = w.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-2"})
+	_, err = w.ledger.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-2"}, ownerSessionID)
 	noErr(t, "killing", err)
 	w.wantTaken(t, id)
 }
@@ -104,7 +104,7 @@ func TestKillIsUnfinishedWhileARequestCantBeEnded(t *testing.T) {
 			noErr(t, "opening a transaction", err)
 			_, err = tx.Exec(t.Context(), "SELECT FROM identity.approvals FOR UPDATE")
 			noErr(t, "holding the request", err)
-			if _, err = w.ledger.Kill(t.Context(), fiefsapp.Scope{}); err == nil {
+			if _, err = w.ledger.Kill(t.Context(), fiefsapp.Scope{}, ownerSessionID); err == nil {
 				t.Error("the kill is finished with a request it couldn't end")
 			}
 			if k := w.newest(t, fiefsapp.Scope{}); k.ID == 0 || k.Finished {
@@ -122,6 +122,7 @@ func TestKillIsUnfinishedWhileARequestCantBeEnded(t *testing.T) {
 // records has a kill of scope stand that hasn't reached a fief yet, as one does for a moment.
 func (w *fiefApprovalWorld) records(t *testing.T, scope fiefsapp.Scope) fiefsapp.KillID {
 	t.Helper()
+	w.byHand = true
 	var id fiefsapp.KillID
 	noErr(t, "recording the kill", w.store.InTx(t.Context(), func(ctx context.Context) error {
 		var err error

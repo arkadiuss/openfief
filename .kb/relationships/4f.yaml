@@ -1413,27 +1413,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7296283921e5
-  - type: implements
-    from: SYM-m1-views-fief-fiefholding
-    to: REQ-views-fief-page-whole-budget
-    created_at: 2026-12-24T20:37:23.547Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9cfdb44bd472
-  - type: covered_by
-    from: SYM-m1-views-fief-fiefholding
-    to: TEST-views-fief
-    created_at: 2026-12-24T20:37:23.573Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9745b1b3eea2
-  - type: covered_by
-    from: SYM-m1-views-fief-fiefholding
-    to: TEST-core-fief-pages
-    created_at: 2026-12-24T20:37:23.597Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f7a7895a3da8
   - type: executable_for
     from: SYM-approval-views-ui-fiefapprovals-test-signedthesis
     to: TEST-ui-fief-approvals
@@ -1476,6 +1455,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dbbeb89e1cd1
+  - type: executable_for
+    from: SYM-gateway-execution-handmatch-test-testmatchbyhand
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T16:04:53.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9dc39d6727b5
+  - type: implements
+    from: SYM-m1-views-fief-fiefholding
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:37:23.547Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9cfdb44bd472
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefholding
+    to: TEST-views-fief
+    created_at: 2026-12-24T20:37:23.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9745b1b3eea2
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefholding
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:37:23.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7a7895a3da8
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-jobs-jobs-test-nowakes-stop
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T19:05:23.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b2ae369147b
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-testowneristoldofadirectorder
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T22:35:44.996Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc8cebcac3a6
   - type: covered_by
     from: SYM-rights-internal-identity-app-grants-grants-pass
     to: TEST-identity-grants-at-once
@@ -1497,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-51b1a941b4c1
+  - type: covered_by
+    from: SYM-rights-cmd-core-authzwait-repairtimer
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T05:10:32.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c7a800fd336
+  - type: implements
+    from: SYM-rights-cmd-core-authzwait-repairtimer
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T05:10:32.877Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a92032f0c0a1

@@ -63,12 +63,12 @@ func placedByHand(to fiefs.Mode, open []Placed) []execution.IntentID {
 	if to != fiefs.ModeManual {
 		return nil
 	}
-	return asked(open)
+	return awaiting(open)
 }
 
-// asked returns those of the intents that wait for the owner's approval, the agent's alone,
+// awaiting returns those of the intents that wait for the owner's approval, the agent's alone,
 // in their order.
-func asked(open []Placed) []execution.IntentID {
+func awaiting(open []Placed) []execution.IntentID {
 	var out []execution.IntentID
 	for i := range open {
 		if in := &open[i].Intent; in.State == execution.StateAwaitingApproval && in.Origin == execution.OriginAgent {
@@ -152,9 +152,10 @@ func (l *BudgetLedger) stopUnread(ctx context.Context, fief fiefs.ID, why fiefs.
 		if state, changed, err = l.fiefs.Stop(ctx, fief, why, at); err != nil || !changed {
 			return err //nolint:wrapcheck // the caller says what failed
 		}
-		e := fiefsapp.Event{Kind: "fief." + string(fiefs.EventSuspend), Fief: fief, At: at}
+		e := fiefsapp.Event{Kind: "fief." + string(fiefs.EventSuspend), Fief: fief, Cause: string(why), At: at}
 		if state == fiefs.StateProposed {
 			e.Kind, e.Voiding = "fief."+string(fiefs.EventVoidApproval), fiefs.VoidingKill
+			e.Cause = ""
 		}
 		return l.publish(ctx, []fiefsapp.Event{e})
 	})
@@ -308,8 +309,8 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	if err != nil {
 		return fmt.Errorf("valuing the fief: %w", err)
 	}
-	if d.Connection, err = l.money.Connection(ctx, s.was); err != nil {
-		return fmt.Errorf("asking for the account's connection: %w", err)
+	if bad := l.leaseTo(ctx, s.was, d); bad != nil {
+		return bad
 	}
 	asked := *r
 	asked.Now, asked.Account = &now, d.Connection
@@ -332,6 +333,19 @@ func (l *BudgetLedger) reactivate(ctx context.Context, s *step, r *fiefs.Reactiv
 	s.next, s.value, s.rules = next, fiefsapp.ValueAround(&now, &did.Now), rules != nil
 	d.Rest = did.Rest
 	s.decide(d)
+	return nil
+}
+
+// leaseTo keeps with the decision d the trading connection of the fief's account and the
+// install of its agent, as they are now.
+func (l *BudgetLedger) leaseTo(ctx context.Context, was *fiefsapp.Record, d *fiefsapp.Decision) error {
+	var err error
+	if d.Connection, err = l.money.Connection(ctx, was); err != nil {
+		return fmt.Errorf("asking for the account's connection: %w", err)
+	}
+	if d.AgentUID, err = l.money.AgentInstall(ctx, was); err != nil {
+		return fmt.Errorf("naming the agent: %w", err)
+	}
 	return nil
 }
 

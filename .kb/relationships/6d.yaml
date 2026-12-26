@@ -1819,6 +1819,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6a59ff92201a
+  - type: specified_by
+    from: REQ-orchestration-owner-settings
+    to: SCEN-orchestration-owner-settings
+    created_at: 2026-12-24T15:45:15.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c908237a8ce
+  - type: implements
+    from: SYM-orch-internal-orchestration-schedule-schedule-next
+    to: REQ-orchestration-wake-schedule
+    created_at: 2026-12-24T15:47:05.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-728374971798
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-schedule-schedule-next
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T15:47:05.189Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca54e1f0fa4c
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-withopenwake
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:00:01.630Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80d2ff4b9b3e
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-withopenwake
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:00:01.661Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6619e32e77f1
   - type: executable_for
     from: SYM-gateway-cmd-core-gateway-shortage-test-testunaccountedorderhidesnoshortage
     to: TEST-core-gateway-shortages
@@ -1833,3 +1868,66 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-50114df5916a
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-postgres-worth-bookrow
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:56:03.253Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6bee470a84de
+  - type: implements
+    from: SYM-fiefvalue-fiefs-postgres-worth-bookrow
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:56:03.596Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-49b2a57247c3
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-leave
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T21:15:04.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7df31bba429d
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-leave
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T21:15:04.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ac3aaa125b3
+  - type: covered_by
+    from: SYM-m1-execution-rules-buysonly
+    to: TEST-execution-scope
+    created_at: 2026-12-25T09:46:51.704Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7ef4bec42c83
+  - type: implements
+    from: SYM-m1-execution-rules-buysonly
+    to: REQ-execution-fief-scope-rules
+    created_at: 2026-12-25T09:46:51.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82a9dd66639b
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-testasweepduringacheckisnonewithoutavalue
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T15:22:27.286Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e934076a2e35
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-agentinstall
+    to: TEST-core-fief-leased-to-install
+    created_at: 2026-12-25T22:58:35.977Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58551dcb9aa7
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-agentinstall
+    to: REQ-identity-fief-leased-to-install
+    created_at: 2026-12-25T22:58:36.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3b2a45c25ba6

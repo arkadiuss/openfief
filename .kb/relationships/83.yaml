@@ -1357,6 +1357,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7bf09c0da06
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-onecause-brokerdifferences
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:43:07.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d42a9441601
   - type: verified_by
     from: SCEN-thesis-hash-whole
     to: TEST-thesis-hash
@@ -1378,6 +1385,41 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-98413b02aade
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gatewaysettings-test-gatewayfixture-openandrouted
+    to: TEST-core-gateway-settings
+    created_at: 2026-12-25T02:25:23.920Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-95dca4775f36
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-match
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:53:18.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a258812f3484
+  - type: executable_for
+    from: SYM-gateway-execution-handmatch-test-testtotalatthelimit
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:21:17.872Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9174692d03b6
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-book-value
+    to: TEST-fiefs-value
+    created_at: 2026-12-25T01:47:20.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2298956af5d3
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-value
+    to: REQ-fiefs-value
+    created_at: 2026-12-25T01:47:20.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b2e40695d0e
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-betweenreads
     to: TEST-identity-reconcile-at-once
@@ -1413,3 +1455,80 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e5885ee9dd16
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-installed
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:30:27.346Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9cdaddfed7d
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-installed
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:30:27.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab725d17c14b
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-installed
+    to: REQ-fiefs-reinstalled-agent
+    created_at: 2026-12-25T15:30:27.407Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b1a18b19e7f
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrulesguards-test-wantunchecked
+    to: TEST-core-fief-rules-guards
+    created_at: 2026-12-25T06:17:29.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50b6a3dea552
+  - type: implements
+    from: SYM-mp-answer-missingpricesnote
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T06:11:04.644Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-158e0ec6a8b3
+  - type: covered_by
+    from: SYM-mp-answer-missingpricesnote
+    to: TEST-ui-missing-prices-notes
+    created_at: 2026-12-25T06:11:04.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-81141395396d
+  - type: implements
+    from: SYM-connector-gen-pb-delivery-get-missing-prices
+    to: REQ-ingest-missing-prices
+    created_at: 2026-12-25T13:33:42.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7a87fe87649f
+  - type: covered_by
+    from: SYM-connector-gen-pb-delivery-get-missing-prices
+    to: TEST-ingest-connectrpc-missing-prices
+    created_at: 2026-12-25T13:33:42.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd35596ce10e
+  - type: implements
+    from: SYM-m1-attention-app-tradingdays-counted-since
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T09:22:37.197Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-04ef109948b7
+  - type: covered_by
+    from: SYM-m1-attention-app-tradingdays-counted-since
+    to: TEST-attention-app-tradingdays
+    created_at: 2026-12-25T09:22:37.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72072099ed7b
+  - type: specified_by
+    from: REQ-attention-agent-trading-groups
+    to: SCEN-attention-agent-trading-groups
+    created_at: 2026-12-25T11:20:50.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-77181bcf9eac

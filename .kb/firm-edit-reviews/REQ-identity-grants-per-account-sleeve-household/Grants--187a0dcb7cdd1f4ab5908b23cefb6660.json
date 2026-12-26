@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/grants.go",
   "symbol": "Grants",
   "verdict": "keeps",
-  "note": "Grants unchanged; Enforced now follows the authorizer. Author approved directly 27 Nov.",
+  "note": "Keeps: Grants only gains a field for the thesis grants. What a grant of accounts covers (an account, a sleeve, the household) and how the owner gives and revokes it is unchanged; read in internal/identity/app/grants.go. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:ace95538d425e7c1a7edc88094443d6b3bcb5763e4957788cf56aa53aa78e8a0",
-  "codeHash": "sha256:82ee71062bd217824f5582509e690f3429433fce5bd419a7c8f77c1b529ef771",
-  "startLine": 98,
-  "endLine": 110,
-  "recordedAt": "2026-11-27T09:40:43.985Z"
+  "codeHash": "sha256:3d4dd61d66662868e91b01d3c583650291fe01e253168644d9f04d41f244fcf8",
+  "startLine": 99,
+  "endLine": 116,
+  "recordedAt": "2026-12-25T17:00:05.628Z"
 }

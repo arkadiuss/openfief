@@ -134,8 +134,21 @@ func pbSyncStatus(st *ingest.SyncStatus) *viewsv1.SyncStatus {
 		ConnectorInstance: st.Instance, LastAttemptAt: pbTime(st.LastAttempt), LastSuccessAt: pbTime(st.LastSuccess),
 		Failures: clampInt32(st.Failures), FailingSince: pbTime(st.FailingSince),
 		LastErrorClass: viewsv1.SyncErrorClass(enumNumber(int(st.LastClass))), NextSyncAt: pbTime(st.NextSync),
-		KeepsFailing: st.KeepsFailing(),
+		KeepsFailing: st.KeepsFailing(), LastPricesAt: pbTime(st.LastPrices), BroughtNoPrices: st.BroughtNoPrices(),
+		MissingPrices: pbMissingPrices(st.MissingPrices),
 	}
+}
+
+// pbMissingPrices converts the kinds of missing prices that stand; none for
+// none.
+func pbMissingPrices(missing []ingest.StandingMissingPrices) []*viewsv1.MissingPrices {
+	out := make([]*viewsv1.MissingPrices, 0, len(missing))
+	for _, m := range missing {
+		out = append(out, &viewsv1.MissingPrices{
+			Kind: viewsv1.MissingPricesKind(enumNumber(int(m.Kind))), Count: clampInt32(m.Count), LastAt: pbTime(m.Last), SecondaryOnly: m.SecondaryOnly(),
+		})
+	}
+	return out
 }
 
 // ListSyncStatuses answers GET /v1/sync-status (D-196).

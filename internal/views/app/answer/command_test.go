@@ -303,6 +303,17 @@ func TestSyncAnswerSaysWhySyncFails(t *testing.T) {
 			text:     "Last good sync: 2026-03-31T06:00:00Z. Next try: 2026-04-01T06:00:00Z. Every attempt keeps its error class, never its text.",
 			rows:     []Row{{Label: "2026-03-31T06:00:00Z", Detail: "scheduled sync", Figure: "went through"}},
 		},
+		{
+			name: "a sync that went through and brought no prices isn't working",
+			status: &viewsv1.SyncStatus{
+				ConnectorInstance: "x", LastSuccessAt: "2026-03-31T06:00:00Z", NextSyncAt: "2026-04-01T06:00:00Z", BroughtNoPrices: true, LastPricesAt: "2026-03-30T06:00:00Z",
+				MissingPrices: []*viewsv1.MissingPrices{{Kind: viewsv1.MissingPricesKind_MISSING_PRICES_KIND_QUOTA_USED_UP, Count: 5}},
+			},
+			title: "The last x sync brought no prices",
+			text: "x used up its request limit for the day: 5 instruments and indices got no new prices in a sync. OpenFief asks for them first in the next sync, what you hold before the rest. " +
+				"A larger plan with the provider raises the limit. The last sync, at 2026-03-31T06:00:00Z, brought no prices. " +
+				"The last one that did was at 2026-03-30T06:00:00Z. Next try: 2026-04-01T06:00:00Z.",
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

@@ -1518,6 +1518,69 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ebe3e408f00
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-stop-insertopts
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T19:04:49.992Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3733b65021e3
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-stop-insertopts
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T19:04:50.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c398b9fcff53
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-stop-insertopts
+    to: TEST-core-wakes-stop
+    created_at: 2026-12-24T19:04:50.133Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-370d0bf938d3
+  - type: specified_by
+    from: REQ-orchestration-failing
+    to: SCEN-orchestration-failing
+    created_at: 2026-12-24T21:17:50.615Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1fda866bf5d
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-calls-wakes-call
+    to: REQ-orchestration-stopping
+    created_at: 2026-12-24T21:18:09.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e56d80bcb139
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-calls-wakes-call
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:18:09.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d35416e16df
+  - type: specified_by
+    from: REQ-orchestration-failing
+    to: SCEN-orchestration-blame
+    created_at: 2026-12-25T01:27:41.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fad4494f864c
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-unvaluedfief
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-25T03:17:54.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e157f4016288
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-unvaluedfief
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:17:54.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ad1e1592ba5
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-contractreplicas
     to: TEST-execution-simulated-broker-contract
@@ -1546,6 +1609,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ff3ec8129241
+  - type: implements
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefrecords
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:31:27.997Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80a660ce072b
+  - type: covered_by
+    from: SYM-tradeatt-cmd-core-fiefattention-fiefrecords
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:31:28.041Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-470877f4d066
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-everything
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:55.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b1b779320d5
   - type: specified_by
     from: REQ-decision-d294-1-not-this-fiefs-ends-the-keeping
     to: SCEN-execution-kept-fill-answered
@@ -1602,3 +1686,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bde77346266e
+  - type: covered_by
+    from: SYM-rights-cmd-core-thesisaccess-access-starttheses
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:39:06.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1d4a3870b47b
+  - type: implements
+    from: SYM-rights-cmd-core-thesisaccess-access-starttheses
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:39:06.461Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfb3a461e62b
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handholds-test-testquestionofanotherfiefstaysopen
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:26:29.135Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-52cb2bfdc03a

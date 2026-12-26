@@ -47,6 +47,20 @@ func (l *Ledger) HoldingsOn(ctx context.Context, account ledger.AccountID, on ke
 	return h, nil
 }
 
+// EndedHoldingsOn returns the instruments account held and holds none of at the
+// end of on, each with the last day it was held, in ISIN then venue symbol order.
+func (l *Ledger) EndedHoldingsOn(ctx context.Context, account ledger.AccountID, on kernel.Date) ([]ledger.EndedHolding, error) {
+	log, err := l.log(ctx, account)
+	if err != nil {
+		return nil, err
+	}
+	h, err := ledger.EndedHoldingsOn(log, account, on)
+	if err != nil {
+		return nil, fmt.Errorf("ended holdings of %s on %s: %w", account, on, err)
+	}
+	return h, nil
+}
+
 // LotsOn returns account's open lots at the end of on: per instrument in
 // ISIN then venue symbol order, oldest first within each.
 func (l *Ledger) LotsOn(ctx context.Context, account ledger.AccountID, on kernel.Date) ([]ledger.Lot, error) {

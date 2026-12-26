@@ -406,7 +406,7 @@ func TestAcceptanceKeepsTheOrderAFillStarted(t *testing.T) {
 	noErr(t, "filling the rest", err)
 	_, err = f.ledger.Settle(t.Context(), i.ID)
 	noErr(t, "settling", err)
-	want := "fief.propose fief.approve fief.activate intent.reserved intent.routed fill.booked order.partially_filled fill.booked order.filled order.committed"
+	want := "fief.propose fief.approve fief.change_rules fief.activate intent.reserved intent.routed fill.booked order.partially_filled fill.booked order.filled order.committed"
 	if got := strings.Join(f.events(t, "fief-1"), " "); got != want {
 		t.Errorf("events are %s, want %s", got, want)
 	}

@@ -46,7 +46,7 @@ var errBadQuote = errors.New("invalid quote request")
 // InvalidArgument, a missing API key FailedPrecondition, and EODHD failing
 // Unavailable.
 func (c *connector) LookupQuote(ctx context.Context, req *connect.Request[connectorv1.LookupQuoteRequest]) (*connect.Response[connectorv1.LookupQuoteResponse], error) {
-	asked, err := parseQuote(req.Msg, c.today())
+	asked, err := parseQuote(req.Msg, dateOf(c.now()))
 	if err != nil {
 		return nil, status(connect.CodeInvalidArgument, err)
 	}

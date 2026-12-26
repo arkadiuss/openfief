@@ -1532,6 +1532,62 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2dc1fd136f14
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-subjectof
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:34:32.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddf67dfb11d7
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-subjectof
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:34:32.918Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4a4daf76a29
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-subjectof
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:34:32.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-290fc17cfb44
+  - type: specified_by
+    from: REQ-orchestration-one-wake
+    to: SCEN-orchestration-one-wake
+    created_at: 2026-12-24T15:45:11.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3d84a22c0c17
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-store-store-lock
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:57:36.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffabd00e0a51
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-store-store-lock
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:57:36.080Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d95ef1ed513
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-cappedwakes
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T16:00:11.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a98b1a874588
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-cappedwakes
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:00:11.221Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69089f0791df
   - type: executable_for
     from: SYM-approval-cmd-core-fiefapprovals-test-fiefterms
     to: TEST-core-fief-approvals
@@ -1595,6 +1651,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2d3d0be772c5
+  - type: covered_by
+    from: SYM-gateway-valuation-postgres-status-store-finishjobs
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:32:04.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8914a9aa0c2d
+  - type: implements
+    from: SYM-gateway-valuation-postgres-status-store-finishjobs
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:32:04.362Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48cba0c8ca8e
   - type: executable_for
     from: SYM-m1-cmd-core-fiefturnover-test-teststoredturnovers
     to: TEST-core-stored-turnover
@@ -1602,6 +1672,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dab12c72266c
+  - type: covered_by
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-lock
+    to: TEST-identity-model-write-wait
+    created_at: 2026-12-25T04:23:04.897Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e4e49d5f96b
+  - type: implements
+    from: SYM-rights-internal-identity-spicedb-syncer-syncer-lock
+    to: REQ-identity-model-write-wait
+    created_at: 2026-12-25T04:23:04.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69eb9f47effb
   - type: implements
     from: SYM-m1-views-ui-fiefwords-ruleof
     to: REQ-ui-fief-pages-read-only
@@ -1686,3 +1770,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c411a82e254
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-everyaccount-targetaccounts
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:33:43.190Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-10bf4ebd1fc3
+  - type: covered_by
+    from: SYM-m1-execution-app-submit-budgetledger-giveback
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:01:12.086Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3eab4e1ee87c
+  - type: implements
+    from: SYM-m1-execution-app-submit-budgetledger-giveback
+    to: REQ-execution-rate-limit-stops-a-flood
+    created_at: 2026-12-25T06:01:12.259Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27ce844ee545
+  - type: specified_by
+    from: REQ-orchestration-one-wake
+    to: SCEN-orchestration-cleared-kill
+    created_at: 2026-12-25T01:27:50.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-156463688861
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-postgres-store-store-plan
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:21:44.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc2630b7c97c
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-postgres-store-store-plan
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:21:44.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-106c351b4d25
+  - type: specified_by
+    from: REQ-orchestration-repeat
+    to: SCEN-orchestration-repeat
+    created_at: 2026-12-25T06:32:21.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56b54090ab8f
+  - type: implements
+    from: SYM-fp-viewsv1-fieftradable-getinstrument
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:36:58.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74e61fc75e23
+  - type: covered_by
+    from: SYM-fp-viewsv1-fieftradable-getinstrument
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:36:58.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-925508553b9c
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-over
+    to: REQ-plugins-eodhd-holdings-all-day
+    created_at: 2026-12-25T23:08:38.110Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df5b5f5dc041
+  - type: implements
+    from: SYM-fq-eodhd-syncrun-over
+    to: REQ-plugins-eodhd-later-answers
+    created_at: 2026-12-25T23:08:38.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a63ee51bb572
+  - type: covered_by
+    from: SYM-fq-eodhd-syncrun-over
+    to: TEST-plugins-eodhd-later
+    created_at: 2026-12-25T23:08:38.256Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5aa82eaf61ad

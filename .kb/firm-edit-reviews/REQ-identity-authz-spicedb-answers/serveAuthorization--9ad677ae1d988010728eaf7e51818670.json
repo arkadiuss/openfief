@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-authz-spicedb-answers",
+  "sourceFile": "cmd/core/authz.go",
+  "symbol": "serveAuthorization",
+  "verdict": "keeps",
+  "note": "Keeps: with SpiceDB nothing changes in who answers; the policy mode gains the start state that a failed clean-up is retried by. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:3fa2afbefe1b953ea3ecdb984119d4841eb8350de0c337a64d431cf9c4fcf2b1",
+  "codeHash": "sha256:45083d10d07a2b44d8c828fbbf50a776774f860ab633660866da5c9e15b8cca8",
+  "startLine": 330,
+  "endLine": 358,
+  "recordedAt": "2026-12-26T00:03:39.328Z"
+}

@@ -3,6 +3,7 @@ package app_test
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 	"time"
 
@@ -28,8 +29,16 @@ func (m *market) LatestPrice(context.Context, ledger.Instrument) (*execution.Lat
 	return m.price, m.fail("price")
 }
 
+func (m *market) Symbols(context.Context, ledger.ISIN) ([]string, error) {
+	return []string{"TESTA"}, m.fail("symbols")
+}
+
 func (m *market) Sessions(context.Context, ledger.Instrument, *execution.LatestPrice, time.Time) (execution.Calendar, error) {
 	return execution.Calendar{Sessions: m.sessions, Until: m.until}, m.fail("sessions")
+}
+
+func (m *market) NextClose(_ context.Context, _ ledger.Instrument, at time.Time) (time.Time, error) {
+	return at.Add(time.Hour), m.fail("close")
 }
 
 func (m *market) Turnover(context.Context, ledger.Instrument) (execution.Turnover, error) {
@@ -55,6 +64,22 @@ func parsed[T any](t *testing.T, parse func(string) (T, error), s string) T { //
 	return v
 }
 
+// TestMarketDataSymbols checks that the instrument's symbols are the connector's, and none
+// are told when it is down.
+func TestMarketDataSymbols(t *testing.T) {
+	t.Parallel()
+	isin := parsed(t, ledger.ParseISIN, "PLTEST000010")
+	m := &market{}
+	got, err := app.NewMarketData(m, m, m, m).Symbols(t.Context(), isin)
+	if err != nil || !slices.Equal(got, []string{"TESTA"}) {
+		t.Errorf("Symbols = %v, %v", got, err)
+	}
+	m.down = "symbols"
+	if got, err = app.NewMarketData(m, m, m, m).Symbols(t.Context(), isin); !errors.Is(err, errDown) || got != nil {
+		t.Errorf("Symbols of a connector that is down = %v, %v", got, err)
+	}
+}
+
 // TestMarketDataNeverGuesses checks what is told of an instrument when a part of the
 // market data is there, missing or down: a quote only with everything it is made of.
 func TestMarketDataNeverGuesses(t *testing.T) {
@@ -77,6 +102,7 @@ func TestMarketDataNeverGuesses(t *testing.T) {
 		"the turnover down":     {price: price, down: "turnover", quote: true},
 		"the prices down":       {price: price, down: "price", bad: true},
 		"the calendar down":     {price: price, down: "sessions", bad: true},
+		"the close down":        {price: price, down: "close", bad: true},
 		"the time down":         {price: price, down: "time", bad: true},
 		"another listing":       {price: &elsewhere, turnover: true},
 		"a calendar that ended": {price: price, ended: time.Minute, bad: true},
@@ -94,8 +120,8 @@ func TestMarketDataNeverGuesses(t *testing.T) {
 			if (err != nil) != tt.bad || (got.Quote != nil) != tt.quote || (got.Turnover != nil) != tt.turnover {
 				t.Fatalf("Market = %+v, %v", got, err)
 			}
-			if (got.Source == "market-1") != tt.quote {
-				t.Errorf("the quote is from %q", got.Source)
+			if (got.Source == "market-1") != tt.quote || got.Closes.IsZero() == tt.quote {
+				t.Errorf("the quote is from %q, in a session that closes at %s", got.Source, got.Closes)
 			}
 			if tt.quote && got.Quote.Basis != fiefs.QuoteSession {
 				t.Errorf("the quote is a %s", got.Quote.Basis)

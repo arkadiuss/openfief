@@ -4,10 +4,10 @@
   "sourceFile": "internal/identity/app/grants.go",
   "symbol": "Grants.RevokeToken",
   "verdict": "keeps",
-  "note": "A token's grants still end with the token. SpiceDB is then made to agree with the table instead of written once. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the token and its grants still end in one transaction before anything else; the thesis grants are ended after it is committed, and a failure there undoes nothing. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:dc452022aea74771b8c0a5c148c65ad93b5767f257da78e3f2dce85b64c26a03",
-  "startLine": 262,
-  "endLine": 276,
-  "recordedAt": "2026-12-25T00:40:28.490Z"
+  "codeHash": "sha256:5f562c5db1d8b3b31355b8981ac47eeaa56680922c85e4e11d0ed91d799d2d1a",
+  "startLine": 284,
+  "endLine": 300,
+  "recordedAt": "2026-12-25T17:00:05.628Z"
 }

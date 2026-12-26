@@ -1343,3 +1343,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c30fa0a46174
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-newtoldledger
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:40:50.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2af9f75953be
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-kill-test-testcallsarerefused
+    to: TEST-core-wakes-kill
+    created_at: 2026-12-24T21:20:32.807Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1953e6636851
+  - type: constrains
+    from: REQ-ui-plugins-without-sync-statuses
+    to: FACT-SUBJECT-UI-PLUGINS-WITHOUT-SYNCS
+    created_at: 2026-12-25T16:58:26.261Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-db2732b908d4

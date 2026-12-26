@@ -184,7 +184,7 @@ The command exits with status 1 when any balance fails, so a script can act on i
 
 ## Upgrade
 
-An upgrade puts a newer release over the one you run, with the same files, the same commands and the same order as the install. Your data stays in the database: from the first release on, every change to what is stored ships with a migration of what is already stored (D-161), which the core applies when it starts, each context under its own lock, so a core that starts twice applies each migration once. A migration only moves forward, so the way back is your backup.
+An upgrade puts a newer release over the one you run, with the same files, the same commands and the same order as the install. Your data stays in the database: from the first release on, every change to what is stored ships with a migration of what is already stored (D-161), which the core applies when it starts, each context under its own lock, so a core that starts twice applies each migration once. A migration only moves forward, so the way back is your backup. Keep the core stopped until a restore has ended, and then look through the grants, tokens and viewers it brought back: those you revoked since the backup are in force again. View plugins that were installed anew, as in a new cluster, start with no access: grant them their accounts again on the Access page ([Identity](../concepts/identity.md#authorization), "Grants after a restore").
 
 1. **Read the release notes** for the version you are moving to. Until the first beta the read API and the plugin contracts may break between releases, and a breaking change is listed there.
 2. **Back up the database.** CloudNativePG's backups, or a dump you keep outside the cluster, for example `kubectl -n openfief exec openfief-db-1 -c postgres -- pg_dump -Fc openfief >openfief.dump`.
@@ -238,6 +238,8 @@ An upgrade puts a newer release over the one you run, with the same files, the s
    ```
 
    An upgrade keeps the instance's config. If it stops with `config rejected` and names keys that are `not allowed`, the new version no longer has those settings, and nothing was changed: save the config without them to a file and run the same command with `--config <file>`. For the built-in UI's Ask box limits, [Models](../concepts/models.md) (Upgrading across A1) says where they went.
+
+   **The EODHD connector asks for one more permission** from the first release after `2026.11.0-alpha.3` on: to be told the instruments your fiefs may trade (D-123). Upgrade OpenFief and the `openfief` CLI first, since older ones refuse the connector's new image as one without a valid manifest label. The connector's upgrade then shows the permission and approves it when you confirm. Applied another way, it waits until you add `fiefInstruments: true` to its PluginGrant. If you decline it, the version you have keeps running, and the connector can't be upgraded without that permission.
 
 8. **Check.** `kubectl -n openfief get pods` lists everything running and `openfief check balances` agrees with your institutions as before. Two things happen on their own, and neither needs you:
    - The **first start of the first core that has grants**, the first release after `2026.11.0-alpha.1`, gives the household grant to every script token that may still be used and to every installed view plugin, once, each with its audit entry, and writes it to SpiceDB, so none loses access (D-209). A token you create afterwards has no grant until you give it one on the Access page. A restart, or the next upgrade, changes no grant.

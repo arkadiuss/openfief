@@ -1385,6 +1385,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ab32664a5818
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-limits
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:49:38.472Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5fda741dfd29
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-limits
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:49:38.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cccfd183d62c
   - type: covered_by
     from: SYM-gateway-execution-app-receiving-arrivals
     to: TEST-core-gateway-direct-trades
@@ -1490,6 +1504,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-eed3a6aba054
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-guess-costs
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:39:24.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-879e4ab0ca16
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enum
     to: REQ-views-fief-page-whole-budget
@@ -1581,3 +1602,94 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-369c067ab1fa
+  - type: executable_for
+    from: SYM-fiefvalue-cmd-core-fiefvalue-test-valuedfixture-wantsweepwaits
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T14:08:15.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2f38d692568
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-within
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T06:09:34.851Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8f836cb74a0
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-fiefs-test-stored
+    to: TEST-identity-fief-placed-late
+    created_at: 2026-12-25T13:28:09.257Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7144b37f8f90
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-test-says
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:41:15.376Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e1233a63a2f
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-defaultlimits
+    to: REQ-orchestration-stopping
+    created_at: 2026-12-24T21:19:25.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f9fcadd6dd74
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-defaultlimits
+    to: REQ-orchestration-wake-prices
+    created_at: 2026-12-24T21:19:26.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8469a0a9fe0
+  - type: implements
+    from: SYM-orch-internal-orchestration-wake-defaultlimits
+    to: REQ-orchestration-failing
+    created_at: 2026-12-24T21:19:26.119Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d732957f9567
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-wake-defaultlimits
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T21:19:26.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f15924c8cf7
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-decide-test-blockof
+    to: TEST-orchestration-decide
+    created_at: 2026-12-25T01:30:35.023Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-af915a027f72
+  - type: covered_by
+    from: SYM-rights-internal-identity-grant-isinstalluid
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:07.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b982bd6f94d
+  - type: implements
+    from: SYM-rights-internal-identity-grant-isinstalluid
+    to: REQ-identity-grants-end-with-install
+    created_at: 2026-12-25T21:55:07.800Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-74d7f7c3b51f
+  - type: implements
+    from: SYM-fq-ingest-watermarkorigin
+    to: REQ-ingest-watermark-owner
+    created_at: 2026-12-25T22:21:35.283Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5047ede2f9b
+  - type: covered_by
+    from: SYM-fq-ingest-watermarkorigin
+    to: TEST-ingest-watermark-origin
+    created_at: 2026-12-25T22:21:35.344Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-39638d12db3e

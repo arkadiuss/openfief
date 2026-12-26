@@ -1525,6 +1525,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-472089f184d8
+  - type: specified_by
+    from: REQ-orchestration-asleep
+    to: SCEN-orchestration-asleep
+    created_at: 2026-12-24T15:45:06.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6a94c6ad2672
+  - type: implements
+    from: SYM-orch-internal-orchestration-event-eventkind-known
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:48:28.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abf716417337
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-event-eventkind-known
+    to: TEST-orchestration-decide
+    created_at: 2026-12-24T15:48:28.814Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ca9ba2c15ab
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-forget-test-testoldeventsandwakesareforgotten
+    to: TEST-core-wakes-forget
+    created_at: 2026-12-25T01:15:00.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec8c5c8a947a
+  - type: specified_by
+    from: REQ-orchestration-asleep
+    to: SCEN-orchestration-blame
+    created_at: 2026-12-25T01:27:23.947Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a4a1348f6e5a
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-repeat-test-testwakenobodyheardistriedagain
+    to: TEST-core-wakes-repeat
+    created_at: 2026-12-25T06:34:37.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fbe0d4d4b06
   - type: covered_by
     from: SYM-gateway-execution-postgres-outside-wholenumber
     to: TEST-core-gateway-direct-trades
@@ -1560,6 +1602,90 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3dcdc87ea9de
+  - type: covered_by
+    from: SYM-gateway-execution-app-brokerids-shortorders
+    to: TEST-core-gateway-long-ids
+    created_at: 2026-12-25T13:27:26.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e51c0a3bbee
+  - type: implements
+    from: SYM-gateway-execution-app-brokerids-shortorders
+    to: REQ-execution-broker-ids-bounded
+    created_at: 2026-12-25T13:27:26.447Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7fa933beba53
+  - type: covered_by
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-run
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:33:36.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7879d58e4301
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-run
+    to: REQ-identity-audit-log-in-order
+    created_at: 2026-12-25T14:33:36.127Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ece6f8e08f34
+  - type: implements
+    from: SYM-gateway-cmd-core-auditwriter-auditwriter-run
+    to: REQ-identity-audit-log-catches-up
+    created_at: 2026-12-25T14:33:36.181Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-397f520cdd75
+  - type: covered_by
+    from: SYM-gateway-execution-app-events-onlytells
+    to: TEST-core-trading-audit
+    created_at: 2026-12-25T15:51:14.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3a119a9f17f
+  - type: implements
+    from: SYM-gateway-execution-app-events-onlytells
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T15:51:14.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd693f409efe
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handorders-readmarked
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:57:27.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9b6f45d028c
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handorders-readmarked
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:57:27.418Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-018134f44b59
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-testrefusedentryislogged
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:01:35.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b64549657b72
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-asunknown
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:59:30.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ec4921579b82
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-asunknown
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:59:30.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3c6e6baf57a
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-testreconcilekeepswhatanotherprocessended
     to: TEST-identity-reconcile-at-once
@@ -1588,3 +1714,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7fd2a3f4a20d
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-placefiefargs
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:32:06.507Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7968d1ef7126
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-placefiefargs
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:32:06.532Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5cd272039b52
+  - type: constrains
+    from: REQ-ingest-missing-prices
+    to: FACT-SUBJECT-INGEST-MISSING-PRICES
+    created_at: 2026-12-25T06:06:36.017Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-780b29b53b6b
+  - type: specified_by
+    from: REQ-ingest-missing-prices
+    to: SCEN-ingest-missing-prices
+    created_at: 2026-12-25T06:06:36.398Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2240e3599752
+  - type: relates_to
+    from: REQ-ingest-missing-prices
+    to: REQ-ingest-secondary-missing-prices
+    created_at: 2026-12-25T20:36:18.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9b1330c801d0

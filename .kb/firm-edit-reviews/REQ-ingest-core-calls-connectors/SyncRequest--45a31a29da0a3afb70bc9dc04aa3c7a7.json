@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-core-calls-connectors",
+  "sourceFile": "sdk/go/gen/openfief/connector/v1/connector.pb.go",
+  "symbol": "SyncRequest",
+  "verdict": "keeps",
+  "note": "Keeps: only a comment changed; the core still calls the connector. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:738d609f222e963fa65086ff0b3dcd5484eb5c9ada163ccc088f8652db91c5b3",
+  "codeHash": "sha256:ee3cd46efb05ffa682b538aff5af4025500f9db87a4fca559c1389f7c94320fc",
+  "startLine": 2864,
+  "endLine": 2915,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

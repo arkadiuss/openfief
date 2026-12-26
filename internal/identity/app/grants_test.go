@@ -68,6 +68,25 @@ func (m *memAuthStore) Grants(_ context.Context, match identity.GrantMatch, inFo
 	return out, nil
 }
 
+// RevokeReplaced implements app.GrantStore over memory.
+func (m *memAuthStore) RevokeReplaced(_ context.Context, holder identity.GrantHolder, install identity.PluginInstall, at time.Time) ([]identity.Grant, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	var ended []identity.Grant
+	for i := range m.grants {
+		if !m.grants[i].Active() || m.grants[i].Holder != holder {
+			continue
+		}
+		if install.Got(&m.grants[i]) {
+			m.grants[i].HolderUID = install.UID
+			continue
+		}
+		m.grants[i] = m.grants[i].Revoked(at)
+		ended = append(ended, m.grants[i])
+	}
+	return ended, nil
+}
+
 // GrantCutoverDone implements app.GrantStore over memory.
 func (m *memAuthStore) GrantCutoverDone(context.Context) (bool, error) {
 	m.mu.Lock()
@@ -89,20 +108,26 @@ type fakeDirectory struct {
 	mu       sync.Mutex
 	accounts map[string]bool
 	sleeves  map[string]bool
-	plugins  map[string]bool
+	// plugins are the installed ones, each by its name and with its UID.
+	plugins map[string]string
 	// unknown makes every plugin question fail as the core can't tell.
 	unknown bool
+	// installedAt is when the plugins were installed.
+	installedAt time.Time
 }
 
 func newFakeDirectory() *fakeDirectory {
 	return &fakeDirectory{
 		accounts: map[string]bool{accountMain: true, accountOther: true},
 		sleeves:  map[string]bool{sleeveCore: true},
-		plugins:  map[string]bool{pluginUI: true, pluginGhost: true},
+		plugins:  map[string]string{pluginUI: "uid-ui", pluginGhost: "uid-ghost"},
 	}
 }
 
-func (d *fakeDirectory) TargetExists(_ context.Context, t identity.GrantTarget) (bool, error) {
+func (d *fakeDirectory) TargetExists(ctx context.Context, t identity.GrantTarget) (bool, error) {
+	if err := ctx.Err(); err != nil {
+		return false, fmt.Errorf("the directory: %w", err)
+	}
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	switch t.Kind {
@@ -116,13 +141,14 @@ func (d *fakeDirectory) TargetExists(_ context.Context, t identity.GrantTarget) 
 	return false, nil
 }
 
-func (d *fakeDirectory) ViewPluginInstalled(_ context.Context, instance string) (bool, error) {
+func (d *fakeDirectory) ViewPluginInstalled(_ context.Context, instance string) (identity.PluginInstall, bool, error) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	if d.unknown {
-		return false, app.ErrDirectoryUnknown
+		return identity.PluginInstall{}, false, app.ErrDirectoryUnknown
 	}
-	return d.plugins[instance], nil
+	uid, ok := d.plugins[instance]
+	return identity.PluginInstall{UID: uid, At: d.installedAt}, ok, nil
 }
 
 func (d *fakeDirectory) ViewPlugins(context.Context) ([]string, error) {
@@ -147,6 +173,20 @@ func (d *fakeDirectory) AccessViewPlugins(ctx context.Context) ([]string, error)
 		return nil, err
 	}
 	return slices.DeleteFunc(names, func(name string) bool { return name == pluginUI }), nil
+}
+
+// reinstallGhost uninstalls the plugin ghostfolio and installs another under its name.
+func (d *fakeDirectory) reinstallGhost(uid string, at time.Time) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	d.plugins[pluginGhost], d.installedAt = uid, at
+}
+
+// addSleeve makes the sleeve id again.
+func (d *fakeDirectory) addSleeve(id string) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	d.sleeves[id] = true
 }
 
 // remove takes the account, the sleeve or the plugin away.
@@ -611,6 +651,7 @@ func TestRevokeHolderAndTarget(t *testing.T) {
 	f.created(t, &owner, plugin(pluginGhost), identity.Household())
 	f.created(t, &owner, tok, sleeve(sleeveCore))
 	f.created(t, &owner, tok, account(accountMain))
+	f.dir.remove(pluginUI)
 	if n, err := f.grants.RevokeHolder(ctx, testSystem(), plugin(pluginUI)); err != nil || n != 2 {
 		t.Fatalf("RevokeHolder = %d, %v, want 2", n, err)
 	}
@@ -674,9 +715,10 @@ func TestCutover(t *testing.T) {
 func (f *grantFixture) checkHousehold(t *testing.T, with, without []identity.GrantHolder) {
 	t.Helper()
 	have := map[identity.GrantHolder]bool{}
-	for _, g := range mustInForce(t, f) {
-		if g.Target == identity.Household() {
-			have[g.Holder] = true
+	inForce := mustInForce(t, f)
+	for i := range inForce {
+		if inForce[i].Target == identity.Household() {
+			have[inForce[i].Holder] = true
 		}
 	}
 	for _, h := range with {

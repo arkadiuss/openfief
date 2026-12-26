@@ -1469,3 +1469,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-47ed8fe2621b
+  - type: covered_by
+    from: SYM-gateway-execution-app-asking-asked-by
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:25:39.759Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ca2d8a81d345
+  - type: implements
+    from: SYM-gateway-execution-app-asking-asked-by
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:25:39.857Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b2f3215f220a
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-handanswers
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:22:15.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9c1ce4c1ba34
+  - type: covered_by
+    from: SYM-gateway-execution-postgres-handorders-store-handanswers
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:22:16.015Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fae6f8a2cb04
+  - type: implements
+    from: SYM-gateway-execution-postgres-handorders-store-handanswers
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T21:22:16.169Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e35be265b87
+  - type: implements
+    from: SYM-views-pb-sync-status-get-missing-prices
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:39:41.568Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea70496b532a
+  - type: covered_by
+    from: SYM-views-pb-sync-status-get-missing-prices
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:39:41.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2b7b5b00d9ff

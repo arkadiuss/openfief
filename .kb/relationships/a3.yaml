@@ -1561,20 +1561,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-a4fc6b541540
   - type: implements
-    from: SYM-m1-execution-app-submit-budgetledger-judge
-    to: REQ-execution-ledger-fails-closed
-    created_at: 2026-12-23T11:19:21.349Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-d5fe947c9ff6
-  - type: covered_by
-    from: SYM-m1-execution-app-submit-budgetledger-judge
-    to: TEST-core-budget-ledger
-    created_at: 2026-12-23T11:19:21.369Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2d806e76c0bf
-  - type: implements
     from: SYM-m1-execution-postgres-store-decoder
     to: REQ-execution-ledger-fails-closed
     created_at: 2026-12-23T11:24:03.897Z
@@ -1764,6 +1750,55 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-d5d9373bbf09
   - type: covered_by
+    from: SYM-gateway-execution-account-feein
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:09:19.554Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-159bf4a1c7ab
+  - type: implements
+    from: SYM-gateway-execution-account-feein
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:09:19.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a130b01225a1
+  - type: executable_for
+    from: SYM-gateway-cmd-core-tradingaudit-rebuild-test-rebuiltintent
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:21:56.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b38c996b230
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-recordid
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:26:57.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c80c72917c0d
+  - type: implements
+    from: SYM-gateway-identity-audittrading-recordid
+    to: REQ-core-trading-audit-foreign-ids
+    created_at: 2026-12-24T20:26:58.081Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-94a94d1e205d
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handorders-readwaiting
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:57:36.859Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a51c5d9dea8e
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handorders-readwaiting
+    to: REQ-execution-hand-held
+    created_at: 2026-12-25T15:57:36.942Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5719b541a526
+  - type: covered_by
     from: SYM-m1-fiefs-ruleset-ruleset-values
     to: TEST-fiefs-rule-set
     created_at: 2026-12-24T16:04:51.844Z
@@ -1826,17 +1861,59 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46075ca763bf
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-blame-test-testkillfrombeforethewakestopsnothing
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T01:32:08.258Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef939021c658
+  - type: executable_for
+    from: SYM-rights-internal-identity-app-grantrace-test-testacallerwholeavesstillgetsthechecks
+    to: TEST-identity-grants-at-once
+    created_at: 2026-12-25T02:55:01.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cda7d2bafd1
+  - type: specified_by
+    from: REQ-models-unbuilt-feature-off
+    to: SCEN-models-unbuilt-feature
+    created_at: 2026-12-25T15:37:29.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7d93ebc4c61
+  - type: executable_for
+    from: SYM-rights-cmd-core-thesisaccess-test-thesesfixture-settle
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:42:06.589Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a361e66f73da
   - type: covered_by
-    from: SYM-gateway-execution-account-feein
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:09:19.554Z
+    from: SYM-fiefvalue-fiefs-postgres-worth-dayrow
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:56:42.783Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-159bf4a1c7ab
+    id: rel-0490e51841a9
   - type: implements
-    from: SYM-gateway-execution-account-feein
-    to: REQ-execution-unbooked-order-explains
-    created_at: 2026-12-24T17:09:19.692Z
+    from: SYM-fiefvalue-fiefs-postgres-worth-dayrow
+    to: REQ-fiefs-peak-history
+    created_at: 2026-12-25T01:56:43.004Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-a130b01225a1
+    id: rel-8108267dd2f9
+  - type: specified_by
+    from: REQ-execution-unnamed-intent-logged
+    to: SCEN-execution-unnamed-intent-logged
+    created_at: 2026-12-25T19:14:33.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4572854ddcba
+  - type: executable_for
+    from: SYM-gateway-execution-handparts-test-testorderfilledinparts
+    to: TEST-execution-hand-parts
+    created_at: 2026-12-26T01:48:19.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f8383351bac

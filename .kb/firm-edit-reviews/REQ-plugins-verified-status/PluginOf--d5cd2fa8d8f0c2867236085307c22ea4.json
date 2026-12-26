@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-plugins-verified-status",
+  "sourceFile": "internal/views/plugins.go",
+  "symbol": "PluginOf",
+  "verdict": "keeps",
+  "note": "Keeps: two new fields; the image's trust is read and shown as before. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
+  "codeHash": "sha256:3cb5f1be94ac49b19349c06b29a21c5f671cb928b4dee2bf050202e67e308c48",
+  "startLine": 165,
+  "endLine": 204,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

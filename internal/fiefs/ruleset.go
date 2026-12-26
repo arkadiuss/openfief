@@ -29,14 +29,16 @@ const (
 // RuleSpec has the parameters of a rule set, for NewRuleSet to check. Each is
 // required.
 type RuleSpec struct {
-	// Instruments are the instruments the agent may trade, at least one, each whole: its
+	// Instruments are the instruments the agent may buy, at least one, each whole: its
 	// ISIN and the symbol of one listing, as the fief's holdings name it. Another listing
-	// of the same ISIN is another instrument.
+	// of the same ISIN is another instrument. What the fief holds may be sold also when it
+	// isn't among them.
 	Instruments []ledger.Instrument
 	// Sides are the sides it may trade on, at least one.
 	Sides []Side
-	// MaxNotional is the most one intent may be worth at its limit price, above zero. It
+	// MaxNotional is the most one buy may be worth at its limit price, above zero. It
 	// bounds each order alone: what all of them together may use is the lease's to bound.
+	// A sale isn't bounded by it, so that all a fief holds can go in one order.
 	MaxNotional kernel.Money
 	// Expires is the first moment the agent's intents are no longer accepted, to the
 	// second.
@@ -46,7 +48,7 @@ type RuleSpec struct {
 	BandPercent kernel.Decimal
 	// MaxIntents is how many intents the agent may send in Window, at least one.
 	MaxIntents int
-	// Window is the rate limit's window, in whole seconds.
+	// Window is the rate limit's window, in whole seconds and at most MaxRateWindow.
 	Window time.Duration
 	// MinTurnover is the lowest average daily turnover of an instrument. Zero, in the
 	// lease's currency, switches the rule off, which the owner has to say (D-273).
@@ -75,7 +77,7 @@ func NewRuleSet(s *RuleSpec, lease kernel.Currency) (RuleSet, error) {
 		{ParameterExpires, !wholeSecond(s.Expires)},
 		{ParameterBandPercent, !storable(s.BandPercent) || s.BandPercent.Sign() <= 0 || s.BandPercent.Cmp(hundred()) >= 0},
 		{ParameterMaxIntents, s.MaxIntents < 1},
-		{ParameterWindow, s.Window <= 0 || s.Window%time.Second != 0},
+		{ParameterWindow, s.Window <= 0 || s.Window > MaxRateWindow || s.Window%time.Second != 0},
 		{ParameterMinTurnover, !amountIn(s.MinTurnover, lease) || s.MinTurnover.Sign() < 0},
 	}
 	for _, c := range checks {
@@ -95,6 +97,10 @@ func distinct[T comparable](all []T, good func(T) bool) bool {
 	}
 	return len(all) > 0
 }
+
+// MaxRateWindow is the longest window of a rate limit. What an agent sent is kept for that
+// long, so that a longer window holds at once for what was sent before it.
+const MaxRateWindow = 7 * 24 * time.Hour
 
 // maxSymbol is the longest symbol a rule set takes.
 const maxSymbol = 64

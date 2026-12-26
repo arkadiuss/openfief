@@ -19,8 +19,8 @@ import (
 
 // recordEODHD would switch the hypert tests to record against the real
 // eodhd.com. It stays off: the recordings under testdata/ are SYNTHETIC,
-// hand-written in the response shape EODHD documents for /api/search and
-// /api/eod, with made-up ISINs, tickers and prices, because recording needs
+// hand-written in the response shape EODHD documents for /api/search,
+// /api/eod and /api/user, with made-up ISINs, tickers and prices, because recording needs
 // an API key. Re-recording follows .claude/skills/hypert-recording/SKILL.md.
 const recordEODHD = false
 
@@ -152,7 +152,8 @@ func TestClientRejects(t *testing.T) {
 		wantErr error
 	}{
 		{name: "wrong API key", status: http.StatusUnauthorized, body: "Unauthenticated", wantErr: eodhd.ErrUnexpectedStatus},
-		{name: "plan limit used up", status: http.StatusPaymentRequired, wantErr: eodhd.ErrUnexpectedStatus},
+		{name: "plan limit used up", status: http.StatusPaymentRequired, wantErr: eodhd.ErrQuotaUsedUp},
+		{name: "too many requests in a minute", status: http.StatusTooManyRequests, wantErr: eodhd.ErrTooManyRequests},
 		{name: "server error", status: http.StatusInternalServerError, wantErr: eodhd.ErrUnexpectedStatus},
 		{name: "not JSON", status: http.StatusOK, body: "<html>", wantErr: eodhd.ErrMalformedResponse},
 		{name: "an error object", status: http.StatusOK, body: `{"error":"x"}`, wantErr: eodhd.ErrMalformedResponse},

@@ -1672,6 +1672,34 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4404bca9293c
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-runworker-timeout
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:14.231Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f3bdd68872ef
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-runworker-timeout
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:14.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2f9f5cefc99
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-runworker-timeout
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:14.305Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33d449cf2e8f
+  - type: executable_for
+    from: SYM-tradeatt-cmd-core-fiefattention-stays-test-testwhatdiffersoutlivesitsfief
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-25T03:22:53.717Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f16002975570
   - type: covered_by
     from: SYM-approval-views-app-answer-approvals-content-modechange
     to: TEST-approval-formats
@@ -1686,6 +1714,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e901e87ccafa
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingactor
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:20:45.306Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45d2cdb957d0
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingactor
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:20:45.468Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-22f0dfd7ab5e
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingactor
+    to: REQ-core-audit-kill-without-session
+    created_at: 2026-12-25T07:41:19.865Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f888a25fe077
   - type: executable_for
     from: SYM-m1-cmd-core-fiefrateflood-test-testrefusedintentsarecounted
     to: TEST-core-fief-rate-flood
@@ -1707,3 +1756,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-691817d48dd8
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-move
+    to: TEST-identity-reconcile-at-once
+    created_at: 2026-12-25T02:56:29.597Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72975084cb53
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-agentinstalls-fiefs-agentinstall
+    to: TEST-core-fief-leased-to-install
+    created_at: 2026-12-25T22:59:32.955Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-69cb590b4b3f
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-agentinstalls-fiefs-agentinstall
+    to: REQ-identity-fief-leased-to-install
+    created_at: 2026-12-25T22:59:32.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-282bc334c3c1
+  - type: executable_for
+    from: SYM-rights-cmd-core-viewplugingate-test-policyaccess
+    to: TEST-core-grants-repair-with-policy
+    created_at: 2026-12-25T23:33:01.201Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d968c4d2e8b
+  - type: implements
+    from: SYM-fp-viewsv1-fieftradable-descriptor
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:36:48.426Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f9675788367
+  - type: covered_by
+    from: SYM-fp-viewsv1-fieftradable-descriptor
+    to: TEST-ui-fief-prices
+    created_at: 2026-12-25T19:36:48.518Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-65417a71eb38

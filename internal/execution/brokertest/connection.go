@@ -641,6 +641,6 @@ func (c *Connection) reported(s *OrderStatus) execution.ReportedOrder {
 	}
 	return execution.ReportedOrder{
 		Ref: c.refs[s.Order.BrokerID], BrokerID: s.Order.BrokerID, Account: s.Order.Account, Instrument: s.Instrument, Side: s.Side,
-		Quantity: s.Order.Quantity, Limit: s.Order.Limit, Filled: s.Filled, State: states[s.State],
+		Quantity: s.Order.Quantity, Limit: s.Order.Limit, Filled: s.Filled, Average: s.Average, State: states[s.State],
 	}
 }

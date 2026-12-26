@@ -59,6 +59,10 @@ func (g *grantStore) Grants(_ context.Context, m identity.GrantMatch, inForceOnl
 	return out, nil
 }
 
+func (*grantStore) RevokeReplaced(context.Context, identity.GrantHolder, identity.PluginInstall, time.Time) ([]identity.Grant, error) {
+	return nil, nil
+}
+
 func (*grantStore) GrantCutoverDone(context.Context) (bool, error)            { return false, nil }
 func (*grantStore) MarkGrantCutover(context.Context, time.Time) (bool, error) { return true, nil }
 
@@ -69,8 +73,8 @@ func (directory) TargetExists(_ context.Context, t identity.GrantTarget) (bool, 
 	return t.Kind == identity.GrantTargetHousehold || t.ID == "main" || t.ID == "core", nil
 }
 
-func (directory) ViewPluginInstalled(_ context.Context, name string) (bool, error) {
-	return name == "ui", nil
+func (directory) ViewPluginInstalled(_ context.Context, name string) (identity.PluginInstall, bool, error) {
+	return identity.PluginInstall{UID: "uid-ui"}, name == "ui", nil
 }
 
 func (directory) ViewPlugins(context.Context) ([]string, error) { return []string{"ui"}, nil }

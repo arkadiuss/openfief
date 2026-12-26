@@ -1133,6 +1133,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1c4508973056
+  - type: specified_by
+    from: REQ-execution-late-units
+    to: SCEN-execution-late-units
+    created_at: 2026-12-24T21:36:29.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f948d44a4cd8
+  - type: executable_for
+    from: SYM-gateway-execution-unbooked-test-testsalehidesnodeposit
+    to: TEST-execution-unbooked-orders
+    created_at: 2026-12-24T21:40:17.792Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c97aa75c5a00
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-want
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:53:56.836Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0fd9c12d863
   - type: covered_by
     from: SYM-m1-execution-latestprice-wellformed
     to: TEST-execution-latest-price
@@ -1266,3 +1287,52 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0335811a317c
+  - type: executable_for
+    from: SYM-rights-cmd-core-fiefsync-test-placedfixture-proposeonaccount
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:34:52.248Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e5ea885663f
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handparts-test-testpartsimportedbeforethemarking
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:46:21.528Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21bb9573a85f
+  - type: covered_by
+    from: SYM-gateway-execution-simulatedvenue-simulatedclose
+    to: TEST-execution-simulated-close
+    created_at: 2026-12-26T02:10:08.593Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3ff007d84ea4
+  - type: covered_by
+    from: SYM-gateway-execution-simulatedvenue-simulatedclose
+    to: TEST-core-intent-close
+    created_at: 2026-12-26T02:10:08.725Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0bdfd579eec
+  - type: implements
+    from: SYM-gateway-execution-simulatedvenue-simulatedclose
+    to: REQ-execution-intent-session-close
+    created_at: 2026-12-26T02:10:08.882Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1a177e9265bc
+  - type: covered_by
+    from: SYM-gateway-execution-simulatedvenue-simulatedclose
+    to: TEST-core-order-approval
+    created_at: 2026-12-26T03:16:43.837Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-454f317c7e3e
+  - type: implements
+    from: SYM-gateway-execution-simulatedvenue-simulatedclose
+    to: REQ-execution-order-asked
+    created_at: 2026-12-26T03:16:43.957Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5ccede9c7303

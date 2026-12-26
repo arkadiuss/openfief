@@ -27,6 +27,10 @@ func (m memThesisStore) ThesisGrants(ctx context.Context, match identity.GrantMa
 	return m.Grants(ctx, match, inForceOnly)
 }
 
+func (m memThesisStore) RevokeReplacedTheses(ctx context.Context, holder identity.GrantHolder, install identity.PluginInstall, at time.Time) ([]identity.Grant, error) {
+	return m.RevokeReplaced(ctx, holder, install, at)
+}
+
 // thesisFixture is the thesis grants' use cases beside the accounts' ones, over a
 // store and a model of their own.
 type thesisFixture struct {
@@ -112,7 +116,34 @@ func TestThesisGrantsAreRecordedAsTheirOwn(t *testing.T) {
 	if got := f.grantTrail(); len(got) != 0 {
 		t.Errorf("the accounts' trail = %q, want nothing", got)
 	}
-	if got := f.passed.lines(); len(got) != 6 {
-		t.Errorf("passed on = %q, want two given and two ended, each before and after its row", got)
+	if got := f.passed.lines(); len(got) != 4 {
+		t.Errorf("passed on = %q, want two given and two ended, each after its row: what is gone ends in the table first", got)
 	}
+}
+
+// TestThesisGrantsEndWithTheirHoldersAccess checks that a token and a viewer the owner
+// revokes lose their thesis grants with it, and that when the model doesn't take that,
+// the revocation stands and says so.
+func TestThesisGrantsEndWithTheirHoldersAccess(t *testing.T) {
+	t.Parallel()
+	f := newThesisFixture(t)
+	f.grants.WithTheses(f.theses)
+	_, owner := f.enroll(t)
+	_, viewer := f.enrollViewer(t, &owner, account(accountMain))
+	person := identity.GrantHolder{Kind: identity.GrantHolderPerson, ID: viewer.Session.Session.Person()}
+	tok, other := f.token(t), f.token(t)
+	for _, h := range []identity.GrantHolder{tok, other, person} {
+		f.give(t, h, account(accountMain))
+	}
+	must(t, "revoking the token", f.grants.RevokeToken(t.Context(), theSystem(), identity.ScriptTokenID(tok.ID)))
+	f.inForce(t, 2)
+	if _, err := f.auth.RevokePerson(t.Context(), local, owner.Token, person.ID); err != nil {
+		t.Errorf("RevokePerson = %v", err)
+	}
+	f.inForce(t, 1)
+	f.passed.fail = errStuck
+	if err := f.grants.RevokeToken(t.Context(), theSystem(), identity.ScriptTokenID(other.ID)); !errors.Is(err, app.ErrGrantNotProjected) || !errors.Is(err, errStuck) {
+		t.Errorf("RevokeToken with the model down = %v, want ErrGrantNotProjected", err)
+	}
+	f.inForce(t, 0) // the table ends it all the same, and the repair takes it from the model
 }

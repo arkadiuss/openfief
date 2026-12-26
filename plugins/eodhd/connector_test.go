@@ -13,6 +13,7 @@ import (
 	"strings"
 	stdsync "sync"
 	"testing"
+	"time"
 
 	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
@@ -236,8 +237,22 @@ func level(on, value string) *connectorv1.IndexLevel {
 	return &connectorv1.IndexLevel{Index: "FAKE20", Date: on, Level: value}
 }
 
-func unsupported(ref, reason string) *connectorv1.Problem {
-	return &connectorv1.Problem{Kind: connectorv1.ProblemKind_PROBLEM_KIND_UNSUPPORTED, Ref: ref, Reason: reason}
+// missed is one of each of kinds, as a delivery's missing prices.
+func missed(kinds ...connectorv1.MissingPricesKind) []*connectorv1.MissingPrices {
+	out := make([]*connectorv1.MissingPrices, 0, len(kinds))
+	for _, kind := range kinds {
+		out = append(out, &connectorv1.MissingPrices{Kind: kind, Count: 1})
+	}
+	return out
+}
+
+// watchedMissed is missed for ones that only the config lists.
+func watchedMissed(kinds ...connectorv1.MissingPricesKind) []*connectorv1.MissingPrices {
+	out := missed(kinds...)
+	for _, m := range out {
+		m.Secondary = m.GetCount()
+	}
+	return out
 }
 
 type syncCase struct {
@@ -254,7 +269,7 @@ type syncCase struct {
 	wantAsked     []string
 	wantPrices    []*connectorv1.Price
 	wantLevels    []*connectorv1.IndexLevel
-	wantProblems  []*connectorv1.Problem
+	wantMissing   []*connectorv1.MissingPrices
 	wantWatermark string
 	wantCode      connect.Code
 }
@@ -263,7 +278,8 @@ func syncCases() []syncCase {
 	both := []rawInstrument{{ISIN: fakewISIN}, {ISIN: syntISIN, Exchange: "LSE", Symbol: "SYNTL"}}
 	fake20 := []rawIndex{{Name: "FAKE20", Ticker: "FAKE20.INDX"}}
 	const (
-		synced  = `{"prices":{"XX00000SYNT3":"2025-01-03","XX0000FAKEW1":"2025-01-03"},"indices":{"FAKE20":"2025-01-03"}}`
+		synced = `{"prices":{"XX00000SYNT3":"2025-01-03","XX0000FAKEW1":"2025-01-03"},"indices":{"FAKE20":"2025-01-03"},"listings":{` +
+			`"XX00000SYNT3":{"code":"SYNT","exchange":"LSE","currency":"GBX","found":"2025-01-03"},"XX0000FAKEW1":{"code":"FAKEW","exchange":"WAR","currency":"PLN","found":"2025-01-03"}}}`
 		lagging = `{"prices":{"XX00000SYNT3":"2025-01-03","XX0000FAKEW1":"2025-01-02"},"indices":{"FAKE20":"2025-01-03"}}`
 	)
 	return []syncCase{
@@ -298,32 +314,29 @@ func syncCases() []syncCase {
 			name: "nothing new keeps the watermark", instruments: both[:1], watermark: `{"prices":{"XX0000FAKEW1":"2025-01-03"}}`,
 			today: "2025-01-06", wantAsked: []string{"search " + fakewISIN, "eod FAKEW.WAR 2025-01-03..2025-01-06"},
 			wantPrices:    []*connectorv1.Price{price(fakewISIN, "FAKEW", "2025-01-03", "42.5", "PLN")},
-			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-03"}}`,
+			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-03"},"listings":{"XX0000FAKEW1":{"code":"FAKEW","exchange":"WAR","currency":"PLN","found":"2025-01-06"}}}`,
 		},
 		{
 			name: "without a start, the whole history", instruments: []rawInstrument{{ISIN: syntISIN, Exchange: "XETRA"}}, today: "2025-01-02",
 			wantAsked:     []string{"search " + syntISIN, "eod SYNT.XETRA start..2025-01-02"},
 			wantPrices:    []*connectorv1.Price{price(syntISIN, "SYNT", "2025-01-02", "100.52", "EUR")},
-			wantWatermark: `{"prices":{"XX00000SYNT3":"2025-01-02"}}`,
+			wantWatermark: `{"prices":{"XX00000SYNT3":"2025-01-02"},"listings":{"XX00000SYNT3":{"code":"SYNT","exchange":"XETRA","currency":"EUR","found":"2025-01-02"}}}`,
 		},
 		{
-			name: "ambiguous and unlisted ISINs are problems, the rest is delivered", today: "2025-01-02", start: "2025-01-02",
+			name: "ambiguous and unlisted ISINs are missing prices, the rest is delivered", today: "2025-01-02", start: "2025-01-02",
 			instruments: []rawInstrument{{ISIN: syntISIN}, {ISIN: nonISIN}, {ISIN: fakewISIN}},
 			wantAsked: []string{
 				"search " + syntISIN, "search " + nonISIN, "search " + fakewISIN, "eod FAKEW.WAR 2025-01-02..2025-01-02",
 			},
-			wantPrices: []*connectorv1.Price{price(fakewISIN, "FAKEW", "2025-01-02", "42.1", "PLN")},
-			wantProblems: []*connectorv1.Problem{
-				unsupported(syntISIN, "listed on more than one supported exchange: XX00000SYNT3 as SYNT.XETRA, SYNT.LSE; name one exchange"),
-				unsupported(nonISIN, "not listed on a supported exchange: XX000000NON6"),
-			},
-			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-02"}}`,
+			wantPrices:    []*connectorv1.Price{price(fakewISIN, "FAKEW", "2025-01-02", "42.1", "PLN")},
+			wantMissing:   watchedMissed(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, connectorv1.MissingPricesKind_MISSING_PRICES_KIND_SEVERAL_LISTINGS),
+			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-02"},"listings":{"XX0000FAKEW1":{"code":"FAKEW","exchange":"WAR","currency":"PLN","found":"2025-01-02"}}}`,
 		},
 		{
-			name: "an index ticker EODHD doesn't know is a problem", today: "2025-01-02", start: "2025-01-02",
+			name: "an index ticker EODHD doesn't know is a missing price", today: "2025-01-02", start: "2025-01-02",
 			indices:       []rawIndex{{Name: "GONE", Ticker: "GONE.INDX"}},
 			wantAsked:     []string{"eod GONE.INDX 2025-01-02..2025-01-02"},
-			wantProblems:  []*connectorv1.Problem{unsupported("GONE", "EODHD has no ticker GONE.INDX")},
+			wantMissing:   watchedMissed(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED),
 			wantWatermark: "",
 		},
 		{
@@ -336,7 +349,7 @@ func syncCases() []syncCase {
 			wantAsked:     []string{"search " + fakewISIN, "eod FAKEW.WAR 2025-01-02..2025-01-02", "eod FAKE20.INDX 2025-01-02..2025-01-02"},
 			wantPrices:    []*connectorv1.Price{price(fakewISIN, "FAKEWH", "2025-01-02", "42.1", "PLN")},
 			wantLevels:    []*connectorv1.IndexLevel{level("2025-01-02", "2401.17")},
-			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-02"},"indices":{"FAKE20":"2025-01-02"}}`,
+			wantWatermark: `{"prices":{"XX0000FAKEW1":"2025-01-02"},"indices":{"FAKE20":"2025-01-02"},"listings":{"XX0000FAKEW1":{"code":"FAKEW","exchange":"WAR","currency":"PLN","found":"2025-01-02"}}}`,
 		},
 		{
 			name: "a watched ISIN the core asks for is delivered under both symbols, its volume under the listing's", start: "2025-01-03", today: "2025-01-03",
@@ -348,16 +361,13 @@ func syncCases() []syncCase {
 				without(price(syntISIN, "SYNT", "2025-01-03", "84.2", "GBP")),
 			},
 			wantLevels:    []*connectorv1.IndexLevel{level("2025-01-03", "2399.5")},
-			wantWatermark: `{"prices":{"XX00000SYNT3":"2025-01-03"},"indices":{"FAKE20":"2025-01-03"}}`,
+			wantWatermark: `{"prices":{"XX00000SYNT3":"2025-01-03"},"indices":{"FAKE20":"2025-01-03"},"listings":{"XX00000SYNT3":{"code":"SYNT","exchange":"LSE","currency":"GBX","found":"2025-01-03"}}}`,
 		},
 		{
-			name: "an ambiguous ISIN and an index name that is no ticker are problems on every sync", start: "2025-01-02", today: "2025-01-02",
+			name: "an ambiguous ISIN and an index name that is no ticker are missing prices on every sync", start: "2025-01-02", today: "2025-01-02",
 			asked: []*connectorv1.Instrument{{Isin: syntISIN, Symbol: "SYNT"}}, askedIndices: []string{"WIG 20"},
-			wantAsked: []string{"search " + syntISIN},
-			wantProblems: []*connectorv1.Problem{
-				unsupported("WIG 20", "no EODHD index ticker for this name; list it in the config with its ticker"),
-				unsupported(syntISIN, "listed on more than one supported exchange: XX00000SYNT3 as SYNT.XETRA, SYNT.LSE; name one exchange"),
-			},
+			wantAsked:   []string{"search " + syntISIN},
+			wantMissing: missed(connectorv1.MissingPricesKind_MISSING_PRICES_KIND_NOT_LISTED, connectorv1.MissingPricesKind_MISSING_PRICES_KIND_SEVERAL_LISTINGS),
 		},
 		{name: "an invalid instrument in the request", asked: []*connectorv1.Instrument{{Isin: "XX0000000000", Symbol: "BAD"}}, today: "2025-01-03", wantCode: connect.CodeInvalidArgument},
 		{name: "a watermark this connector never wrote", instruments: both, watermark: "2025-01-03", today: "2025-01-03", wantCode: connect.CodeInvalidArgument},
@@ -392,7 +402,7 @@ func syncWith(t *testing.T, tt *syncCase) (*connectorv1.SyncResponse, *fakeEODHD
 	var src *fakeEODHD
 	today := day(t, tt.today)
 	c := &connector{
-		cfg: cfg, secrets: secretsDir(t, key), today: func() kernel.Date { return today },
+		cfg: cfg, secrets: secretsDir(t, key), now: func() time.Time { return endOf(today) },
 		source: func(token string) marketData { src = newFakeEODHD(token); src.err = tt.err; return src },
 	}
 	resp, err := c.Sync(t.Context(), connect.NewRequest(&connectorv1.SyncRequest{
@@ -427,7 +437,7 @@ func checkSync(t *testing.T, tt *syncCase) {
 	want := &connectorv1.SyncResponse{
 		Delivery: &connectorv1.Delivery{
 			BatchId: "b-1", Institution: "eodhd",
-			Prices: tt.wantPrices, IndexLevels: tt.wantLevels, Problems: tt.wantProblems,
+			Prices: tt.wantPrices, IndexLevels: tt.wantLevels, MissingPrices: tt.wantMissing,
 		},
 		Watermark: tt.wantWatermark,
 	}
@@ -483,7 +493,7 @@ func TestServedConnector(t *testing.T) {
 	}
 	today := day(t, "2025-01-03")
 	c := &connector{
-		cfg: cfg, secrets: secretsDir(t, fakeKey), today: func() kernel.Date { return today },
+		cfg: cfg, secrets: secretsDir(t, fakeKey), now: func() time.Time { return endOf(today) },
 		source: func(token string) marketData { return newFakeEODHD(token) },
 	}
 	server := openfief.NewConnectorServer("", c, fakeVerifier{})
@@ -501,7 +511,7 @@ func TestServedConnector(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Sync: %v", err)
 	}
-	if got := resp.Msg.GetDelivery().GetPrices(); len(got) != 2 || resp.Msg.GetWatermark() != `{"prices":{"XX0000FAKEW1":"2025-01-03"}}` {
+	if got := resp.Msg.GetDelivery().GetPrices(); len(got) != 2 || !strings.HasPrefix(resp.Msg.GetWatermark(), `{"prices":{"XX0000FAKEW1":"2025-01-03"},`) {
 		t.Errorf("Sync = %v, want two prices and FAKEW marked on 2025-01-03", resp.Msg)
 	}
 	unauthorized := connect.NewRequest(&connectorv1.SyncRequest{BatchId: "b-2"})

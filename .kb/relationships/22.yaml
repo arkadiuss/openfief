@@ -1378,6 +1378,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-418e7ec60aa4
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-whatisoff
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:58:34.530Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc6eecf8b6db
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-whatisoff
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:58:34.584Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dc3fe61b60d1
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-whatisoff
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:58:34.662Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-850483ed0574
   - type: covered_by
     from: SYM-approval-cmd-core-fiefapprovals-leasechangeof
     to: TEST-core-fief-approvals-mapping
@@ -1399,6 +1420,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8617ff9b5315
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:03.642Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf1b9831f14e
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: REQ-execution-hand-cancel
+    created_at: 2026-12-25T15:58:03.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7da2584b40bb
+  - type: verified_by
+    from: SCEN-execution-lag-of-zero
+    to: TEST-execution-gateway-durations
+    created_at: 2026-12-25T17:00:45.760Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8f322e98b226
   - type: executable_for
     from: SYM-m1-valuation-postgres-volume-test-testpricesbetween
     to: TEST-valuation-price-volume
@@ -1420,6 +1462,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9b4f17fc22ab
+  - type: covered_by
+    from: SYM-fiefvalue-execution-app-drawdown-drawdown
+    to: TEST-core-fief-value
+    created_at: 2026-12-25T01:58:51.538Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e5fe1ca7197f
+  - type: implements
+    from: SYM-fiefvalue-execution-app-drawdown-drawdown
+    to: REQ-execution-drawdown-check
+    created_at: 2026-12-25T01:58:51.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e1edc196ddf6
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefrequest-protoreflect
     to: REQ-views-fiefs-owner-only
@@ -1476,3 +1532,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1378d3ae44f6
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-testanattempthasashortid
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T06:02:50.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd5bb09b485a
+  - type: constrains
+    from: REQ-plugins-eodhd-later-answers
+    to: FACT-SUBJECT-PLUGINS-EODHD-LATER-ANSWERS
+    created_at: 2026-12-25T21:10:34.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd469559d478
+  - type: specified_by
+    from: REQ-plugins-eodhd-later-answers
+    to: SCEN-plugins-eodhd-later-answers
+    created_at: 2026-12-25T21:10:34.464Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-23c13a330cb0
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:49:52.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cae179e4afbc
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:49:52.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a207ea89bcf

@@ -1350,6 +1350,76 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-908f8c80c238
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradethatcannotbebookediskept
+    to: TEST-core-gateway-direct-trades
+    created_at: 2026-12-24T12:56:02.904Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a1856d15a70a
+  - type: executable_for
+    from: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-buyandsaleforgotten
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T13:40:00.874Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-14bedc5cad42
+  - type: executable_for
+    from: SYM-approval-views-ui-approvals-test-testtree
+    to: TEST-ui-approvals
+    created_at: 2026-12-24T14:10:29.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e445926c389
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-audited
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:20:04.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-545825fa713d
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-audited
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:20:04.567Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35758a4301f1
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-audited
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:20:04.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-220490c06542
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-stucklog-appendauditbatch
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T14:34:53.060Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eba05f89b846
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-asked
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:18:55.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd34d1fa82e7
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-asked
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:18:55.106Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4b78190564e5
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-asked
+    to: REQ-execution-hand-question
+    created_at: 2026-12-25T21:18:55.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0965a4256146
   - type: implements
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-number
     to: REQ-views-fief-page-whole-budget
@@ -1371,6 +1441,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-915c841dd6b2
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-wakesources-view
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:14:29.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40a8b1e25f12
+  - type: implements
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-asleep
+    to: REQ-attention-agent-wakes
+    created_at: 2026-12-25T03:20:13.573Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4579ad20e62b
+  - type: covered_by
+    from: SYM-tradeatt-internal-orchestration-app-needsowner-wakes-asleep
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-25T03:20:13.669Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d8c8c3183dd
   - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-flatcloses
     to: TEST-core-simulated-broker
@@ -1399,27 +1490,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-23f8d1a90c12
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-direct-test-testdirecttradethatcannotbebookediskept
-    to: TEST-core-gateway-direct-trades
-    created_at: 2026-12-24T12:56:02.904Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a1856d15a70a
-  - type: executable_for
-    from: SYM-gateway-cmd-core-gateway-settling-test-gatewayfixture-buyandsaleforgotten
-    to: TEST-core-gateway-settling
-    created_at: 2026-12-24T13:40:00.874Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-14bedc5cad42
-  - type: executable_for
-    from: SYM-approval-views-ui-approvals-test-testtree
-    to: TEST-ui-approvals
-    created_at: 2026-12-24T14:10:29.355Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-4e445926c389
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-fake-test-fake-readrelationships
     to: TEST-identity-reconcile-at-once
@@ -1455,3 +1525,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-63684485936b
+  - type: implements
+    from: SYM-views-pb-missing-prices-kind-type
+    to: REQ-ui-missing-prices
+    created_at: 2026-12-25T13:37:53.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f5fe0211649
+  - type: covered_by
+    from: SYM-views-pb-missing-prices-kind-type
+    to: TEST-views-connectapi-uiv2
+    created_at: 2026-12-25T13:37:54.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c959b943e0a0
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-blame-test-wakesfixture-approveagain
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-25T11:55:52.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-97dfe740c150
+  - type: executable_for
+    from: SYM-rights-internal-identity-postgres-reinstalled-test-granttable-saveall
+    to: TEST-identity-grants-end-with-install
+    created_at: 2026-12-25T21:56:12.350Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-144d86c40d03
+  - type: constrains
+    from: REQ-valuation-eodhd-usage
+    to: FACT-SUBJECT-VALUATION-EODHD-USAGE
+    created_at: 2026-12-25T21:10:42.664Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-76aaa95d593f
+  - type: specified_by
+    from: REQ-valuation-eodhd-usage
+    to: SCEN-valuation-eodhd-usage
+    created_at: 2026-12-25T21:10:43.028Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6fcec84c89ff
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: TEST-execution-hand-match
+    created_at: 2026-12-26T02:27:22.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efb5cf5e87a6
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: TEST-core-hand-holds
+    created_at: 2026-12-26T02:27:22.860Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72852110cf4e
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: REQ-execution-hand-match
+    created_at: 2026-12-26T02:27:22.910Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-deb6c5a729ca
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-fitting
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-26T02:27:22.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-21efcfa37ee9

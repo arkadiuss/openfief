@@ -1477,41 +1477,6 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-ce426da50814
   - type: covered_by
-    from: SYM-rights-internal-identity-app-thesisgrantstore-thesisgrantstore
-    to: TEST-identity-fief-sight
-    created_at: 2026-12-24T19:09:15.974Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5c9cf8cab847
-  - type: implements
-    from: SYM-rights-internal-identity-app-thesisgrantstore-thesisgrantstore
-    to: REQ-identity-fief-two-grants
-    created_at: 2026-12-24T19:09:16.011Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-797f3e5c9cdd
-  - type: implements
-    from: SYM-m1-execution-app-simbroker-market-checkcloses
-    to: REQ-execution-simulated-market
-    created_at: 2026-12-24T17:11:03.707Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-bccec55e9482
-  - type: covered_by
-    from: SYM-m1-execution-app-simbroker-market-checkcloses
-    to: TEST-execution-simulated-market
-    created_at: 2026-12-24T17:11:03.740Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0698546baeec
-  - type: covered_by
-    from: SYM-m1-execution-app-simbroker-market-checkcloses
-    to: TEST-execution-simulated-broker-contract
-    created_at: 2026-12-24T17:11:03.777Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c4d52b988595
-  - type: covered_by
     from: SYM-gateway-execution-account-leeway
     to: TEST-execution-compare-account
     created_at: 2026-12-24T12:57:23.206Z
@@ -1609,3 +1574,129 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a939c4a2f037
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-mark
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:53:29.757Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d5e9c923e736
+  - type: covered_by
+    from: SYM-rights-internal-identity-app-thesisgrantstore-thesisgrantstore
+    to: TEST-identity-fief-sight
+    created_at: 2026-12-24T19:09:15.974Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5c9cf8cab847
+  - type: implements
+    from: SYM-rights-internal-identity-app-thesisgrantstore-thesisgrantstore
+    to: REQ-identity-fief-two-grants
+    created_at: 2026-12-24T19:09:16.011Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-797f3e5c9cdd
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-timeout
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:00.984Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ef40ffdadd06
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-timeout
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:01.008Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3223539d731
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-considerworker-timeout
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:01.035Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e6e3ae78cef
+  - type: executable_for
+    from: SYM-orch-internal-orchestration-schedule-test-at
+    to: TEST-orchestration-schedule
+    created_at: 2026-12-24T16:08:17.174Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6accf428f06a
+  - type: executable_for
+    from: SYM-orch-cmd-core-wakes-test-newwakesfixture
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:15:24.965Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-015c062558bb
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: REQ-execution-simulated-market
+    created_at: 2026-12-24T17:11:03.707Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bccec55e9482
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: TEST-execution-simulated-market
+    created_at: 2026-12-24T17:11:03.740Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0698546baeec
+  - type: covered_by
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: TEST-execution-simulated-broker-contract
+    created_at: 2026-12-24T17:11:03.777Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4d52b988595
+  - type: implements
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-unaccountedorders
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:38:43.233Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50841803e2a4
+  - type: covered_by
+    from: SYM-tradeatt-internal-execution-postgres-needsowner-store-unaccountedorders
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:38:43.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e013fb847c8
+  - type: executable_for
+    from: SYM-tradeatt-internal-attention-app-trading-test-longest
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:44:46.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ed81a2877793
+  - type: covered_by
+    from: SYM-rights-cmd-core-authz-authorization-registryoptions
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T02:53:41.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5db77e0ad59f
+  - type: implements
+    from: SYM-rights-cmd-core-authz-authorization-registryoptions
+    to: REQ-core-spicedb-repaired
+    created_at: 2026-12-25T02:53:41.825Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-40a8879186c1
+  - type: implements
+    from: SYM-m1-execution-app-simbroker-market-checkcloses
+    to: REQ-execution-simulated-broker-cash
+    created_at: 2026-12-25T01:12:30.489Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aea3cacffa02
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakes-activation-test-testfiefthatbecomesactivewakesitsagent
+    to: TEST-core-wakes-activation
+    created_at: 2026-12-25T11:56:07.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d006f45a0b3

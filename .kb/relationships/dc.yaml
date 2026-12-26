@@ -1385,6 +1385,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0b283a1083d7
+  - type: covered_by
+    from: SYM-gateway-fiefs-app-fiefs-proposer
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:18:01.282Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb619bc39b37
+  - type: implements
+    from: SYM-gateway-fiefs-app-fiefs-proposer
+    to: REQ-core-trading-audit-actors
+    created_at: 2026-12-24T20:18:01.443Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7292f9c19d81
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handbook
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:25:06.131Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-66f7cbdbeed2
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handbook
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:25:06.228Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d85410a5768f
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-handbook
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:25:06.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d4685b9c92c4
+  - type: implements
+    from: SYM-gateway-execution-handbook-handbook
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T21:25:06.348Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b1d606fedfe
   - type: executable_for
     from: SYM-rights-internal-identity-spicedb-converge-test-loader
     to: TEST-identity-reconcile-at-once
@@ -1392,3 +1434,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8e3a15197e24
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-converge-test-testawritewaitsnolongerthanitscaller
+    to: TEST-identity-model-write-wait
+    created_at: 2026-12-25T04:22:44.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1e4b16aa61c6
+  - type: verified_by
+    from: SCEN-ingest-watermark-owner
+    to: TEST-ingest-watermark-origin
+    created_at: 2026-12-25T22:08:38.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa105af1d682
+  - type: verified_by
+    from: SCEN-ingest-watermark-owner
+    to: TEST-ingest-app-scheduler
+    created_at: 2026-12-25T22:08:38.614Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-974a28bd189b
+  - type: verified_by
+    from: SCEN-ingest-watermark-owner
+    to: TEST-ingest-kube
+    created_at: 2026-12-25T22:08:38.692Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-220a9b0e2964
+  - type: verified_by
+    from: SCEN-ingest-watermark-owner
+    to: TEST-ingest-pg-watermark-origin
+    created_at: 2026-12-25T22:08:38.731Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4eb8922f010

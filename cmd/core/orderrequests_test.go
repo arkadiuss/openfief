@@ -81,6 +81,7 @@ func TestReleasedOrderEndsItsRequest(t *testing.T) {
 		"withdrawn": func(t *testing.T, w *orderWorld) error { t.Helper(); w.withdraws(t, "buy-1"); return nil },
 		"expired": func(t *testing.T, w *orderWorld) error {
 			t.Helper()
+			w.exec(t, "UPDATE execution.intent SET expires_at = '"+w.at.Format(time.RFC3339)+"'")
 			_, err := w.replica.ledger.Expire(t.Context(), "buy-1")
 			return err //nolint:wrapcheck // the test names it
 		},

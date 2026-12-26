@@ -1308,6 +1308,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-94a64c73dd90
+  - type: executable_for
+    from: SYM-gateway-cmd-core-handorders-test-handfixture-where
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:53:42.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6c4550375bc8
+  - type: executable_for
+    from: SYM-gateway-cmd-core-auditwriter-test-hanginglog
+    to: TEST-core-audit-writer
+    created_at: 2026-12-25T17:01:49.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c691f0241328
   - type: covered_by
     from: SYM-m1-cmd-core-intentrefusals-intentrefusals
     to: TEST-core-fief-rate-flood
@@ -1336,3 +1350,101 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c5c00b9e8397
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefrateflood-test-losingstore
+    to: TEST-core-fief-rate-flood
+    created_at: 2026-12-25T12:20:44.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d80dc00d7a1d
+  - type: specified_by
+    from: REQ-identity-model-write-wait
+    to: SCEN-identity-model-write-wait
+    created_at: 2026-12-25T04:20:44.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a9169abb7084
+  - type: executable_for
+    from: SYM-rights-cmd-core-authzwait-test-testdemotriesaforcedreconcileagain
+    to: TEST-core-follows-tables
+    created_at: 2026-12-25T04:21:46.999Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d2a20ea6ada6
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefplacer-work
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:31:33.502Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99ae9a168ea6
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefplacer-work
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:31:33.524Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-324f8537c242
+  - type: implements
+    from: SYM-mp-eodhd-missingkindof
+    to: REQ-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:54.702Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a4be419349e
+  - type: implements
+    from: SYM-mp-eodhd-missingkindof
+    to: REQ-plugins-eodhd-sync
+    created_at: 2026-12-25T06:12:54.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0607dd2dceae
+  - type: covered_by
+    from: SYM-mp-eodhd-missingkindof
+    to: TEST-plugins-eodhd-quota
+    created_at: 2026-12-25T06:12:54.869Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a39b21e57cf5
+  - type: implements
+    from: SYM-tradeatt-internal-attention-app-trading-sayoutside
+    to: REQ-attention-agent-trading
+    created_at: 2026-12-24T19:35:05.599Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62210f436c5f
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayoutside
+    to: TEST-attention-app-trading
+    created_at: 2026-12-24T19:35:05.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4e8e7beaed35
+  - type: covered_by
+    from: SYM-tradeatt-internal-attention-app-trading-sayoutside
+    to: TEST-core-fief-attention
+    created_at: 2026-12-24T19:35:05.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d7aec290fb8
+  - type: executable_for
+    from: SYM-rights-cmd-core-viewplugingate-test-failingrevokes-revokegrants
+    to: TEST-core-grants-repair-with-policy
+    created_at: 2026-12-25T23:33:31.529Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e42ce6f9448
+  - type: implements
+    from: SYM-fp-eodhd-foundlisting
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:10:08.292Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a0e59fb86ebf
+  - type: covered_by
+    from: SYM-fp-eodhd-foundlisting
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:08.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8728d993ca2d

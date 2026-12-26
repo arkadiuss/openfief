@@ -32,7 +32,11 @@ type ReportedOrder struct {
 	Quantity   kernel.Quantity
 	Limit      kernel.Money
 	Filled     kernel.Quantity
-	State      ReportedState
+	// Average is the average price of the units filled, in the currency of the limit. It is
+	// zero when the broker doesn't say. A broker's adapter rounds it up, so that units at
+	// that price are never worth less than they brought.
+	Average kernel.Money
+	State   ReportedState
 }
 
 // Figures are what the broker says of one account: every order it knows under
@@ -165,6 +169,9 @@ type Difference struct {
 	// itself has the account short of what its fiefs need, as after a direct trade that
 	// is booked, or the broker lists an order nobody sent from here.
 	Known bool
+	// Masked says that something on its way may explain it, and only may (Books.masked). It
+	// counts like one that something explains (Patience).
+	Masked bool
 }
 
 // key names the difference from one comparison to the next. What is booked of an
@@ -290,8 +297,8 @@ func (s *Sent) compareEnd(found []*ReportedOrder) (Difference, bool) {
 }
 
 // Patience is how long a difference has to stay (Finding.Since) before it counts: one
-// nothing explains for Confirm, and one that something on its way explains for
-// InFlight, if that is longer. So the owner sets the one (D-247) whatever the install
+// nothing explains for Confirm, and one that something on its way explains, or may explain
+// (Difference.Masked), for InFlight, if that is longer. So the owner sets the one (D-247) whatever the install
 // has set for the other. An order's end that wasn't reported is no reason to suspend: the
 // gateway ends the order itself after InFlight (Ends). So it counts only when it is still
 // there as long after that as a difference has to stay.
@@ -304,7 +311,7 @@ type Patience struct {
 // for long enough at the time at.
 func (p Patience) Counts(f *Finding, at time.Time) bool {
 	wait := p.Confirm
-	if f.Kind.Explained() {
+	if f.explained() {
 		wait = max(p.Confirm, p.InFlight)
 	}
 	if f.Kind == DiffUnreportedEnd {
@@ -323,7 +330,7 @@ func (p Patience) Ends(f *Finding, at time.Time) bool {
 // it is of such a kind and hasn't been there for InFlight. After that it is a difference
 // like any other.
 func (p Patience) Explains(f *Finding, at time.Time) bool {
-	return f.Kind.Explained() && at.Sub(f.Since) < p.InFlight
+	return f.explained() && at.Sub(f.Since) < p.InFlight
 }
 
 // Finding is a difference a comparison found: since when it has been there (key), and
@@ -342,9 +349,16 @@ type Finding struct {
 // that patience gives its kind, and at once when it is known (Difference.Known). unseen is how much of the time since the comparison
 // before nobody could compare, as while the broker was away: what differs at both
 // ends of that may be two things, so it doesn't count.
+//
+// Whether something may explain a difference (Difference.Masked) can change from one
+// comparison to the next, as units come and go in an account that trades all the time. It is
+// the same difference and keeps its time, and how long that has to be is for what this
+// comparison says. So one that is masked is confirmed by InFlight alone, and one that is
+// confirmed stays so.
 func Judge(found []Difference, before []Finding, unseen time.Duration, now time.Time, patience Patience) []Finding {
-	since := make(map[string]time.Time, len(before))
+	since, was := make(map[string]time.Time, len(before)), map[string]bool{}
 	for i := range before {
+		was[before[i].key()] = before[i].Confirmed
 		if since[before[i].key()] = before[i].Since; !before[i].Confirmed {
 			since[before[i].key()] = before[i].Since.Add(unseen)
 		}
@@ -356,7 +370,7 @@ func Judge(found []Difference, before []Finding, unseen time.Duration, now time.
 			first = now
 		}
 		f := Finding{Difference: found[i], Since: first}
-		f.Confirmed = f.Known || (seen && patience.Counts(&f, now))
+		f.Confirmed = f.Known || (seen && patience.Counts(&f, now)) || (f.Masked && was[f.key()])
 		out = append(out, f)
 	}
 	return out
@@ -367,3 +381,6 @@ func Judge(found []Difference, before []Finding, unseen time.Duration, now time.
 func (f *Finding) ConfirmedIn(before []Finding) bool {
 	return slices.ContainsFunc(before, func(b Finding) bool { return b.Confirmed && b.key() == f.key() })
 }
+
+// explained says whether something on its way explains the finding, or may.
+func (f *Finding) explained() bool { return f.Kind.Explained() || f.Masked }

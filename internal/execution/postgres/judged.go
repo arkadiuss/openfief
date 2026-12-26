@@ -61,10 +61,10 @@ func (s *Store) Differences(ctx context.Context, fief fiefs.ID) (int, error) {
 	return n, nil
 }
 
-// StandingDifferences reads the fief's confirmed differences of the account's latest complete
+// JudgedDifferences reads the fief's confirmed differences of the account's latest complete
 // comparison, in the order of their bytes, and when that began. Both are of one comparison,
 // though the next may end meanwhile.
-func (s *Store) StandingDifferences(ctx context.Context, account ledger.AccountID, fief fiefs.ID) (time.Time, []execution.Difference, error) {
+func (s *Store) JudgedDifferences(ctx context.Context, account ledger.AccountID, fief fiefs.ID) (time.Time, []execution.Difference, error) {
 	var (
 		id int64
 		at time.Time
@@ -80,7 +80,7 @@ func (s *Store) StandingDifferences(ctx context.Context, account ledger.AccountI
 	}
 	rows, err := s.db.Query(ctx, `
 		SELECT kind, COALESCE(fief_id, ''), COALESCE(intent_id, ''), client_ref, COALESCE(isin, ''), COALESCE(symbol, ''), COALESCE(currency, ''),
-			ledger_has::text, broker_has::text, since, confirmed, broker_order_id
+			ledger_has::text, broker_has::text, since, confirmed, broker_order_id, masked
 		FROM execution.difference WHERE reconciliation_id = $1 AND fief_id = $2 AND confirmed
 		ORDER BY kind COLLATE "C", intent_id COLLATE "C" NULLS FIRST, client_ref COLLATE "C", broker_order_id COLLATE "C",
 			isin COLLATE "C" NULLS FIRST, symbol COLLATE "C" NULLS FIRST, currency COLLATE "C" NULLS FIRST, seq`, id, string(fief))

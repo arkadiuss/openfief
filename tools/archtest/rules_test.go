@@ -344,6 +344,23 @@ package main
 import "example.com/fix/internal/ledger/postgres"
 func main() { _ = postgres.Store{} }
 `, []string{"tools/other -> internal/ledger/postgres"}},
+		{"test broker: a test imports it, a program does not", archtest.TestBroker, `
+-- internal/execution/brokertest/b.go --
+package brokertest
+var Use = 1
+-- cmd/core/main.go --
+package main
+func main() {}
+-- cmd/core/main_test.go --
+package main
+import "example.com/fix/internal/execution/brokertest"
+import "testing"
+func TestX(t *testing.T) { _ = brokertest.Use }
+-- cmd/op/main.go --
+package main
+import "example.com/fix/internal/execution/brokertest"
+func main() { _ = brokertest.Use }
+`, []string{"cmd/op -> internal/execution/brokertest"}},
 		{"bench: only the bench imports goeval's light packages", archtest.Bench, goevalFixture + `
 -- tools/askbench/main.go --
 package main

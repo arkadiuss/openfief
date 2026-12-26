@@ -1119,6 +1119,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0e5de3410239
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-held
+    to: TEST-execution-hand-match
+    created_at: 2026-12-25T21:26:47.273Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6865e189958c
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-held
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T21:26:47.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7b0533094d2f
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-held
+    to: TEST-core-hand-holds
+    created_at: 2026-12-25T21:26:47.345Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf62e4c01e0d
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-held
+    to: REQ-execution-hand-doubtful
+    created_at: 2026-12-25T21:26:47.372Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1b2c69058c0
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-held
+    to: REQ-execution-hand-part
+    created_at: 2026-12-25T21:26:47.391Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4f509f1810f
+  - type: executable_for
+    from: SYM-rights-internal-identity-spicedb-grants-contract-test-onegrant
+    to: TEST-identity-sweep-without-schema
+    created_at: 2026-12-25T05:13:46.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ede701015e79
   - type: implements
     from: SYM-m1-views-fief-fiefusage-shares
     to: REQ-views-fief-page-whole-budget
@@ -1175,3 +1217,87 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7daa068c3f0
+  - type: covered_by
+    from: SYM-rights-cmd-core-inmodel-authorization-modelready
+    to: TEST-core-fief-projection
+    created_at: 2026-12-25T15:35:41.948Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-45e2571f04cf
+  - type: implements
+    from: SYM-rights-cmd-core-inmodel-authorization-modelready
+    to: REQ-identity-fief-projection
+    created_at: 2026-12-25T15:35:41.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-57fab7df2e67
+  - type: executable_for
+    from: SYM-mp-test-answer-testmissingpricestitles
+    to: TEST-ui-missing-prices-notes
+    created_at: 2026-12-25T06:16:49.618Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0249d4d9e556
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-changekind
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:53:33.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-68e939e9e9e1
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-changekind
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:53:33.291Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d1dbc830ef73
+  - type: implements
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-openwake
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T15:59:52.751Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9987e02a9fe
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-postgres-wakes-store-openwake
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:59:52.782Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-046e5739d6ce
+  - type: executable_for
+    from: SYM-fp-test-core-syncsonrecord-syncstatuses
+    to: TEST-core-sync-checks
+    created_at: 2026-12-25T13:10:58.963Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c16a814cd389
+  - type: verified_by
+    from: SCEN-attention-secondary-missing-prices
+    to: TEST-attention-app-missing-prices
+    created_at: 2026-12-25T17:16:27.474Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05ffdad80234
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-held
+    to: TEST-execution-hand-parts
+    created_at: 2026-12-26T01:49:02.144Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09fd91cc4fc8
+  - type: covered_by
+    from: SYM-gateway-execution-handbook-matching-held
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:49:02.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b6213554b2c
+  - type: implements
+    from: SYM-gateway-execution-handbook-matching-held
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:49:02.339Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4ab2e355642b

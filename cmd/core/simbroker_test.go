@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -43,7 +44,7 @@ func TestSimulatedBrokerInPostgres(t *testing.T) {
 	t.Parallel()
 	contract(t, func(t *testing.T) simbroker.Store {
 		t.Helper()
-		return simbrokerpg.New(demoPool(t))
+		return simbrokerpg.New(demoPool(t), 1)
 	})
 }
 
@@ -57,10 +58,10 @@ func TestADemosYearIsPlayedDayByDay(t *testing.T) {
 	if len(daily) < 60 {
 		t.Fatalf("the year has %d events, want an order a week and fills", len(daily))
 	}
-	if diff := cmp.Diff(daily, playYear(t, simbrokerpg.New(demoPool(t)), true)); diff != "" {
+	if diff := cmp.Diff(daily, playYear(t, simbrokerpg.New(demoPool(t), 1), true)); diff != "" {
 		t.Errorf("in PostgreSQL (-memory +PostgreSQL):\n%s", diff)
 	}
-	if diff := cmp.Diff(daily, playYear(t, simbrokerpg.New(demoPool(t)), false)); diff != "" {
+	if diff := cmp.Diff(daily, playYear(t, simbrokerpg.New(demoPool(t), 1), false)); diff != "" {
 		t.Errorf("asked on Mondays only (-daily +Mondays):\n%s", diff)
 	}
 }
@@ -74,7 +75,7 @@ func playYear(t *testing.T, store simbroker.Store, daily bool) []string {
 	amount := func(n int64) kernel.Money { return kernel.NewMoney(kernel.NewDecimal(n, 0), energy.Currency) }
 	source := demoCloses{seed: demoSeed}
 	clock := time.Date(2025, time.October, 27, 9, 0, 0, 0, time.UTC)
-	b := simbroker.New(store, source, func() time.Time { return clock })
+	b := simbroker.NewPlayed(store, source, func() time.Time { return clock })
 	noErr(t, "opening", b.Open(t.Context(), "practice", amount(100_000), amount(1)))
 	for end := clock.AddDate(1, 0, 0); clock.Before(end); clock = clock.AddDate(0, 0, 1) {
 		if clock.Weekday() == time.Monday {
@@ -118,13 +119,17 @@ func placeAround(t *testing.T, b *simbroker.Broker, source demoCloses, in ledger
 }
 
 // flatCloses is a market of one price on each weekday: 101 PLN before turn, and
-// after from it on.
+// after from it on. Its prices can't be read while down says so.
 type flatCloses struct {
 	turn  kernel.Date
 	after kernel.Money
+	down  *atomic.Bool
 }
 
 func (c flatCloses) Closes(_ context.Context, _ ledger.Instrument, first, last kernel.Date) ([]simbroker.Close, error) {
+	if c.down != nil && c.down.Load() {
+		return nil, errNoPrices
+	}
 	var out []simbroker.Close
 	for d := first; !d.After(last); d = d.AddDays(1) {
 		if day := time.Date(d.Year(), d.Month(), d.Day(), 0, 0, 0, 0, time.UTC).Weekday(); day == time.Saturday || day == time.Sunday {
@@ -147,7 +152,7 @@ func TestSimulatedBrokerWorksOnlyOnADemo(t *testing.T) {
 	ins, err := brokertest.Instruments(1)
 	noErr(t, "instruments", err)
 	clock := time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)
-	b := simbroker.New(simbrokerpg.New(pool), flatCloses{turn: demoDate(t, "2026-03-03"), after: zloty(t, "99")}, func() time.Time { return clock })
+	b := simbroker.NewPlayed(simbrokerpg.New(pool, 1), flatCloses{turn: demoDate(t, "2026-03-03"), after: zloty(t, "99")}, func() time.Time { return clock })
 	noErr(t, "opening", b.Open(ctx, "practice", zloty(t, "10000"), zloty(t, "1")))
 	order := &executionapp.PlaceOrder{
 		Ref: "ref", Account: "practice", Instrument: ins[0], Side: execution.SideBuy, Quantity: quantity(1), Limit: zloty(t, "100"),
@@ -220,7 +225,7 @@ func TestSimulatedBrokerLostInACommit(t *testing.T) {
 	noErr(t, "instruments", err)
 	ctx, stop := context.WithCancel(t.Context())
 	clock := time.Date(2026, time.March, 2, 10, 0, 0, 0, time.UTC)
-	b := simbroker.New(simbrokerpg.New(pool), stoppingCloses{stop: stop}, func() time.Time { return clock })
+	b := simbroker.NewPlayed(simbrokerpg.New(pool, 1), stoppingCloses{stop: stop}, func() time.Time { return clock })
 	noErr(t, "opening", b.Open(t.Context(), "practice", zloty(t, "10000"), zloty(t, "1")))
 	_, err = b.Place(ctx, &executionapp.PlaceOrder{
 		Ref: "ref", Account: "practice", Instrument: ins[0], Side: execution.SideBuy, Quantity: quantity(1), Limit: zloty(t, "100"),
@@ -261,7 +266,7 @@ func simulatedStores() map[string]func(*testing.T, *pgxpool.Pool) simbroker.Stor
 			t.Helper()
 			markDemo(t, pool, "1", "2026-03-02")
 			noErr(t, "migrating", simbrokerpg.Migrate(t.Context(), pool))
-			return simbrokerpg.New(pool)
+			return simbrokerpg.New(pool, 1)
 		},
 	}
 }
@@ -271,10 +276,10 @@ func simulatedStores() map[string]func(*testing.T, *pgxpool.Pool) simbroker.Stor
 func newSimulated(t *testing.T, open func(*testing.T, *pgxpool.Pool) simbroker.Store) *simulated {
 	t.Helper()
 	f := newGatewayFixture(t)
-	s := &simulated{gatewayFixture: f, store: open(t, f.pool), closes: flatCloses{turn: demoDate(t, "2026-03-05"), after: zloty(t, "99")}}
+	s := &simulated{gatewayFixture: f, store: open(t, f.pool), closes: flatCloses{turn: demoDate(t, "2026-03-05"), after: zloty(t, "99"), down: new(atomic.Bool)}}
 	// Remembers answers for what the account was open for, and the gateway asks for a little before.
 	f.clock.pass(-time.Hour)
-	noErr(t, "opening the account", simbroker.New(s.store, s.closes, f.clock.now).Open(t.Context(), gatewayAccount, zloty(t, "100000"), zloty(t, "1")))
+	noErr(t, "opening the account", simbroker.NewPlayed(s.store, s.closes, f.clock.now).Open(t.Context(), gatewayAccount, zloty(t, "100000"), zloty(t, "1")))
 	f.clock.pass(time.Hour)
 	s.restart(t)
 	f.trading(t, "fief-1")
@@ -285,15 +290,14 @@ func newSimulated(t *testing.T, open func(*testing.T, *pgxpool.Pool) simbroker.S
 func (s *simulated) restart(t *testing.T) {
 	t.Helper()
 	r := s.newReplica(t)
-	s.broker = simbroker.New(s.store, s.closes, s.clock.now)
+	s.broker = simbroker.NewPlayed(s.store, s.closes, s.clock.now)
 	s.lossy = &brokertest.Lossy{Broker: s.broker}
 	accounts, err := executionapp.NewStoredAccounts(r.fiefStore, s.tradingAccounts)
 	noErr(t, "the fiefs' accounts", err)
-	r.gateway, err = executionapp.NewGateway(&executionapp.GatewayDeps{
+	r.gateway = executionapp.NewGateway(&executionapp.GatewayDeps{
 		Ledger: r.ledger, Fiefs: r.fiefStore, Intents: r.gatewayStore.Store, Store: r.gatewayStore, Broker: s.lossy, Accounts: accounts, Books: s.sources, Signers: s.sources,
 		Outbox: s.outbox, Now: s.clock.now,
 	}, s.params)
-	noErr(t, "the gateway", err)
 	s.replica = r
 	s.ledgerFixture.ledger = r.ledger
 }
@@ -386,19 +390,49 @@ func TestKillCancelsAtTheSimulatedBroker(t *testing.T) {
 				s.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
 				s.run(t)
 				s.lossy.FaultNextCancel(fault)
-				if _, err := s.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}); err != nil && !errors.Is(err, brokertest.ErrLost) {
+				if _, err := s.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID); err != nil && !errors.Is(err, brokertest.ErrLost) {
 					t.Fatalf("the kill: %v", err)
 				}
-				for range 3 {
-					s.clock.pass(time.Minute)
-					s.run(t)
-				}
+				s.settled(t)
 				s.wantOrders(t, "buy-1", execution.ReportedCancelled)
-				if got := s.usage(t, "fief-1"); got != "0 0 0 0" {
-					t.Errorf("usage is %s, want nothing", got)
+				var unreadable int
+				noErr(t, "counting", s.pool.QueryRow(t.Context(), "SELECT count(*) FROM execution.unreadable_event").Scan(&unreadable))
+				if unreadable != 0 {
+					t.Errorf("the gateway couldn't read %d of the broker's events", unreadable)
 				}
 			})
 		})
+	}
+}
+
+// TestKillCancelsWithoutPrices kills the agent on a day whose prices can't be read: the
+// order is cancelled at the broker before they can.
+func TestKillCancelsWithoutPrices(t *testing.T) {
+	t.Parallel()
+	overStores(t, func(t *testing.T, s *simulated) {
+		t.Helper()
+		s.routed(t, "fief-1", "buy-1", execution.SideBuy, 10)
+		s.run(t)
+		s.clock.pass(24 * time.Hour)
+		s.closes.down.Store(true)
+		if _, err := s.gateway.Kill(t.Context(), fiefsapp.Scope{Agent: "agent-1"}, ownerSessionID); err != nil && !errors.Is(err, errNoPrices) {
+			t.Fatalf("the kill: %v", err)
+		}
+		s.closes.down.Store(false)
+		s.wantOrders(t, "buy-1", execution.ReportedCancelled)
+		s.settled(t)
+	})
+}
+
+// settled runs the gateway for three minutes and checks that fief-1 uses nothing.
+func (s *simulated) settled(t *testing.T) {
+	t.Helper()
+	for range 3 {
+		s.clock.pass(time.Minute)
+		s.run(t)
+	}
+	if got := s.usage(t, "fief-1"); got != "0 0 0 0" {
+		t.Errorf("usage is %s, want nothing", got)
 	}
 }
 

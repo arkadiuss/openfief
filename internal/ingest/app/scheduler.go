@@ -39,6 +39,8 @@ type OpenBatch struct {
 type SyncClaim struct {
 	// Watermark is what the last successful sync returned, empty before it.
 	Watermark string
+	// Origin is whom that watermark belongs to.
+	Origin ingest.WatermarkOrigin
 	// Failures counts the attempts that failed since the last success.
 	Failures int
 	// Open is the batch a failed attempt left open, nil when none.
@@ -55,6 +57,9 @@ type SyncState struct {
 // SyncStore keeps each connector instance's watermark and sync state, and
 // the history of its import batches.
 type SyncStore interface {
+	// KeepWatermark stores origin as the claimed instance's, and empties its
+	// watermark unless keep.
+	KeepWatermark(ctx context.Context, instance string, origin ingest.WatermarkOrigin, keep bool) error
 	// StartBatch records b as the claimed instance's open batch, started at
 	// at; a batch it replaces is recorded as abandoned.
 	StartBatch(ctx context.Context, instance string, b OpenBatch, at time.Time) error
@@ -92,7 +97,12 @@ type SyncClaims interface {
 // ScopeSource says what market-data connectors are asked to price (D-93).
 // PricingScope implements it.
 type ScopeSource interface {
+	// MarketDataScope returns what the owner holds and targets, and nothing
+	// about fiefs.
 	MarketDataScope(ctx context.Context) (ingest.MarketDataScope, error)
+	// MarketDataScopeWithFiefs returns that and what fiefs may trade, for a
+	// connector whose grant approves it (D-123).
+	MarketDataScopeWithFiefs(ctx context.Context) (ingest.MarketDataScope, error)
 }
 
 // Scheduler owns connector instances' syncs (D-49): it syncs every running
@@ -109,7 +119,8 @@ type ScopeSource interface {
 // transactions batch (ingest.PlanSync); one bound to no account syncs in
 // transactions mode. Only a market-data connector, an instance whose
 // manifest declares it and whose grant approves that (Connectors'
-// Declarations), is asked to price what Scope says (D-93, D-123).
+// Declarations), is asked to price what Scope says, and what fiefs may trade
+// only when they declare and approve that as well (D-93, D-123).
 type Scheduler struct {
 	Connectors *Connectors
 	Instances  InstanceLister
@@ -297,6 +308,9 @@ func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mo
 		return nil, fmt.Errorf("claiming %s: %w", instance, err)
 	}
 	plan, err := s.plan(ctx, instance, mode)
+	if err == nil {
+		err = s.ownWatermark(ctx, instance, &claim, plan.watermarkOrigin)
+	}
 	if err != nil {
 		err = fmt.Errorf("planning a sync of %s: %w", instance, err)
 		if rerr := s.Store.ReleaseSync(context.WithoutCancel(ctx), instance, until); rerr != nil {
@@ -305,6 +319,29 @@ func (s *Scheduler) prepare(ctx context.Context, instance string, mode ingest.Mo
 		return nil, err
 	}
 	return func() (SyncResult, error) { return s.runBatches(ctx, instance, mode, &plan, claim) }, nil
+}
+
+// ownWatermark empties claim's watermark, in the store too, when it doesn't belong to the
+// plugin that runs as instance now (ingest.WatermarkOrigin), before anything is sent to it.
+// The sync then starts from the beginning, like a first one. While no plugin runs, now is
+// nil and the watermark stays: the sync fails without sending it to anyone.
+func (s *Scheduler) ownWatermark(ctx context.Context, instance string, claim *SyncClaim, now *ingest.WatermarkOrigin) error {
+	if now == nil {
+		return nil
+	}
+	origin, keep := claim.Origin.Next(*now)
+	if keep && origin == claim.Origin {
+		return nil
+	}
+	if err := s.Store.KeepWatermark(ctx, instance, origin, keep); err != nil {
+		return fmt.Errorf("the watermark's origin: %w", err)
+	}
+	claim.Origin = origin
+	if !keep {
+		claim.Watermark = ""
+		s.logger().Info("the connector starts from the beginning: its watermark was another plugin's or grant's", "instance", instance)
+	}
+	return nil
 }
 
 // runBatches runs the batches of an attempt of instance planned as plan,
@@ -341,6 +378,8 @@ type syncPlan struct {
 	held        []ingest.HeldAccount
 	terms       []ingest.BondTerms
 	provisional []ledger.Instrument
+	// watermarkOrigin is the running plugin's, nil when none runs.
+	watermarkOrigin *ingest.WatermarkOrigin
 }
 
 // plan returns the plan of a sync of instance: mode when the caller asks
@@ -370,16 +409,20 @@ func (s *Scheduler) plan(ctx context.Context, instance string, mode ingest.Mode)
 
 // told returns what a sync of instance tells it: the market-data scope when
 // it is a market-data connector, one whose manifest declares it and whose
-// grant approves that (D-93, D-123), and what bound, its bound accounts,
+// grant approves that, with what fiefs may trade only when both say that too
+// (D-93, D-123), and what bound, its bound accounts,
 // hold (D-117) and post to under a provisional ISIN (D-214).
 func (s *Scheduler) told(ctx context.Context, instance string, bound []ledger.AccountID) (syncPlan, error) {
 	var p syncPlan
-	marketData, err := s.Connectors.marketData(ctx, instance)
+	decl, err := marketDataOf(ctx, s.Connectors.Declarations, instance)
 	if err != nil {
 		return syncPlan{}, err
 	}
-	if marketData && s.Scope != nil {
-		if p.scope, err = s.Scope.MarketDataScope(ctx); err != nil {
+	if origin, runs := decl.WatermarkOrigin(); runs {
+		p.watermarkOrigin = &origin
+	}
+	if decl.MarketData && s.Scope != nil {
+		if p.scope, err = s.marketDataScope(ctx, instance, decl.FiefInstruments); err != nil {
 			return syncPlan{}, fmt.Errorf("market-data scope: %w", err)
 		}
 	}
@@ -387,6 +430,22 @@ func (s *Scheduler) told(ctx context.Context, instance string, bound []ledger.Ac
 		return syncPlan{}, err
 	}
 	return p, nil
+}
+
+// marketDataScope returns what a sync of the market-data connector instance asks it to
+// price, with what fiefs may trade when it may be told that. When that can't be read,
+// what the owner holds and targets is asked for alone, so nothing of the fiefs ever
+// costs a holding its price. The log then names no instrument (LogSafe).
+func (s *Scheduler) marketDataScope(ctx context.Context, instance string, withFiefs bool) (ingest.MarketDataScope, error) {
+	if withFiefs {
+		scope, err := s.Scope.MarketDataScopeWithFiefs(ctx)
+		if err == nil {
+			return scope, nil
+		}
+		s.logger().Warn("what fiefs may trade can't be read; the sync asks for holdings and model targets only",
+			"instance", instance, "error", LogSafe(err))
+	}
+	return s.Scope.MarketDataScope(ctx) //nolint:wrapcheck // told says what it is
 }
 
 // boundHoldings adds to p what bound, the instance's bound accounts, hold

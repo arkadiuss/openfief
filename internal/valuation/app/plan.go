@@ -40,17 +40,23 @@ type accountLog struct {
 	log []ledger.VersionedTransaction
 }
 
-// ForInstrument returns a revaluation, from the date from, of every account whose log
-// has a holding posting of instrument (ledger.Instrument.String()).
-func (p *Planner) ForInstrument(ctx context.Context, instrument string, from kernel.Date) ([]valuation.Revaluation, error) {
+// Holders returns, for each of instruments (ledger.Instrument.String()), the
+// accounts whose log has a holding posting of it, in the accounts' order; an
+// instrument nobody held is left out.
+func (p *Planner) Holders(ctx context.Context, instruments map[string]bool) (map[string][]ledger.AccountID, error) {
 	logs, err := p.logs(ctx)
 	if err != nil {
 		return nil, err
 	}
-	var out []valuation.Revaluation
+	out := map[string][]ledger.AccountID{}
 	for _, a := range logs {
-		if held(a.log, func(in ledger.Instrument) bool { return in.String() == instrument }) {
-			out = append(out, valuation.Revaluation{Account: a.id, From: from})
+		seen := map[string]bool{}
+		// It accepts none, so that it goes through every holding posting.
+		held(a.log, func(in ledger.Instrument) bool { seen[in.String()] = true; return false })
+		for instrument := range seen {
+			if instruments[instrument] {
+				out[instrument] = append(out[instrument], a.id)
+			}
 		}
 	}
 	return out, nil

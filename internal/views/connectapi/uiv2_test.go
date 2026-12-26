@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"strings"
 	"testing"
 	"time"
 
@@ -80,7 +81,8 @@ func (fakeHistory) SyncAttempts(_ context.Context, q *ingest.AttemptQuery) ([]in
 func (fakeHistory) SyncStatuses(context.Context) ([]ingest.SyncStatus, error) {
 	return []ingest.SyncStatus{{
 		Instance: "xtb-main", LastAttempt: minute(40), LastSuccess: minute(10), Failures: 3, FailingSince: minute(19),
-		LastClass: ingest.SyncErrorTimeout, NextSync: minute(55),
+		LastClass: ingest.SyncErrorTimeout, NextSync: minute(55), LastPrices: minute(5),
+		MissingPrices: []ingest.StandingMissingPrices{{Kind: ingest.MissingQuotaUsedUp, Count: 5, Last: minute(10)}},
 	}}, nil
 }
 
@@ -301,6 +303,52 @@ func TestRESTSyncs(t *testing.T) {
 	if len(statuses.Statuses) != 1 || !statuses.Statuses[0].KeepsFailing || statuses.Statuses[0].LastErrorClass != "SYNC_ERROR_CLASS_TIMEOUT" ||
 		statuses.Statuses[0].FailingSince != "2026-11-04T06:19:00Z" {
 		t.Errorf("statuses = %+v", statuses)
+	}
+}
+
+// TestRESTMissingPrices checks that a sync status carries why prices were
+// missing in the last day, when the last sync with prices ended and that the
+// latest one brought none.
+func TestRESTMissingPrices(t *testing.T) {
+	t.Parallel()
+	var statuses struct {
+		Statuses []struct {
+			LastPricesAt    string `json:"lastPricesAt"`
+			BroughtNoPrices bool   `json:"broughtNoPrices"`
+			MissingPrices   []struct {
+				Kind          string `json:"kind"`
+				Count         int    `json:"count"`
+				LastAt        string `json:"lastAt"`
+				SecondaryOnly bool   `json:"secondaryOnly"`
+			} `json:"missingPrices"`
+		} `json:"statuses"`
+	}
+	serveJSON(t, uiv2API(t), "/v1/sync-status", http.StatusOK, &statuses)
+	if len(statuses.Statuses) != 1 {
+		t.Fatalf("statuses = %+v", statuses)
+	}
+	st := statuses.Statuses[0]
+	if !st.BroughtNoPrices || st.LastPricesAt != "2026-11-04T06:05:00Z" || len(st.MissingPrices) != 1 ||
+		st.MissingPrices[0].Kind != "MISSING_PRICES_KIND_QUOTA_USED_UP" || st.MissingPrices[0].Count != 5 || st.MissingPrices[0].LastAt != "2026-11-04T06:10:00Z" || !st.MissingPrices[0].SecondaryOnly {
+		t.Errorf("missing prices = %+v, want 5 for a used-up quota and the last sync with prices", st)
+	}
+}
+
+// TestMissingPricesKindsMatch checks that each kind of missing prices has the
+// contract's number of the same name, since the answer converts by number.
+func TestMissingPricesKindsMatch(t *testing.T) {
+	t.Parallel()
+	for number, name := range viewsv1.MissingPricesKind_name {
+		if number == 0 {
+			continue
+		}
+		want := strings.ToLower(strings.ReplaceAll(strings.TrimPrefix(name, "MISSING_PRICES_KIND_"), "_", "-"))
+		if got := ingest.MissingPricesKind(number).String(); got != want {
+			t.Errorf("the contract's kind %d is %s and the core's is %s", number, want, got)
+		}
+	}
+	if n := len(viewsv1.MissingPricesKind_name) - 1; n != int(ingest.MissingCurrency) {
+		t.Errorf("the contract has %d kinds and the core %d", n, ingest.MissingCurrency)
 	}
 }
 

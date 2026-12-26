@@ -30,7 +30,7 @@ var ErrTooManyAsked = errors.New("the owner is asked about as many orders of the
 // isAsked says of which the owner is asked. One nobody can be asked about takes no place.
 func checkRoom(open []Placed, id execution.IntentID, isAsked func(execution.IntentID) bool) error {
 	var others int
-	for _, o := range asked(open) {
+	for _, o := range awaiting(open) {
 		if o != id && isAsked(o) {
 			others++
 		}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-ingest-undeclared-bond-terms-index-levels-dropped",
+  "sourceFile": "cmd/core/connectors.go",
+  "symbol": "newScheduler",
+  "verdict": "keeps",
+  "note": "Keeps: only the core's wiring gained a field for the pricing scope; what is dropped and its attention item are untouched. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:32c61b8c8bb260b8bc9e114d716eba55ce589676abf796b164a1d7c714931b17",
+  "codeHash": "sha256:f5ec04e908edc612efbcf08a8f81e6ce56733e54c40027001e20209a73f15e11",
+  "startLine": 210,
+  "endLine": 246,
+  "recordedAt": "2026-12-25T19:55:03.792Z"
+}

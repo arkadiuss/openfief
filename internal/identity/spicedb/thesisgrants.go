@@ -31,8 +31,10 @@ func (t ThesisSyncer) ProjectGrants(ctx context.Context, grants []identity.Grant
 	if err != nil {
 		return fmt.Errorf("writing thesis grants to SpiceDB: %w", err)
 	}
-	t.s.mu.Lock()
-	defer t.s.mu.Unlock()
+	if err := t.s.lock(ctx); err != nil {
+		return fmt.Errorf("writing thesis grants to SpiceDB: %w", err)
+	}
+	defer t.s.unlock()
 	if err := t.s.write(ctx, tuples, nil); err != nil {
 		return fmt.Errorf("writing thesis grants to SpiceDB: %w", err)
 	}
@@ -46,8 +48,10 @@ func (t ThesisSyncer) UnprojectGrants(ctx context.Context, grants []identity.Gra
 	if err != nil {
 		return fmt.Errorf("removing thesis grants from SpiceDB: %w", err)
 	}
-	t.s.mu.Lock()
-	defer t.s.mu.Unlock()
+	if err := t.s.lock(ctx); err != nil {
+		return fmt.Errorf("removing thesis grants from SpiceDB: %w", err)
+	}
+	defer t.s.unlock()
 	if err := t.s.write(ctx, nil, tuples); err != nil {
 		return fmt.Errorf("removing thesis grants from SpiceDB: %w", err)
 	}
@@ -55,27 +59,30 @@ func (t ThesisSyncer) UnprojectGrants(ctx context.Context, grants []identity.Gra
 }
 
 // ReconcileThesisGrants makes SpiceDB hold exactly the thesis grants load returns
-// and, with demo, the one every demo session has. It needs the model in place,
+// and, with demo, the one that gives a demo's sessions every thesis: nobody has a thesis
+// without a grant, so demo is only for a grant the owner gave them. It needs the model in place,
 // which Reconcile writes, so it runs after that; load runs under the Syncer's
 // lock, as Reconcile's does.
 func (s *Syncer) ReconcileThesisGrants(ctx context.Context, demo bool, load func(context.Context) ([]identity.Grant, error)) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	grants, err := load(ctx)
-	if err != nil {
-		return fmt.Errorf("reconciling the thesis grants in SpiceDB: loading them: %w", err)
-	}
-	want, err := thesisTuples(grants)
-	if err != nil {
+	if err := s.lock(ctx); err != nil {
 		return fmt.Errorf("reconciling the thesis grants in SpiceDB: %w", err)
 	}
-	if demo {
-		want = append(want, Tuple{Resource: ref(typeHousehold, householdID), Relation: relThesisReader, Subject: ref(typeDemoSession, wildcardID)})
-	}
-	err = s.replace(ctx, want,
-		&v1.RelationshipFilter{ResourceType: typeAccount, OptionalRelation: relThesisViewer},
-		&v1.RelationshipFilter{ResourceType: typeSleeve, OptionalRelation: relThesisViewer},
-		&v1.RelationshipFilter{ResourceType: typeHousehold, OptionalRelation: relThesisReader})
+	defer s.unlock()
+	err := s.converge(ctx, func(ctx context.Context) ([]Tuple, error) {
+		grants, err := load(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("loading them: %w", err)
+		}
+		want, err := thesisTuples(grants)
+		if err != nil || !demo {
+			return want, err
+		}
+		return append(want, Tuple{Resource: ref(typeHousehold, householdID), Relation: relThesisReader, Subject: ref(typeDemoSession, wildcardID)}), nil
+	}, []*v1.RelationshipFilter{
+		{ResourceType: typeAccount, OptionalRelation: relThesisViewer},
+		{ResourceType: typeSleeve, OptionalRelation: relThesisViewer},
+		{ResourceType: typeHousehold, OptionalRelation: relThesisReader},
+	})
 	if err != nil {
 		return fmt.Errorf("reconciling the thesis grants in SpiceDB: %w", err)
 	}

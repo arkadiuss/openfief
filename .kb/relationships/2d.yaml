@@ -1518,6 +1518,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-29b7d76bb4cb
+  - type: implements
+    from: SYM-orch-internal-orchestration-jobs-jobs-failed
+    to: REQ-orchestration-one-wake
+    created_at: 2026-12-24T16:03:29.394Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2dfbb267825e
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-failed
+    to: TEST-orchestration-jobs
+    created_at: 2026-12-24T16:03:29.434Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-662dcf2e9582
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-jobs-jobs-failed
+    to: TEST-core-wakes
+    created_at: 2026-12-24T16:03:29.471Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c0ea35b7f5b
   - type: executable_for
     from: SYM-m1-cmd-core-simbroker-test-simulated
     to: TEST-core-simulated-broker
@@ -1574,6 +1595,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cf2d8d05a5fa
+  - type: verified_by
+    from: SCEN-core-trading-audit-rebuilt
+    to: TEST-core-trading-audit-rebuild
+    created_at: 2026-12-24T20:17:04.683Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7d828fb28442
   - type: executable_for
     from: SYM-m1-cmd-core-fiefrateflood-test-ledgerfixture-sendas
     to: TEST-core-fief-rate-flood
@@ -1651,3 +1679,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3930319e326e
+  - type: covered_by
+    from: SYM-rights-cmd-core-thesisaccess-thesisprojector-projectgrants
+    to: TEST-core-thesis-grants-end
+    created_at: 2026-12-25T15:39:58.975Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-70a9899873a9
+  - type: implements
+    from: SYM-rights-cmd-core-thesisaccess-thesisprojector-projectgrants
+    to: REQ-identity-thesis-grant-ends
+    created_at: 2026-12-25T15:39:59.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8ea1678fe7a8
+  - type: specified_by
+    from: REQ-attention-agent-trading-owner-only
+    to: SCEN-attention-agent-trading-owner-only
+    created_at: 2026-12-24T19:31:23.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c2bcd843f2f
+  - type: executable_for
+    from: SYM-fp-test-answer-nothingheld
+    to: TEST-ui-missing-prices-notes
+    created_at: 2026-12-25T17:17:11.902Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fb0713c8c7d0

@@ -1630,6 +1630,48 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-86d3d289a557
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-eventid
+    to: REQ-orchestration-event-wakes
+    created_at: 2026-12-24T15:51:25.264Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92a8bc96c909
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-eventid
+    to: TEST-core-wakes
+    created_at: 2026-12-24T15:51:25.290Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f16ddad35b27
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-owner-storesetting
+    to: REQ-orchestration-owner-settings
+    created_at: 2026-12-24T19:02:16.677Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fbadab944ca2
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-owner-storesetting
+    to: TEST-core-wakes
+    created_at: 2026-12-24T19:02:16.827Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d8437c7ba8a
+  - type: implements
+    from: SYM-orch-internal-orchestration-app-ports-prices
+    to: REQ-orchestration-wake-prices
+    created_at: 2026-12-24T21:18:51.115Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b2f7ca6b7ae
+  - type: covered_by
+    from: SYM-orch-internal-orchestration-app-ports-prices
+    to: TEST-core-wakes-prices
+    created_at: 2026-12-24T21:18:51.263Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b18d1959cbe3
   - type: executable_for
     from: SYM-m1-cmd-core-simbrokercontract-test-contractcancelnothing
     to: TEST-execution-simulated-broker-contract
@@ -1735,3 +1777,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d2a8645ce92d
+  - type: implements
+    from: SYM-fp-eodhd-watermark-keep
+    to: REQ-plugins-eodhd-kept-listing
+    created_at: 2026-12-25T17:10:28.278Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-89589c5eeaa3
+  - type: covered_by
+    from: SYM-fp-eodhd-watermark-keep
+    to: TEST-plugins-eodhd-listings
+    created_at: 2026-12-25T17:10:28.488Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3a2f9afc71a
+  - type: implements
+    from: SYM-fp-core-fiefpages-tradable
+    to: REQ-ui-fief-without-price
+    created_at: 2026-12-25T19:35:39.269Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e04af222619
+  - type: covered_by
+    from: SYM-fp-core-fiefpages-tradable
+    to: TEST-core-fief-tradable
+    created_at: 2026-12-25T19:35:39.361Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8b449b4b09e8
+  - type: covered_by
+    from: SYM-gateway-views-ui-audit-tradingref
+    to: TEST-ui-audit-names-changes
+    created_at: 2026-12-24T20:19:15.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5defbe25dca6
+  - type: implements
+    from: SYM-gateway-views-ui-audit-tradingref
+    to: REQ-core-trading-audit-rebuilds
+    created_at: 2026-12-24T20:19:15.215Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f923b4bbc1a2
+  - type: covered_by
+    from: SYM-approval-execution-app-control-awaiting
+    to: TEST-core-order-requests
+    created_at: 2026-12-26T01:15:33.769Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-518f7ab096c6
+  - type: implements
+    from: SYM-approval-execution-app-control-awaiting
+    to: REQ-execution-order-request-ends
+    created_at: 2026-12-26T01:15:33.867Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0103845e5ec6
+  - type: covered_by
+    from: SYM-rights-cmd-core-viewplugingate-sweptcallers
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:27.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee7357ed3801
+  - type: implements
+    from: SYM-rights-cmd-core-viewplugingate-sweptcallers
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:27.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffd5b7318e72
