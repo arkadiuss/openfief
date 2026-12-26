@@ -306,7 +306,7 @@ func TestFiefsInTheModelAreRepaired(t *testing.T) {
 	f := newPlacedFixture(t)
 	f.proposeOnAccount(t)
 	noErr(t, "approving", f.fiefs.Approve(t.Context(), "f1", terms(fiefs.ModeApproveEach)))
-	f.agents.records = append(f.agents.records, views.PluginRecord{Instance: "Not A Name", UID: "uid-odd"})
+	f.agents.records = append(f.agents.records, views.PluginRecord{Instance: "Not A Name", UID: "uid-odd", Running: "made-up/agent:1"})
 	f.proposeOf(t, "f2", "agent-1", "sleeve-1")
 	_, err := f.pool.Exec(t.Context(), "UPDATE fiefs.fief SET agent_id = 'Not A Name' WHERE fief_id = 'f2'")
 	noErr(t, "making its agent's name none", err)
