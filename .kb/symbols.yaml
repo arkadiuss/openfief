@@ -363300,3 +363300,141 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wake-attention-unwoken
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-strangers
+    title: fiefAttention.strangers
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review findings on the items of an approved fief, 2026-12-26
+      recorded_at: 2026-12-26T14:54:49.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-test-testarestartchangesnoitemofanapprovedfief
+    title: TestARestartChangesNoItemOfAnApprovedFief
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review findings on the items of an approved fief, 2026-12-26
+      recorded_at: 2026-12-26T14:54:49.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-lapser
+    title: lapser
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-fiefactivation-fieflapsing
+    title: fiefLapsing
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-fiefactivation-newfieflapsing
+    title: newFiefLapsing
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-fiefactivation-fieflapsing-run
+    title: fiefLapsing.run
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-fiefactivation-roundsof
+    title: roundsOf
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-fiefactivation-closelapsed
+    title: closeLapsed
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-tradingloop-core-runtrading
+    title: core.runTrading
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-fiefactivation-test-testalapsedapprovalisclosedwithtradingoff
+    title: TestALapsedApprovalIsClosedWithTradingOff
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approval-lapses-untraded

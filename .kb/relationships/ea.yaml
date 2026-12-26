@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8734abe3071d
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-fieflapsing
+    to: REQ-core-approval-lapses-untraded
+    created_at: 2026-12-26T15:06:44.835Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6003ab26ac1
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefactivation-fieflapsing
+    to: TEST-core-approval-lapses-untraded
+    created_at: 2026-12-26T15:06:45.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-020f10ce3bcb

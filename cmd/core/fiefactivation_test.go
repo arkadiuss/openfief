@@ -144,6 +144,31 @@ func TestTheOwnerLearnsThatAFiefDidNotStart(t *testing.T) {
 	off.wantOpen(t, closed)
 }
 
+// TestARestartChangesNoItemOfAnApprovedFief starts a core that hasn't read the installed plugins
+// yet, over a fief whose agent is lost and one that only waits: neither item changes. Once
+// it should have read them, not knowing is a failure for the one, and the other tells of both.
+func TestARestartChangesNoItemOfAnApprovedFief(t *testing.T) {
+	t.Parallel()
+	f := newActivationFixture(t)
+	f.stops = errAgentsToggleOff
+	f.approves(t, "fief-1")
+	f.at = f.at.Add(idleAfter)
+	f.agents.unsynced = true
+	core := &fiefAttention{fiefs: f.store, activation: f.a, now: func() time.Time { return f.at }, started: f.at}
+	lost, lostErr := core.LostAgents(t.Context())
+	idle, idleErr := core.IdleFiefs(t.Context())
+	if !errors.Is(lostErr, attentionapp.ErrUndecided) || !errors.Is(idleErr, attentionapp.ErrUndecided) {
+		t.Errorf("as it starts: %v, %v and %v, %v; want ErrUndecided from both", lost, lostErr, idle, idleErr)
+	}
+	f.at = f.at.Add(pluginsWithin)
+	if lost, lostErr = core.LostAgents(t.Context()); lostErr == nil || errors.Is(lostErr, attentionapp.ErrUndecided) {
+		t.Errorf("minutes later: %v, %v; want a failure", lost, lostErr)
+	}
+	if idle, idleErr = core.IdleFiefs(t.Context()); idleErr != nil || len(idle) != 1 {
+		t.Errorf("minutes later: %v, %v; want the fief that didn't start", idle, idleErr)
+	}
+}
+
 // TestALostAgentStaysToldOfWithTradingOff switches trading off while a fief has lost its agent.
 func TestALostAgentStaysToldOfWithTradingOff(t *testing.T) {
 	t.Parallel()
@@ -156,4 +181,37 @@ func TestALostAgentStaysToldOfWithTradingOff(t *testing.T) {
 	if got, err := off.LostAgents(t.Context()); !errors.Is(err, attentionapp.ErrUndecided) {
 		t.Errorf("with an approved fief: %v, %v; want ErrUndecided", got, err)
 	}
+}
+
+// TestALapsedApprovalIsClosedWithTradingOff starts a core with trading off over three fiefs
+// approved long ago, one of which has records that make no sense: the others are closed, each with
+// an audit entry, and the owner is told that the third one's lease is still taken.
+func TestALapsedApprovalIsClosedWithTradingOff(t *testing.T) {
+	t.Parallel()
+	const kept = "fief-not-started account-1/fief-2"
+	f := newActivationFixture(t)
+	for _, id := range []fiefs.ID{"fief-1", "fief-2", "fief-3"} {
+		f.approves(t, id)
+	}
+	f.byHand = true
+	f.exec(t, "UPDATE fiefs.fief SET shortfall = repeat('9', 500)::numeric WHERE fief_id = 'fief-2'")
+	changes, err := newOutbox(f.pool, time.Now)
+	noErr(t, "the outbox", err)
+	ctx, stop := context.WithCancel(t.Context())
+	defer stop()
+	c := &core{deps: &connectorDeps{outbox: changes, now: time.Now}}
+	c.startTrading(ctx, f.pool, quiet())
+	f.until(t, "SELECT count(*) < 2 FROM fiefs.fief WHERE state = 'approved'")
+	stop()
+	<-c.tradingDone
+	var open, entries int
+	noErr(t, "counting", f.pool.QueryRow(t.Context(), "SELECT count(*) FROM fiefs.fief WHERE state = 'approved'").Scan(&open))
+	noErr(t, "counting the entries", f.pool.QueryRow(t.Context(), "SELECT count(*) FROM river.river_job WHERE args::text LIKE '%fief%expire%'").Scan(&entries))
+	if open != 1 || entries != 2 {
+		t.Errorf("%d fiefs are still approved and %d audit entries were made, want 1 and 2", open, entries)
+	}
+	f.at = f.at.Add(approvedFor + idleAfter + time.Second)
+	now := func() time.Time { return f.at }
+	items := noticesOf(t, f.ledgerFixture, nil, noTroubles{}, now, attentiondomain.KindFiefNotStarted).wantOpen(t, "fief-not-started account-1/fief-1", kept, "fief-not-started account-1/fief-3")
+	says(t, items, kept, "its lease is still taken from the sleeve")
 }

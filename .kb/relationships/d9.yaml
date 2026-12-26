@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-db75fa64040d
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-lapser
+    to: REQ-core-approval-lapses-untraded
+    created_at: 2026-12-26T15:06:28.093Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-df54724706e5
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefactivation-lapser
+    to: TEST-core-approval-lapses-untraded
+    created_at: 2026-12-26T15:06:28.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cf71e153cf79

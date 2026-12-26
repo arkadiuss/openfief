@@ -7,20 +7,33 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgxpool"
+
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
 )
 
 // activateEvery is how long the activation waits after each round.
 const activateEvery = 5 * time.Second
 
+// lapseEvery is how long a core with trading off waits after each round of fiefLapsing.
+const lapseEvery = time.Minute
+
+// lapser closes the approved fiefs whose time is over: *fiefsapp.Fiefs.
+type lapser interface {
+	ExpireDue(ctx context.Context) ([]fiefs.ID, error)
+}
+
 // lifecycle makes an approved fief active, or closes it: *fiefsapp.Fiefs.
 type lifecycle interface {
+	lapser
+
 	Activate(ctx context.Context, id fiefs.ID) error
-	ExpireDue(ctx context.Context) ([]fiefs.ID, error)
 	SameAgent(ctx context.Context, r *fiefsapp.Record) error
 }
 
@@ -45,11 +58,36 @@ type fiefActivation struct {
 }
 
 // run makes a round at once and then every activateEvery, until ctx ends.
-func (a *fiefActivation) run(ctx context.Context) {
-	tick := time.NewTicker(activateEvery)
+func (a *fiefActivation) run(ctx context.Context) { roundsOf(ctx, activateEvery, a.round) }
+
+// fiefLapsing closes the approved fiefs whose seven days are over in a core with trading off,
+// where nothing makes one active: their leases go back to the sleeve, and nothing is traded.
+type fiefLapsing struct {
+	fiefs lapser
+	log   *quietFailures
+}
+
+// newFiefLapsing returns the closing over pool, with its audit entries in changes and SpiceDB
+// told by acc.
+func newFiefLapsing(pool *pgxpool.Pool, changes *outbox, acc *access, now func() time.Time, log *slog.Logger) *fiefLapsing {
+	db := joined(pool)
+	store := fiefspg.New(db)
+	told := acc.telling(&tradingAudit{queue: changes, fiefs: store, theses: thesispg.New(db)}, changes.insert)
+	// Closing a fief asks for no cash, account, value, kept fill or signer.
+	return &fiefLapsing{fiefs: fiefsapp.New(store, nil, nil, nil, nil, nil, told), log: newQuietFailures(log, now)}
+}
+
+// run closes what is due at once and then every lapseEvery, until ctx ends.
+func (l *fiefLapsing) run(ctx context.Context) {
+	roundsOf(ctx, lapseEvery, func(ctx context.Context) { closeLapsed(ctx, l.fiefs, l.log) })
+}
+
+// roundsOf calls round at once and then at each tick of every, until ctx ends.
+func roundsOf(ctx context.Context, every time.Duration, round func(context.Context)) {
+	tick := time.NewTicker(every)
 	defer tick.Stop()
 	for ctx.Err() == nil {
-		a.round(ctx)
+		round(ctx)
 		select {
 		case <-tick.C:
 		case <-ctx.Done():
@@ -57,16 +95,21 @@ func (a *fiefActivation) run(ctx context.Context) {
 	}
 }
 
+// closeLapsed closes the approved fiefs whose time is over, and logs what it closed and couldn't.
+func closeLapsed(ctx context.Context, of lapser, log *quietFailures) {
+	closed, err := of.ExpireDue(ctx)
+	for _, id := range closed {
+		log.log.LogAttrs(ctx, slog.LevelInfo, "closed a fief that wasn't activated in time", slog.String("fief", string(id)))
+	}
+	if err != nil && ctx.Err() == nil {
+		log.failed(ctx, "fiefs that weren't activated in time couldn't all be closed", err)
+	}
+}
+
 // round goes over the approved fiefs once, each in a transaction of its own, so one that can't
 // become active keeps no other from it. What fails is tried again by a later round.
 func (a *fiefActivation) round(ctx context.Context) {
-	closed, err := a.fiefs.ExpireDue(ctx)
-	for _, id := range closed {
-		a.log.log.LogAttrs(ctx, slog.LevelInfo, "closed a fief that wasn't activated in time", slog.String("fief", string(id)))
-	}
-	if err != nil && ctx.Err() == nil {
-		a.log.failed(ctx, "fiefs that weren't activated in time couldn't all be closed", err)
-	}
+	closeLapsed(ctx, a.fiefs, a.log)
 	waiting, err := a.approved(ctx)
 	if err != nil {
 		if ctx.Err() == nil {
