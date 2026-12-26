@@ -44,13 +44,17 @@ func (noTroubles) Unwoken(context.Context) ([]orchestrationapp.Unwoken, error) {
 // notices is attention over what is stored of agent trading.
 type notices struct{ items *attentionapp.Items }
 
-// noticesOf returns attention over the database of f, for a core that has the trading
-// connections of accounts: with every check of agent trading, or only those of some kinds.
-func noticesOf(t *testing.T, f *ledgerFixture, accounts func() []ledger.AccountID, wakes wakeTroubles, now func() time.Time, only ...attentiondomain.Kind) notices {
+// noticesOf returns attention over the database of f, for a core that is configured
+// with the trading connections of accounts: with every check of agent trading, or only those of some kinds.
+func noticesOf(t *testing.T, f *ledgerFixture, accounts []ledger.AccountID, wakes wakeTroubles, now func() time.Time, only ...attentiondomain.Kind) notices {
 	t.Helper()
 	noErr(t, "migrating", attentionpg.Migrate(t.Context(), f.pool))
 	db := joined(f.pool)
-	checks := attentionapp.TradingChecks(&fiefAttention{fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: wakes, trading: accounts, stale: freshFor, now: now})
+	connections := make(tradingConnections, 0, len(accounts))
+	for _, a := range accounts {
+		connections = append(connections, tradingConnection{account: a})
+	}
+	checks := attentionapp.TradingChecks(&fiefAttention{fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: wakes, trading: connections, stale: freshFor, now: now})
 	if len(only) > 0 {
 		checks = slices.DeleteFunc(checks, func(c attentionapp.Check) bool { return !slices.Contains(only, c.Kind) })
 	}
@@ -66,7 +70,7 @@ type told struct {
 func newTold(t *testing.T) *told {
 	t.Helper()
 	f := newGatewayFixture(t)
-	return &told{gatewayFixture: f, notices: noticesOf(t, f.ledgerFixture, f.tradingAccounts, noTroubles{}, f.clock.now)}
+	return &told{gatewayFixture: f, notices: noticesOf(t, f.ledgerFixture, f.tradingAccounts(), noTroubles{}, f.clock.now)}
 }
 
 // newToldLedger is the ledger's fixture with attention over it, on a core without a
@@ -74,7 +78,7 @@ func newTold(t *testing.T) *told {
 func newToldLedger(t *testing.T) (*ledgerFixture, notices) {
 	t.Helper()
 	f := newLedgerFixture(t)
-	return f, noticesOf(t, f, func() []ledger.AccountID { return nil }, noTroubles{}, func() time.Time { return f.at })
+	return f, noticesOf(t, f, nil, noTroubles{}, func() time.Time { return f.at })
 }
 
 // sweep sweeps the checks and returns the items, by kind and subject.

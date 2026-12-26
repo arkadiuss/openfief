@@ -37,8 +37,9 @@ type fiefAttention struct {
 	fiefs  fiefRecords
 	orders executionapp.NeedsOwner
 	wakes  wakeTroubles
-	// trading returns the accounts with a trading connection now.
-	trading func() []ledger.AccountID
+	// trading are the trading connections the core is configured with, up or not: an item
+	// about an account stays while its broker is away.
+	trading tradingConnections
 	// stale is how long a completed comparison is good for (GatewayParams.Stale).
 	stale time.Duration
 	now   func() time.Time
@@ -149,7 +150,7 @@ func (f *fiefAttention) KeptFills(ctx context.Context) ([]attentionapp.KeptFill,
 }
 
 // LateComparisons returns the accounts that need comparing and weren't for longer than a
-// comparison is good for: those with a trading connection, which are kept for agents, and
+// comparison is good for: those with a trading connection, up or not, which are kept for agents, and
 // those of a fief that sends orders to the broker, though its connection is gone.
 func (f *fiefAttention) LateComparisons(ctx context.Context) ([]attentionapp.LateComparison, error) {
 	compared, err := f.accounts(ctx, true)
@@ -326,7 +327,7 @@ func (f *fiefAttention) accounts(ctx context.Context, compared bool) ([]ledger.A
 	if err != nil {
 		return nil, fmt.Errorf("reading the fiefs' accounts: %w", err)
 	}
-	out := slices.Clone(f.trading())
+	out := f.trading.accounts()
 	for _, u := range used {
 		if u.Trades || !compared {
 			out = append(out, u.Account)
