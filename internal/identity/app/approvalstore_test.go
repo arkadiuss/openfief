@@ -217,10 +217,10 @@ func (m *memAuthStore) OwedEndsOf(ctx context.Context, kind identity.ApprovalKin
 	return out, nil
 }
 
-func (m *memAuthStore) EndingSubjects(ctx context.Context, kind identity.ApprovalKind, _ time.Time) ([]string, error) {
+func (m *memAuthStore) EndingSubjects(ctx context.Context, kind identity.ApprovalKind, since, _ time.Time) ([]string, error) {
 	var out []string
 	for _, o := range m.allOwed() {
-		if a, err := m.Approval(ctx, o.ID); err == nil && a.Request.Item.Kind == kind {
+		if a, err := m.Approval(ctx, o.ID); err == nil && a.Request.Item.Kind == kind && o.Since.After(since) {
 			out = append(out, a.Request.Item.Subject)
 		}
 	}

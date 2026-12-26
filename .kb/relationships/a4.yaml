@@ -1714,6 +1714,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74922c0deec7
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefaccess-fiefaccess-plugins
+    to: TEST-core-fief-leased-to-install
+    created_at: 2026-12-26T01:25:40.082Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1dffb4202a31
+  - type: implements
+    from: SYM-approval-cmd-core-fiefaccess-fiefaccess-plugins
+    to: REQ-identity-fief-leased-to-install
+    created_at: 2026-12-26T01:25:40.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bdd9ccc62ad
   - type: executable_for
     from: SYM-rights-internal-plugins-app-tokencache-test-testcachingtokenreviewerwithinstalls
     to: TEST-plugins-token-cache-by-install

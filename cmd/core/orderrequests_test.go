@@ -221,12 +221,12 @@ func TestOrdersThatCantBeAskedTakeNoPlace(t *testing.T) {
 }
 
 // TestRequestThatRanOutIsntMissing checks that the owner isn't told of an order whose request
-// ran out, at each step until its intent is released for it.
+// ran out, at each step until its intent is released for it, but is when that takes too long.
 func TestRequestThatRanOutIsntMissing(t *testing.T) {
 	t.Parallel()
 	w := newOrderWorld(t)
 	w.asks(t)
-	w.passes(7 * 24 * time.Hour)
+	w.passes(one[time.Time](t, w.ledgerFixture, "SELECT expires_at FROM identity.approvals WHERE kind = 'fief.order'").Sub(w.at))
 	told := func(when string) {
 		t.Helper()
 		if found := w.notAsked(t); len(found) != 0 {
@@ -237,6 +237,10 @@ func TestRequestThatRanOutIsntMissing(t *testing.T) {
 	_, err := w.orders.approvals.ExpireDue(t.Context())
 	noErr(t, "expiring", err)
 	told("before the intent is released")
+	w.passes(2 * time.Minute)
+	if found := w.notAsked(t); !slices.Equal(found, []string{"fief-1"}) {
+		t.Errorf("while the intent isn't released, two minutes on, the owner is told of %v, want the fief", found)
+	}
 	w.settles(t)
 	told("after it is")
 	if n := one[int](t, w.ledgerFixture, "SELECT count(*)::int FROM execution.intent WHERE state = 'awaiting_approval'"); n != 0 {

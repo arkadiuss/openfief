@@ -56,11 +56,11 @@ func (t approvalTable) OwedEndsOf(ctx context.Context, kind identity.ApprovalKin
 	return found, nil
 }
 
-// EndingSubjects returns the subjects of the approvals of kind whose end is owed or whose
-// expiry has come by at with nothing noted of it.
-func (t approvalTable) EndingSubjects(ctx context.Context, kind identity.ApprovalKind, at time.Time) ([]string, error) {
-	rows, err := t.on(ctx).Query(ctx, `SELECT subject FROM identity.approvals WHERE state IN ('open', 'approved') AND expires_at <= $2 AND kind = $1
-		UNION SELECT subject FROM identity.approval_ends_owed JOIN identity.approvals ON id = approval_id WHERE kind = $1`, string(kind), at)
+// EndingSubjects returns the subjects of the approvals of kind that ended after since and whose
+// end is owed, or whose expiry has come after since and by at with nothing noted of it.
+func (t approvalTable) EndingSubjects(ctx context.Context, kind identity.ApprovalKind, since, at time.Time) ([]string, error) {
+	rows, err := t.on(ctx).Query(ctx, `SELECT subject FROM identity.approvals WHERE state IN ('open', 'approved') AND expires_at <= $2 AND expires_at > $3 AND kind = $1
+		UNION SELECT subject FROM identity.approval_ends_owed JOIN identity.approvals ON id = approval_id WHERE kind = $1 AND owed_since > $3`, string(kind), at, since)
 	if err != nil {
 		return nil, fmt.Errorf("listing the subjects of approvals that ended: %w", err)
 	}

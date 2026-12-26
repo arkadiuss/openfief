@@ -254,7 +254,7 @@ func takeFief[F any, C approvals.Content](
 // signedNewFief returns f in the format the owner signs.
 func signedNewFief(f *fiefsapp.NewFief) approvals.NewFief {
 	out := approvals.NewFief{
-		Fief: string(f.Fief), Agent: string(f.Agent), Sleeve: string(f.Sleeve), Thesis: signedThesis(&f.Leased), Account: string(f.Account),
+		Fief: string(f.Fief), Agent: string(f.Agent), Plugin: signedPlugin(&f.Install), Sleeve: string(f.Sleeve), Thesis: signedThesis(&f.Leased), Account: string(f.Account),
 		Lease: signedAmount(f.Lease), Mode: string(f.Mode), Gains: string(f.Gains), DrawdownLimit: f.DrawdownLimit.String(),
 		Ceiling: signedIfAny(f.Ceiling), RuleSet: f.Rules.Canonical(),
 	}
@@ -264,12 +264,24 @@ func signedNewFief(f *fiefsapp.NewFief) approvals.NewFief {
 // newFiefOf returns the new fief that c says.
 func newFiefOf(c *approvals.NewFief) (*fiefsapp.NewFief, error) {
 	out := &fiefsapp.NewFief{Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), Mode: fiefs.Mode(c.Mode), Gains: fiefs.Gains(c.Gains)}
-	var errs [4]error
+	var errs [5]error
 	out.Lease, errs[0] = moneyOf(c.Lease)
 	out.Ceiling, errs[1] = moneyIfAny(c.Ceiling)
 	out.DrawdownLimit, errs[2] = kernel.ParseDecimal(c.DrawdownLimit)
 	out.Rules, errs[3] = ruleSetOf(c.RuleSet)
+	out.Install, errs[4] = installOf(&c.Plugin)
 	return out, errors.Join(errs[:]...)
+}
+
+// signedPlugin returns the install of an agent's plugin in the format the owner signs.
+func signedPlugin(i *fiefsapp.AgentInstall) approvals.AgentPlugin {
+	return approvals.AgentPlugin{UID: i.UID, Image: approvals.Quote(i.Image), Installed: signedTime(i.At)}
+}
+
+// installOf returns the install that c says.
+func installOf(c *approvals.AgentPlugin) (fiefsapp.AgentInstall, error) {
+	p := &parts{}
+	return p.install(c), p.err
 }
 
 // signedLeaseChange returns c in the format the owner signs.

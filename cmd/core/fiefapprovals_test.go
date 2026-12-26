@@ -1,10 +1,12 @@
 package main
 
 import (
+	"cmp"
 	"errors"
 	"maps"
 	"reflect"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -354,11 +356,22 @@ func refusedChanges() map[string]refusedChange {
 		t.Helper()
 		w.sources.accountCash = map[ledger.AccountID]kernel.Money{"account-1": zloty(t, "4000")}
 	}
+	agent := func(uid, image string) func(*testing.T, *fiefApprovalWorld) {
+		return func(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.installs(t, uid, image) }
+	}
 	return map[string]refusedChange{
-		"new: the sleeve's cash is gone": {"new fief", func(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.sources.cash = zloty(t, "4999.99") }, "sleeve_cash", ""},
-		"new: the account's cash is":     {"new fief", accountEmpty, "account_cash", ""},
-		"new: the account left":          {"new fief", accounts(fiefs.SleeveAccount{ID: "account-2", Connection: fiefs.ConnectionTrading}), "account", ""},
-		"new: it isn't connected":        {"new fief", accounts(fiefs.SleeveAccount{ID: "account-1", Connection: fiefs.ConnectionNone}), "account_connection", ""},
+		"new: the agent was installed again":   {"new fief", agent("uid-two", ""), "agent_replaced", ""},
+		"new: the agent runs another image":    {"new fief", agent("", "registry.example/agent-1:2"), "changed_since", ""},
+		"new: the agent is gone":               {"new fief", func(_ *testing.T, w *fiefApprovalWorld) { w.sources.agent = &fiefsapp.AgentInstall{} }, "agent_installed", ""},
+		"new: the agents aren't known":         {"new fief", down("agents"), "agent_installed", "unknown"},
+		"lease: the agent was installed again": {"lease change", agent("uid-two", ""), "agent_replaced", ""},
+		"lease: the agents aren't known":       {"lease change", down("agents"), "agent_installed", "unknown"},
+		"mode: the agent was installed again":  {"mode change", agent("uid-two", ""), "agent_replaced", ""},
+		"mode: the agents aren't known":        {"mode change", down("agents"), "agent_installed", "unknown"},
+		"new: the sleeve's cash is gone":       {"new fief", func(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.sources.cash = zloty(t, "4999.99") }, "sleeve_cash", ""},
+		"new: the account's cash is":           {"new fief", accountEmpty, "account_cash", ""},
+		"new: the account left":                {"new fief", accounts(fiefs.SleeveAccount{ID: "account-2", Connection: fiefs.ConnectionTrading}), "account", ""},
+		"new: it isn't connected":              {"new fief", accounts(fiefs.SleeveAccount{ID: "account-1", Connection: fiefs.ConnectionNone}), "account_connection", ""},
 		"new: a kill stands": {"new fief", func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
 			w.records(t, fiefsapp.Scope{})
@@ -463,6 +476,60 @@ func TestOnlyWhatCanBeDoneIsAsked(t *testing.T) {
 			}
 		})
 	}
+}
+
+// installs has another install of the agent there, under uid and with image where they say one.
+func (w *fiefApprovalWorld) installs(t *testing.T, uid, image string) {
+	t.Helper()
+	now, err := everyAgent{}.AgentInstall(t.Context(), "agent-1")
+	noErr(t, "the agent", err)
+	now.UID, now.Image = cmp.Or(uid, now.UID), cmp.Or(image, now.Image)
+	w.sources.agent = &now
+}
+
+// TestFiefIsLeasedToTheAgentSigned checks that the approval of a new fief, and of one again
+// after a stop, says which install of the agent's plugin it is for, that the fief is leased to
+// that one, and that one installed again gets no larger lease and no more autonomous mode
+// until the owner leased the fief to it. What takes from it needs no agent.
+func TestFiefIsLeasedToTheAgentSigned(t *testing.T) {
+	t.Parallel()
+	w := newFiefApprovalWorld(t)
+	w.proposeFor(t)
+	signs := func(id fiefsapp.RequestID, err error, uid string) {
+		t.Helper()
+		noErr(t, "asking", err)
+		says := string(w.request(t, id).Request.Item.Content.Bytes)
+		if !strings.Contains(says, `"agentPlugin":{"uid":"`+uid+`","imageQuoted":"\"registry.example/agent-1:1\"","installedAt":"2026-11-01T09:00:00Z"}`) {
+			t.Errorf("the owner signs %s, want the install %s in it", says, uid)
+		}
+		w.wantTaken(t, id)
+		if of, readErr := w.store.AccessOf(t.Context(), "fief-1"); readErr != nil || of.AgentUID != uid {
+			t.Errorf("the fief is leased to %q, %v; want %q", of.AgentUID, readErr, uid)
+		}
+	}
+	id, err := askNew(fiefTerms(1))(t, w)
+	signs(id, err, "uid-of-agent-1")
+	noErr(t, "activating", w.fiefs.Activate(t.Context(), "fief-1"))
+
+	w.installs(t, "uid-two", "")
+	for what, ask := range map[string]func(*testing.T, *fiefApprovalWorld) (fiefsapp.RequestID, error){
+		"a larger lease": askLease("6000"), "a more autonomous mode": askMode(fiefs.ModeAutotrade),
+	} {
+		if _, refused := ask(t, w); !errors.Is(refused, fiefsapp.ErrAgentReplaced) {
+			t.Errorf("asking for %s for another agent: %v, want ErrAgentReplaced", what, refused)
+		}
+	}
+	id, err = askLease("4500")(t, w)
+	noErr(t, "asking for a smaller lease", err)
+	w.wantTaken(t, id)
+	noErr(t, "lowering the mode", modeTo(fiefs.ModeDraftOnly)(t.Context(), t, w.ledgerFixture, "fief-1", ""))
+
+	suspends(fiefs.SuspensionReconciliation)(t, w)
+	id, err = askAgain(&fiefsapp.ReapprovalTerms{Mode: fiefs.ModeApproveEach})(t, w)
+	signs(id, err, "uid-two")
+	id, err = askLease("6000")(t, w)
+	noErr(t, "asking for the agent it is leased to", err)
+	w.wantTaken(t, id)
 }
 
 // TestLeavingManualWaitsForItsIntents checks that a fief whose account has a trading

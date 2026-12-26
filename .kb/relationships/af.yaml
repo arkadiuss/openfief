@@ -1840,3 +1840,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-525b16abbb21
+  - type: covered_by
+    from: SYM-approval-views-ui-fiefapprovals-leasedfacts
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-26T01:26:32.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cc06eb5e899
+  - type: implements
+    from: SYM-approval-views-ui-fiefapprovals-leasedfacts
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:26:32.643Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cc17dc82211d

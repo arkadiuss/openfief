@@ -59,6 +59,7 @@ func refusals() []refused {
 		{ErrKillChanged, Refusal{Rule: ruleChangedSince}},
 		// Once the agent's plugin is installed.
 		{ErrAgentNotInstalled, Refusal{Rule: ruleAgentInstalled}},
+		{ErrAgentReplaced, Refusal{Rule: "agent_replaced"}},
 		{ErrAskedOtherwise, Refusal{Rule: ruleChangedSince}},
 		{ErrNoApprovalNeeded, Refusal{Rule: ruleChangedSince}},
 		{ErrRulesChanged, Refusal{Rule: ruleChangedSince}},

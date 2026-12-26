@@ -642,10 +642,22 @@ func feesOf(o *execution.Order, f *execution.Fill) fiefs.OrderFees {
 	out := fiefs.OrderFees{Units: o.Quantity, Limit: o.Limit}
 	for i := range o.Fills {
 		if e := &o.Fills[i]; e.ID != f.ID {
-			out.Earlier = append(out.Earlier, fiefs.Filled{Units: e.Quantity, Price: e.Price, Fee: e.Fee})
+			out.Earlier = append(out.Earlier, fiefs.Filled{ID: e.ID, Units: e.Quantity, Price: e.Price, Fee: e.Fee})
 		}
 	}
 	return out
+}
+
+// settleFees has the fief judge the fees of p's order once more, now that it is over
+// (fiefs.Fief.SettleFees).
+func (s *step) settleFees(p *Placed, fees fiefs.FeeSchedule) error {
+	of := feesOf(p.Order, &execution.Fill{})
+	next, err := s.next.SettleFees(&of, p.Intent.Side == execution.SideSell, fees)
+	if err != nil {
+		return fmt.Errorf("judging the order's fees: %w", err)
+	}
+	s.next = next
+	return nil
 }
 
 // dayOf returns the day, in UTC, of a fill, which its lot is dated.
@@ -667,6 +679,16 @@ func (l *BudgetLedger) feesOrNone(ctx context.Context, fief fiefs.ID) fiefs.FeeS
 		return noFees{err: err}
 	}
 	return fees
+}
+
+// feesOfIntent is feesOrNone for the fief of the intent id, before it is locked. It fails when
+// the fief can't be read, which says nothing of its broker's fees.
+func (l *BudgetLedger) feesOfIntent(ctx context.Context, id execution.IntentID) (fiefs.FeeSchedule, error) { //nolint:ireturn // the port's own type
+	fief, err := l.store.Fief(ctx, id)
+	if err != nil {
+		return nil, fmt.Errorf("finding the intent: %w", err)
+	}
+	return l.feesOrNone(ctx, fief), nil
 }
 
 // noFees is the schedule of a broker whose fees can't be read.

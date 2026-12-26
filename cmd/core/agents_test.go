@@ -192,8 +192,8 @@ func (a agentsOn) MayActivate(context.Context) error { return a.why }
 // everyAgent is a cluster in which every agent is installed, each once.
 type everyAgent struct{}
 
-func (everyAgent) AgentInstall(_ context.Context, agent fiefsapp.AgentID) (string, error) {
-	return "uid-of-" + string(agent), nil
+func (everyAgent) AgentInstall(_ context.Context, agent fiefsapp.AgentID) (fiefsapp.AgentInstall, error) {
+	return fiefsapp.AgentInstall{UID: "uid-of-" + string(agent), Image: "registry.example/" + string(agent) + ":1", At: time.Date(2026, time.November, 1, 9, 0, 0, 0, time.UTC)}, nil
 }
 
 // TestNoFiefBecomesActiveWhileAgentsAreOff checks D-212 on both steps that make a fief

@@ -173,7 +173,7 @@ func TestReapprovalCarriesModeAndSettings(t *testing.T) {
 		t.Errorf("the fief is %s", now)
 	}
 	const asked = "SELECT asked FROM fiefs.decision WHERE approval_ref = $1"
-	if got := one[string](t, w.ledgerFixture, asked, string(id)); got != "autotrade compound 9000PLN 20 250PLN true" {
+	if got := one[string](t, w.ledgerFixture, asked, string(id)); got != "autotrade compound 9000PLN 20 250PLN true agent:uid-of-agent-1" {
 		t.Errorf("the decision is stored as %q", got)
 	}
 }
@@ -393,6 +393,11 @@ func reapprovalRules() map[string]refusedChange {
 		"again: the connection isn't known": {kind, func(_ *testing.T, w *fiefApprovalWorld) {
 			w.sources.accounts = []fiefs.SleeveAccount{{ID: "account-1"}}
 		}, "account_connection", "unknown"},
+		"again: the agent was installed again": {kind, func(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.installs(t, "uid-two", "") }, "agent_replaced", ""},
+		"again: the agent runs another image": {kind, func(t *testing.T, w *fiefApprovalWorld) {
+			t.Helper()
+			w.installs(t, "", "registry.example/agent-1:2")
+		}, "changed_since", ""},
 		"again: no value now": {kind, func(_ *testing.T, w *fiefApprovalWorld) { w.sources.down = "value" }, "fief_value", "unvalued"},
 	}
 }

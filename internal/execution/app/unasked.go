@@ -18,7 +18,8 @@ import (
 const MaxAsked = 10
 
 // askingTime is how long an order may wait before the owner is told that it wasn't put before
-// them: until then the core may just not have come to it.
+// them, and one whose request ended before they are told that it still waits: until then the
+// core may just not have come to it.
 const askingTime = 2 * time.Minute
 
 // ErrTooManyAsked reports an order that isn't put before the owner yet, since they are asked
@@ -45,7 +46,8 @@ func checkRoom(open []Placed, id execution.IntentID, isAsked func(execution.Inte
 // owner isn't asked about, though it was sent a while ago: whatever kept it from them, they
 // have to hear of it. That is a fief with more orders than MaxAsked, or one whose orders the
 // approvals had no room for, whose market's close nobody knew, or for which the asking failed.
-// An order whose request ended is none of them: its intent is released as that is settled.
+// An order whose request ended is one of them once that is askingTime ago: its intent is
+// released as the end is settled, so by then something keeps it from that.
 // A fief that can't be read is among them. Each is named once, the one that waits longest first.
 func (a *OrderAsking) NotAsked(ctx context.Context) ([]fiefs.ID, error) {
 	at, err := a.ledger.now(ctx)
@@ -57,7 +59,7 @@ func (a *OrderAsking) NotAsked(ctx context.Context) ([]fiefs.ID, error) {
 		return nil, err
 	}
 	// Read after the intents: a request made in between is one of these.
-	requested, err := a.requested(ctx)
+	requested, err := a.requested(ctx, at.Add(-askingTime))
 	if err != nil {
 		return nil, err
 	}
@@ -79,13 +81,13 @@ func (a *OrderAsking) NotAsked(ctx context.Context) ([]fiefs.ID, error) {
 }
 
 // requested tells of an intent whether there is a request about its order: one the owner is
-// asked, or one that ended and isn't settled.
-func (a *OrderAsking) requested(ctx context.Context) (func(execution.IntentID) bool, error) {
+// asked, or one that ended after since and isn't settled.
+func (a *OrderAsking) requested(ctx context.Context, since time.Time) (func(execution.IntentID) bool, error) {
 	open, err := a.requests.OrdersAsked(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("listing the orders the owner is asked about: %w", err)
 	}
-	ending, err := a.requests.OrdersEnding(ctx)
+	ending, err := a.requests.OrdersEnding(ctx, since)
 	if err != nil {
 		return nil, fmt.Errorf("listing the orders whose request ended: %w", err)
 	}

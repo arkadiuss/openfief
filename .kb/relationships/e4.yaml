@@ -1490,6 +1490,27 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-be2ac2a03c5a
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-fief-settlefees
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T01:21:46.881Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-651a33ca657a
+  - type: covered_by
+    from: SYM-approval-fiefs-orderfee-fief-settlefees
+    to: TEST-core-order-fees
+    created_at: 2026-12-26T01:21:46.943Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f5de524d4b34
+  - type: implements
+    from: SYM-approval-fiefs-orderfee-fief-settlefees
+    to: REQ-fiefs-fee-breach-one-rule
+    created_at: 2026-12-26T01:21:47.002Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bda5ec351062
   - type: implements
     from: SYM-fp-ingest-isinsto
     to: REQ-ingest-secondary-missing-prices

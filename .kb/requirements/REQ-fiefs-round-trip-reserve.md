@@ -5,7 +5,7 @@ firmness: exploratory
 tags:
   - control-plane
   - decision:D-241
-semantic_text: A buy reserves, besides its notional, its own fee, the larger of the agent's estimate and the fee schedule's fee for buying its units at its limit, since the agent's estimate is a label and never lowers a control; it reserves the fee schedule's fee for selling the units it buys at its limit; units a fill buys past those its reservation still held reserve theirs when the fill is booked, at the larger of the limit and the fill's price, even past the lease, or the broker's own fee for the fill with a fee_not_checked breach when the fee schedule fails; as the buy fills, that exit-fee reserve moves to the holding and stays in the fief's usage while the fief holds the units; a sale claims its units' pro rata share, which pays the sale's fee first and is released as the units are sold; every share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered.
+semantic_text: A buy reserves, besides its notional, its own fee, the larger of the agent's estimate and the fee schedule's fee for buying its units at its limit, since the agent's estimate is a label and never lowers a control; it reserves the fee schedule's fee for selling the units it buys at its limit; units a fill buys past those its reservation still held reserve theirs when the fill is booked, at the larger of the limit and the fill's price, even past the lease, or the broker's own fee for the fill with a fee_not_checked breach when the fee schedule fails; as the buy fills, that exit-fee reserve moves to the holding and stays in the fief's usage while the fief holds the units; a sale claims its units' pro rata share, rounded up to the currency's smallest unit as a fee is and never more than the reserve, which pays the sale's fee first and is released as the units are sold; every other share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered.
 origin:
   kind: agent
   ref: Design session ruling (e) on reserving the round trip, with its refinements on breaches, on proposals P-13 and P-24 of docs/proposals/control-plane.md, 2026-12-23, pending the author's decision
@@ -32,7 +32,7 @@ semantic_inventory:
   - claim_key: CLAIM-90A06C163AB9DC51
     claim_text: units a fill buys past those its reservation still held reserve theirs when the fill is booked, at the larger of the limit and the fill's price, even past the lease, or the broker's own fee for the fill with a fee_not_checked breach when the fee schedule fails
     role: normative
-    status: missing
+    status: ontology_gap
     span:
       start: 293
       end: 553
@@ -47,39 +47,39 @@ semantic_inventory:
       end: 676
     subjects:
       - fiefs.round_trip_reserve
-  - claim_key: CLAIM-62751E2B586E935B
-    claim_text: a sale claims its units' pro rata share, which pays the sale's fee first and is released as the units are sold
+  - claim_key: CLAIM-11730F78557CDB67
+    claim_text: a sale claims its units' pro rata share, rounded up to the currency's smallest unit as a fee is and never more than the reserve, which pays the sale's fee first and is released as the units are sold
     role: descriptive
     status: missing
     span:
       start: 678
-      end: 788
+      end: 876
     subjects:
       - fiefs.round_trip_reserve
-  - claim_key: CLAIM-ED397BD16BC0778D
-    claim_text: every share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered
+  - claim_key: CLAIM-4121980FFB7B408B
+    claim_text: every other share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered
     role: descriptive
     status: missing
     span:
-      start: 790
-      end: 1012
+      start: 878
+      end: 1106
     subjects:
       - fiefs.round_trip_reserve
 semantic_inventory_version: kibi.semantic-inventory.v1
 semantic_source_field: semantic_text
-semantic_source_hash: bea1f193cde37fb6ea102c1ec017da580f1de46a9ea30a1fb072eaf875e49de7
+semantic_source_hash: 3075ab800adee9588206b40fba7e6012dc915fc8fe2ebd1e0733a2c1b65da87b
 logic_claims:
   - CLAIM-6E75BD533EB87D79
   - CLAIM-387863868C67AF10
   - CLAIM-90A06C163AB9DC51
   - CLAIM-3CAD448F062B1646
-  - CLAIM-62751E2B586E935B
-  - CLAIM-ED397BD16BC0778D
+  - CLAIM-11730F78557CDB67
+  - CLAIM-4121980FFB7B408B
 rationale: Reason not stated
 id: REQ-fiefs-round-trip-reserve
 type: req
 ---
-A buy reserves, besides its notional, its own fee, the larger of the agent's estimate and the fee schedule's fee for buying its units at its limit, since the agent's estimate is a label and never lowers a control; it reserves the fee schedule's fee for selling the units it buys at its limit; units a fill buys past those its reservation still held reserve theirs when the fill is booked, at the larger of the limit and the fill's price, even past the lease, or the broker's own fee for the fill with a fee_not_checked breach when the fee schedule fails; as the buy fills, that exit-fee reserve moves to the holding and stays in the fief's usage while the fief holds the units; a sale claims its units' pro rata share, which pays the sale's fee first and is released as the units are sold; every share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered.
+A buy reserves, besides its notional, its own fee, the larger of the agent's estimate and the fee schedule's fee for buying its units at its limit, since the agent's estimate is a label and never lowers a control; it reserves the fee schedule's fee for selling the units it buys at its limit; units a fill buys past those its reservation still held reserve theirs when the fill is booked, at the larger of the limit and the fill's price, even past the lease, or the broker's own fee for the fill with a fee_not_checked breach when the fee schedule fails; as the buy fills, that exit-fee reserve moves to the holding and stays in the fief's usage while the fief holds the units; a sale claims its units' pro rata share, rounded up to the currency's smallest unit as a fee is and never more than the reserve, which pays the sale's fee first and is released as the units are sold; every other share is rounded down once to 8 decimal places with the remainder left exactly in the holding, so the exit-fee reserve never leaks or goes negative, and a fief whose usage reaches its lease still has its exit covered.
 
 ## Context
 

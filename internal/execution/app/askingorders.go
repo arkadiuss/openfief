@@ -42,9 +42,9 @@ type OrderRequests interface {
 	// OrdersAsked tells of an intent whether the owner is asked to approve its order now.
 	// It sees what the transaction ctx carries did.
 	OrdersAsked(ctx context.Context) (func(execution.IntentID) bool, error)
-	// OrdersEnding tells of an intent whether a request about its order ended, denied or out
-	// of time, and OrderAsking.EndOrder wasn't done for it yet.
-	OrdersEnding(ctx context.Context) (func(execution.IntentID) bool, error)
+	// OrdersEnding tells of an intent whether a request about its order ended after since,
+	// denied or out of time, and OrderAsking.EndOrder wasn't done for it yet.
+	OrdersEnding(ctx context.Context, since time.Time) (func(execution.IntentID) bool, error)
 }
 
 // OrderAsking is how the orders of a fief in approve-each mode get the owner's approval

@@ -95,7 +95,7 @@ func (l fiefLedger) Reactivate(ctx context.Context, id fiefs.ID, r *fiefs.Reacti
 // signedReapproval returns r in the format the owner signs.
 func signedReapproval(r *fiefsapp.Reapproval) approvals.Reapproval {
 	out := approvals.Reapproval{
-		Fief: string(r.Fief), Agent: string(r.Agent), Sleeve: string(r.Sleeve), Thesis: signedThesis(&r.Leased), Account: string(r.Account),
+		Fief: string(r.Fief), Agent: string(r.Agent), Plugin: signedPlugin(&r.Install), Sleeve: string(r.Sleeve), Thesis: signedThesis(&r.Leased), Account: string(r.Account),
 		Suspension: signedSuspension(&r.Suspension),
 		Lease:      signedAmount(r.Lease), Was: signedAutonomy(&r.Was), To: signedAutonomy(&r.To),
 		Worth: approvals.Worth{
@@ -182,7 +182,7 @@ func signedAutonomy(a *fiefsapp.Autonomy) approvals.Autonomy {
 func reapprovalOf(c *approvals.Reapproval) (*fiefsapp.Reapproval, error) {
 	p := &parts{}
 	out := &fiefsapp.Reapproval{
-		Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), Lease: p.money(&c.Lease),
+		Leased: leasedOf(c.Fief, c.Agent, c.Sleeve, &c.Thesis, c.Account), Install: p.install(&c.Plugin), Lease: p.money(&c.Lease),
 		Suspension: p.suspension(&c.Suspension),
 		Was:        p.autonomy(&c.Was), To: p.autonomy(&c.To), TopUp: p.money(c.TopUp), Restore: c.RestoreExitReserve,
 		Rules: partIfAny(p, c.Rules.Now, ruleSetOf), RuleChange: partIfAny(p, c.Rules.Change, ruleChangeOf),
@@ -244,6 +244,11 @@ func (p *parts) suspension(s *approvals.Suspension) fiefsapp.SuspensionSeen {
 		})
 	}
 	return out
+}
+
+// install reads the install of an agent's plugin.
+func (p *parts) install(c *approvals.AgentPlugin) fiefsapp.AgentInstall {
+	return fiefsapp.AgentInstall{UID: c.UID, Image: part(p, c.Image, approvals.Unquote), At: part(p, c.Installed, timeOf)}
 }
 
 // money reads an amount, none for nil.

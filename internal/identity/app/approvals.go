@@ -227,11 +227,11 @@ func (a *Approvals) PendingSubjects(ctx context.Context, kind identity.ApprovalK
 	}
 }
 
-// EndingSubjects returns what a request of kind ended about whose context hasn't let go of
-// what it holds for it: one that ran out, whether that was noted yet or not, was denied or
+// EndingSubjects returns what a request of kind ended about after since whose context hasn't
+// let go of what it holds for it: one that ran out, whether that was noted yet or not, was denied or
 // ended otherwise (SettleEnds).
-func (a *Approvals) EndingSubjects(ctx context.Context, kind identity.ApprovalKind) (map[string]bool, error) {
-	found, err := a.store.EndingSubjects(ctx, kind, a.now().UTC())
+func (a *Approvals) EndingSubjects(ctx context.Context, kind identity.ApprovalKind, since time.Time) (map[string]bool, error) {
+	found, err := a.store.EndingSubjects(ctx, kind, since, a.now().UTC())
 	if err != nil {
 		return nil, fmt.Errorf("listing the approvals that ended: %w", err)
 	}

@@ -1561,6 +1561,13 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-31ed4c885220
   - type: executable_for
+    from: SYM-approval-fiefs-orderfee-test-testpartofaholdingissoldatafulllease
+    to: TEST-fiefs-order-fees-settled
+    created_at: 2026-12-26T01:21:38.251Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e89af480415b
+  - type: executable_for
     from: SYM-rights-internal-plugins-app-tokencache-test-installreviewer
     to: TEST-plugins-token-cache-by-install
     created_at: 2026-12-25T23:35:00.105Z

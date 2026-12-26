@@ -69,6 +69,9 @@ func NewAsking(changes *Fiefs, theses ThesisVersions, budgets Ledger, requests R
 
 // FiefTerms are the owner's terms of a new fief, before they sign them.
 type FiefTerms struct {
+	// agentUID is the install of the agent's plugin the owner signed for, empty before they
+	// were asked.
+	agentUID string
 	// ThesisVersion is the number of the version of the fief's thesis they read.
 	ThesisVersion int
 	// Account may be empty when the fief names one already or its sleeve has only one that
@@ -118,7 +121,7 @@ func (a *Asking) AskModeChange(ctx context.Context, owner OwnerSessionID, id fie
 // whether a rule denied the change.
 func (a *Asking) TakeNewFief(ctx context.Context, by fiefs.Approval, signed *NewFief, approve func(context.Context, *NewFief) error) error {
 	c := a.newFief(signed.Fief, &FiefTerms{
-		ThesisVersion: signed.Version.Number, Account: signed.Account, Mode: signed.Mode,
+		agentUID: signed.Install.UID, ThesisVersion: signed.Version.Number, Account: signed.Account, Mode: signed.Mode,
 		Gains: signed.Gains, Ceiling: signed.Ceiling, DrawdownLimit: signed.DrawdownLimit, Rules: signed.Rules,
 	})
 	if err := take(ctx, a, by, signed, c, approve); err != nil {
@@ -239,8 +242,12 @@ func (a *Asking) newFief(id fiefs.ID, terms *FiefTerms) *asked[NewFief] {
 			if err != nil {
 				return nil, fmt.Errorf("reading the thesis: %w", err)
 			}
+			agent, err := a.fiefs.AgentInstall(ctx, r, terms.agentUID)
+			if err != nil {
+				return nil, err
+			}
 			out := &NewFief{
-				Leased: leased(r), Lease: r.Fief.Budget.Lease().Amount(), Mode: terms.Mode, Gains: cmp.Or(terms.Gains, fiefs.GainsSweep),
+				Leased: leased(r), Install: agent, Lease: r.Fief.Budget.Lease().Amount(), Mode: terms.Mode, Gains: cmp.Or(terms.Gains, fiefs.GainsSweep),
 				DrawdownLimit: terms.DrawdownLimit, Rules: terms.Rules,
 			}
 			if !terms.Ceiling.IsZero() {
@@ -251,7 +258,7 @@ func (a *Asking) newFief(id fiefs.ID, terms *FiefTerms) *asked[NewFief] {
 		},
 		apply: func(ctx context.Context, f *NewFief, by fiefs.Approval) error {
 			return a.fiefs.ApproveWithRules(ctx, id, &fiefs.Terms{
-				Approval: by, Account: f.Account, Mode: f.Mode, Thesis: f.Version,
+				Approval: by, AgentUID: f.Install.UID, Account: f.Account, Mode: f.Mode, Thesis: f.Version,
 				Gains: f.Gains, Ceiling: f.Ceiling, DrawdownLimit: f.DrawdownLimit,
 			}, &f.Rules)
 		},

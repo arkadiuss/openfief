@@ -1574,6 +1574,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9edbf35d044e
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderfees-test-lostonce-fief
+    to: TEST-core-order-fees
+    created_at: 2026-12-26T01:22:49.234Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1df27fada3d4
   - type: covered_by
     from: SYM-rights-cmd-core-grants-pluginsread
     to: TEST-core-view-plugins-after-sweep

@@ -1777,6 +1777,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-282bc334c3c1
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-agentinstalls-fiefs-agentinstall
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:24:38.382Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3e5c928399b9
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-agentinstalls-fiefs-agentinstall
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:24:38.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dd05f3688981
   - type: executable_for
     from: SYM-rights-cmd-core-viewplugingate-test-policyaccess
     to: TEST-core-grants-repair-with-policy

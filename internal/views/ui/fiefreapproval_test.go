@@ -15,7 +15,7 @@ import (
 func signedReapproval() approvals.Reapproval {
 	pln := func(n string) *approvals.Amount { return &approvals.Amount{Amount: n, Currency: "PLN"} }
 	return approvals.Reapproval{
-		Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: signedThesis(), Account: "account-1",
+		Fief: "fief-1", Agent: "agent-1", Plugin: signedPlugin(), Sleeve: "sleeve-1", Thesis: signedThesis(), Account: "account-1",
 		Suspension: approvals.Suspension{Cause: "reconciliation_mismatch", Change: 14, Breaches: 2, Differences: 1, Kills: 7, Compared: "2026-10-31T08:30:00Z", Standing: []approvals.Difference{
 			{Kind: "missing_units", Intent: `"buy-3"`, Order: `"order-3"`, ISIN: "PL0000000004", Symbol: `"EEE"`, Currency: "PLN", Short: "1", Units: "5", Limit: pln("99")},
 		}},
@@ -39,6 +39,7 @@ func TestReapprovalSaysAllThatIsSigned(t *testing.T) {
 	t.Parallel()
 	checkEveryPartSaid(t, approvals.KindReapproval, signedReapproval(), map[string]any{
 		"Fief": "fief-2", "Agent": "agent-2", "Sleeve": "sleeve-2", "Account": "account-2",
+		"Plugin.UID": "uid-2", "Plugin.Image": `"registry.example/agent:2"`, "Plugin.Installed": "2026-10-01T09:00:01Z",
 		"Thesis.ID": "00000000000000a2", "Thesis.Version": 4, "Thesis.SHA256": strings.Repeat("0b", 32),
 		"Suspension.Cause": "kill", "Suspension.Change": int64(15), "Suspension.Breaches": 3, "Suspension.Differences": 0, "Suspension.Kills": 8,
 		"Suspension.Standing.Kind": "overbooked", "Suspension.Standing.Intent": `"buy-4"`, "Suspension.Standing.Order": `"order-4"`, "Suspension.Standing.ISIN": "PL0000000005",
@@ -201,5 +202,25 @@ func TestWorthOfNothingHeld(t *testing.T) {
 	r.Worth.Oldest = ""
 	if says := worthFact(&r.Worth).Value; !strings.Contains(says, "no price is behind it") || strings.Contains(says, "close of") {
 		t.Errorf("a fief that holds nothing: %q", says)
+	}
+}
+
+// TestAgentThatIsntThereIsSaid checks the words for a request that the fief's agent keeps from
+// being taken, for good or for now.
+func TestAgentThatIsntThereIsSaid(t *testing.T) {
+	t.Parallel()
+	for _, rule := range []string{"agent_installed", "agent_replaced"} {
+		if says := refusedWords(rule); !strings.Contains(says, "Nothing was done") || !strings.Contains(says, "agent") {
+			t.Errorf("refused as %s: %q", rule, says)
+		}
+	}
+	if says := refusedWords("agent_replaced"); !strings.Contains(says, "If the fief is active, kill the agent, clear the kill, and make the fief active again") {
+		t.Errorf("an active fief whose agent was replaced: %q, want what to do", says)
+	}
+	for rule, reason := range map[string]string{"agent_installed": "unknown", "agents": "off"} {
+		says := notTakenWords(&identityv1.ApprovalNotTaken{Rule: rule, Reason: reason})
+		if !strings.Contains(says, "approve this request again") || strings.Contains(says, "“") {
+			t.Errorf("not taken for %s: %q", rule, says)
+		}
 	}
 }

@@ -342547,6 +342547,8 @@ symbols:
       recorded_at: 2026-12-25T14:12:03.096Z
     relationships:
       - type: executable_for
+        target: TEST-core-fief-approvals
+      - type: executable_for
         target: TEST-core-order-approval
   - id: SYM-approval-execution-app-askingorders-askedorder-private
     title: askedOrder
@@ -354235,7 +354237,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: covered_by
         target: TEST-core-fief-leased-to-install
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
       - type: implements
         target: REQ-identity-fief-leased-to-install
   - id: SYM-rights-internal-ingest-connectapi-accountfief-test-hadfief
@@ -354549,6 +354555,447 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-approvals-taken-back
+  - id: SYM-approval-fiefs-orderfee-test-testsettlingjudgesthefeesofwhatfilled
+    title: TestSettlingJudgesTheFeesOfWhatFilled
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:21:24.281Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-orderfee-test-testpartofaholdingissoldatafulllease
+    title: TestPartOfAHoldingIsSoldAtAFullLease
+    status: active
+    sourceFile: internal/fiefs/orderfee_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:21:33.302Z
+    relationships:
+      - type: executable_for
+        target: TEST-fiefs-order-fees-settled
+  - id: SYM-approval-fiefs-orderfee-fief-settlefees
+    title: Fief.SettleFees
+    status: active
+    sourceFile: internal/fiefs/orderfee.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:21:41.986Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-fiefs-orderfee-fief-toldoffees
+    title: Fief.toldOfFees
+    status: active
+    sourceFile: internal/fiefs/orderfee.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:21:50.833Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-fiefs-lease-claimed
+    title: claimed
+    status: active
+    sourceFile: internal/fiefs/lease.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:21:59.964Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-fiefs-budget
+      - type: covered_by
+        target: TEST-fiefs-order-fees-settled
+      - type: implements
+        target: REQ-fiefs-round-trip-reserve
+  - id: SYM-approval-execution-app-orders-step-settlefees
+    title: step.settleFees
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:22:08.879Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-execution-app-orders-budgetledger-feesofintent
+    title: BudgetLedger.feesOfIntent
+    status: active
+    sourceFile: internal/execution/app/orders.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:22:17.771Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
+  - id: SYM-approval-cmd-core-orderfees-test-testsettlingjudgestheordersfees
+    title: TestSettlingJudgesTheOrdersFees
+    status: active
+    sourceFile: cmd/core/orderfees_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:22:26.572Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-fees
+  - id: SYM-approval-cmd-core-orderfees-test-lostonce
+    title: lostOnce
+    status: active
+    sourceFile: cmd/core/orderfees_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:22:35.056Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-fees
+  - id: SYM-approval-cmd-core-orderfees-test-lostonce-fief
+    title: lostOnce.Fief
+    status: active
+    sourceFile: cmd/core/orderfees_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:22:44.061Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-fees
+  - id: SYM-approval-cmd-core-orderfees-test-testsettlingfailswhilethefiefisunknown
+    title: TestSettlingFailsWhileTheFiefIsUnknown
+    status: active
+    sourceFile: cmd/core/orderfees_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:22:54.199Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-order-fees
+  - id: SYM-approval-fiefs-app-agentinstalls-agentinstall
+    title: AgentInstall
+    status: active
+    sourceFile: internal/fiefs/app/agentinstalls.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:23:41.905Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-fiefs-app-agentinstalls-agentinstall-same
+    title: AgentInstall.same
+    status: active
+    sourceFile: internal/fiefs/app/agentinstalls.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:23:54.652Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-fiefs-app-agentinstalls-fiefs-sameagent
+    title: Fiefs.SameAgent
+    status: active
+    sourceFile: internal/fiefs/app/agentinstalls.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:24:07.349Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-fiefs-app-agentinstalls-fiefs-raisefor
+    title: Fiefs.raiseFor
+    status: active
+    sourceFile: internal/fiefs/app/agentinstalls.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:24:20.491Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-fiefs-app-access-fiefaccess
+    title: FiefAccess
+    status: active
+    sourceFile: internal/fiefs/app/access.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:24:42.876Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-cmd-core-fiefapprovals-signedplugin
+    title: signedPlugin
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:24:57.591Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-cmd-core-fiefapprovals-installof
+    title: installOf
+    status: active
+    sourceFile: cmd/core/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:25:10.025Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-cmd-core-fiefreapproval-parts-install
+    title: parts.install
+    status: active
+    sourceFile: cmd/core/fiefreapproval.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:25:21.556Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals-mapping
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-cmd-core-fiefaccess-fiefaccess-plugins
+    title: fiefAccess.plugins
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:25:33.514Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-leased-to-install
+      - type: implements
+        target: REQ-identity-fief-leased-to-install
+  - id: SYM-approval-views-app-answer-approvals-content-agentplugin
+    title: AgentPlugin
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:25:45.265Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-views-app-answer-approvals-content-agentplugin-check
+    title: AgentPlugin.check
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:25:59.352Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-views-app-answer-approvals-content-checktime
+    title: checkTime
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:26:12.851Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-approval-formats
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-views-ui-fiefapprovals-leasedfacts
+    title: leasedFacts
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:26:25.743Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-approvals
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-views-ui-approvals-waitingforagentwords
+    title: waitingForAgentWords
+    status: active
+    sourceFile: internal/views/ui/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:26:40.166Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-reapproval
+      - type: implements
+        target: REQ-ui-refused-request-says-why
+  - id: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-installs
+    title: fiefApprovalWorld.installs
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:27:05.072Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-test-testfiefisleasedtotheagentsigned
+    title: TestFiefIsLeasedToTheAgentSigned
+    status: active
+    sourceFile: cmd/core/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:27:17.232Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals
+  - id: SYM-approval-cmd-core-fiefapprovals-mapping-test-theinstall
+    title: theInstall
+    status: active
+    sourceFile: cmd/core/fiefapprovals_mapping_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:27:27.079Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-approvals-mapping
+  - id: SYM-approval-views-ui-fiefapprovals-test-signedplugin
+    title: signedPlugin
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:27:37.542Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefapprovals-test-testinstallissaidtooutliveanupgrade
+    title: TestInstallIsSaidToOutliveAnUpgrade
+    status: active
+    sourceFile: internal/views/ui/fiefapprovals_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:27:47.679Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-approvals
+  - id: SYM-approval-views-ui-fiefreapproval-test-testagentthatisntthereissaid
+    title: TestAgentThatIsntThereIsSaid
+    status: active
+    sourceFile: internal/views/ui/fiefreapproval_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:27:57.736Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-reapproval
+  - id: SYM-approval-views-app-answer-approvals-content-test-agentplugin
+    title: agentPlugin
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:28:09.473Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-views-app-answer-approvals-content-test-testleasenamestheagentsinstall
+    title: TestLeaseNamesTheAgentsInstall
+    status: active
+    sourceFile: internal/views/app/answer/approvals/content_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:28:22.318Z
+    relationships:
+      - type: executable_for
+        target: TEST-approval-formats
+  - id: SYM-approval-cmd-core-budgetledger-test-ledgersources-agentinstall
+    title: ledgerSources.AgentInstall
+    status: active
+    sourceFile: cmd/core/budgetledger_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, 2026-12-25
+      recorded_at: 2026-12-26T01:28:34.012Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-budget-ledger
   - id: SYM-rights-cmd-core-auth-cachedcallers
     title: cachedCallers
     status: active
@@ -358042,6 +358489,48 @@ symbols:
         target: TEST-core-fief-approvals
       - type: implements
         target: REQ-fiefs-event-names-thesis
+  - id: SYM-approval-execution-app-control-budgetledger-trusts
+    title: BudgetLedger.trusts
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T04:38:08.912Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-signed-agent-install
+  - id: SYM-approval-execution-app-control-budgetledger-connectionfor
+    title: BudgetLedger.connectionFor
+    status: active
+    sourceFile: internal/execution/app/control.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T04:38:20.826Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-budget-ledger
+      - type: implements
+        target: REQ-execution-stop-releases-intents
+  - id: SYM-approval-execution-app-settling-step-settled
+    title: step.settled
+    status: active
+    sourceFile: internal/execution/app/settling.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief after the merge of the approvals with the fiefs' rights, prices and manual mode, 2026-12-26
+      recorded_at: 2026-12-26T04:38:32.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-order-fees
+      - type: implements
+        target: REQ-fiefs-fee-breach-one-rule
   - id: SYM-approval-cmd-core-fiefvalue-test-valuedfixture-wantoldest
     title: valuedFixture.wantOldest
     status: active

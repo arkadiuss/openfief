@@ -1490,6 +1490,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f447a0efdf6
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-test-newfiefapprovalworldwith
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:27:00.722Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-722794d77250
   - type: implements
     from: SYM-fp-viewsv1-fieftradable-protoreflect
     to: REQ-ui-fief-without-price

@@ -3,7 +3,9 @@ package ui
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/views/app/answer/approvals"
 )
@@ -65,9 +67,13 @@ func newFiefWords(subject string, f *approvals.NewFief) (ApprovalWords, error) {
 	if err != nil {
 		return ApprovalWords{}, err
 	}
+	of, err := leasedFacts(f.Agent, &f.Plugin, f.Sleeve, "Thesis", &f.Thesis, f.Account)
+	if err != nil {
+		return ApprovalWords{}, err
+	}
 	return ApprovalWords{
 		Asks: "Approve a new fief: lease part of a sleeve to an agent", About: f.Fief,
-		Facts: append(append(fiefFacts(f.Agent, f.Sleeve, "Thesis", &f.Thesis, f.Account),
+		Facts: append(append(of,
 			ApprovalFact{"Lease", amountWords(f.Lease)},
 			ApprovalFact{modeLabel, mode},
 			ApprovalFact{gainsLabel, gains},
@@ -150,6 +156,21 @@ func fiefFacts(agent, sleeve, label string, t *approvals.Thesis, account string)
 		{"Thesis text (SHA-256)", t.SHA256},
 		{"Account", account},
 	}
+}
+
+// leasedFacts is fiefFacts for an approval that leases the fief to its agent, with the
+// install of the agent's plugin that it is.
+func leasedFacts(agent string, p *approvals.AgentPlugin, sleeve, label string, t *approvals.Thesis, account string) ([]ApprovalFact, error) {
+	at, err := time.Parse(time.RFC3339, p.Installed)
+	if err != nil {
+		return nil, fmt.Errorf("%w: a plugin installed at no time", errUnreadableApproval)
+	}
+	facts := fiefFacts(agent, sleeve, label, t, account)
+	return slices.Insert(facts, 1,
+		ApprovalFact{"Agent's image", p.Image},
+		ApprovalFact{"Agent installed", exactly(at) + ". Once it is installed again it is another agent, and this approval isn't for that one. An upgrade of this one can change its image later, and it keeps the fief"},
+		ApprovalFact{"Agent's install ID", p.UID},
+	), nil
 }
 
 // amountWords says an amount as it is signed, to its last digit.

@@ -3,6 +3,7 @@ package ui
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -20,13 +21,14 @@ func reapprovalWords(subject string, r *approvals.Reapproval) (ApprovalWords, er
 	to, toErr := autonomyFacts(&r.Was, &r.To)
 	standing, standingErr := standingFacts(&r.Suspension)
 	rules, listed, rulesErr := ruleFacts(&r.Rules)
-	if err := errors.Join(causeErr, toErr, standingErr, rulesErr); err != nil {
+	of, ofErr := leasedFacts(r.Agent, &r.Plugin, r.Sleeve, thesisReadLabel, &r.Thesis, r.Account)
+	if err := errors.Join(causeErr, toErr, standingErr, rulesErr, ofErr); err != nil {
 		return ApprovalWords{}, err
 	}
-	facts := append(fiefFacts(r.Agent, r.Sleeve, thesisReadLabel, &r.Thesis, r.Account),
-		ApprovalFact{"Suspended because", cause},
-		ApprovalFact{"Which suspension", suspensionWords(&r.Suspension)},
-	)
+	facts := slices.Concat(of, []ApprovalFact{
+		{"Suspended because", cause},
+		{"Which suspension", suspensionWords(&r.Suspension)},
+	})
 	facts = append(append(facts, standing...), ApprovalFact{"Lease", amountWords(r.Lease)})
 	facts = append(append(append(facts, to...), rules...), worthFact(&r.Worth), ApprovalFact{"Top-up", topUpWords(r.TopUp)}, ApprovalFact{"Exit-fee reserve", restoreWords(r)})
 	byHand, err := byHandFacts(r)

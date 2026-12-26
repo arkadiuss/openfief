@@ -70,10 +70,16 @@ func (a *Access) Leased() bool {
 	return false
 }
 
-// AccessStore reads who may reach the fiefs' records.
-type AccessStore interface {
+// FiefAccess reads who may reach one fief's records.
+type FiefAccess interface {
 	// AccessOf returns that of the fief, or fails with ErrUnknownFief.
 	AccessOf(ctx context.Context, id fiefs.ID) (Access, error)
+}
+
+// AccessStore reads who may reach the fiefs' records.
+type AccessStore interface {
+	FiefAccess
+
 	// AccessOfAll returns that of every fief there is, those that are over too.
 	AccessOfAll(ctx context.Context) ([]Access, error)
 	// AccessByThesis returns that of the thesis's fiefs, none when it has none.

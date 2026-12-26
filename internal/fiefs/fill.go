@@ -13,8 +13,9 @@ import (
 // or disagreed with what the fief, its order or its fee schedule recorded. A
 // fill is the broker's fact: it is booked whatever it is, and a breach
 // suspends an active fief for the cause Breach.Cause names (D-239,
-// D-247). Breaches are judged on fills, and on a cancel's confirmation of
-// more units than its order had; a release never raises one.
+// D-247). Breaches are judged on fills, on a cancel's confirmation of
+// more units than its order had, and on an order's fees as it is settled
+// (Fief.SettleFees); a release never raises one.
 //
 // The kinds are a closed set: Cause switches over every one of them with no
 // default, so the exhaustive linter fails the build of a kind added without a

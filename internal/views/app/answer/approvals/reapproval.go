@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
-	"time"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
@@ -20,16 +19,17 @@ const (
 // suspension they judged, what the fief is active again with and was suspended with, what
 // it was worth when they were asked, and everything they settled by hand.
 type Reapproval struct {
-	Fief       string     `json:"fief"`
-	Agent      string     `json:"agent"`
-	Sleeve     string     `json:"sleeve"`
-	Thesis     Thesis     `json:"thesis"`
-	Account    string     `json:"account"`
-	Suspension Suspension `json:"suspension"`
-	Lease      Amount     `json:"lease"`
-	Was        Autonomy   `json:"was"`
-	To         Autonomy   `json:"to"`
-	Worth      Worth      `json:"worth"`
+	Fief       string      `json:"fief"`
+	Agent      string      `json:"agent"`
+	Plugin     AgentPlugin `json:"agentPlugin"`
+	Sleeve     string      `json:"sleeve"`
+	Thesis     Thesis      `json:"thesis"`
+	Account    string      `json:"account"`
+	Suspension Suspension  `json:"suspension"`
+	Lease      Amount      `json:"lease"`
+	Was        Autonomy    `json:"was"`
+	To         Autonomy    `json:"to"`
+	Worth      Worth       `json:"worth"`
 	// TopUp is nil for none.
 	TopUp              *Amount        `json:"topUp"`
 	RestoreExitReserve bool           `json:"restoreExitReserve"`
@@ -152,7 +152,7 @@ func (r *Reapproval) check() error {
 	if slices.ContainsFunc(texts, func(s string) bool { return !kernel.IsRecordID(s) }) {
 		return fmt.Errorf("%w: a part of it is no plain ID or word", ErrContent)
 	}
-	if err := errors.Join(r.Suspension.check(), r.Rules.check()); err != nil {
+	if err := errors.Join(r.Plugin.check(), r.Suspension.check(), r.Rules.check()); err != nil {
 		return err
 	}
 	if day := r.Worth.Oldest; day != "" {
@@ -194,10 +194,7 @@ func (s *Suspension) checkCompared() error {
 		}
 		return nil
 	}
-	if at, err := time.Parse(time.RFC3339, s.Compared); err != nil || at.UTC().Format(time.RFC3339) != s.Compared {
-		return fmt.Errorf("%w: a time is not written as one", ErrContent)
-	}
-	return nil
+	return checkTime(s.Compared)
 }
 
 func (d *Difference) check() error {

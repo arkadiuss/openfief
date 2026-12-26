@@ -21,10 +21,14 @@ func modeChange() ModeChange {
 	return ModeChange{Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, From: "approve_each", To: "autotrade", Gains: "sweep", Lease: &l.From}
 }
 
+func agentPlugin() AgentPlugin {
+	return AgentPlugin{UID: "uid-1", Image: `"registry.example/agent:1"`, Installed: "2026-11-01T09:00:00Z"}
+}
+
 func newFief() NewFief {
 	l := leaseChange()
 	return NewFief{
-		Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, Lease: l.From,
+		Fief: l.Fief, Agent: l.Agent, Plugin: agentPlugin(), Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account, Lease: l.From,
 		Mode: "approve_each", Gains: "compound", Ceiling: &Amount{Amount: "9000", Currency: "PLN"}, DrawdownLimit: "20", RuleSet: ruleSetText,
 	}
 }
@@ -50,7 +54,7 @@ func reapproval() Reapproval {
 	l, pln := leaseChange(), func(n string) Amount { return Amount{Amount: n, Currency: "PLN"} }
 	ceiling := pln("9000")
 	return Reapproval{
-		Fief: l.Fief, Agent: l.Agent, Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account,
+		Fief: l.Fief, Agent: l.Agent, Plugin: agentPlugin(), Sleeve: l.Sleeve, Thesis: l.Thesis, Account: l.Account,
 		Suspension: Suspension{Cause: "lease_breach", Change: 14, Breaches: 2, Differences: 3, Kills: 4, Compared: "2026-12-01T08:30:00Z", Standing: []Difference{
 			{Kind: "missing_units", Intent: `""`, Order: `""`, ISIN: "PL0000000001", Symbol: `"AAA"`, Short: "1"},
 			{Kind: "other_terms", Intent: `"buy-2"`, Order: `""`, ISIN: "PL0000000001", Symbol: `"AAA"`, Units: "4", Limit: &ceiling},
@@ -66,7 +70,7 @@ func reapproval() Reapproval {
 // The bytes of a content in each format. An open request keeps the ones it was made with,
 // so a test that needs another text here needs another format.
 const (
-	newFiefText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+	newFiefText = `{"fief":"fief-1","agent":"agent-1","agentPlugin":{"uid":"uid-1","imageQuoted":"\"registry.example/agent:1\"","installedAt":"2026-11-01T09:00:00Z"},"sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","lease":{"amount":"5000","currency":"PLN"},"mode":"approve_each","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"},"drawdownLimitPercent":"20","ruleSet":"`
 	leaseText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","from":{"amount":"5000","currency":"PLN"},"to":{"amount":"6000.5","currency":"PLN"},"mode":"autotrade","gains":"compound","ceiling":{"amount":"9000","currency":"PLN"}}`
@@ -74,7 +78,7 @@ const (
 		`"account":"account-1","from":"approve_each","to":"autotrade","gains":"sweep","lease":{"amount":"5000","currency":"PLN"},"ceiling":null}`
 	rulesText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","mode":"autotrade","rules":{"now":"WAS","change":"CHANGE"}}`
-	reapprovalText = `{"fief":"fief-1","agent":"agent-1","sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
+	reapprovalText = `{"fief":"fief-1","agent":"agent-1","agentPlugin":{"uid":"uid-1","imageQuoted":"\"registry.example/agent:1\"","installedAt":"2026-11-01T09:00:00Z"},"sleeve":"sleeve-1","thesis":{"id":"a1","version":3,"textSha256":"0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"},` +
 		`"account":"account-1","suspension":{"cause":"lease_breach","fiefChange":14,"breaches":2,"differences":3,` +
 		`"comparedAt":"2026-12-01T08:30:00Z","standingDifferences":[{"kind":"missing_units","intentQuoted":"\"\"","orderQuoted":"\"\"","isin":"PL0000000001","symbolQuoted":"\"AAA\"","currency":"","brokerHasLess":"1","orderUnits":"","orderLimit":null},` +
 		`{"kind":"other_terms","intentQuoted":"\"buy-2\"","orderQuoted":"\"\"","isin":"PL0000000001","symbolQuoted":"\"AAA\"","currency":"","brokerHasLess":"","orderUnits":"4","orderLimit":{"amount":"9000","currency":"PLN"}}],"kills":4},"lease":{"amount":"5000","currency":"PLN"},` +
@@ -156,6 +160,32 @@ func refuseIn[T Content](t *testing.T, whole T, bad string) {
 	}
 	if texts < 5 {
 		t.Errorf("%T: only %d texts were tried", whole, texts)
+	}
+}
+
+// TestLeaseNamesTheAgentsInstall checks that no approval that leases a fief to an agent leaves
+// open which install of its plugin that is, or says it in two ways.
+func TestLeaseNamesTheAgentsInstall(t *testing.T) {
+	t.Parallel()
+	for name, edit := range map[string]func(*AgentPlugin){
+		"no install":         func(p *AgentPlugin) { *p = AgentPlugin{} },
+		"no UID":             func(p *AgentPlugin) { p.UID = "" },
+		"a UID of two lines": func(p *AgentPlugin) { p.UID = "uid\n1" },
+		"no image":           func(p *AgentPlugin) { p.Image = `""` },
+		"an unquoted image":  func(p *AgentPlugin) { p.Image = "registry.example/agent:1" },
+		"no time":            func(p *AgentPlugin) { p.Installed = "" },
+		"the first moment":   func(p *AgentPlugin) { p.Installed = "0001-01-01T00:00:00Z" },
+		"another zone":       func(p *AgentPlugin) { p.Installed = "2026-11-01T10:00:00+01:00" },
+	} {
+		f, again := newFief(), reapproval()
+		edit(&f.Plugin)
+		edit(&again.Plugin)
+		if _, err := Encode(f); !errors.Is(err, ErrContent) {
+			t.Errorf("a new fief with %s: %v, want ErrContent", name, err)
+		}
+		if _, err := Encode(again); !errors.Is(err, ErrContent) {
+			t.Errorf("a reapproval with %s: %v, want ErrContent", name, err)
+		}
 	}
 }
 

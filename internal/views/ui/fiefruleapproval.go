@@ -30,15 +30,16 @@ func ruleChangeWords(subject string, c *approvals.RuleChange) (ApprovalWords, er
 	}, nil
 }
 
-// The labels of a rule set's instruments.
+// The labels of a rule set's instruments. The list and the largest order are about what an agent
+// buys, and never about the sale of what its fief holds.
 const (
-	mayTradeLabel = "Instrument it may trade"
-	noLongerLabel = "Instrument it may no longer trade"
+	mayBuyLabel   = "Instrument it may buy"
+	noLongerLabel = "Instrument it may no longer buy"
 )
 
-// ruleFacts say every instrument a fief may trade and every parameter of its pre-trade
+// ruleFacts say every instrument a fief may buy and every parameter of its pre-trade
 // rules, and what they were where they change. They return the instruments the fief may
-// trade as well.
+// buy as well.
 func ruleFacts(r *approvals.Rules) ([]ApprovalFact, []approvals.Listed, error) {
 	if r.Change == "" {
 		now, err := approvals.ReadRuleSet(r.Now)
@@ -80,7 +81,7 @@ func listedFacts(was, to []approvals.Listed) []ApprovalFact {
 			}
 			words += before
 		}
-		out = append(out, ApprovalFact{mayTradeLabel, words})
+		out = append(out, ApprovalFact{mayBuyLabel, words})
 	}
 	for _, l := range was {
 		if !slices.Contains(to, l) {
@@ -97,7 +98,7 @@ func parameterFacts(was *approvals.RuleSet, change func(was, to string) string, 
 		says  func(*approvals.RuleSet) string
 	}{
 		{"Sides", func(r *approvals.RuleSet) string { return sidesWords(r.Sides) }},
-		{"Largest order", func(r *approvals.RuleSet) string { return amountWords(r.MaxNotional) + " at its limit price" }},
+		{"Largest purchase", func(r *approvals.RuleSet) string { return amountWords(r.MaxNotional) + " at its limit price" }},
 		{"The rules end", func(r *approvals.RuleSet) string {
 			return r.Expires.Format("2006-01-02 15:04:05") + " UTC: from then on its agent can send no orders"
 		}},

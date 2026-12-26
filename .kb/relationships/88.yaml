@@ -1336,6 +1336,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6d5041daa808
+  - type: covered_by
+    from: SYM-gateway-execution-unbooked-maybetraded
+    to: TEST-execution-compare-account
+    created_at: 2026-12-24T17:15:57.138Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b83b0f43d009
+  - type: implements
+    from: SYM-gateway-execution-unbooked-maybetraded
+    to: REQ-execution-unbooked-order-explains
+    created_at: 2026-12-24T17:15:57.271Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d8b2df504f6
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-holdscommit
+    to: TEST-core-fief-voiding
+    created_at: 2026-12-25T02:37:52.045Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd7ea963f1b6
+  - type: verified_by
+    from: SCEN-core-trading-audit-foreign-ids
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:17:06.520Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-08e0724488d8
+  - type: verified_by
+    from: SCEN-core-trading-audit-foreign-ids
+    to: TEST-identity-trading-audit-domain
+    created_at: 2026-12-24T20:17:06.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2138b8c9be5
+  - type: covered_by
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
+    to: TEST-core-trading-audit
+    created_at: 2026-12-24T20:19:54.193Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a6cbb9eea75
+  - type: implements
+    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
+    to: REQ-core-trading-audit-with-the-change
+    created_at: 2026-12-24T20:19:54.295Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-41a47c1b2a95
+  - type: covered_by
+    from: SYM-gateway-execution-reconcile-finding-explained
+    to: TEST-execution-compare-with-broker
+    created_at: 2026-12-25T07:40:11.676Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a06da88c4166
+  - type: implements
+    from: SYM-gateway-execution-reconcile-finding-explained
+    to: REQ-execution-masked-shortage-lasts
+    created_at: 2026-12-25T07:40:11.783Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f157a4996943
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:58:53.132Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7880f18ab93e
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:58:53.235Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98e57787af41
   - type: implements
     from: SYM-m1-views-ui-fiefs-fiefsdata
     to: REQ-ui-fief-pages-read-only
@@ -1427,83 +1504,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cfa633c5c3dd
-  - type: covered_by
-    from: SYM-gateway-execution-unbooked-maybetraded
-    to: TEST-execution-compare-account
-    created_at: 2026-12-24T17:15:57.138Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b83b0f43d009
-  - type: implements
-    from: SYM-gateway-execution-unbooked-maybetraded
-    to: REQ-execution-unbooked-order-explains
-    created_at: 2026-12-24T17:15:57.271Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8d8b2df504f6
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefvoiding-test-fiefapprovalworld-holdscommit
-    to: TEST-core-fief-voiding
-    created_at: 2026-12-25T02:37:52.045Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cd7ea963f1b6
-  - type: verified_by
-    from: SCEN-core-trading-audit-foreign-ids
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:17:06.520Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-08e0724488d8
-  - type: verified_by
-    from: SCEN-core-trading-audit-foreign-ids
-    to: TEST-identity-trading-audit-domain
-    created_at: 2026-12-24T20:17:06.633Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a2138b8c9be5
-  - type: covered_by
-    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
-    to: TEST-core-trading-audit
-    created_at: 2026-12-24T20:19:54.193Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-9a6cbb9eea75
-  - type: implements
-    from: SYM-gateway-cmd-core-tradingaudit-tradingaudit-entryof
-    to: REQ-core-trading-audit-with-the-change
-    created_at: 2026-12-24T20:19:54.295Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-41a47c1b2a95
-  - type: covered_by
-    from: SYM-gateway-execution-reconcile-finding-explained
-    to: TEST-execution-compare-with-broker
-    created_at: 2026-12-25T07:40:11.676Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a06da88c4166
-  - type: implements
-    from: SYM-gateway-execution-reconcile-finding-explained
-    to: REQ-execution-masked-shortage-lasts
-    created_at: 2026-12-25T07:40:11.783Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f157a4996943
-  - type: covered_by
-    from: SYM-gateway-execution-app-handorders-handorders
-    to: TEST-core-hand-orders
-    created_at: 2026-12-25T15:58:53.132Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-7880f18ab93e
-  - type: implements
-    from: SYM-gateway-execution-app-handorders-handorders
-    to: REQ-execution-hand-match
-    created_at: 2026-12-25T15:58:53.235Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-98e57787af41
   - type: executable_for
     from: SYM-m1-plugins-eodhd-quota-test-refusalcase
     to: TEST-plugins-eodhd-quota
@@ -1546,6 +1546,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce30e4a79bd8
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefreapproval-parts-install
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-26T01:25:28.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-982aa2e75a81
+  - type: implements
+    from: SYM-approval-cmd-core-fiefreapproval-parts-install
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:25:28.316Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8c7e507c6db2
   - type: implements
     from: SYM-fq-eodhd-latermarks-step
     to: REQ-plugins-eodhd-holdings-all-day

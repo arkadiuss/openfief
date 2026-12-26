@@ -40,10 +40,10 @@ func TestParseCurrency(t *testing.T) {
 	}
 }
 
-// TestCurrencyPlaces checks the smallest unit of a currency with one and of one without.
+// TestCurrencyPlaces checks the smallest unit of a currency with one, of one without and of one divided in a thousand.
 func TestCurrencyPlaces(t *testing.T) {
 	t.Parallel()
-	for code, want := range map[string]int32{"PLN": 2, "USD": 2, "JPY": 0} {
+	for code, want := range map[string]int32{"PLN": 2, "USD": 2, "JPY": 0, "KWD": 3} {
 		c, err := kernel.ParseCurrency(code)
 		if err != nil || c.Places() != want {
 			t.Errorf("Places of %s = %d, %v; want %d", code, c.Places(), err, want)

@@ -115,9 +115,10 @@ type ApprovalEnds interface {
 	// OwedEndsOf returns the approvals of kind for subject whose end is owed, the
 	// one that ended first first, whenever their next try is.
 	OwedEndsOf(ctx context.Context, kind identity.ApprovalKind, subject string) ([]identity.ApprovalID, error)
-	// EndingSubjects returns the subjects of the approvals of kind whose end is owed, and
-	// of those whose expiry has come by at with nothing noted of it yet.
-	EndingSubjects(ctx context.Context, kind identity.ApprovalKind, at time.Time) ([]string, error)
+	// EndingSubjects returns the subjects of the approvals of kind that ended after since and
+	// whose end is owed, and of those whose expiry has come after since and by at with
+	// nothing noted of it yet.
+	EndingSubjects(ctx context.Context, kind identity.ApprovalKind, since, at time.Time) ([]string, error)
 	// ClaimEnd counts one more try of owed and sets the next to next, and reports
 	// whether it did: not when it was tried since owed was read, or is settled.
 	ClaimEnd(ctx context.Context, owed *identity.OwedEnd, next time.Time) (bool, error)

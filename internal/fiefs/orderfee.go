@@ -8,8 +8,9 @@ import (
 )
 
 // Filled is one fill as its fee is judged: its units, the price of each and the fee the broker
-// charged for it.
+// charged for it. ID is needed only where the order is settled (Fief.SettleFees).
 type Filled struct {
+	ID    FillID
 	Units kernel.Quantity
 	Price kernel.Money
 	Fee   kernel.Money
@@ -23,6 +24,36 @@ type OrderFees struct {
 	Units   kernel.Quantity
 	Limit   kernel.Money
 	Earlier []Filled
+}
+
+// SettleFees judges the fees of an order that is over once more, against the units that
+// filled: Earlier has every fill of it, in their order, and Units doesn't matter. As they were
+// booked, the fee of the whole order could explain each, also of one whose rest was cancelled
+// since, and none was judged while the schedule couldn't be read. What the schedule doesn't
+// explain is BreachPastFeeSchedule, raised as the last fill's. An order of which a fill raised
+// it before raises nothing: the owner knows that its fees are wrong. Nor does one of a fief
+// that is over. A schedule that can't be read now says nothing of a fee, and raises nothing: a
+// short outage would suspend every fief with an order that ends in it.
+func (f *Fief) SettleFees(o *OrderFees, sale bool, fees FeeSchedule) (Fief, error) {
+	over := !slices.Contains([]State{StateActive, StateSuspended, StateRevoked}, f.State) || !f.HandedOverAt.IsZero()
+	if over || len(o.Earlier) == 0 || f.toldOfFees(o.Earlier) {
+		return *f, nil
+	}
+	settled := OrderFees{Limit: o.Limit}
+	for i := range o.Earlier {
+		settled.Units = settled.Units.Add(o.Earlier[i].Units)
+	}
+	if beyond, err := f.Budget.excess(o.Earlier, &settled, sale, fees); err == nil && beyond.Sign() > 0 {
+		return f.withBudget(&f.Budget, []Breach{BreachPastFeeSchedule}, o.Earlier[len(o.Earlier)-1].ID)
+	}
+	return *f, nil
+}
+
+// toldOfFees says whether one of fills raised BreachPastFeeSchedule.
+func (f *Fief) toldOfFees(fills []Filled) bool {
+	return slices.ContainsFunc(f.Breaches, func(r BreachRecord) bool {
+		return r.Kind == BreachPastFeeSchedule && slices.ContainsFunc(fills, func(e Filled) bool { return e.ID == r.Fill })
+	})
 }
 
 // pastSchedule returns the part of f's fee that no reading of the fee schedule explains: what

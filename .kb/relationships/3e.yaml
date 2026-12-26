@@ -1567,3 +1567,45 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-beb140338df6
+  - type: verified_by
+    from: SCEN-fiefs-signed-agent-install
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:23:28.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5b4ae2607cc8
+  - type: verified_by
+    from: SCEN-fiefs-signed-agent-install
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-26T01:23:28.703Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a8c2e5de4e44
+  - type: verified_by
+    from: SCEN-fiefs-signed-agent-install
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-26T01:23:28.870Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6f05af68a3c8
+  - type: verified_by
+    from: SCEN-fiefs-signed-agent-install
+    to: TEST-ui-fief-approvals
+    created_at: 2026-12-26T01:23:28.932Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d9060543fb8
+  - type: verified_by
+    from: SCEN-fiefs-signed-agent-install
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-26T01:23:29.010Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b024534bd2b1
+  - type: verified_by
+    from: SCEN-fiefs-signed-agent-install
+    to: TEST-approval-formats
+    created_at: 2026-12-26T01:23:29.049Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82f7c3d932ac

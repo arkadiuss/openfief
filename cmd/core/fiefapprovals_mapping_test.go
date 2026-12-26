@@ -24,10 +24,14 @@ func theLeased() fiefsapp.Leased {
 	return fiefsapp.Leased{Fief: "fief-1", Agent: "agent-1", Sleeve: "sleeve-1", Thesis: "00000000000000a1", Version: thesisText(), Account: "account-1"}
 }
 
+func theInstall() fiefsapp.AgentInstall {
+	return fiefsapp.AgentInstall{UID: "uid-1", Image: "registry.example/agent:1", At: time.Date(2026, 11, 1, 9, 0, 0, 0, time.UTC)}
+}
+
 func wholeNewFief(t *testing.T) *fiefsapp.NewFief {
 	t.Helper()
 	return &fiefsapp.NewFief{
-		Leased: theLeased(), Lease: zloty(t, "5000.5"), Mode: fiefs.ModeApproveEach,
+		Leased: theLeased(), Install: theInstall(), Lease: zloty(t, "5000.5"), Mode: fiefs.ModeApproveEach,
 		Gains: fiefs.GainsCompound, Ceiling: zloty(t, "9000"), DrawdownLimit: kernel.NewDecimal(125, -1), Rules: rulesOf(t, 3),
 	}
 }
@@ -71,7 +75,7 @@ func wholeReapproval(t *testing.T) *fiefsapp.Reapproval {
 	priced, err := kernel.NewDate(2026, time.November, 30)
 	noErr(t, "the day of the oldest price", err)
 	return &fiefsapp.Reapproval{
-		Leased: theLeased(), Lease: zloty(t, "5000"),
+		Leased: theLeased(), Install: theInstall(), Lease: zloty(t, "5000"),
 		Suspension: fiefsapp.SuspensionSeen{Cause: fiefs.SuspensionLeaseBreach, Change: 14, Breaches: 2, Differences: 3, Kills: 4, Compared: time.Date(2026, 12, 1, 8, 30, 0, 0, time.UTC), Standing: []fiefsapp.StandingDifference{{
 			Kind: string(execution.DiffOverbooked), Intent: "buy 3\n", Order: "order \u202e", Instrument: ins[1], Currency: zloty(t, "1").Currency(), Short: kernel.NewDecimal(15, -1),
 			Units: quantity(7), Limit: zloty(t, "99"),

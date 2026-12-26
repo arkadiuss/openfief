@@ -347,7 +347,8 @@ func (b *Budget) Reserve(id ReservationID, r *BuyReservation, fees FeeSchedule) 
 // ReserveSale holds a sale's units and its estimated fee (D-241): the larger
 // of the fee the agent expects and the fee schedule's fee for the units at
 // the limit. It claims the units' share of the holding's exit-fee reserve,
-// pro rata to the units no other sale reserved, which moves from the holding
+// pro rata to the units no other sale reserved and rounded up as a broker
+// charges a fee (claimed), which moves from the holding
 // to the reservation and leaves the usage as it was, and reserves of the
 // lease only what the estimated fee is more than that share: nothing is
 // offset by what the units are expected to bring.
@@ -377,7 +378,7 @@ func (b *Budget) ReserveSale(id ReservationID, s *SaleReservation, fees FeeSched
 	if err != nil {
 		return Budget{}, err
 	}
-	claim, err := share(b.ExitReserve(s.Instrument), s.Units, free)
+	claim, err := claimed(b.ExitReserve(s.Instrument), s.Units, free)
 	if err != nil {
 		return Budget{}, err
 	}
@@ -675,7 +676,7 @@ func (b *Budget) nonNegative(amounts ...kernel.Money) error {
 // with shareRounding, down toward zero. Only the share is rounded; what is
 // left is the reserve less the share, exactly, so the reserve never leaks and
 // never goes negative, and what a holding keeps for its other units is never
-// less than their share.
+// less than their share, but for what a sale's is rounded up by (claimed).
 const (
 	sharePlaces   = 8
 	shareRounding = kernel.RoundDown
@@ -697,6 +698,22 @@ func share(total kernel.Money, part, whole kernel.Quantity) (kernel.Money, error
 		return kernel.Money{}, fmt.Errorf("sharing an exit-fee reserve: %w", err)
 	}
 	return kernel.NewMoney(d, total.Currency()), nil
+}
+
+// claimed returns what a sale of part of the whole units claims of their exit-fee reserve
+// total: its share, rounded up to the currency's smallest unit as the fee it pays for is
+// (scheduled), and never more than there is. So a sale isn't refused for a fraction of that
+// unit, and the last one gets what the others left.
+func claimed(total kernel.Money, part, whole kernel.Quantity) (kernel.Money, error) {
+	exact, err := share(total, part, whole)
+	if err != nil {
+		return kernel.Money{}, err
+	}
+	up, err := roundedUp(exact)
+	if err != nil {
+		return kernel.Money{}, err
+	}
+	return smaller(up, total), nil
 }
 
 // sum adds amounts of one currency, which the callers have checked.

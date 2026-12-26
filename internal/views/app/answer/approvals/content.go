@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"time"
 
 	"github.com/arkadiuss/openfief/internal/kernel"
 )
@@ -40,14 +41,15 @@ const MaxListing = 65536
 // NewFief is a new fief as the owner approves it: whose it is, the text of the thesis it
 // is for, and every term of its lease.
 type NewFief struct {
-	Fief    string `json:"fief"`
-	Agent   string `json:"agent"`
-	Sleeve  string `json:"sleeve"`
-	Thesis  Thesis `json:"thesis"`
-	Account string `json:"account"`
-	Lease   Amount `json:"lease"`
-	Mode    string `json:"mode"`
-	Gains   string `json:"gains"`
+	Fief    string      `json:"fief"`
+	Agent   string      `json:"agent"`
+	Plugin  AgentPlugin `json:"agentPlugin"`
+	Sleeve  string      `json:"sleeve"`
+	Thesis  Thesis      `json:"thesis"`
+	Account string      `json:"account"`
+	Lease   Amount      `json:"lease"`
+	Mode    string      `json:"mode"`
+	Gains   string      `json:"gains"`
 	// Ceiling is the most the lease may grow to, nil for a fief whose gains don't
 	// compound.
 	Ceiling *Amount `json:"ceiling"`
@@ -89,6 +91,33 @@ type ModeChange struct {
 	// instead. Exactly one of the two is.
 	Lease   *Amount `json:"lease"`
 	Ceiling *Amount `json:"ceiling"`
+}
+
+// AgentPlugin is the install of an agent's plugin that a fief is leased to: another one of
+// the same name isn't what the owner approved. The image is compared only until the approval
+// is taken: a later upgrade of the same install runs another one and keeps the fief.
+type AgentPlugin struct {
+	UID string `json:"uid"`
+	// Image is what it runs, quoted (Quote).
+	Image string `json:"imageQuoted"`
+	// Installed is when it was installed, in UTC as RFC 3339 to the second.
+	Installed string `json:"installedAt"`
+}
+
+// check fails with ErrContent unless every part of p says something in its one form.
+func (p *AgentPlugin) check() error {
+	if image, err := Unquote(p.Image); err != nil || image == "" || !kernel.IsRecordID(p.UID) {
+		return fmt.Errorf("%w: it doesn't say which plugin the agent is", ErrContent)
+	}
+	return checkTime(p.Installed)
+}
+
+// checkTime fails with ErrContent unless s is a time in UTC as RFC 3339 to the second.
+func checkTime(s string) error {
+	if at, err := time.Parse(time.RFC3339, s); err != nil || at.IsZero() || at.UTC().Format(time.RFC3339) != s {
+		return fmt.Errorf("%w: a time is not written as one", ErrContent)
+	}
+	return nil
 }
 
 // Thesis is one version of a thesis: its ID, the version's number and the SHA-256 of
@@ -177,7 +206,7 @@ func check(v any) error {
 	)
 	switch v := v.(type) {
 	case NewFief:
-		if err := errors.Join(checkNumber(v.DrawdownLimit), checkRuleSet(v.RuleSet)); err != nil {
+		if err := errors.Join(checkNumber(v.DrawdownLimit), checkRuleSet(v.RuleSet), v.Plugin.check()); err != nil {
 			return err
 		}
 		texts, thesis = []string{v.Fief, v.Agent, v.Sleeve, v.Account, v.Mode, v.Gains}, v.Thesis

@@ -51,10 +51,10 @@ func (o *orderApprovals) OrdersAsked(ctx context.Context) (func(execution.Intent
 	return amongOrders(subjects), nil
 }
 
-// OrdersEnding tells of an intent whether a request about its order ended and the intent isn't
-// released for it yet.
-func (o *orderApprovals) OrdersEnding(ctx context.Context) (func(execution.IntentID) bool, error) {
-	subjects, err := o.approvals.EndingSubjects(ctx, approvals.KindOrder)
+// OrdersEnding tells of an intent whether a request about its order ended after since and the
+// intent isn't released for it yet.
+func (o *orderApprovals) OrdersEnding(ctx context.Context, since time.Time) (func(execution.IntentID) bool, error) {
+	subjects, err := o.approvals.EndingSubjects(ctx, approvals.KindOrder, since)
 	if err != nil {
 		return nil, err //nolint:wrapcheck // the approvals say what failed
 	}

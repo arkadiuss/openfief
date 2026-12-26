@@ -27,6 +27,9 @@ type Leased struct {
 type NewFief struct {
 	Leased
 
+	// Install is the install of the agent's plugin that the fief is leased to.
+	Install AgentInstall
+
 	Lease kernel.Money
 	Mode  fiefs.Mode
 	Gains fiefs.Gains
@@ -88,7 +91,7 @@ func sameRuleChange(a, b *fiefs.RuleChange) bool {
 
 // Same reports whether f and g say the same, whatever way their numbers are held.
 func (f *NewFief) Same(g *NewFief) bool {
-	return f.Leased == g.Leased && f.Mode == g.Mode && f.Gains == g.Gains && f.DrawdownLimit.Equal(g.DrawdownLimit) &&
+	return f.Leased == g.Leased && f.Install.same(&g.Install) && f.Mode == g.Mode && f.Gains == g.Gains && f.DrawdownLimit.Equal(g.DrawdownLimit) &&
 		sameMoney(f.Lease, g.Lease) && sameMoney(f.Ceiling, g.Ceiling) && f.Rules.Equal(&g.Rules)
 }
 

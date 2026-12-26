@@ -158,7 +158,7 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 	d := &Decision{
 		Event: fiefs.EventApprove, Approval: terms.Approval, Thesis: terms.Thesis,
 		Asked: Asked(string(terms.Mode), string(terms.Gains), AskedMoney(terms.Ceiling), terms.DrawdownLimit.String(), string(terms.Account),
-			strconv.Itoa(terms.Thesis.Number), terms.Thesis.SHA256),
+			strconv.Itoa(terms.Thesis.Number), terms.Thesis.SHA256, cmp.Or(terms.AgentUID, "-")),
 	}
 	return s.fund(ctx, id, terms.Account, d, func(ctx context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {
 		asked := *terms
@@ -169,10 +169,11 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 			}
 			asked.Connection, d.Connection = on.Connection, on.Connection
 		}
-		var err error
-		if d.AgentUID, err = s.AgentInstall(ctx, r); err != nil {
+		agent, err := s.AgentInstall(ctx, r, asked.AgentUID)
+		if err != nil {
 			return fiefs.Fief{}, nil, err
 		}
+		d.AgentUID = agent.UID
 		next, err := r.Fief.Approve(&asked)
 		return next, nil, err //nolint:wrapcheck // the caller says which change failed
 	})
@@ -180,7 +181,8 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 
 // ChangeLease changes an active fief's lease on the owner's approval by
 // (fiefs.Fief.ChangeLease). A raise is checked against the sleeve's cash and the
-// account's as a new fief is; lowering isn't, since it only makes room. The approval is used once,
+// account's as a new fief is, and only for the agent the fief is leased to (SameAgent);
+// lowering isn't, since it only makes room. The approval is used once,
 // as Approve says, so repeating an old change never undoes a later one.
 func (s *Fiefs) ChangeLease(ctx context.Context, id fiefs.ID, l fiefs.Lease, by fiefs.Approval) error {
 	d := &Decision{Event: fiefs.EventChangeLease, Approval: by, Asked: AskedMoney(l.Amount())}
@@ -190,7 +192,10 @@ func (s *Fiefs) ChangeLease(ctx context.Context, id fiefs.ID, l fiefs.Lease, by 
 			return fiefs.Fief{}, nil, err
 		}
 		next, after, err := r.Fief.ChangeLease(l, by, &now)
-		return next, ValueAround(&now, &after), err
+		if err != nil {
+			return fiefs.Fief{}, nil, err //nolint:wrapcheck // the caller says which change failed
+		}
+		return next, ValueAround(&now, &after), s.raiseFor(ctx, r, l)
 	})
 }
 

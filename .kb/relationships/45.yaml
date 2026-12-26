@@ -1700,6 +1700,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-998bd8a9a6d0
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefapprovals-signedplugin
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-26T01:25:03.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7915e3c7403
+  - type: implements
+    from: SYM-approval-cmd-core-fiefapprovals-signedplugin
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:25:03.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35d6f6ce8c8f
   - type: implements
     from: SYM-fp-views-fieftradable
     to: REQ-ui-fief-without-price

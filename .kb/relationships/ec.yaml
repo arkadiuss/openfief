@@ -1763,6 +1763,83 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b1b95243c06b
+  - type: verified_by
+    from: SCEN-execution-listed-order-ends-by-list
+    to: TEST-core-gateway-settling
+    created_at: 2026-12-24T17:07:12.484Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-84ee3116601c
+  - type: verified_by
+    from: SCEN-execution-listed-order-ends-by-list
+    to: TEST-core-gateway-random-faults
+    created_at: 2026-12-24T17:07:12.723Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1586f84fdf5
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-leaves
+    to: TEST-core-fief-approvals-mapping
+    created_at: 2026-12-24T14:52:36.268Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3181463cd134
+  - type: verified_by
+    from: SCEN-fiefs-worth-shown
+    to: TEST-core-fief-reapproval
+    created_at: 2026-12-25T02:33:55.438Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5ad55bd6ab6
+  - type: verified_by
+    from: SCEN-fiefs-worth-shown
+    to: TEST-approval-reapproval-format
+    created_at: 2026-12-25T02:33:55.569Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c51254195331
+  - type: verified_by
+    from: SCEN-fiefs-worth-shown
+    to: TEST-ui-fief-reapproval
+    created_at: 2026-12-25T02:33:55.686Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-951216f595ec
+  - type: covered_by
+    from: SYM-approval-execution-app-askingorders-neworderasking
+    to: TEST-core-order-approval
+    created_at: 2026-12-25T13:57:14.873Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8bfa842ae720
+  - type: implements
+    from: SYM-approval-execution-app-askingorders-neworderasking
+    to: REQ-execution-order-asked
+    created_at: 2026-12-25T13:57:15.369Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4f5e9fd9ded
+  - type: specified_by
+    from: REQ-core-audit-kill-without-session
+    to: SCEN-core-audit-kill-without-session
+    created_at: 2026-12-25T07:39:55.101Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e82f714f99ec
+  - type: covered_by
+    from: SYM-gateway-execution-app-handorders-handorders-fitting
+    to: TEST-core-hand-orders
+    created_at: 2026-12-25T15:59:36.705Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-489805400d1d
+  - type: implements
+    from: SYM-gateway-execution-app-handorders-handorders-fitting
+    to: REQ-execution-hand-match
+    created_at: 2026-12-25T15:59:36.813Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f4605f618feb
   - type: specified_by
     from: REQ-execution-fief-scope-rules
     to: SCEN-execution-fief-scope-rules
@@ -1868,20 +1945,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8c866919ffc1
-  - type: verified_by
-    from: SCEN-execution-listed-order-ends-by-list
-    to: TEST-core-gateway-settling
-    created_at: 2026-12-24T17:07:12.484Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-84ee3116601c
-  - type: verified_by
-    from: SCEN-execution-listed-order-ends-by-list
-    to: TEST-core-gateway-random-faults
-    created_at: 2026-12-24T17:07:12.723Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b1586f84fdf5
   - type: implements
     from: SYM-tradeatt-internal-execution-postgres-needsowner-listed
     to: REQ-attention-agent-trading
@@ -1896,69 +1959,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6b52ba6f69dc
-  - type: executable_for
-    from: SYM-approval-cmd-core-fiefapprovals-mapping-test-leaves
-    to: TEST-core-fief-approvals-mapping
-    created_at: 2026-12-24T14:52:36.268Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-3181463cd134
-  - type: verified_by
-    from: SCEN-fiefs-worth-shown
-    to: TEST-core-fief-reapproval
-    created_at: 2026-12-25T02:33:55.438Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-b5ad55bd6ab6
-  - type: verified_by
-    from: SCEN-fiefs-worth-shown
-    to: TEST-approval-reapproval-format
-    created_at: 2026-12-25T02:33:55.569Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-c51254195331
-  - type: verified_by
-    from: SCEN-fiefs-worth-shown
-    to: TEST-ui-fief-reapproval
-    created_at: 2026-12-25T02:33:55.686Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-951216f595ec
-  - type: covered_by
-    from: SYM-approval-execution-app-askingorders-neworderasking
-    to: TEST-core-order-approval
-    created_at: 2026-12-25T13:57:14.873Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-8bfa842ae720
-  - type: implements
-    from: SYM-approval-execution-app-askingorders-neworderasking
-    to: REQ-execution-order-asked
-    created_at: 2026-12-25T13:57:15.369Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e4f5e9fd9ded
-  - type: specified_by
-    from: REQ-core-audit-kill-without-session
-    to: SCEN-core-audit-kill-without-session
-    created_at: 2026-12-25T07:39:55.101Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e82f714f99ec
-  - type: covered_by
-    from: SYM-gateway-execution-app-handorders-handorders-fitting
-    to: TEST-core-hand-orders
-    created_at: 2026-12-25T15:59:36.705Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-489805400d1d
-  - type: implements
-    from: SYM-gateway-execution-app-handorders-handorders-fitting
-    to: REQ-execution-hand-match
-    created_at: 2026-12-25T15:59:36.813Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-f4605f618feb
   - type: covered_by
     from: SYM-m1-execution-postgres-attempts-store-giveback
     to: TEST-core-fief-rate-flood
@@ -1980,6 +1980,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bed1b2f4a886
+  - type: executable_for
+    from: SYM-approval-cmd-core-orderfees-test-testsettlingjudgestheordersfees
+    to: TEST-core-order-fees
+    created_at: 2026-12-26T01:22:31.473Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d3a4d69b032
   - type: covered_by
     from: SYM-rights-cmd-core-viewplugingate-grantsswept-done
     to: TEST-core-view-plugins-after-sweep

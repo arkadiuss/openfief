@@ -360,7 +360,7 @@ func (s *step) events(at time.Time) []fiefsapp.Event {
 		}
 	}
 	for _, b := range s.next.Breaches[len(s.was.Fief.Breaches):] {
-		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: fill})
+		add(fiefsapp.Event{Kind: "breach." + string(b.Kind), Fill: b.Fill})
 	}
 	told := s.told()
 	for i := range told {

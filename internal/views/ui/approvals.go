@@ -510,6 +510,12 @@ func refusedWords(rule string) string {
 	switch rule {
 	case "changed_since":
 		return "Something this request names changed after you were asked, such as the fief itself or what you settled by hand. Nothing was done. Look at it as it is now, and ask again."
+	case "agent_installed":
+		return "The fief's agent isn't installed, so nobody would be there to use its money. Nothing was done. Install the agent's plugin, and ask again."
+	case "agent_replaced":
+		return "The plugin of the fief's agent was installed again, so it is another agent than the one you were asked about, or the one the fief is leased to. " +
+			"Nothing was done. The new one can do nothing with the fief unless you approve a request that names it. " +
+			"If the fief is active, kill the agent, clear the kill, and make the fief active again: that request names the new one."
 	case "too_much_by_hand":
 		return "One request can't name every order and fill you have to judge, so this fief can't be made active again. " +
 			"Either you settled too much by hand since you last approved it, or the name that an agent or a broker gave an order or a fill is too long. Nothing was done. " +
@@ -545,12 +551,12 @@ func refusedOrderWords(rule string) string {
 // orderRules say what an order that a pre-trade rule denies has against it, by the rule's ID.
 func orderRules() map[string]string {
 	return map[string]string{
-		"instrument.allow-list": "they no longer name its instrument",
+		"instrument.allow-list": "they no longer let the agent buy its instrument",
 		"price-band":            "its limit price is too far from the latest price",
 		"no-leverage":           "the fief hasn't the money, or the units, for it",
 		"minimum-liquidity":     "its instrument trades too little for its size",
 		"scope.side":            "they no longer allow its side",
-		"scope.max-notional":    "it is larger than one order may be",
+		"scope.max-notional":    "it is larger than one purchase may be",
 		"scope.expiry":          "they have ended",
 	}
 }
@@ -565,6 +571,9 @@ func notTakenWords(why *identityv1.ApprovalNotTaken) string {
 		return "Not approved: the kill hasn't stopped every fief it reaches yet. It goes on by itself, so approve this request again a little later. " +
 			"Nothing was done and your signature was dropped."
 	}
+	if words := waitingForAgentWords(why.GetRule()); words != "" {
+		return "Not approved: " + words + " Then approve this request again. Nothing was done and your signature was dropped."
+	}
 	const again = "Nothing was done and your signature was dropped. The order still waits, so you can approve it again until this request ends."
 	switch {
 	case why.GetRule() == "pre_trade_rules":
@@ -576,6 +585,18 @@ func notTakenWords(why *identityv1.ApprovalNotTaken) string {
 	}
 	return "Not approved: the rule “" + why.GetRule() + "” can't be checked now (“" + why.GetReason() +
 		"”). Nothing was done and your signature was dropped. The request still waits, so you can try again later."
+}
+
+// waitingForAgentWords says what the owner does first about a request that waits for its fief's
+// agent by the rule, and nothing for any other rule.
+func waitingForAgentWords(rule string) string {
+	switch rule {
+	case "agents":
+		return "agents are off. Turn them on in Settings first."
+	case "agent_installed":
+		return "OpenFief doesn't know yet which agents are installed. Wait a little."
+	}
+	return ""
 }
 
 // denyApproval denies an open request (DenyApproval). It takes no passkey, since a

@@ -9,5 +9,7 @@ origin:
   recorded_at: '2026-12-25T17:20:30.800Z'
 id: FACT-SUBJECT-EXECUTION-ORDERS-ASKED
 type: fact
+distinct_from:
+  - execution.order_asked
 ---
 The limit of a fief's requests to approve an order that are open at once. Not how many requests of a kind may be.

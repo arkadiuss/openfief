@@ -679,8 +679,8 @@ func TestFiefCannotUseItsWholeLeaseWithoutItsExit(t *testing.T) {
 
 // TestExitFeeReserveIsHeldPerHolding checks that the exit-fee reserve moves
 // pro rata: a buy's partial fills move their units' share to the holding, a
-// sale claims its units' share of what no other sale claimed, rounded once,
-// down, to 8 places, the rest staying exactly, and a sale of the last units
+// sale claims its units' share of what no other sale claimed, rounded up to the
+// smallest unit of the currency, the rest staying exactly, and a sale of the last units
 // releases what is left.
 func TestExitFeeReserveIsHeldPerHolding(t *testing.T) {
 	t.Parallel()
@@ -695,11 +695,11 @@ func TestExitFeeReserveIsHeldPerHolding(t *testing.T) {
 
 	b = must(t)(b.ReserveSale("s-1", saleReservation(t, 1, "100", "0"), noFees()))
 	r, _ := b.Reservation("s-1")
-	equalMoney(t, "claimed for one unit", r.Exit, pln(t, "3.33333333"))
-	equalMoney(t, "left for two", b.ExitReserve(testa(t)), pln(t, "6.66666667"))
+	equalMoney(t, "claimed for one unit", r.Exit, pln(t, "3.34"))
+	equalMoney(t, "left for two", b.ExitReserve(testa(t)), pln(t, "6.66"))
 	b = must(t)(b.ReserveSale("s-2", saleReservation(t, 2, "100", "0"), noFees()))
 	r, _ = b.Reservation("s-2")
-	equalMoney(t, "claimed for the other two", r.Exit, pln(t, "6.66666667"))
+	equalMoney(t, "claimed for the other two", r.Exit, pln(t, "6.66"))
 	equalMoney(t, "left", b.ExitReserve(testa(t)), pln(t, "0"))
 
 	b, _ = mustBook(t)(b.Sell("s-1", sale(t, 1, "100", "100", "1"), noFees()))
@@ -707,13 +707,13 @@ func TestExitFeeReserveIsHeldPerHolding(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	equalMoney(t, "released with the sold unit", released.Exit, pln(t, "2.33333333"))
+	equalMoney(t, "released with the sold unit", released.Exit, pln(t, "2.34"))
 	b, released, err = b.Release("s-2")
 	if err != nil {
 		t.Fatal(err)
 	}
-	equalMoney(t, "returned with the unsold units", released.Returned, pln(t, "6.66666667"))
-	equalMoney(t, "holding", b.ExitReserve(testa(t)), pln(t, "6.66666667"))
+	equalMoney(t, "returned with the unsold units", released.Returned, pln(t, "6.66"))
+	equalMoney(t, "holding", b.ExitReserve(testa(t)), pln(t, "6.66"))
 	b, _ = sellAll(t, &b)
 	if !b.ExitReserve(testa(t)).IsZero() || !b.Settled() {
 		t.Errorf("a holding sold to none keeps %s of exit-fee reserve", b.ExitReserve(testa(t)))
@@ -1234,7 +1234,7 @@ func TestRestoreExitReserveNeedsSettledBooks(t *testing.T) {
 
 // TestExitShortfallsHaveNoRoundingDust checks that a holding whose sales paid
 // no fee from its exit-fee reserve lacks nothing, however its shares were
-// rounded: 10 PLN for 3 units, claimed 6.66666666 PLN for 2 and the rest for
+// rounded: 10 PLN for 3 units, claimed 6.67 PLN for 2 and the rest for
 // 1, which sells, and then for the other 2, which are cancelled.
 func TestExitShortfallsHaveNoRoundingDust(t *testing.T) {
 	t.Parallel()
@@ -1249,7 +1249,7 @@ func TestExitShortfallsHaveNoRoundingDust(t *testing.T) {
 	if gaps := b.ExitShortfalls(); len(gaps) != 0 {
 		t.Errorf("ExitShortfalls = %+v; want none", gaps)
 	}
-	equalMoney(t, "exit-fee reserve", b.ExitReserve(testa(t)), pln(t, "6.66666666"))
+	equalMoney(t, "exit-fee reserve", b.ExitReserve(testa(t)), pln(t, "6.67"))
 }
 
 // TestFillWithoutAFeeSchedule checks that a fill past its reservation is booked

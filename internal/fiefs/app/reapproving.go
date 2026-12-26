@@ -19,6 +19,9 @@ import (
 type Reapproval struct {
 	Leased
 
+	// Install is the install of the agent's plugin that the fief is leased to from then on.
+	Install AgentInstall
+
 	// Lease is the fief's lease, which a reactivation doesn't change.
 	Lease      kernel.Money
 	Suspension SuspensionSeen
@@ -131,7 +134,7 @@ type AnsweredFill struct {
 // Same reports whether r and s say the same but for what moves by itself: what the fief was
 // worth when the owner was asked, and when its books were last compared with the broker.
 func (r *Reapproval) Same(s *Reapproval) bool {
-	return r.Leased == s.Leased && r.Suspension.same(&s.Suspension) && r.sameTerms(s) &&
+	return r.Leased == s.Leased && r.Install.same(&s.Install) && r.Suspension.same(&s.Suspension) && r.sameTerms(s) &&
 		slices.EqualFunc(r.Orders, s.Orders, func(a, b SettledOrder) bool { return a.same(&b) }) &&
 		slices.EqualFunc(r.Fills, s.Fills, func(a, b AnsweredFill) bool { return a.same(&b) })
 }
@@ -267,8 +270,16 @@ func (a *Asking) reapproval(id fiefs.ID, terms *ReapprovalTerms, seen *Reapprova
 			if err != nil {
 				return nil, err
 			}
+			signed := ""
+			if seen != nil {
+				signed = seen.Install.UID
+			}
+			agent, err := a.fiefs.AgentInstall(ctx, r, signed)
+			if err != nil {
+				return nil, err
+			}
 			out := &Reapproval{
-				Leased: leased(r), Lease: r.Fief.Budget.Lease().Amount(),
+				Leased: leased(r), Install: agent, Lease: r.Fief.Budget.Lease().Amount(),
 				Suspension: SuspensionSeen{
 					Cause: r.Fief.Suspension, Change: r.Version, Breaches: len(r.Fief.Breaches), Differences: judged.Differences,
 					Compared: judged.Compared, Standing: judged.Standing, Kills: kills,
@@ -325,7 +336,7 @@ func (a *Asking) worth(ctx context.Context, r *Record) (WorthSeen, error) {
 // reactivation returns r as the domain takes it, on the owner's approval by.
 func (r *Reapproval) reactivation(by fiefs.Approval) *fiefs.Reactivation {
 	out := &fiefs.Reactivation{
-		Approval: by, Mode: r.To.Mode, TopUp: r.TopUp, Restore: r.Restore, Rules: r.RuleChange,
+		Approval: by, AgentUID: r.Install.UID, Mode: r.To.Mode, TopUp: r.TopUp, Restore: r.Restore, Rules: r.RuleChange,
 		Settings: &fiefs.Settings{Gains: r.To.Gains, Ceiling: r.To.Ceiling, DrawdownLimit: r.To.DrawdownLimit},
 	}
 	for i := range r.Orders {

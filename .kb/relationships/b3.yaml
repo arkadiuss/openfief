@@ -1448,3 +1448,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e362721d257c
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-checktime
+    to: TEST-approval-formats
+    created_at: 2026-12-26T01:26:20.032Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-00ba9745e356
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-checktime
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:26:20.186Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c564fce768b7

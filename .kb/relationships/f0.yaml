@@ -1637,6 +1637,20 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b7a637a5cc96
+  - type: covered_by
+    from: SYM-approval-fiefs-app-agentinstalls-agentinstall-same
+    to: TEST-core-fief-approvals
+    created_at: 2026-12-26T01:24:01.883Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f665864da21
+  - type: implements
+    from: SYM-approval-fiefs-app-agentinstalls-agentinstall-same
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:24:02.092Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2d24cbf0ce7f
   - type: executable_for
     from: SYM-fq-test-eodhd-testanunreadableusagewaitsfortheevening
     to: TEST-plugins-eodhd-later

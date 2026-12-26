@@ -83,11 +83,11 @@ func TestRuleChangeInWords(t *testing.T) {
 	words, _ := wordsOf(t, approvals.KindRuleChange, c)
 	for _, want := range []ApprovalFact{
 		{"Its rules so far", "Version 3 of them, which you saw"},
-		{"Instrument it may trade", `PL0000000001 ("AAA") (as before)`},
-		{"Instrument it may trade", `PL0000000003 ("CCC"). Before: not allowed`},
-		{"Instrument it may no longer trade", `PL0000000002 ("B&B")`},
+		{"Instrument it may buy", `PL0000000001 ("AAA") (as before)`},
+		{"Instrument it may buy", `PL0000000003 ("CCC"). Before: not allowed`},
+		{"Instrument it may no longer buy", `PL0000000002 ("B&B")`},
 		{"Sides", "Its agent can only buy. Before: Its agent can buy and sell"},
-		{"Largest order", "2000 PLN at its limit price (as before)"},
+		{"Largest purchase", "2000 PLN at its limit price (as before)"},
 		{"Turnover of an instrument", "Not looked at: you set the least at 0 PLN. Before: At least 1000 PLN a day on average over the last 20 trading days"},
 	} {
 		if !slices.Contains(words.Facts, want) {
@@ -100,7 +100,7 @@ func TestRuleChangeInWords(t *testing.T) {
 	} {
 		c.Rules = approvals.Rules{Change: "fiefs.rule-change.v1\n" + seen + "\n" + signedRuleSet()}
 		words, _ = wordsOf(t, approvals.KindRuleChange, c)
-		if !slices.Contains(words.Facts, ApprovalFact{"Its rules so far", want}) || !slices.Contains(words.Facts, ApprovalFact{"Instrument it may trade", `PL0000000001 ("AAA")`}) {
+		if !slices.Contains(words.Facts, ApprovalFact{"Its rules so far", want}) || !slices.Contains(words.Facts, ApprovalFact{"Instrument it may buy", `PL0000000001 ("AAA")`}) {
 			t.Errorf("without rules that hold, and %s, the view says %+v", seen, words.Facts)
 		}
 	}

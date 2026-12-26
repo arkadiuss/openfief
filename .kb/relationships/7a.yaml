@@ -1763,3 +1763,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9420ac1e5a69
+  - type: covered_by
+    from: SYM-approval-views-app-answer-approvals-content-agentplugin
+    to: TEST-approval-formats
+    created_at: 2026-12-26T01:25:52.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99d6e5166e8c
+  - type: implements
+    from: SYM-approval-views-app-answer-approvals-content-agentplugin
+    to: REQ-fiefs-signed-agent-install
+    created_at: 2026-12-26T01:25:52.895Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8ce0d1b7ee5

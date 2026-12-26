@@ -357,8 +357,11 @@ type Money interface {
 	// ends. It comes before the kills over the fief and the fief itself.
 	LockCash(ctx context.Context, fief fiefs.ID) error
 	// AgentInstall returns the install of its agent's plugin that an approval leases the
-	// fief to, and fails when there is none and while it can't tell.
-	AgentInstall(ctx context.Context, r *fiefsapp.Record) (string, error)
+	// fief to, and fails when there is none, when it isn't the one signed names, if any, and
+	// while it can't tell.
+	AgentInstall(ctx context.Context, r *fiefsapp.Record, signed string) (fiefsapp.AgentInstall, error)
+	// SameAgent fails unless the agent installed now is the one the fief is leased to.
+	SameAgent(ctx context.Context, r *fiefsapp.Record) error
 	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't
 	// cover it as next, active again (D-285), and with fiefsapp.ErrSleeveCash when its
 	// sleeve can't afford the top-up in it, if there is one (D-238).
