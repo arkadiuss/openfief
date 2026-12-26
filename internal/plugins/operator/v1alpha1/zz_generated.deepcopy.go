@@ -329,6 +329,11 @@ func (in *PluginStatus) DeepCopyInto(out *PluginStatus) {
 		*out = new(PluginSpec)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.LastDeployed != nil {
+		in, out := &in.LastDeployed, &out.LastDeployed
+		*out = new(PluginSpec)
+		(*in).DeepCopyInto(*out)
+	}
 	if in.Effective != nil {
 		in, out := &in.Effective, &out.Effective
 		*out = new(Permissions)

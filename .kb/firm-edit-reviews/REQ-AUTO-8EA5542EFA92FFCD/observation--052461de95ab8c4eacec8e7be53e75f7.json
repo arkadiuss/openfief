@@ -4,10 +4,10 @@
   "sourceFile": "internal/plugins/operator/status.go",
   "symbol": "observation",
   "verdict": "keeps",
-  "note": "Keeps: an upgrade that requests more still waits for its approval; the new field can only keep a version from running. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: it only also carries the version that ran before, which is no upgrade. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:9e31a7461ef8cfe6a1227e8925f0280f61ab28edc7a46ea0ba006dd97ed11d6f",
-  "codeHash": "sha256:9afbd2f3b9cd6ce8d116b86bd0710994ddf402a48b51a07ef5815daa67095a61",
+  "codeHash": "sha256:0346b7ad66797c422ef04d32098a661559307e05174c768e9f86f59f3cb6e74b",
   "startLine": 47,
-  "endLine": 73,
-  "recordedAt": "2026-12-26T17:48:43.580Z"
+  "endLine": 76,
+  "recordedAt": "2026-12-26T19:12:07.205Z"
 }

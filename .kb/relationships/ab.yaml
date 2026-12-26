@@ -1749,3 +1749,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c74cf74eb0b
+  - type: specified_by
+    from: REQ-operator-runs-again-after-outage
+    to: SCEN-operator-runs-again-after-outage
+    created_at: 2026-12-26T18:53:23.969Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-87fbeb45a7e9

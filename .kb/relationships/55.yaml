@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8be4b6fbaf90
+  - type: executable_for
+    from: SYM-m1-plugins-operator-reinstall-test-foreigndeployment
+    to: TEST-operator-name-taken
+    created_at: 2026-12-26T18:56:09.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-725b73d15985

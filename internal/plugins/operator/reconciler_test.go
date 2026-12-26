@@ -332,6 +332,10 @@ func TestReconcile(t *testing.T) {
 		t.Parallel()
 		testNameTaken(t, tc, signed)
 	})
+	t.Run("a version that ran starts again after an outage while an upgrade waits", func(t *testing.T) {
+		t.Parallel()
+		testRunsAgain(t, tc, signed)
+	})
 	t.Run("an instance never mounts another's Secret", func(t *testing.T) {
 		t.Parallel()
 		testSharedSecret(t, tc, signed)

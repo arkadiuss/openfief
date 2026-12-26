@@ -1840,3 +1840,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dbe3111bc9d3
+  - type: executable_for
+    from: SYM-m1-plugins-operator-runsagain-test-unreachableregistry
+    to: TEST-operator-runs-again
+    created_at: 2026-12-26T18:54:45.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3aa66f9f4450

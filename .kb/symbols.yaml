@@ -367344,3 +367344,88 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-operator-name-taken
+  - id: SYM-m1-plugins-operator-status-observation-maypass
+    title: observation.mayPass
+    status: active
+    sourceFile: internal/plugins/operator/status.go
+    origin:
+      kind: agent
+      ref: Author decisions D-16 and D-27 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T18:52:22.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-runs-again
+      - type: implements
+        target: REQ-operator-runs-again-after-outage
+  - id: SYM-m1-plugins-operator-reconciler-lastran
+    title: lastRan
+    status: active
+    sourceFile: internal/plugins/operator/reconciler.go
+    origin:
+      kind: agent
+      ref: Author decisions D-16 and D-27 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T18:52:22.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-runs-again
+      - type: implements
+        target: REQ-operator-runs-again-after-outage
+  - id: SYM-m1-plugins-operator-runsagain-test-unreachableregistry
+    title: unreachableRegistry
+    status: active
+    sourceFile: internal/plugins/operator/runsagain_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-16 and D-27 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T18:52:22.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-operator-runs-again
+  - id: SYM-m1-plugins-operator-runsagain-test-unreachableregistry-verifyimage
+    title: unreachableRegistry.VerifyImage
+    status: active
+    sourceFile: internal/plugins/operator/runsagain_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-16 and D-27 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T18:52:22.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-runs-again
+  - id: SYM-m1-plugins-operator-runsagain-test-testrunsagain
+    title: testRunsAgain
+    status: active
+    sourceFile: internal/plugins/operator/runsagain_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-16 and D-27 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T18:52:22.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-runs-again
+  - id: SYM-m1-plugins-operator-runsagain-test-testcluster-lastran
+    title: testCluster.lastRan
+    status: active
+    sourceFile: internal/plugins/operator/runsagain_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-16 and D-27 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T18:52:22.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-runs-again
+  - id: SYM-m1-plugins-operator-reinstall-test-foreigndeployment
+    title: foreignDeployment
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-16 and D-27 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T18:52:22.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-name-taken

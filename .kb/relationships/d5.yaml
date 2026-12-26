@@ -1427,3 +1427,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5fafb2a3ec85
+  - type: executable_for
+    from: SYM-m1-plugins-operator-runsagain-test-unreachableregistry-verifyimage
+    to: TEST-operator-runs-again
+    created_at: 2026-12-26T18:55:05.604Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8e3ecdc01fbe

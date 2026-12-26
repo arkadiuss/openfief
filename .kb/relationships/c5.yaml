@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-904a77113efc
+  - type: executable_for
+    from: SYM-m1-plugins-operator-runsagain-test-testrunsagain
+    to: TEST-operator-runs-again
+    created_at: 2026-12-26T18:55:26.159Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32f64da16acd

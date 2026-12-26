@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-AUTO-0F49083BE9F08807",
+  "sourceFile": "internal/plugins/operator/v1alpha1/zz_generated.deepcopy.go",
+  "symbol": "PluginStatus.DeepCopyInto",
+  "verdict": "keeps",
+  "note": "Keeps: generated; it copies the added field too. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:6c6fd870fce51d054058c15ac63f5376f597ee9754bf6fa85ca589ce9ab037d3",
+  "codeHash": "sha256:86eff60a8cfe9378f9b803dcc56ccddc7e3f1c447252332645b20efa6e8df29a",
+  "startLine": 318,
+  "endLine": 357,
+  "recordedAt": "2026-12-26T19:12:07.205Z"
+}
