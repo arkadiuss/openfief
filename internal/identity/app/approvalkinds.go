@@ -39,7 +39,7 @@ var (
 // the rules of the context that asks for it.
 //
 // Whoever adds a kind says what becomes of its approval when the passkey that signed it is
-// removed before anything acted on it (D-276). A kind whose approval is used first and acted
+// removed, or the owner takes every approval back, before anything acted on it (D-276). A kind whose approval is used first and acted
 // on later, as a new fief is approved and then activated, or as an order would be that is
 // approved and not sent yet, needs a Voider of its own, and has to ask Approvals.HoldSigner
 // in the transaction that acts on it. Nothing can check that for it.
@@ -85,9 +85,10 @@ type ApprovalRules struct {
 	// its change. Nil is for a kind that holds nothing.
 	Ender ApprovalEnder
 	// Voider takes back what a used approval of the kind did, as far as nothing acted on
-	// it yet, when the passkey that signed it is removed (D-276). Nil is for a kind whose
+	// it yet, when the passkey that signed it is removed or the owner takes every approval
+	// back (D-276), which Approvals.TakenBack tells apart. Nil is for a kind whose
 	// approval is acted on as it is used, so that it stands. It is called as an Ender is,
-	// with the approval used: after the removal, which waits for nobody, in a transaction
+	// with the approval used: after that, which waits for nobody, in a transaction
 	// of its own, and again until it returns nil.
 	Voider ApprovalEnder
 	// Unacted returns the used approvals of the kind that may not have been acted on yet, for

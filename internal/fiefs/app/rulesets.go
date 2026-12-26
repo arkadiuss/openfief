@@ -172,7 +172,7 @@ func (s *Fiefs) addRuleSet(ctx context.Context, id fiefs.ID, r *StoredRuleSet) e
 
 // standsApproved fails with ErrNoRuleSet unless the approved fief id has a rule set in
 // force (StoredRuleSet.InForce), and with ErrSignerGone unless the passkey that signed it
-// still works, which it then does until the transaction ends. An approved fief's rule set
+// still works and the owner hasn't taken it back, which holds until the transaction ends. An approved fief's rule set
 // is of the approval that approved it, since only a fief activated since gets another. The
 // caller holds the fief.
 func (s *Fiefs) standsApproved(ctx context.Context, id fiefs.ID) error {

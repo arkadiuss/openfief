@@ -354315,6 +354315,240 @@ symbols:
         target: TEST-core-order-requests
       - type: implements
         target: REQ-execution-order-request-ends
+  - id: SYM-approval-identity-app-approvalends-auth-endround
+    title: Auth.endRound
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:17:18.895Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals-taken-back
+      - type: covered_by
+        target: TEST-identity-approval-voiding-app
+      - type: implements
+        target: REQ-identity-approvals-taken-back
+  - id: SYM-approval-identity-app-approvalends-auth-owevoidsof
+    title: Auth.oweVoidsOf
+    status: active
+    sourceFile: internal/identity/app/approvalends.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:17:28.258Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals-taken-back
+      - type: covered_by
+        target: TEST-identity-approval-voiding-app
+      - type: implements
+        target: REQ-identity-approvals-taken-back
+  - id: SYM-approval-identity-app-approvalsigner-approvals-takenback
+    title: Approvals.TakenBack
+    status: active
+    sourceFile: internal/identity/app/approvalsigner.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:17:37.713Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals-taken-back
+      - type: covered_by
+        target: TEST-identity-approval-voiding-app
+      - type: implements
+        target: REQ-identity-approvals-taken-back
+  - id: SYM-approval-identity-postgres-approvals-approvaltable-takenback
+    title: approvalTable.TakenBack
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:17:48.632Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals-taken-back
+      - type: covered_by
+        target: TEST-identity-approval-signer
+      - type: implements
+        target: REQ-identity-approvals-taken-back
+  - id: SYM-approval-identity-postgres-approvals-approvaltable-usedinendedround
+    title: approvalTable.UsedInEndedRound
+    status: active
+    sourceFile: internal/identity/postgres/approvals.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:18:02.164Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approvals-taken-back
+      - type: covered_by
+        target: TEST-identity-approval-signer
+      - type: implements
+        target: REQ-identity-approvals-taken-back
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-takenback
+    title: memAuthStore.TakenBack
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:18:15.353Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-voiding-app
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-usedinendedround
+    title: memAuthStore.UsedInEndedRound
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:18:27.511Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-voiding-app
+  - id: SYM-approval-identity-app-approvalstore-test-memauthstore-usedwhere
+    title: memAuthStore.usedWhere
+    status: active
+    sourceFile: internal/identity/app/approvalstore_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:18:39.697Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-voiding-app
+  - id: SYM-approval-identity-app-approvalvoiding-test-testtakingbackvoidswhatusedapprovalsdid
+    title: TestTakingBackVoidsWhatUsedApprovalsDid
+    status: active
+    sourceFile: internal/identity/app/approvalvoiding_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:18:53.042Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-voiding-app
+  - id: SYM-approval-identity-postgres-approvalsigner-test-testtakingbackagainstaheldrequest
+    title: TestTakingBackAgainstAHeldRequest
+    status: active
+    sourceFile: internal/identity/postgres/approvalsigner_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:19:04.731Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-signer
+  - id: SYM-approval-identity-postgres-approvalsigner-test-approvalworld-signsinagain
+    title: approvalWorld.signsInAgain
+    status: active
+    sourceFile: internal/identity/postgres/approvalsigner_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:19:14.457Z
+    relationships:
+      - type: executable_for
+        target: TEST-identity-approval-signer
+  - id: SYM-approval-views-ui-passkeycheck-test-testsignouttakesapprovalsback
+    title: TestSignOutTakesApprovalsBack
+    status: active
+    sourceFile: internal/views/ui/passkeycheck_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:19:25.318Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-passkey-check
+  - id: SYM-approval-cmd-core-fieftakingback-test-fiefapprovalworld-takesback
+    title: fiefApprovalWorld.takesBack
+    status: active
+    sourceFile: cmd/core/fieftakingback_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:19:36.889Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals-taken-back
+  - id: SYM-approval-cmd-core-fieftakingback-test-fiefapprovalworld-returns
+    title: fiefApprovalWorld.returns
+    status: active
+    sourceFile: cmd/core/fieftakingback_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:19:47.414Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals-taken-back
+  - id: SYM-approval-cmd-core-fieftakingback-test-testtakingbackvoidstheapprovedfief
+    title: TestTakingBackVoidsTheApprovedFief
+    status: active
+    sourceFile: cmd/core/fieftakingback_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:19:57.285Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals-taken-back
+  - id: SYM-approval-cmd-core-fieftakingback-test-testnoactivationoncetakenback
+    title: TestNoActivationOnceTakenBack
+    status: active
+    sourceFile: cmd/core/fieftakingback_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:20:08.104Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals-taken-back
+  - id: SYM-approval-cmd-core-fieftakingback-test-testtakingbackcrossestheactivation
+    title: TestTakingBackCrossesTheActivation
+    status: active
+    sourceFile: cmd/core/fieftakingback_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:20:17.804Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals-taken-back
+  - id: SYM-approval-cmd-core-fieftakingback-test-testtakingbackendseveryrequest
+    title: TestTakingBackEndsEveryRequest
+    status: active
+    sourceFile: cmd/core/fieftakingback_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:20:27.547Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals-taken-back
+  - id: SYM-approval-cmd-core-fieftakingback-test-testtakingbackstopsanunsentorder
+    title: TestTakingBackStopsAnUnsentOrder
+    status: active
+    sourceFile: cmd/core/fieftakingback_test.go
+    origin:
+      kind: agent
+      ref: Coordinator session's brief on what a kill and a sign-out end, 2026-12-25
+      recorded_at: 2026-12-26T01:20:36.762Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approvals-taken-back
   - id: SYM-rights-cmd-core-auth-cachedcallers
     title: cachedCallers
     status: active

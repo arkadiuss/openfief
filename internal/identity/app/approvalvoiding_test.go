@@ -2,6 +2,7 @@ package app_test
 
 import (
 	"context"
+	"errors"
 	"slices"
 	"testing"
 	"time"
@@ -100,4 +101,37 @@ func TestRemovalOwesOnlyWhatWasntActedOn(t *testing.T) {
 			}
 		})
 	}
+}
+
+// TestTakingBackVoidsWhatUsedApprovalsDid checks that the contexts whose used approvals may not
+// have been acted on take them back once the owner signs out everywhere and takes the approvals
+// back, each once however often the owner does it, and that signing out alone leaves them
+// (D-276).
+func TestTakingBackVoidsWhatUsedApprovalsDid(t *testing.T) {
+	t.Parallel()
+	f, voided := newApprovalFixture(t), &enders{}
+	f.serve(app.ApprovalKinds{kindChange: {Lifetime: lifetime, Ender: f.ended, Voider: voided}})
+	item := changeItem("subject-1", "b")
+	id := f.request(t, item)
+	f.approve(t, id)
+	f.wantUse(t, "it", id, item, nil)
+	for _, withdraw := range []bool{false, true, true} {
+		out, err := f.auth.SignOutEverywhere(t.Context(), local, f.token, withdraw)
+		if err != nil || out.Approvals != 0 {
+			t.Fatalf("signing out: %+v, %v; want no approval that wasn't used", out, err)
+		}
+		if err = f.approvals.HoldSigner(t.Context(), id); errors.Is(err, app.ErrTakenBack) != withdraw {
+			t.Errorf("HoldSigner after signing out with %t: %v", withdraw, err)
+		}
+		if back, backErr := f.approvals.TakenBack(t.Context(), id); backErr != nil || back != withdraw {
+			t.Errorf("TakenBack = %t, %v; want %t", back, backErr, withdraw)
+		}
+		if want := map[bool]int{true: 1}[withdraw]; len(voided.told) != want {
+			t.Errorf("the contexts took back %q, want %d", voided.told, want)
+		}
+		again, err := f.login(t, f.dev, local)
+		must(t, "signing in again", err)
+		f.token = again.Token
+	}
+	f.wantState(t, id, identity.ApprovalUsed)
 }

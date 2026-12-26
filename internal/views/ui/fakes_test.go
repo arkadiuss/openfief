@@ -88,6 +88,8 @@ type fakeAuth struct {
 	checks []string
 	// everywhere are the sessions that signed out everywhere.
 	everywhere []string
+	// tookBack says for each of them whether it took the approvals back.
+	tookBack []string
 	// ownPasskey makes RemovePasskey say the caller's own session was
 	// signed out with it.
 	ownPasskey bool

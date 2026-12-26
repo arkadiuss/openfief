@@ -104,7 +104,7 @@ func TestNoActivationWhileTheVoidingFails(t *testing.T) {
 
 // TestActivationNeedsTheSignersPasskey checks which end of a passkey or of the owner's
 // sessions keeps the fief it approved from being activated: a disabled passkey does, and
-// signing out everywhere doesn't, since it voids no approval that was used.
+// signing out everywhere doesn't, unless the owner takes the approvals back with it.
 func TestActivationNeedsTheSignersPasskey(t *testing.T) {
 	t.Parallel()
 	for name, tt := range map[string]struct {
@@ -123,7 +123,7 @@ func TestActivationNeedsTheSignersPasskey(t *testing.T) {
 		}},
 		"signed out everywhere": {before: func(t *testing.T, w *fiefApprovalWorld) {
 			t.Helper()
-			_, err := w.auth.SignOutEverywhere(t.Context(), localUI, w.session, true)
+			_, err := w.auth.SignOutEverywhere(t.Context(), localUI, w.session, false)
 			noErr(t, "signing out", err)
 		}},
 	} {

@@ -215,9 +215,10 @@ func (s *Fiefs) Withdraw(ctx context.Context, id fiefs.ID, ownerSession OwnerSes
 // (D-239), with ErrKilled while a kill stands over the fief, with ErrAgentsOff while agents
 // are off (D-212), and with ErrApprovalLapsed once it was approved seven days ago.
 //
-// It fails with ErrSignerGone once the passkey that signed the approval is removed, also
-// while the approval isn't voided yet (D-276). A removal that comes meanwhile waits until
-// the fief is active or isn't, so a fief never becomes active on a passkey already gone.
+// It fails with ErrSignerGone once the passkey that signed the approval is removed, or the
+// owner took their approvals back, also while the approval isn't voided yet (D-276). Either of
+// these that comes meanwhile waits until the fief is active or isn't, so a fief never becomes
+// active on an approval already gone.
 func (s *Fiefs) Activate(ctx context.Context, id fiefs.ID) error {
 	e := &Event{Kind: "fief." + string(fiefs.EventActivate)}
 	return s.inTx(ctx, fiefs.EventActivate, func(ctx context.Context) error {
@@ -266,7 +267,7 @@ func (s *Fiefs) VoidApprovals(ctx context.Context, ids []fiefs.ID) ([]fiefs.ID, 
 	)
 	err := s.store.InTx(ctx, func(ctx context.Context) error {
 		for _, id := range ids {
-			switch err := s.voidApproval(ctx, id); {
+			switch err := s.voidApproval(ctx, id, fiefs.VoidingPasskeyRemoved); {
 			case err == nil:
 				voided = append(voided, id)
 			case !errors.Is(err, fiefs.ErrTransition):
@@ -347,9 +348,8 @@ func (s *Fiefs) CheckReapproval(ctx context.Context, was *Record, next *fiefs.Fi
 	return s.backed(ctx, next)
 }
 
-// voidApproval voids the approval of one fief for a removed passkey.
-func (s *Fiefs) voidApproval(ctx context.Context, id fiefs.ID) error {
-	const why = fiefs.VoidingPasskeyRemoved
+// voidApproval voids the approval of one fief for the cause why.
+func (s *Fiefs) voidApproval(ctx context.Context, id fiefs.ID, why fiefs.Voiding) error {
 	return s.inTx(ctx, fiefs.EventVoidApproval, func(ctx context.Context) error {
 		e := &Event{Kind: "fief." + string(fiefs.EventVoidApproval), Voiding: why}
 		return s.apply(ctx, id, e, nil, func(_ context.Context, r *Record) (fiefs.Fief, *FlowValue, error) {

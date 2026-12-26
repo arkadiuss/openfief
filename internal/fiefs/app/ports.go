@@ -344,17 +344,17 @@ type KeptFills interface {
 }
 
 // ErrSignerGone reports a change on an approval whose passkey was removed, or doesn't work
-// for another reason.
-var ErrSignerGone = errors.New("the passkey that signed the approval is gone")
+// for another reason, or that the owner took back.
+var ErrSignerGone = errors.New("the passkey that signed the approval is gone, or the owner took the approval back")
 
-// Signers tells whether the passkey behind an approval still works. The identity context
-// keeps both.
+// Signers tells whether an approval that was used still stands. The identity context keeps
+// it and its passkey.
 type Signers interface {
-	// HoldSigner has a removal of the passkey that signed the approval by wait until the
-	// transaction ctx carries ends, or fails with ErrSignerGone when it is removed or
-	// disabled already, or when the owner signed no such approval. The owner signing out
-	// everywhere since doesn't matter. The caller locked the fief first, and writes to the
-	// audit log only after.
+	// HoldSigner has a removal of the passkey that signed the approval by, and the owner
+	// taking every approval back, wait until the transaction ctx carries ends. It fails with
+	// ErrSignerGone when either came already, when the passkey is disabled, or when the owner
+	// signed no such approval. The caller locked the fief first, and writes to the audit log
+	// only after.
 	HoldSigner(ctx context.Context, by fiefs.Approval) error
 }
 

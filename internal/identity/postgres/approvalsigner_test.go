@@ -62,3 +62,39 @@ func (w *approvalWorld) holdsUpAnother(ctx context.Context, t *testing.T) error 
 	t.Error("the removal doesn't wait")
 	return nil
 }
+
+// TestTakingBackAgainstAHeldRequest has the owner sign out everywhere and take the approvals
+// back while another transaction holds an open request: it waits for nobody, and that request
+// can't be approved any more, though it is still open, and is ended once it is free (D-276).
+func TestTakingBackAgainstAHeldRequest(t *testing.T) {
+	t.Parallel()
+	w := newApprovalWorld(t)
+	id := w.request(t, testItem("subject-1", "b"))
+	release := w.holding(t, `SELECT FROM identity.approvals FOR NO KEY UPDATE`)
+	out, err := w.auth.SignOutEverywhere(t.Context(), localUI, w.session, true)
+	if err != nil || out.Approvals != 0 {
+		t.Errorf("SignOutEverywhere = %+v, %v; want nothing ended yet", out, err)
+	}
+	w.wantState(t, id, identity.ApprovalOpen)
+	release()
+	w.signsInAgain(t)
+	proof := w.sign(t, id)
+	if err = w.finish(t.Context(), proof); !errors.Is(err, identity.ErrNotApproved) {
+		t.Errorf("approving it afterwards = %v, want %v", err, identity.ErrNotApproved)
+	}
+	w.wantState(t, id, identity.ApprovalOpen)
+	w.withdrawVoid(t)
+	w.wantState(t, id, identity.ApprovalWithdrawn)
+	again := w.approved(t, testItem("subject-1", "b"))
+	if err = w.approvals.Use(t.Context(), again, testItem("subject-1", "b"), w.apply); err != nil {
+		t.Errorf("one asked for since: %v", err)
+	}
+}
+
+// signsInAgain signs the owner in with their passkey.
+func (w *approvalWorld) signsInAgain(t *testing.T) {
+	t.Helper()
+	s, err := w.auth.Login(t.Context(), w.auth.Passkey(), localUI, w.loginProof(t.Context()))
+	must(t, "signing in again", err)
+	w.session = s.Token
+}

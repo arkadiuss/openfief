@@ -597,7 +597,8 @@ func (g *Gateway) void(ctx context.Context, a *attempt) (bool, error) {
 }
 
 // VoidApproval withdraws the order of the routed intent id that the owner's approval by
-// routed, since the passkey that signed it was removed (D-276). It ends as an expired one
+// routed, since the passkey that signed it was removed or the owner took their approvals back
+// (D-276). It ends as an expired one
 // does. An order that was tried already stands, whatever became of it: the approval was
 // acted on. Run books what comes of it.
 func (g *Gateway) VoidApproval(ctx context.Context, id execution.IntentID, by fiefs.Approval) error {

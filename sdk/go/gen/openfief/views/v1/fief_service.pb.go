@@ -246,6 +246,8 @@ const (
 	FiefVoiding_FIEF_VOIDING_KILL        FiefVoiding = 1
 	// The passkey that signed it was removed (D-276).
 	FiefVoiding_FIEF_VOIDING_PASSKEY_REMOVED FiefVoiding = 2
+	// The owner took their approvals back as they signed out everywhere (D-276).
+	FiefVoiding_FIEF_VOIDING_TAKEN_BACK FiefVoiding = 3
 )
 
 // Enum value maps for FiefVoiding.
@@ -254,11 +256,13 @@ var (
 		0: "FIEF_VOIDING_UNSPECIFIED",
 		1: "FIEF_VOIDING_KILL",
 		2: "FIEF_VOIDING_PASSKEY_REMOVED",
+		3: "FIEF_VOIDING_TAKEN_BACK",
 	}
 	FiefVoiding_value = map[string]int32{
 		"FIEF_VOIDING_UNSPECIFIED":     0,
 		"FIEF_VOIDING_KILL":            1,
 		"FIEF_VOIDING_PASSKEY_REMOVED": 2,
+		"FIEF_VOIDING_TAKEN_BACK":      3,
 	}
 )
 
@@ -3030,11 +3034,12 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\x14FIEF_SUSPENSION_KILL\x10\x01\x12 \n" +
 	"\x1cFIEF_SUSPENSION_LEASE_BREACH\x10\x02\x12\"\n" +
 	"\x1eFIEF_SUSPENSION_DRAWDOWN_LIMIT\x10\x03\x12+\n" +
-	"'FIEF_SUSPENSION_RECONCILIATION_MISMATCH\x10\x04*d\n" +
+	"'FIEF_SUSPENSION_RECONCILIATION_MISMATCH\x10\x04*\x81\x01\n" +
 	"\vFiefVoiding\x12\x1c\n" +
 	"\x18FIEF_VOIDING_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11FIEF_VOIDING_KILL\x10\x01\x12 \n" +
-	"\x1cFIEF_VOIDING_PASSKEY_REMOVED\x10\x02*V\n" +
+	"\x1cFIEF_VOIDING_PASSKEY_REMOVED\x10\x02\x12\x1b\n" +
+	"\x17FIEF_VOIDING_TAKEN_BACK\x10\x03*V\n" +
 	"\tFiefGains\x12\x1a\n" +
 	"\x16FIEF_GAINS_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10FIEF_GAINS_SWEEP\x10\x01\x12\x17\n" +

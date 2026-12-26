@@ -82,7 +82,8 @@ func (o *orderApprovals) FiefsNotAsked(ctx context.Context) ([]string, error) {
 
 // kinds returns the kind of approval of an order. How long a request lives the core says for
 // each (D-276). One that the owner denies, or lets expire, releases its intent. An order that
-// is approved and was never tried is withdrawn when the passkey that signed it is removed.
+// is approved and was never tried is withdrawn when the passkey that signed it is removed or the
+// owner takes every approval back.
 func (o *orderApprovals) kinds() identityapp.ApprovalKinds {
 	return identityapp.ApprovalKinds{approvals.KindOrder: {
 		MaxContent: approvals.MaxContent, RecheckAtApproval: true, Taker: orderTaker{o}, Ender: orderEnder{o},
@@ -162,7 +163,8 @@ func orderVerdict(r *execution.ApprovalResult) identity.ApprovalVerdict {
 type orderEnder struct{ of *orderApprovals }
 
 // ApprovalEnded releases the intent of the request that ended. One that ended otherwise, as
-// when a newer request took its place, leaves the intent waiting.
+// when a newer request took its place or the owner took every approval back, leaves the intent
+// waiting, and it is asked for anew.
 func (e orderEnder) ApprovalEnded(ctx context.Context, ended *identity.Approval) error {
 	var on execution.Event
 	switch ended.State { //nolint:exhaustive // the two that decide on the intent

@@ -301,11 +301,13 @@ func (t approvalTable) ApprovalStands(ctx context.Context, id identity.ApprovalI
 }
 
 // VoidApprovals returns every approval approved and not used that no longer
-// stands, whatever its expiry, and locks it. It passes over one that another
-// transaction holds.
+// stands, and every open request that waited as the last round ended, whatever
+// its expiry, and locks it. It passes over one that another transaction holds.
 func (t approvalTable) VoidApprovals(ctx context.Context) ([]identity.Approval, error) {
 	return t.many(ctx, `SELECT `+approvalColumns+` FROM identity.approvals a
-		WHERE state = 'approved' AND NOT (`+standing+`) ORDER BY kind, subject FOR NO KEY UPDATE OF a SKIP LOCKED`)
+		WHERE (state = 'approved' AND NOT (`+standing+`))
+			OR (state = 'open' AND EXISTS (SELECT FROM identity.approval_requests_void v WHERE v.approval_id = a.id))
+		ORDER BY kind, subject FOR NO KEY UPDATE OF a SKIP LOCKED`)
 }
 
 // UsedApprovals returns every used approval that the passkey credentialID signed and whose
@@ -316,9 +318,31 @@ func (t approvalTable) UsedApprovals(ctx context.Context, credentialID []byte) (
 		ORDER BY kind, subject, decided_at`, credentialID)
 }
 
+// UsedInEndedRound returns every used approval given in the round that ended last and whose
+// end isn't owed, by kind and subject. It reads no content and locks nothing.
+func (t approvalTable) UsedInEndedRound(ctx context.Context) ([]identity.ApprovalSummary, error) {
+	return t.summaries(ctx, `SELECT `+summaryColumns+` FROM identity.approvals
+		WHERE state = 'used' AND round = (SELECT round - 1 FROM identity.approval_round)
+			AND NOT EXISTS (SELECT FROM identity.approval_ends_owed WHERE approval_id = id)
+		ORDER BY kind, subject, decided_at`)
+}
+
+// TakenBack reports whether the round that the approval id was given in ended while the
+// passkey that signed it still works. It locks nothing.
+func (t approvalTable) TakenBack(ctx context.Context, id identity.ApprovalID) (bool, error) {
+	var back bool
+	err := t.on(ctx).QueryRow(ctx, `SELECT EXISTS (SELECT FROM identity.approvals a WHERE a.id = $1 AND a.round <> (SELECT round FROM identity.approval_round)
+		AND EXISTS (SELECT FROM identity.passkeys p WHERE p.credential_id = a.credential_id AND p.disabled_at IS NULL))`, string(id)).Scan(&back)
+	if err != nil {
+		return false, fmt.Errorf("checking whether approval %s was taken back: %w", id, err)
+	}
+	return back, nil
+}
+
 // HoldSigner locks the row of the passkey that signed the used approval id against its
 // removal until the transaction ends, or fails with an error wrapping app.ErrUnknownPasskey
-// when it is gone or disabled, or there is no such approval.
+// when it is gone or disabled, or there is no such approval. After it the round that the
+// approval was given in is locked against its end, or it fails with app.ErrTakenBack.
 func (t approvalTable) HoldSigner(ctx context.Context, id identity.ApprovalID) error {
 	tag, err := t.on(ctx).Exec(ctx, `SELECT FROM identity.passkeys WHERE disabled_at IS NULL
 		AND credential_id = (SELECT credential_id FROM identity.approvals WHERE id = $1 AND state = 'used') FOR SHARE`, string(id))
@@ -327,6 +351,13 @@ func (t approvalTable) HoldSigner(ctx context.Context, id identity.ApprovalID) e
 	}
 	if tag.RowsAffected() == 0 {
 		return app.ErrUnknownPasskey
+	}
+	tag, err = t.on(ctx).Exec(ctx, `SELECT FROM identity.approval_round WHERE round = (SELECT round FROM identity.approvals WHERE id = $1) FOR SHARE`, string(id))
+	if err != nil {
+		return fmt.Errorf("holding the round of approvals: %w", err)
+	}
+	if tag.RowsAffected() == 0 {
+		return app.ErrTakenBack
 	}
 	return nil
 }
@@ -497,10 +528,14 @@ func (s *Store) UsePasskey(ctx context.Context, was, used *identity.Passkey) err
 }
 
 // EndApprovalRound ends the round of approvals: none given before and not used
-// by then can be used any more.
+// by then can be used any more, and no request that is open can be approved.
 func (s *Store) EndApprovalRound(ctx context.Context) error {
 	if _, err := s.db(ctx).Exec(ctx, `UPDATE identity.approval_round SET round = round + 1`); err != nil {
 		return fmt.Errorf("ending the round of approvals: %w", err)
+	}
+	if _, err := s.db(ctx).Exec(ctx, `INSERT INTO identity.approval_requests_void (approval_id)
+		SELECT id FROM identity.approvals WHERE state = 'open' ON CONFLICT DO NOTHING`); err != nil {
+		return fmt.Errorf("ending the open requests: %w", err)
 	}
 	return nil
 }

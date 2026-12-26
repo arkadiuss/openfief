@@ -1539,6 +1539,13 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a98c0afc6f27
+  - type: executable_for
+    from: SYM-approval-cmd-core-fieftakingback-test-testnoactivationoncetakenback
+    to: TEST-core-approvals-taken-back
+    created_at: 2026-12-26T01:20:13.697Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9531528eb5a9
   - type: constrains
     from: REQ-plugins-eodhd-kept-listing
     to: FACT-SUBJECT-PLUGINS-EODHD-LISTING

@@ -57,11 +57,11 @@ func (f *fiefApprovals) RequestModeChange(ctx context.Context, owner fiefsapp.Ow
 	return requestFief(ctx, f.approvals, owner, modeChangeFormat(), c)
 }
 
-// HoldSigner has a removal of the passkey that signed the approval by wait until the
-// transaction ctx carries ends, or fails when that passkey is gone.
+// HoldSigner has a removal of the passkey that signed the approval by, and the owner taking
+// every approval back, wait until the transaction ctx carries ends, or fails when either came.
 func (f *fiefApprovals) HoldSigner(ctx context.Context, by fiefs.Approval) error {
 	err := f.approvals.HoldSigner(ctx, identity.ApprovalID(by))
-	if errors.Is(err, identityapp.ErrUnknownPasskey) {
+	if errors.Is(err, identityapp.ErrUnknownPasskey) || errors.Is(err, identityapp.ErrTakenBack) {
 		return fmt.Errorf("%w: %w", fiefsapp.ErrSignerGone, err)
 	}
 	return err //nolint:wrapcheck // the approvals say what failed
@@ -108,7 +108,13 @@ func (f *fiefApprovals) kinds() identityapp.ApprovalKinds {
 		return takeFief(ctx, r, approve, newFiefFormat(), f.asking.TakeNewFief)
 	})
 	newFief.Voider = voiderFunc(func(ctx context.Context, used *identity.Approval) error {
-		return f.fiefs.VoidApprovalSignedAs(ctx, fiefs.ID(used.Request.Item.Subject), fiefs.Approval(used.Request.ID))
+		why := fiefs.VoidingPasskeyRemoved
+		if back, err := f.approvals.TakenBack(ctx, used.Request.ID); err != nil {
+			return err //nolint:wrapcheck // the approvals say what failed
+		} else if back {
+			why = fiefs.VoidingTakenBack
+		}
+		return f.fiefs.VoidApprovalSignedAs(ctx, fiefs.ID(used.Request.Item.Subject), fiefs.Approval(used.Request.ID), why)
 	})
 	return identityapp.ApprovalKinds{
 		approvals.KindNewFief: newFief,

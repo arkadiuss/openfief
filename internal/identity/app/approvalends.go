@@ -141,6 +141,25 @@ func (a *Auth) oweVoids(ctx context.Context, credentialID []byte) ([]identity.Ap
 	if err != nil {
 		return nil, fmt.Errorf("listing the used approvals of a passkey: %w", err)
 	}
+	return a.oweVoidsOf(ctx, used)
+}
+
+// endRound ends the round of approvals and every open request in the transaction ctx carries,
+// and is oweVoids for the used approvals of that round, whichever passkey signed them. Those of
+// an earlier round were taken back as that ended.
+func (a *Auth) endRound(ctx context.Context) ([]identity.ApprovalID, error) {
+	if err := a.store.EndApprovalRound(ctx); err != nil {
+		return nil, fmt.Errorf("taking every approval back: %w", err)
+	}
+	used, err := a.store.UsedInEndedRound(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("listing the used approvals: %w", err)
+	}
+	return a.oweVoidsOf(ctx, used)
+}
+
+// oweVoidsOf is oweVoids for the approvals used.
+func (a *Auth) oweVoidsOf(ctx context.Context, used []identity.ApprovalSummary) ([]identity.ApprovalID, error) {
 	var owed []identity.ApprovalID
 	acted := a.actedOn(ctx, used)
 	for i := range used {

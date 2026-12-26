@@ -103,6 +103,8 @@ enum FiefVoiding {
   FIEF_VOIDING_KILL = 1;
   // The passkey that signed it was removed (D-276).
   FIEF_VOIDING_PASSKEY_REMOVED = 2;
+  // The owner took their approvals back as they signed out everywhere (D-276).
+  FIEF_VOIDING_TAKEN_BACK = 3;
 }
 
 // FiefGains is what becomes of a fief's gains (D-237).

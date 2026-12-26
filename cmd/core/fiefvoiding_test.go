@@ -125,12 +125,12 @@ func TestVoidsOnlyWhatTheApprovalDecided(t *testing.T) {
 	f.approved(t, "fief-2", "agent-1", "sleeve-1")
 	of := fiefs.Approval(one[string](t, f, "SELECT approval_ref FROM fiefs.decision WHERE fief_id = 'fief-2'"))
 	for _, by := range []fiefs.Approval{of, "unknown"} {
-		noErr(t, "voiding", f.fiefs.VoidApprovalSignedAs(t.Context(), "fief-1", by))
+		noErr(t, "voiding", f.fiefs.VoidApprovalSignedAs(t.Context(), "fief-1", by, fiefs.VoidingPasskeyRemoved))
 	}
 	if got := f.get(t, "fief-1").Fief.State; got != fiefs.StateApproved {
 		t.Errorf("the fief is %s, want it approved still", got)
 	}
-	if err := f.fiefs.VoidApprovalSignedAs(t.Context(), "none", of); !errors.Is(err, fiefsapp.ErrUnknownFief) {
+	if err := f.fiefs.VoidApprovalSignedAs(t.Context(), "none", of, fiefs.VoidingPasskeyRemoved); !errors.Is(err, fiefsapp.ErrUnknownFief) {
 		t.Errorf("voiding an unknown fief: %v, want ErrUnknownFief", err)
 	}
 }

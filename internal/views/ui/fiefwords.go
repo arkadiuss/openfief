@@ -74,6 +74,7 @@ func voidingWord(v viewsv1.FiefVoiding) fiefWord {
 	return wordFor(map[viewsv1.FiefVoiding]fiefWord{
 		viewsv1.FiefVoiding_FIEF_VOIDING_KILL:            {Label: "A kill", Says: "A kill voided your approval before the fief opened."},
 		viewsv1.FiefVoiding_FIEF_VOIDING_PASSKEY_REMOVED: {Label: "Passkey removed", Says: "The passkey that approved it was removed before the fief opened."},
+		viewsv1.FiefVoiding_FIEF_VOIDING_TAKEN_BACK:      {Label: "Approval taken back", Says: "You took your approvals back as you signed out everywhere, before the fief opened."},
 	}, v)
 }
 
