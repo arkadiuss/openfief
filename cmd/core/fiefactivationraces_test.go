@@ -25,7 +25,7 @@ func (c *movingCluster) MayActivate(context.Context) error {
 	return nil
 }
 
-func (c *movingCluster) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (fiefsapp.RunningAgent, error) {
+func (c *movingCluster) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (fiefsapp.AgentInstall, error) {
 	of, err := everyAgent{}.AgentInstall(ctx, agent)
 	if c.replaced.Load() {
 		of.UID += "-again"

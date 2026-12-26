@@ -259,7 +259,7 @@ func TestInstallIsSaidToOutliveAnUpgrade(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !slices.ContainsFunc(facts, func(f ApprovalFact) bool {
-		return f.Label == "Agent installed" && strings.Contains(f.Value, "An upgrade of this one can change its image later, and it keeps the fief")
+		return f.Label == "Agent installed" && strings.Contains(f.Value, "The image is the version that runs now. An upgrade of this one, also one that waits for its grant now, can change it later, and it keeps the fief")
 	}) {
 		t.Errorf("the facts %v don't say what an upgrade does", facts)
 	}

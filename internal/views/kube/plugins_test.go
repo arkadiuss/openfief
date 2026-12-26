@@ -15,6 +15,7 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/util/wait"
 	dynamicfake "k8s.io/client-go/dynamic/fake"
+	clienttesting "k8s.io/client-go/testing"
 
 	"github.com/arkadiuss/openfief/internal/plugins/operator"
 	"github.com/arkadiuss/openfief/internal/plugins/operator/v1alpha1"
@@ -166,6 +167,18 @@ func TestRecordOf(t *testing.T) {
 			r.BrowserPath = "/"
 			return r
 		}()},
+		{"an upgrade that waits for its grant (D-307)", func(t *testing.T) *unstructured.Unstructured {
+			t.Helper()
+			u := operatorPlugin(t, "agent")
+			if err := unstructured.SetNestedField(u.Object, "ghcr.io/made-up/agent:1", "status", "deployed", "image"); err != nil {
+				t.Fatal(err)
+			}
+			return u
+		}, func() views.PluginRecord {
+			r := signedRecord("agent")
+			r.Running = "ghcr.io/made-up/agent:1"
+			return r
+		}()},
 		{"not reconciled yet", func(t *testing.T) *unstructured.Unstructured {
 			t.Helper()
 			u := operatorPlugin(t, "fresh")
@@ -237,6 +250,27 @@ func TestPlugins(t *testing.T) {
 		t.Errorf("a Plugin added after Start was not listed: %v", err)
 	}
 }
+
+// TestPluginsLive checks that the plugins at the API server are the namespace's, whether the watch
+// runs or not, and that an API server that refuses is no empty list.
+func TestPluginsLive(t *testing.T) {
+	t.Parallel()
+	other := operatorPlugin(t, "elsewhere")
+	other.SetNamespace("default")
+	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(),
+		map[schema.GroupVersionResource]string{kube.PluginResource(): "PluginList"}, operatorPlugin(t, "agent"), other)
+	live := kube.NewPlugins(dyn, "openfief", 0).Live()
+	got, err := live.InstalledPlugins(t.Context())
+	if diff := cmp.Diff([]views.PluginRecord{signedRecord("agent")}, got); diff != "" || err != nil {
+		t.Errorf("at the API server: %v (-want +got):\n%s", err, diff)
+	}
+	dyn.PrependReactor("list", "plugins", func(clienttesting.Action) (bool, runtime.Object, error) { return true, nil, errRefused })
+	if got, err := live.InstalledPlugins(t.Context()); !errors.Is(err, errRefused) {
+		t.Errorf("refused = %v, %v; want the refusal", got, err)
+	}
+}
+
+var errRefused = errors.New("refused")
 
 // TestPluginsOnRemoved checks that the handler hears of the instance of every
 // Plugin the watch sees deleted, and of none that is only added: the core ends

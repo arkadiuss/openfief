@@ -2,8 +2,8 @@
 -- or approved it again, and each that an upgrade of the same install brought later (upgraded). An upgrade needs no new
 -- approval, so the fief's page and the audit log tell the owner of it.
 --
--- The generation is the one of the plugin's resource, which rises with each change of it. So a replica that still sees the
--- resource as it was enters no image a second time.
+-- An image is the version that runs, and not one that waits for its grant or was refused. The last row
+-- is what the next image is compared with.
 --
 -- What is stored already (D-161): a fief approved before has no row. The first image seen of it is entered as no upgrade,
 -- since nobody knows what ran before.
@@ -12,7 +12,6 @@ CREATE TABLE fiefs.agent_image (
     fief_id    text NOT NULL REFERENCES fiefs.fief (fief_id),
     agent_uid  text NOT NULL CHECK (agent_uid ~ '^[-0-9A-Za-z]{1,128}$'),
     image      text NOT NULL CHECK (image <> ''),
-    generation bigint NOT NULL CHECK (generation >= 0),
     upgraded   boolean NOT NULL,
     seen_at    timestamptz NOT NULL
 );

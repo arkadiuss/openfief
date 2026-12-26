@@ -16,6 +16,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/labels"
 	"k8s.io/apimachinery/pkg/runtime/schema"
@@ -45,6 +46,7 @@ func PluginResource() schema.GroupVersionResource {
 // ServiceAccount needs get, list and watch on plugins, which connector
 // discovery already uses.
 type Plugins struct {
+	resource dynamic.ResourceInterface
 	informer informers.GenericInformer
 	factory  dynamicinformer.DynamicSharedInformerFactory
 	started  atomic.Bool
@@ -56,7 +58,7 @@ type Plugins struct {
 // relisting every resync.
 func NewPlugins(dyn dynamic.Interface, namespace string, resync time.Duration) *Plugins {
 	factory := dynamicinformer.NewFilteredDynamicSharedInformerFactory(dyn, resync, namespace, nil)
-	return &Plugins{informer: factory.ForResource(PluginResource()), factory: factory, namespace: namespace}
+	return &Plugins{resource: dyn.Resource(PluginResource()).Namespace(namespace), informer: factory.ForResource(PluginResource()), factory: factory, namespace: namespace}
 }
 
 // Start starts the watch until ctx ends and waits until the cache has
@@ -121,6 +123,32 @@ func (p *Plugins) InstalledPlugins(context.Context) ([]views.PluginRecord, error
 	return out, nil
 }
 
+// liveWait is how long a read from the API server may take.
+const liveWait = 10 * time.Second
+
+// Live reads the Plugin resources from the API server, for whoever must not take an old state for
+// a new one: a watch's cache may be behind another core's. A list that names no resourceVersion
+// is the latest state.
+type Live struct{ resource dynamic.ResourceInterface }
+
+// Live returns p's resources as the API server has them. It needs no Start.
+func (p *Plugins) Live() Live { return Live{p.resource} }
+
+// InstalledPlugins returns every Plugin resource in the namespace, those being deleted included.
+func (l Live) InstalledPlugins(ctx context.Context) ([]views.PluginRecord, error) {
+	ctx, cancel := context.WithTimeout(ctx, liveWait)
+	defer cancel()
+	list, err := l.resource.List(ctx, metav1.ListOptions{})
+	if err != nil {
+		return nil, fmt.Errorf("listing plugins at the API server: %w", err)
+	}
+	out := make([]views.PluginRecord, 0, len(list.Items))
+	for i := range list.Items {
+		out = append(out, RecordOf(&list.Items[i]))
+	}
+	return out, nil
+}
+
 // InstallUID returns the UID of the Plugin resource that is the instance's now, which
 // another installed under its name doesn't share, and empty when there is none, it is being
 // uninstalled, or nobody can tell before Start synced the cache.
@@ -137,7 +165,7 @@ func (p *Plugins) InstallUID(instance string) string {
 }
 
 // RecordOf reads what the views show of a Plugin resource: its name and UID,
-// spec.image, spec.manifest.capabilities, status.effective.capabilities,
+// spec.image, status.deployed.image, spec.manifest.capabilities, status.effective.capabilities,
 // spec.manifest.marketData and status.effective.marketData (D-123),
 // spec.manifest.institutions (D-182), the same of bondTerms and
 // indexLevels (D-179) and of indexReadings (D-186), its
@@ -152,6 +180,7 @@ func RecordOf(u *unstructured.Unstructured) views.PluginRecord {
 		Generation: u.GetGeneration(),
 		CreatedAt:  u.GetCreationTimestamp().UTC(),
 		Image:      nestedString(u, "spec", "image"),
+		Running:    nestedString(u, "status", "deployed", "image"),
 		Requested:  nestedStrings(u, "spec", "manifest", "capabilities"),
 		Effective:  nestedStrings(u, "status", "effective", "capabilities"),
 		Trust:      nestedString(u, "status", "signature", "trust"),

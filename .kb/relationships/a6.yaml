@@ -1525,3 +1525,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-25d142ef0ee5
+  - type: covered_by
+    from: SYM-approval-views-kube-plugins-live-installedplugins
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-26T18:03:48.487Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b9451e0bc2f
+  - type: covered_by
+    from: SYM-approval-views-kube-plugins-live-installedplugins
+    to: TEST-views-kube-running-image
+    created_at: 2026-12-26T18:03:48.638Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3de4abf03946
+  - type: implements
+    from: SYM-approval-views-kube-plugins-live-installedplugins
+    to: REQ-fiefs-agent-running-image
+    created_at: 2026-12-26T18:03:48.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-99915ed63690

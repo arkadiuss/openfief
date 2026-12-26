@@ -71,8 +71,12 @@ type PluginRecord struct {
 	Instance string
 	// UID is metadata.uid, which tells an instance from a later one of the same name.
 	// Empty when unknown.
-	UID      string
-	Image    string
+	UID string
+	// Image is spec.image, the version the owner asked for.
+	Image string
+	// Running is status.deployed.image: the version that the operator verified and runs. While an
+	// upgrade waits for its grant, or is refused, it is the one before. Empty when none runs.
+	Running  string
 	Deleting bool
 	// Generation is metadata.generation: the spec's, which the operator's
 	// apply of a new spec raises, and which the audit log keeps as the

@@ -1791,3 +1791,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a150f4cf3f07
+  - type: covered_by
+    from: SYM-approval-fiefs-app-agentupgrades-access-upgrades
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-26T17:59:52.087Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f10e1429eb9
+  - type: implements
+    from: SYM-approval-fiefs-app-agentupgrades-access-upgrades
+    to: REQ-fiefs-agent-running-image
+    created_at: 2026-12-26T17:59:52.327Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a2b9a04e489b
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefupgrades-test-testanupgradethatwaitsisnone
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T18:11:52.123Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b13ecccdc288
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefupgrades-test-testanupgradethatwaitsisnone
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-26T18:11:52.392Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-56bfac21dea3

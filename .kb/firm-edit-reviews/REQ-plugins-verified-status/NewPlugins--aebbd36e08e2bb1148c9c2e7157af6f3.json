@@ -4,10 +4,10 @@
   "sourceFile": "internal/views/kube/plugins.go",
   "symbol": "NewPlugins",
   "verdict": "keeps",
-  "note": "Keeps: a lookup of an install's UID is added; what is shown of the image's trust is unchanged. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: the watch is built as before; the client beside it only serves the direct read. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:68239c10b531b45e9997fecf9f8da2df2676556e6197cb850b384e9e3ba5ac44",
-  "codeHash": "sha256:ba961f32ab9d9af8ba005f5550688176811ea17877bdde132a3046edf102ea5d",
-  "startLine": 57,
-  "endLine": 60,
-  "recordedAt": "2026-12-26T00:03:39.328Z"
+  "codeHash": "sha256:c0df1a4c7f2fdbe4e2e98b97638d05da902d9e052ffba9258e7b75934aa463fb",
+  "startLine": 59,
+  "endLine": 62,
+  "recordedAt": "2026-12-26T19:06:32.085Z"
 }

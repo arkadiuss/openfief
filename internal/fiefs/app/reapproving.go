@@ -279,7 +279,7 @@ func (a *Asking) reapproval(id fiefs.ID, terms *ReapprovalTerms, seen *Reapprova
 				return nil, err
 			}
 			out := &Reapproval{
-				Leased: leased(r), Install: agent.AgentInstall, Lease: r.Fief.Budget.Lease().Amount(),
+				Leased: leased(r), Install: agent, Lease: r.Fief.Budget.Lease().Amount(),
 				Suspension: SuspensionSeen{
 					Cause: r.Fief.Suspension, Change: r.Version, Breaches: len(r.Fief.Breaches), Differences: judged.Differences,
 					Compared: judged.Compared, Standing: judged.Standing, Kills: kills,

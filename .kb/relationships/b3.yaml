@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-32aef0253769
+  - type: covered_by
+    from: SYM-approval-fiefs-app-agentupgrades-fiefs-followupgrade
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-26T18:00:29.667Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c1588a40f46c
+  - type: implements
+    from: SYM-approval-fiefs-app-agentupgrades-fiefs-followupgrade
+    to: REQ-fiefs-agent-running-image
+    created_at: 2026-12-26T18:00:29.931Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-deef86e6aed8

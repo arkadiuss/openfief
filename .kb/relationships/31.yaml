@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bc5a203906e1
+  - type: covered_by
+    from: SYM-m1-views-ui-fiefwords-entryof
+    to: TEST-views-ui-fief-agent-upgrade
+    created_at: 2026-12-26T18:06:51.227Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4bb16dcc71a7
+  - type: implements
+    from: SYM-m1-views-ui-fiefwords-entryof
+    to: REQ-fiefs-agent-running-image
+    created_at: 2026-12-26T18:06:51.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4aa84bb37afa

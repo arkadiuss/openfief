@@ -1721,17 +1721,3 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-71716ef3f511
-  - type: covered_by
-    from: SYM-approval-fiefs-app-agentinstalls-runningagent
-    to: TEST-core-fief-agent-upgrades
-    created_at: 2026-12-26T15:39:30.765Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-501fb8875acf
-  - type: implements
-    from: SYM-approval-fiefs-app-agentinstalls-runningagent
-    to: REQ-fiefs-agent-upgrade-told
-    created_at: 2026-12-26T15:39:31.035Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-5c6169ea9186

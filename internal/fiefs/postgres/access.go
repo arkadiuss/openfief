@@ -28,18 +28,18 @@ const readAccess = `
 		ARRAY(SELECT n.until FROM (
 			SELECT t.transition_id, t.to_state, lead(t.at) OVER (ORDER BY t.transition_id) AS until FROM fiefs.transition t WHERE t.fief_id = f.fief_id) n
 			WHERE n.to_state IN ('approved', 'active', 'suspended') ORDER BY n.transition_id),
-		COALESCE(i.image, ''), COALESCE(i.generation, 0), COALESCE(i.seen_at, '0001-01-01 00:00:00+00')
+		COALESCE(i.image, ''), COALESCE(i.seen_at, '0001-01-01 00:00:00+00')
 	FROM fiefs.fief f LEFT JOIN LATERAL (
-		SELECT g.agent_uid, g.image, g.generation, g.seen_at FROM fiefs.agent_image g WHERE g.fief_id = f.fief_id ORDER BY g.seen_id DESC LIMIT 1) i
+		SELECT g.agent_uid, g.image, g.seen_at FROM fiefs.agent_image g WHERE g.fief_id = f.fief_id ORDER BY g.seen_id DESC LIMIT 1) i
 		ON i.agent_uid = (SELECT d.agent_uid FROM fiefs.decision d WHERE d.fief_id = f.fief_id AND d.event IN ('approve', 'reapprove') ORDER BY d.decision_id DESC LIMIT 1)`
 
 // keepAgentImage stores an image that a fief's agent was seen to run.
 const keepAgentImage = `
-	INSERT INTO fiefs.agent_image (fief_id, agent_uid, image, generation, upgraded, seen_at) VALUES ($1, $2, $3, $4, $5, $6)`
+	INSERT INTO fiefs.agent_image (fief_id, agent_uid, image, upgraded, seen_at) VALUES ($1, $2, $3, $4, $5)`
 
 // KeepAgentImage implements app.AgentImages.
-func (s *Store) KeepAgentImage(ctx context.Context, id fiefs.ID, now *app.RunningAgent, upgraded bool, at time.Time) error {
-	if _, err := s.db.Exec(ctx, keepAgentImage, string(id), now.UID, now.Image, now.Generation, upgraded, at); err != nil {
+func (s *Store) KeepAgentImage(ctx context.Context, id fiefs.ID, now *app.AgentInstall, upgraded bool, at time.Time) error {
+	if _, err := s.db.Exec(ctx, keepAgentImage, string(id), now.UID, now.Image, upgraded, at); err != nil {
 		return fmt.Errorf("keeping the image of the fief's agent: %w", err)
 	}
 	return nil
@@ -99,7 +99,7 @@ func scanAccess(row pgx.CollectableRow) (app.Access, error) {
 		from  []time.Time
 		until []*time.Time
 	)
-	if err := row.Scan(&a.ID, &a.Agent, &a.Thesis, &a.Account, &a.State, &a.Version, &a.Followed, &a.ApprovedAt, &a.AgentUID, &from, &until, &a.Runs.Image, &a.Runs.Generation, &a.Runs.At); err != nil {
+	if err := row.Scan(&a.ID, &a.Agent, &a.Thesis, &a.Account, &a.State, &a.Version, &a.Followed, &a.ApprovedAt, &a.AgentUID, &from, &until, &a.Runs.Image, &a.Runs.At); err != nil {
 		return app.Access{}, fmt.Errorf("scanning a fief: %w", err)
 	}
 	for i := range from {

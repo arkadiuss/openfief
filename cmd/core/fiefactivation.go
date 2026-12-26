@@ -22,7 +22,7 @@ type lifecycle interface {
 	Activate(ctx context.Context, id fiefs.ID) error
 	ExpireDue(ctx context.Context) ([]fiefs.ID, error)
 	SameAgent(ctx context.Context, r *fiefsapp.Record) error
-	FollowUpgrades(ctx context.Context, all fiefsapp.AccessStore) ([]fiefs.ID, error)
+	FollowUpgrades(ctx context.Context, all fiefsapp.AccessStore, live fiefsapp.AgentInstalls) ([]fiefs.ID, error)
 }
 
 // leasedFiefs reads the fiefs that are leased to an agent: *fiefspg.Store.
@@ -44,6 +44,8 @@ type leasedFiefs interface {
 type fiefActivation struct {
 	fiefs  lifecycle
 	leased leasedFiefs
+	// live says which agents are installed as the API server has it now.
+	live   fiefsapp.AgentInstalls
 	mayRun func(ctx context.Context) error
 	log    *quietFailures
 }
@@ -95,7 +97,7 @@ func (a *fiefActivation) round(ctx context.Context) {
 
 // upgrades enters the upgrades of the fiefs' agents.
 func (a *fiefActivation) upgrades(ctx context.Context) {
-	upgraded, err := a.fiefs.FollowUpgrades(ctx, a.leased)
+	upgraded, err := a.fiefs.FollowUpgrades(ctx, a.leased, a.live)
 	for _, id := range upgraded {
 		a.log.log.LogAttrs(ctx, slog.LevelInfo, "the agent of a fief was upgraded", slog.String("fief", string(id)))
 	}

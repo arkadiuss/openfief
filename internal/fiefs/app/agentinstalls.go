@@ -14,6 +14,10 @@ var (
 	// money would be leased to nobody. It ends the request that the owner signed, so once
 	// the agent's plugin is installed they ask for a new approval.
 	ErrAgentNotInstalled = errors.New("the fief's agent isn't installed: install its plugin, then ask for a new approval")
+	// ErrAgentNotRunning reports an approval of a fief whose agent is installed and runs no
+	// version yet: its first waits for its grant or was refused. The owner signs only for an
+	// image that runs. The request waits, since a version may run soon.
+	ErrAgentNotRunning = errors.New("the fief's agent runs no version yet: approve what its plugin asks for first")
 	// ErrAgentReplaced reports a change of a fief whose agent's plugin was installed again
 	// since the owner signed for the one before, or leased the fief to it.
 	ErrAgentReplaced = errors.New("the fief's agent isn't the one it was: its plugin was installed again")
@@ -27,25 +31,18 @@ var (
 type AgentInstalls interface {
 	// AgentInstall returns the install of the agent's plugin instance, zero when there is
 	// none. It fails while it can't tell.
-	AgentInstall(ctx context.Context, agent AgentID) (RunningAgent, error)
+	AgentInstall(ctx context.Context, agent AgentID) (AgentInstall, error)
 }
 
 // AgentInstall is one install of an agent's plugin.
 type AgentInstall struct {
 	// UID tells it from a later one of the same name.
 	UID string
-	// Image is what it runs, and At when it was installed, to the second.
+	// Image is the version that runs, which the operator verified, and not one that waits for
+	// its grant or was refused. It is empty when none runs. At is when the plugin was installed,
+	// to the second.
 	Image string
 	At    time.Time
-}
-
-// RunningAgent is the install of an agent there is now. The owner signs for the install; the
-// rest only tells a later sight of it from an earlier one.
-type RunningAgent struct {
-	AgentInstall
-
-	// Generation is the one of the plugin's resource, which rises with each change of it.
-	Generation int64
 }
 
 // same reports whether a and b are the same install and run the same image.
@@ -66,25 +63,36 @@ func (s *Fiefs) WithAgentInstalls(agents AgentInstalls) *Fiefs {
 // empty when they weren't asked yet or the approval names none.
 //
 // It fails, and the approval with it, with ErrAgentReplaced when it is another, with
-// ErrAgentNotInstalled when there is none and with ErrAgentUnknown while that can't be told.
-func (s *Fiefs) AgentInstall(ctx context.Context, r *Record, signed string) (RunningAgent, error) {
+// ErrAgentNotInstalled when there is none, with ErrAgentNotRunning when no version of it runs and
+// with ErrAgentUnknown while that can't be told.
+func (s *Fiefs) AgentInstall(ctx context.Context, r *Record, signed string) (AgentInstall, error) {
+	now, err := s.installed(ctx, r, signed)
+	if err == nil && now.Image == "" {
+		return AgentInstall{}, ErrAgentNotRunning
+	}
+	return now, err
+}
+
+// installed is AgentInstall for an agent of which no version may run.
+func (s *Fiefs) installed(ctx context.Context, r *Record, signed string) (AgentInstall, error) {
 	if s.installs == nil {
-		return RunningAgent{}, ErrAgentUnknown
+		return AgentInstall{}, ErrAgentUnknown
 	}
 	now, err := s.installs.AgentInstall(ctx, r.Agent)
 	switch {
 	case err != nil:
-		return RunningAgent{}, fmt.Errorf("%w: %w", ErrAgentUnknown, err)
+		return AgentInstall{}, fmt.Errorf("%w: %w", ErrAgentUnknown, err)
 	case now.UID == "":
-		return RunningAgent{}, ErrAgentNotInstalled
+		return AgentInstall{}, ErrAgentNotInstalled
 	case signed != "" && signed != now.UID:
-		return RunningAgent{}, ErrAgentReplaced
+		return AgentInstall{}, ErrAgentReplaced
 	}
 	return now, nil
 }
 
 // SameAgent fails as AgentInstall does unless the agent of the fief r that is installed now
-// is the one the owner leased the fief to: whatever gives an agent more asks it.
+// is the one the owner leased the fief to: whatever gives an agent more asks it. Whether a version
+// of it runs doesn't matter, since the owner signs for none here.
 func (s *Fiefs) SameAgent(ctx context.Context, r *Record) error {
 	of, err := s.store.AccessOf(ctx, r.Fief.ID)
 	if err != nil {
@@ -93,7 +101,7 @@ func (s *Fiefs) SameAgent(ctx context.Context, r *Record) error {
 	if of.AgentUID == "" {
 		return ErrAgentReplaced
 	}
-	_, err = s.AgentInstall(ctx, r, of.AgentUID)
+	_, err = s.installed(ctx, r, of.AgentUID)
 	return err
 }
 

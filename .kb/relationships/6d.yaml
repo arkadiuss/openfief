@@ -2001,3 +2001,38 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a0005d318cf1
+  - type: covered_by
+    from: SYM-approval-views-kube-plugins-live
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-26T18:03:32.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b8abdae07d5b
+  - type: covered_by
+    from: SYM-approval-views-kube-plugins-live
+    to: TEST-views-kube-running-image
+    created_at: 2026-12-26T18:03:32.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2afb6d148a72
+  - type: implements
+    from: SYM-approval-views-kube-plugins-live
+    to: REQ-fiefs-agent-running-image
+    created_at: 2026-12-26T18:03:32.674Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e0fe5353d7a0
+  - type: covered_by
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-agentinstall
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-26T18:04:16.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02f8994c1a7e
+  - type: implements
+    from: SYM-rights-cmd-core-fiefaccess-fiefaccess-agentinstall
+    to: REQ-fiefs-agent-running-image
+    created_at: 2026-12-26T18:04:16.281Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-765941099711

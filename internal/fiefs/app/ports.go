@@ -143,7 +143,7 @@ type Decision struct {
 	// Agent is the install of the agent's plugin that an approval of the fief, or its
 	// approval again after a stop, leases it to (AgentInstalls), and zero for any
 	// other decision.
-	Agent RunningAgent
+	Agent AgentInstall
 	// Asked is what was asked for, as Asked writes it, so that the same change asked
 	// for again on its approval is known from another one.
 	Asked string

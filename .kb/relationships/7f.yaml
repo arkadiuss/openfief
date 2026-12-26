@@ -1406,3 +1406,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-525bda27980d
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefupgrades-test-movedon
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T18:13:19.478Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-92ef92485fd4
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefupgrades-test-movedon
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-26T18:13:19.652Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e016d5edd979

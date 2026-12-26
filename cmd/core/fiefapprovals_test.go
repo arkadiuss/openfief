@@ -369,9 +369,12 @@ func refusedChanges() map[string]refusedChange {
 		return func(t *testing.T, w *fiefApprovalWorld) { t.Helper(); w.installs(t, uid, image) }
 	}
 	return map[string]refusedChange{
-		"new: the agent was installed again":   {"new fief", agent("uid-two", ""), "agent_replaced", ""},
-		"new: the agent runs another image":    {"new fief", agent("", "registry.example/agent-1:2"), "changed_since", ""},
-		"new: the agent is gone":               {"new fief", func(_ *testing.T, w *fiefApprovalWorld) { w.sources.agent = &fiefsapp.RunningAgent{} }, "agent_installed", ""},
+		"new: the agent was installed again": {"new fief", agent("uid-two", ""), "agent_replaced", ""},
+		"new: the agent runs another image":  {"new fief", agent("", "registry.example/agent-1:2"), "changed_since", ""},
+		"new: the agent is gone":             {"new fief", func(_ *testing.T, w *fiefApprovalWorld) { w.sources.agent = &fiefsapp.AgentInstall{} }, "agent_installed", ""},
+		"new: no version of the agent runs": {"new fief", func(_ *testing.T, w *fiefApprovalWorld) {
+			w.sources.agent = &fiefsapp.AgentInstall{UID: "uid-of-agent-1"}
+		}, "agent_installed", "not_running"},
 		"new: the agents aren't known":         {"new fief", down("agents"), "agent_installed", "unknown"},
 		"lease: the agent was installed again": {"lease change", agent("uid-two", ""), "agent_replaced", ""},
 		"lease: the agents aren't known":       {"lease change", down("agents"), "agent_installed", "unknown"},

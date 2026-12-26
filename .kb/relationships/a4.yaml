@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-16c71c946bf2
+  - type: covered_by
+    from: SYM-approval-cmd-core-fiefaccess-fiefaccess-plugins
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-26T18:04:33.511Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-724770972ea3
+  - type: implements
+    from: SYM-approval-cmd-core-fiefaccess-fiefaccess-plugins
+    to: REQ-fiefs-agent-running-image
+    created_at: 2026-12-26T18:04:33.715Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a3e97f0e44a

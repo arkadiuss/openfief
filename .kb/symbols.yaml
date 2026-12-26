@@ -69709,7 +69709,13 @@ symbols:
       recorded_at: 2026-10-29T03:37:27.086Z
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-views-kube
+      - type: covered_by
+        target: TEST-views-kube-running-image
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-plugins-verified-status
       - type: implements
@@ -69724,7 +69730,13 @@ symbols:
       recorded_at: 2026-10-29T03:37:32.347Z
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-views-kube
+      - type: covered_by
+        target: TEST-views-kube-running-image
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-plugins-verified-status
       - type: implements
@@ -69769,7 +69781,13 @@ symbols:
       recorded_at: 2026-10-29T03:37:48.329Z
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-views-kube
+      - type: covered_by
+        target: TEST-views-kube-running-image
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-plugins-install-shows-market-data-list
       - type: implements
@@ -69853,6 +69871,8 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-views-kube
+      - type: executable_for
+        target: TEST-views-kube-running-image
   - id: SYM-views-kube-test-plugins
     title: TestPlugins
     sourceFile: internal/views/kube/plugins_test.go
@@ -70013,9 +70033,16 @@ symbols:
     origin:
       kind: agent
       recorded_at: 2026-10-29T03:39:27.395Z
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
+        target: TEST-views-kube-running-image
+      - type: covered_by
         target: TEST-views-plugins
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-plugins-verified-status
       - type: implements
@@ -312465,6 +312492,10 @@ symbols:
         target: TEST-ui-fiefs
       - type: covered_by
         target: TEST-ui-fiefs-browser
+      - type: covered_by
+        target: TEST-views-ui-fief-agent-upgrade
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-ui-fief-pages-read-only
   - id: SYM-m1-views-ui-fiefwords-transitionwords
@@ -329937,9 +329968,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-approvals
       - type: covered_by
         target: TEST-fiefs-refusal
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-asked-change-refused
   - id: SYM-approval-fiefs-app-refusal-refusalof
@@ -331889,6 +331924,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-approvals
+      - type: covered_by
+        target: TEST-views-ui-fief-agent-upgrade
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-asked-change-refused
   - id: SYM-approval-views-ui-approvals-test-testnottakensayswhattodo
@@ -344193,7 +344232,11 @@ symbols:
     symbol_role: type-shape
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-identity-fief-projection
   - id: SYM-rights-cmd-core-fiefaccess-fiefaccess-fiefsholding
@@ -357511,7 +357554,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-leased-to-install
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-identity-fief-leased-to-install
   - id: SYM-rights-cmd-core-fiefsync-test-testareactivatedfiefisitsagentsofnow
@@ -357594,11 +357641,15 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-agent-upgrades
       - type: covered_by
         target: TEST-core-fief-approvals
       - type: covered_by
         target: TEST-core-fief-leased-to-install
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
       - type: implements
@@ -358071,7 +358122,11 @@ symbols:
     granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-signed-agent-install
   - id: SYM-approval-fiefs-app-agentinstalls-agentinstall-same
@@ -358099,7 +358154,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-approvals
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-signed-agent-install
   - id: SYM-approval-fiefs-app-agentinstalls-fiefs-raisefor
@@ -358184,9 +358243,13 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-agent-upgrades
       - type: covered_by
         target: TEST-core-fief-leased-to-install
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
       - type: implements
@@ -358246,6 +358309,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-fief-approvals
+      - type: covered_by
+        target: TEST-views-ui-fief-agent-upgrade
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-signed-agent-install
   - id: SYM-approval-views-ui-approvals-waitingforagentwords
@@ -358260,6 +358327,10 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-ui-fief-reapproval
+      - type: covered_by
+        target: TEST-views-ui-fief-agent-upgrade
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-ui-refused-request-says-why
   - id: SYM-approval-cmd-core-fiefapprovals-test-fiefapprovalworld-installs
@@ -361224,7 +361295,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-projection
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-identity-fief-projection
   - id: SYM-m1-cmd-core-fiefaccess-access-followfiefs
@@ -362536,9 +362611,13 @@ symbols:
       - type: covered_by
         target: TEST-core-fief-activation
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-agent-upgrades
       - type: implements
         target: REQ-core-fief-activation
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
   - id: SYM-m1-cmd-core-fiefactivation-leasedfiefs
@@ -362573,8 +362652,12 @@ symbols:
     relationships:
       - type: covered_by
         target: TEST-core-fief-activation
+      - type: covered_by
+        target: TEST-core-fief-agent-image-waits
       - type: implements
         target: REQ-core-fief-activation
+      - type: implements
+        target: REQ-fiefs-agent-running-image
   - id: SYM-m1-cmd-core-fiefactivation-fiefactivation-run
     title: fiefActivation.run
     status: active
@@ -363795,7 +363878,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-agent-upgrades
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
   - id: SYM-approval-fiefs-app-agentupgrades-fiefs-followupgrades
@@ -363809,7 +363896,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-agent-upgrades
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
   - id: SYM-approval-fiefs-app-agentupgrades-fiefs-followupgrade
@@ -363823,22 +363914,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
-        target: TEST-core-fief-agent-upgrades
-      - type: implements
-        target: REQ-fiefs-agent-upgrade-told
-  - id: SYM-approval-fiefs-app-agentinstalls-runningagent
-    title: RunningAgent
-    status: active
-    sourceFile: internal/fiefs/app/agentinstalls.go
-    origin:
-      kind: agent
-      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's brief of that day
-      recorded_at: 2026-12-26T15:39:19.550Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
+        target: TEST-core-fief-agent-image-waits
       - type: covered_by
         target: TEST-core-fief-agent-upgrades
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
   - id: SYM-approval-fiefs-postgres-access-store-keepagentimage
@@ -363866,7 +363946,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-agent-upgrades
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
   - id: SYM-approval-views-fief-fiefagentupgrade
@@ -363896,6 +363980,8 @@ symbols:
       recorded_at: 2026-12-26T15:46:13.882Z
     relationships:
       - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+      - type: executable_for
         target: TEST-core-fief-agent-upgrades
   - id: SYM-approval-cmd-core-fiefupgrades-test-activationfixture-upgraded
     title: activationFixture.upgraded
@@ -363906,6 +363992,8 @@ symbols:
       ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's brief of that day
       recorded_at: 2026-12-26T15:46:33.199Z
     relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
       - type: executable_for
         target: TEST-core-fief-agent-upgrades
   - id: SYM-approval-cmd-core-fiefupgrades-test-activationfixture-upgradesof
@@ -363918,6 +364006,8 @@ symbols:
       recorded_at: 2026-12-26T15:46:55.090Z
     relationships:
       - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+      - type: executable_for
         target: TEST-core-fief-agent-upgrades
   - id: SYM-approval-cmd-core-fiefupgrades-test-testanupgradeofafiefsagentistold
     title: TestAnUpgradeOfAFiefsAgentIsTold
@@ -363928,6 +364018,8 @@ symbols:
       ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's brief of that day
       recorded_at: 2026-12-26T15:47:13.924Z
     relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
       - type: executable_for
         target: TEST-core-fief-agent-upgrades
   - id: SYM-approval-cmd-core-fiefupgrades-test-testupgradesoffiefsnotfollowedbefore
@@ -363940,6 +364032,8 @@ symbols:
       recorded_at: 2026-12-26T15:47:33.401Z
     relationships:
       - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+      - type: executable_for
         target: TEST-core-fief-agent-upgrades
   - id: SYM-approval-cmd-core-fiefupgrades-test-testcorestellofanupgradeonce
     title: TestCoresTellOfAnUpgradeOnce
@@ -363950,6 +364044,8 @@ symbols:
       ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the coordinator session's brief of that day
       recorded_at: 2026-12-26T15:47:56.075Z
     relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
       - type: executable_for
         target: TEST-core-fief-agent-upgrades
   - id: SYM-approval-views-connectapi-fiefs-test-testafiefsagentanditsupgrade
@@ -363974,7 +364070,11 @@ symbols:
     symbol_role: behavioral
     relationships:
       - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
         target: TEST-core-fief-agent-upgrades
+      - type: implements
+        target: REQ-fiefs-agent-running-image
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
   - id: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fief-getagentimage
@@ -364161,3 +364261,231 @@ symbols:
         target: TEST-views-fief-agent-upgrade
       - type: implements
         target: REQ-fiefs-agent-upgrade-told
+  - id: SYM-approval-fiefs-app-agentinstalls-fiefs-installed
+    title: Fiefs.installed
+    status: active
+    sourceFile: internal/fiefs/app/agentinstalls.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:01:34.487Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: implements
+        target: REQ-fiefs-agent-running-image
+  - id: SYM-approval-views-kube-plugins-plugins-live
+    title: Plugins.Live
+    status: active
+    sourceFile: internal/views/kube/plugins.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:03:11.185Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
+        target: TEST-views-kube-running-image
+      - type: implements
+        target: REQ-fiefs-agent-running-image
+  - id: SYM-approval-views-kube-plugins-live
+    title: Live
+    status: active
+    sourceFile: internal/views/kube/plugins.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:03:24.915Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
+        target: TEST-views-kube-running-image
+      - type: implements
+        target: REQ-fiefs-agent-running-image
+  - id: SYM-approval-views-kube-plugins-live-installedplugins
+    title: Live.InstalledPlugins
+    status: active
+    sourceFile: internal/views/kube/plugins.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:03:38.964Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: covered_by
+        target: TEST-views-kube-running-image
+      - type: implements
+        target: REQ-fiefs-agent-running-image
+  - id: SYM-approval-cmd-core-fiefaccess-fiefaccess-now
+    title: fiefAccess.now
+    status: active
+    sourceFile: cmd/core/fiefaccess.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:04:40.331Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-agent-image-waits
+      - type: implements
+        target: REQ-fiefs-agent-running-image
+  - id: SYM-approval-views-ui-fiefwords-upgradewords
+    title: upgradeWords
+    status: active
+    sourceFile: internal/views/ui/fiefwords.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:06:58.067Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-views-ui-fief-agent-upgrade
+      - type: implements
+        target: REQ-fiefs-agent-running-image
+  - id: SYM-approval-cmd-core-fiefupgrades-test-activationfixture-behind
+    title: activationFixture.behind
+    status: active
+    sourceFile: cmd/core/fiefupgrades_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:08:59.379Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+      - type: executable_for
+        target: TEST-core-fief-agent-upgrades
+  - id: SYM-approval-cmd-core-fiefupgrades-test-activationfixture-asks
+    title: activationFixture.asks
+    status: active
+    sourceFile: cmd/core/fiefupgrades_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:09:36.770Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+      - type: executable_for
+        target: TEST-core-fief-agent-upgrades
+  - id: SYM-approval-cmd-core-fiefupgrades-test-testanupgradethatwaitsisnone
+    title: TestAnUpgradeThatWaitsIsNone
+    status: active
+    sourceFile: cmd/core/fiefupgrades_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:11:35.263Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+      - type: executable_for
+        target: TEST-core-fief-agent-upgrades
+  - id: SYM-approval-cmd-core-fiefupgrades-test-testnofiefisleasedtoanagentthatrunsnothing
+    title: TestNoFiefIsLeasedToAnAgentThatRunsNothing
+    status: active
+    sourceFile: cmd/core/fiefupgrades_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:12:02.877Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+      - type: executable_for
+        target: TEST-core-fief-agent-upgrades
+  - id: SYM-approval-cmd-core-fiefupgrades-test-movedon
+    title: movedOn
+    status: active
+    sourceFile: cmd/core/fiefupgrades_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:13:09.274Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+      - type: executable_for
+        target: TEST-core-fief-agent-upgrades
+  - id: SYM-approval-cmd-core-fiefupgrades-test-movedon-agentinstall
+    title: movedOn.AgentInstall
+    status: active
+    sourceFile: cmd/core/fiefupgrades_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:13:27.518Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+      - type: executable_for
+        target: TEST-core-fief-agent-upgrades
+  - id: SYM-approval-cmd-core-fiefupgrades-test-testacoreheldupentersnooldimage
+    title: TestACoreHeldUpEntersNoOldImage
+    status: active
+    sourceFile: cmd/core/fiefupgrades_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:13:47.440Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+      - type: executable_for
+        target: TEST-core-fief-agent-upgrades
+  - id: SYM-approval-cmd-core-fiefactivation-test-liveof
+    title: liveOf
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:14:08.853Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+  - id: SYM-approval-cmd-core-fiefactivation-test-liveof-installedplugins
+    title: liveOf.InstalledPlugins
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:14:27.051Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-agent-image-waits
+  - id: SYM-approval-views-ui-fiefs-test-testeveryentryofafiefshistoryisknownhere
+    title: TestEveryEntryOfAFiefsHistoryIsKnownHere
+    status: active
+    sourceFile: internal/views/ui/fiefs_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T18:14:43.887Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-ui-fief-agent-upgrade
+  - id: SYM-approval-views-kube-plugins-test-testpluginslive
+    title: TestPluginsLive
+    status: active
+    sourceFile: internal/views/kube/plugins_test.go
+    origin:
+      kind: agent
+      ref: D-307 of docs/DESIGN.md as of 2026-12-26, and the review of c3ea93fd4 of that day
+      recorded_at: 2026-12-26T19:14:44.265Z
+    relationships:
+      - type: executable_for
+        target: TEST-views-kube-running-image

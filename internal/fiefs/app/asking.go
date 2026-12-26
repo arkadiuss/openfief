@@ -247,7 +247,7 @@ func (a *Asking) newFief(id fiefs.ID, terms *FiefTerms) *asked[NewFief] {
 				return nil, err
 			}
 			out := &NewFief{
-				Leased: leased(r), Install: agent.AgentInstall, Lease: r.Fief.Budget.Lease().Amount(), Mode: terms.Mode, Gains: cmp.Or(terms.Gains, fiefs.GainsSweep),
+				Leased: leased(r), Install: agent, Lease: r.Fief.Budget.Lease().Amount(), Mode: terms.Mode, Gains: cmp.Or(terms.Gains, fiefs.GainsSweep),
 				DrawdownLimit: terms.DrawdownLimit, Rules: terms.Rules,
 			}
 			if !terms.Ceiling.IsZero() {

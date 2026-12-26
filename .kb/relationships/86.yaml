@@ -1364,3 +1364,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-dc753ec939a8
+  - type: verified_by
+    from: SCEN-fiefs-agent-upgrade-waits
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-26T17:58:35.354Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d0ea1bd82463
+  - type: verified_by
+    from: SCEN-fiefs-agent-upgrade-waits
+    to: TEST-views-kube-running-image
+    created_at: 2026-12-26T17:58:35.712Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fddbfbb50e9
+  - type: verified_by
+    from: SCEN-fiefs-agent-upgrade-waits
+    to: TEST-views-ui-fief-agent-upgrade
+    created_at: 2026-12-26T17:58:35.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d0d98d25c8d

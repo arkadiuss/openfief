@@ -221,7 +221,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	return &trading{
 		limits:     &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
 		driver:     &intentDriver{rounds: router, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
-		activation: &fiefActivation{fiefs: f, leased: store, mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},
+		activation: &fiefActivation{fiefs: f, leased: store, live: d.access.fiefs.now(), mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},
 		broker:     broker, connections: connections, fiefs: f, ledger: l, router: router, intents: &unnamedIntents{next: router, log: d.log},
 		gateway: executionapp.NewGateway(&executionapp.GatewayDeps{
 			Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Signers: signed, Outbox: outbox, Now: d.now,

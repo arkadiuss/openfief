@@ -112,7 +112,7 @@ func newPlacedFixture(t *testing.T) *placedFixture {
 	f := &placedFixture{ledgerFixture: newLedgerFixture(t), model: &heldModel{}}
 	placing := fiefPlacing{next: f.outbox, insert: f.outbox.insert}
 	intents := executionpg.New(joined(f.pool))
-	f.agents = &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one"}}}
+	f.agents = &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Running: "made-up/agent:1"}}}
 	f.access = fiefAccess{store: f.store, theses: thesispg.New(joined(f.pool)), agents: f.agents, log: quiet()}
 	f.fiefs = fiefsapp.New(f.store, f.sources, f.sources, f.sources, intents, f.sources, placing).WithAgentSwitch(agentsOn{}).WithAgentInstalls(f.access)
 	f.ledger = executionapp.New(f.store, intents, f.sources, f.fiefs, f.sources, placing)
@@ -500,16 +500,16 @@ func TestAReinstalledAgentInheritsNoFief(t *testing.T) {
 	uninstalled("agent-1")
 	f.model.err = nil
 	leased("uninstalled while SpiceDB was down", true)
-	f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-two"}}
+	f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-two", Running: "made-up/agent:1"}}
 	noErr(t, "repairing", f.access.repair(t.Context(), f.az))
 	leased("another installed under its name", false)
 	f.agents.records = first
 	noErr(t, "repairing", f.access.repair(t.Context(), f.az))
 	leased("the first one still there", true)
-	f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Deleting: true}}
+	f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Running: "made-up/agent:1", Deleting: true}}
 	uninstalled("agent-1")
 	leased("being uninstalled", false)
-	f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-two"}}
+	f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-two", Running: "made-up/agent:1"}}
 	_, err := f.fiefs.VoidApprovals(t.Context(), []fiefs.ID{"f1"})
 	noErr(t, "removing the passkey", err)
 	noErr(t, "approving again", f.fiefs.Approve(t.Context(), "f1", terms(fiefs.ModeApproveEach)))
@@ -563,7 +563,7 @@ func TestNoFiefIsLeasedToNobody(t *testing.T) {
 		if err := do(f.fiefs); !errors.Is(err, fiefsapp.ErrAgentNotInstalled) {
 			t.Errorf("%s without the agent = %v, want ErrAgentNotInstalled", step, err)
 		}
-		f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Deleting: true}}
+		f.agents.records = []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Running: "made-up/agent:1", Deleting: true}}
 		if err := do(f.fiefs); !errors.Is(err, fiefsapp.ErrAgentNotInstalled) {
 			t.Errorf("%s while the agent is uninstalled = %v, want ErrAgentNotInstalled", step, err)
 		}

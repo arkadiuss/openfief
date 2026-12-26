@@ -316,7 +316,7 @@ func queueDecision(b *pgx.Batch, c *app.Change) error {
 		string(c.Next.ID), string(c.Decision.Event), string(c.Decision.Approval), trading, string(c.Next.Mode), string(c.Next.Budget.Record().Gains),
 		n.ceiling, n.drawdown, n.lease, c.At, c.Decision.Asked, rest, c.Decision.Thesis.Number, c.Decision.Agent.UID)
 	if a := &c.Decision.Agent; a.Image != "" {
-		b.Queue(keepAgentImage, string(c.Next.ID), a.UID, a.Image, a.Generation, false, c.At)
+		b.Queue(keepAgentImage, string(c.Next.ID), a.UID, a.Image, false, c.At)
 	}
 	return nil
 }

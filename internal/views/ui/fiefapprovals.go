@@ -168,7 +168,7 @@ func leasedFacts(agent string, p *approvals.AgentPlugin, sleeve, label string, t
 	facts := fiefFacts(agent, sleeve, label, t, account)
 	return slices.Insert(facts, 1,
 		ApprovalFact{"Agent's image", p.Image},
-		ApprovalFact{"Agent installed", exactly(at) + ". Once it is installed again it is another agent, and this approval isn't for that one. An upgrade of this one can change its image later, and it keeps the fief"},
+		ApprovalFact{"Agent installed", exactly(at) + ". Once it is installed again it is another agent, and this approval isn't for that one. The image is the version that runs now. An upgrade of this one, also one that waits for its grant now, can change it later, and it keeps the fief"},
 		ApprovalFact{"Agent's install ID", p.UID},
 	), nil
 }

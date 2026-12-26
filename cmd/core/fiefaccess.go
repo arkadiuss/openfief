@@ -41,7 +41,9 @@ type fiefAccess struct {
 	// agents are the installed plugins, nil outside a cluster, where no agent runs and
 	// none is linked to a fief.
 	agents installedPlugins
-	log    *slog.Logger
+	// live are the same as the API server has them now, where agents may be a moment behind.
+	live installedPlugins
+	log  *slog.Logger
 }
 
 // savedVersions reads when each version of a thesis was saved: *thesispg.Store.
@@ -54,7 +56,7 @@ type savedVersions interface {
 func newFiefAccess(pool *pgxpool.Pool, installed *viewskube.Plugins, log *slog.Logger) fiefAccess {
 	f := fiefAccess{store: fiefspg.New(joined(pool)), theses: thesispg.New(joined(pool)), log: log}
 	if installed != nil {
-		f.agents = installed
+		f.agents, f.live = installed, installed.Live()
 	}
 	return f
 }
@@ -144,10 +146,18 @@ func (f fiefAccess) FiefsHolding(ctx context.Context, r identity.FiefRecord) ([]
 	return f.links(of, nil), nil
 }
 
-// AgentInstall implements fiefsapp.AgentInstalls.
-func (f fiefAccess) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (fiefsapp.RunningAgent, error) {
+// AgentInstall implements fiefsapp.AgentInstalls. It is the one place that says which image an
+// agent runs: what the owner signs, what an upgrade is seen by and whatever checks the version an
+// agent runs all ask it.
+func (f fiefAccess) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (fiefsapp.AgentInstall, error) {
 	installed, err := f.plugins(ctx)
 	return installed[string(agent)], err
+}
+
+// now returns f with the installed plugins as the API server has them now.
+func (f fiefAccess) now() fiefAccess {
+	f.agents = f.live
+	return f
 }
 
 // installed returns the UID of each plugin instance by its name, as plugins has them.
@@ -162,7 +172,7 @@ func (f fiefAccess) installed(ctx context.Context) (map[string]string, error) {
 
 // plugins returns the install of each plugin instance by its name, without those being
 // uninstalled. It fails while the plugins aren't known yet.
-func (f fiefAccess) plugins(ctx context.Context) (map[string]fiefsapp.RunningAgent, error) {
+func (f fiefAccess) plugins(ctx context.Context) (map[string]fiefsapp.AgentInstall, error) {
 	if f.agents == nil {
 		return nil, nil //nolint:nilnil // no cluster, no agents
 	}
@@ -170,12 +180,10 @@ func (f fiefAccess) plugins(ctx context.Context) (map[string]fiefsapp.RunningAge
 	if err != nil {
 		return nil, fmt.Errorf("reading which agents are installed: %w", err)
 	}
-	out := make(map[string]fiefsapp.RunningAgent, len(records))
+	out := make(map[string]fiefsapp.AgentInstall, len(records))
 	for i := range records {
 		if !records[i].Deleting {
-			out[records[i].Instance] = fiefsapp.RunningAgent{
-				AgentInstall: fiefsapp.AgentInstall{UID: records[i].UID, Image: records[i].Image, At: records[i].CreatedAt}, Generation: records[i].Generation,
-			}
+			out[records[i].Instance] = fiefsapp.AgentInstall{UID: records[i].UID, Image: records[i].Running, At: records[i].CreatedAt}
 		}
 	}
 	return out, nil

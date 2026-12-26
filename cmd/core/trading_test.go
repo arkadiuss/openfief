@@ -64,7 +64,7 @@ func buildTradingOn(t *testing.T) *builtTrading {
 	entries, err := newOutbox(pool, time.Now)
 	noErr(t, "the audit outbox", err)
 	books := ledgerapp.New(ledgerpg.New(joined(pool)))
-	b := &builtTrading{pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one"}}}}
+	b := &builtTrading{pool: pool, books: books, model: &heldModel{}, agents: &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Running: "made-up/agent:1"}}}}
 	b.access = &access{
 		authorization: authorization{authorizer: fiefKnower{}, syncer: spicedb.NewSyncer(b.model)},
 		fiefs:         fiefAccess{store: fiefspg.New(joined(pool)), theses: thesispg.New(joined(pool)), agents: b.agents, log: quiet()},

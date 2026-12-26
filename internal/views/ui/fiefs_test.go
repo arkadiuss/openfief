@@ -299,6 +299,28 @@ func TestEveryEventOfAFiefHasWordsHere(t *testing.T) {
 	}
 }
 
+// TestEveryEntryOfAFiefsHistoryIsKnownHere has an entry of each kind the contract has.
+func TestEveryEntryOfAFiefsHistoryIsKnownHere(t *testing.T) {
+	t.Parallel()
+	kinds := (&viewsv1.FiefHistoryEntry{}).ProtoReflect().Descriptor().Oneofs().ByName("what").Fields()
+	for i := range kinds.Len() {
+		e := (&viewsv1.FiefHistoryEntry{}).ProtoReflect()
+		e.Set(kinds.Get(i), e.NewField(kinds.Get(i)))
+		entry, ok := e.Interface().(*viewsv1.FiefHistoryEntry)
+		if !ok {
+			t.Fatalf("%T is no entry", e.Interface())
+		}
+		// A transition to no state is unknown, whatever wrote it.
+		if got := entryOf(entry); got.Title == "" || (got.Title == unknownWord && kinds.Get(i).Name() != "transition") {
+			t.Errorf("%s is said as %q, %q", kinds.Get(i).Name(), got.Title, got.Detail)
+		}
+	}
+	got := entryOf(&viewsv1.FiefHistoryEntry{What: &viewsv1.FiefHistoryEntry_AgentUpgrade{AgentUpgrade: &viewsv1.FiefAgentUpgrade{FromImage: "made-up/agent:1", ToImage: "made-up/agent:2"}}})
+	if want := "It runs made-up/agent:2 since, and ran made-up/agent:1 before."; got.Title != "Agent upgraded" || !strings.HasPrefix(got.Detail, want) {
+		t.Errorf("an upgrade is said as %q, %q, want %q", got.Title, got.Detail, want)
+	}
+}
+
 func TestTheHistorysWordsForAChangeOfState(t *testing.T) {
 	t.Parallel()
 	const (

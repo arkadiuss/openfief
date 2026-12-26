@@ -359,7 +359,7 @@ type Money interface {
 	// AgentInstall returns the install of its agent's plugin that an approval leases the
 	// fief to, and fails when there is none, when it isn't the one signed names, if any, and
 	// while it can't tell.
-	AgentInstall(ctx context.Context, r *fiefsapp.Record, signed string) (fiefsapp.RunningAgent, error)
+	AgentInstall(ctx context.Context, r *fiefsapp.Record, signed string) (fiefsapp.AgentInstall, error)
 	// SameAgent fails unless the agent installed now is the one the fief is leased to.
 	SameAgent(ctx context.Context, r *fiefsapp.Record) error
 	// CheckReapproval fails with fiefs.ErrAccountCash when the fief's account can't

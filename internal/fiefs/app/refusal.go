@@ -48,6 +48,8 @@ func refusals() []refused {
 		{ErrFlowUnvalued, Refusal{Rule: ruleFiefValue, Reason: "unvalued"}},
 		{fiefs.ErrUnknownConnection, Refusal{Rule: ruleAccountConnection, Reason: "unknown"}},
 		{ErrAgentUnknown, Refusal{Rule: ruleAgentInstalled, Reason: "unknown"}},
+		// The owner can clear it: they grant what the plugin asks for.
+		{ErrAgentNotRunning, Refusal{Rule: ruleAgentInstalled, Reason: "not_running"}},
 		// The owner can clear it: they decide on each intent that waits.
 		{ErrIntentsWait, Refusal{Rule: "waiting_intents", Reason: "undecided"}},
 		// The gateway goes on with the kill by itself.

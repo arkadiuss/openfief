@@ -23,19 +23,30 @@ import (
 type activationFixture struct {
 	*ledgerFixture
 
-	agents *fakePlugins
+	// agents are the plugins as the core's watch has them, and live as the API server does, the
+	// same unless a test says otherwise.
+	agents, live *fakePlugins
 	// stops is why no agent may run, nil when agents may.
 	stops error
 	a     *fiefActivation
 }
 
+// liveOf are the plugins that it returns at each look.
+type liveOf func() installedPlugins
+
+func (l liveOf) InstalledPlugins(ctx context.Context) ([]views.PluginRecord, error) {
+	return l().InstalledPlugins(ctx) //nolint:wrapcheck // the plugins it stands for say what failed
+}
+
 func newActivationFixture(t *testing.T) *activationFixture {
 	t.Helper()
 	f := &activationFixture{ledgerFixture: newLedgerFixture(t)}
-	f.agents = &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one"}}}
-	f.fiefs = f.fiefs.WithAgentInstalls(fiefAccess{store: f.store, agents: f.agents, log: quiet()})
+	f.agents = &fakePlugins{records: []views.PluginRecord{{Instance: "agent-1", UID: "uid-one", Running: "made-up/agent:1"}}}
+	f.live = f.agents
+	installed := fiefAccess{store: f.store, agents: f.agents, live: liveOf(func() installedPlugins { return f.live }), log: quiet()}
+	f.fiefs = f.fiefs.WithAgentInstalls(installed)
 	f.a = &fiefActivation{
-		fiefs: f.fiefs, leased: f.store, mayRun: func(context.Context) error { return f.stops }, log: newQuietFailures(quiet(), func() time.Time { return f.at }),
+		fiefs: f.fiefs, leased: f.store, live: installed.now(), mayRun: func(context.Context) error { return f.stops }, log: newQuietFailures(quiet(), func() time.Time { return f.at }),
 	}
 	return f
 }

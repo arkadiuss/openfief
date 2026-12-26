@@ -1833,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edb512c0be14
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-agentinstalls-fiefs-agentinstall
+    to: TEST-core-fief-agent-image-waits
+    created_at: 2026-12-26T18:01:22.935Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c65f876a9125
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-agentinstalls-fiefs-agentinstall
+    to: REQ-fiefs-agent-running-image
+    created_at: 2026-12-26T18:01:23.199Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-43b742cdd354

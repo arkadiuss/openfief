@@ -209,10 +209,17 @@ func entryOf(e *viewsv1.FiefHistoryEntry) fiefEntry {
 		}
 	case e.GetBreach() != nil:
 		out.Title, out.Detail, out.Fill = "Breach", breachWords(e.GetBreach().GetKind()), e.GetBreach().GetFillId()
+	case e.GetAgentUpgrade() != nil:
+		out.Title, out.Detail = "Agent upgraded", upgradeWords(e.GetAgentUpgrade())
 	default:
 		out.Title, out.Detail = unknownWord, newerCore
 	}
 	return out
+}
+
+// upgradeWords says what an upgrade of the fief's agent changed (D-307).
+func upgradeWords(u *viewsv1.FiefAgentUpgrade) string {
+	return "It runs " + u.GetToImage() + " since, and ran " + u.GetFromImage() + " before. It is the same install, so the fief went on without a new approval."
 }
 
 // transitionWords says a change of a fief's state and its reason (D-239).

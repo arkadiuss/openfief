@@ -1651,3 +1651,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b2a259386ef1
+  - type: executable_for
+    from: SYM-views-kube-test-record-of
+    to: TEST-views-kube-running-image
+    created_at: 2026-12-26T19:15:14.926Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fe1f76677192

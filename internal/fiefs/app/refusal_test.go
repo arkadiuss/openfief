@@ -35,6 +35,7 @@ func TestRefusalOf(t *testing.T) {
 		{fiefs.ErrExitUncovered, app.Refusal{Rule: "exit_reserve"}, true},
 		{fmt.Errorf("activating: %w", app.ErrAgentsOff), app.Refusal{Rule: "agents", Reason: "off"}, true},
 		{app.ErrAgentNotInstalled, app.Refusal{Rule: "agent_installed"}, true},
+		{app.ErrAgentNotRunning, app.Refusal{Rule: "agent_installed", Reason: "not_running"}, true},
 		{fmt.Errorf("naming the agent: %w", app.ErrAgentUnknown), app.Refusal{Rule: "agent_installed", Reason: "unknown"}, true},
 		{app.ErrAgentReplaced, app.Refusal{Rule: "agent_replaced"}, true},
 		{app.ErrFlowUnvalued, app.Refusal{Rule: "fief_value", Reason: "unvalued"}, true},

@@ -504,13 +504,16 @@ func (s *server) approvalFinish(w http.ResponseWriter, r *http.Request, sess ses
 	s.jsonRedirect(w, r, approvalPath(got.Msg.GetApproval().GetId()))
 }
 
+// ruleAgentInstalled is the rule that a fief's agent is installed and runs.
+const ruleAgentInstalled = "agent_installed"
+
 // refusedWords says what it means that the rule refused a request the owner signed, and what
 // they can do.
 func refusedWords(rule string) string {
 	switch rule {
 	case "changed_since":
 		return "Something this request names changed after you were asked, such as the fief itself or what you settled by hand. Nothing was done. Look at it as it is now, and ask again."
-	case "agent_installed":
+	case ruleAgentInstalled:
 		return "The fief's agent isn't installed, so nobody would be there to use its money. Nothing was done. Install the agent's plugin, and ask again."
 	case "agent_replaced":
 		return "The plugin of the fief's agent was installed again, so it is another agent than the one you were asked about, or the one the fief is leased to. " +
@@ -571,7 +574,7 @@ func notTakenWords(why *identityv1.ApprovalNotTaken) string {
 		return "Not approved: the kill hasn't stopped every fief it reaches yet. It goes on by itself, so approve this request again a little later. " +
 			"Nothing was done and your signature was dropped."
 	}
-	if words := waitingForAgentWords(why.GetRule()); words != "" {
+	if words := waitingForAgentWords(why.GetRule(), why.GetReason()); words != "" {
 		return "Not approved: " + words + " Then approve this request again. Nothing was done and your signature was dropped."
 	}
 	const again = "Nothing was done and your signature was dropped. The order still waits, so you can approve it again until this request ends."
@@ -588,12 +591,14 @@ func notTakenWords(why *identityv1.ApprovalNotTaken) string {
 }
 
 // waitingForAgentWords says what the owner does first about a request that waits for its fief's
-// agent by the rule, and nothing for any other rule.
-func waitingForAgentWords(rule string) string {
-	switch rule {
-	case "agents":
+// agent by the rule for the reason, and nothing for any other rule.
+func waitingForAgentWords(rule, reason string) string {
+	switch {
+	case rule == "agents":
 		return "agents are off. Turn them on in Settings first."
-	case "agent_installed":
+	case rule == ruleAgentInstalled && reason == "not_running":
+		return "the fief's agent is installed, but no version of it runs yet. Its plugin waits for you to grant what it asks for, or its image was refused. Settle that first."
+	case rule == ruleAgentInstalled:
 		return "OpenFief doesn't know yet which agents are installed. Wait a little."
 	}
 	return ""
