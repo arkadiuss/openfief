@@ -43,7 +43,7 @@ func newThesesFixture(t *testing.T) *thesesFixture {
 	f.store = identitypg.New(f.pool)
 	az := authorization{syncer: spicedb.NewSyncer(f.model), start: &startState{behind: make(chan struct{}, 1)}}
 	az.markStarted()
-	f.access = access{authorization: az, theses: newThesisGrants(f.store, f.dir, az, func() time.Time { return f.now })}
+	f.access = access{authorization: az, grants: f.grants, swept: new(grantsSwept), theses: newThesisGrants(f.store, f.dir, az, func() time.Time { return f.now })}
 	noErr(t, "storing the viewer", f.store.SavePerson(t.Context(), &identity.Person{
 		ID: thesesViewer, Kind: identity.PersonViewer, Name: "A viewer", Handle: make([]byte, 32), CreatedAt: f.now,
 	}))

@@ -48,13 +48,15 @@ type Plugins struct {
 	informer informers.GenericInformer
 	factory  dynamicinformer.DynamicSharedInformerFactory
 	started  atomic.Bool
+
+	namespace string
 }
 
 // NewPlugins returns Plugins of namespace over the dynamic client dyn,
 // relisting every resync.
 func NewPlugins(dyn dynamic.Interface, namespace string, resync time.Duration) *Plugins {
 	factory := dynamicinformer.NewFilteredDynamicSharedInformerFactory(dyn, resync, namespace, nil)
-	return &Plugins{informer: factory.ForResource(PluginResource()), factory: factory}
+	return &Plugins{informer: factory.ForResource(PluginResource()), factory: factory, namespace: namespace}
 }
 
 // Start starts the watch until ctx ends and waits until the cache has
@@ -69,8 +71,8 @@ func (p *Plugins) Start(ctx context.Context) error {
 }
 
 // OnRemoved has fn called with the instance name of every Plugin resource
-// that the watch sees deleted, once the operator's finalizer let it go: the
-// plugin is uninstalled (D-58). So is one that the watch finds replaced by another of the
+// that the watch sees deleted: the plugin is uninstalled (D-58), though Kubernetes may
+// still be removing what the operator made for it. So is one that the watch finds replaced by another of the
 // same name, whose deletion it missed: the cache then has the new one. A removal while the core was down is no
 // event of a fresh process; the core's start sweeps what it left. Call it
 // before Start; fn runs on the informer's goroutine, so it must not block
@@ -117,6 +119,21 @@ func (p *Plugins) InstalledPlugins(context.Context) ([]views.PluginRecord, error
 		}
 	}
 	return out, nil
+}
+
+// InstallUID returns the UID of the Plugin resource that is the instance's now, which
+// another installed under its name doesn't share, and empty when there is none, it is being
+// uninstalled, or nobody can tell before Start synced the cache.
+func (p *Plugins) InstallUID(instance string) string {
+	if !p.started.Load() {
+		return ""
+	}
+	o, err := p.informer.Lister().ByNamespace(p.namespace).Get(instance)
+	u, ok := o.(*unstructured.Unstructured)
+	if err != nil || !ok || u.GetDeletionTimestamp() != nil {
+		return ""
+	}
+	return string(u.GetUID())
 }
 
 // RecordOf reads what the views show of a Plugin resource: its name and UID,

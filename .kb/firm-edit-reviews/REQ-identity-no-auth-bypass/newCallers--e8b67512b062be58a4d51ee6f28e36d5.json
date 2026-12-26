@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-no-auth-bypass",
+  "sourceFile": "cmd/core/auth.go",
+  "symbol": "newCallers",
+  "verdict": "keeps",
+  "note": "Keeps: nothing gets in that was refused before; the memory of an accepted token is only stricter. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:e5b5596070217f6779053d7079edbe51b9d991df7937e76fb78ebf959d84acaa",
+  "codeHash": "sha256:45ea5bb563391f082efe8d768d3c386666d5bf87f1ee1c56d68f86adbf7d3ca6",
+  "startLine": 154,
+  "endLine": 164,
+  "recordedAt": "2026-12-26T00:03:39.328Z"
+}

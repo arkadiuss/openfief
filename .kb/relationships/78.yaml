@@ -1777,3 +1777,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-83e3660becc1
+  - type: executable_for
+    from: SYM-rights-cmd-core-viewplugingate-test-syncingplugins
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:48.459Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-276afeb11188
+  - type: executable_for
+    from: SYM-rights-cmd-core-viewplugingate-test-testnoviewpluginreadsbeforethestartssweeps
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:32:32.179Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bd2fb0129b6d

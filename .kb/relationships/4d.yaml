@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c7b20b58fb57
+  - type: covered_by
+    from: SYM-rights-cmd-core-auth-cachedcallers
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:29:54.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-82dffd46c5f1
+  - type: implements
+    from: SYM-rights-cmd-core-auth-cachedcallers
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:29:54.610Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-430ab57260e2

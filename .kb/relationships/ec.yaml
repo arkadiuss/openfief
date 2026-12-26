@@ -1931,3 +1931,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bed1b2f4a886
+  - type: covered_by
+    from: SYM-rights-cmd-core-viewplugingate-grantsswept-done
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:52.267Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c9cb63d245f5
+  - type: implements
+    from: SYM-rights-cmd-core-viewplugingate-grantsswept-done
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:30:52.314Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a80e34565824

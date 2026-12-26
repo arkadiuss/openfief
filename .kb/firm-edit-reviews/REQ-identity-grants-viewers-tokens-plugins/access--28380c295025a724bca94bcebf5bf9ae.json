@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "access",
   "verdict": "keeps",
-  "note": "Keeps: access gains a field for the thesis grants beside the grants of accounts, which are built, passed on and reconciled as before; read in cmd/core/core.go. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: who can be granted is unchanged; view plugins are kept out until the start's sweeps succeeded. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:dde22772fae4bf108cfd363cab8628ef9a2d5a8deb58073c60d9c269cab12e25",
-  "codeHash": "sha256:d6a14f86c09a2e9d3a73c221f8f65987c23e06826dea186bb6bff6290e0c1e78",
-  "startLine": 292,
-  "endLine": 301,
-  "recordedAt": "2026-12-25T17:00:05.628Z"
+  "codeHash": "sha256:d4bb7b16d2e1436b73f7b3ab113e63185ff4ea496a020044c4d5473807768b4a",
+  "startLine": 296,
+  "endLine": 307,
+  "recordedAt": "2026-12-26T00:03:39.328Z"
 }

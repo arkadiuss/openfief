@@ -53,7 +53,7 @@ func (az authorization) modelReady() error {
 // keepInStep runs step at once and then every `every`, or after retry when it failed,
 // until ctx ends, or until it succeeded once when every is 0. It logs, as what, that step
 // began to fail and that it works again, and nothing in between or while the model is
-// pending.
+// pending or the installed plugins aren't read yet.
 func keepInStep(ctx context.Context, every, retry time.Duration, what string, step func(context.Context) error, log *slog.Logger) {
 	failing := false
 	for {
@@ -65,7 +65,7 @@ func keepInStep(ctx context.Context, every, retry time.Duration, what string, st
 			log.Info("in step again with what the core stores", "what", what)
 		case err != nil:
 			wait = retry
-			if !failing && ctx.Err() == nil && !errors.Is(err, errModelPending) {
+			if !failing && ctx.Err() == nil && !pending(err) {
 				failing = true
 				log.Warn("could not be brought in step with what the core stores; retrying", "what", what, "error",
 					kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, identity.ErrInvalidGrant, identity.ErrInvalidFief, identityapp.ErrDirectoryUnknown))
@@ -75,6 +75,12 @@ func keepInStep(ctx context.Context, every, retry time.Duration, what string, st
 			return
 		}
 	}
+}
+
+// pending reports whether err says only that the core has just started: the model isn't
+// written or the installed plugins aren't read yet.
+func pending(err error) bool {
+	return errors.Is(err, errModelPending) || errors.Is(err, identityapp.ErrDirectoryUnknown)
 }
 
 // paused waits for d and reports whether ctx is still running then.

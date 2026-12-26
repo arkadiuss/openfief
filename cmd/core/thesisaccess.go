@@ -48,18 +48,24 @@ func newThesisGrants(store *identitypg.Store, dir identityapp.Directory, az auth
 
 // startTheses ends, at start, the thesis grants whose holder or target went while the core
 // was down, and makes SpiceDB hold exactly the others, again until that succeeded. After it
-// the repair of the accounts' grants does the same for these (repairTheses).
+// the repair of the accounts' grants does the same for these (repairTheses). View plugins are
+// kept out until then (grantsSwept).
 func (a *access) startTheses(ctx context.Context, log *slog.Logger) {
-	keepInStep(ctx, 0, modelRetryEvery, "the thesis grants", func(ctx context.Context) error {
-		if a.syncer != nil {
-			if err := a.modelReady(); err != nil {
-				return err
-			}
+	keepInStep(ctx, 0, grantsRetryUnknown, "the thesis grants", func(ctx context.Context) error {
+		if err := a.modelReady(); err != nil {
+			return err
+		}
+		if err := pluginsRead(ctx, a.grants); err != nil {
+			return err
 		}
 		if err := a.sweepTheses(log)(ctx); err != nil && !errors.Is(err, identityapp.ErrGrantNotProjected) {
 			return err
 		}
-		return a.reconcileTheses(ctx)
+		if err := a.reconcileTheses(ctx); err != nil {
+			return err
+		}
+		a.swept.theses.Store(true)
+		return nil
 	}, log)
 }
 
@@ -70,7 +76,9 @@ func (a *access) startTheses(ctx context.Context, log *slog.Logger) {
 // them before anything is written again.
 func (a *access) repairTheses(r repair, log *slog.Logger) repair {
 	r.sweep = sweepBoth(r.sweep, a.sweepTheses(log))
-	r.reconcile = inTurn(r.reconcile, a.reconcileTheses)
+	if r.reconcile != nil {
+		r.reconcile = inTurn(r.reconcile, a.reconcileTheses)
+	}
 	return r
 }
 

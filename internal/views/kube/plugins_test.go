@@ -187,15 +187,23 @@ func TestPlugins(t *testing.T) {
 	t.Parallel()
 	deleting := operatorPlugin(t, "old")
 	deleting.SetDeletionTimestamp(&metav1.Time{Time: time.Date(2026, time.March, 2, 6, 0, 0, 0, time.UTC)})
+	deleting.SetUID("uid-old")
+	present, ibkr := operatorPlugin(t, "ibkr-main"), signedRecord("ibkr-main")
+	present.SetUID("uid-ibkr")
+	ibkr.UID = "uid-ibkr"
 	other := operatorPlugin(t, "elsewhere")
+	other.SetUID("uid-elsewhere")
 	other.SetNamespace("default")
 	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(),
 		map[schema.GroupVersionResource]string{kube.PluginResource(): "PluginList"},
-		operatorPlugin(t, "ibkr-main"), deleting, other,
+		present, deleting, other,
 	)
 	p := kube.NewPlugins(dyn, "openfief", 0)
 	if _, err := p.InstalledPlugins(t.Context()); !errors.Is(err, app.ErrPluginsUnknown) {
 		t.Errorf("before Start = %v, want ErrPluginsUnknown", err)
+	}
+	if uid := p.InstallUID("ibkr-main"); uid != "" {
+		t.Errorf("InstallUID before Start = %q, want none", uid)
 	}
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
@@ -203,8 +211,11 @@ func TestPlugins(t *testing.T) {
 		t.Fatalf("Start: %v", err)
 	}
 	old := signedRecord("old")
-	old.Deleting = true
-	if diff := cmp.Diff([]views.PluginRecord{signedRecord("ibkr-main"), old}, sorted(ctx, t, p)); diff != "" {
+	old.Deleting, old.UID = true, "uid-old"
+	if main, gone, none := p.InstallUID("ibkr-main"), p.InstallUID("old"), p.InstallUID("elsewhere"); main != "uid-ibkr" || gone+none != "" {
+		t.Errorf("InstallUID = %q, %q, %q; want the first's alone, not of one being uninstalled or in another namespace", main, gone, none)
+	}
+	if diff := cmp.Diff([]views.PluginRecord{ibkr, old}, sorted(ctx, t, p)); diff != "" {
 		t.Errorf("InstalledPlugins (-want +got):\n%s", diff)
 	}
 

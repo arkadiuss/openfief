@@ -247,13 +247,14 @@ func grantsOnUninstall(ctx context.Context, grants grantsEnder, log *slog.Logger
 // and, when a grant could not be passed on to SpiceDB, a reconcile. It
 // retries what fails until it succeeds or ctx ends: the installed plugins
 // are read in the background, and SpiceDB may not be up yet. A failure is
-// logged without a credential or anything granted.
-func grantsStartup(ctx context.Context, grants *identityapp.Grants, reconcile func(context.Context) error, log *slog.Logger) {
+// logged without a credential or anything granted. It reports whether it succeeded, which
+// is what lets the view plugins in (grantsSwept).
+func grantsStartup(ctx context.Context, grants *identityapp.Grants, reconcile func(context.Context) error, log *slog.Logger) bool {
 	reconcileNeeded := false
 	for {
 		err := grantsStep(ctx, grants, reconcile, &reconcileNeeded, log)
 		if err == nil {
-			return
+			return true
 		}
 		wait := grantsRetryFailed
 		if errors.Is(err, identityapp.ErrDirectoryUnknown) {
@@ -261,12 +262,21 @@ func grantsStartup(ctx context.Context, grants *identityapp.Grants, reconcile fu
 		} else {
 			log.Warn("the grants are not settled yet; retrying", "error", kernel.LogSafe(err, context.Canceled, context.DeadlineExceeded, identity.ErrInvalidGrant))
 		}
-		select {
-		case <-ctx.Done():
-			return
-		case <-time.After(wait):
+		if !paused(ctx, wait) {
+			return false
 		}
 	}
+}
+
+// pluginsRead fails with an error wrapping identityapp.ErrDirectoryUnknown while the installed
+// plugins aren't read yet. A sweep leaves alone what it can't tell, so one that ran before
+// would end nothing of an uninstalled plugin's and still succeed. Outside a cluster, where no
+// plugin is let in, there is nothing to read.
+func pluginsRead(ctx context.Context, grants *identityapp.Grants) error {
+	if _, err := grants.ViewPluginAccess(ctx); err != nil {
+		return fmt.Errorf("reading the installed plugins: %w", err)
+	}
+	return nil
 }
 
 // grantsStep runs the start's steps once: the cutover, the sweep, and the
@@ -282,6 +292,9 @@ func grantsStep(ctx context.Context, grants *identityapp.Grants, reconcile func(
 	}
 	if n > 0 {
 		log.Info("gave the household grant to every script token and view plugin that held read access", "grants", n)
+	}
+	if err := pluginsRead(ctx, grants); err != nil {
+		return err
 	}
 	if err := sweepGone(grants, log)(ctx); errors.Is(err, identityapp.ErrGrantNotProjected) {
 		*reconcileNeeded = true
@@ -322,8 +335,10 @@ func newGrants(store identityapp.GrantStore, tokens *identityapp.Tokens, dir ide
 	if az.syncer == nil {
 		g = identityapp.NewGrants(store, tokens, dir, nil, now)
 	} else {
-		g = identityapp.NewGrants(store, tokens, dir, az.syncer, now).WithPing(az.ping).WithRepair(az.fellBehind)
+		g = identityapp.NewGrants(store, tokens, dir, az.syncer, now).WithPing(az.ping)
 	}
+	// With the policy too: the end of what is gone can fail in the table alone.
+	g.WithRepair(az.fellBehind)
 	// A grant names a viewer only while they are active (D-65): the store that keeps the grants keeps the people.
 	if people, ok := store.(identityapp.PersonReader); ok {
 		g.WithPeople(people)

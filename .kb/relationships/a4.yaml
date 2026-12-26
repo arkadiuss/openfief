@@ -1686,3 +1686,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-74922c0deec7
+  - type: executable_for
+    from: SYM-rights-internal-plugins-app-tokencache-test-testcachingtokenreviewerwithinstalls
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:35:20.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-760d84fc327c

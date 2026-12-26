@@ -10,6 +10,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/identity"
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/views/app"
 )
 
@@ -53,8 +54,9 @@ func (a *authInterceptor) WrapStreamingHandler(next connect.StreamingHandlerFunc
 }
 
 // authorize returns the caller of a bearer token in header the verifier
-// accepts; otherwise unauthenticated with a Bearer challenge, or internal
-// when the token cannot be checked.
+// accepts; otherwise unauthenticated with a Bearer challenge, unavailable while
+// nobody can say what the caller may see, or internal when the token cannot be
+// checked.
 func (a *authInterceptor) authorize(ctx context.Context, header string) (identity.Caller, *connect.Error) {
 	token, ok := bearerToken(header)
 	if !ok {
@@ -70,6 +72,8 @@ func (a *authInterceptor) authorize(ctx context.Context, header string) (identit
 		e := connect.NewError(connect.CodeUnauthenticated, errTokenNotValid)
 		e.Meta().Set("WWW-Authenticate", `Bearer error="invalid_token"`)
 		return identity.Caller{}, e
+	case errors.Is(err, kernel.ErrAuthzUnavailable):
+		return identity.Caller{}, connect.NewError(connect.CodeUnavailable, kernel.ErrAuthzUnavailable)
 	}
 	logFailure(ctx, a.log, "verifying a token")
 	return identity.Caller{}, internalError(ctx)

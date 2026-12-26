@@ -1980,3 +1980,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-53706f5e1536
+  - type: executable_for
+    from: SYM-rights-cmd-core-viewplugingate-test-wantviewplugins
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:32:20.425Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8398e3a0152

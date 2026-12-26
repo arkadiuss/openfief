@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/core.go",
   "symbol": "newCore",
   "verdict": "keeps",
-  "note": "Keeps: the merge only adds the writer of the outbox's audit entries to the returned core; revaluations still run through River's client and workers. The author allowed checked reviews on 2026-12-24.",
+  "note": "Keeps: only the read API's callers are wrapped; revaluations still run through River. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:b8e5ef0433c746260fb018057811e951fed3b6d2ccb5aa263052aba628c4e98f",
-  "codeHash": "sha256:f6ed2002071d7bd3572c26fac2b6d753650eb67d9cb27736d5c89dc12a0c2599",
-  "startLine": 196,
-  "endLine": 258,
-  "recordedAt": "2026-12-25T20:14:47.273Z"
+  "codeHash": "sha256:62a06938f2b9d6f3f1d022580f4c096e9dc369f56135fc86ef932d5d06041d83",
+  "startLine": 198,
+  "endLine": 260,
+  "recordedAt": "2026-12-26T00:03:39.328Z"
 }

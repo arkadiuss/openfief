@@ -228,7 +228,7 @@ type authorization struct {
 	// ping asks SpiceDB whether it answers; nil with the policy.
 	ping func(context.Context) error
 	// start is how far the start's reconcile has got, which readiness
-	// waits for; nil with the policy.
+	// waits for; done from the first with the policy, and nil in a command with it.
 	start *startState
 }
 
@@ -323,12 +323,20 @@ func newAuthorization(cfg *authzConfig) (authorization, error) {
 // serveAuthorization returns the authorization serve runs with. With SpiceDB
 // and no key in the environment it is the gate's, which waits for the key's
 // file in the background (D-164, D-216) while every check is refused; with the
-// key in the environment, or with the policy, it is newAuthorization's. With
+// key in the environment, or with the policy, it is newAuthorization's, and
+// with the policy a clean-up of the grants that failed is followed all the same. With
 // SpiceDB the authorizer is watched: a change of its availability is logged
 // once and counted (authzMonitor).
 func serveAuthorization(ctx context.Context, cfg *authzConfig, log *slog.Logger) (authorization, error) {
 	if cfg.Mode != authzSpiceDB {
-		return newAuthorization(cfg)
+		az, err := newAuthorization(cfg)
+		if err != nil {
+			return authorization{}, err
+		}
+		// No SpiceDB to wait for, but a clean-up of the grants that failed is tried again as with it.
+		az.start = &startState{behind: make(chan struct{}, 1)}
+		az.markStarted()
+		return az, nil
 	}
 	var az authorization
 	if cfg.Key != "" {

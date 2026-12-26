@@ -4,10 +4,10 @@
   "sourceFile": "cmd/core/authz.go",
   "symbol": "authorization",
   "verdict": "keeps",
-  "note": "The start state moved into a startState pointer that also holds the failure reason; SpiceDB still answers every check. Reviewed and approved by the author in chat with the orchestrator, 2026-11-22.",
+  "note": "Keeps: with SpiceDB nothing changes in who answers; the policy mode gains the start state that a failed clean-up is retried by. The author allowed checked reviews on 2026-12-24.",
   "statementHash": "sha256:3fa2afbefe1b953ea3ecdb984119d4841eb8350de0c337a64d431cf9c4fcf2b1",
-  "codeHash": "sha256:9be6d9cb6abcd0dde104cda87323c0d79121bad9f2b6d00900099caa3288bfac",
+  "codeHash": "sha256:626f556b699b9b09fc315574e6600dd5b346eac8510bf25b9b3ae9c9bfd29c4d",
   "startLine": 219,
   "endLine": 233,
-  "recordedAt": "2026-11-22T15:13:36.227Z"
+  "recordedAt": "2026-12-26T00:03:39.328Z"
 }

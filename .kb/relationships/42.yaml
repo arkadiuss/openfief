@@ -1658,3 +1658,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bd08cbafb187
+  - type: executable_for
+    from: SYM-rights-cmd-core-viewplugingate-test-testthestartssweepistrieduntilthepluginsareread
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:32:42.619Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab873eacd6ab

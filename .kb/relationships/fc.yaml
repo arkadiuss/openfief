@@ -1357,3 +1357,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ac07916003f1
+  - type: covered_by
+    from: SYM-rights-internal-views-kube-plugins-plugins-installuid
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:35:32.021Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-764c79eb3b1e
+  - type: implements
+    from: SYM-rights-internal-views-kube-plugins-plugins-installuid
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:35:32.044Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c74b6dc28996

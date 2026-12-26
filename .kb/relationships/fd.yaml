@@ -1756,3 +1756,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f923b4bbc1a2
+  - type: covered_by
+    from: SYM-rights-cmd-core-viewplugingate-sweptcallers
+    to: TEST-core-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:27.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ee7357ed3801
+  - type: implements
+    from: SYM-rights-cmd-core-viewplugingate-sweptcallers
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:31:27.371Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ffd5b7318e72

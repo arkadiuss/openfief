@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "requirementId": "REQ-identity-grants-cutover-keeps-access",
+  "sourceFile": "cmd/core/grants.go",
+  "symbol": "grantsStartup",
+  "verdict": "keeps",
+  "note": "Keeps: the cutover runs first and unchanged; the sweep after it waits until the installed plugins are read. The author allowed checked reviews on 2026-12-24.",
+  "statementHash": "sha256:8091d9f1a5789ff3ac2e56d077567e2b32f5ab9bbdfd9a8868101d1ea20517f6",
+  "codeHash": "sha256:66a2d6a278f723bf29df62549678da6efab3911a426a9cce7ae9987fd72b681a",
+  "startLine": 252,
+  "endLine": 269,
+  "recordedAt": "2026-12-26T00:03:39.328Z"
+}

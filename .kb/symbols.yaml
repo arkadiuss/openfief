@@ -16668,7 +16668,9 @@ symbols:
     symbol_role: type-shape
     origin:
       kind: agent
-      recorded_at: 2026-10-28T08:47:54.843Z
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:56:39.614Z
+    granularity_reason: module-level-behavior
     relationships:
       - type: covered_by
         target: TEST-plugins-app-token-cache
@@ -346000,3 +346002,448 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-account-stays
+  - id: SYM-rights-cmd-core-auth-cachedcallers
+    title: cachedCallers
+    status: active
+    sourceFile: cmd/core/auth.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:29:49.304Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-authzwait-reporting
+    title: reporting
+    status: active
+    sourceFile: cmd/core/authzwait.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:29:57.320Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-core-access-follow
+    title: access.follow
+    status: active
+    sourceFile: cmd/core/core.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:30:05.029Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-grants-pluginsread
+    title: pluginsRead
+    status: active
+    sourceFile: cmd/core/grants.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:30:13.898Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-inmodel-pending
+    title: pending
+    status: active
+    sourceFile: cmd/core/inmodel.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:30:22.882Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-grantsswept
+    title: grantsSwept
+    status: active
+    sourceFile: cmd/core/viewplugingate.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:30:33.481Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-grantsswept-done
+    title: grantsSwept.done
+    status: active
+    sourceFile: cmd/core/viewplugingate.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:30:44.285Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-grantsswept-keepout
+    title: grantsSwept.keepOut
+    status: active
+    sourceFile: cmd/core/viewplugingate.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:30:55.818Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-grantsswept-report
+    title: grantsSwept.report
+    status: active
+    sourceFile: cmd/core/viewplugingate.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:31:08.365Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-sweptcallers
+    title: sweptCallers
+    status: active
+    sourceFile: cmd/core/viewplugingate.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:31:20.731Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-sweptcallers-verifycaller
+    title: sweptCallers.VerifyCaller
+    status: active
+    sourceFile: cmd/core/viewplugingate.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:31:30.366Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-view-plugins-after-sweep
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-test-syncingplugins
+    title: syncingPlugins
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:31:40.762Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-test-syncingplugins-installedplugins
+    title: syncingPlugins.InstalledPlugins
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:31:51.706Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-test-readers
+    title: readers
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:32:03.395Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-test-wantviewplugins
+    title: wantViewPlugins
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:32:13.590Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-test-testnoviewpluginreadsbeforethestartssweeps
+    title: TestNoViewPluginReadsBeforeTheStartsSweeps
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:32:23.654Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-test-testthestartssweepistrieduntilthepluginsareread
+    title: TestTheStartsSweepIsTriedUntilThePluginsAreRead
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:32:35.387Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-test-testnobodyiskeptoutforgood
+    title: TestNobodyIsKeptOutForGood
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:32:45.832Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-test-policyaccess
+    title: policyAccess
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:32:55.142Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-grants-repair-with-policy
+  - id: SYM-rights-cmd-core-viewplugingate-test-testacorethatkeepsviewpluginsoutsaysso
+    title: TestACoreThatKeepsViewPluginsOutSaysSo
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:33:04.307Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-view-plugins-after-sweep
+  - id: SYM-rights-cmd-core-viewplugingate-test-failingrevokes
+    title: failingRevokes
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:33:14.160Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-grants-repair-with-policy
+  - id: SYM-rights-cmd-core-viewplugingate-test-failingrevokes-revokegrants
+    title: failingRevokes.RevokeGrants
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:33:25.055Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-grants-repair-with-policy
+  - id: SYM-rights-cmd-core-viewplugingate-test-testafailedcleanupistriedagainwiththepolicy
+    title: TestAFailedCleanUpIsTriedAgainWithThePolicy
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:33:34.520Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-grants-repair-with-policy
+  - id: SYM-rights-cmd-core-viewplugingate-test-testthecorefollowscleanupswiththepolicy
+    title: TestTheCoreFollowsCleanUpsWithThePolicy
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:33:44.322Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-grants-repair-with-policy
+  - id: SYM-rights-cmd-core-viewplugingate-test-testanuninstalledpluginstokenisnotthenewones
+    title: TestAnUninstalledPluginsTokenIsNotTheNewOnes
+    status: active
+    sourceFile: cmd/core/viewplugingate_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:33:51.864Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-view-plugins-after-sweep
+  - id: SYM-rights-internal-plugins-app-tokencache-cachingtokenreviewer-withinstalls
+    title: CachingTokenReviewer.WithInstalls
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:33:59.753Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-internal-plugins-app-tokencache-cachingtokenreviewer-remembered
+    title: CachingTokenReviewer.remembered
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:34:07.974Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-internal-plugins-app-tokencache-cachedreview-answer
+    title: cachedReview.answer
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:34:16.054Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-internal-plugins-app-tokencache-cachingtokenreviewer-claimedby
+    title: CachingTokenReviewer.claimedBy
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:34:24.878Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-internal-plugins-app-tokencache-tokenclaims
+    title: tokenClaims
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:34:34.945Z
+    granularity_reason: module-level-behavior
+    symbol_role: type-shape
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-internal-plugins-app-tokencache-claimsof
+    title: claimsOf
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:34:44.242Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep
+  - id: SYM-rights-internal-plugins-app-tokencache-test-installreviewer
+    title: installReviewer
+    status: active
+    sourceFile: internal/plugins/app/tokencache_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:34:53.521Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-token-cache-by-install
+  - id: SYM-rights-internal-plugins-app-tokencache-test-installreviewer-reviewtoken
+    title: installReviewer.ReviewToken
+    status: active
+    sourceFile: internal/plugins/app/tokencache_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:35:03.001Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-token-cache-by-install
+  - id: SYM-rights-internal-plugins-app-tokencache-test-testcachingtokenreviewerwithinstalls
+    title: TestCachingTokenReviewerWithInstalls
+    status: active
+    sourceFile: internal/plugins/app/tokencache_test.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:35:13.272Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-token-cache-by-install
+  - id: SYM-rights-internal-views-kube-plugins-plugins-installuid
+    title: Plugins.InstallUID
+    status: active
+    sourceFile: internal/views/kube/plugins.go
+    origin:
+      kind: agent
+      ref: The security review's findings on the agents' rights, 2026-12-25
+      recorded_at: 2026-12-25T23:35:24.366Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-identity-view-plugins-after-sweep

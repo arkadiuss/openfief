@@ -21,6 +21,7 @@ import (
 	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
 	identityconnect "github.com/arkadiuss/openfief/internal/identity/connectapi"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
+	"github.com/arkadiuss/openfief/internal/identity/spicedb"
 	ingestpg "github.com/arkadiuss/openfief/internal/ingest/postgres"
 	"github.com/arkadiuss/openfief/internal/jurisdiction/pl"
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
@@ -234,7 +235,7 @@ func newCore(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func
 	opts := append(viewOptions(models, checks, installed), viewsapp.WithConnections(ingestpg.New(joined(pool))), viewsapp.WithInstrumentNames(names),
 		viewsapp.WithJurisdiction(jurisdictionPack(), vstore), viewsapp.WithAttention(attn.items), viewsapp.WithAuthorizer(authz),
 		viewsapp.WithPortfolio(acc.sleeves), viewsapp.WithPayoutSettings(ingestpg.New(joined(pool))), viewsapp.WithChartStarts(vstore), historyOptions(pool, vstore), marketQuoteOption(cfg, entries, vstore, now))
-	views, apis, err := newViews(l, vstore, cfg, auth, callers, log, opts, agents.ask)
+	views, apis, err := newViews(l, vstore, cfg, auth, acc.swept.keepOut(callers), log, opts, agents.ask)
 	if err != nil {
 		return nil, err
 	}
@@ -301,6 +302,8 @@ type access struct {
 	theses *identityapp.ThesisGrants
 	// reconcile makes SpiceDB hold what the core owns; nil with the policy.
 	reconcile func(context.Context) error
+	// swept keeps view plugins out until the start has swept their grants.
+	swept *grantsSwept
 }
 
 // newAccess returns the authorizer cfg chooses (D-163, D-164), the sleeve
@@ -338,22 +341,28 @@ func newAccess(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, l *led
 	if defErr := ensureDefaults(ctx, sleeves, cfg); defErr != nil {
 		return access{}, defErr
 	}
-	acc := access{authorization: az, sleeves: sleeves, grants: grants, theses: theses}
-	if az.syncer != nil {
-		load := desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions)
-		acc.reconcile = az.startReconcile(ctx, load, log)
-		r := acc.repairTheses(repair{start: az.start, sweep: sweepGone(grants, log), reconcile: acc.reconcile}, log)
-		if cfg.Auth.DemoSessions {
-			// The demo's loader reseeds the ledger next to a running core, past the start's reconcile.
-			go az.followDemo(ctx, load, r, demoPollEvery, reconcileEvery, log)
-		} else {
-			go az.followTables(ctx, r, reconcileEvery, reconcileAfter, log)
-		}
-	}
+	acc := access{authorization: az, sleeves: sleeves, grants: grants, theses: theses, swept: new(grantsSwept)}
+	acc.follow(ctx, desiredAccess(l, sleeves, grants, cfg.Auth.DemoSessions), cfg.Auth.DemoSessions, log)
 	if err := endOnUninstall(ctx, installed, log, grants, theses); err != nil {
 		return access{}, err
 	}
 	return acc, nil
+}
+
+// follow has the grants of what is gone ended again when that failed (repair) and, with
+// SpiceDB, reconciles it with what load says, at start and from then on. With the policy the
+// tables are all there is, so only the sweep is left to do.
+func (a *access) follow(ctx context.Context, load func(context.Context) (spicedb.Desired, error), demo bool, log *slog.Logger) {
+	if a.syncer != nil {
+		a.reconcile = a.startReconcile(ctx, load, log)
+	}
+	r := a.repairTheses(repair{start: a.start, sweep: sweepGone(a.grants, log), reconcile: a.reconcile}, log)
+	if demo {
+		// The demo's loader reseeds the ledger next to a running core, past the start's reconcile.
+		go a.followDemo(ctx, load, r, demoPollEvery, reconcileEvery, log)
+		return
+	}
+	go a.followTables(ctx, r, reconcileEvery, reconcileAfter, log)
 }
 
 // ensureDefaults stores the built-in sleeve kinds and sleeves when cfg

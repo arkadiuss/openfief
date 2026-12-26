@@ -1490,3 +1490,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-05a0ea01529c
+  - type: covered_by
+    from: SYM-rights-internal-plugins-app-tokencache-tokenclaims
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-25T23:34:41.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-72cddcb63422
+  - type: implements
+    from: SYM-rights-internal-plugins-app-tokencache-tokenclaims
+    to: REQ-identity-view-plugins-after-sweep
+    created_at: 2026-12-25T23:34:41.440Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-264fab9b4bbd
