@@ -256,4 +256,4 @@ Arrows between layers are Flux `dependsOn` edges. The CI side, from signed image
 
 ## What is built
 
-M0, the tracker, is being built in the open. Every part on this page exists in the code. The Ghostfolio view can't name your Ghostfolio's host in its manifest yet, so it doesn't run from the first-party image. The [status page](/status/) shows every decision with the requirements, code and tests behind it, and each concept page ends with what is decided but not built in its area.
+Every part on this page exists in the code, and together they are M0, the tracker. The control plane for agents, M1, is being built inside the core and adds no part of its own yet: [How agents trade](agents.md) explains what it will do, and [Fiefs and execution](concepts/fiefs.md) what of it exists. The Ghostfolio view can't name your Ghostfolio's host in its manifest yet, so it doesn't run from the first-party image. The [status page](/status/) shows every decision with the requirements, code and tests behind it, and each concept page ends with what is decided but not built in its area.

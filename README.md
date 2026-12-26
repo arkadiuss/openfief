@@ -4,11 +4,12 @@
 
 Self-hosted portfolio tracker and orchestrator for AI investment agents. Each agent gets a revocable capital lease with hard limits enforced outside the LLM. Bring your own agents, models and brokers.
 
-**Status:** pre-1.0 alpha. M0 is built and released as alphas: the core service with its read API, the domain libraries, the plugin operator with image signature checks, the egress proxy, the built-in UI and the first-party connector plugins. Leases, execution and the agents' orchestration are design only. The [status page](https://openfief.dev/docs/status/) tracks every decision.
+**Status:** pre-1.0 alpha. The tracker (M0) is built and released as alphas: the core service with its read API, the domain libraries, the plugin operator with image signature checks, the egress proxy, the built-in UI and the first-party connector plugins. The control plane for agents (M1) is being built: leases, the order gateway, approvals and the kill switch exist as tested code, and nothing trades yet. Agents driven by a model are design only. The [status page](https://openfief.dev/docs/status/) tracks every decision.
 
 ## Documents
 
 - [docs/OVERVIEW.md](docs/OVERVIEW.md): one-page introduction. Start here.
+- [docs/agents.md](docs/agents.md): how an agent trades inside a fief, and where you stay in control.
 - [docs/DESIGN.md](docs/DESIGN.md): the current, decided design.
 - [docs/proposals/](docs/proposals/): what is proposed but not decided, one file per area.
 - [docs/research.md](docs/research.md): external research the design draws on.

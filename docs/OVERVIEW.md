@@ -10,24 +10,25 @@ The tools are split. Portfolio trackers show what you own. Agent frameworks anal
 
 ## What OpenFief is
 
-A planned open-source, self-hosted system with two jobs:
+An open-source system you host yourself, with two jobs:
 
 1. **Portfolio tracker.** Pulls holdings from your brokers and statement files into one view, with an API (application programming interface) and a few charts.
-2. **Orchestrator for AI investment agents.** Runs the agents you pick and gives each a *fief*: a revocable capital lease carved out of the riskier part of your portfolio. An order gateway, a budget ledger, policy rules and separate broker accounts enforce the limit. The agent cannot talk its way past them.
+2. **Orchestrator for AI investment agents.** Runs the agents you pick and gives each a *fief*: a budget for one investment idea, carved out of the riskier part of your portfolio, that the agent can't exceed and you can take back. An order gateway, a budget ledger, fixed rules and a separate broker account enforce the limit. The agent cannot talk its way past them.
 
 Agents are plugins, written by you or by others. OpenFief runs and constrains them.
 
 ## How it looks
 
-A planned walkthrough for one user:
+A walkthrough for one user. The first two steps run today, and the rest is being built ([status](#status-and-how-to-help)):
 
 1. **Connect brokers.** Interactive Brokers through its official interfaces, XTB (a Polish broker) through statement files, treasury bonds valued from their terms and official inflation data.
 2. **One dashboard.** All accounts consolidated, with charts and an API for your own scripts.
 3. **Model portfolio.** You set a target allocation. A model running on your own machine summarizes drift and suggests adjustments. Your full holdings never leave your hardware.
-4. **Spawn a thesis agent.** "Company X is undervalued; three-year horizon." Give it a fief of 5,000 PLN (Polish złoty). It may use a cloud model for research, but it sees only its thesis, public data and its own fief.
-5. **The agent proposes a trade:** a limit order, its reasoning, and what would prove the thesis wrong. The gateway checks it against the lease and your rules.
-6. **Approve it on your phone.** The order goes to a separate broker account holding only capital set aside for agents.
-7. **Pull the kill switch** if something looks off. The agent loses its trading rights and its open orders are cancelled. The rest of your portfolio is untouched.
+4. **Give an idea a fief.** "Company X is undervalued; three-year horizon." You sign a budget of 5,000 PLN (Polish złoty), what the agent may buy, and how much it may do alone. It may use a cloud model for research, but it sees only its thesis, public data and its own fief.
+5. **The agent proposes a trade:** a limit order, its reasoning, and what would prove the thesis wrong. The gateway checks it against the budget and your rules.
+6. **Approve it on your phone,** with your passkey, or let the agent trade alone inside its budget once you trust it. The order goes to a separate broker account holding only money set aside for agents.
+7. **Read where it stands.** After every run the agent writes a review: whether the thesis still holds, what changed and what it intends next. You can ask it why, and push back.
+8. **Pull the kill switch** if something looks off. The agent's open orders are cancelled and it can place no more. The rest of your portfolio is untouched.
 
 ```mermaid
 flowchart LR
@@ -40,7 +41,7 @@ flowchart LR
   G -- "approval request" --> P
   P -- "approve" --> G
   G -- "order" --> B
-  K -. "revoke and cancel" .-> G
+  K -. "cancel and suspend" .-> G
 ```
 
 ## What makes it different
@@ -59,13 +60,14 @@ flowchart LR
 
 ## Where to go next
 
+- [How agents trade](agents.md): one fief from the idea to a trade, and where you stay in control.
 - [Quickstart](quickstart.md): a tour of the public demo, with synthetic data.
 - [How it works](architecture.md): the parts and how they fit together.
 - [Build a plugin](guides/build-a-plugin.md): write a connector or a view of your own.
 
 ## Status and how to help
 
-Milestone M0, the tracker, is being built in the open: the core with its ledger, valuations and read API, the plugin operator and egress proxy, the built-in UI and connectors for Interactive Brokers, treasury bonds, end-of-day prices and NBP exchange rates already run on the [demo](https://demo.openfief.dev). The [status page](https://openfief.dev/docs/status/) tracks every decision. Useful now:
+OpenFief is an alpha, built in the open. Milestone M0, the tracker, is built and released: the core with its ledger, valuations and read API, the plugin operator and egress proxy, the built-in UI and connectors for Interactive Brokers, treasury bonds, end-of-day prices and NBP exchange rates run on the [demo](https://demo.openfief.dev). Milestone M1, the control plane for agents, is being built now: fiefs, the order gateway, approvals and the kill switch exist as tested code, and nothing trades yet. M1 ends with a scripted agent trading on a simulated broker; agents driven by a model and the first small real-money fief come after it. The [status page](https://openfief.dev/docs/status/) tracks every decision. Useful now:
 
 - Critique of the security model, especially the lease guarantees.
 - Experience with the Interactive Brokers API or its linked accounts as a Polish resident.

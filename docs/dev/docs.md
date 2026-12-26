@@ -56,7 +56,7 @@ flowchart LR
 
 The sidebar tells one story, in reading order, and the docs home lays out the same groups as cards. Both come from `params.nav` in [`site/hugo.toml`](../../site/hugo.toml), so they can't disagree:
 
-1. **Get started:** the [introduction](../OVERVIEW.md), the [quickstart](../quickstart.md) and [how it works](../architecture.md). A newcomer reads these three in order.
+1. **Get started:** the [introduction](../OVERVIEW.md), [how agents trade](../agents.md), the [quickstart](../quickstart.md) and [how it works](../architecture.md). A newcomer reads these four in order. The first two say what OpenFief is for in an investor's words, before any page names a cluster, a pod or a plugin.
 2. **Guides:** tasks, step by step, such as [exposing OpenFief](../guides/expose.md) and [building a plugin](../guides/build-a-plugin.md).
 3. **Concepts:** each area in depth, split into **Platform** (plugins, operator, egress, identity, read API, views, models) and **Money and records** (kernel, ledger, ingest, valuation, treasury bonds, portfolio, draft theses, fiefs, wakes).
 4. **Reference**, **Design** and **Contributing**: generated pages, the decisions, and these rules.
