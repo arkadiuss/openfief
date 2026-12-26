@@ -50,6 +50,8 @@ The numbers are what OpenFief enforces, so changing one in the agent's favor tak
 
 The thesis is your text. The agent can propose a better one, and it changes only when you accept it (D-301). It can't be enforced the way a number can, which is why the limits above never depend on it.
 
+Agent trading is a switch of its own in Settings, off by default. While it is off, no agent is woken and an approved fief doesn't become active (D-212).
+
 ## One order, from the agent to your broker
 
 An agent holds no broker credentials and never sends a broker order (D-234). It sends an [intent](glossary.md): what it wants to buy or sell, at which limit price, and why. The order gateway does the rest.
