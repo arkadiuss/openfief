@@ -1420,3 +1420,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5ff9af861abb
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeevents-test-wakesfixture-wanttold
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:44:46.206Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eaaad818bc8a

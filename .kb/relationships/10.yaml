@@ -1728,3 +1728,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5a939f9e15d5
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeevents-test-wakesfixture-tells
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:44:35.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-956855a43576

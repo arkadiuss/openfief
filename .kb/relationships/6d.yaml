@@ -1931,3 +1931,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ce28e469a517
+  - type: implements
+    from: SYM-m1-cmd-core-wakeevents-wakeevents-decided
+    to: REQ-core-agents-told
+    created_at: 2026-12-26T03:44:10.602Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b6ba6114df75
+  - type: covered_by
+    from: SYM-m1-cmd-core-wakeevents-wakeevents-decided
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:44:10.742Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2f7caa302f53

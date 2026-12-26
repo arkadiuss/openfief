@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d85abaa73ace
+  - type: implements
+    from: SYM-m1-cmd-core-wakeevents-eventtaker
+    to: REQ-core-agents-told
+    created_at: 2026-12-26T03:42:30.724Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-62776c56291c
+  - type: covered_by
+    from: SYM-m1-cmd-core-wakeevents-eventtaker
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:42:30.898Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c4e082ebedc

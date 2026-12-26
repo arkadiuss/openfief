@@ -346963,3 +346963,215 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-wakes-activation
+  - id: SYM-m1-cmd-core-wakeevents-eventtaker
+    title: eventTaker
+    status: active
+    sourceFile: cmd/core/wakeevents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-wakeevents-toldfiefs
+    title: toldFiefs
+    status: active
+    sourceFile: cmd/core/wakeevents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-wakeevents-toldintents
+    title: toldIntents
+    status: active
+    sourceFile: cmd/core/wakeevents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-wakeevents-wakeevents
+    title: wakeEvents
+    status: active
+    sourceFile: cmd/core/wakeevents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-wakeevents-wakeevents-enqueue
+    title: wakeEvents.Enqueue
+    status: active
+    sourceFile: cmd/core/wakeevents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-wakeevents-wakeevents-of
+    title: wakeEvents.of
+    status: active
+    sourceFile: cmd/core/wakeevents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-wakeevents-tell
+    title: tell
+    status: active
+    sourceFile: cmd/core/wakeevents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-wakeevents-wakeevents-killed
+    title: wakeEvents.killed
+    status: active
+    sourceFile: cmd/core/wakeevents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-wakeevents-wakeevents-decided
+    title: wakeEvents.decided
+    status: active
+    sourceFile: cmd/core/wakeevents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-wakeevents-answered
+    title: answered
+    status: active
+    sourceFile: cmd/core/wakeevents.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wake-events
+      - type: implements
+        target: REQ-core-agents-told
+  - id: SYM-m1-cmd-core-wakeevents-test-wakesfixture-tells
+    title: wakesFixture.tells
+    status: active
+    sourceFile: cmd/core/wakeevents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-events
+  - id: SYM-m1-cmd-core-wakeevents-test-wakesfixture-wanttold
+    title: wakesFixture.wantTold
+    status: active
+    sourceFile: cmd/core/wakeevents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-events
+  - id: SYM-m1-cmd-core-wakeevents-test-testagentsaretoldofwhathappens
+    title: TestAgentsAreToldOfWhatHappens
+    status: active
+    sourceFile: cmd/core/wakeevents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-events
+  - id: SYM-m1-cmd-core-wakeevents-test-takerthatfails
+    title: takerThatFails
+    status: active
+    sourceFile: cmd/core/wakeevents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-events
+  - id: SYM-m1-cmd-core-wakeevents-test-takerthatfails-receive
+    title: takerThatFails.Receive
+    status: active
+    sourceFile: cmd/core/wakeevents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-events
+  - id: SYM-m1-cmd-core-wakeevents-test-testaneventthatcannotbetoldstopsnochange
+    title: TestAnEventThatCannotBeToldStopsNoChange
+    status: active
+    sourceFile: cmd/core/wakeevents_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-242, D-244, D-260 and D-275 in section 4 of docs/DESIGN.md, with the coordinator session's brief on what agents are told of, 2026-12-26
+      recorded_at: 2026-12-26T03:42:10.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-events

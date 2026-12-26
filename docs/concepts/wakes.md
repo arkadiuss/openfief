@@ -4,6 +4,7 @@ description: When a fief's agent wakes. Its schedule, the events that wake it an
 covers:
   - internal/orchestration/**
   - cmd/core/fiefwakes.go
+  - cmd/core/wakeevents.go
 ---
 
 An [agent](../glossary.md) doesn't run all the time. It is woken, works through what it is told, and stops. A [wake](../glossary.md) is one such run, for one [fief](fiefs.md), and the `orchestration` context decides when there is one (D-260).
@@ -84,6 +85,8 @@ stateDiagram-v2
 
 **The fiefs.** `followedFiefs` in the same file tells which fiefs are active or suspended, and each one's agent, state and horizon, and since when it is active. The horizon is that of the thesis's latest version, so an edit that changes it changes the default schedule. An active fief whose thesis can't be read wakes nobody. Where another try wouldn't help, since the rows make no fief or thesis or the thesis is gone, the error says so (`app.ErrUnreadable`), and only then is the owner told.
 
+**What agents are told of.** `wakeEvents` ([wakeevents.go](../../cmd/core/wakeevents.go)) makes an event of what the fiefs and the order gateway publish, in the transaction that publishes it: a fief that became active, by the ID of the approval that did it, a fill, an intent a rule denied, the owner's answer to an intent, a suspension for a breach or at the drawdown limit, and a kill, for every fief it reaches. An intent that ended with another decision of the owner's, such as a lower mode, tells the agent nothing, and neither does the owner's own sale.
+
 **River.** `internal/orchestration/jobs` has the five jobs: the tick every minute, the look at one fief, the run of one wake on a queue of its own, whose workers are how many agents are awake at once, the stop of one wake on another, and the forgetting once a day. None is tried again by River, since the next look does that.
 
 **Changes.** Each state of a wake and each setting of the owner's is written to the audit log in the transaction that stores it (D-211), and a change whose entry can't be written isn't made. The owner sets the schedule and the cap in their own session.
@@ -128,6 +131,6 @@ Some of this is how the design reads D-260 and D-212, and not the author's words
 - The [attention items](attention.md#agent-trading) in the running core. Their checks exist for an agent that no wake reaches (`Wakes.Unwoken`), one that keeps failing, one that still runs five minutes after it was told to stop (`Wakes.Unstopped`), and events that were set aside (`Wakes.SetAside`).
 - What serves an agent's calls, and so passes them through `Wakes.Call`. Only the gateway's own check of intents exists.
 - An owner's action that brings an event back that was set aside. It is built with the page that shows such events.
-- The sources of the events. The gateway, the kills, the approvals and the rules don't send any yet, so a kill is only seen by the next look, and no fief that becomes active wakes its agent yet, and there are no price triggers and no reader. Whoever sends the event of a fief that became active does so in the transaction that activates it, with the ID of the approval as its reference.
+- The sources of the events. `serve` runs no wakes, so nothing hands the fiefs' events on to them ([wakeevents.go](../../cmd/core/wakeevents.go) does so where it is given to `tradingAudit`), and there are no price triggers and no reader.
 - A trading calendar of a real exchange.
 - The wiring into the core, and the pages where the owner sees and sets a schedule.

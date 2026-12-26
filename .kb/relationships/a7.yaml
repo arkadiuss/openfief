@@ -1728,3 +1728,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e2291c2cc79a
+  - type: implements
+    from: SYM-m1-cmd-core-wakeevents-answered
+    to: REQ-core-agents-told
+    created_at: 2026-12-26T03:44:23.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-78a66a32ccc8
+  - type: covered_by
+    from: SYM-m1-cmd-core-wakeevents-answered
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:44:23.755Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e6b73048d3ce

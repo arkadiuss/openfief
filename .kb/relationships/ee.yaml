@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a98c0afc6f27
+  - type: executable_for
+    from: SYM-m1-cmd-core-wakeevents-test-takerthatfails-receive
+    to: TEST-core-wake-events
+    created_at: 2026-12-26T03:45:19.137Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b98ad9168c2a
