@@ -345877,3 +345877,59 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-trading-join
+  - id: SYM-m1-tools-archtest-trading-trading
+    title: Trading
+    status: active
+    sourceFile: tools/archtest/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-248 and D-250 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:46:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-trading
+  - id: SYM-m1-tools-archtest-trading-tradingmade
+    title: tradingMade
+    status: active
+    sourceFile: tools/archtest/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-248 and D-250 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:46:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-trading
+  - id: SYM-m1-tools-archtest-trading-tradingpart
+    title: tradingPart
+    status: active
+    sourceFile: tools/archtest/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-248 and D-250 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:46:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-trading
+  - id: SYM-m1-tools-archtest-trading-inexecutionapp
+    title: inExecutionApp
+    status: active
+    sourceFile: tools/archtest/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-248 and D-250 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:46:37.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-tooling-archtest-rules
+      - type: implements
+        target: REQ-tooling-archtest-trading

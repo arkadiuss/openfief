@@ -337,6 +337,37 @@ package main
 import "example.com/fix/internal/execution/brokertest"
 func main() { _ = brokertest.Use }
 `, []string{"cmd/op -> internal/execution/brokertest"}},
+		{"trading: only newTrading makes the ledger and the gateway", archtest.Trading, `
+-- internal/execution/app/a.go --
+package app
+type BudgetLedger struct{}
+type Gateway struct{}
+func New() *BudgetLedger { return nil }
+func NewGateway() *Gateway { return nil }
+func NewFreshness() int { return 0 }
+-- cmd/core/trading.go --
+package main
+import "example.com/fix/internal/execution/app"
+func newTrading() (*app.BudgetLedger, *app.Gateway) { return app.New(), app.NewGateway() }
+func fresh() int { return app.NewFreshness() }
+func main() {}
+-- cmd/core/other.go --
+package main
+import "example.com/fix/internal/execution/app"
+func other() { app.New(); app.New() }
+var maker = app.NewGateway
+type t struct{}
+func (t) newTrading() { app.New() }
+func literal() any { return app.Gateway{} }
+-- cmd/op/main.go --
+package main
+import "example.com/fix/internal/execution/app"
+func newTrading() *app.Gateway { return app.NewGateway() }
+func main() { newTrading() }
+`, []string{
+			"cmd/core literal makes a Gateway", "cmd/core maker makes a Gateway", "cmd/core other makes a BudgetLedger",
+			"cmd/core t.newTrading makes a BudgetLedger", "cmd/op newTrading makes a Gateway",
+		}},
 		{"bench: only the bench imports goeval's light packages", archtest.Bench, goevalFixture + `
 -- tools/askbench/main.go --
 package main

@@ -1567,3 +1567,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1aeea6a57f7a
+  - type: implements
+    from: SYM-m1-tools-archtest-trading-inexecutionapp
+    to: REQ-tooling-archtest-trading
+    created_at: 2026-12-26T01:47:18.708Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-700e44104056
+  - type: covered_by
+    from: SYM-m1-tools-archtest-trading-inexecutionapp
+    to: TEST-tooling-archtest-rules
+    created_at: 2026-12-26T01:47:18.766Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-379ee8346592
