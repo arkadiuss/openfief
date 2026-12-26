@@ -210,7 +210,7 @@ func plain(w http.ResponseWriter, status int, body string) {
 // to the shutdown timeout, and cancels what is left.
 func serve(ctx context.Context, cmd *command, log *slog.Logger, now func() time.Time) error {
 	cfg := &cmd.Serve
-	pool, closePools, err := openPools(ctx, cmd.DSN, &cfg.Auth)
+	pool, closePools, err := openServePools(ctx, cmd.DSN, cfg)
 	if err != nil {
 		return err
 	}
@@ -341,7 +341,7 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 	if err != nil {
 		return nil, err
 	}
-	if err := c.mountBrowserPort(pool, cl, cfg, now, log); err != nil {
+	if err := errors.Join(c.buildTrading(pool, cfg, now, log), c.mountBrowserPort(pool, cl, cfg, now, log)); err != nil {
 		return nil, err
 	}
 	// The workers outlive ctx: shutdown stops them gracefully.

@@ -33,8 +33,7 @@ type priceChecks interface {
 var _ priceChecks = (*valuationapp.CrossChecks)(nil)
 
 // storedCloses tell the closes that fiefs are valued by, from what the instruments' own
-// sources delivered (D-94), with no network call. Like connectorPrices, nothing in serve
-// makes one yet (docs/concepts/fiefs.md, "Not built yet").
+// sources delivered (D-94), with no network call.
 type storedCloses struct {
 	prices    pricesBetween
 	checks    priceChecks

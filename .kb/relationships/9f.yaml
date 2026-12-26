@@ -1238,3 +1238,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-edc2a608edac
+  - type: verified_by
+    from: SCEN-core-simulated-connection
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:07:37.207Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b56f29bc1f76

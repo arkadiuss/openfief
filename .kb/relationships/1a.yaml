@@ -1490,3 +1490,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4ba80c0ae8e0
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-orders
+    to: REQ-core-simulated-connection
+    created_at: 2026-12-26T01:11:24.142Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-da3230fb0702
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-orders
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:11:24.373Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-677367731630
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-holdings
+    to: REQ-core-simulated-connection
+    created_at: 2026-12-26T01:11:59.733Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7dcc452559a
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-holdings
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:11:59.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a94c6157abe

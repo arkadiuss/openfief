@@ -61,7 +61,7 @@ const storedDays = 28
 
 // storedLatest tells the latest close that is stored of an instrument. It is for the demo
 // alone, whose made-up instruments no market-data connector lists: with real ones the owner's
-// connector is asked (connectorPrices, D-243). Nothing in serve makes one yet either.
+// connector is asked (connectorPrices, D-243).
 type storedLatest struct {
 	prices pricesBetween
 	// lists are the demo's instruments, those its simulated broker trades.

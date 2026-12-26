@@ -1917,3 +1917,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e934076a2e35
+  - type: implements
+    from: SYM-m1-cmd-core-trading-tradingpools
+    to: REQ-core-trading-switch
+    created_at: 2026-12-26T01:08:49.815Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a6ca130e2da5
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-tradingpools
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:08:49.945Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce28e469a517

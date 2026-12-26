@@ -345350,3 +345350,530 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fiefs-followed
+  - id: SYM-m1-cmd-core-config-tradingconfig
+    title: tradingConfig
+    status: active
+    sourceFile: cmd/core/config.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-unit
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-tradingconfig-validate
+    title: tradingConfig.validate
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-unit
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-tradingmode
+    title: tradingMode
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-openservepools
+    title: openServePools
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-tradingconfig-open
+    title: tradingConfig.open
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-core-buildtrading
+    title: core.buildTrading
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-tradingpools
+    title: tradingPools
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-newtradingpools
+    title: newTradingPools
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-tradingpools-close
+    title: tradingPools.Close
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-tradingdeps
+    title: tradingDeps
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-trading
+    title: trading
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-tradingsources
+    title: tradingSources
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-newtrading
+    title: newTrading
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-unrouted
+    title: unrouted
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-demomarket
+    title: demoMarket
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-trading-newdemomarket
+    title: newDemoMarket
+    status: active
+    sourceFile: cmd/core/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-trading-switch
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedterms
+    title: simulatedTerms
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedconnection
+    title: simulatedConnection
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-place
+    title: simulatedConnection.Place
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-cancel
+    title: simulatedConnection.Cancel
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-orders
+    title: simulatedConnection.Orders
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-remembers
+    title: simulatedConnection.Remembers
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-openorders
+    title: simulatedConnection.OpenOrders
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-holdings
+    title: simulatedConnection.Holdings
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-cash
+    title: simulatedConnection.Cash
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-events
+    title: simulatedConnection.Events
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-open
+    title: simulatedConnection.open
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-simulatedconnection-asked
+    title: asked
+    status: active
+    sourceFile: cmd/core/simulatedconnection.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-demo-catalog-agentsterms
+    title: AgentsTerms
+    status: active
+    sourceFile: internal/demo/catalog.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-join
+      - type: implements
+        target: REQ-core-simulated-connection
+  - id: SYM-m1-cmd-core-trading-test-builttrading
+    title: builtTrading
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join
+  - id: SYM-m1-cmd-core-trading-test-buildtradingon
+    title: buildTradingOn
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join
+  - id: SYM-m1-cmd-core-trading-test-builttrading-loads
+    title: builtTrading.loads
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join
+  - id: SYM-m1-cmd-core-trading-test-dateof
+    title: dateOf
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join
+  - id: SYM-m1-cmd-core-trading-test-builttrading-opens
+    title: builtTrading.opens
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join
+  - id: SYM-m1-cmd-core-trading-test-builttrading-asks
+    title: builtTrading.asks
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join
+  - id: SYM-m1-cmd-core-trading-test-demobank
+    title: demoBank
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join
+  - id: SYM-m1-cmd-core-trading-test-testtradingasservemakesit
+    title: TestTradingAsServeMakesIt
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join
+  - id: SYM-m1-cmd-core-trading-test-builttrading-wantopenorders
+    title: builtTrading.wantOpenOrders
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join
+  - id: SYM-m1-cmd-core-trading-test-testthesimulatedconnectionwaitsforthedemo
+    title: TestTheSimulatedConnectionWaitsForTheDemo
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-68, D-212, D-248, D-250, D-263 and D-300 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
+      recorded_at: 2026-12-26T01:07:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join

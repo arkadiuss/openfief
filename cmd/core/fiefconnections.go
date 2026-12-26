@@ -23,7 +23,6 @@ type tradingConnection struct {
 
 // tradingConnections are the core's trading connections, as they were when it started. They
 // are held in memory, since a kill asks which there are when the database is gone (D-248).
-// Nothing in serve makes them yet (docs/concepts/fiefs.md, "Not built yet").
 type tradingConnections []tradingConnection
 
 // accounts returns the accounts with a trading connection (executionapp.Accounts.Trading).

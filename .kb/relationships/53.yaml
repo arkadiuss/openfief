@@ -1504,3 +1504,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cc16ead94293
+  - type: implements
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-open
+    to: REQ-core-simulated-connection
+    created_at: 2026-12-26T01:12:27.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e359b6da22d
+  - type: covered_by
+    from: SYM-m1-cmd-core-simulatedconnection-simulatedconnection-open
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:12:27.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4fbfbdacf0f4

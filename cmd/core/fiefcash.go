@@ -51,8 +51,7 @@ type sleeveRegistry interface {
 
 // fiefCash tells the fiefs and the gateway what the accounts have, from the portfolio's
 // records and the fills that are booked (D-238, D-280, D-285). Everything it reads joins the
-// transaction it is asked in, and it makes no network call. Nothing in serve makes one yet
-// (docs/concepts/fiefs.md, "Not built yet").
+// transaction it is asked in, and it makes no network call.
 type fiefCash struct {
 	ledger      accountTransactions
 	fills       bookedFills

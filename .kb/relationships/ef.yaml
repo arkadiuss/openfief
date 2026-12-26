@@ -1287,3 +1287,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9414fe44f29f
+  - type: executable_for
+    from: SYM-m1-cmd-core-trading-test-builttrading-asks
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:13:48.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e8a014bbca2d

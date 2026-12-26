@@ -1,0 +1,252 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+	"os"
+	"time"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/arkadiuss/openfief/internal/demo"
+	"github.com/arkadiuss/openfief/internal/execution"
+	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
+	"github.com/arkadiuss/openfief/internal/execution/app/simbroker"
+	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
+	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
+	identityapp "github.com/arkadiuss/openfief/internal/identity/app"
+	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
+	"github.com/arkadiuss/openfief/internal/kernel"
+	"github.com/arkadiuss/openfief/internal/ledger"
+	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
+	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
+	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
+)
+
+// tradingMode is what serve's --trading says: which broker the core trades at.
+type tradingMode string
+
+const (
+	// tradingOff has no trading connection: nothing changes a fief or reaches a broker.
+	tradingOff tradingMode = "off"
+	// tradingSimulated trades at the simulated broker, on a demo's database alone.
+	tradingSimulated tradingMode = "simulated"
+)
+
+// errBadTrading reports a --trading that is no tradingMode.
+var errBadTrading = errors.New("--trading must be off or simulated")
+
+// validate fails with errBadTrading for a mode there isn't.
+func (c *tradingConfig) validate() error {
+	switch c.Mode {
+	case tradingOff, tradingSimulated:
+		return nil
+	default:
+		return fmt.Errorf("%w: %q", errBadTrading, c.Mode)
+	}
+}
+
+// openServePools opens the pools over dsn that serve needs, sets those of the owner's side
+// and the agents' trading in cfg, and returns the core's own and what closes them all.
+func openServePools(ctx context.Context, dsn string, cfg *serveConfig) (*pgxpool.Pool, func(), error) {
+	pool, closePools, err := openPools(ctx, dsn, &cfg.Auth)
+	if err != nil {
+		return nil, nil, err
+	}
+	if err := cfg.Trading.open(ctx, dsn); err != nil {
+		closePools()
+		return nil, nil, err
+	}
+	return pool, func() { cfg.Trading.Pools.Close(); closePools() }, nil
+}
+
+// brokerConns is how many connections the simulated broker has to itself: a broker outside
+// answers however busy the core's own pool is, so that a kill can cancel (D-275).
+const brokerConns = 2
+
+// open opens the pools of the trading unless it is off.
+func (c *tradingConfig) open(ctx context.Context, dsn string) error {
+	if c.Mode != tradingSimulated {
+		return nil
+	}
+	pools, err := newTradingPools(ctx, dsn)
+	if err != nil {
+		return fmt.Errorf("the agents' trading: %w", err)
+	}
+	c.Pools = pools
+	return nil
+}
+
+// buildTrading makes the parts of the agents' trading, none while it is off.
+func (c *core) buildTrading(pool *pgxpool.Pool, cfg *serveConfig, now func() time.Time, log *slog.Logger) error {
+	if cfg.Trading.Mode != tradingSimulated {
+		return nil
+	}
+	var err error
+	c.trading, err = newTrading(&tradingDeps{
+		pool: pool, pools: cfg.Trading.Pools, books: c.deps.ledger, entries: c.deps.outbox,
+		params: gatewayParamsFromEnv(os.Getenv, simulatedLag), loc: cfg.EndOfDay.Location, now: now, log: log,
+	})
+	return err
+}
+
+// simulatedLag is how long the simulated broker's orders, holdings and cash take to show what
+// it reported: none, since each answer is of one transaction, so it states the least there is.
+const simulatedLag = time.Second
+
+// tradingPools are the connections of the agents' trading that nothing else uses.
+type tradingPools struct {
+	kills  *killPools
+	broker *pgxpool.Pool
+}
+
+// newTradingPools connects to dsn.
+func newTradingPools(ctx context.Context, dsn string) (*tradingPools, error) {
+	kills, err := newKillPools(ctx, dsn)
+	if err != nil {
+		return nil, err
+	}
+	broker, err := newPoolOf(ctx, dsn, func(cfg *pgxpool.Config) { cfg.MinConns, cfg.MaxConns = brokerConns, brokerConns })
+	if err != nil {
+		kills.Close()
+		return nil, err
+	}
+	return &tradingPools{kills: kills, broker: broker}, nil
+}
+
+// Close closes them all, if there are any.
+func (p *tradingPools) Close() {
+	if p == nil {
+		return
+	}
+	p.kills.Close()
+	p.broker.Close()
+}
+
+// tradingDeps are what the core gives newTrading.
+type tradingDeps struct {
+	pool  *pgxpool.Pool
+	pools *tradingPools
+	books *ledgerapp.Ledger
+	// entries takes the audit entries of what happens (D-250). There is no trading without
+	// one: nobody could say afterwards what an agent did.
+	entries identityapp.EntryQueue
+	params  executionapp.GatewayParams
+	loc     *time.Location
+	now     func() time.Time
+	log     *slog.Logger
+}
+
+// trading are the parts of the agents' trading, made together over one set of stores. The
+// architecture tests keep everything else from making a budget ledger or a gateway, so none
+// trades without the audit log, the fiefs' rules or the accounts' comparison. Nothing calls
+// them yet (docs/concepts/fiefs.md, "Not built yet").
+type trading struct {
+	connections tradingConnections
+	fiefs       *fiefsapp.Fiefs
+	ledger      *executionapp.BudgetLedger
+	// intents is where an agent's intent goes in.
+	intents intentTaker
+	router  *executionapp.Router
+	gateway *executionapp.Gateway
+	broker  *simulatedConnection
+}
+
+// tradingSources are what the budget ledger asks before it takes or sends anything
+// (executionapp.Sources): each fief's own rules, the market data, the fees, how lately the
+// account was compared with the broker, and the audit log.
+type tradingSources struct {
+	*executionapp.FiefRules
+	*executionapp.MarketData
+	*fiefFees
+	*executionapp.Freshness
+	*auditStopped
+}
+
+var _ executionapp.Sources = (*tradingSources)(nil)
+
+// newTrading returns the parts over the simulated broker, the one there is.
+func newTrading(d *tradingDeps) (*trading, error) {
+	market, err := newDemoMarket(d)
+	if err != nil {
+		return nil, err
+	}
+	db := joined(d.pool)
+	store := fiefspg.New(db, fiefspg.WithKillPools(joined(d.pools.kills.recording), joined(d.pools.kills.stopping)))
+	intents := executionpg.New(db)
+	connections := tradingConnections{{account: market.terms.account, fees: simbroker.FlatFee{Amount: market.terms.fee}}}
+	accounts, err := executionapp.NewStoredAccounts(store, connections.accounts)
+	if err != nil {
+		return nil, fmt.Errorf("the agents' trading: %w", err)
+	}
+	cash := &fiefCash{
+		ledger: d.books, fills: intents, spent: store, sleeves: portfoliopg.New(db), connections: connections, today: valuationpg.TodayIn(d.loc, d.now),
+	}
+	outbox := &tradingAudit{queue: d.entries, fiefs: store}
+	f := fiefsapp.New(store, cash, cash, fiefsapp.NewWorth(store, market.closes, d.loc), intents, outbox)
+	l := executionapp.New(store, intents, &tradingSources{
+		FiefRules: executionapp.NewFiefRules(store), MarketData: market.data, fiefFees: &fiefFees{fiefs: store, connections: connections},
+		Freshness:    executionapp.NewFreshness(accounts, intents, d.params, d.now),
+		auditStopped: &auditStopped{jobs: market.prices, log: identitypg.New(d.pool)},
+	}, f, outbox)
+	router := executionapp.NewRouter(l, unrouted(d.log))
+	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc}
+	return &trading{
+		broker: broker, connections: connections, fiefs: f, ledger: l, router: router, intents: &unnamedIntents{next: router, log: d.log},
+		gateway: executionapp.NewGateway(&executionapp.GatewayDeps{
+			Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Outbox: outbox, Now: d.now,
+			Broker: broker,
+		}, d.params),
+	}, nil
+}
+
+// unrouted returns what logs that an intent was taken and not routed.
+func unrouted(log *slog.Logger) func(context.Context, execution.IntentID, error) {
+	return func(ctx context.Context, id execution.IntentID, err error) {
+		log.LogAttrs(ctx, slog.LevelWarn, "an intent was taken and not routed; it is tried again",
+			slog.String("intent", string(id)), slog.String("why", kernel.LogSafe(err, executionapp.ErrUnavailable, context.DeadlineExceeded)))
+	}
+}
+
+// demoMarket is the market of a demo's agents: the made-up instruments, which no market-data
+// connector lists, at the prices that are stored, on the simulated venue's days (D-300).
+type demoMarket struct {
+	terms  simulatedTerms
+	data   *executionapp.MarketData
+	closes fiefsapp.Closes
+	prices *valuationpg.Store
+}
+
+// newDemoMarket returns the market over d's database.
+func newDemoMarket(d *tradingDeps) (*demoMarket, error) {
+	made, err := demo.Instruments()
+	if err != nil {
+		return nil, fmt.Errorf("the demo's instruments: %w", err)
+	}
+	trades := make([]ledger.Instrument, 0, len(made))
+	for i := range made {
+		trades = append(trades, made[i].Instrument)
+	}
+	cash, fee, err := demo.AgentsTerms()
+	if err != nil {
+		return nil, fmt.Errorf("the demo's account for agents: %w", err)
+	}
+	prices, err := joinedStore(d.pool)
+	if err != nil {
+		return nil, err
+	}
+	venue := &simulatedVenue{trades: trades, loc: d.loc}
+	closes, err := newStoredCloses(d.pool, venue)
+	if err != nil {
+		return nil, err
+	}
+	today := valuationpg.TodayIn(d.loc, d.now)
+	return &demoMarket{
+		terms: simulatedTerms{account: demo.AgentsAccount, cash: cash, fee: fee}, closes: closes, prices: prices,
+		data: executionapp.NewMarketData(&storedLatest{prices: prices, lists: trades, today: today}, venue,
+			&storedTurnovers{prices: prices, days: venue, today: today}, fiefspg.New(joined(d.pool))),
+	}, nil
+}

@@ -1483,3 +1483,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-789caf1953b7
+  - type: specified_by
+    from: REQ-core-simulated-connection
+    to: SCEN-core-simulated-connection
+    created_at: 2026-12-26T01:07:45.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3701c537b11d

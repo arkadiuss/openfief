@@ -1728,3 +1728,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-46886b683846
+  - type: implements
+    from: SYM-m1-demo-catalog-agentsterms
+    to: REQ-core-simulated-connection
+    created_at: 2026-12-26T01:12:47.208Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d68bf46c25a
+  - type: covered_by
+    from: SYM-m1-demo-catalog-agentsterms
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:12:47.364Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ce27fb0dca78

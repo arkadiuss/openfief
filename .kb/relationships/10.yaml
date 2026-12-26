@@ -1707,3 +1707,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6f2d31ba22c2
+  - type: executable_for
+    from: SYM-m1-cmd-core-trading-test-builttrading-opens
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:13:37.764Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71479637b2c0

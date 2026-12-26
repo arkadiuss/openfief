@@ -26,6 +26,7 @@ import (
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	ledgerpg "github.com/arkadiuss/openfief/internal/ledger/postgres"
 	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
+	orchestrationpg "github.com/arkadiuss/openfief/internal/orchestration/postgres"
 	portfolioapp "github.com/arkadiuss/openfief/internal/portfolio/app"
 	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
 	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
@@ -57,7 +58,7 @@ func withPool(ctx context.Context, dsn string, fn func(d *deps) error) error {
 func migrate(ctx context.Context, pool *pgxpool.Pool) error {
 	for _, one := range []func(context.Context, *pgxpool.Pool) error{
 		ledgerpg.Migrate, valuationpg.Migrate, identitypg.Migrate, ingestpg.Migrate, portfoliopg.Migrate, attentionpg.Migrate, modelspg.Migrate, thesispg.Migrate,
-		fiefspg.Migrate, executionpg.Migrate,
+		fiefspg.Migrate, executionpg.Migrate, orchestrationpg.Migrate,
 	} {
 		if err := one(ctx, pool); err != nil {
 			return fmt.Errorf("migrating: %w", err)
@@ -121,6 +122,8 @@ type core struct {
 	attention *attention
 	// agents holds the models settings and the model router (D-205, D-212).
 	agents *agentModels
+	// trading are the parts of the agents' trading; nil while --trading is off.
+	trading *trading
 	// authz is the connection to SpiceDB, closed on shutdown; nil with the
 	// authorization policy.
 	authz io.Closer

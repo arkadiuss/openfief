@@ -14,8 +14,7 @@ import (
 // its fief's list that isn't taken because the owner's market data has another symbol for its
 // ISIN, or none (execution.Request.CheckInstrument). Such an intent leaves no row, so nothing
 // else says why the fief buys nothing. The line has the fief's ID and which of the two it is:
-// no ISIN, which no log line may have (GR-12), and nothing the agent wrote. Nothing in serve
-// makes one yet (docs/concepts/fiefs.md, "Not built yet").
+// no ISIN, which no log line may have (GR-12), and nothing the agent wrote.
 type unnamedIntents struct {
 	next intentTaker
 	log  *slog.Logger

@@ -1511,3 +1511,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-beb140338df6
+  - type: implements
+    from: SYM-m1-cmd-core-trading-unrouted
+    to: REQ-core-trading-switch
+    created_at: 2026-12-26T01:10:01.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c846421ce885
+  - type: covered_by
+    from: SYM-m1-cmd-core-trading-unrouted
+    to: TEST-core-trading-join
+    created_at: 2026-12-26T01:10:01.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9de11e2ee84b
