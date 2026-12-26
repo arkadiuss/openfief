@@ -1665,3 +1665,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b92044227be9
+  - type: executable_for
+    from: SYM-m1-cmd-core-intentdriver-test-testthedrivermovesonwhatwaits
+    to: TEST-core-intent-driver
+    created_at: 2026-12-26T03:27:03.805Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4552b6c8851c

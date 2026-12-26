@@ -1203,3 +1203,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8f74aaac2349
+  - type: implements
+    from: SYM-m1-attention-app-trading-stuckintents
+    to: REQ-attention-intents-stuck
+    created_at: 2026-12-26T03:26:33.500Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e6c4ec31cfc
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-stuckintents
+    to: TEST-attention-app-trading
+    created_at: 2026-12-26T03:26:33.544Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71bfa67f1003

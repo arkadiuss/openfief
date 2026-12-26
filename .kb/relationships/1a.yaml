@@ -1518,3 +1518,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9a94c6157abe
+  - type: implements
+    from: SYM-m1-cmd-core-tradingloop-quietfailures-say
+    to: REQ-core-trading-loops
+    created_at: 2026-12-26T03:26:56.581Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30f1bb3f952a
+  - type: covered_by
+    from: SYM-m1-cmd-core-tradingloop-quietfailures-say
+    to: TEST-core-trading-loops
+    created_at: 2026-12-26T03:26:56.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa674247cd06

@@ -162,6 +162,8 @@ type trading struct {
 	broker  *simulatedConnection
 	// limits checks the fiefs against their drawdown limits.
 	limits *drawdownWatch
+	// driver moves the intents on that wait.
+	driver *intentDriver
 }
 
 // tradingSources are what the budget ledger asks before it takes or sends anything
@@ -206,6 +208,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc}
 	return &trading{
 		limits: &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
+		driver: &intentDriver{rounds: router, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
 		broker: broker, connections: connections, fiefs: f, ledger: l, router: router, intents: &unnamedIntents{next: router, log: d.log},
 		gateway: executionapp.NewGateway(&executionapp.GatewayDeps{
 			Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Outbox: outbox, Now: d.now,

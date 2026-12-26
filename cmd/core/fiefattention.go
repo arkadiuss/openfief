@@ -39,6 +39,8 @@ type fiefAttention struct {
 	wakes  wakeTroubles
 	// limits has what the checks of the drawdown limits found; nil while trading is off.
 	limits *drawdownWatch
+	// driver knows the intents that nothing can end; nil while trading is off.
+	driver *intentDriver
 	// trading are the trading connections the core is configured with, up or not: an item
 	// about an account stays while its broker is away.
 	trading tradingConnections
@@ -271,6 +273,15 @@ func (f *fiefAttention) UnjudgedDays(context.Context) ([]attentionapp.UnjudgedDa
 		return nil, nil
 	}
 	return f.limits.unjudged()
+}
+
+// StuckIntents returns the fiefs whose agents' intents nothing can route or end, none while
+// trading is off.
+func (f *fiefAttention) StuckIntents(context.Context) ([]attentionapp.StuckIntents, error) {
+	if f.driver == nil {
+		return nil, nil
+	}
+	return f.driver.stuckLong()
 }
 
 // UnwokenAgents returns the agents whose planned wake is long overdue.

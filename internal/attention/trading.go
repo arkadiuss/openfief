@@ -45,6 +45,10 @@ const (
 	// is gone: nobody books their fills or cancels them. It clears once the core has the
 	// connection again or the orders are over. Subject: the account.
 	KindOrdersUnwatched = "orders-unwatched"
+	// KindIntentsStuck is an agent's intents that nothing can route or end, since their fief's
+	// rules can't be read. It clears once they are read again or no intent waits. Subject:
+	// the account and the fief.
+	KindIntentsStuck = "intents-stuck"
 	// KindBrokerDifference is a difference between the broker's figures and the
 	// ledger that lasted long enough to count (D-247, D-281), in an account that is
 	// compared. It clears once a comparison doesn't find it. Subject: the account and what differs.
@@ -86,7 +90,7 @@ const (
 func TradingKinds() []Kind {
 	return []Kind{
 		KindDirectTrade, KindOutsideFiefFill, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
-		KindBrokerReportUnbooked, KindComparisonLate, KindOrdersUnwatched, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
+		KindBrokerReportUnbooked, KindComparisonLate, KindOrdersUnwatched, KindIntentsStuck, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
 		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
 		KindAgentNotWoken, KindFiefUnvalued, KindFiefUnwatched, KindFiefUnjudged,
 	}

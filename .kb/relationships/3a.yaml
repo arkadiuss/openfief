@@ -1182,3 +1182,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ea95fe09c2a6
+  - type: specified_by
+    from: REQ-core-intents-driven
+    to: SCEN-core-intents-driven
+    created_at: 2026-12-26T03:25:15.083Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ebf4ab819cca

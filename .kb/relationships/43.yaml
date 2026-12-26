@@ -1385,3 +1385,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d9ba458096f4
+  - type: implements
+    from: SYM-m1-cmd-core-intentdriver-waitingintents
+    to: REQ-core-intents-driven
+    created_at: 2026-12-26T03:26:03.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0a35f5736d48
+  - type: covered_by
+    from: SYM-m1-cmd-core-intentdriver-waitingintents
+    to: TEST-core-intent-driver
+    created_at: 2026-12-26T03:26:03.270Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-11608a0bf23e

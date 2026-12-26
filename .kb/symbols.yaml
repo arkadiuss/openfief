@@ -346668,3 +346668,258 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-attention-app-trading
+  - id: SYM-m1-cmd-core-intentdriver-stuckfief
+    title: stuckFief
+    status: active
+    sourceFile: cmd/core/intentdriver.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-cmd-core-intentdriver-intentdriver-keep
+    title: intentDriver.keep
+    status: active
+    sourceFile: cmd/core/intentdriver.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-cmd-core-intentdriver-intentdriver-stuck
+    title: intentDriver.stuck
+    status: active
+    sourceFile: cmd/core/intentdriver.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-cmd-core-intentdriver-intentdriver-stucklong
+    title: intentDriver.stuckLong
+    status: active
+    sourceFile: cmd/core/intentdriver.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-cmd-core-intentdriver-waitingrounds
+    title: waitingRounds
+    status: active
+    sourceFile: cmd/core/intentdriver.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-cmd-core-intentdriver-waitingintents
+    title: waitingIntents
+    status: active
+    sourceFile: cmd/core/intentdriver.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-cmd-core-intentdriver-intentdriver
+    title: intentDriver
+    status: active
+    sourceFile: cmd/core/intentdriver.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-cmd-core-intentdriver-intentdriver-run
+    title: intentDriver.run
+    status: active
+    sourceFile: cmd/core/intentdriver.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-cmd-core-intentdriver-intentdriver-round
+    title: intentDriver.round
+    status: active
+    sourceFile: cmd/core/intentdriver.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-core-intents-driven
+  - id: SYM-m1-attention-app-trading-stuckintents
+    title: StuckIntents
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-attention-app-trading-saystuck
+    title: sayStuck
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-stuckintents
+    title: fiefAttention.StuckIntents
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-intent-driver
+      - type: implements
+        target: REQ-attention-intents-stuck
+  - id: SYM-m1-cmd-core-tradingloop-quietfailures-say
+    title: quietFailures.say
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-intentdriver-test-testthedrivermovesonwhatwaits
+    title: TestTheDriverMovesOnWhatWaits
+    status: active
+    sourceFile: cmd/core/intentdriver_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-driver
+  - id: SYM-m1-cmd-core-intentdriver-test-scriptedwaiting
+    title: scriptedWaiting
+    status: active
+    sourceFile: cmd/core/intentdriver_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-driver
+  - id: SYM-m1-cmd-core-intentdriver-test-scriptedwaiting-waiting
+    title: scriptedWaiting.Waiting
+    status: active
+    sourceFile: cmd/core/intentdriver_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-driver
+  - id: SYM-m1-cmd-core-intentdriver-test-scriptedwaiting-routewaiting
+    title: scriptedWaiting.RouteWaiting
+    status: active
+    sourceFile: cmd/core/intentdriver_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-driver
+  - id: SYM-m1-cmd-core-intentdriver-test-testintentsnothingcanendaretoldof
+    title: TestIntentsNothingCanEndAreToldOf
+    status: active
+    sourceFile: cmd/core/intentdriver_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-driver
+  - id: SYM-m1-attention-app-trading-test-faketrading-stuckintents
+    title: fakeTrading.StuckIntents
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-240, D-248 and D-265 in section 4 of docs/DESIGN.md, with the coordinator session's brief on the intents' driver, 2026-12-26
+      recorded_at: 2026-12-26T03:25:05.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading

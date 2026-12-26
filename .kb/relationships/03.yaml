@@ -1595,3 +1595,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-654cf43b18a7
+  - type: verified_by
+    from: SCEN-core-intents-driven
+    to: TEST-core-intent-driver
+    created_at: 2026-12-26T03:25:12.070Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d74bbb42924c
+  - type: verified_by
+    from: SCEN-core-intents-driven
+    to: TEST-core-fief-router
+    created_at: 2026-12-26T03:25:12.145Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-71bd082ee9b9

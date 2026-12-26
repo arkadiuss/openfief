@@ -1525,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c720f94bbe55
+  - type: specified_by
+    from: REQ-attention-intents-stuck
+    to: SCEN-attention-intents-stuck
+    created_at: 2026-12-26T03:25:18.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e3deef1a1336

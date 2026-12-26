@@ -61,6 +61,8 @@ type TradingGaps interface {
 	// UnwatchedOrders returns the accounts with orders that may be open at a broker the core
 	// has no trading connection to.
 	UnwatchedOrders(ctx context.Context) ([]UnwatchedOrders, error)
+	// StuckIntents returns the fiefs whose agents' waiting intents nothing can route or end.
+	StuckIntents(ctx context.Context) ([]StuckIntents, error)
 	// UnwatchedFiefs returns the active fiefs whose drawdown limit can't be checked now, but
 	// for those UnvaluedFiefs is to tell of (D-246).
 	UnwatchedFiefs(ctx context.Context) ([]UnwatchedFief, error)
@@ -130,6 +132,13 @@ type UnbookedReport struct {
 type LateComparison struct {
 	Account ledger.AccountID
 	Last    time.Time
+}
+
+// StuckIntents is how many intents of a fief's agent wait while its rules can't be read.
+type StuckIntents struct {
+	Account ledger.AccountID
+	Fief    string
+	Intents int
 }
 
 // UnwatchedOrders is how many orders of an account may still be open at its broker, where
@@ -227,6 +236,7 @@ func TradingChecks(t Trading) []Check {
 		tradingCheck(attention.KindFillKept, t.KeptFills, sayKept),
 		tradingCheck(attention.KindComparisonLate, t.LateComparisons, sayLate),
 		tradingCheck(attention.KindOrdersUnwatched, t.UnwatchedOrders, sayUnwatched),
+		tradingCheck(attention.KindIntentsStuck, t.StuckIntents, sayStuck),
 		tradingCheck(attention.KindBrokerDifference, t.BrokerDifferences, sayDifference),
 		tradingCheck(attention.KindBrokerDifferenceLeft, t.LeftDifferences, sayLeft),
 		tradingCheck(attention.KindKillStands, t.StandingKills, sayKill),
@@ -424,6 +434,12 @@ func sayUnwatched(u *UnwatchedOrders) saying {
 	}
 	return saying{string(u.Account), fmt.Sprintf("%s of this account may still be open at the broker, and OpenFief has no trading connection to it, so it neither cancels %s, not even for a kill, nor books what fills. "+
 		"Cancel %s at the broker, or start OpenFief with trading switched on again. This closes once it is, and has seen how each order ended.", orders, them, them)}
+}
+
+// sayStuck gives no number, which would open the item again with each new one.
+func sayStuck(s *StuckIntents) saying {
+	return saying{subjectOf(s.Account, s.Fief), fmt.Sprintf("OpenFief can't read the rules of fief %q, so orders that its agent asked for are neither sent nor ended, and the budget they reserve stays taken. "+
+		"No order gets past the rules meanwhile. Check the database's health, or kill the agent, which ends them. This closes once the rules are read again.", cut(s.Fief, maxNameInText))}
 }
 
 // subject names the account and what of it differs.

@@ -15,6 +15,7 @@ covers:
   - cmd/core/trading.go
   - cmd/core/simulatedconnection.go
   - cmd/core/tradingloop.go
+  - cmd/core/intentdriver.go
   - cmd/core/drawdownwatch.go
 ---
 
@@ -577,6 +578,8 @@ The one trading connection is to the simulated broker (D-233), with one account,
 The gateway's loops run from the start until the core stops, a second after each pass ([tradingloop.go](../../cmd/core/tradingloop.go)). A shutdown waits for them within its timeout, so an answer of the broker's that is on its way is still booked; what they leave is stored, and the next core goes on with it. A failure that goes on is logged when it starts and then every five minutes, by its kind alone. The other parts wait for their callers: nothing creates a fief or sends an intent.
 
 Every minute each open fief is checked against its [drawdown limit](../glossary.md) ([drawdownwatch.go](../../cmd/core/drawdownwatch.go)). That follows a fill, a close and an acknowledged price without being told of any, and gives a swept gain its value once there is a close for it. A fief that can't be checked keeps no other from it. What a check found, the attention checks read from memory: a core that has just started changes none of those items until it has been round once. Each core checks for itself, and two at once change nothing twice.
+
+An intent that needs no approval is routed when it is submitted. Every five seconds the [driver](../../cmd/core/intentdriver.go) goes over those still waiting: it routes the ones a stopped core or a failure left, and ends those past their own expiry or their fief's scope's. While a fief's rules can't be read, its agent's intents are neither routed nor ended by the scope; that is logged, and after 15 minutes the item `intents-stuck` tells the owner.
 
 A core that starts with trading off while orders may still be open at a broker starts all the same. It warns in its log, and the item `orders-unwatched` tells the owner ([Attention items](attention.md)): nothing cancels those orders, a kill neither, or books what fills. Nothing is lost at the simulated broker, which keeps every event it has reported, and the core keeps how far it has read: once trading is on again, it reads on from there and books what filled meanwhile. The simulated broker plays the days it wasn't asked about only then, so an order can also fill at the closes of days when trading was off.
 
