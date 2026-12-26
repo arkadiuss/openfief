@@ -116,6 +116,9 @@ func TestNothingWaitsOnlyWhenTheCoreSaidSo(t *testing.T) {
 			f.Holdings = []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNF", ""), Quantity: "1"}}
 			f.LatestValue, f.ValueUnknown = nil, &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED}
 		}, "can't say whether the price of a holding waits for you"},
+		"an open item of the Inbox": {func(f *fakeFiefs, _ *viewsv1.Fief) {
+			f.waits[manualFiefID] = &viewsv1.GetFiefWaitingResponse{InboxItems: []*viewsv1.FiefInboxItem{{Id: 7, Kind: "fief-limit-unchecked"}}}
+		}, `<a href="/inbox#item-7">A fief trades with its drawdown limit unchecked</a>`},
 		"a revoked fief's holdings": {func(_ *fakeFiefs, f *viewsv1.Fief) {
 			f.State = viewsv1.FiefState_FIEF_STATE_REVOKED
 			f.Holdings = []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNF", ""), Quantity: "1"}}
@@ -161,7 +164,7 @@ func saysNothing(f *viewsv1.Fief, got *viewsv1.GetFiefWaitingResponse, orders *f
 // else.
 func TestNoAnswerButAnEmptyOneIsNothing(t *testing.T) {
 	t.Parallel()
-	active, none := &viewsv1.Fief{State: viewsv1.FiefState_FIEF_STATE_ACTIVE}, &fiefList[fiefOrderRow]{}
+	active, none := &viewsv1.Fief{State: viewsv1.FiefState_FIEF_STATE_ACTIVE, LatestValue: &viewsv1.FiefLatestValue{}}, &fiefList[fiefOrderRow]{}
 	if !saysNothing(active, quietWaits(), none) {
 		t.Fatal("something waits of an active fief with an empty answer")
 	}
@@ -203,7 +206,7 @@ func TestWhichFiefsMayHaveNothingThatWaits(t *testing.T) {
 	states := append(slices.Collect(maps.Keys(viewsv1.FiefState_name)), 99)
 	for _, n := range states {
 		state := viewsv1.FiefState(n)
-		if got := saysNothing(&viewsv1.Fief{State: state}, quietWaits(), &fiefList[fiefOrderRow]{}); got != quiet[state] {
+		if got := saysNothing(&viewsv1.Fief{State: state, LatestValue: &viewsv1.FiefLatestValue{}}, quietWaits(), &fiefList[fiefOrderRow]{}); got != quiet[state] {
 			t.Errorf("%v: nothing waits is %t", state, got)
 		}
 		damaged := &viewsv1.Fief{State: state, Unreadable: true}
@@ -214,6 +217,33 @@ func TestWhichFiefsMayHaveNothingThatWaits(t *testing.T) {
 	}
 	if want := len(states) - 1; len(said) != want { // the unspecified one and the later one are said alike
 		t.Errorf("the states of an unreadable fief are said in %d ways, want %d", len(said), want)
+	}
+}
+
+// TestAFiefWithoutAValueWaits gives an open fief no value for each reason there is, one of a later
+// core and none: its limit goes unchecked, so the page never says that nothing waits.
+func TestAFiefWithoutAValueWaits(t *testing.T) {
+	t.Parallel()
+	unknown := map[string]*viewsv1.FiefValueUnknown{"none said": nil, "a later core's": {Reason: 99}}
+	for n, name := range viewsv1.FiefValueUnknownReason_name {
+		unknown[name] = &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason(n)}
+	}
+	for name, why := range unknown {
+		for _, state := range []viewsv1.FiefState{viewsv1.FiefState_FIEF_STATE_ACTIVE, viewsv1.FiefState_FIEF_STATE_SUSPENDED} {
+			f := &viewsv1.Fief{State: state, ValueUnknown: why}
+			if saysNothing(f, quietWaits(), &fiefList[fiefOrderRow]{}) || !strings.Contains(valueNeeds(f), "value isn't known") {
+				t.Errorf("%s, %v: the page says %q and may say that nothing waits", name, state, valueNeeds(f))
+			}
+		}
+	}
+	for name, f := range map[string]*viewsv1.Fief{
+		"by the latest prices": {State: viewsv1.FiefState_FIEF_STATE_ACTIVE, LatestValue: &viewsv1.FiefLatestValue{}},
+		"of an older core":     {State: viewsv1.FiefState_FIEF_STATE_ACTIVE, Value: &viewsv1.FiefValue{}},
+		"of one that is over":  {State: viewsv1.FiefState_FIEF_STATE_CLOSED},
+	} {
+		if got := valueNeeds(f); got != "" {
+			t.Errorf("a value %s: %q", name, got)
+		}
 	}
 }
 

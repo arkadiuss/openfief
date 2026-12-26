@@ -43,6 +43,7 @@ func (s *fiefService) GetFiefWaiting(ctx context.Context, req *connect.Request[v
 	for i := range got.Unwatched {
 		out.UnwatchedOrders = append(out.UnwatchedOrders, pbFiefOrder(&got.Unwatched[i]))
 	}
+	out.InboxItems = pbInboxItems(got.Inbox)
 	return connect.NewResponse(out), nil
 }
 
@@ -95,6 +96,17 @@ func pbValueUnknown(u *views.FiefValueUnknown) *viewsv1.FiefValueUnknown {
 		Reason:     fiefWord[viewsv1.FiefValueUnknownReason](viewsv1.FiefValueUnknownReason_value, "FIEF_VALUE_UNKNOWN_REASON_", u.Why),
 		Instrument: pbNamed(u.Instrument),
 	}
+}
+
+func pbInboxItems(items []views.FiefInboxItem) []*viewsv1.FiefInboxItem {
+	if len(items) == 0 {
+		return nil
+	}
+	out := make([]*viewsv1.FiefInboxItem, 0, len(items))
+	for _, it := range items {
+		out = append(out, &viewsv1.FiefInboxItem{Id: it.ID, Kind: it.Kind})
+	}
+	return out
 }
 
 func pbDisputed(prices []views.FiefDisputedPrice) []*viewsv1.FiefDisputedPrice {

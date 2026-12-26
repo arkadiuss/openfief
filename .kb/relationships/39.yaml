@@ -1469,3 +1469,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4cbe147b2ca5
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-getinboxitems
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T08:45:40.444Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d83513c4d253
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-getinboxitems
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T08:45:40.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e771de398bb2

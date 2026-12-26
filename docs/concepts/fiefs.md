@@ -609,6 +609,8 @@ flowchart LR
 
 `trading_connection` says whether the core trades on the fief's account. While it doesn't, nothing goes on with an unfinished kill at the broker either.
 
+`inbox_items` has the open [attention items](attention.md) about the fief or an order of it, by what their subjects name (`attention.NamedBy`). So the page never says that nothing waits while the Inbox asks something about the fief. An item the owner acknowledged isn't among them, and nor is one about the whole account, the broker's figures or a kill. One about a kept fill has the row above.
+
 A page of orders says the same of each order (`FiefOrder.unaccounted`), and when the owner settled one on their word (`settled_by_owner_at`), so that it doesn't look like one the broker confirmed. A kill that isn't finished is `unfinished`.
 
 The prices of its holdings that wait for the owner come with the fief itself, as `disputed_prices`: each that another source disputes and the owner hasn't acknowledged (D-112), as long as the value now or that of a day without one needs it. A core whose trading is off values no fief, so it has none of them and says why there is no value.

@@ -38,6 +38,7 @@ func suspendedWaits() *viewsv1.GetFiefWaitingResponse {
 			{Id: "exec-2", Reason: viewsv1.FiefKeptFillReason_FIEF_KEPT_FILL_REASON_UNREADABLE, AwaitsRepair: true, Quantity: "4", Price: eur("12.00"), Fee: eur("0.50"), FilledAt: fiefTime(75)},
 		},
 		UnaccountedOrders: suspendedOrders()[:1],
+		InboxItems:        []*viewsv1.FiefInboxItem{{Id: 41, Kind: "fief-suspended"}},
 		TradingConnection: viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED,
 	}
 }

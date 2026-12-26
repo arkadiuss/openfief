@@ -1714,3 +1714,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4159965aa061
+  - type: covered_by
+    from: SYM-honest-attention-trading-named
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T08:33:54.738Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb69383c6760
+  - type: implements
+    from: SYM-honest-attention-trading-named
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T08:33:54.810Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3047e8295081

@@ -22,11 +22,18 @@ type fiefWaits struct {
 	Changed       []*viewsv1.FiefChangedTransaction
 	Unaccounted   []fiefOrderRow
 	Unwatched     []fiefOrderRow
+	Inbox         []fiefInboxRow
 	More          bool
 	// Connection is whether the core trades on the fief's account.
 	Connection viewsv1.FiefTradingConnection
 	// none is None.
 	none bool
+}
+
+// fiefInboxRow is an item of the Inbox, with the title it has there.
+type fiefInboxRow struct {
+	ID    int64
+	Title string
 }
 
 // None reports that the core said that nothing waits.
@@ -56,6 +63,9 @@ func waitsOf(got *viewsv1.GetFiefWaitingResponse) fiefWaits {
 	for _, o := range got.GetUnwatchedOrders() {
 		out.Unwatched = append(out.Unwatched, orderRowOf(o))
 	}
+	for _, it := range got.GetInboxItems() {
+		out.Inbox = append(out.Inbox, fiefInboxRow{ID: it.GetId(), Title: itemTitle(&viewsv1.AttentionItem{Kind: it.GetKind()})})
+	}
 	return out
 }
 
@@ -74,10 +84,10 @@ type fiefHeldRow struct {
 	Why, Side string
 }
 
-// fiefAsks is what a fief itself, a kill over it and its prices ask of the owner, each empty for
+// fiefAsks is what a fief itself, a kill over it and its value ask of the owner, each empty for
 // nothing, and whether nothing of the fief waits for them at all.
 type fiefAsks struct {
-	Fief, Kill, Prices string
+	Fief, Kill, Value string
 	// Nothing is set by asksOf alone.
 	Nothing bool
 }
@@ -86,7 +96,7 @@ type fiefAsks struct {
 // may wait, and says so only when each part was given and has nothing: a fief that can't be read,
 // or a state or a part that this UI doesn't know, may have something.
 func asksOf(f *viewsv1.Fief, waits *fiefWaits, orders *fiefList[fiefOrderRow]) fiefAsks {
-	out := fiefAsks{Fief: fiefNeeds(f), Kill: killNeeds(f, waits.Connection), Prices: pricesUnsaid(f)}
+	out := fiefAsks{Fief: fiefNeeds(f), Kill: killNeeds(f, waits.Connection), Value: valueNeeds(f)}
 	out.Nothing = out == fiefAsks{} && len(f.GetDisputedPrices()) == 0 && waits.None() &&
 		!orders.Unread && !orders.Later && orders.Next == "" && len(orders.Rows) == 0
 	return out
@@ -131,23 +141,41 @@ func unreadableNeeds(s viewsv1.FiefState) string {
 	return "The core can't read this fief's record, so this page can't say all that waits for you. The record has to be repaired first. " + state
 }
 
-// pricesUnsaid says that nobody looked whether the price of a holding waits for the owner; empty
-// when the core did.
-func pricesUnsaid(f *viewsv1.Fief) string {
-	open := f.GetState() == viewsv1.FiefState_FIEF_STATE_ACTIVE || f.GetState() == viewsv1.FiefState_FIEF_STATE_SUSPENDED
-	if !open || len(f.GetHoldings()) == 0 || f.GetLatestValue() != nil {
+// valueNeeds says that nobody can check the fief's drawdown limit for want of its value; empty while
+// it is known, and for a fief that isn't open. Where the core didn't look at the prices, one of them
+// may wait too.
+func valueNeeds(f *viewsv1.Fief) string {
+	out := ""
+	switch f.GetState() {
+	case viewsv1.FiefState_FIEF_STATE_ACTIVE:
+		out = "This fief's value isn't known, so its drawdown limit isn't checked. Its budget below says why."
+	case viewsv1.FiefState_FIEF_STATE_SUSPENDED:
+		out = "This fief's value isn't known, and its drawdown limit can't be checked without it. Its budget below says why."
+	case viewsv1.FiefState_FIEF_STATE_UNSPECIFIED, viewsv1.FiefState_FIEF_STATE_PROPOSED, viewsv1.FiefState_FIEF_STATE_APPROVED,
+		viewsv1.FiefState_FIEF_STATE_REVOKED, viewsv1.FiefState_FIEF_STATE_CLOSED:
+	}
+	if out == "" || f.GetUnreadable() || f.GetLatestValue() != nil || f.GetValue() != nil {
 		return ""
 	}
-	switch f.GetValueUnknown().GetReason() {
+	if len(f.GetHoldings()) > 0 && !pricesLookedAt(f.GetValueUnknown().GetReason()) {
+		out += " This page can't say whether the price of a holding waits for you. Your Inbox says so of every instrument."
+	}
+	return out
+}
+
+// pricesLookedAt reports whether a core that gives this reason looked at the prices of what the fief
+// holds.
+func pricesLookedAt(r viewsv1.FiefValueUnknownReason) bool {
+	switch r {
 	case viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NO_PRICE, viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_TOO_OLD,
 		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_BEFORE_BUY, viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_OTHER_CURRENCY,
 		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NO_CALENDAR, viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_DISPUTED,
 		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_FLOW_UNVALUED:
-		return ""
+		return true
 	case viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_UNSPECIFIED, viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED,
 		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_FAILED, viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NO_HISTORY:
 	}
-	return "The core doesn't value this fief now, so this page can't say whether the price of a holding waits for you. Your Inbox says so of every instrument."
+	return false
 }
 
 // fiefWaits reads what else of the fief waits for the owner.

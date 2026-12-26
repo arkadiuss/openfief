@@ -10,6 +10,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
@@ -47,11 +48,16 @@ func (n fiefNames) Get(context.Context, string) (thesis.Thesis, error) {
 	}}, nil
 }
 
+// Items has the Inbox empty.
+func (fiefNames) Items(context.Context, attentiondomain.Kind) ([]attentiondomain.Item, error) {
+	return nil, nil
+}
+
 // pages returns the owner's pages over the fixture's database.
 func (f *ledgerFixture) pages() *fiefPages {
 	db := joined(f.pool)
 	return &fiefPages{
-		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: fiefNames{}, accounts: fiefNames{}, sleeves: fiefNames{},
+		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: fiefNames{}, accounts: fiefNames{}, sleeves: fiefNames{}, inbox: fiefNames{},
 		closes: pricedCloses{prices: pricesOf{}}, today: valuationpg.TodayIn(time.UTC, time.Now), log: slog.New(slog.DiscardHandler),
 		connections: tradingConnections{{account: "account-1"}, {account: "account-2"}},
 	}

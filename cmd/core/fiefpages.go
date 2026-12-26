@@ -7,6 +7,8 @@ import (
 	"log/slog"
 	"net/http"
 
+	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
+	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
@@ -51,6 +53,10 @@ type fiefPages struct {
 	imports interface {
 		CurrentTransactions(ctx context.Context, account ledger.AccountID) ([]ledger.Transaction, error)
 	}
+	// inbox has the attention items, whatever they are about.
+	inbox interface {
+		Items(ctx context.Context, kind attentiondomain.Kind) ([]attentiondomain.Item, error)
+	}
 	// values is nil while the core trades nowhere: a page then says that nothing values the
 	// fief.
 	values fiefValuer
@@ -78,7 +84,7 @@ func newFiefPages(d *connectorDeps, t *trading) *fiefPages {
 	db := joined(d.pool)
 	out := &fiefPages{
 		fiefs: fiefspg.New(db), intents: executionpg.New(db), theses: thesispg.New(db), accounts: d.ledger, sleeves: d.sleeves, imports: d.ledger,
-		closes: d.closes, today: d.today, log: d.log,
+		closes: d.closes, today: d.today, log: d.log, inbox: attentionpg.New(db),
 	}
 	if t != nil {
 		out.values, out.connections = t.worth, t.connections

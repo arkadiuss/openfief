@@ -9,6 +9,8 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
+	attentionpg "github.com/arkadiuss/openfief/internal/attention/postgres"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/brokertest"
@@ -448,6 +450,70 @@ func TestAFiefsPageHasItsValueByAnOldPrice(t *testing.T) {
 	}
 	f.forgetBooks(t)
 	wantWorth(t, page(), nil, nil, &views.FiefValueUnknown{Why: "no_history"})
+}
+
+// wantInbox checks which open attention items the page of fief has, by kind.
+func wantInbox(t *testing.T, pages *fiefPages, fief string, want ...attentiondomain.Kind) {
+	t.Helper()
+	got, err := pages.Waiting(t.Context(), fief)
+	noErr(t, "reading what waits", err)
+	kinds := make([]attentiondomain.Kind, 0, len(got.Inbox))
+	for _, it := range got.Inbox {
+		kinds = append(kinds, attentiondomain.Kind(it.Kind))
+		if it.ID == 0 {
+			t.Errorf("the item %s has no ID", it.Kind)
+		}
+	}
+	if !slices.Equal(kinds, want) {
+		t.Errorf("the items of %s are %v, want %v", fief, kinds, want)
+	}
+}
+
+// TestAnOpenItemOfTheInboxWaitsOnItsFiefsPage suspends one fief by a kill: the item about it is on
+// its page while it is open, not once it is over, and on no other fief's.
+func TestAnOpenItemOfTheInboxWaitsOnItsFiefsPage(t *testing.T) {
+	t.Parallel()
+	f := newTold(t)
+	f.trading(t, "fief-1")
+	f.trading(t, "fief-2")
+	pages := f.pages()
+	pages.inbox = attentionpg.New(joined(f.pool))
+	scope := fiefsapp.Scope{Agent: "agent-1"}
+	_, err := f.replica.ledger.Kill(t.Context(), scope, ownerSessionID)
+	noErr(t, "killing", err)
+	noErr(t, "clearing", f.replica.ledger.ClearKill(t.Context(), scope, f.newest(t, scope).ID, newApproval()))
+	noErr(t, "approving again", f.approveAgain(t, "fief-2"))
+	f.sweep(t)
+	wantInbox(t, pages, "fief-1", attentiondomain.KindFiefSuspended)
+	wantInbox(t, pages, "fief-2")
+	noErr(t, "approving again", f.approveAgain(t, "fief-1"))
+	f.sweep(t)
+	wantInbox(t, pages, "fief-1")
+}
+
+// TestAnItemAboutAnOrderWaitsOnItsFiefsPage fills an order once its fief was over: nothing else of
+// the fief waits, and its page has the item.
+func TestAnItemAboutAnOrderWaitsOnItsFiefsPage(t *testing.T) {
+	t.Parallel()
+	for name, late := range lateFills() {
+		if late.why != executionapp.WhyOutsideFief {
+			continue
+		}
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f, inbox := newToldLedger(t)
+			f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+			f.open(t, "fief-2", "5000", fiefs.ModeAutotrade)
+			i := late.until(t, f)
+			_, err := f.fill(t, i, f.fillOf(t, "exec-late", 1))
+			noErr(t, "filling", err)
+			inbox.sweep(t)
+			pages := f.pages()
+			pages.inbox = attentionpg.New(joined(f.pool))
+			wantInbox(t, pages, "fief-1", attentiondomain.KindOutsideFiefFill)
+			wantInbox(t, pages, "fief-2")
+		})
+	}
 }
 
 // TestOnlyACoreThatTradesValuesFiefs builds the pages as serve does, with the trading and without.

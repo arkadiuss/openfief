@@ -356618,20 +356618,6 @@ symbols:
         target: TEST-ui-fief-waiting
       - type: implements
         target: REQ-ui-fief-waiting-said
-  - id: SYM-honest-views-ui-fiefwaiting-pricesunsaid
-    title: pricesUnsaid
-    status: active
-    sourceFile: internal/views/ui/fiefwaiting.go
-    symbol_role: behavioral
-    origin:
-      kind: agent
-      ref: 'Coordinator session''s message with the review of the fief''s page: a fief that can''t be read, an order at a broker without a connection, a disputed price and a revoked fief''s holdings wait too, under author decisions D-112 and D-291 to D-294 in section 4 of docs/DESIGN.md, 2026-12-26'
-      recorded_at: 2026-12-26T07:20:59.800Z
-    relationships:
-      - type: covered_by
-        target: TEST-ui-fief-waiting
-      - type: implements
-        target: REQ-ui-fief-waiting-said
   - id: SYM-honest-views-ui-fiefwaiting-unfinishedkill
     title: unfinishedKill
     status: active
@@ -357406,3 +357392,317 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-closes-read
+  - id: SYM-honest-attention-trading-namedby
+    title: NamedBy
+    status: active
+    sourceFile: internal/attention/trading.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:33:39.258Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-attention-trading-named
+    title: Named
+    status: active
+    sourceFile: internal/attention/trading.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:33:48.923Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-attention-trading-test-testeachtradingitemnamesitsfief
+    title: TestEachTradingItemNamesItsFief
+    status: active
+    sourceFile: internal/attention/trading_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:33:58.516Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-waiting
+  - id: SYM-honest-cmd-core-fiefwaiting-fiefpages-inboxitems
+    title: fiefPages.inboxItems
+    status: active
+    sourceFile: cmd/core/fiefwaiting.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:34:07.137Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-views-fiefwaiting-fiefinboxitem
+    title: FiefInboxItem
+    status: active
+    sourceFile: internal/views/fiefwaiting.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:34:16.183Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-views-connectapi-fiefwaiting-pbinboxitems
+    title: pbInboxItems
+    status: active
+    sourceFile: internal/views/connectapi/fiefwaiting.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:34:24.769Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-views-ui-fiefwaiting-valueneeds
+    title: valueNeeds
+    status: active
+    sourceFile: internal/views/ui/fiefwaiting.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:34:33.165Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-views-ui-fiefwaiting-priceslookedat
+    title: pricesLookedAt
+    status: active
+    sourceFile: internal/views/ui/fiefwaiting.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:34:42.105Z
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-views-ui-fiefwaiting-fiefinboxrow
+    title: fiefInboxRow
+    status: active
+    sourceFile: internal/views/ui/fiefwaiting.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:34:50.540Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-ui-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-views-ui-fiefwaiting-test-testafiefwithoutavaluewaits
+    title: TestAFiefWithoutAValueWaits
+    status: active
+    sourceFile: internal/views/ui/fiefwaiting_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:34:59.147Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-waiting
+  - id: SYM-honest-cmd-core-fiefwaiting-test-wantinbox
+    title: wantInbox
+    status: active
+    sourceFile: cmd/core/fiefwaiting_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:35:07.528Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-waiting
+  - id: SYM-honest-cmd-core-fiefwaiting-test-testanopenitemoftheinboxwaitsonitsfiefspage
+    title: TestAnOpenItemOfTheInboxWaitsOnItsFiefsPage
+    status: active
+    sourceFile: cmd/core/fiefwaiting_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:35:15.944Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-waiting
+  - id: SYM-honest-cmd-core-fiefwaiting-test-testanitemaboutanorderwaitsonitsfiefspage
+    title: TestAnItemAboutAnOrderWaitsOnItsFiefsPage
+    status: active
+    sourceFile: cmd/core/fiefwaiting_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:35:24.568Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-waiting
+  - id: SYM-honest-cmd-core-fiefpages-test-fiefnames-items
+    title: fiefNames.Items
+    status: active
+    sourceFile: cmd/core/fiefpages_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:35:33.131Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-waiting
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem
+    title: FiefInboxItem
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: type-shape
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:44:31.724Z
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-descriptor
+    title: FiefInboxItem.Descriptor
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:44:39.944Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-getid
+    title: FiefInboxItem.GetId
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:44:47.914Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-getkind
+    title: FiefInboxItem.GetKind
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:44:55.861Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-protomessage
+    title: FiefInboxItem.ProtoMessage
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:45:04.137Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-protoreflect
+    title: FiefInboxItem.ProtoReflect
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:45:12.065Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-reset
+    title: FiefInboxItem.Reset
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:45:20.123Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-string
+    title: FiefInboxItem.String
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:45:28.239Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-getfiefwaitingresponse-getinboxitems
+    title: GetFiefWaitingResponse.GetInboxItems
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md with the coordinator session's message that a holding counts at the latest price there is at any age and that an open item of the Inbox waits on its fief's page, 2026-12-26
+      recorded_at: 2026-12-26T08:45:36.259Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said

@@ -337,6 +337,13 @@ message FiefDisputedPrice {
   string date = 2;
 }
 
+// FiefInboxItem is an attention item: AttentionItem has the rest of it.
+message FiefInboxItem {
+  int64 id = 1;
+  // The check that raised it, such as "fief-limit-unchecked".
+  string kind = 2;
+}
+
 // FiefTradingConnection is whether the core trades on a fief's account.
 enum FiefTradingConnection {
   FIEF_TRADING_CONNECTION_UNSPECIFIED = 0;
@@ -725,4 +732,7 @@ message GetFiefWaitingResponse {
   // nobody can account for are left out.
   repeated FiefOrder unwatched_orders = 7;
   FiefTradingConnection trading_connection = 8;
+  // The open items of the Inbox that are about the fief or an order of it. One
+  // the owner acknowledged isn't open.
+  repeated FiefInboxItem inbox_items = 9;
 }

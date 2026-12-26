@@ -9,6 +9,7 @@ import (
 	"slices"
 	"time"
 
+	attentiondomain "github.com/arkadiuss/openfief/internal/attention"
 	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/fiefs"
@@ -61,7 +62,7 @@ func (p *fiefPages) Waiting(ctx context.Context, id string) (views.FiefWaiting, 
 		return views.FiefWaiting{}, err //nolint:wrapcheck // the store says what it did
 	}
 	var out views.FiefWaiting
-	for _, read := range []func(context.Context, fiefs.ID, ledger.AccountID, *views.FiefWaiting) error{p.keptFills, p.held, p.missing, p.changed, p.unaccounted, p.unwatched} {
+	for _, read := range []func(context.Context, fiefs.ID, ledger.AccountID, *views.FiefWaiting) error{p.keptFills, p.held, p.missing, p.changed, p.unaccounted, p.unwatched, p.inboxItems} {
 		if err := read(ctx, fief, account, &out); err != nil {
 			return views.FiefWaiting{}, err
 		}
@@ -238,5 +239,32 @@ func (p *fiefPages) unwatched(ctx context.Context, fief fiefs.ID, account ledger
 		}
 		out.Unwatched = append(out.Unwatched, o)
 	}
+	return nil
+}
+
+// inboxItems adds the open attention items about the fief or an order of it.
+func (p *fiefPages) inboxItems(ctx context.Context, fief fiefs.ID, _ ledger.AccountID, out *views.FiefWaiting) error {
+	items, err := p.inbox.Items(ctx, "")
+	if err != nil {
+		return err //nolint:wrapcheck // the store says what it did
+	}
+	var about []views.FiefInboxItem
+	for i := range items {
+		it := &items[i]
+		if it.State() != attentiondomain.StateOpen {
+			continue
+		}
+		named := attentiondomain.NamedBy(it.Kind, it.Subject)
+		of := fiefs.ID(named.Fief)
+		if named.Intent != "" {
+			if of, err = p.intents.Fief(ctx, execution.IntentID(named.Intent)); err != nil && !errors.Is(err, executionapp.ErrUnknownIntent) {
+				return err //nolint:wrapcheck // the store says what it did
+			}
+		}
+		if of == fief {
+			about = append(about, views.FiefInboxItem{ID: it.ID, Kind: string(it.Kind)})
+		}
+	}
+	out.Inbox = cutTo(out, about)
 	return nil
 }

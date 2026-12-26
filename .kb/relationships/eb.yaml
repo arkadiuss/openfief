@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ddfaa8549d19
+  - type: covered_by
+    from: SYM-honest-views-fiefwaiting-fiefinboxitem
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T08:34:21.095Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dbb5038905c3
+  - type: implements
+    from: SYM-honest-views-fiefwaiting-fiefinboxitem
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T08:34:21.176Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47cbbad6f22c

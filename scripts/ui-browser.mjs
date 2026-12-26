@@ -1271,7 +1271,7 @@ async function fiefs(browser) {
     await Promise.all([page.waitForURL('**/fiefs/fief-suspended'), page.click('a[href="/fiefs/fief-suspended"]')]);
     check((await page.textContent('main')).includes('Why it is suspended'), `${label}: a suspended fief's page does not say why`);
     // What waits for the owner is said, with nothing to press.
-    for (const [id, wants] of [['fief-suspended', ['Unaccounted for', 'Not booked', "A kill over it isn't finished", 'Settled by you', 'Prices that two sources disagree on']], ['fief-unreadable', ['The record has to be repaired first', 'may be over it']], ['fief-manual', ['Is it the order?', 'Orders without a transaction', 'Gone from the import', "doesn't compare this account"]]]) {
+    for (const [id, wants] of [['fief-suspended', ['Unaccounted for', 'Not booked', "A kill over it isn't finished", 'Settled by you', 'Prices that two sources disagree on', 'Open in your Inbox']], ['fief-unreadable', ['The record has to be repaired first', 'may be over it']], ['fief-manual', ['Is it the order?', 'Orders without a transaction', 'Gone from the import', "doesn't compare this account"]]]) {
       await page.goto(`${base}/fiefs/${id}`, { waitUntil: 'networkidle' });
       const text = await page.textContent('main');
       for (const want of wants) check(text.includes(want), `${label}: ${id} does not say "${want}"`);

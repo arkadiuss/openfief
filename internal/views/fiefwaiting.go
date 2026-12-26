@@ -22,10 +22,18 @@ type FiefWaiting struct {
 	// Unwatched are the other orders that may be open at a broker the core has no trading
 	// connection to: nothing cancels them or books what fills.
 	Unwatched []FiefOrder
+	// Inbox are the open attention items about the fief or an order of it.
+	Inbox []FiefInboxItem
 	// Connected says that the core trades on the fief's account.
 	Connected bool
 	// More says that there are more of any kind than these.
 	More bool
+}
+
+// FiefInboxItem is an attention item that needs the owner, by its ID and kind.
+type FiefInboxItem struct {
+	ID   int64
+	Kind string
 }
 
 // FiefKeptFill is a fill the broker reported that isn't booked to the fief (D-294). Order is the

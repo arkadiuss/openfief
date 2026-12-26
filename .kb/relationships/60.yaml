@@ -1707,3 +1707,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a29354cd9f6c
+  - type: executable_for
+    from: SYM-honest-attention-trading-test-testeachtradingitemnamesitsfief
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T08:34:03.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4acc1b8412b0

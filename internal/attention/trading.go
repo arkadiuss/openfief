@@ -102,6 +102,29 @@ func tradingEvent(k Kind) bool {
 	return k == KindDirectTrade || k == KindOutsideFiefFill || k == KindBrokerReportUnbooked || k == KindAgentEventsSetAside || k == KindBrokerDifferenceLeft
 }
 
+// Named is the fief that an item of agent trading is about, or the intent of one that names an
+// order of a fief.
+type Named struct{ Fief, Intent string }
+
+// NamedBy returns which fief or order the subject of an item of kind k names. It is neither for an
+// item of a whole account or the broker's side of it, of a kill, whose scope may be over many
+// fiefs, or of a fill, which the subject doesn't name the fief of.
+func NamedBy(k Kind, subject string) Named {
+	_, name, _ := strings.Cut(subject, "/")
+	switch string(k) {
+	case KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing, KindAgentNotWoken:
+		return Named{Fief: subject}
+	case KindFiefSuspended, KindIntentsStuck, KindFiefUnvalued, KindFiefUnwatched:
+		return Named{Fief: name}
+	case KindFiefUnjudged:
+		fief, _, _ := strings.Cut(name, "/")
+		return Named{Fief: fief}
+	case KindOutsideFiefFill, KindOrderUnaccounted:
+		return Named{Intent: name}
+	}
+	return Named{}
+}
+
 // tradingAccount returns the account an item of a trading kind is tied to, empty for
 // a kill, for what an agent's wakes need, whose subject is the fief, and for any other
 // kind.
