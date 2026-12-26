@@ -149,17 +149,17 @@ type ledgerSources struct {
 	// schedule is the broker's fee schedule, when it isn't fee for any execution.
 	schedule fiefs.FeeSchedule
 	// agent is the install of every agent, when it isn't everyAgent's, zero for none.
-	agent *fiefsapp.AgentInstall
+	agent *fiefsapp.RunningAgent
 }
 
 // AgentInstall is that of agent, or everyAgent's.
-func (s *ledgerSources) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (fiefsapp.AgentInstall, error) {
+func (s *ledgerSources) AgentInstall(ctx context.Context, agent fiefsapp.AgentID) (fiefsapp.RunningAgent, error) {
 	if s.agent != nil {
 		return *s.agent, s.check("agents")
 	}
 	out, err := everyAgent{}.AgentInstall(ctx, agent)
 	if err != nil {
-		return fiefsapp.AgentInstall{}, err
+		return fiefsapp.RunningAgent{}, err
 	}
 	return out, s.check("agents")
 }

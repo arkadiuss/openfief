@@ -22,10 +22,13 @@ type lifecycle interface {
 	Activate(ctx context.Context, id fiefs.ID) error
 	ExpireDue(ctx context.Context) ([]fiefs.ID, error)
 	SameAgent(ctx context.Context, r *fiefsapp.Record) error
+	FollowUpgrades(ctx context.Context, all fiefsapp.AccessStore) ([]fiefs.ID, error)
 }
 
 // leasedFiefs reads the fiefs that are leased to an agent: *fiefspg.Store.
 type leasedFiefs interface {
+	fiefsapp.AccessStore
+
 	Now(ctx context.Context) (time.Time, error)
 	ApprovedUntil(ctx context.Context, at time.Time) ([]fiefs.ID, error)
 	Followable(ctx context.Context) ([]fiefs.ID, error)
@@ -36,7 +39,8 @@ type leasedFiefs interface {
 // fiefActivation makes the fiefs active that the owner approved, and closes those that
 // weren't within the seven days they have (D-239). It asks whether agents may run first
 // (D-212), and while they may not, an approved fief waits. Two cores that do it at once make
-// each fief active once, since the second finds it active.
+// each fief active once, since the second finds it active. It also enters the upgrades of the
+// fiefs' agents, whether agents may run or not.
 type fiefActivation struct {
 	fiefs  lifecycle
 	leased leasedFiefs
@@ -60,6 +64,7 @@ func (a *fiefActivation) run(ctx context.Context) {
 // round goes over the approved fiefs once, each in a transaction of its own, so one that can't
 // become active keeps no other from it. What fails is tried again by a later round.
 func (a *fiefActivation) round(ctx context.Context) {
+	a.upgrades(ctx)
 	closed, err := a.fiefs.ExpireDue(ctx)
 	for _, id := range closed {
 		a.log.log.LogAttrs(ctx, slog.LevelInfo, "closed a fief that wasn't activated in time", slog.String("fief", string(id)))
@@ -85,6 +90,17 @@ func (a *fiefActivation) round(ctx context.Context) {
 	}
 	for _, id := range waiting {
 		a.activate(ctx, id)
+	}
+}
+
+// upgrades enters the upgrades of the fiefs' agents.
+func (a *fiefActivation) upgrades(ctx context.Context) {
+	upgraded, err := a.fiefs.FollowUpgrades(ctx, a.leased)
+	for _, id := range upgraded {
+		a.log.log.LogAttrs(ctx, slog.LevelInfo, "the agent of a fief was upgraded", slog.String("fief", string(id)))
+	}
+	if err != nil && ctx.Err() == nil {
+		a.log.say(ctx, "whether the fiefs' agents were upgraded isn't known; it is looked at again", "upgrades/"+whyNoAgent(err), slog.String("why", whyNoAgent(err)))
 	}
 }
 

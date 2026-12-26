@@ -375,7 +375,7 @@ func (l *BudgetLedger) leaseTo(ctx context.Context, was *fiefsapp.Record, signed
 	if err != nil {
 		return fmt.Errorf("naming the agent: %w", err)
 	}
-	d.AgentUID = agent.UID
+	d.Agent = agent
 	return nil
 }
 

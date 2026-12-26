@@ -1826,3 +1826,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b07e4c549e1
+  - type: verified_by
+    from: SCEN-fiefs-agent-upgrade-unseen
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T15:37:03.152Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eb4f88769722

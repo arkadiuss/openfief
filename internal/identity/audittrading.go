@@ -31,7 +31,7 @@ const (
 	// account outside any fief.
 	ActionDirectTradeBooked AuditAction = "direct_trade_booked"
 	// ActionFiefChanged is a change of a fief: its lifecycle, its lease, its mode, its
-	// settings, or a breach recorded on it.
+	// settings, an upgrade of its agent, or a breach recorded on it.
 	ActionFiefChanged AuditAction = "fief_changed"
 	// ActionKillRecorded is a kill beginning to stand (D-275).
 	ActionKillRecorded AuditAction = "kill_recorded"
@@ -143,6 +143,7 @@ func ChangeWords() []string {
 		// Of a fief.
 		"propose", "approve", "reject", "withdraw", "activate", "expire", "void_approval", "change_lease", "change_mode", "change_settings", "change_rules",
 		"suspend", "reapprove", "revoke", "hand_over", "close", "breach", "flow_valued",
+		"agent_upgraded",
 	}
 }
 

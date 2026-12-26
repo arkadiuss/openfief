@@ -137,8 +137,17 @@ func (p *fiefPages) Fief(ctx context.Context, id string) (views.Fief, error) {
 	if err != nil || out.Unreadable || out.Over() {
 		return out, err
 	}
-	out.Tradable, err = p.tradable(ctx, listed.ID)
-	return out, err
+	if out.Tradable, err = p.tradable(ctx, listed.ID); err != nil {
+		return views.Fief{}, err
+	}
+	of, err := p.fiefs.AccessOf(ctx, listed.ID)
+	if err != nil {
+		return views.Fief{}, err //nolint:wrapcheck // the store says what it did
+	}
+	if of.Leased() {
+		out.AgentImage, out.AgentImageSince = of.Runs.Image, of.Runs.At
+	}
+	return out, nil
 }
 
 // fiefSurroundings are what the pages show around the fiefs: the names of their
@@ -215,6 +224,8 @@ func historyView(e *fiefsapp.HistoryEntry) views.FiefHistoryEntry {
 		out.Transition = &views.FiefTransition{From: string(e.From), To: string(e.To), Suspension: string(e.Suspension), Voided: string(e.Voided)}
 	case fiefsapp.HistoryBreach:
 		out.Breach = &views.FiefBreach{Kind: string(e.Breach), Fill: string(e.Fill)}
+	case fiefsapp.HistoryUpgrade:
+		out.Upgrade = &views.FiefAgentUpgrade{From: e.ImageBefore, To: e.Image}
 	case fiefsapp.HistoryDecision:
 		out.Terms = &views.FiefTerms{Event: string(e.Event), Unreadable: e.Decision == nil}
 		if d := e.Decision; d != nil {

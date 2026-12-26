@@ -140,10 +140,10 @@ type Decision struct {
 	// Thesis is the version of its thesis a new fief is approved with, zero for any
 	// other decision.
 	Thesis fiefs.ThesisVersion
-	// AgentUID is the install of the agent's plugin that an approval of the fief, or its
-	// approval again after a stop, leases it to (AgentInstalls), and empty for any
+	// Agent is the install of the agent's plugin that an approval of the fief, or its
+	// approval again after a stop, leases it to (AgentInstalls), and zero for any
 	// other decision.
-	AgentUID string
+	Agent RunningAgent
 	// Asked is what was asked for, as Asked writes it, so that the same change asked
 	// for again on its approval is known from another one.
 	Asked string
@@ -287,6 +287,7 @@ type Decisions interface {
 	RuleSets
 	ApprovedFiefs
 	FiefAccess
+	AgentImages
 
 	// Decided returns the decision stored on the approval, nil when there is none, and
 	// says whether another has replaced it.
@@ -363,7 +364,7 @@ type Signers interface {
 // Event says that something of a fief changed, naming records by ID and never
 // an amount or a quantity (GR-12).
 type Event struct {
-	// Kind is what changed and how: "fief." with the lifecycle's event,
+	// Kind is what changed and how: "fief." with the lifecycle's event or EventAgentUpgraded,
 	// "intent." or "order." with the state it is in now, "order.corrected" and
 	// "order.settled_at_booked", "fill.booked", or "fill." with why no fief took
 	// it, "breach." with the breach, "flow.valued", "reconciliation." with the
@@ -425,7 +426,7 @@ type Event struct {
 // EventKinds returns every kind of event the use cases of the fiefs publish, for whoever
 // has to handle each.
 func EventKinds() []string {
-	others := []string{"fief.propose", "flow.valued"}
+	others := []string{"fief.propose", "flow.valued", EventAgentUpgraded}
 	events := fiefs.Events()
 	out := make([]string, 0, len(events)+len(others))
 	out = append(out, others...)

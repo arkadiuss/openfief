@@ -107,6 +107,7 @@ func TestAFiefsPageHasItsWholeBudget(t *testing.T) {
 		Holdings:     []views.FiefHolding{{Instrument: f.in, Quantity: quantity(10), Cost: zloty(t, "1000"), ExitReserve: zloty(t, "1")}},
 		Tradable:     []views.FiefTradable{{Instrument: f.in}},
 		Reservations: []views.FiefReservation{{ID: "buy-2", Instrument: f.in, Quantity: quantity(5), Limit: zloty(t, "100"), Held: zloty(t, "502")}},
+		AgentImage:   "registry.example/agent-1:1", AgentImageSince: f.at,
 	}
 	if diff := cmp.Diff(want, got, asViews()); diff != "" {
 		t.Errorf("the page (-want +got):\n%s", diff)

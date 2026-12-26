@@ -267,6 +267,12 @@ message Fief {
   // The instruments it may trade, by the rule set that holds (D-240). Only
   // GetFief gives them; empty while it has none or is over.
   repeated FiefTradable tradable = 24;
+  // The image that its agent's plugin was seen to run last, under the install
+  // that the owner leased the fief to, and since when. Only GetFief gives them;
+  // unset while the fief is leased to no agent. An upgrade changes them without
+  // a new approval.
+  string agent_image = 25;
+  google.protobuf.Timestamp agent_image_since = 26;
 }
 
 // FiefOrderStatus is what became of what an agent asked to trade (D-249).
@@ -419,6 +425,13 @@ message FiefBreach {
   string fill_id = 2;
 }
 
+// FiefAgentUpgrade is an upgrade of the fief's agent under the same install,
+// which needs no approval of the owner.
+message FiefAgentUpgrade {
+  string from_image = 1;
+  string to_image = 2;
+}
+
 // FiefHistoryEntry is one thing that happened to a fief.
 message FiefHistoryEntry {
   google.protobuf.Timestamp at = 1;
@@ -426,6 +439,7 @@ message FiefHistoryEntry {
     FiefTransition transition = 2;
     FiefTermsDecision terms = 3;
     FiefBreach breach = 4;
+    FiefAgentUpgrade agent_upgrade = 5;
   }
 }
 

@@ -101,21 +101,27 @@ func scanListed(row pgx.CollectableRow) (app.Listed, error) {
 
 // readHistory reads the entries of a fief's history before a cursor, the latest
 // first. Those of one moment are of one change: what it raised, then what was
-// decided, then the state it left, which is the order of the kinds' names.
+// decided, then the state it left, which is the order of the kinds' names. An upgrade of the
+// agent is a change of its own.
 const readHistory = `
 	SELECT h.kind, h.seq, h.at, h.from_state, h.to_state, h.suspension, h.voided, h.event, h.approved, h.mode, h.gains,
-		h.lease, h.ceiling, h.drawdown, (SELECT currency FROM fiefs.fief WHERE fief_id = $1), h.breach, h.fill
+		h.lease, h.ceiling, h.drawdown, (SELECT currency FROM fiefs.fief WHERE fief_id = $1), h.breach, h.fill, h.image_before, h.image
 	FROM (
 		SELECT 'transition' COLLATE "C" AS kind, transition_id AS seq, at, from_state, to_state, suspension, voided,
-			'' AS event, false AS approved, '' AS mode, '' AS gains, '' AS lease, NULL::text AS ceiling, '' AS drawdown, '' AS breach, '' AS fill
+			'' AS event, false AS approved, '' AS mode, '' AS gains, '' AS lease, NULL::text AS ceiling, '' AS drawdown, '' AS breach, '' AS fill,
+			'' AS image_before, '' AS image
 		FROM fiefs.transition WHERE fief_id = $1
 		UNION ALL
 		SELECT 'decision', decision_id, decided_at, '', '', '', '',
-			event, approval_ref <> '', mode, gains, lease::text, ceiling::text, drawdown_limit::text, '', ''
+			event, approval_ref <> '', mode, gains, lease::text, ceiling::text, drawdown_limit::text, '', '', '', ''
 		FROM fiefs.decision WHERE fief_id = $1
 		UNION ALL
-		SELECT 'breach', seq, raised_at, '', '', '', '', '', false, '', '', '', NULL, '', kind, execution_id
+		SELECT 'breach', seq, raised_at, '', '', '', '', '', false, '', '', '', NULL, '', kind, execution_id, '', ''
 		FROM fiefs.breach WHERE fief_id = $1
+		UNION ALL
+		SELECT 'upgrade', seen_id, seen_at, '', '', '', '', '', false, '', '', '', NULL, '', '', '', before, image
+		FROM (SELECT seen_id, seen_at, upgraded, image, lag(image, 1, '') OVER (ORDER BY seen_id) AS before FROM fiefs.agent_image WHERE fief_id = $1) i
+		WHERE upgraded
 	) h
 	WHERE $2::timestamptz IS NULL OR (h.at, h.kind, h.seq) < ($2, $3 COLLATE "C", $4::bigint)
 	ORDER BY h.at DESC, h.kind DESC, h.seq DESC LIMIT $5`
@@ -152,7 +158,7 @@ func scanHistory(row pgx.CollectableRow) (app.HistoryEntry, error) {
 		ceiling                   *string
 	)
 	if err := row.Scan(&e.Kind, &e.Seq, &e.At, &e.From, &e.To, &e.Suspension, &e.Voided, &e.Event, &d.Approved, &d.Mode, &d.Gains,
-		&lease, &ceiling, &drawdown, &currency, &e.Breach, &e.Fill); err != nil {
+		&lease, &ceiling, &drawdown, &currency, &e.Breach, &e.Fill, &e.ImageBefore, &e.Image); err != nil {
 		return app.HistoryEntry{}, fmt.Errorf("scanning an entry of the history: %w", err)
 	}
 	e.At = e.At.UTC()

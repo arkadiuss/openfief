@@ -314,7 +314,10 @@ func queueDecision(b *pgx.Batch, c *app.Change) error {
 			fief_id, event, approval_ref, trading_connection, mode, gains, ceiling, drawdown_limit, lease, decided_at, asked, top_up_rest, thesis_version, agent_uid)
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, NULLIF($13, 0), NULLIF($14, ''))`,
 		string(c.Next.ID), string(c.Decision.Event), string(c.Decision.Approval), trading, string(c.Next.Mode), string(c.Next.Budget.Record().Gains),
-		n.ceiling, n.drawdown, n.lease, c.At, c.Decision.Asked, rest, c.Decision.Thesis.Number, c.Decision.AgentUID)
+		n.ceiling, n.drawdown, n.lease, c.At, c.Decision.Asked, rest, c.Decision.Thesis.Number, c.Decision.Agent.UID)
+	if a := &c.Decision.Agent; a.Image != "" {
+		b.Queue(keepAgentImage, string(c.Next.ID), a.UID, a.Image, a.Generation, false, c.At)
+	}
 	return nil
 }
 

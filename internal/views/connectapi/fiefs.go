@@ -217,6 +217,7 @@ func (s *fiefService) fief(ctx context.Context, f *views.Fief) *viewsv1.Fief {
 	if v := f.Value; v != nil {
 		out.Value = &viewsv1.FiefValue{Value: pbMoney(v.Value), Peak: pbMoney(v.Peak), FallPercentOfPeak: v.Fall.String()}
 	}
+	out.AgentImage, out.AgentImageSince = f.AgentImage, pbStamp(f.AgentImageSince)
 	out.Thesis = pbFiefThesis(&f.Thesis)
 	for i := range f.Holdings {
 		h := &f.Holdings[i]
@@ -323,6 +324,8 @@ func pbFiefEntry(e *views.FiefHistoryEntry) *viewsv1.FiefHistoryEntry {
 		out.What = &viewsv1.FiefHistoryEntry_Breach{Breach: &viewsv1.FiefBreach{
 			Kind: fiefWord[viewsv1.FiefBreachKind](viewsv1.FiefBreachKind_value, "FIEF_BREACH_KIND_", e.Breach.Kind), FillId: e.Breach.Fill,
 		}}
+	case e.Upgrade != nil:
+		out.What = &viewsv1.FiefHistoryEntry_AgentUpgrade{AgentUpgrade: &viewsv1.FiefAgentUpgrade{FromImage: e.Upgrade.From, ToImage: e.Upgrade.To}}
 	}
 	return out
 }

@@ -1819,3 +1819,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66ca048cf56a
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-app-agentinstalls-fiefs-agentinstall
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T15:40:14.656Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d9580a4e494c
+  - type: implements
+    from: SYM-rights-internal-fiefs-app-agentinstalls-fiefs-agentinstall
+    to: REQ-fiefs-agent-upgrade-told
+    created_at: 2026-12-26T15:40:14.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-edb512c0be14

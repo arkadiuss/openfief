@@ -1735,3 +1735,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-01d3bad118d8
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefupgrades-test-activationfixture-upgraded
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T15:46:46.399Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f2431797226

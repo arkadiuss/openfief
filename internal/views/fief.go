@@ -65,6 +65,10 @@ type Fief struct {
 	Reservations []FiefReservation
 	// Tradable are the instruments it may trade; only a fief read alone has them.
 	Tradable []FiefTradable
+	// AgentImage is the image its agent was seen to run last, and AgentImageSince since when;
+	// only a fief read alone has them, while it is leased.
+	AgentImage      string
+	AgentImageSince time.Time
 
 	// Suspension is why it is suspended, and Voided why an approval of it was
 	// voided; empty otherwise.
@@ -259,13 +263,18 @@ type FiefFill struct {
 }
 
 // FiefHistoryEntry is one thing that happened to a fief. One of Transition,
-// Terms and Breach is set.
+// Terms, Breach and Upgrade is set.
 type FiefHistoryEntry struct {
 	At         time.Time
 	Transition *FiefTransition
 	Terms      *FiefTerms
 	Breach     *FiefBreach
+	Upgrade    *FiefAgentUpgrade
 }
+
+// FiefAgentUpgrade is an upgrade of a fief's agent under the same install, from one image to
+// another.
+type FiefAgentUpgrade struct{ From, To string }
 
 // FiefTransition is a change of a fief's state (D-239): From is empty for its
 // proposal, and Suspension and Voided say why.

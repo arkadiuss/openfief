@@ -2001,3 +2001,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3a427d3c0020
+  - type: executable_for
+    from: SYM-approval-views-connectapi-fiefs-test-testafiefsagentanditsupgrade
+    to: TEST-views-fief-agent-upgrade
+    created_at: 2026-12-26T15:48:25.147Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c4cabc2f0df2

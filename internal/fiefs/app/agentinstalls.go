@@ -27,7 +27,7 @@ var (
 type AgentInstalls interface {
 	// AgentInstall returns the install of the agent's plugin instance, zero when there is
 	// none. It fails while it can't tell.
-	AgentInstall(ctx context.Context, agent AgentID) (AgentInstall, error)
+	AgentInstall(ctx context.Context, agent AgentID) (RunningAgent, error)
 }
 
 // AgentInstall is one install of an agent's plugin.
@@ -37,6 +37,15 @@ type AgentInstall struct {
 	// Image is what it runs, and At when it was installed, to the second.
 	Image string
 	At    time.Time
+}
+
+// RunningAgent is the install of an agent there is now. The owner signs for the install; the
+// rest only tells a later sight of it from an earlier one.
+type RunningAgent struct {
+	AgentInstall
+
+	// Generation is the one of the plugin's resource, which rises with each change of it.
+	Generation int64
 }
 
 // same reports whether a and b are the same install and run the same image.
@@ -58,18 +67,18 @@ func (s *Fiefs) WithAgentInstalls(agents AgentInstalls) *Fiefs {
 //
 // It fails, and the approval with it, with ErrAgentReplaced when it is another, with
 // ErrAgentNotInstalled when there is none and with ErrAgentUnknown while that can't be told.
-func (s *Fiefs) AgentInstall(ctx context.Context, r *Record, signed string) (AgentInstall, error) {
+func (s *Fiefs) AgentInstall(ctx context.Context, r *Record, signed string) (RunningAgent, error) {
 	if s.installs == nil {
-		return AgentInstall{}, ErrAgentUnknown
+		return RunningAgent{}, ErrAgentUnknown
 	}
 	now, err := s.installs.AgentInstall(ctx, r.Agent)
 	switch {
 	case err != nil:
-		return AgentInstall{}, fmt.Errorf("%w: %w", ErrAgentUnknown, err)
+		return RunningAgent{}, fmt.Errorf("%w: %w", ErrAgentUnknown, err)
 	case now.UID == "":
-		return AgentInstall{}, ErrAgentNotInstalled
+		return RunningAgent{}, ErrAgentNotInstalled
 	case signed != "" && signed != now.UID:
-		return AgentInstall{}, ErrAgentReplaced
+		return RunningAgent{}, ErrAgentReplaced
 	}
 	return now, nil
 }

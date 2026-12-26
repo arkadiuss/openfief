@@ -1749,3 +1749,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3c74cf74eb0b
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefactivation-lifecycle
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T15:43:36.633Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6ff6dac75aa2
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-lifecycle
+    to: REQ-fiefs-agent-upgrade-told
+    created_at: 2026-12-26T15:43:36.878Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8baeab947bb3

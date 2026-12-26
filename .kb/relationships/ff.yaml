@@ -1924,3 +1924,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-14068c5677e4
+  - type: specified_by
+    from: REQ-fiefs-agent-upgrade-told
+    to: SCEN-fiefs-agent-upgraded
+    created_at: 2026-12-26T15:37:09.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5370a9818759
+  - type: specified_by
+    from: REQ-fiefs-agent-upgrade-told
+    to: SCEN-fiefs-agent-upgrade-unseen
+    created_at: 2026-12-26T15:37:09.773Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-63ad502557c3

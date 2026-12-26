@@ -1490,3 +1490,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a0a954cf0945
+  - type: covered_by
+    from: SYM-gateway-identity-audittrading-changewords
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T15:44:57.366Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-171444dea03e
+  - type: implements
+    from: SYM-gateway-identity-audittrading-changewords
+    to: REQ-fiefs-agent-upgrade-told
+    created_at: 2026-12-26T15:44:57.509Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6d71124a98f5

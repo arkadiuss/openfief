@@ -28,6 +28,9 @@ const (
 	HistoryDecision HistoryKind = "decision"
 	// HistoryBreach: a fill or a check raised a breach (D-247).
 	HistoryBreach HistoryKind = "breach"
+	// HistoryUpgrade: the fief's agent was seen to run another image, under the same
+	// install (Fiefs.FollowUpgrades).
+	HistoryUpgrade HistoryKind = "upgrade"
 )
 
 // HistoryEntry is one thing that happened to a fief. Only the fields of its
@@ -53,6 +56,9 @@ type HistoryEntry struct {
 	// fill.
 	Breach fiefs.Breach
 	Fill   fiefs.FillID
+
+	// ImageBefore and Image are an upgrade's: what the agent ran before and runs since.
+	ImageBefore, Image string
 }
 
 // DecisionEntry is a decision with the fief's mode, settings and lease as they

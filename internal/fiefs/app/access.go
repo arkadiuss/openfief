@@ -32,6 +32,8 @@ type Access struct {
 	// AgentUID is the install of the agent's plugin that the last of those approvals
 	// leased the fief to (Decision.AgentUID), empty when the owner never approved it.
 	AgentUID string
+	// Runs is the image that install was seen to run last, zero when none was.
+	Runs AgentImage
 	// Leases are the times in which the fief was leased (Leased), in order.
 	Leases []Span
 }

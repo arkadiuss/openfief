@@ -1798,3 +1798,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-68dfa34d37cd
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefhistoryentry
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T15:46:05.698Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1f6916e28a35
+  - type: covered_by
+    from: SYM-m1-views-fief-fiefhistoryentry
+    to: TEST-views-fief-agent-upgrade
+    created_at: 2026-12-26T15:46:05.907Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-64612cd3ae4f
+  - type: implements
+    from: SYM-m1-views-fief-fiefhistoryentry
+    to: REQ-fiefs-agent-upgrade-told
+    created_at: 2026-12-26T15:46:06.019Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f1675b00fba

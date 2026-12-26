@@ -2029,3 +2029,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f1de9ffbcce
+  - type: verified_by
+    from: SCEN-fiefs-agent-upgraded
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T15:36:59.846Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5e972393be77
+  - type: verified_by
+    from: SCEN-fiefs-agent-upgraded
+    to: TEST-views-fief-agent-upgrade
+    created_at: 2026-12-26T15:37:00.222Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7256eed1d2a4

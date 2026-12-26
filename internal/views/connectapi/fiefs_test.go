@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"connectrpc.com/connect"
 	"github.com/google/go-cmp/cmp"
@@ -51,7 +52,7 @@ func (p *fiefPorts) Fief(context.Context, string) (views.Fief, error) {
 }
 
 func (p *fiefPorts) History(context.Context, string, *views.FiefHistoryCursor, int) ([]fiefview.Entry, error) {
-	return nil, p.err
+	return []fiefview.Entry{{FiefHistoryEntry: views.FiefHistoryEntry{Upgrade: &views.FiefAgentUpgrade{From: "agent:1", To: "agent:2"}}}}, p.err
 }
 
 func (p *fiefPorts) Orders(context.Context, string, bool, string, int) ([]views.FiefOrder, error) {
@@ -103,6 +104,29 @@ func checkGoodFief(t *testing.T, f *viewsv1.Fief) {
 	t.Helper()
 	if f.GetUnreadable() || f.GetUsage().GetCostPercentOfLease() != "10" || f.GetMode() != viewsv1.FiefMode_FIEF_MODE_APPROVE_EACH || f.GetValue() != nil {
 		t.Errorf("the good one: %v", f)
+	}
+}
+
+// TestAFiefsAgentAndItsUpgrade checks that the read API gives what the fief's agent runs, since
+// when, and from what to what it was upgraded.
+func TestAFiefsAgentAndItsUpgrade(t *testing.T) {
+	t.Parallel()
+	since, m := time.Date(2026, time.March, 2, 9, 0, 0, 0, time.UTC), money(t, "100", "PLN")
+	c := fiefClient(t, &fiefPorts{fiefs: []views.Fief{{
+		ID: "f", State: "active", Lease: m, Usage: views.FiefUsage{Reserved: m, Cost: m, ExitReserve: m, Shortfall: m, Total: m, Left: m},
+		AgentImage: "agent:2", AgentImageSince: since,
+	}}}, &bytes.Buffer{})
+	f, err := c.GetFief(t.Context(), connect.NewRequest(&viewsv1.GetFiefRequest{SessionToken: "owner", FiefId: "f"}))
+	if err != nil || f.Msg.GetFief().GetAgentImage() != "agent:2" || !f.Msg.GetFief().GetAgentImageSince().AsTime().Equal(since) {
+		t.Errorf("the fief: %v, %v", f, err)
+	}
+	h, err := c.ListFiefHistory(t.Context(), connect.NewRequest(&viewsv1.ListFiefHistoryRequest{SessionToken: "owner", FiefId: "f"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []*viewsv1.FiefHistoryEntry{{What: &viewsv1.FiefHistoryEntry_AgentUpgrade{AgentUpgrade: &viewsv1.FiefAgentUpgrade{FromImage: "agent:1", ToImage: "agent:2"}}}}
+	if diff := cmp.Diff(want, h.Msg.GetEntries(), protocmp.Transform()); diff != "" {
+		t.Errorf("the history (-want +got):\n%s", diff)
 	}
 }
 

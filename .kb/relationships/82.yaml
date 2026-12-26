@@ -1707,3 +1707,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-443fdae89a2a
+  - type: covered_by
+    from: SYM-approval-fiefs-app-agentupgrades-agentimages
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T15:37:55.763Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3c51544defca
+  - type: implements
+    from: SYM-approval-fiefs-app-agentupgrades-agentimages
+    to: REQ-fiefs-agent-upgrade-told
+    created_at: 2026-12-26T15:37:55.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a42af8ace999
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefhistoryentry_agentupgrade-isfiefhistoryentry_what
+    to: TEST-views-fief-agent-upgrade
+    created_at: 2026-12-26T16:08:50.505Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e54b6cba8a25
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefhistoryentry_agentupgrade-isfiefhistoryentry_what
+    to: REQ-fiefs-agent-upgrade-told
+    created_at: 2026-12-26T16:08:50.885Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf1bb3c26d2a

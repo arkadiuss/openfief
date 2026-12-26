@@ -173,7 +173,7 @@ func (s *Fiefs) Approve(ctx context.Context, id fiefs.ID, terms *fiefs.Terms) er
 		if err != nil {
 			return fiefs.Fief{}, nil, err
 		}
-		d.AgentUID = agent.UID
+		d.Agent = agent
 		next, err := r.Fief.Approve(&asked)
 		return next, nil, err //nolint:wrapcheck // the caller says which change failed
 	})

@@ -1623,3 +1623,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-82f7c3d932ac
+  - type: covered_by
+    from: SYM-rights-internal-fiefs-postgres-access-store-accessofall
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T15:42:25.134Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-48cec5b9c56b
+  - type: implements
+    from: SYM-rights-internal-fiefs-postgres-access-store-accessofall
+    to: REQ-fiefs-agent-upgrade-told
+    created_at: 2026-12-26T15:42:25.375Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c737185c8e01

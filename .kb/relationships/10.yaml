@@ -1847,3 +1847,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cbecbd0acd4b
+  - type: executable_for
+    from: SYM-approval-cmd-core-fiefupgrades-test-activationfixture-upgradesof
+    to: TEST-core-fief-agent-upgrades
+    created_at: 2026-12-26T15:47:06.143Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0dad08931c13
+  - type: covered_by
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefagentupgrade-gettoimage
+    to: TEST-views-fief-agent-upgrade
+    created_at: 2026-12-26T16:07:51.177Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d3f8e1f9d378
+  - type: implements
+    from: SYM-approval-sdk-go-gen-openfief-views-v1-fief-service.pb-fiefagentupgrade-gettoimage
+    to: REQ-fiefs-agent-upgrade-told
+    created_at: 2026-12-26T16:07:51.515Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50e207012952
