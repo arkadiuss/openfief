@@ -1609,3 +1609,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-57599070a7db
+  - type: implements
+    from: SYM-m1-orchestration-decide-block-holds
+    to: REQ-orchestration-activation
+    created_at: 2026-12-26T03:34:07.311Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2766dd3c863b
+  - type: implements
+    from: SYM-m1-orchestration-decide-block-holds
+    to: REQ-orchestration-asleep
+    created_at: 2026-12-26T03:34:07.404Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1ac5271435f6
+  - type: covered_by
+    from: SYM-m1-orchestration-decide-block-holds
+    to: TEST-orchestration-decide
+    created_at: 2026-12-26T03:34:07.451Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-42a2e8ff3456
+  - type: covered_by
+    from: SYM-m1-orchestration-decide-block-holds
+    to: TEST-core-wakes-activation
+    created_at: 2026-12-26T03:34:07.485Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3801b4ef5dc9

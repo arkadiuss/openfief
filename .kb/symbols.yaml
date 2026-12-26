@@ -346923,3 +346923,43 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-attention-app-trading
+  - id: SYM-m1-orchestration-decide-block-holds
+    title: Block.Holds
+    status: active
+    sourceFile: internal/orchestration/decide.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief that becomes active while agents are off, 2026-12-26
+      recorded_at: 2026-12-26T03:33:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-wakes-activation
+      - type: covered_by
+        target: TEST-orchestration-decide
+      - type: implements
+        target: REQ-orchestration-activation
+      - type: implements
+        target: REQ-orchestration-asleep
+  - id: SYM-m1-orchestration-decide-test-testholds
+    title: TestHolds
+    status: active
+    sourceFile: internal/orchestration/decide_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief that becomes active while agents are off, 2026-12-26
+      recorded_at: 2026-12-26T03:33:43.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-decide
+  - id: SYM-m1-cmd-core-wakes-activation-test-testafiefactivewhileagentsareoffwakesitsagentlater
+    title: TestAFiefActiveWhileAgentsAreOffWakesItsAgentLater
+    status: active
+    sourceFile: cmd/core/wakes_activation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on a fief that becomes active while agents are off, 2026-12-26
+      recorded_at: 2026-12-26T03:33:43.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-activation

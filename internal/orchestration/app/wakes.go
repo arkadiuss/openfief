@@ -383,11 +383,12 @@ func (s *Wakes) wake(ctx context.Context, l *look, d orchestration.Decision, eve
 }
 
 // toHold returns the waiting events that are held. While the agent can't be woken those
-// are the ones there were before that was asked: a later one waits for the next look.
+// are those the block holds (orchestration.Block.Holds) of the ones there were before that was
+// asked: a later one waits for the next look.
 func (l *look) toHold(events []StoredEvent) []EventID {
-	blocked := l.situation.Authority.Readiness() != orchestration.BlockNone
+	block := l.situation.Authority.Readiness()
 	return idsOf(events, func(e *StoredEvent) bool {
-		return !e.Held && (!blocked || slices.ContainsFunc(l.before, func(b StoredEvent) bool { return b.ID == e.ID }))
+		return !e.Held && (block == orchestration.BlockNone || block.Holds(e.Event.Kind) && slices.ContainsFunc(l.before, func(b StoredEvent) bool { return b.ID == e.ID }))
 	})
 }
 
