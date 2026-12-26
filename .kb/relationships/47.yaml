@@ -1428,6 +1428,62 @@ relationships:
     source: mcp://kibi/upsert
     id: rel-33539f691d5a
   - type: executable_for
+    from: SYM-m1-cmd-core-fiefpages-test-second
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:23:56.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2476b7cffcbd
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enumdescriptor
+    to: REQ-views-fief-page-whole-budget
+    created_at: 2026-12-24T20:50:01.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-617e8a35e35a
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enumdescriptor
+    to: TEST-core-fief-access
+    created_at: 2026-12-24T20:50:01.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-278f8364f288
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enumdescriptor
+    to: TEST-core-fief-pages
+    created_at: 2026-12-24T20:50:01.175Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-02016d03137b
+  - type: covered_by
+    from: SYM-rights-internal-views-ui-afterlogin-loginaddress
+    to: TEST-ui-after-login
+    created_at: 2026-12-24T16:09:09.415Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98b58e960b02
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-loginaddress
+    to: REQ-ui-return-after-login
+    created_at: 2026-12-24T16:09:09.449Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e543f15750ea
+  - type: implements
+    from: SYM-rights-internal-views-ui-afterlogin-loginaddress
+    to: REQ-ui-link-from-another-site
+    created_at: 2026-12-24T16:09:09.493Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-291bb496cd3c
+  - type: executable_for
+    from: SYM-m1-orchestration-repeat-test-testagain
+    to: TEST-orchestration-repeat
+    created_at: 2026-12-25T06:33:29.966Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0cb565cfb6b9
+  - type: executable_for
     from: SYM-gateway-execution-account-test-checkaccount
     to: TEST-execution-compare-account
     created_at: 2026-12-24T12:59:24.654Z
@@ -1490,62 +1546,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-99c263e966c3
-  - type: executable_for
-    from: SYM-m1-cmd-core-fiefpages-test-second
-    to: TEST-core-fief-pages
-    created_at: 2026-12-24T20:23:56.238Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2476b7cffcbd
-  - type: implements
-    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enumdescriptor
-    to: REQ-views-fief-page-whole-budget
-    created_at: 2026-12-24T20:50:01.107Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-617e8a35e35a
-  - type: covered_by
-    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enumdescriptor
-    to: TEST-core-fief-access
-    created_at: 2026-12-24T20:50:01.136Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-278f8364f288
-  - type: covered_by
-    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefsuspension-enumdescriptor
-    to: TEST-core-fief-pages
-    created_at: 2026-12-24T20:50:01.175Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-02016d03137b
-  - type: covered_by
-    from: SYM-rights-internal-views-ui-afterlogin-loginaddress
-    to: TEST-ui-after-login
-    created_at: 2026-12-24T16:09:09.415Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-98b58e960b02
-  - type: implements
-    from: SYM-rights-internal-views-ui-afterlogin-loginaddress
-    to: REQ-ui-return-after-login
-    created_at: 2026-12-24T16:09:09.449Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-e543f15750ea
-  - type: implements
-    from: SYM-rights-internal-views-ui-afterlogin-loginaddress
-    to: REQ-ui-link-from-another-site
-    created_at: 2026-12-24T16:09:09.493Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-291bb496cd3c
-  - type: executable_for
-    from: SYM-m1-orchestration-repeat-test-testagain
-    to: TEST-orchestration-repeat
-    created_at: 2026-12-25T06:33:29.966Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-0cb565cfb6b9
   - type: covered_by
     from: SYM-rights-internal-identity-spicedb-syncer-changes
     to: TEST-identity-reconcile-at-once
@@ -1616,3 +1616,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0586118adb27
+  - type: covered_by
+    from: SYM-fiefvalue-fiefs-worth-book-valueunless
+    to: TEST-fiefs-value
+    created_at: 2026-12-26T03:45:18.250Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-fa5d26cde326
+  - type: implements
+    from: SYM-fiefvalue-fiefs-worth-book-valueunless
+    to: REQ-fiefs-value
+    created_at: 2026-12-26T03:45:18.390Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-279b8fee1a9a

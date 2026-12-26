@@ -1973,3 +1973,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-3b2a45c25ba6
+  - type: executable_for
+    from: SYM-fiefvalue-fiefs-worth-test-testlatestvalue
+    to: TEST-fiefs-value
+    created_at: 2026-12-26T03:45:51.689Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f3e2b8fc4bb

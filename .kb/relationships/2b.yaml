@@ -1595,3 +1595,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-d992295ba3cc
+  - type: executable_for
+    from: SYM-m1-cmd-core-drawdownwatch-test-valuedfixture-twoholdings
+    to: TEST-core-drawdown-watch
+    created_at: 2026-12-26T03:46:45.171Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ad3f7543cef7

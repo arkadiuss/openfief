@@ -84,6 +84,47 @@ func TestBookValue(t *testing.T) {
 	}
 }
 
+// TestLatestValue checks the value that the drawdown limit is checked by now: 10 units each of
+// two instruments and 1,000 PLN, one at a close of today and the other at an older one. Any
+// age will do, unless units were bought since.
+func TestLatestValue(t *testing.T) {
+	t.Parallel()
+	other := ledger.Instrument{ISIN: testa(t).ISIN, Symbol: "TESTA.PL"}
+	euros := kernel.NewMoney(kernel.NewDecimal(90, 0), currency(t, "EUR"))
+	tests := map[string]struct {
+		// old is the close of 2 March, and bought the day in March of the last buy.
+		old    fiefs.Close
+		bought int
+		want   string
+		why    fiefs.UnknownWhy
+	}{
+		"one day late":                       {old: fiefs.Close{Price: pln(t, "90"), AgeTradingDays: 1, Awaited: true}, bought: 2, want: "2400"},
+		"one day late and bought since":      {old: fiefs.Close{Price: pln(t, "90"), AgeTradingDays: 1, Awaited: true}, bought: 3, want: "2400"},
+		"six trading days old":               {old: fiefs.Close{Price: pln(t, "90"), AgeTradingDays: 6, Awaited: true, Overdue: true}, bought: 2, want: "2400"},
+		"a year old":                         {old: fiefs.Close{Price: pln(t, "90"), AgeTradingDays: 250}, bought: 1, want: "2400"},
+		"too old and bought since":           {old: fiefs.Close{Price: pln(t, "90"), AgeTradingDays: 6}, bought: 3, why: fiefs.UnknownPriceBeforeBuy},
+		"of unknown age":                     {old: fiefs.Close{Price: pln(t, "90"), Unknown: fiefs.UnknownNoCalendar}, bought: 2, want: "2400"},
+		"of unknown age and bought since":    {old: fiefs.Close{Price: pln(t, "90"), Unknown: fiefs.UnknownNoCalendar}, bought: 3, why: fiefs.UnknownPriceBeforeBuy},
+		"none, on a market with no calendar": {old: fiefs.Close{Unknown: fiefs.UnknownNoCalendar}, bought: 2, why: fiefs.UnknownNoPrice},
+		"none":                               {old: fiefs.Close{Unknown: fiefs.UnknownNoPrice}, bought: 2, why: fiefs.UnknownNoPrice},
+		"disputed":                           {old: fiefs.Close{Price: pln(t, "90"), Unknown: fiefs.UnknownPriceDisputed}, bought: 2, why: fiefs.UnknownPriceDisputed},
+		"disputed and too old":               {old: fiefs.Close{Price: pln(t, "90"), Unknown: fiefs.UnknownPriceDisputed, AgeTradingDays: 6}, bought: 2, why: fiefs.UnknownPriceDisputed},
+		"too old and in another currency":    {old: fiefs.Close{Price: euros, AgeTradingDays: 6}, bought: 2, why: fiefs.UnknownOtherCurrency},
+	}
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			tt.old.Day = march(t, 2)
+			b := fiefs.Book{Cash: pln(t, "1000"), Units: map[ledger.Instrument]kernel.Quantity{testa(t): units(10), other: units(10)}}
+			got, err := b.LatestValue(
+				map[ledger.Instrument]fiefs.Close{testa(t): tt.old, other: {Price: pln(t, "50"), Day: march(t, 10)}},
+				map[ledger.Instrument]kernel.Date{testa(t): march(t, tt.bought), other: march(t, 2)},
+			)
+			checkValue(t, got, err, tt.want, tt.why)
+		})
+	}
+}
+
 // checkValue fails the test unless the value is want, or unknown for why.
 func checkValue(t *testing.T, got kernel.Money, err error, want string, why fiefs.UnknownWhy) {
 	t.Helper()
