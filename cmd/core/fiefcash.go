@@ -22,8 +22,8 @@ var (
 	// and units twice. Once an import brings an account's fills, those that are booked have
 	// to be left out by their execution IDs instead.
 	errTradesInLedger = errors.New("the ledger of an account with a trading connection has trades, which may be fills booked already")
-	// errFillsUnconnected reports fills booked on an account that has no trading connection
-	// any more, so that nothing says which of them its ledger has too.
+	// errFillsUnconnected reports fills a broker reported on an account that has no trading
+	// connection any more, so that nothing says which of them its ledger has too.
 	errFillsUnconnected = errors.New("the account has booked fills and no trading connection")
 )
 
@@ -32,8 +32,8 @@ type accountTransactions interface {
 	CurrentTransactions(ctx context.Context, account ledger.AccountID) ([]ledger.Transaction, error)
 }
 
-// bookedFills reads what every fill booked on an account changed in it:
-// *executionpg.Store.
+// bookedFills reads what the fills changed that a broker reported on an account, which those of
+// orders placed by hand are no part of: *executionpg.Store.
 type bookedFills interface {
 	Traded(ctx context.Context, account ledger.AccountID) (executionapp.Traded, error)
 }

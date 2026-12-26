@@ -1511,3 +1511,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-ee38376cfb39
+  - type: executable_for
+    from: SYM-m1-cmd-core-handholds-test-testanorderplacedbyhandisnounwatchedone
+    to: TEST-core-fief-attention-stays
+    created_at: 2026-12-26T05:47:26.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-545441fe3f79

@@ -354541,3 +354541,143 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-late
+    title: fiefAttention.late
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-undecided-check
+  - id: SYM-m1-execution-app-gateway-gateway-tried
+    title: Gateway.Tried
+    status: active
+    sourceFile: internal/execution/app/gateway.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-undecided-check
+  - id: SYM-m1-cmd-core-fiefattention-test-heldaccounts
+    title: heldAccounts
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-m1-cmd-core-fiefattention-test-heldaccounts-accounts
+    title: heldAccounts.Accounts
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-m1-cmd-core-fiefattention-test-told-comparedby
+    title: told.comparedBy
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-m1-cmd-core-fiefattention-test-testacorethatstartstellsofnolatecomparison
+    title: TestACoreThatStartsTellsOfNoLateComparison
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-m1-cmd-core-fiefattention-test-testanaccounttheledgerlacksisnobrokerthatisaway
+    title: TestAnAccountTheLedgerLacksIsNoBrokerThatIsAway
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-m1-cmd-core-fiefattention-test-testtradingswitchedoffclearsnothingthatstands
+    title: TestTradingSwitchedOffClearsNothingThatStands
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
+  - id: SYM-m1-cmd-core-fiefrouter-test-testnologlinehastheintentsid
+    title: TestNoLogLineHasTheIntentsID
+    status: active
+    sourceFile: cmd/core/fiefrouter_test.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-router
+  - id: SYM-m1-cmd-core-fiefcash-test-testcashafteranorderplacedbyhand
+    title: TestCashAfterAnOrderPlacedByHand
+    status: active
+    sourceFile: cmd/core/fiefcash_test.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-cash
+  - id: SYM-m1-cmd-core-handholds-test-testanorderplacedbyhandisnounwatchedone
+    title: TestAnOrderPlacedByHandIsNoUnwatchedOne
+    status: active
+    sourceFile: cmd/core/handholds_test.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention-stays
+  - id: SYM-m1-attention-app-items-test-testsweepleaveswhatacheckcannotsay
+    title: TestSweepLeavesWhatACheckCannotSay
+    status: active
+    sourceFile: internal/attention/app/items_test.go
+    origin:
+      kind: agent
+      ref: The review of the joined trading and the coordinator session's brief on it, 2026-12-26
+      recorded_at: 2026-12-26T05:45:28.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-items

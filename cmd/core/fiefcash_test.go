@@ -194,3 +194,21 @@ func TestCashThatCantBeTold(t *testing.T) {
 		t.Errorf("comparing it: failed %q with %v, want the ledger's side to fail", c.Failed, err)
 	}
 }
+
+// TestCashAfterAnOrderPlacedByHand has the import bring what the owner bought for a fief on the
+// account without a trading connection: the purchase counts once, by the ledger alone, and the
+// sleeve's cash stays known.
+func TestCashAfterAnOrderPlacedByHand(t *testing.T) {
+	t.Parallel()
+	f := newCashFixture(t)
+	f.opens(t, manualAccount, "10000", 0)
+	f.open(t, "fief-1", "5000", fiefs.ModeManual)
+	by := &handFixture{ledgerFixture: f.ledgerFixture, imports: f.books}
+	by.hand = by.newHand()
+	f.submit(t, "fief-1", "buy-1", execution.SideBuy, 10)
+	by.mark(t, "buy-1")
+	by.bought(t, "7", 2, 10, "1000")
+	by.match(t)
+	by.want(t, "buy-1", "routed committed 10 at 100 fee 1")
+	f.wantCash(t, manualAccount, "8999", "9999")
+}

@@ -1854,3 +1854,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-16d9a5fb2c71
+  - type: implements
+    from: SYM-m1-execution-app-gateway-gateway-tried
+    to: REQ-attention-undecided-check
+    created_at: 2026-12-26T05:46:04.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a75963b9fc5c
+  - type: covered_by
+    from: SYM-m1-execution-app-gateway-gateway-tried
+    to: TEST-core-fief-attention
+    created_at: 2026-12-26T05:46:04.330Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6e9daaeb116e

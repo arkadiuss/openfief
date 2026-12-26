@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"log/slog"
 	"sync"
@@ -128,8 +127,8 @@ func (w *drawdownWatch) warn(ctx context.Context, what string, id fiefs.ID, err 
 		slog.String("why", kernel.LogSafe(err, executionapp.ErrUnavailable, fiefsapp.ErrBusy, context.DeadlineExceeded)))
 }
 
-// errNotWatched reports a watch that hasn't been round yet, so that nothing is taken for well.
-var errNotWatched = errors.New("the fiefs' drawdown limits weren't looked at yet")
+// errNotWatched reports a watch that hasn't been round yet, or isn't there, so that nothing is taken for well.
+var errNotWatched = fmt.Errorf("%w: the fiefs' drawdown limits weren't looked at yet", attentionapp.ErrUndecided)
 
 // each calls say with every open fief as it was last seen. It fails while there is one that
 // no check worked for since the core started and that isn't failing for long: what an earlier

@@ -3,7 +3,6 @@ package main
 import (
 	"cmp"
 	"context"
-	"errors"
 	"fmt"
 	"log/slog"
 	"slices"
@@ -33,7 +32,7 @@ type waitingIntents interface {
 }
 
 // errNotDriven reports intents that weren't looked at for long enough to say what is stuck.
-var errNotDriven = errors.New("the waiting intents weren't looked at for long enough yet")
+var errNotDriven = fmt.Errorf("%w: the waiting intents weren't looked at for long enough yet", attentionapp.ErrUndecided)
 
 // intentDriver has the intents that wait routed or ended (executionapp.Router.RouteWaiting),
 // and says which nothing can.

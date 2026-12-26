@@ -30,6 +30,9 @@ type wakeTroubles interface {
 	Unwoken(ctx context.Context) ([]orchestrationapp.Unwoken, error)
 }
 
+// errNotCompared reports an account this core hasn't tried to compare with its broker yet.
+var errNotCompared = fmt.Errorf("%w: the accounts weren't compared with their brokers yet", attentionapp.ErrUndecided)
+
 // fiefAttention has the attention checks of agent trading read the fiefs' and the
 // orders' records (attentionapp.Trading), so that none of the three contexts knows
 // another for it.
@@ -41,6 +44,9 @@ type fiefAttention struct {
 	limits *drawdownWatch
 	// driver knows the intents that nothing can end; nil while trading is off.
 	driver *intentDriver
+	// gateway knows which accounts this core has tried to compare; nil while trading is off.
+	gateway *executionapp.Gateway
+	books   accountLister
 	// trading are the trading connections the core is configured with, up or not: an item
 	// about an account stays while its broker is away.
 	trading tradingConnections
@@ -165,17 +171,11 @@ func (f *fiefAttention) LateComparisons(ctx context.Context) ([]attentionapp.Lat
 	if err != nil {
 		return nil, fmt.Errorf("reading the comparisons: %w", err)
 	}
-	var out []attentionapp.LateComparison
-	for i := range found {
-		c := &found[i]
-		if !c.Complete.IsZero() && f.now().Sub(c.Complete) <= f.stale {
-			continue
-		}
-		out = append(out, attentionapp.LateComparison{
-			Account: c.Account, Last: c.Complete,
-		})
+	found = slices.DeleteFunc(found, func(c executionapp.Compared) bool { return !c.Complete.IsZero() && f.now().Sub(c.Complete) <= f.stale })
+	if len(found) == 0 {
+		return nil, nil
 	}
-	return out, nil
+	return f.late(ctx, found)
 }
 
 // UnwatchedOrders returns the accounts with orders that may be open at a broker the core isn't
@@ -267,19 +267,20 @@ func (f *fiefAttention) UnwatchedFiefs(context.Context) ([]attentionapp.Unwatche
 	return f.limits.unwatched()
 }
 
-// UnjudgedDays returns the days on which the fiefs had no value, none while trading is off.
+// UnjudgedDays returns the days on which the fiefs had no value. It fails with errNotWatched
+// while trading is off: nothing looks at them then, and the days stay without a value.
 func (f *fiefAttention) UnjudgedDays(context.Context) ([]attentionapp.UnjudgedDays, error) {
 	if f.limits == nil {
-		return nil, nil
+		return nil, errNotWatched
 	}
 	return f.limits.unjudged()
 }
 
-// StuckIntents returns the fiefs whose agents' intents nothing can route or end, none while
-// trading is off.
+// StuckIntents returns the fiefs whose agents' intents nothing can route or end. It fails with
+// errNotDriven while trading is off, since they wait on.
 func (f *fiefAttention) StuckIntents(context.Context) ([]attentionapp.StuckIntents, error) {
 	if f.driver == nil {
-		return nil, nil
+		return nil, errNotDriven
 	}
 	return f.driver.stuckLong()
 }
@@ -361,6 +362,33 @@ func (f *fiefAttention) differences(ctx context.Context, accounts []ledger.Accou
 		out = append(out, attentionapp.BrokerDifference{
 			Account: d.Account, Kind: string(d.Kind), Order: string(d.Ref), ISIN: d.ISIN, Symbol: d.Symbol, Currency: d.Currency,
 		})
+	}
+	return out, nil
+}
+
+// late returns those of the accounts, whose last comparison is too old, that the owner is told
+// of. It fails with errNotCompared while this core hasn't tried to compare one: after a time in
+// which none ran, every comparison is old.
+func (f *fiefAttention) late(ctx context.Context, old []executionapp.Compared) ([]attentionapp.LateComparison, error) {
+	known, err := f.books.Accounts(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the ledger's accounts: %w", err)
+	}
+	used, err := f.fiefs.AccountsInUse(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading the fiefs' accounts: %w", err)
+	}
+	var out []attentionapp.LateComparison
+	for i := range old {
+		c := &old[i]
+		missing := !slices.ContainsFunc(known, func(a ledger.Account) bool { return a.ID == c.Account })
+		if missing && !slices.ContainsFunc(used, func(u fiefsapp.AccountInUse) bool { return u.Account == c.Account && u.Trades }) {
+			continue // the connection is to an account the owner doesn't have, and no fief trades there
+		}
+		if f.gateway != nil && f.trading.has(c.Account) && !f.gateway.Tried(c.Account) {
+			return nil, errNotCompared
+		}
+		out = append(out, attentionapp.LateComparison{Account: c.Account, Last: c.Complete, Missing: missing})
 	}
 	return out, nil
 }

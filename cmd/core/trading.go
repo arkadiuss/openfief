@@ -12,10 +12,10 @@ import (
 
 	attentionapp "github.com/arkadiuss/openfief/internal/attention/app"
 	"github.com/arkadiuss/openfief/internal/demo"
-	"github.com/arkadiuss/openfief/internal/execution"
 	executionapp "github.com/arkadiuss/openfief/internal/execution/app"
 	"github.com/arkadiuss/openfief/internal/execution/app/simbroker"
 	executionpg "github.com/arkadiuss/openfief/internal/execution/postgres"
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	fiefspg "github.com/arkadiuss/openfief/internal/fiefs/postgres"
 	identitypg "github.com/arkadiuss/openfief/internal/identity/postgres"
@@ -87,7 +87,7 @@ func (c *tradingConfig) open(ctx context.Context, dsn string) error {
 func buildTrading(pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger, changes *outbox, acc *access, now func() time.Time, log *slog.Logger) (*trading, []attentionapp.Check, error) {
 	params := tradingParams()
 	if cfg.Trading.Mode != tradingSimulated {
-		return nil, tradingChecks(pool, &trading{}, params, now), nil
+		return nil, tradingChecks(pool, books, &trading{}, params, now), nil
 	}
 	t, err := newTrading(&tradingDeps{
 		pool: pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log,
@@ -95,7 +95,7 @@ func buildTrading(pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger,
 	if err != nil {
 		return nil, nil, err
 	}
-	return t, tradingChecks(pool, t, params, now), nil
+	return t, tradingChecks(pool, books, t, params, now), nil
 }
 
 // simulatedLag is how long the simulated broker's orders, holdings and cash take to show what
@@ -221,11 +221,12 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	}, nil
 }
 
-// unrouted returns what logs that an intent was taken and not routed.
-func unrouted(log *slog.Logger) func(context.Context, execution.IntentID, error) {
-	return func(ctx context.Context, id execution.IntentID, err error) {
+// unrouted returns what logs that an intent was taken and not routed, by its fief: the
+// intent's own ID is the agent's text, which may be an ISIN or an amount (GR-12).
+func unrouted(log *slog.Logger) func(context.Context, fiefs.ID, error) {
+	return func(ctx context.Context, fief fiefs.ID, err error) {
 		log.LogAttrs(ctx, slog.LevelWarn, "an intent was taken and not routed; it is tried again",
-			slog.String("intent", string(id)), slog.String("why", kernel.LogSafe(err, executionapp.ErrUnavailable, context.DeadlineExceeded)))
+			slog.String("fief", string(fief)), slog.String("why", kernel.LogSafe(err, executionapp.ErrUnavailable, context.DeadlineExceeded)))
 	}
 }
 

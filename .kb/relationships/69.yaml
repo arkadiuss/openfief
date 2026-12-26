@@ -1441,3 +1441,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b39b44702ad
+  - type: verified_by
+    from: SCEN-attention-undecided-check
+    to: TEST-attention-app-items
+    created_at: 2026-12-26T05:45:31.617Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0c2215eb4fc2
+  - type: verified_by
+    from: SCEN-attention-undecided-check
+    to: TEST-core-fief-attention
+    created_at: 2026-12-26T05:45:31.787Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-55a4c0f0e5d8

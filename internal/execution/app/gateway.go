@@ -11,6 +11,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/execution"
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
 // The defaults of the two durations that are the owner's to set (D-286). They are to be
@@ -94,6 +95,8 @@ type Gateway struct {
 	stops map[fiefsapp.Scope]time.Time
 	// wishes are the cancels of single intents that the ledger couldn't store (endWished).
 	wishes map[ending]bool
+	// tried are the accounts this process has tried to compare (Tried).
+	tried map[ledger.AccountID]bool
 }
 
 // GatewayDeps are what a Gateway works with. Its stores join one transaction,
@@ -116,13 +119,21 @@ func NewGateway(d *GatewayDeps, params GatewayParams) *Gateway {
 	fitting, conflicts := params.Fit()
 	return &Gateway{
 		ledger: d.Ledger, fiefs: d.Fiefs, intents: d.Intents, store: d.Store, broker: shortIDs{d.Broker}, accounts: d.Accounts, besides: d.Books,
-		outbox: d.Outbox, params: fitting, conflicts: conflicts, now: d.Now, stops: map[fiefsapp.Scope]time.Time{}, wishes: map[ending]bool{},
+		outbox: d.Outbox, params: fitting, conflicts: conflicts, now: d.Now, stops: map[fiefsapp.Scope]time.Time{}, wishes: map[ending]bool{}, tried: map[ledger.AccountID]bool{},
 	}
 }
 
 // Conflicts returns the settings that conflict, for the owner to see. While there is one
 // the gateway takes no new intent and sends no agent's order, and does all else.
 func (g *Gateway) Conflicts() []Conflict { return slices.Clone(g.conflicts) }
+
+// Tried says whether this process has tried to compare the account with the broker, whatever
+// came of it. Until it has, an old comparison says only that nothing ran meanwhile.
+func (g *Gateway) Tried(account ledger.AccountID) bool {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	return g.tried[account]
+}
 
 // Run does all there is to do once: it goes on with the kills and cancels, books
 // what the broker reported, places what is routed and compares the accounts that

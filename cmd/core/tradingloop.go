@@ -76,11 +76,12 @@ func warnOfOpenOrders(ctx context.Context, orders executionapp.NeedsOwner, log *
 
 // tradingChecks are the attention checks of agent trading, also while it is off: what is
 // stored of it still needs the owner. Without the agents' wakes nothing is said of those.
-func tradingChecks(pool *pgxpool.Pool, t *trading, params executionapp.GatewayParams, now func() time.Time) []attentionapp.Check {
+func tradingChecks(pool *pgxpool.Pool, books accountLister, t *trading, params executionapp.GatewayParams, now func() time.Time) []attentionapp.Check {
 	fitting, _ := params.Fit()
 	db := joined(pool)
 	return attentionapp.TradingChecks(&fiefAttention{
-		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noWakes{}, limits: t.limits, driver: t.driver, trading: t.connections, stale: fitting.Stale, now: now,
+		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noWakes{}, limits: t.limits, driver: t.driver, gateway: t.gateway, books: books, trading: t.connections,
+		stale: fitting.Stale, now: now,
 	})
 }
 

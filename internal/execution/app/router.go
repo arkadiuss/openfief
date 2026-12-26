@@ -25,8 +25,9 @@ const (
 // fief's lock lets one route an intent.
 type Router struct {
 	ledger *BudgetLedger
-	// failed is told of an intent that was submitted and not routed.
-	failed func(ctx context.Context, id execution.IntentID, err error)
+	// failed is told the fief of an intent that was submitted and not routed. It isn't told the
+	// intent's ID, which the agent chose: what is logged of it could be anything.
+	failed func(ctx context.Context, fief fiefs.ID, err error)
 
 	mu sync.Mutex
 	// pauses are those of the intents a round couldn't route.
@@ -41,7 +42,7 @@ type pause struct {
 
 // NewRouter returns a router of l's intents. failed is told why an intent wasn't routed when
 // it was submitted; it stays reserved and RouteWaiting tries it again.
-func NewRouter(l *BudgetLedger, failed func(ctx context.Context, id execution.IntentID, err error)) *Router {
+func NewRouter(l *BudgetLedger, failed func(ctx context.Context, fief fiefs.ID, err error)) *Router {
 	return &Router{ledger: l, failed: failed, pauses: map[execution.IntentID]pause{}}
 }
 
@@ -55,7 +56,7 @@ func (r *Router) Submit(ctx context.Context, s *Submission) (execution.Intent, e
 	}
 	now, err := r.settle(ctx, i.ID, r.ledger.Route)
 	if err != nil {
-		r.failed(ctx, i.ID, err)
+		r.failed(ctx, s.Request.Fief, err)
 		return i, nil
 	}
 	return now, nil

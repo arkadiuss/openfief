@@ -128,10 +128,11 @@ type UnbookedReport struct {
 }
 
 // LateComparison is an account that wasn't compared lately. Last is when the last
-// completed comparison began, zero for never.
+// completed comparison began, zero for never. Missing says that the ledger has no such account.
 type LateComparison struct {
 	Account ledger.AccountID
 	Last    time.Time
+	Missing bool
 }
 
 // StuckIntents is how many intents of a fief's agent wait while its rules can't be read.
@@ -418,6 +419,10 @@ func sayKept(f *KeptFill) saying {
 }
 
 func sayLate(c *LateComparison) saying {
+	if c.Missing {
+		return saying{string(c.Account), "A fief trades on this account, but OpenFief's ledger has no such account, so it can't be compared with the broker. Until it can, no agent's order is sent from it." +
+			" Orders already at the broker stay there. Add the account again, or revoke the fief."}
+	}
 	// It doesn't say which side failed last: when both do in turn, that would open the item again.
 	since := "has never compared this account with the broker"
 	if !c.Last.IsZero() {

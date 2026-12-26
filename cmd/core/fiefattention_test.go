@@ -41,6 +41,17 @@ func (noTroubles) Failing(context.Context) ([]orchestrationapp.Failing, error) {
 
 func (noTroubles) Unwoken(context.Context) ([]orchestrationapp.Unwoken, error) { return nil, nil }
 
+// heldAccounts are the accounts the ledger has.
+type heldAccounts []ledger.AccountID
+
+func (h heldAccounts) Accounts(context.Context) ([]ledger.Account, error) {
+	out := make([]ledger.Account, 0, len(h))
+	for _, id := range h {
+		out = append(out, ledger.Account{ID: id})
+	}
+	return out, nil
+}
+
 // notices is attention over what is stored of agent trading.
 type notices struct{ items *attentionapp.Items }
 
@@ -54,7 +65,7 @@ func noticesOf(t *testing.T, f *ledgerFixture, accounts []ledger.AccountID, wake
 	for _, a := range accounts {
 		connections = append(connections, tradingConnection{account: a})
 	}
-	checks := attentionapp.TradingChecks(&fiefAttention{fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: wakes, trading: connections, stale: freshFor, now: now})
+	checks := attentionapp.TradingChecks(&fiefAttention{fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: wakes, trading: connections, books: heldAccounts{gatewayAccount, manualAccount}, stale: freshFor, now: now})
 	if len(only) > 0 {
 		checks = slices.DeleteFunc(checks, func(c attentionapp.Check) bool { return !slices.Contains(only, c.Kind) })
 	}
@@ -218,6 +229,75 @@ func TestOwnerIsToldThatNothingIsCompared(t *testing.T) {
 	f.clock.pass(time.Minute)
 	f.run(t)
 	f.wantOpen(t)
+}
+
+// comparedBy returns attention over the comparisons alone, for a core with the gateway g and
+// the connection to the account, whose ledger has the accounts of books.
+func (f *told) comparedBy(t *testing.T, g *executionapp.Gateway, account ledger.AccountID, books heldAccounts) notices {
+	t.Helper()
+	db := joined(f.pool)
+	checks := slices.DeleteFunc(attentionapp.TradingChecks(&fiefAttention{
+		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noTroubles{}, gateway: g, books: books, trading: tradingConnections{{account: account}}, stale: freshFor, now: f.clock.now,
+	}), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindComparisonLate })
+	return notices{items: attentionapp.New(attentionpg.New(db), anOwner{}, f.clock.now, checks...)}
+}
+
+// TestACoreThatStartsTellsOfNoLateComparison starts a core after a time in which none ran: it
+// says nothing of the old comparison until it has tried to make one, and leaves an item that
+// stands as it is.
+func TestACoreThatStartsTellsOfNoLateComparison(t *testing.T) {
+	t.Parallel()
+	const late = "broker-comparison-late account-1"
+	f := newTold(t)
+	f.holds(t)
+	f.clock.pass(2 * f.params.Stale)
+	next := f.newReplica(t)
+	n := f.comparedBy(t, next.gateway, gatewayAccount, heldAccounts{gatewayAccount})
+	n.wantOpen(t)
+	f.conn.Disconnect()
+	if err := next.gateway.Run(t.Context()); err == nil {
+		t.Fatal("a round without the broker went well")
+	}
+	n.wantOpen(t, late)
+	f.comparedBy(t, f.newReplica(t).gateway, gatewayAccount, heldAccounts{gatewayAccount}).wantOpen(t, late)
+	f.conn.Reconnect()
+	noErr(t, "a round", next.gateway.Run(t.Context()))
+	n.wantOpen(t)
+}
+
+// TestAnAccountTheLedgerLacksIsNoBrokerThatIsAway has a trading connection to an account that
+// isn't in the ledger, as on a demo without one for agents: nothing is said unless a fief
+// trades there, and then what is missing.
+func TestAnAccountTheLedgerLacksIsNoBrokerThatIsAway(t *testing.T) {
+	t.Parallel()
+	f := newTold(t)
+	f.holds(t)
+	f.comparedBy(t, f.gateway, "account-9", heldAccounts{gatewayAccount}).wantOpen(t)
+	f.clock.pass(2 * f.params.Stale)
+	const late = "broker-comparison-late account-1"
+	says(t, f.comparedBy(t, f.gateway, gatewayAccount, nil).wantOpen(t, late), late, "OpenFief's ledger has no such account")
+}
+
+// TestTradingSwitchedOffClearsNothingThatStands has a core without trading find an item for
+// intents that nothing can end: they wait on, so it stays.
+func TestTradingSwitchedOffClearsNothingThatStands(t *testing.T) {
+	t.Parallel()
+	const stuck = "intents-stuck account-1/fief-1"
+	f := newLedgerFixture(t)
+	off := noticesOf(t, f, nil, noTroubles{}, func() time.Time { return f.at })
+	now := func() time.Time { return f.at }
+	s := &scriptedWaiting{waiting: []executionapp.Waiting{{Intent: "a", Fief: "fief-1", Origin: execution.OriginAgent}}}
+	d := &intentDriver{rounds: s, waiting: s, fiefs: &scriptedLimits{}, now: now, log: newQuietFailures(quiet(), now)}
+	checks := slices.DeleteFunc(attentionapp.TradingChecks(&fiefAttention{driver: d}), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindIntentsStuck })
+	on := notices{items: attentionapp.New(attentionpg.New(joined(f.pool)), anOwner{}, now, checks...)}
+	d.round(t.Context())
+	f.at = f.at.Add(uncheckedAfter)
+	d.round(t.Context())
+	on.wantOpen(t, stuck)
+	off.wantOpen(t, stuck)
+	s.waiting = nil
+	d.round(t.Context())
+	on.wantOpen(t)
 }
 
 // TestOwnerIsToldOfAKill kills twice: one item for the kill and none for the fief until the

@@ -51,9 +51,15 @@ func (s *Items) List(ctx context.Context) ([]attention.Item, error) {
 	return items, nil
 }
 
+// ErrUndecided reports a check that can't say now what holds, since what it asks
+// isn't running or hasn't looked yet. That is no failure, and what was found before
+// still stands.
+var ErrUndecided = errors.New("the check can't say now what holds")
+
 // Sweep runs every check and reconciles its kind's items with what it
 // found (attention.Reconcile), each kind in its own database transaction.
-// A failing check doesn't stop the others; the errors are joined. An item
+// A failing check doesn't stop the others; the errors are joined. One that
+// can't say now what holds (ErrUndecided) leaves its items as they are. An item
 // that changed after its check started, such as one the owner's cash
 // checkpoint raised meanwhile, is left for the next sweep: what the check
 // found may be older than the change.
@@ -67,6 +73,9 @@ func (s *Items) Sweep(ctx context.Context) error {
 			continue
 		}
 		conds, err := c.find(ctx, seen)
+		if errors.Is(err, ErrUndecided) {
+			continue
+		}
 		if err != nil {
 			errs = append(errs, fmt.Errorf("checking %s: %w", c.Kind, err))
 			continue

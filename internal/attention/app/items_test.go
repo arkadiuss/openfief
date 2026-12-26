@@ -3,6 +3,7 @@ package app_test
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"log/slog"
 	"strings"
 	"testing"
@@ -44,6 +45,26 @@ func states(t *testing.T, items *app.Items) map[string]string {
 		out[list[i].Subject] = list[i].State().String()
 	}
 	return out
+}
+
+// TestSweepLeavesWhatACheckCannotSay has a check that can't say what holds now: the item
+// it raised before stays open, and the sweep went well.
+func TestSweepLeavesWhatACheckCannotSay(t *testing.T) {
+	t.Parallel()
+	conds := []attention.Condition{{Kind: attention.KindTickerUnconfirmed, Subject: "xtb/AAA.US", Detail: "2 rows wait"}}
+	var undecided error
+	items := app.New(newMemStore(), fakeOwners{}, clock(), app.Check{Kind: attention.KindTickerUnconfirmed, Find: func(context.Context) ([]attention.Condition, error) {
+		return conds, undecided
+	}})
+	for _, undecided = range []error{nil, fmt.Errorf("%w: it hasn't looked yet", app.ErrUndecided)} {
+		if err := items.Sweep(t.Context()); err != nil {
+			t.Fatalf("Sweep: %v", err)
+		}
+		conds = nil
+	}
+	if diff := cmp.Diff(map[string]string{"xtb/AAA.US": "open"}, states(t, items)); diff != "" {
+		t.Errorf("states (-want +got):\n%s", diff)
+	}
 }
 
 func TestSweepRaisesDeduplicatesAndClears(t *testing.T) {
