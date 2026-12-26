@@ -1,6 +1,6 @@
 ---
 title: Only a fill the broker reports can take a fief's usage past its lease, and that suspends the fief.
-status: open
+status: closed
 firmness: firm
 required_evidence: asserted
 text_ref: design-decisions:D-236#5

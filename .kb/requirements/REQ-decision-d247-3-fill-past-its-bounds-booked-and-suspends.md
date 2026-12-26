@@ -1,6 +1,6 @@
 ---
 title: A fill priced past its limit, larger than what is left of its order or its reservation, or selling more than the fief holds is still booked, and suspends the fief.
-status: open
+status: closed
 firmness: firm
 required_evidence: asserted
 text_ref: design-decisions:D-247#3
