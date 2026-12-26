@@ -14,7 +14,7 @@ import (
 
 // ready is the only authority an agent is woken under.
 func ready() orchestration.Authority {
-	return orchestration.Authority{AgentsOn: orchestration.Yes, Permitted: orchestration.Yes, Killed: orchestration.No, State: fiefs.StateActive}
+	return orchestration.Authority{AgentsOn: orchestration.Yes, Permitted: orchestration.Yes, Killed: orchestration.No, State: fiefs.StateActive, Leased: orchestration.Yes, Granted: orchestration.Yes}
 }
 
 // blockOf is why the agent of a fief that isn't active can't be woken.
@@ -46,6 +46,11 @@ func TestReadiness(t *testing.T) {
 		{"a kill stands", with(func(a *orchestration.Authority) { a.Killed = orchestration.Yes }), orchestration.BlockKill},
 		{"the kills aren't known", with(func(a *orchestration.Authority) { a.Killed = orchestration.Unknown }), orchestration.BlockUnknown},
 		{"the fief's state isn't known", with(func(a *orchestration.Authority) { a.State = "" }), orchestration.BlockUnknown},
+		{"another agent has its name", with(func(a *orchestration.Authority) { a.Leased, a.Granted = orchestration.No, orchestration.Unknown }), orchestration.BlockAgentLost},
+		{"whose agent it is isn't known", with(func(a *orchestration.Authority) { a.Leased = orchestration.Unknown }), orchestration.BlockUnknown},
+		{"SpiceDB doesn't give it the fief", with(func(a *orchestration.Authority) { a.Granted = orchestration.No }), orchestration.BlockNotGranted},
+		{"what SpiceDB says isn't known", with(func(a *orchestration.Authority) { a.Granted = orchestration.Unknown }), orchestration.BlockUnknown},
+		{"another agent has its name, under a kill", with(func(a *orchestration.Authority) { a.Leased, a.Killed = orchestration.No, orchestration.Yes }), orchestration.BlockKill},
 		{"agents are off and the rest isn't known", orchestration.Authority{AgentsOn: orchestration.No}, orchestration.BlockAgentsOff},
 	}
 	for _, s := range fiefs.States() {
@@ -74,6 +79,8 @@ func TestDecide(t *testing.T) {
 	killed.Killed, unknown.AgentsOn = orchestration.Yes, orchestration.Unknown
 	suspended, kill := ready(), orchestration.EventKill
 	suspended.State = fiefs.StateSuspended
+	lost, early := ready(), ready()
+	lost.Leased, early.Granted = orchestration.No, orchestration.No
 	revoked := ready()
 	revoked.State = fiefs.StateRevoked
 	due := time.Date(2026, 11, 9, 16, 0, 0, 0, time.UTC)
@@ -115,6 +122,9 @@ func TestDecide(t *testing.T) {
 		{"active and filled without SpiceDB", situation{Authority: grants, Cap: 3, Waiting: kinds{active, fill}}, decision{Hold: true, PassLate: true}},
 		{"switched off while no agent runs", situation{Authority: off, Cap: 3}, decision{PassLate: true}},
 		{"revoked while the agent runs", situation{Authority: revoked, Cap: 3, Running: true}, decision{PassDue: true, Stop: orchestration.BlockFiefOver}},
+		{"active and filled, its agent lost", situation{Authority: lost, Cap: 3, Waiting: kinds{active, fill}}, decision{Hold: true, PassDue: true}},
+		{"its agent lost while it runs", situation{Authority: lost, Cap: 3, Running: true}, decision{PassDue: true, Stop: orchestration.BlockAgentLost}},
+		{"active before SpiceDB has the fief", situation{Authority: early, Cap: 3, Waiting: kinds{active}}, decision{PassLate: true}},
 		{"while the switch isn't known and the agent runs", situation{Authority: unknown, Cap: 3, Running: true}, decision{}},
 		{"a repeat is due", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseSchedule, Waiting: kinds{fill, active}}, decision{Wake: orchestration.CauseSchedule, Repeat: true}},
 		{"events in the pause before a repeat", situation{Authority: ready(), Cap: 3, Repeat: orchestration.CauseEvent, Paused: true, Waiting: kinds{fill, active}}, decision{}},
@@ -269,6 +279,7 @@ func TestHolds(t *testing.T) {
 		orchestration.BlockNone: {false, false}, orchestration.BlockUnknown: {false, false},
 		orchestration.BlockAgentsOff: {false, true}, orchestration.BlockNoPermissions: {false, true},
 		orchestration.BlockKill: {true, true}, orchestration.BlockFiefNotActive: {true, true}, orchestration.BlockFiefOver: {true, true},
+		orchestration.BlockAgentLost: {true, true}, orchestration.BlockNotGranted: {false, true},
 	} {
 		if got := [2]bool{block.Holds(orchestration.EventActivated), block.Holds(orchestration.EventFill)}; got != want {
 			t.Errorf("block %q holds an activation and a fill: %v, want %v", block, got, want)

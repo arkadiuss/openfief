@@ -56,17 +56,27 @@ var ErrTokenCacheTTL = errors.New("token cache TTL must be positive and below th
 // Trade-off: a token the API server would now refuse, because its pod or
 // ServiceAccount was deleted, stays accepted for at most the TTL. Where a
 // plugin's name decides what the caller may do, WithInstalls ends that when the
-// plugin is uninstalled.
+// plugin is uninstalled, and keeps it from the next one of its name.
 type CachingTokenReviewer struct {
 	next TokenReviewer
 	ttl  time.Duration
 	now  func() time.Time
 	// installs returns the install the identity username is of now; nil doesn't ask.
-	installs func(username string) string
+	installs func(username string) TokenInstall
 
 	mu       sync.Mutex
 	accepted map[[sha256.Size]byte]cachedReview
 	refused  map[[sha256.Size]byte]cachedReview
+}
+
+// TokenInstall is what tells a plugin's install from a later one of the same name. Without a UID
+// there is none, or that isn't known.
+type TokenInstall struct {
+	UID string
+	// At is when it was installed, to the second. A token issued in that very second passes: a
+	// plugin's own may be as young as it is, and the kubelet gives it no other because one was
+	// refused, only once this one is old.
+	At time.Time
 }
 
 // cachedReview is one reviewed token's username, empty for a refused one, the
@@ -91,10 +101,11 @@ func NewCachingTokenReviewer(next TokenReviewer, ttl time.Duration, now func() t
 }
 
 // WithInstalls has c trust an accepted token only while installs names the same install for
-// its username as when it was reviewed, and returns c. installs returns what tells an
-// install from a later one of the same name, and empty when there is none or that isn't
-// known, for which nothing is remembered. Call it before c is used.
-func (c *CachingTokenReviewer) WithInstalls(installs func(username string) string) *CachingTokenReviewer {
+// its username as when it was reviewed, and refuse one that was issued before that install,
+// and returns c. The API server itself accepts such a token for about ten seconds more after
+// its plugin's ServiceAccount is gone, since it remembers its answers. For no install nothing
+// is remembered. Call it before c is used.
+func (c *CachingTokenReviewer) WithInstalls(installs func(username string) TokenInstall) *CachingTokenReviewer {
 	c.installs = installs
 	return c
 }
@@ -111,11 +122,11 @@ func (c *CachingTokenReviewer) ReviewToken(ctx context.Context, token string) (s
 	now := c.now()
 	// The install is asked for before the review: were it after, a token reviewed just before
 	// its plugin was replaced would be remembered as the new one's.
-	claimed := c.claimedBy(token)
+	claimed, installed := c.claimedBy(token)
 	if known, ok := c.remembered(key, claimed.install, now); ok {
 		return known.answer()
 	}
-	username, err := c.next.ReviewToken(ctx, token)
+	username, err := c.review(ctx, token, installed)
 	if errors.Is(err, ErrUnauthenticated) {
 		c.store(c.refused, key, cachedReview{expires: now.Add(RefusalCacheTTL)}, now)
 	}
@@ -131,6 +142,16 @@ func (c *CachingTokenReviewer) ReviewToken(ctx context.Context, token string) (s
 	}
 	c.store(c.accepted, key, claimed, now)
 	return username, nil
+}
+
+// review asks next, and refuses a token it accepts that was issued before installed, the time
+// the plugin of its name was, zero when that isn't known.
+func (c *CachingTokenReviewer) review(ctx context.Context, token string, installed time.Time) (string, error) {
+	username, err := c.next.ReviewToken(ctx, token)
+	if err == nil && tokenIssued(token).Before(installed) {
+		return "", fmt.Errorf("%w: it was issued before the plugin of its name was installed", ErrUnauthenticated)
+	}
+	return username, err //nolint:wrapcheck // ReviewToken wraps it
 }
 
 // remembered returns the review the cache holds for key, an accepted one only while install
@@ -152,18 +173,19 @@ func (e cachedReview) answer() (string, error) {
 	return e.username, nil
 }
 
-// claimedBy returns the username token claims with that one's install now, and neither when
-// installs aren't asked. The claim isn't verified: it counts only once a review of the token
+// claimedBy returns the username token claims with that one's install now, and when that was
+// installed, and nothing when installs aren't asked. The claim isn't verified: it counts only once a review of the token
 // returned the same.
-func (c *CachingTokenReviewer) claimedBy(token string) cachedReview {
+func (c *CachingTokenReviewer) claimedBy(token string) (cachedReview, time.Time) {
 	if c.installs == nil {
-		return cachedReview{}
+		return cachedReview{}, time.Time{}
 	}
 	claims, ok := claimsOf(token)
 	if !ok || claims.Subject == "" {
-		return cachedReview{}
+		return cachedReview{}, time.Time{}
 	}
-	return cachedReview{username: claims.Subject, install: c.installs(claims.Subject)}
+	now := c.installs(claims.Subject)
+	return cachedReview{username: claims.Subject, install: now.UID}, now.At
 }
 
 // fresh returns the review entries holds for key while it is fresh at
@@ -234,9 +256,20 @@ func tokenExpiry(token string) (time.Time, bool) {
 	return time.Unix(*claims.Expires, 0), true
 }
 
+// tokenIssued reads the "iat" claim of a compact JWT without verifying it, zero without one.
+// Only call it on a token the TokenReviewer has accepted.
+func tokenIssued(token string) time.Time {
+	claims, ok := claimsOf(token)
+	if !ok || claims.Issued == nil {
+		return time.Time{}
+	}
+	return time.Unix(*claims.Issued, 0)
+}
+
 // tokenClaims are the claims of a token the cache reads.
 type tokenClaims struct {
 	Subject string `json:"sub"`
+	Issued  *int64 `json:"iat"`
 	Expires *int64 `json:"exp"`
 }
 

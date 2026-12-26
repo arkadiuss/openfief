@@ -324,6 +324,10 @@ func TestReconcile(t *testing.T) {
 		t.Parallel()
 		testOneBrowserView(t, tc, signed)
 	})
+	t.Run("a plugin installed again takes nothing over", func(t *testing.T) {
+		t.Parallel()
+		testInstalledAgain(t, tc, signed)
+	})
 	t.Run("an instance never mounts another's Secret", func(t *testing.T) {
 		t.Parallel()
 		testSharedSecret(t, tc, signed)

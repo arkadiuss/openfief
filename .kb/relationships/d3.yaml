@@ -1959,3 +1959,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e422daae748e
+  - type: executable_for
+    from: SYM-m1-plugins-operator-reinstall-test-testcluster-tokenof
+    to: TEST-operator-installed-again
+    created_at: 2026-12-26T15:37:56.475Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f1a8ac7ad211

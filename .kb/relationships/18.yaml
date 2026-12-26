@@ -1791,3 +1791,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-541775d2e1fd
+  - type: implements
+    from: SYM-m1-plugins-app-tokencache-tokeninstall
+    to: REQ-operator-installed-again
+    created_at: 2026-12-26T15:35:01.000Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3603afd017f5
+  - type: covered_by
+    from: SYM-m1-plugins-app-tokencache-tokeninstall
+    to: TEST-plugins-token-cache-by-install
+    created_at: 2026-12-26T15:35:01.351Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e384bd6b8406

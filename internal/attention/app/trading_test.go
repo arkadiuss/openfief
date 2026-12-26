@@ -154,7 +154,7 @@ func everything(name string) *fakeTrading {
 		late:    []app.LateComparison{{Account: "a"}, {Account: "b", Last: at}},
 		kills:   []app.StandingKill{{Since: at, Finished: true}, {Agent: name, Since: at}, {Sleeve: name, Since: at, Finished: true}},
 	}
-	for _, why := range []string{"", "agents_off", "no_permissions", "kill", "fief_over", "core_lost", "agent", "unheard_of"} {
+	for _, why := range []string{"", "agents_off", "no_permissions", "kill", "fief_over", "agent_lost", "not_granted", "core_lost", "agent", "unheard_of"} {
 		f.unstopped = append(f.unstopped, app.UnstoppedAgent{Fief: name + why, Agent: name, Since: at, Why: why})
 	}
 	f.failing = []app.FailingAgent{{Fief: name, Since: at}}
@@ -230,7 +230,7 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 		lost: []app.LostAgent{
 			{Account: "account-1", Fief: "fief-1", Agent: "agent-1", Active: true}, {Account: "account-1", Fief: "fief-2", Agent: "agent-1", Gone: true},
 		},
-		idle: []app.IdleFief{{Account: "account-1", Fief: "fief-1", Until: at}, {Account: "account-1", Fief: "fief-2", Until: at, Closed: true}},
+		idle: []app.IdleFief{{Account: "account-1", Fief: "fief-1", Until: at}, {Account: "account-1", Fief: "fief-2", Until: at, Closed: true}, {Account: "account-1", Fief: "fief-3", Until: at, Kept: true}},
 	})
 	for subject, want := range map[string]string{
 		"direct-trade account-1/order-7": "Somebody traded in this broker account directly, not through OpenFief: sold ETF1, 2 fills, the first 2026-03-02 09:04 UTC. " +
@@ -256,11 +256,15 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 			"It keeps what it holds, and its orders stay as they are, but nobody looks after it. Stop it with a kill of its agent. " +
 			"Then approve it again for the agent that is installed, or revoke it.",
 		"fief-agent-lost account-1/fief-2": `The plugin of fief "fief-2"'s agent, "agent-1", isn't installed any more, so the fief has no agent now. ` +
-			"The fief doesn't start, and closes by itself seven days after you approved it. Propose a new one if the agent that is installed may have the money.",
+			"The fief doesn't start, and closes by itself seven days after you approved it. To let an agent you have installed again have it, end that approval: " +
+			"kill the agent and clear the kill, or take your approvals back as you sign out everywhere. The fief is then only proposed, and you can approve it again.",
 		"fief-not-started account-1/fief-1": `You approved fief "fief-1", but it hasn't started yet. It starts by itself once agents and trading are switched on and no kill stands over it. ` +
 			"After 2026-03-02 09:04 UTC it can't start any more: OpenFief then closes it, and its lease goes back to the sleeve.",
 		"fief-not-started account-1/fief-2": `You approved fief "fief-2", but it couldn't start before its approval ended at 2026-03-02 09:04 UTC, so OpenFief closed it. ` +
 			"It never traded, and its lease is back in the sleeve. Propose a new fief if you still want it.",
+		"fief-not-started account-1/fief-3": `You approved fief "fief-3", but it didn't start before its approval ended at 2026-03-02 09:04 UTC, and OpenFief couldn't close it. ` +
+			"It can't start any more, and its lease is still taken from the sleeve. OpenFief goes on trying to close it. " +
+			"If this stays, what is stored of the fief may be damaged: OpenFief's log says why it can't be closed.",
 		"orders-unwatched account-1": "2 orders of this account may still be open at the broker, and OpenFief has no trading connection to it, " +
 			"so it neither cancels them, not even for a kill, nor books what fills. Cancel them at the broker, or start OpenFief with trading switched on again. " +
 			"This closes once it is, and has seen how each order ended.",

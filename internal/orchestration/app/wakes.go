@@ -131,9 +131,9 @@ func (s *Wakes) Consider(ctx context.Context, fief fiefs.ID) error {
 	)
 	if authority.Readiness() == orchestration.BlockNone && !seen.Began.IsZero() {
 		// Events still wake the agent while the calendar or the prices can't be read.
-		scheduleErr = errors.Join(s.scheduled(ctx, &seen, view, now, &situation), s.pricesSince(ctx, last, now))
+		scheduleErr = errors.Join(s.scheduled(ctx, &seen, &view, now, &situation), s.pricesSince(ctx, last, now))
 		var planErr error
-		planned, planErr = s.planned(ctx, &seen, view, now, situation.Due)
+		planned, planErr = s.planned(ctx, &seen, &view, now, situation.Due)
 		scheduleErr = errors.Join(scheduleErr, planErr)
 	}
 	err = s.inTx(ctx, "considering a fief", func(ctx context.Context) error {
@@ -160,7 +160,8 @@ func (s *Wakes) Run(ctx context.Context, id WakeID) (Wake, error) {
 	case orchestration.BlockUnknown:
 		return w, fmt.Errorf("running a wake: %w", errors.Join(ErrNotKnown, unknown))
 	case orchestration.BlockNone:
-	case orchestration.BlockAgentsOff, orchestration.BlockNoPermissions, orchestration.BlockKill, orchestration.BlockFiefNotActive, orchestration.BlockFiefOver:
+	case orchestration.BlockAgentsOff, orchestration.BlockNoPermissions, orchestration.BlockKill, orchestration.BlockFiefNotActive, orchestration.BlockFiefOver,
+		orchestration.BlockAgentLost, orchestration.BlockNotGranted:
 		return s.reread(ctx, id, s.end(ctx, &w, blockedBy(block)))
 	}
 	// The agent's time counts from before the wake is running, so that it is over by
@@ -200,7 +201,7 @@ func (s *Wakes) Stop(ctx context.Context, id WakeID) error {
 // scheduled adds to the situation the scheduled wake that is due and whether its day's
 // prices are there. Prices that can't be asked for haven't arrived: the wake starts without
 // them once it has waited long enough.
-func (s *Wakes) scheduled(ctx context.Context, f *Followed, view FiefView, now time.Time, situation *orchestration.Situation) error {
+func (s *Wakes) scheduled(ctx context.Context, f *Followed, view *FiefView, now time.Time, situation *orchestration.Situation) error {
 	due, err := s.due(ctx, f, view, now)
 	if err != nil || due.IsZero() {
 		return err
@@ -701,7 +702,7 @@ func (s *Wakes) authority(ctx context.Context, fief fiefs.ID) (FiefView, orchest
 	if err != nil {
 		return FiefView{}, a, errors.Join(append(errs, fmt.Errorf("the fief: %w", err))...)
 	}
-	a.State = view.State
+	a.State, a.Leased, a.Granted = view.State, view.Leased, view.Granted
 	a.Killed = ask("the kills", func(ctx context.Context) (bool, error) {
 		err := s.Kills.CheckWake(ctx, view.Agent)
 		if errors.Is(err, fiefsapp.ErrKilled) {
@@ -714,7 +715,7 @@ func (s *Wakes) authority(ctx context.Context, fief fiefs.ID) (FiefView, orchest
 
 // due returns when the latest scheduled wake that isn't dealt with was due, also under the
 // schedule before the owner's last change, zero when none is.
-func (s *Wakes) due(ctx context.Context, f *Followed, view FiefView, now time.Time) (time.Time, error) {
+func (s *Wakes) due(ctx context.Context, f *Followed, view *FiefView, now time.Time) (time.Time, error) {
 	schedule, err := s.scheduleOf(f, view, now)
 	if err != nil {
 		return time.Time{}, fmt.Errorf("whether a scheduled wake is due: %w", err)
@@ -736,7 +737,7 @@ func (s *Wakes) due(ctx context.Context, f *Followed, view FiefView, now time.Ti
 // planned returns when the fief's next scheduled wake is due, or the one that is due now, but
 // for the one planned before that no agent was reached for yet: that one stands, unless the
 // calendar has no close then any more.
-func (s *Wakes) planned(ctx context.Context, f *Followed, view FiefView, now, due time.Time) (time.Time, error) {
+func (s *Wakes) planned(ctx context.Context, f *Followed, view *FiefView, now, due time.Time) (time.Time, error) {
 	switch {
 	case !f.Planned.IsZero() && !f.Planned.After(now) && !s.unplanned(ctx, f):
 		return f.Planned, nil
@@ -775,7 +776,7 @@ func (s *Wakes) next(ctx context.Context, fief fiefs.ID, schedule orchestration.
 
 // scheduleOf returns the fief's schedule: the owner's, or its thesis's default. One
 // that hasn't begun gets the default it would have if it began now.
-func (s *Wakes) scheduleOf(f *Followed, view FiefView, now time.Time) (orchestration.Schedule, error) {
+func (s *Wakes) scheduleOf(f *Followed, view *FiefView, now time.Time) (orchestration.Schedule, error) {
 	if f.Schedule != nil {
 		return *f.Schedule, nil
 	}

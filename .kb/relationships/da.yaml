@@ -1938,3 +1938,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-77884cc84a2e
+  - type: implements
+    from: SYM-m1-cmd-core-fiefactivation-newfieflapsing
+    to: REQ-core-approval-lapses-untraded
+    created_at: 2026-12-26T15:07:03.987Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-303310ed4285
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefactivation-newfieflapsing
+    to: TEST-core-approval-lapses-untraded
+    created_at: 2026-12-26T15:07:04.423Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0019b443aaa

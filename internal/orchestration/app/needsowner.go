@@ -9,6 +9,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/fiefs"
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
+	"github.com/arkadiuss/openfief/internal/orchestration"
 )
 
 // StopOverdue is how long an agent may still run after it was first told to stop before
@@ -119,8 +120,10 @@ func (s *Wakes) SetAside(ctx context.Context) ([]SetAside, error) {
 // read, or a runner that starts none. With them are those of Unreached, whose wakes in a row
 // reached nobody, also when none of them was planned: to the owner both are one thing. It says
 // none while agents are known to be off, or their permissions not to be enforced: then none
-// is to be woken. A fief whose records make no sense (ErrUnreadable) is one of them, and keeps no other from being told
-// of. Any other error fails, since it says nothing of the fief.
+// is to be woken. Nor is one of a fief whose agent was lost (orchestration.BlockAgentLost),
+// which the owner is told of apart. A fief whose records make no sense (ErrUnreadable) is one of
+// them, and keeps no other from being told of. Any other error fails, since it says nothing of
+// the fief.
 func (s *Wakes) Unwoken(ctx context.Context) ([]Unwoken, error) {
 	if s.asleep(ctx) {
 		return nil, nil
@@ -172,10 +175,10 @@ func (s *Wakes) asleep(ctx context.Context) bool {
 }
 
 // waits returns since when the fief waits for its agent, and whether that is longer than a wake
-// may take. It is of no fief when the fief isn't active.
+// may take. It is of no fief when the fief isn't active or has lost its agent.
 func (s *Wakes) waits(ctx context.Context, id fiefs.ID, now time.Time) (Unwoken, bool, error) {
 	view, err := s.Fiefs.View(ctx, id)
-	if err != nil || view.State != fiefs.StateActive {
+	if err != nil || view.State != fiefs.StateActive || view.Leased == orchestration.No {
 		return Unwoken{}, false, err //nolint:wrapcheck // the caller says what was read
 	}
 	f, err := s.Store.Follow(ctx, id)

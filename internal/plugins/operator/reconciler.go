@@ -334,10 +334,8 @@ func (r *PluginReconciler) apply(ctx context.Context, p *v1alpha1.Plugin, o *obs
 		o.clusterErr, o.runSpec = err, nil
 		return false, r.teardown(ctx, p)
 	}
-	for _, obj := range []client.Object{objs.ServiceAccount, objs.ConfigMap, objs.NetworkPolicy, objs.Service} {
-		if err := r.applyOwned(ctx, p, obj); err != nil {
-			return false, err
-		}
+	if err := r.applySurroundings(ctx, p, &objs); err != nil {
+		return false, err
 	}
 	if _, mounted := o.rollout.Run.CABundleSecret(); mounted {
 		StampCABundle(objs.Deployment, p.Spec.CABundleSHA256)

@@ -323737,13 +323737,13 @@ symbols:
       - type: executable_for
         target: TEST-core-wakes-blame
   - id: SYM-orch-internal-orchestration-decide-stateblock
-    title: stateBlock
+    title: Authority.stateBlock
     status: active
     sourceFile: internal/orchestration/decide.go
     origin:
       kind: agent
-      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
-      recorded_at: 2026-12-25T02:08:15.342Z
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:44:33.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -358741,19 +358741,21 @@ symbols:
       - type: executable_for
         target: TEST-plugins-token-cache-by-install
   - id: SYM-rights-internal-views-kube-plugins-plugins-installuid
-    title: Plugins.InstallUID
+    title: Plugins.Install
     status: active
     sourceFile: internal/views/kube/plugins.go
     origin:
       kind: agent
-      ref: The security review's findings on the agents' rights, 2026-12-25
-      recorded_at: 2026-12-25T23:35:24.366Z
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-plugins-token-cache-by-install
       - type: implements
         target: REQ-identity-view-plugins-after-sweep
+      - type: implements
+        target: REQ-operator-installed-again
   - id: SYM-fq-eodhd-stopof
     title: stopOf
     status: active
@@ -362918,14 +362920,16 @@ symbols:
     sourceFile: cmd/core/fiefwakes.go
     origin:
       kind: agent
-      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
-      recorded_at: 2026-12-26T07:35:26.000Z
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-core-fief-wakes-gate
       - type: implements
         target: REQ-core-fief-activation
+      - type: implements
+        target: REQ-orchestration-asleep
   - id: SYM-m1-attention-app-trading-lostagent
     title: LostAgent
     status: active
@@ -362999,17 +363003,6 @@ symbols:
         target: TEST-core-fief-wakes-gate
   - id: SYM-m1-cmd-core-fiefwakes-test-scriptedrights-agentmayact
     title: scriptedRights.AgentMayAct
-    status: active
-    sourceFile: cmd/core/fiefwakes_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
-      recorded_at: 2026-12-26T07:35:26.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-fief-wakes-gate
-  - id: SYM-m1-cmd-core-fiefwakes-test-testnoagentiswokenbeforeitmayact
-    title: TestNoAgentIsWokenBeforeItMayAct
     status: active
     sourceFile: cmd/core/fiefwakes_test.go
     origin:
@@ -363252,3 +363245,456 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-app-follow
+  - id: SYM-m1-cmd-core-fiefwakes-test-scriptedlease
+    title: scriptedLease
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wakes-gate
+  - id: SYM-m1-cmd-core-fiefwakes-test-scriptedlease-sameagent
+    title: scriptedLease.SameAgent
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wakes-gate
+  - id: SYM-m1-cmd-core-fiefwakes-test-testnoagentiswokenforafiefthatisnotitsown
+    title: TestNoAgentIsWokenForAFiefThatIsNotItsOwn
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wakes-gate
+  - id: SYM-m1-cmd-core-wakes-blame-test-testagentofafiefthatisnotitsownisstopped
+    title: TestAgentOfAFiefThatIsNotItsOwnIsStopped
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-m1-cmd-core-wakeattention-unwoken-test-testafiefwithanotheragenthidesnoother
+    title: TestAFiefWithAnotherAgentHidesNoOther
+    status: active
+    sourceFile: cmd/core/wakeattention_unwoken_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-attention-unwoken
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-strangers
+    title: fiefAttention.strangers
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review findings on the items of an approved fief, 2026-12-26
+      recorded_at: 2026-12-26T14:54:49.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-activation
+      - type: implements
+        target: REQ-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-test-testarestartchangesnoitemofanapprovedfief
+    title: TestARestartChangesNoItemOfAnApprovedFief
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review findings on the items of an approved fief, 2026-12-26
+      recorded_at: 2026-12-26T14:54:49.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-activation
+  - id: SYM-m1-cmd-core-fiefactivation-lapser
+    title: lapser
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-fiefactivation-fieflapsing
+    title: fiefLapsing
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-fiefactivation-newfieflapsing
+    title: newFiefLapsing
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-fiefactivation-fieflapsing-run
+    title: fiefLapsing.run
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-fiefactivation-roundsof
+    title: roundsOf
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-fiefactivation-closelapsed
+    title: closeLapsed
+    status: active
+    sourceFile: cmd/core/fiefactivation.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: implements
+        target: REQ-core-approval-lapses-untraded
+  - id: SYM-m1-cmd-core-tradingloop-core-runtrading
+    title: core.runTrading
+    status: active
+    sourceFile: cmd/core/tradingloop.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-approval-lapses-untraded
+      - type: covered_by
+        target: TEST-core-trading-loops
+      - type: implements
+        target: REQ-core-trading-loops
+  - id: SYM-m1-cmd-core-fiefactivation-test-testalapsedapprovalisclosedwithtradingoff
+    title: TestALapsedApprovalIsClosedWithTradingOff
+    status: active
+    sourceFile: cmd/core/fiefactivation_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212 and D-239 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on approvals that lapse while trading is off, 2026-12-26
+      recorded_at: 2026-12-26T15:06:00.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-approval-lapses-untraded
+  - id: SYM-m1-plugins-operator-reinstall-pluginreconciler-applysurroundings
+    title: PluginReconciler.applySurroundings
+    status: active
+    sourceFile: internal/plugins/operator/reinstall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-installed-again
+      - type: covered_by
+        target: TEST-operator-reconcile
+      - type: implements
+        target: REQ-operator-installed-again
+      - type: implements
+        target: REQ-operator-workload-objects
+  - id: SYM-m1-plugins-operator-reinstall-pluginreconciler-removeleft
+    title: PluginReconciler.removeLeft
+    status: active
+    sourceFile: internal/plugins/operator/reinstall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-installed-again
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-pluginreconciler-removeunlessof
+    title: PluginReconciler.removeUnlessOf
+    status: active
+    sourceFile: internal/plugins/operator/reinstall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-installed-again
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-app-tokencache-tokeninstall
+    title: TokenInstall
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-app-tokencache-cachingtokenreviewer-review
+    title: CachingTokenReviewer.review
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-app-tokencache-tokenissued
+    title: tokenIssued
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testinstalledagain
+    title: testInstalledAgain
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-installed
+    title: installed
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testcluster-identityof
+    title: testCluster.identityOf
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testcluster-holds
+    title: testCluster.holds
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testcluster-tokenof
+    title: testCluster.tokenOf
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testcluster-accepts
+    title: testCluster.accepts
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-installed-again
+  - id: SYM-m1-test-e2e-replacedplugin-test-testreplacedpluginstokensarerefused
+    title: TestReplacedPluginsTokensAreRefused
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-test-e2e-replacedplugin-test-kube-holdpod
+    title: kube.holdPod
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-test-e2e-replacedplugin-test-kube-podtoken
+    title: kube.podToken
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-test-e2e-replacedplugin-test-kube-review
+    title: kube.review
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-test-e2e-replacedplugin-test-kube-replacefx
+    title: kube.replaceFX
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-test-e2e-replacedplugin-test-kube-checkoldtokens
+    title: kube.checkOldTokens
+    status: active
+    sourceFile: test/e2e/replacedplugin_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-replaced-plugin
+  - id: SYM-m1-plugins-app-tokencache-test-step
+    title: step
+    status: active
+    sourceFile: internal/plugins/app/tokencache_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-token-cache-by-install
+  - id: SYM-m1-plugins-app-tokencache-test-jwtissued
+    title: jwtIssued
+    status: active
+    sourceFile: internal/plugins/app/tokencache_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-token-cache-by-install
+  - id: SYM-m1-plugins-app-tokencache-test-testtokenofanearlierinstallisrefused
+    title: TestTokenOfAnEarlierInstallIsRefused
+    status: active
+    sourceFile: internal/plugins/app/tokencache_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T15:32:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-token-cache-by-install

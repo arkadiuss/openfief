@@ -1714,3 +1714,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-901a9005acf8
+  - type: verified_by
+    from: SCEN-orchestration-asleep
+    to: TEST-core-fief-wakes-gate
+    created_at: 2026-12-26T14:33:02.158Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c871e93f2e80
+  - type: verified_by
+    from: SCEN-orchestration-asleep
+    to: TEST-core-wake-attention-unwoken
+    created_at: 2026-12-26T14:33:02.490Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-072a4916b9f6
+  - type: verified_by
+    from: SCEN-orchestration-asleep
+    to: TEST-core-wakes-blame
+    created_at: 2026-12-26T14:33:02.680Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e86cfe9a151e

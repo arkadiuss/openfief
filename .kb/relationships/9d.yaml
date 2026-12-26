@@ -1525,3 +1525,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c0bd2e865862
+  - type: executable_for
+    from: SYM-m1-plugins-operator-reinstall-test-testinstalledagain
+    to: TEST-operator-installed-again
+    created_at: 2026-12-26T15:36:34.871Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a6062b9da18
