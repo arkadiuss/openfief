@@ -1357,3 +1357,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8b56a471aeb1
+  - type: implements
+    from: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-round
+    to: REQ-core-limits-watched
+    created_at: 2026-12-26T03:15:00.419Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07a1aa0c2f8a
+  - type: covered_by
+    from: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-round
+    to: TEST-core-drawdown-watch
+    created_at: 2026-12-26T03:15:00.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8fe6653ef172
+  - type: implements
+    from: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-look
+    to: REQ-core-limits-watched
+    created_at: 2026-12-26T03:15:12.734Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6b2173688042
+  - type: covered_by
+    from: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-look
+    to: TEST-core-drawdown-watch
+    created_at: 2026-12-26T03:15:12.826Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-283f3fc4f295

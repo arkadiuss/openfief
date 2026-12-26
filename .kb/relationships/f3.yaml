@@ -1469,3 +1469,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-57905706468d
+  - type: executable_for
+    from: SYM-m1-cmd-core-drawdownwatch-test-testthewatchtellsofanoutageonce
+    to: TEST-core-drawdown-watch
+    created_at: 2026-12-26T03:17:12.658Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-25da32c1c37e

@@ -1994,3 +1994,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9f6c538d6dbc
+  - type: implements
+    from: SYM-m1-attention-app-trading-unwatchedfief
+    to: REQ-attention-limits-unwatched
+    created_at: 2026-12-26T03:15:38.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-73bbf0a8cbb3
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-unwatchedfief
+    to: TEST-attention-app-trading
+    created_at: 2026-12-26T03:15:38.287Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd6c4eccacdf

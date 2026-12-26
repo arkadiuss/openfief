@@ -1532,3 +1532,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0864449e85ba
+  - type: implements
+    from: SYM-m1-attention-app-trading-sayunjudged
+    to: REQ-attention-limits-unwatched
+    created_at: 2026-12-26T03:16:10.799Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-355c6f186cc9
+  - type: covered_by
+    from: SYM-m1-attention-app-trading-sayunjudged
+    to: TEST-attention-app-trading
+    created_at: 2026-12-26T03:16:10.908Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-33b1bc13bbbb

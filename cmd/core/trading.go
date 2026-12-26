@@ -160,6 +160,8 @@ type trading struct {
 	router  *executionapp.Router
 	gateway *executionapp.Gateway
 	broker  *simulatedConnection
+	// limits checks the fiefs against their drawdown limits.
+	limits *drawdownWatch
 }
 
 // tradingSources are what the budget ledger asks before it takes or sends anything
@@ -193,7 +195,8 @@ func newTrading(d *tradingDeps) (*trading, error) {
 		ledger: d.books, fills: intents, spent: store, sleeves: portfoliopg.New(db), connections: connections, today: valuationpg.TodayIn(d.loc, d.now),
 	}
 	outbox := &tradingAudit{queue: d.entries, fiefs: store}
-	f := fiefsapp.New(store, cash, cash, fiefsapp.NewWorth(store, market.closes, d.loc), intents, outbox)
+	worth := fiefsapp.NewWorth(store, market.closes, d.loc)
+	f := fiefsapp.New(store, cash, cash, worth, intents, outbox)
 	l := executionapp.New(store, intents, &tradingSources{
 		FiefRules: executionapp.NewFiefRules(store), MarketData: market.data, fiefFees: &fiefFees{fiefs: store, connections: connections},
 		Freshness:    executionapp.NewFreshness(accounts, intents, d.params, d.now),
@@ -202,6 +205,7 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	router := executionapp.NewRouter(l, unrouted(d.log))
 	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc}
 	return &trading{
+		limits: &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
 		broker: broker, connections: connections, fiefs: f, ledger: l, router: router, intents: &unnamedIntents{next: router, log: d.log},
 		gateway: executionapp.NewGateway(&executionapp.GatewayDeps{
 			Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Outbox: outbox, Now: d.now,

@@ -1609,3 +1609,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-33062a9d60cd
+  - type: implements
+    from: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-run
+    to: REQ-core-limits-watched
+    created_at: 2026-12-26T03:14:47.684Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2db60a5c5a8a
+  - type: covered_by
+    from: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-run
+    to: TEST-core-drawdown-watch
+    created_at: 2026-12-26T03:14:47.802Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e9fd68ae22c4

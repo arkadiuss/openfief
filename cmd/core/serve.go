@@ -430,7 +430,7 @@ func shutdown(ctx context.Context, s *server, c *core, timeout time.Duration, se
 	if c == nil {
 		return errors.Join(errs...)
 	}
-	// Both stop with ctx: the scheduler records its attempts, and the gateway what its calls came to.
+	// Both stop with ctx: the scheduler records its attempts, and the trading what its calls came to.
 	for _, stopped := range []chan struct{}{c.connectors, c.tradingDone} {
 		if stopped == nil {
 			continue

@@ -37,6 +37,8 @@ type fiefAttention struct {
 	fiefs  fiefRecords
 	orders executionapp.NeedsOwner
 	wakes  wakeTroubles
+	// limits has what the checks of the drawdown limits found; nil while trading is off.
+	limits *drawdownWatch
 	// trading are the trading connections the core is configured with, up or not: an item
 	// about an account stays while its broker is away.
 	trading tradingConnections
@@ -253,6 +255,22 @@ func (f *fiefAttention) UnvaluedFiefs(ctx context.Context) ([]attentionapp.Unval
 		out = append(out, attentionapp.UnvaluedFief{Account: u.Account, Fief: string(u.Fief), Since: u.Since})
 	}
 	return out, nil
+}
+
+// UnwatchedFiefs returns the fiefs whose drawdown limit can't be checked, none while trading is off.
+func (f *fiefAttention) UnwatchedFiefs(context.Context) ([]attentionapp.UnwatchedFief, error) {
+	if f.limits == nil {
+		return nil, nil
+	}
+	return f.limits.unwatched()
+}
+
+// UnjudgedDays returns the days on which the fiefs had no value, none while trading is off.
+func (f *fiefAttention) UnjudgedDays(context.Context) ([]attentionapp.UnjudgedDays, error) {
+	if f.limits == nil {
+		return nil, nil
+	}
+	return f.limits.unjudged()
 }
 
 // UnwokenAgents returns the agents whose planned wake is long overdue.

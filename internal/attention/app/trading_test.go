@@ -10,6 +10,7 @@ import (
 
 	"github.com/arkadiuss/openfief/internal/attention"
 	"github.com/arkadiuss/openfief/internal/attention/app"
+	"github.com/arkadiuss/openfief/internal/kernel"
 )
 
 // fakeTrading is what agent trading needs the owner for, as a test sets it.
@@ -21,6 +22,8 @@ type fakeTrading struct {
 	kept            []app.KeptFill
 	late            []app.LateComparison
 	unwatched       []app.UnwatchedOrders
+	unchecked       []app.UnwatchedFief
+	unjudged        []app.UnjudgedDays
 	differences     []app.BrokerDifference
 	left            []app.BrokerDifference
 	kills           []app.StandingKill
@@ -68,6 +71,14 @@ func (f *fakeTrading) LateComparisons(context.Context) ([]app.LateComparison, er
 
 func (f *fakeTrading) UnwatchedOrders(context.Context) ([]app.UnwatchedOrders, error) {
 	return f.unwatched, f.err
+}
+
+func (f *fakeTrading) UnwatchedFiefs(context.Context) ([]app.UnwatchedFief, error) {
+	return f.unchecked, f.err
+}
+
+func (f *fakeTrading) UnjudgedDays(context.Context) ([]app.UnjudgedDays, error) {
+	return f.unjudged, f.err
 }
 
 func (f *fakeTrading) BrokerDifferences(context.Context) ([]app.BrokerDifference, error) {
@@ -138,6 +149,12 @@ func everything(name string) *fakeTrading {
 	f.failing = []app.FailingAgent{{Fief: name, Since: at}}
 	f.unwoken = []app.UnwokenAgent{{Fief: name, Planned: at}, {Fief: name + "1", Since: at}, {Fief: name + "2", Unreadable: true}}
 	f.unvalued = []app.UnvaluedFief{{Account: "a", Fief: name, Since: at}}
+	for _, why := range []string{
+		"", "no_price", "price_too_old", "other_currency", "no_calendar", "price_disputed", "close_unconfirmed", "close_missing", "no_history", "flow_unvalued", "unheard_of",
+	} {
+		f.unchecked = append(f.unchecked, app.UnwatchedFief{Account: "a", Fief: name + why, Why: why, Symbol: name})
+		f.unjudged = append(f.unjudged, app.UnjudgedDays{Account: "a", Fief: name + why, Why: why, Symbol: name})
+	}
 	f.unwatched = []app.UnwatchedOrders{{Account: "a", Orders: 1}, {Account: "b", Orders: 12}}
 	f.aside = []app.EventsSetAside{{Fief: name, Events: 1, Latest: at}, {Fief: name + "1", Events: 1200, Latest: at}}
 	for _, why := range []string{"kill", "lease_breach", "drawdown_limit", "reconciliation_mismatch", "unheard_of"} {
@@ -165,7 +182,7 @@ func TestTradingItemsFit(t *testing.T) {
 	for _, name := range []string{"fief-of-tech", longest()} {
 		f := everything(name)
 		items := told(t, f)
-		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.left) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued) + len(f.unwatched)
+		want := len(f.direct) + len(f.outside) + len(f.reports) + len(f.suspended) + len(f.orders) + len(f.kept) + len(f.late) + len(f.differences) + len(f.left) + len(f.kills) + len(f.unstopped) + len(f.aside) + len(f.failing) + len(f.unwoken) + len(f.unvalued) + len(f.unwatched) + len(f.unchecked) + len(f.unjudged)
 		if len(items) != want {
 			t.Errorf("%d items, want %d", len(items), want)
 		}
@@ -190,6 +207,8 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 		kills:     []app.StandingKill{{Since: at, Finished: true}},
 		unstopped: []app.UnstoppedAgent{{Fief: "fief-1", Agent: "agent-1", Since: at, Why: "agents_off"}},
 		unwatched: []app.UnwatchedOrders{{Account: "account-1", Orders: 2}},
+		unchecked: []app.UnwatchedFief{{Account: "account-1", Fief: "fief-1", Why: "price_too_old", Symbol: "ETF1"}},
+		unjudged:  []app.UnjudgedDays{{Account: "account-1", Fief: "fief-1", From: march(t, 2), Why: "close_missing", Symbol: "ETF1"}},
 		aside:     []app.EventsSetAside{{Fief: "fief-1", Events: 2, Latest: at}},
 	})
 	for subject, want := range map[string]string{
@@ -201,6 +220,12 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 			"Decide whether to sell what it holds, approve it again with a wider limit, or revoke it.",
 		"kill-stands everything": "A kill of everything stands since 2026-03-02 09:04 UTC. Its fiefs are suspended and keep what they hold; nothing was sold. " +
 			"No agent in it is woken or can trade. To go on, clear the kill, then approve each fief again: clearing starts nothing by itself.",
+		"fief-limit-unchecked account-1/fief-1": `Fief "fief-1" trades while its drawdown limit can't be checked: the latest price of ETF1 is too old. ` +
+			"Nothing suspends it for falling too far meanwhile. Check that prices arrive for everything it holds. " +
+			"Kill its agent if you don't want to wait. This closes once the limit is checked again.",
+		"fief-days-unjudged account-1/fief-1/2026-03-02": `OpenFief doesn't know what fief "fief-1" was worth at the end of 2026-03-02, nor of the days that follow it here without a value: ` +
+			"a day's price of ETF1 never came. If the fief fell past its drawdown limit then, nothing suspended it. Check that prices arrive for everything it holds. " +
+			"Look at what it holds and decide whether it goes on. This closes once the days have their values.",
 		"orders-unwatched account-1": "2 orders of this account may still be open at the broker, and OpenFief has no trading connection to it, " +
 			"so it neither cancels them, not even for a kill, nor books what fills. Cancel them at the broker, or start OpenFief with trading switched on again. " +
 			"This closes once it is, and has seen how each order ended.",
@@ -230,4 +255,14 @@ func TestTradingChecksFailAlone(t *testing.T) {
 			t.Errorf("%s: %v, want the records' error", c.Kind, err)
 		}
 	}
+}
+
+// march is a day of March 2026.
+func march(t *testing.T, day int) kernel.Date {
+	t.Helper()
+	d, err := kernel.NewDate(2026, time.March, day)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return d
 }

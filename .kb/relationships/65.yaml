@@ -1644,3 +1644,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-acbeb472689f
+  - type: executable_for
+    from: SYM-m1-cmd-core-drawdownwatch-test-scriptedlimits-check
+    to: TEST-core-drawdown-watch
+    created_at: 2026-12-26T03:17:58.266Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-50c38731cf76

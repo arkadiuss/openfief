@@ -20,6 +20,8 @@ const (
 	KindAgentFailing         = "agent-wakes-failing"
 	KindAgentNotWoken        = "agent-not-woken"
 	KindFiefUnvalued         = "fief-value-unknown"
+	KindFiefUnwatched        = "fief-limit-unchecked"
+	KindFiefUnjudged         = "fief-days-unjudged"
 )
 
 // tradingTitles are the titles of those kinds: each says what happened.
@@ -41,5 +43,7 @@ func tradingTitles() map[string]string {
 		KindAgentFailing:         "An agent keeps failing",
 		KindAgentNotWoken:        "An agent wasn't woken",
 		KindFiefUnvalued:         "A fief's value isn't known",
+		KindFiefUnwatched:        "A fief trades with its drawdown limit unchecked",
+		KindFiefUnjudged:         "A fall of a fief may have gone unseen",
 	}
 }

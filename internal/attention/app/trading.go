@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/arkadiuss/openfief/internal/attention"
+	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
 )
 
@@ -60,6 +61,11 @@ type TradingGaps interface {
 	// UnwatchedOrders returns the accounts with orders that may be open at a broker the core
 	// has no trading connection to.
 	UnwatchedOrders(ctx context.Context) ([]UnwatchedOrders, error)
+	// UnwatchedFiefs returns the active fiefs whose drawdown limit can't be checked now, but
+	// for those UnvaluedFiefs is to tell of (D-246).
+	UnwatchedFiefs(ctx context.Context) ([]UnwatchedFief, error)
+	// UnjudgedDays returns the past days on which a fief had no value, each gap once.
+	UnjudgedDays(ctx context.Context) ([]UnjudgedDays, error)
 }
 
 // TradingReports reads what the broker reported that is no fief's. All of it stays.
@@ -191,6 +197,24 @@ type UnvaluedFief struct {
 	Since   time.Time
 }
 
+// UnwatchedFief is a fief whose drawdown limit is checked against nothing. Why is the reason
+// as the fiefs' records name it, empty when the check itself fails, and Symbol the
+// instrument's it is about, if any.
+type UnwatchedFief struct {
+	Account     ledger.AccountID
+	Fief        string
+	Why, Symbol string
+}
+
+// UnjudgedDays are the days from From on that follow each other and have no value, with the
+// reason of the first.
+type UnjudgedDays struct {
+	Account     ledger.AccountID
+	Fief        string
+	From        kernel.Date
+	Why, Symbol string
+}
+
 // TradingChecks are the checks of what agent trading needs the owner for: that nothing
 // of it stops, or trades past the agents, without the owner being told.
 func TradingChecks(t Trading) []Check {
@@ -211,6 +235,8 @@ func TradingChecks(t Trading) []Check {
 		tradingCheck(attention.KindAgentFailing, t.FailingAgents, sayFailing),
 		tradingCheck(attention.KindAgentNotWoken, t.UnwokenAgents, sayUnwoken),
 		tradingCheck(attention.KindFiefUnvalued, t.UnvaluedFiefs, sayUnvalued),
+		tradingCheck(attention.KindFiefUnwatched, t.UnwatchedFiefs, sayUnwatchedFief),
+		tradingCheck(attention.KindFiefUnjudged, t.UnjudgedDays, sayUnjudged),
 	}
 }
 
@@ -532,4 +558,52 @@ func sayUnvalued(f *UnvaluedFief) saying {
 		"So its highest value isn't known either: its drawdown limit can't be measured, and nothing suspends it for falling too far. "+
 		"Check that prices arrive for everything it holds, and suspend it yourself if you don't want to wait. This closes once its value is known.",
 		cut(f.Fief, maxNameInText), atText(f.Since))}
+}
+
+func sayUnwatchedFief(f *UnwatchedFief) saying {
+	return saying{subjectOf(f.Account, f.Fief), fmt.Sprintf("Fief %q trades while its drawdown limit can't be checked: %s. "+
+		"Nothing suspends it for falling too far meanwhile. %s Kill its agent if you don't want to wait. This closes once the limit is checked again.",
+		cut(f.Fief, maxNameInText), whyNoValue(f.Why, f.Symbol), afterNoValue(f.Why))}
+}
+
+// sayUnjudged names the first day alone: the last one moves on while the gap lasts, and each
+// new detail would tell the owner again.
+func sayUnjudged(d *UnjudgedDays) saying {
+	return saying{subjectOf(d.Account, d.Fief, d.From.String()), fmt.Sprintf("OpenFief doesn't know what fief %q was worth at the end of %s, nor of the days that follow it here without a value: %s. "+
+		"If the fief fell past its drawdown limit then, nothing suspended it. %s Look at what it holds and decide whether it goes on. This closes once the days have their values.",
+		cut(d.Fief, maxNameInText), d.From, whyNoValue(d.Why, d.Symbol), afterNoValue(d.Why))}
+}
+
+// whyNoValue says why a fief's value isn't known.
+func whyNoValue(why, symbol string) string {
+	of := cut(symbol, maxNameInText)
+	said, known := map[string]string{
+		"":                  "the check fails",
+		"no_price":          "no price of " + of + " is stored",
+		"price_too_old":     "the latest price of " + of + " is too old",
+		"other_currency":    "the price of " + of + " is in another currency than the fief's lease",
+		"no_calendar":       "OpenFief doesn't know the trading days of " + of,
+		"price_disputed":    "two sources disagree on the price of " + of,
+		"close_unconfirmed": "the latest price of " + of + " may still be corrected, and nothing newer came",
+		"close_missing":     "a day's price of " + of + " never came",
+		"no_history":        "what the fief held then was never stored",
+		"flow_unvalued":     "cash left the fief, and what it was worth then isn't known",
+	}[why]
+	if !known {
+		return "its value can't be worked out"
+	}
+	return said
+}
+
+// afterNoValue says what the owner can do about it.
+func afterNoValue(why string) string {
+	switch why {
+	case "":
+		return "Check the database's health."
+	case "price_disputed":
+		return "Compare the two prices and acknowledge the right one."
+	case "no_price", "price_too_old", "close_unconfirmed", "close_missing":
+		return "Check that prices arrive for everything it holds."
+	}
+	return "Look at the account at the broker."
 }

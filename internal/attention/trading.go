@@ -72,6 +72,14 @@ const (
 	// peak isn't and its drawdown limit can't be measured (D-272). It clears once the
 	// flow has its value. Subject: the account and the fief.
 	KindFiefUnvalued = "fief-value-unknown"
+	// KindFiefUnwatched is a fief that trades while its drawdown limit can't be checked, as
+	// its value now isn't known or its check fails (D-246). It clears once the limit is
+	// checked again. Subject: the account and the fief.
+	KindFiefUnwatched = "fief-limit-unchecked"
+	// KindFiefUnjudged is a past day, with those that follow it, on which a fief had no value,
+	// so that a fall then was never judged. It clears once the days have their values.
+	// Subject: the account, the fief and the first of the days.
+	KindFiefUnjudged = "fief-days-unjudged"
 )
 
 // TradingKinds returns every kind of what agent trading needs the owner for.
@@ -80,7 +88,7 @@ func TradingKinds() []Kind {
 		KindDirectTrade, KindOutsideFiefFill, KindFiefSuspended, KindOrderUnaccounted, KindFillKept,
 		KindBrokerReportUnbooked, KindComparisonLate, KindOrdersUnwatched, KindBrokerDifference, KindBrokerDifferenceLeft, KindKillStands,
 		KindAgentNotStopped, KindAgentEventsSetAside, KindAgentFailing,
-		KindAgentNotWoken, KindFiefUnvalued,
+		KindAgentNotWoken, KindFiefUnvalued, KindFiefUnwatched, KindFiefUnjudged,
 	}
 }
 

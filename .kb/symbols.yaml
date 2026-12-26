@@ -346259,3 +346259,412 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-trading-loops
+  - id: SYM-m1-cmd-core-drawdownwatch-watched
+    title: watched
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-each
+    title: drawdownWatch.each
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-unchecked
+    title: drawdownWatch.unchecked
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-unwatched
+    title: drawdownWatch.unwatched
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-unjudged
+    title: drawdownWatch.unjudged
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-drawdownwatch-watchedfiefs
+    title: watchedFiefs
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-cmd-core-drawdownwatch-limitcheck
+    title: limitCheck
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch
+    title: drawdownWatch
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-run
+    title: drawdownWatch.run
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-round
+    title: drawdownWatch.round
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-look
+    title: drawdownWatch.look
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-cmd-core-drawdownwatch-drawdownwatch-warn
+    title: drawdownWatch.warn
+    status: active
+    sourceFile: cmd/core/drawdownwatch.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-core-limits-watched
+  - id: SYM-m1-attention-app-trading-unwatchedfief
+    title: UnwatchedFief
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-attention-app-trading-unjudgeddays
+    title: UnjudgedDays
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-attention-app-trading-sayunwatchedfief
+    title: sayUnwatchedFief
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-attention-app-trading-sayunjudged
+    title: sayUnjudged
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-attention-app-trading-whynovalue
+    title: whyNoValue
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-attention-app-trading-afternovalue
+    title: afterNoValue
+    status: active
+    sourceFile: internal/attention/app/trading.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-attention-app-trading
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-unwatchedfiefs
+    title: fiefAttention.UnwatchedFiefs
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-unjudgeddays
+    title: fiefAttention.UnjudgedDays
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-drawdown-watch
+      - type: implements
+        target: REQ-attention-limits-unwatched
+  - id: SYM-m1-cmd-core-drawdownwatch-test-testthewatchtellsofanoutageonce
+    title: TestTheWatchTellsOfAnOutageOnce
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-scriptedlimits
+    title: scriptedLimits
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-scriptedlimits-followable
+    title: scriptedLimits.Followable
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-scriptedlimits-account
+    title: scriptedLimits.Account
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-scriptedlimits-check
+    title: scriptedLimits.Check
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-unknownfor
+    title: unknownFor
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-testafiefthatcannotbecheckedistoldof
+    title: TestAFiefThatCannotBeCheckedIsToldOf
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-cmd-core-drawdownwatch-test-drawdownwatch-want
+    title: drawdownWatch.want
+    status: active
+    sourceFile: cmd/core/drawdownwatch_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-drawdown-watch
+  - id: SYM-m1-attention-app-trading-test-faketrading-unwatchedfiefs
+    title: fakeTrading.UnwatchedFiefs
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-m1-attention-app-trading-test-faketrading-unjudgeddays
+    title: fakeTrading.UnjudgedDays
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading
+  - id: SYM-m1-attention-app-trading-test-march
+    title: march
+    status: active
+    sourceFile: internal/attention/app/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-246, D-267 and D-272 in section 4 of docs/DESIGN.md, with the coordinator session's brief on checking the drawdown limit, 2026-12-26
+      recorded_at: 2026-12-26T03:12:42.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-attention-app-trading

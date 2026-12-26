@@ -1665,3 +1665,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4eb4ab5689c7
+  - type: verified_by
+    from: SCEN-core-limits-watched
+    to: TEST-core-drawdown-watch
+    created_at: 2026-12-26T03:12:50.765Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d978673590e3

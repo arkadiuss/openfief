@@ -23,14 +23,19 @@ const gatewayEvery = time.Second
 // sameFailureEvery is how often a failure that goes on is logged again.
 const sameFailureEvery = 5 * time.Minute
 
-// run has the gateway work until ctx ends, and returns once every call it made has. What it
-// left is stored, so the next core goes on with it.
+// run has the gateway work and the drawdown limits checked until ctx ends, and returns once
+// every call they made has. What they left is stored, so the next core goes on with it.
 func (t *trading) run(ctx context.Context, log *slog.Logger) {
+	var loops sync.WaitGroup
 	quiet := newQuietFailures(log, time.Now)
-	t.gateway.Serve(ctx, gatewayEvery, func(err error) { quiet.failed(ctx, "the order gateway failed and tries again", err) })
+	loops.Go(func() { t.limits.run(ctx) })
+	loops.Go(func() {
+		t.gateway.Serve(ctx, gatewayEvery, func(err error) { quiet.failed(ctx, "the order gateway failed and tries again", err) })
+	})
+	loops.Wait()
 }
 
-// startTrading runs the gateway in the background, or says what trading that is off leaves
+// startTrading runs the trading's loops in the background, or says what trading that is off leaves
 // open at a broker.
 func (c *core) startTrading(ctx context.Context, pool *pgxpool.Pool, log *slog.Logger) {
 	if c.trading == nil {
@@ -73,7 +78,7 @@ func tradingChecks(pool *pgxpool.Pool, t *trading, params executionapp.GatewayPa
 	fitting, _ := params.Fit()
 	db := joined(pool)
 	return attentionapp.TradingChecks(&fiefAttention{
-		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noWakes{}, trading: t.connections, stale: fitting.Stale, now: now,
+		fiefs: fiefspg.New(db), orders: executionpg.New(db), wakes: noWakes{}, limits: t.limits, trading: t.connections, stale: fitting.Stale, now: now,
 	})
 }
 
