@@ -18,7 +18,7 @@
 //
 // What a refused call says. Before it answers, the core checks that the caller
 // is the very install the fief is leased to and may act on it (D-261), that
-// agents may run (D-212), that no kill stands (D-275), that the fief is active
+// agents may run (D-212), that no kill stands or came during the wake (D-275), that the fief is active
 // (D-239) and that the wake is still running. A call fails with:
 //   - UNAUTHENTICATED without a valid token.
 //   - PERMISSION_DENIED when the caller is no agent, has no fief or isn't the
@@ -139,6 +139,9 @@ service AgentToolsService {
   // returns it as it is then. One that is no order yet ends at once. The order
   // of any other is cancelled, which takes a while and may come too late: what
   // is filled by then stays. Withdrawing one that has ended changes nothing.
+  // Neither does withdrawing one in FIEF_MODE_MANUAL that the owner has placed by
+  // hand, or for which a transaction waits for the owner's answer (D-291): only
+  // the owner can cancel that order.
   rpc WithdrawIntent(WithdrawIntentRequest) returns (WithdrawIntentResponse);
 }
 
@@ -149,7 +152,8 @@ enum CallRefusalReason {
   CALL_REFUSAL_REASON_WAKE_OVER = 1;
   // Agents are switched off.
   CALL_REFUSAL_REASON_AGENTS_OFF = 2;
-  // A kill stands over the fief.
+  // A kill stands over the fief, or one came during the wake, also when the owner
+  // has cleared it since.
   CALL_REFUSAL_REASON_KILLED = 3;
   // The fief isn't active.
   CALL_REFUSAL_REASON_FIEF_NOT_ACTIVE = 4;
@@ -193,7 +197,7 @@ message Wake {
   google.protobuf.Timestamp due_at = 3;
   // Whether the prices of the day it was due on hadn't arrived when it started.
   bool prices_missing = 4;
-  // When its time is up: calls are refused from then on.
+  // When its time is up: calls are refused from then on. Always set.
   google.protobuf.Timestamp ends_at = 5;
   // What happened since the agent was last told, oldest first. An agent may be
   // told of the same event in more than one wake.
@@ -294,6 +298,9 @@ message FiefLimits {
   // How far the fief's value may fall from its highest so far, in percent: then
   // the fief is suspended.
   string drawdown_limit_percent = 7;
+  // The most the lease may grow to when what the fief gains raises it (D-237,
+  // D-265). Unset when gains go back to the owner's sleeve instead.
+  Money lease_ceiling = 8;
 }
 
 // RateLimit is how many intents an agent may send in any span of time that long.
@@ -384,7 +391,9 @@ message SubmitIntentRequest {
   // has had while the fief followed it.
   int32 thesis_version = 7;
   // When the intent ends if it isn't filled; unset for the close of the trading
-  // session it is meant for (D-306).
+  // session it is meant for (D-306). In FIEF_MODE_MANUAL an intent the owner has
+  // placed by hand doesn't expire, and one they haven't marked as placed ends when
+  // the session after that one opens.
   google.protobuf.Timestamp expires_at = 8;
 }
 

@@ -18,7 +18,7 @@
 //
 // What a refused call says. Before it answers, the core checks that the caller
 // is the very install the fief is leased to and may act on it (D-261), that
-// agents may run (D-212), that no kill stands (D-275), that the fief is active
+// agents may run (D-212), that no kill stands or came during the wake (D-275), that the fief is active
 // (D-239) and that the wake is still running. A call fails with:
 //   - UNAUTHENTICATED without a valid token.
 //   - PERMISSION_DENIED when the caller is no agent, has no fief or isn't the
@@ -81,7 +81,8 @@ const (
 	CallRefusalReason_CALL_REFUSAL_REASON_WAKE_OVER CallRefusalReason = 1
 	// Agents are switched off.
 	CallRefusalReason_CALL_REFUSAL_REASON_AGENTS_OFF CallRefusalReason = 2
-	// A kill stands over the fief.
+	// A kill stands over the fief, or one came during the wake, also when the owner
+	// has cleared it since.
 	CallRefusalReason_CALL_REFUSAL_REASON_KILLED CallRefusalReason = 3
 	// The fief isn't active.
 	CallRefusalReason_CALL_REFUSAL_REASON_FIEF_NOT_ACTIVE CallRefusalReason = 4
@@ -972,7 +973,7 @@ type Wake struct {
 	DueAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=due_at,json=dueAt,proto3" json:"due_at,omitempty"`
 	// Whether the prices of the day it was due on hadn't arrived when it started.
 	PricesMissing bool `protobuf:"varint,4,opt,name=prices_missing,json=pricesMissing,proto3" json:"prices_missing,omitempty"`
-	// When its time is up: calls are refused from then on.
+	// When its time is up: calls are refused from then on. Always set.
 	EndsAt *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=ends_at,json=endsAt,proto3" json:"ends_at,omitempty"`
 	// What happened since the agent was last told, oldest first. An agent may be
 	// told of the same event in more than one wake.
@@ -1380,8 +1381,11 @@ type FiefLimits struct {
 	// How far the fief's value may fall from its highest so far, in percent: then
 	// the fief is suspended.
 	DrawdownLimitPercent string `protobuf:"bytes,7,opt,name=drawdown_limit_percent,json=drawdownLimitPercent,proto3" json:"drawdown_limit_percent,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	// The most the lease may grow to when what the fief gains raises it (D-237,
+	// D-265). Unset when gains go back to the owner's sleeve instead.
+	LeaseCeiling  *Money `protobuf:"bytes,8,opt,name=lease_ceiling,json=leaseCeiling,proto3" json:"lease_ceiling,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *FiefLimits) Reset() {
@@ -1461,6 +1465,13 @@ func (x *FiefLimits) GetDrawdownLimitPercent() string {
 		return x.DrawdownLimitPercent
 	}
 	return ""
+}
+
+func (x *FiefLimits) GetLeaseCeiling() *Money {
+	if x != nil {
+		return x.LeaseCeiling
+	}
+	return nil
 }
 
 // RateLimit is how many intents an agent may send in any span of time that long.
@@ -1968,7 +1979,9 @@ type SubmitIntentRequest struct {
 	// has had while the fief followed it.
 	ThesisVersion int32 `protobuf:"varint,7,opt,name=thesis_version,json=thesisVersion,proto3" json:"thesis_version,omitempty"`
 	// When the intent ends if it isn't filled; unset for the close of the trading
-	// session it is meant for (D-306).
+	// session it is meant for (D-306). In FIEF_MODE_MANUAL an intent the owner has
+	// placed by hand doesn't expire, and one they haven't marked as placed ends when
+	// the session after that one opens.
 	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2720,7 +2733,7 @@ const file_openfief_agent_v1_agent_proto_rawDesc = "" +
 	"instrument\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\tR\bquantity\x12-\n" +
 	"\x12available_quantity\x18\x03 \x01(\tR\x11availableQuantity\x12,\n" +
-	"\x04cost\x18\x04 \x01(\v2\x18.openfief.agent.v1.MoneyR\x04cost\"\x87\x03\n" +
+	"\x04cost\x18\x04 \x01(\v2\x18.openfief.agent.v1.MoneyR\x04cost\"\xc6\x03\n" +
 	"\n" +
 	"FiefLimits\x12-\n" +
 	"\x05sides\x18\x01 \x03(\x0e2\x17.openfief.agent.v1.SideR\x05sides\x121\n" +
@@ -2731,7 +2744,8 @@ const file_openfief_agent_v1_agent_proto_rawDesc = "" +
 	"\n" +
 	"rate_limit\x18\x05 \x01(\v2\x1c.openfief.agent.v1.RateLimitR\trateLimit\x12;\n" +
 	"\fmin_turnover\x18\x06 \x01(\v2\x18.openfief.agent.v1.MoneyR\vminTurnover\x124\n" +
-	"\x16drawdown_limit_percent\x18\a \x01(\tR\x14drawdownLimitPercent\"_\n" +
+	"\x16drawdown_limit_percent\x18\a \x01(\tR\x14drawdownLimitPercent\x12=\n" +
+	"\rlease_ceiling\x18\b \x01(\v2\x18.openfief.agent.v1.MoneyR\fleaseCeiling\"_\n" +
 	"\tRateLimit\x12\x1f\n" +
 	"\vmax_intents\x18\x01 \x01(\x05R\n" +
 	"maxIntents\x121\n" +
@@ -2985,58 +2999,59 @@ var file_openfief_agent_v1_agent_proto_depIdxs = []int32{
 	42, // 17: openfief.agent.v1.FiefLimits.expires_at:type_name -> google.protobuf.Timestamp
 	23, // 18: openfief.agent.v1.FiefLimits.rate_limit:type_name -> openfief.agent.v1.RateLimit
 	14, // 19: openfief.agent.v1.FiefLimits.min_turnover:type_name -> openfief.agent.v1.Money
-	43, // 20: openfief.agent.v1.RateLimit.window:type_name -> google.protobuf.Duration
-	20, // 21: openfief.agent.v1.GetFiefResponse.fief:type_name -> openfief.agent.v1.Fief
-	4,  // 22: openfief.agent.v1.Thesis.horizon:type_name -> openfief.agent.v1.Horizon
-	26, // 23: openfief.agent.v1.GetThesisResponse.thesis:type_name -> openfief.agent.v1.Thesis
-	15, // 24: openfief.agent.v1.ListPricesRequest.instrument:type_name -> openfief.agent.v1.Instrument
-	14, // 25: openfief.agent.v1.DailyPrice.close:type_name -> openfief.agent.v1.Money
-	30, // 26: openfief.agent.v1.ListPricesResponse.prices:type_name -> openfief.agent.v1.DailyPrice
-	15, // 27: openfief.agent.v1.SubmitIntentRequest.instrument:type_name -> openfief.agent.v1.Instrument
-	5,  // 28: openfief.agent.v1.SubmitIntentRequest.side:type_name -> openfief.agent.v1.Side
-	14, // 29: openfief.agent.v1.SubmitIntentRequest.limit_price:type_name -> openfief.agent.v1.Money
-	42, // 30: openfief.agent.v1.SubmitIntentRequest.expires_at:type_name -> google.protobuf.Timestamp
-	34, // 31: openfief.agent.v1.SubmitIntentResponse.intent:type_name -> openfief.agent.v1.Intent
-	6,  // 32: openfief.agent.v1.SubmitIntentResponse.refusal:type_name -> openfief.agent.v1.IntentRefusal
-	15, // 33: openfief.agent.v1.Intent.instrument:type_name -> openfief.agent.v1.Instrument
-	5,  // 34: openfief.agent.v1.Intent.side:type_name -> openfief.agent.v1.Side
-	14, // 35: openfief.agent.v1.Intent.limit_price:type_name -> openfief.agent.v1.Money
-	42, // 36: openfief.agent.v1.Intent.submitted_at:type_name -> google.protobuf.Timestamp
-	42, // 37: openfief.agent.v1.Intent.expires_at:type_name -> google.protobuf.Timestamp
-	7,  // 38: openfief.agent.v1.Intent.status:type_name -> openfief.agent.v1.IntentStatus
-	8,  // 39: openfief.agent.v1.Intent.end_reason:type_name -> openfief.agent.v1.IntentEndReason
-	35, // 40: openfief.agent.v1.Intent.fills:type_name -> openfief.agent.v1.Fill
-	14, // 41: openfief.agent.v1.Fill.price:type_name -> openfief.agent.v1.Money
-	14, // 42: openfief.agent.v1.Fill.fee:type_name -> openfief.agent.v1.Money
-	42, // 43: openfief.agent.v1.Fill.filled_at:type_name -> google.protobuf.Timestamp
-	34, // 44: openfief.agent.v1.GetIntentResponse.intent:type_name -> openfief.agent.v1.Intent
-	34, // 45: openfief.agent.v1.ListIntentsResponse.intents:type_name -> openfief.agent.v1.Intent
-	34, // 46: openfief.agent.v1.WithdrawIntentResponse.intent:type_name -> openfief.agent.v1.Intent
-	9,  // 47: openfief.agent.v1.AgentService.Wake:input_type -> openfief.agent.v1.WakeRequest
-	11, // 48: openfief.agent.v1.AgentService.Stop:input_type -> openfief.agent.v1.StopRequest
-	18, // 49: openfief.agent.v1.AgentToolsService.GetWake:input_type -> openfief.agent.v1.GetWakeRequest
-	24, // 50: openfief.agent.v1.AgentToolsService.GetFief:input_type -> openfief.agent.v1.GetFiefRequest
-	27, // 51: openfief.agent.v1.AgentToolsService.GetThesis:input_type -> openfief.agent.v1.GetThesisRequest
-	29, // 52: openfief.agent.v1.AgentToolsService.ListPrices:input_type -> openfief.agent.v1.ListPricesRequest
-	32, // 53: openfief.agent.v1.AgentToolsService.SubmitIntent:input_type -> openfief.agent.v1.SubmitIntentRequest
-	36, // 54: openfief.agent.v1.AgentToolsService.GetIntent:input_type -> openfief.agent.v1.GetIntentRequest
-	38, // 55: openfief.agent.v1.AgentToolsService.ListIntents:input_type -> openfief.agent.v1.ListIntentsRequest
-	40, // 56: openfief.agent.v1.AgentToolsService.WithdrawIntent:input_type -> openfief.agent.v1.WithdrawIntentRequest
-	10, // 57: openfief.agent.v1.AgentService.Wake:output_type -> openfief.agent.v1.WakeResponse
-	12, // 58: openfief.agent.v1.AgentService.Stop:output_type -> openfief.agent.v1.StopResponse
-	19, // 59: openfief.agent.v1.AgentToolsService.GetWake:output_type -> openfief.agent.v1.GetWakeResponse
-	25, // 60: openfief.agent.v1.AgentToolsService.GetFief:output_type -> openfief.agent.v1.GetFiefResponse
-	28, // 61: openfief.agent.v1.AgentToolsService.GetThesis:output_type -> openfief.agent.v1.GetThesisResponse
-	31, // 62: openfief.agent.v1.AgentToolsService.ListPrices:output_type -> openfief.agent.v1.ListPricesResponse
-	33, // 63: openfief.agent.v1.AgentToolsService.SubmitIntent:output_type -> openfief.agent.v1.SubmitIntentResponse
-	37, // 64: openfief.agent.v1.AgentToolsService.GetIntent:output_type -> openfief.agent.v1.GetIntentResponse
-	39, // 65: openfief.agent.v1.AgentToolsService.ListIntents:output_type -> openfief.agent.v1.ListIntentsResponse
-	41, // 66: openfief.agent.v1.AgentToolsService.WithdrawIntent:output_type -> openfief.agent.v1.WithdrawIntentResponse
-	57, // [57:67] is the sub-list for method output_type
-	47, // [47:57] is the sub-list for method input_type
-	47, // [47:47] is the sub-list for extension type_name
-	47, // [47:47] is the sub-list for extension extendee
-	0,  // [0:47] is the sub-list for field type_name
+	14, // 20: openfief.agent.v1.FiefLimits.lease_ceiling:type_name -> openfief.agent.v1.Money
+	43, // 21: openfief.agent.v1.RateLimit.window:type_name -> google.protobuf.Duration
+	20, // 22: openfief.agent.v1.GetFiefResponse.fief:type_name -> openfief.agent.v1.Fief
+	4,  // 23: openfief.agent.v1.Thesis.horizon:type_name -> openfief.agent.v1.Horizon
+	26, // 24: openfief.agent.v1.GetThesisResponse.thesis:type_name -> openfief.agent.v1.Thesis
+	15, // 25: openfief.agent.v1.ListPricesRequest.instrument:type_name -> openfief.agent.v1.Instrument
+	14, // 26: openfief.agent.v1.DailyPrice.close:type_name -> openfief.agent.v1.Money
+	30, // 27: openfief.agent.v1.ListPricesResponse.prices:type_name -> openfief.agent.v1.DailyPrice
+	15, // 28: openfief.agent.v1.SubmitIntentRequest.instrument:type_name -> openfief.agent.v1.Instrument
+	5,  // 29: openfief.agent.v1.SubmitIntentRequest.side:type_name -> openfief.agent.v1.Side
+	14, // 30: openfief.agent.v1.SubmitIntentRequest.limit_price:type_name -> openfief.agent.v1.Money
+	42, // 31: openfief.agent.v1.SubmitIntentRequest.expires_at:type_name -> google.protobuf.Timestamp
+	34, // 32: openfief.agent.v1.SubmitIntentResponse.intent:type_name -> openfief.agent.v1.Intent
+	6,  // 33: openfief.agent.v1.SubmitIntentResponse.refusal:type_name -> openfief.agent.v1.IntentRefusal
+	15, // 34: openfief.agent.v1.Intent.instrument:type_name -> openfief.agent.v1.Instrument
+	5,  // 35: openfief.agent.v1.Intent.side:type_name -> openfief.agent.v1.Side
+	14, // 36: openfief.agent.v1.Intent.limit_price:type_name -> openfief.agent.v1.Money
+	42, // 37: openfief.agent.v1.Intent.submitted_at:type_name -> google.protobuf.Timestamp
+	42, // 38: openfief.agent.v1.Intent.expires_at:type_name -> google.protobuf.Timestamp
+	7,  // 39: openfief.agent.v1.Intent.status:type_name -> openfief.agent.v1.IntentStatus
+	8,  // 40: openfief.agent.v1.Intent.end_reason:type_name -> openfief.agent.v1.IntentEndReason
+	35, // 41: openfief.agent.v1.Intent.fills:type_name -> openfief.agent.v1.Fill
+	14, // 42: openfief.agent.v1.Fill.price:type_name -> openfief.agent.v1.Money
+	14, // 43: openfief.agent.v1.Fill.fee:type_name -> openfief.agent.v1.Money
+	42, // 44: openfief.agent.v1.Fill.filled_at:type_name -> google.protobuf.Timestamp
+	34, // 45: openfief.agent.v1.GetIntentResponse.intent:type_name -> openfief.agent.v1.Intent
+	34, // 46: openfief.agent.v1.ListIntentsResponse.intents:type_name -> openfief.agent.v1.Intent
+	34, // 47: openfief.agent.v1.WithdrawIntentResponse.intent:type_name -> openfief.agent.v1.Intent
+	9,  // 48: openfief.agent.v1.AgentService.Wake:input_type -> openfief.agent.v1.WakeRequest
+	11, // 49: openfief.agent.v1.AgentService.Stop:input_type -> openfief.agent.v1.StopRequest
+	18, // 50: openfief.agent.v1.AgentToolsService.GetWake:input_type -> openfief.agent.v1.GetWakeRequest
+	24, // 51: openfief.agent.v1.AgentToolsService.GetFief:input_type -> openfief.agent.v1.GetFiefRequest
+	27, // 52: openfief.agent.v1.AgentToolsService.GetThesis:input_type -> openfief.agent.v1.GetThesisRequest
+	29, // 53: openfief.agent.v1.AgentToolsService.ListPrices:input_type -> openfief.agent.v1.ListPricesRequest
+	32, // 54: openfief.agent.v1.AgentToolsService.SubmitIntent:input_type -> openfief.agent.v1.SubmitIntentRequest
+	36, // 55: openfief.agent.v1.AgentToolsService.GetIntent:input_type -> openfief.agent.v1.GetIntentRequest
+	38, // 56: openfief.agent.v1.AgentToolsService.ListIntents:input_type -> openfief.agent.v1.ListIntentsRequest
+	40, // 57: openfief.agent.v1.AgentToolsService.WithdrawIntent:input_type -> openfief.agent.v1.WithdrawIntentRequest
+	10, // 58: openfief.agent.v1.AgentService.Wake:output_type -> openfief.agent.v1.WakeResponse
+	12, // 59: openfief.agent.v1.AgentService.Stop:output_type -> openfief.agent.v1.StopResponse
+	19, // 60: openfief.agent.v1.AgentToolsService.GetWake:output_type -> openfief.agent.v1.GetWakeResponse
+	25, // 61: openfief.agent.v1.AgentToolsService.GetFief:output_type -> openfief.agent.v1.GetFiefResponse
+	28, // 62: openfief.agent.v1.AgentToolsService.GetThesis:output_type -> openfief.agent.v1.GetThesisResponse
+	31, // 63: openfief.agent.v1.AgentToolsService.ListPrices:output_type -> openfief.agent.v1.ListPricesResponse
+	33, // 64: openfief.agent.v1.AgentToolsService.SubmitIntent:output_type -> openfief.agent.v1.SubmitIntentResponse
+	37, // 65: openfief.agent.v1.AgentToolsService.GetIntent:output_type -> openfief.agent.v1.GetIntentResponse
+	39, // 66: openfief.agent.v1.AgentToolsService.ListIntents:output_type -> openfief.agent.v1.ListIntentsResponse
+	41, // 67: openfief.agent.v1.AgentToolsService.WithdrawIntent:output_type -> openfief.agent.v1.WithdrawIntentResponse
+	58, // [58:68] is the sub-list for method output_type
+	48, // [48:58] is the sub-list for method input_type
+	48, // [48:48] is the sub-list for extension type_name
+	48, // [48:48] is the sub-list for extension extendee
+	0,  // [0:48] is the sub-list for field type_name
 }
 
 func init() { file_openfief_agent_v1_agent_proto_init() }

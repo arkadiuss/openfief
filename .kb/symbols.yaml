@@ -370347,3 +370347,17 @@ symbols:
         target: TEST-sdk-go-serve-agent
       - type: implements
         target: REQ-agent-contract-messages
+  - id: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getleaseceiling
+    title: FiefLimits.GetLeaseCeiling
+    status: active
+    sourceFile: sdk/go/gen/openfief/agent/v1/agent.pb.go
+    origin:
+      kind: agent
+      ref: Author decisions D-206, D-237, D-240, D-253, D-265 and D-300 in docs/DESIGN.md, with the coordinator session's brief on the agent contract, 2026-12-26
+      recorded_at: 2026-12-26T22:42:43.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-sdk-go-serve-agent
+      - type: implements
+        target: REQ-agent-contract-messages

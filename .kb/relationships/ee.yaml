@@ -1665,3 +1665,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-feed41b9ae1c
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getleaseceiling
+    to: REQ-agent-contract-messages
+    created_at: 2026-12-26T22:43:09.167Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e302f3f76589
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-agent-v1-agent-pb-fieflimits-getleaseceiling
+    to: TEST-sdk-go-serve-agent
+    created_at: 2026-12-26T22:43:09.623Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-79881e01dcd8

@@ -19,7 +19,7 @@ An [agent](../glossary.md) is a [plugin](plugins.md) that works on one [thesis](
 
 **An agent names no fief.** Every call to the core carries the ID of the [wake](../glossary.md) it is made in and nothing else about the caller. The core knows from the plugin's identity which fief it is, so an agent has no way to ask about another one. A wake ID that isn't its own is refused in the same words as one that never existed.
 
-**Every limit is open to it.** An agent may read each limit the owner set for its fief: the instruments, the sides, the most one buy may be worth, the expiry, the price band, the rate limit, the least turnover and the drawdown limit. Knowing them changes nothing about whether they hold. It spares the agent from guessing at them with intents that are rejected.
+**Every limit is open to it.** An agent may read each limit the owner set for its fief: the instruments, the sides, the most one buy may be worth, the expiry, the price band, the rate limit, the least turnover, the drawdown limit and, when gains raise the lease, how far they may (D-237). Knowing them changes nothing about whether they hold. It spares the agent from guessing at them with intents that are rejected.
 
 **What it is never told.** The contract has no field for the broker or the account behind the gateway (D-300), for another fief, or for the owner's own sales. It has no broker IDs either: an agent knows its orders by its own intents.
 
@@ -53,7 +53,7 @@ An agent that couldn't read its wake answers `ABORTED`, and one that already wor
 
 ### What a refused call says
 
-The core tells the fief's own agent why it may not call now, as a `CallRefusal` in the error's details: the wake is over, agents are off, a kill stands, or the fief isn't active. Anyone else gets `PERMISSION_DENIED` with one text for every reason. The comment at the top of [agent.proto](../../proto/openfief/agent/v1/agent.proto) lists the codes.
+The core tells the fief's own agent why it may not call now, as a `CallRefusal` in the error's details: the wake is over, agents are off, a kill stands or came during the wake, or the fief isn't active. Anyone else gets `PERMISSION_DENIED` with one text for every reason. The comment at the top of [agent.proto](../../proto/openfief/agent/v1/agent.proto) lists the codes.
 
 An intent has two kinds of "no", and they are answers rather than errors:
 

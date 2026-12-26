@@ -18,7 +18,7 @@
 //
 // What a refused call says. Before it answers, the core checks that the caller
 // is the very install the fief is leased to and may act on it (D-261), that
-// agents may run (D-212), that no kill stands (D-275), that the fief is active
+// agents may run (D-212), that no kill stands or came during the wake (D-275), that the fief is active
 // (D-239) and that the wake is still running. A call fails with:
 //   - UNAUTHENTICATED without a valid token.
 //   - PERMISSION_DENIED when the caller is no agent, has no fief or isn't the
@@ -270,6 +270,9 @@ type AgentToolsServiceClient interface {
 	// returns it as it is then. One that is no order yet ends at once. The order
 	// of any other is cancelled, which takes a while and may come too late: what
 	// is filled by then stays. Withdrawing one that has ended changes nothing.
+	// Neither does withdrawing one in FIEF_MODE_MANUAL that the owner has placed by
+	// hand, or for which a transaction waits for the owner's answer (D-291): only
+	// the owner can cancel that order.
 	WithdrawIntent(context.Context, *connect.Request[v1.WithdrawIntentRequest]) (*connect.Response[v1.WithdrawIntentResponse], error)
 }
 
@@ -421,6 +424,9 @@ type AgentToolsServiceHandler interface {
 	// returns it as it is then. One that is no order yet ends at once. The order
 	// of any other is cancelled, which takes a while and may come too late: what
 	// is filled by then stays. Withdrawing one that has ended changes nothing.
+	// Neither does withdrawing one in FIEF_MODE_MANUAL that the owner has placed by
+	// hand, or for which a transaction waits for the owner's answer (D-291): only
+	// the owner can cancel that order.
 	WithdrawIntent(context.Context, *connect.Request[v1.WithdrawIntentRequest]) (*connect.Response[v1.WithdrawIntentResponse], error)
 }
 
