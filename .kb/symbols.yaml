@@ -323737,13 +323737,13 @@ symbols:
       - type: executable_for
         target: TEST-core-wakes-blame
   - id: SYM-orch-internal-orchestration-decide-stateblock
-    title: stateBlock
+    title: Authority.stateBlock
     status: active
     sourceFile: internal/orchestration/decide.go
     origin:
       kind: agent
-      ref: Author decisions D-211, D-212 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's answers on how long events and wakes are kept, 2026-12-25
-      recorded_at: 2026-12-25T02:08:15.342Z
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:44:33.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -362918,14 +362918,16 @@ symbols:
     sourceFile: cmd/core/fiefwakes.go
     origin:
       kind: agent
-      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
-      recorded_at: 2026-12-26T07:35:26.000Z
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
         target: TEST-core-fief-wakes-gate
       - type: implements
         target: REQ-core-fief-activation
+      - type: implements
+        target: REQ-orchestration-asleep
   - id: SYM-m1-attention-app-trading-lostagent
     title: LostAgent
     status: active
@@ -362999,17 +363001,6 @@ symbols:
         target: TEST-core-fief-wakes-gate
   - id: SYM-m1-cmd-core-fiefwakes-test-scriptedrights-agentmayact
     title: scriptedRights.AgentMayAct
-    status: active
-    sourceFile: cmd/core/fiefwakes_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-212, D-239 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's brief on joining the fiefs' parts, 2026-12-26
-      recorded_at: 2026-12-26T07:35:26.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-core-fief-wakes-gate
-  - id: SYM-m1-cmd-core-fiefwakes-test-testnoagentiswokenbeforeitmayact
-    title: TestNoAgentIsWokenBeforeItMayAct
     status: active
     sourceFile: cmd/core/fiefwakes_test.go
     origin:
@@ -363252,3 +363243,60 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-app-follow
+  - id: SYM-m1-cmd-core-fiefwakes-test-scriptedlease
+    title: scriptedLease
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wakes-gate
+  - id: SYM-m1-cmd-core-fiefwakes-test-scriptedlease-sameagent
+    title: scriptedLease.SameAgent
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wakes-gate
+  - id: SYM-m1-cmd-core-fiefwakes-test-testnoagentiswokenforafiefthatisnotitsown
+    title: TestNoAgentIsWokenForAFiefThatIsNotItsOwn
+    status: active
+    sourceFile: cmd/core/fiefwakes_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-wakes-gate
+  - id: SYM-m1-cmd-core-wakes-blame-test-testagentofafiefthatisnotitsownisstopped
+    title: TestAgentOfAFiefThatIsNotItsOwnIsStopped
+    status: active
+    sourceFile: cmd/core/wakes_blame_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wakes-blame
+  - id: SYM-m1-cmd-core-wakeattention-unwoken-test-testafiefwithanotheragenthidesnoother
+    title: TestAFiefWithAnotherAgentHidesNoOther
+    status: active
+    sourceFile: cmd/core/wakeattention_unwoken_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-212, D-239, D-260 and D-261 in section 4 of docs/DESIGN.md, with the coordinator session's review finding on a fief that isn't its agent's, 2026-12-26
+      recorded_at: 2026-12-26T14:32:16.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-wake-attention-unwoken

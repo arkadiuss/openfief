@@ -154,7 +154,7 @@ func everything(name string) *fakeTrading {
 		late:    []app.LateComparison{{Account: "a"}, {Account: "b", Last: at}},
 		kills:   []app.StandingKill{{Since: at, Finished: true}, {Agent: name, Since: at}, {Sleeve: name, Since: at, Finished: true}},
 	}
-	for _, why := range []string{"", "agents_off", "no_permissions", "kill", "fief_over", "core_lost", "agent", "unheard_of"} {
+	for _, why := range []string{"", "agents_off", "no_permissions", "kill", "fief_over", "agent_lost", "not_granted", "core_lost", "agent", "unheard_of"} {
 		f.unstopped = append(f.unstopped, app.UnstoppedAgent{Fief: name + why, Agent: name, Since: at, Why: why})
 	}
 	f.failing = []app.FailingAgent{{Fief: name, Since: at}}

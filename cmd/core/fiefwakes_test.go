@@ -13,6 +13,7 @@ import (
 	fiefsapp "github.com/arkadiuss/openfief/internal/fiefs/app"
 	"github.com/arkadiuss/openfief/internal/identity"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	"github.com/arkadiuss/openfief/internal/orchestration"
 	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 	"github.com/arkadiuss/openfief/internal/thesis"
 	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
@@ -177,7 +178,11 @@ func TestFiefsAsTheWakesSeeThem(t *testing.T) {
 			t.Errorf("%s is %s and active since %v", id, state, got.ActiveSince)
 		}
 		got.ActiveSince = time.Time{}
-		if diff := cmp.Diff(orchestrationapp.FiefView{Agent: "agent-1", State: state, Horizon: horizon}, got); diff != "" {
+		told := orchestrationapp.FiefView{Agent: "agent-1", State: state, Horizon: horizon}
+		if state == fiefs.StateActive {
+			told.Leased, told.Granted = orchestration.Yes, orchestration.Yes
+		}
+		if diff := cmp.Diff(told, got); diff != "" {
 			t.Errorf("%s (-want +got):\n%s", id, diff)
 		}
 	}
@@ -228,30 +233,46 @@ func (r *scriptedRights) AgentMayAct(_ context.Context, agent identity.AgentID, 
 	return r.may && agent == "agent-1" && of.Kind == identity.FiefRecordFief && of.ID != "", r.err
 }
 
-// TestNoAgentIsWokenBeforeItMayAct has an active fief that SpiceDB doesn't have yet, or that it
-// can't be asked of: its agent isn't told of to the wakes, which try again. A suspended fief is
-// told of all the same, so that an agent that runs is stopped.
-func TestNoAgentIsWokenBeforeItMayAct(t *testing.T) {
+// scriptedLease is what the fiefs say of every fief's agent.
+type scriptedLease struct{ err error }
+
+func (l *scriptedLease) SameAgent(context.Context, *fiefsapp.Record) error { return l.err }
+
+// TestNoAgentIsWokenForAFiefThatIsNotItsOwn has an active fief whose agent is gone or replaced,
+// that SpiceDB doesn't have yet, or of which either can't be asked: the wakes are told which, and
+// only what can't be asked is an error, which may pass. A suspended fief is told of whatever
+// they say, so that an agent that runs is stopped.
+func TestNoAgentIsWokenForAFiefThatIsNotItsOwn(t *testing.T) {
 	t.Parallel()
 	f := newLedgerFixture(t)
-	theses, rights := thesispg.New(joined(f.pool)), &scriptedRights{}
-	seen := &followedFiefs{fiefs: f.store, theses: theses, agents: f.fiefs, rights: rights}
+	theses, rights, lease := thesispg.New(joined(f.pool)), &scriptedRights{}, &scriptedLease{}
+	seen := &followedFiefs{fiefs: f.store, theses: theses, agents: lease, rights: rights}
 	noErr(t, "saving the thesis", theses.Save(t.Context(), testThesis, 0, f.at, draftSaying(t, "Demand lasts."), nil))
 	f.open(t, "fief-1", "500", fiefs.ModeAutotrade)
 	f.byHand = true
 	f.exec(t, "UPDATE fiefs.fief SET thesis_id = '"+testThesis+"'")
-	if _, err := seen.View(t.Context(), "fief-1"); !errors.Is(err, errNoRights) || errors.Is(err, orchestrationapp.ErrUnreadable) {
-		t.Errorf("before SpiceDB has the fief: %v, want errNoRights, which may pass", err)
+	const yes, no, unknown = orchestration.Yes, orchestration.No, orchestration.Unknown
+	for _, tt := range []struct {
+		name            string
+		lease           error
+		rights          scriptedRights
+		leased, granted orchestration.Answer
+		want            error
+	}{
+		{"before SpiceDB has the fief", nil, scriptedRights{}, yes, no, nil},
+		{"once SpiceDB has it", nil, scriptedRights{may: true}, yes, yes, nil},
+		{"its agent gone", fiefsapp.ErrAgentNotInstalled, scriptedRights{err: errDown}, no, unknown, nil},
+		{"its agent replaced", fiefsapp.ErrAgentReplaced, scriptedRights{err: errDown}, no, unknown, nil},
+		{"before the plugins are read", fiefsapp.ErrAgentUnknown, scriptedRights{may: true}, unknown, unknown, fiefsapp.ErrAgentUnknown},
+		{"without SpiceDB", nil, scriptedRights{err: errDown}, unknown, unknown, errDown},
+	} {
+		lease.err, *rights = tt.lease, tt.rights
+		view, err := seen.View(t.Context(), "fief-1")
+		if !errors.Is(err, tt.want) || errors.Is(err, orchestrationapp.ErrUnreadable) || view.Leased != tt.leased || view.Granted != tt.granted {
+			t.Errorf("%s: leased %v, granted %v, %v; want %v, %v, %v", tt.name, view.Leased, view.Granted, err, tt.leased, tt.granted, tt.want)
+		}
 	}
-	rights.err = errDown
-	if _, err := seen.View(t.Context(), "fief-1"); !errors.Is(err, errDown) || errors.Is(err, orchestrationapp.ErrUnreadable) {
-		t.Errorf("without SpiceDB: %v, want errDown, which may pass", err)
-	}
-	*rights = scriptedRights{may: true}
-	_, err := seen.View(t.Context(), "fief-1")
-	noErr(t, "once SpiceDB has it", err)
-	*rights = scriptedRights{}
-	_, err = f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
+	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
 	noErr(t, "suspending", err)
 	if view, err := seen.View(t.Context(), "fief-1"); err != nil || view.State != fiefs.StateSuspended {
 		t.Errorf("suspended: %+v, %v", view, err)

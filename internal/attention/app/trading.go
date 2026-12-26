@@ -559,6 +559,10 @@ func sayUnstopped(u *UnstoppedAgent) saying {
 		why = " because it was killed"
 	case "fief_over":
 		why = " because its fief is revoked or closed"
+	case "agent_lost":
+		why = " because its plugin was uninstalled or installed again, and the fief is leased to the one before"
+	case "not_granted":
+		why = " because the permission service (SpiceDB) doesn't let it act on its fief"
 	case "core_lost", "core_stopped":
 		why = " because the OpenFief process it worked for ended"
 	case "agent", "not_started":

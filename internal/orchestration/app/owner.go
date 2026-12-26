@@ -38,7 +38,7 @@ func (s *Wakes) Plan(ctx context.Context, fief fiefs.ID) (Plan, error) {
 		return Plan{}, fmt.Errorf("planning a fief's wakes: %w", err)
 	}
 	p := Plan{OwnerSet: f.Schedule != nil, EventWakes: capOf(&f)}
-	if p.Schedule, err = s.scheduleOf(&f, view, now); err != nil {
+	if p.Schedule, err = s.scheduleOf(&f, &view, now); err != nil {
 		return Plan{}, fmt.Errorf("planning a fief's wakes: %w", err)
 	}
 	if p.Next, err = s.next(ctx, fief, p.Schedule, now); err != nil {
@@ -55,7 +55,7 @@ func (s *Wakes) SetSchedule(ctx context.Context, session fiefsapp.OwnerSessionID
 	if err := schedule.Check(); err != nil {
 		return fmt.Errorf("setting a schedule: %w", err)
 	}
-	return s.set(ctx, session, fief, ChangeSchedule, func(ctx context.Context, f *Followed, view FiefView, now time.Time) (bool, error) {
+	return s.set(ctx, session, fief, ChangeSchedule, func(ctx context.Context, f *Followed, view *FiefView, now time.Time) (bool, error) {
 		if f.Schedule != nil && *f.Schedule == schedule {
 			return false, nil
 		}
@@ -81,7 +81,7 @@ func (s *Wakes) SetEventWakes(ctx context.Context, session fiefsapp.OwnerSession
 	if err := orchestration.CheckCap(eventWakes); err != nil {
 		return fmt.Errorf("setting the cap on event wakes: %w", err)
 	}
-	return s.set(ctx, session, fief, ChangeEventWakes, func(ctx context.Context, f *Followed, _ FiefView, _ time.Time) (bool, error) {
+	return s.set(ctx, session, fief, ChangeEventWakes, func(ctx context.Context, f *Followed, _ *FiefView, _ time.Time) (bool, error) {
 		if f.EventWakes != nil && *f.EventWakes == eventWakes {
 			return false, nil
 		}
@@ -91,7 +91,7 @@ func (s *Wakes) SetEventWakes(ctx context.Context, session fiefsapp.OwnerSession
 
 // storeSetting stores a setting of a fief whose row is held, and says whether that changed
 // anything.
-type storeSetting func(ctx context.Context, f *Followed, view FiefView, now time.Time) (bool, error)
+type storeSetting func(ctx context.Context, f *Followed, view *FiefView, now time.Time) (bool, error)
 
 // set stores a setting of the owner's with its audit entry, unless it is set already.
 func (s *Wakes) set(ctx context.Context, session fiefsapp.OwnerSessionID, fief fiefs.ID, kind ChangeKind, store storeSetting) error {
@@ -110,7 +110,7 @@ func (s *Wakes) set(ctx context.Context, session fiefsapp.OwnerSessionID, fief f
 		if err != nil {
 			return err //nolint:wrapcheck // inTx says what was being done
 		}
-		if changed, err := store(ctx, &held, view, now); err != nil || !changed {
+		if changed, err := store(ctx, &held, &view, now); err != nil || !changed {
 			return err
 		}
 		return s.Auditor.RecordChange(ctx, &Change{Kind: kind, Fief: fief, Session: owner.Session(), At: now})
