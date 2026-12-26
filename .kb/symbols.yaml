@@ -358725,13 +358725,13 @@ symbols:
       - type: executable_for
         target: TEST-plugins-token-cache-by-install
   - id: SYM-rights-internal-views-kube-plugins-plugins-installuid
-    title: Plugins.Install
+    title: Plugins.InstallUID
     status: active
     sourceFile: internal/views/kube/plugins.go
     origin:
       kind: agent
-      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
-      recorded_at: 2026-12-26T15:32:34.000Z
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -366792,63 +366792,6 @@ symbols:
         target: TEST-operator-installed-again
       - type: implements
         target: REQ-operator-installed-again
-  - id: SYM-m1-plugins-operator-reinstall-pluginreconciler-removeunlessof
-    title: PluginReconciler.removeUnlessOf
-    status: active
-    sourceFile: internal/plugins/operator/reinstall.go
-    origin:
-      kind: agent
-      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
-      recorded_at: 2026-12-26T15:32:34.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-operator-installed-again
-      - type: implements
-        target: REQ-operator-installed-again
-  - id: SYM-m1-plugins-app-tokencache-tokeninstall
-    title: TokenInstall
-    status: active
-    sourceFile: internal/plugins/app/tokencache.go
-    origin:
-      kind: agent
-      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
-      recorded_at: 2026-12-26T15:32:34.000Z
-    symbol_role: type-shape
-    granularity_reason: module-level-behavior
-    relationships:
-      - type: covered_by
-        target: TEST-plugins-token-cache-by-install
-      - type: implements
-        target: REQ-operator-installed-again
-  - id: SYM-m1-plugins-app-tokencache-cachingtokenreviewer-review
-    title: CachingTokenReviewer.review
-    status: active
-    sourceFile: internal/plugins/app/tokencache.go
-    origin:
-      kind: agent
-      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
-      recorded_at: 2026-12-26T15:32:34.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-plugins-token-cache-by-install
-      - type: implements
-        target: REQ-operator-installed-again
-  - id: SYM-m1-plugins-app-tokencache-tokenissued
-    title: tokenIssued
-    status: active
-    sourceFile: internal/plugins/app/tokencache.go
-    origin:
-      kind: agent
-      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
-      recorded_at: 2026-12-26T15:32:34.000Z
-    symbol_role: behavioral
-    relationships:
-      - type: covered_by
-        target: TEST-plugins-token-cache-by-install
-      - type: implements
-        target: REQ-operator-installed-again
   - id: SYM-m1-plugins-operator-reinstall-test-testinstalledagain
     title: testInstalledAgain
     status: active
@@ -366996,28 +366939,6 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-plugins-token-cache-by-install
-  - id: SYM-m1-plugins-app-tokencache-test-jwtissued
-    title: jwtIssued
-    status: active
-    sourceFile: internal/plugins/app/tokencache_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
-      recorded_at: 2026-12-26T15:32:34.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-plugins-token-cache-by-install
-  - id: SYM-m1-plugins-app-tokencache-test-testtokenofanearlierinstallisrefused
-    title: TestTokenOfAnEarlierInstallIsRefused
-    status: active
-    sourceFile: internal/plugins/app/tokencache_test.go
-    origin:
-      kind: agent
-      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review finding N-1 on a replaced plugin's token, relayed by the coordinator session, 2026-12-26
-      recorded_at: 2026-12-26T15:32:34.000Z
-    relationships:
-      - type: executable_for
-        target: TEST-plugins-token-cache-by-install
   - id: SYM-honest-cmd-core-fiefwaiting-fiefpages-fiefof
     title: fiefPages.fiefOf
     status: active
@@ -367120,3 +367041,306 @@ symbols:
         target: TEST-views-fief-waiting
       - type: implements
         target: REQ-ui-fief-waiting-said
+  - id: SYM-m1-cmd-core-tradingapprovals-tradingapprovals
+    title: tradingApprovals
+    status: active
+    sourceFile: cmd/core/tradingapprovals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-approvals
+      - type: implements
+        target: REQ-core-trading-approvals
+  - id: SYM-m1-cmd-core-tradingapprovals-tradingapprovals-kinds
+    title: tradingApprovals.kinds
+    status: active
+    sourceFile: cmd/core/tradingapprovals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-approvals
+      - type: implements
+        target: REQ-core-trading-approvals
+  - id: SYM-m1-cmd-core-tradingapprovals-serveconfig-offerapprovals
+    title: serveConfig.offerApprovals
+    status: active
+    sourceFile: cmd/core/tradingapprovals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-approvals
+      - type: implements
+        target: REQ-core-trading-approvals
+  - id: SYM-m1-cmd-core-tradingapprovals-tradingapprovals-opened
+    title: tradingApprovals.opened
+    status: active
+    sourceFile: cmd/core/tradingapprovals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-approvals
+      - type: implements
+        target: REQ-core-trading-approvals
+  - id: SYM-m1-cmd-core-tradingapprovals-tradingapprovals-acts
+    title: tradingApprovals.acts
+    status: active
+    sourceFile: cmd/core/tradingapprovals.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-approvals
+      - type: implements
+        target: REQ-core-trading-approvals
+  - id: SYM-m1-cmd-core-intentdriver-askingrounds
+    title: askingRounds
+    status: active
+    sourceFile: cmd/core/intentdriver.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-core-trading-approvals
+      - type: implements
+        target: REQ-core-trading-approvals
+  - id: SYM-m1-cmd-core-tradingapprovals-test-testtheownersignswhatagentstradewith
+    title: TestTheOwnerSignsWhatAgentsTradeWith
+    status: active
+    sourceFile: cmd/core/tradingapprovals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-approvals
+  - id: SYM-m1-cmd-core-tradingapprovals-test-builttrading-savesthesis
+    title: builtTrading.savesThesis
+    status: active
+    sourceFile: cmd/core/tradingapprovals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-approvals
+  - id: SYM-m1-cmd-core-tradingapprovals-test-builttrading-signs
+    title: builtTrading.signs
+    status: active
+    sourceFile: cmd/core/tradingapprovals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-approvals
+  - id: SYM-m1-cmd-core-tradingapprovals-test-tradingrules
+    title: tradingRules
+    status: active
+    sourceFile: cmd/core/tradingapprovals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-approvals
+  - id: SYM-m1-cmd-core-tradingapprovals-test-testnotradingwithouttheownersapproval
+    title: TestNoTradingWithoutTheOwnersApproval
+    status: active
+    sourceFile: cmd/core/tradingapprovals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-approvals
+  - id: SYM-m1-cmd-core-tradingapprovals-test-testapprovalsareservedwiththetrading
+    title: TestApprovalsAreServedWithTheTrading
+    status: active
+    sourceFile: cmd/core/tradingapprovals_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-approvals
+  - id: SYM-m1-cmd-core-intentdriver-test-scriptedwaiting-askwaiting
+    title: scriptedWaiting.AskWaiting
+    status: active
+    sourceFile: cmd/core/intentdriver_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-intent-driver
+  - id: SYM-m1-cmd-core-trading-test-signingowner-approves
+    title: signingOwner.approves
+    status: active
+    sourceFile: cmd/core/trading_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-244, D-276 and D-277 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-26T16:26:29.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-trading-join
+  - id: SYM-m1-plugins-app-tokencache-issuedbefore
+    title: IssuedBefore
+    status: active
+    sourceFile: internal/plugins/app/tokencache.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-plugins-token-cache-by-install
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-cmd-core-auth-viewreviewer-ofanearlierinstall
+    title: viewReviewer.ofAnEarlierInstall
+    status: active
+    sourceFile: cmd/core/auth.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-earlier-installs-token
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-owner
+    title: owner
+    status: active
+    sourceFile: internal/plugins/operator/reinstall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-operator-name-taken
+      - type: implements
+        target: REQ-operator-name-taken
+  - id: SYM-m1-plugins-operator-reinstall-pluginreconciler-whose
+    title: PluginReconciler.whose
+    status: active
+    sourceFile: internal/plugins/operator/reinstall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-name-taken
+      - type: implements
+        target: REQ-operator-name-taken
+  - id: SYM-m1-plugins-operator-reinstall-pluginreconciler-kindof
+    title: PluginReconciler.kindOf
+    status: active
+    sourceFile: internal/plugins/operator/reinstall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-name-taken
+      - type: implements
+        target: REQ-operator-name-taken
+  - id: SYM-m1-plugins-operator-reinstall-pluginreconciler-remove
+    title: PluginReconciler.remove
+    status: active
+    sourceFile: internal/plugins/operator/reinstall.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-operator-installed-again
+      - type: implements
+        target: REQ-operator-installed-again
+  - id: SYM-m1-plugins-operator-reinstall-test-testnametaken
+    title: testNameTaken
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-name-taken
+  - id: SYM-m1-cmd-core-auth-test-testanearlierinstallstokenisrefused
+    title: TestAnEarlierInstallsTokenIsRefused
+    status: active
+    sourceFile: cmd/core/auth_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-earlier-installs-token
+  - id: SYM-m1-plugins-app-tokencache-test-testissuedbefore
+    title: TestIssuedBefore
+    status: active
+    sourceFile: internal/plugins/app/tokencache_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-plugins-token-cache-by-install
+  - id: SYM-m1-plugins-operator-reinstall-test-testcluster-blocked
+    title: testCluster.blocked
+    status: active
+    sourceFile: internal/plugins/operator/reinstall_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-27, D-59 and D-261 in section 4 of docs/DESIGN.md, with the review of the fix for a replaced plugin's token, relayed by the coordinator session, 2026-12-26
+      recorded_at: 2026-12-26T17:15:34.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-operator-name-taken

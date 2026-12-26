@@ -2,17 +2,20 @@ package operator_test
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	appsv1 "k8s.io/api/apps/v1"
 	authenticationv1 "k8s.io/api/authentication/v1"
 	corev1 "k8s.io/api/core/v1"
+	"k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/arkadiuss/openfief/internal/plugins/operator"
+	"github.com/arkadiuss/openfief/internal/plugins/operator/v1alpha1"
 )
 
 // testInstalledAgain deletes a plugin and installs another of its name before anything of the
@@ -56,6 +59,63 @@ func testInstalledAgain(t *testing.T, tc *testCluster, r *operator.PluginReconci
 	tc.reconcile(ctx, t, r, name)
 	if got := tc.identityOf(ctx, t, name); got != second {
 		t.Errorf("another reconcile replaced %+v with %+v", second, got)
+	}
+}
+
+// testNameTaken installs a plugin whose name a ServiceAccount and a Deployment that the operator
+// didn't make have already: both stay as they are, nothing of the plugin runs, the status names
+// the object, and the plugin starts once they are gone.
+func testNameTaken(t *testing.T, tc *testCluster, r *operator.PluginReconciler) {
+	t.Helper()
+	ctx, name := t.Context(), "taken"
+	om := metav1.ObjectMeta{Name: "plugin-" + name, Namespace: "openfief"}
+	sa := &corev1.ServiceAccount{ObjectMeta: om, ImagePullSecrets: []corev1.LocalObjectReference{{Name: "by-hand"}}}
+	labels := map[string]string{"app": "elsewhere", "app.kubernetes.io/managed-by": "openfief-operator"}
+	d := &appsv1.Deployment{ObjectMeta: om, Spec: appsv1.DeploymentSpec{
+		Selector: &metav1.LabelSelector{MatchLabels: labels},
+		Template: corev1.PodTemplateSpec{
+			ObjectMeta: metav1.ObjectMeta{Labels: labels},
+			Spec:       corev1.PodSpec{Containers: []corev1.Container{{Name: "main", Image: "registry.example/elsewhere:1"}}},
+		},
+	}}
+	d.Labels = labels
+	create(ctx, t, tc.client, sa)
+	create(ctx, t, tc.client, d)
+	before := tc.identityOf(ctx, t, name)
+	create(ctx, t, tc.client, sampleGrant(name))
+	create(ctx, t, tc.client, samplePlugin(name, imageA))
+	tc.blocked(ctx, t, r, name, "Deployment openfief/plugin-taken")
+	if now := tc.identityOf(ctx, t, name); now != before {
+		t.Errorf("the objects are %+v now, and were %+v", now, before)
+	}
+	if err := tc.client.Delete(ctx, d); err != nil {
+		t.Fatal(err)
+	}
+	tc.blocked(ctx, t, r, name, "ServiceAccount openfief/plugin-taken")
+	if err := tc.client.Delete(ctx, sa); err != nil {
+		t.Fatal(err)
+	}
+	tc.reconcile(ctx, t, r, name)
+	if s := tc.state(ctx, t, name); s.DeployedImage != imageA {
+		t.Errorf("once nothing is in the way %q runs, want %s", s.DeployedImage, imageA)
+	}
+}
+
+// blocked reconciles the plugin and checks that nothing of it runs, since the object is in the
+// way, and that it is tried again.
+func (tc *testCluster) blocked(ctx context.Context, t *testing.T, r *operator.PluginReconciler, name, inTheWay string) {
+	t.Helper()
+	got, err := r.Reconcile(ctx, ctrl.Request{NamespacedName: types.NamespacedName{Namespace: "openfief", Name: name}})
+	if err != nil || got.RequeueAfter == 0 {
+		t.Fatalf("reconcile = %+v, %v; want it tried again later", got, err)
+	}
+	var p v1alpha1.Plugin
+	if err := tc.client.Get(ctx, client.ObjectKey{Namespace: "openfief", Name: name}, &p); err != nil {
+		t.Fatal(err)
+	}
+	ready := meta.FindStatusCondition(p.Status.Conditions, v1alpha1.ConditionReady)
+	if ready == nil || ready.Reason != operator.ReasonNameTaken || !strings.Contains(ready.Message, inTheWay) || p.Status.Deployed != nil {
+		t.Errorf("the status says %+v and that %v runs, want %s in the way", ready, p.Status.Deployed, inTheWay)
 	}
 }
 

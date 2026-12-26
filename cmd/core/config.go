@@ -180,6 +180,8 @@ type tradingConfig struct {
 	Mode tradingMode
 	// Pools are the trading's own connections, which serve sets unless the mode is off.
 	Pools *tradingPools
+	// Approvals are what the owner is asked to sign of it, which serve sets likewise.
+	Approvals *tradingApprovals
 }
 
 // syncConfig is the connector scheduler's configuration.

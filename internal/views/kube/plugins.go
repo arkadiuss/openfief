@@ -121,20 +121,19 @@ func (p *Plugins) InstalledPlugins(context.Context) ([]views.PluginRecord, error
 	return out, nil
 }
 
-// Install returns the UID of the Plugin resource that is the instance's now, which another
-// installed under its name doesn't share, and when it was installed, to the second. The UID is
-// empty when there is none, it is being uninstalled, or nobody can tell before Start synced the
-// cache.
-func (p *Plugins) Install(instance string) (string, time.Time) {
+// InstallUID returns the UID of the Plugin resource that is the instance's now, which
+// another installed under its name doesn't share, and empty when there is none, it is being
+// uninstalled, or nobody can tell before Start synced the cache.
+func (p *Plugins) InstallUID(instance string) string {
 	if !p.started.Load() {
-		return "", time.Time{}
+		return ""
 	}
 	o, err := p.informer.Lister().ByNamespace(p.namespace).Get(instance)
 	u, ok := o.(*unstructured.Unstructured)
 	if err != nil || !ok || u.GetDeletionTimestamp() != nil {
-		return "", time.Time{}
+		return ""
 	}
-	return string(u.GetUID()), u.GetCreationTimestamp().Time
+	return string(u.GetUID())
 }
 
 // RecordOf reads what the views show of a Plugin resource: its name and UID,

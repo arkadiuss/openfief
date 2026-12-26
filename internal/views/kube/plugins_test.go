@@ -198,9 +198,7 @@ func TestPlugins(t *testing.T) {
 	deleting.SetUID("uid-old")
 	present, ibkr := operatorPlugin(t, "ibkr-main"), signedRecord("ibkr-main")
 	present.SetUID("uid-ibkr")
-	ibkrInstalled := time.Date(2026, time.March, 1, 6, 0, 0, 0, time.UTC)
-	present.SetCreationTimestamp(metav1.Time{Time: ibkrInstalled})
-	ibkr.UID, ibkr.CreatedAt = "uid-ibkr", ibkrInstalled
+	ibkr.UID = "uid-ibkr"
 	other := operatorPlugin(t, "elsewhere")
 	other.SetUID("uid-elsewhere")
 	other.SetNamespace("default")
@@ -212,8 +210,8 @@ func TestPlugins(t *testing.T) {
 	if _, err := p.InstalledPlugins(t.Context()); !errors.Is(err, app.ErrPluginsUnknown) {
 		t.Errorf("before Start = %v, want ErrPluginsUnknown", err)
 	}
-	if uid, _ := p.Install("ibkr-main"); uid != "" {
-		t.Errorf("Install before Start = %q, want none", uid)
+	if uid := p.InstallUID("ibkr-main"); uid != "" {
+		t.Errorf("InstallUID before Start = %q, want none", uid)
 	}
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
@@ -222,13 +220,8 @@ func TestPlugins(t *testing.T) {
 	}
 	old := signedRecord("old")
 	old.Deleting, old.UID = true, "uid-old"
-	uid, at := p.Install("ibkr-main")
-	if uid != "uid-ibkr" || !at.Equal(ibkrInstalled) {
-		t.Errorf("Install = %q at %s, want uid-ibkr at %s", uid, at, ibkrInstalled)
-	}
-	gone, _ := p.Install("old")
-	if none, _ := p.Install("elsewhere"); gone+none != "" {
-		t.Errorf("Install = %q and %q, want none of one being uninstalled or in another namespace", gone, none)
+	if main, gone, none := p.InstallUID("ibkr-main"), p.InstallUID("old"), p.InstallUID("elsewhere"); main != "uid-ibkr" || gone+none != "" {
+		t.Errorf("InstallUID = %q, %q, %q; want the first's alone, not of one being uninstalled or in another namespace", main, gone, none)
 	}
 	if diff := cmp.Diff([]views.PluginRecord{ibkr, old}, sorted(ctx, t, p)); diff != "" {
 		t.Errorf("InstalledPlugins (-want +got):\n%s", diff)

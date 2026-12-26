@@ -1749,13 +1749,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-abf76ce41029
-  - type: executable_for
-    from: SYM-m1-plugins-app-tokencache-test-testtokenofanearlierinstallisrefused
-    to: TEST-plugins-token-cache-by-install
-    created_at: 2026-12-26T15:41:57.535Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-10bc73cb471f
   - type: covered_by
     from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefimportedtrade-getfee
     to: TEST-views-fief-waiting

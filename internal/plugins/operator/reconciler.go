@@ -2,6 +2,7 @@ package operator
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
@@ -114,8 +115,9 @@ func (o *observation) result() ctrl.Result {
 	unknown := o.signature.Status == metav1.ConditionUnknown ||
 		(o.previousSignature != nil && o.previousSignature.Status == metav1.ConditionUnknown)
 	// An in-cluster service in another namespace isn't watched (D-74), so a
-	// cluster that couldn't be read is read again too.
-	if unknown || o.clusterErr != nil {
+	// cluster that couldn't be read is read again too. Nor is an object that
+	// isn't the operator's, such as one in the way of a plugin.
+	if unknown || o.clusterErr != nil || o.takenErr != nil {
 		return ctrl.Result{RequeueAfter: verifyRetry}
 	}
 	return ctrl.Result{}
@@ -334,7 +336,12 @@ func (r *PluginReconciler) apply(ctx context.Context, p *v1alpha1.Plugin, o *obs
 		o.clusterErr, o.runSpec = err, nil
 		return false, r.teardown(ctx, p)
 	}
-	if err := r.applySurroundings(ctx, p, &objs); err != nil {
+	err = r.applySurroundings(ctx, p, &objs)
+	if errors.Is(err, errNameTaken) {
+		o.takenErr, o.runSpec = err, nil
+		return false, r.teardown(ctx, p)
+	}
+	if err != nil {
 		return false, err
 	}
 	if _, mounted := o.rollout.Run.CABundleSecret(); mounted {
@@ -369,7 +376,8 @@ func deploymentAvailable(d *appsv1.Deployment) bool {
 
 // teardown removes a plugin that must not run: its NetworkPolicy becomes
 // deny-all, then its Deployment, Service, config and ServiceAccount go,
-// which also invalidates its tokens.
+// which also invalidates its tokens. An object of its name that the operator
+// didn't make stays.
 func (r *PluginReconciler) teardown(ctx context.Context, p *v1alpha1.Plugin) error {
 	if err := r.applyOwned(ctx, p, DenyAllNetworkPolicy(p.Name)); err != nil {
 		return err
@@ -381,9 +389,15 @@ func (r *PluginReconciler) teardown(ctx context.Context, p *v1alpha1.Plugin) err
 		&appsv1.Deployment{ObjectMeta: om}, &corev1.Service{ObjectMeta: om},
 		&corev1.ConfigMap{ObjectMeta: cm}, &corev1.ServiceAccount{ObjectMeta: om},
 	} {
-		err := r.Client.Delete(ctx, obj)
-		if err != nil && !apierrors.IsNotFound(err) {
-			return fmt.Errorf("delete %s: %w", obj.GetName(), err)
+		whose, err := r.whose(ctx, p, obj)
+		if err != nil {
+			return err
+		}
+		if whose == ownerNone || whose == ownerOther {
+			continue
+		}
+		if err := r.remove(ctx, obj); err != nil {
+			return err
 		}
 	}
 	return nil

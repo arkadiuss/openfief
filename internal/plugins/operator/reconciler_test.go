@@ -328,6 +328,10 @@ func TestReconcile(t *testing.T) {
 		t.Parallel()
 		testInstalledAgain(t, tc, signed)
 	})
+	t.Run("an object of somebody else's is never deleted nor taken over", func(t *testing.T) {
+		t.Parallel()
+		testNameTaken(t, tc, signed)
+	})
 	t.Run("an instance never mounts another's Secret", func(t *testing.T) {
 		t.Parallel()
 		testSharedSecret(t, tc, signed)

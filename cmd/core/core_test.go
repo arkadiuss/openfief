@@ -148,18 +148,19 @@ type corePorts struct {
 func startCorePorts(t *testing.T, dsn string, cl *cluster, edit func(cfg *serveConfig)) (*core, corePorts, *pgxpool.Pool) {
 	t.Helper()
 	ctx := t.Context()
-	pool, err := pgxpool.New(ctx, dsn)
-	if err != nil {
-		t.Fatalf("connecting: %v", err)
-	}
-	t.Cleanup(pool.Close)
 	cfg := defaultServe(t)
 	cfg.Workers = 3
+	var err error
 	if cfg.Auth.Pool, err = newOwnerPool(ctx, dsn); err != nil {
 		t.Fatalf("connecting for the owner's side: %v", err)
 	}
 	t.Cleanup(cfg.Auth.Pool.Close)
 	edit(&cfg)
+	pool, err := newCorePool(ctx, dsn, len(cfg.Auth.ApprovalKinds))
+	if err != nil {
+		t.Fatalf("connecting: %v", err)
+	}
+	t.Cleanup(pool.Close)
 	c, err := start(ctx, pool, &cfg, coreNow, quiet(), cl)
 	if err != nil {
 		t.Fatalf("start: %v", err)

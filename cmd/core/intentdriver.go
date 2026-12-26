@@ -25,6 +25,12 @@ type waitingRounds interface {
 	RouteWaiting(ctx context.Context) error
 }
 
+// askingRounds asks the owner about the orders that wait for their approval:
+// *executionapp.OrderAsking.
+type askingRounds interface {
+	AskWaiting(ctx context.Context) error
+}
+
 // waitingIntents lists the intents that hold a reservation and are no order yet:
 // *executionapp.BudgetLedger.
 type waitingIntents interface {
@@ -35,9 +41,10 @@ type waitingIntents interface {
 var errNotDriven = fmt.Errorf("%w: the waiting intents weren't looked at for long enough yet", attentionapp.ErrUndecided)
 
 // intentDriver has the intents that wait routed or ended (executionapp.Router.RouteWaiting),
-// and says which nothing can.
+// or put before the owner, and says which nothing can.
 type intentDriver struct {
 	rounds  waitingRounds
+	asking  askingRounds
 	waiting waitingIntents
 	fiefs   watchedFiefs
 	now     func() time.Time
@@ -72,6 +79,10 @@ func (d *intentDriver) run(ctx context.Context) {
 func (d *intentDriver) round(ctx context.Context) {
 	if err := d.rounds.RouteWaiting(ctx); err != nil && ctx.Err() == nil {
 		d.log.failed(ctx, "intents that wait couldn't all be routed or ended; they are tried again", err)
+	}
+	// After the round, so that the owner isn't asked about one that just ended.
+	if err := d.asking.AskWaiting(ctx); err != nil && ctx.Err() == nil {
+		d.log.failed(ctx, "the owner couldn't be asked about every order that waits for their approval; it is tried again", err)
 	}
 	stuck, err := d.stuck(ctx)
 	if err != nil {

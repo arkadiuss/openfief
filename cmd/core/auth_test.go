@@ -5,6 +5,8 @@ import (
 	"context"
 	"encoding/base64"
 	"errors"
+	"fmt"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -320,6 +322,45 @@ func TestKubeCallers(t *testing.T) {
 	}
 	if n := countReviews(client); n != 5 {
 		t.Errorf("%d TokenReviews in all, want 5: one per JWT-shaped token, none for the session token", n)
+	}
+}
+
+// TestAnEarlierInstallsTokenIsRefused has the API server vouch for tokens of a plugin that was
+// created meanwhile: one issued before that is refused and the reason logged once, without
+// anything of the token, while one of the same second or later passes.
+func TestAnEarlierInstallsTokenIsRefused(t *testing.T) {
+	t.Parallel()
+	created := time.Date(2026, time.March, 1, 6, 0, 0, 0, time.UTC)
+	ui := &unstructured.Unstructured{Object: map[string]any{
+		"apiVersion": "openfief.io/v1alpha1", "kind": "Plugin",
+		"metadata": map[string]any{"name": "ui", "namespace": "openfief", "creationTimestamp": created.Format(time.RFC3339)},
+		"status":   map[string]any{"effective": map[string]any{"capabilities": []any{"view"}}},
+	}}
+	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(),
+		map[schema.GroupVersionResource]string{ingestkube.PluginResource(): "PluginList"}, ui)
+	issued := func(at time.Time) string {
+		enc := base64.RawURLEncoding.EncodeToString
+		return enc([]byte(`{"alg":"RS256"}`)) + "." + enc(fmt.Appendf(nil, `{"sub":"ui","iat":%d}`, at.Unix())) + ".c3ludGhldGlj"
+	}
+	old, same, later := issued(created.Add(-time.Second)), issued(created), issued(created.Add(time.Minute))
+	const username = "system:serviceaccount:openfief:plugin-ui"
+	client := fake.NewClientset()
+	client.PrependReactor("create", "tokenreviews", reviewTokens(map[string]string{old: username, same: username, later: username}))
+	var logged bytes.Buffer
+	callers, err := newCallers(&cluster{client: client, dynamic: dyn, namespace: "openfief"}, nil, time.Now, slog.New(slog.NewTextHandler(&logged, nil)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for token, refused := range map[string]bool{old: true, same: false, later: false} {
+		for range 2 {
+			if _, err := callers.VerifyCaller(t.Context(), token); errors.Is(err, identityconnect.ErrCallerRefused) != refused {
+				t.Errorf("VerifyCaller = %v, want it refused = %v", err, refused)
+			}
+		}
+	}
+	if n := strings.Count(logged.String(), "\n"); n != 1 || !strings.Contains(logged.String(), "issued before the plugin was installed") ||
+		!strings.Contains(logged.String(), "plugin=ui") || strings.Contains(logged.String(), old) {
+		t.Errorf("logged %d lines, want the reason and the plugin once and nothing of the token:\n%s", n, logged.String())
 	}
 }
 

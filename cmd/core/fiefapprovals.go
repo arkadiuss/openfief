@@ -26,8 +26,8 @@ const fiefApprovalLifetime = 7 * 24 * time.Hour
 // owner approves. The two need each other, so its parts are set once both
 // are there, before anything is served.
 //
-// Nothing in serve makes one yet, so the core serves no approval of a fief
-// (docs/concepts/fiefs.md, "Not built yet").
+// serve makes one with the trading alone (tradingApprovals), and no page asks for a
+// fief or a change of one yet (docs/concepts/fiefs.md, "Not built yet").
 type fiefApprovals struct {
 	approvals *identityapp.Approvals
 	asking    *fiefsapp.Asking

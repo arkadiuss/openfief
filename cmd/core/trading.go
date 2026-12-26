@@ -55,6 +55,7 @@ func (c *tradingConfig) validate() error {
 // openServePools opens the pools over dsn that serve needs, sets those of the owner's side
 // and the agents' trading in cfg, and returns the core's own and what closes them all.
 func openServePools(ctx context.Context, dsn string, cfg *serveConfig) (*pgxpool.Pool, func(), error) {
+	cfg.offerApprovals()
 	pool, closePools, err := openPools(ctx, dsn, &cfg.Auth)
 	if err != nil {
 		return nil, nil, err
@@ -84,19 +85,23 @@ func (c *tradingConfig) open(ctx context.Context, dsn string) error {
 }
 
 // buildTrading returns the parts of the agents' trading, nil while it is off, and the
-// attention checks of agent trading.
+// attention checks of agent trading. It comes after the owner's side of cfg.Auth is made.
 func buildTrading(pool *pgxpool.Pool, cfg *serveConfig, books *ledgerapp.Ledger, changes *outbox, acc *access, now func() time.Time, log *slog.Logger) (*trading, []attentionapp.Check, error) {
 	params := tradingParams()
 	if cfg.Trading.Mode != tradingSimulated {
 		return nil, tradingChecks(pool, books, &trading{}, params, now), nil
 	}
+	if err := cfg.Trading.Approvals.opened(pool, &cfg.Auth, now); err != nil {
+		return nil, nil, err
+	}
 	t, err := newTrading(&tradingDeps{
-		pool: pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log,
+		approvals: cfg.Trading.Approvals,
+		pool:      pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log,
 	})
 	if err != nil {
 		return nil, nil, err
 	}
-	return t, tradingChecks(pool, books, t, params, now), nil
+	return t, append(tradingChecks(pool, books, t, params, now), attentionapp.OrdersNotAsked(cfg.Trading.Approvals.orders)), nil
 }
 
 // simulatedLag is how long the simulated broker's orders, holdings and cash take to show what
@@ -146,10 +151,12 @@ type tradingDeps struct {
 	changes *outbox
 	// access says which agents are installed and may work, and tells SpiceDB of the fiefs.
 	access *access
-	params executionapp.GatewayParams
-	loc    *time.Location
-	now    func() time.Time
-	log    *slog.Logger
+	// approvals puts what needs the owner's signature before them, and acts on their answer.
+	approvals *tradingApprovals
+	params    executionapp.GatewayParams
+	loc       *time.Location
+	now       func() time.Time
+	log       *slog.Logger
 }
 
 // trading are the parts of the agents' trading, made together over one set of stores. The
@@ -203,13 +210,10 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	cash := &fiefCash{
 		ledger: d.books, fills: intents, spent: store, sleeves: portfoliopg.New(db), connections: connections, today: valuationpg.TodayIn(d.loc, d.now),
 	}
-	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store, theses: thesispg.New(db)}, d.changes.insert)
+	theses := thesispg.New(db)
+	outbox := d.access.telling(&tradingAudit{queue: d.changes, fiefs: store, theses: theses}, d.changes.insert)
 	worth := fiefsapp.NewWorth(store, market.closes, d.loc)
-	asked, err := newApprovals(d.pool, nil, nil, d.now)
-	if err != nil {
-		return nil, err
-	}
-	signed := &fiefApprovals{approvals: asked}
+	signed := d.approvals.fiefs
 	gate := newAgentGate(modelsapp.NewSettings(modelspg.New(db), nil), d.access.authorizer, d.access.fiefs.agents)
 	f := fiefsapp.New(store, cash, cash, worth, intents, signed, outbox).WithAgentInstalls(d.access.fiefs).WithAgentSwitch(gate)
 	l := executionapp.New(store, intents, &tradingSources{
@@ -219,16 +223,18 @@ func newTrading(d *tradingDeps) (*trading, error) {
 	}, f, signed, outbox)
 	router := executionapp.NewRouter(l, unrouted(d.log))
 	broker := &simulatedConnection{pool: d.pools.broker, loaded: loadedDemo(d.pool), terms: market.terms, loc: d.loc}
+	gateway := executionapp.NewGateway(&executionapp.GatewayDeps{
+		Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Signers: signed, Outbox: outbox, Now: d.now,
+		Broker: broker,
+	}, d.params)
+	d.approvals.acts(f, theses, l, market.venue, gateway)
 	return &trading{
 		worth:      worth,
 		limits:     &drawdownWatch{fiefs: store, limits: executionapp.NewDrawdowns(l, worth), now: d.now, log: d.log},
-		driver:     &intentDriver{rounds: router, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
+		driver:     &intentDriver{rounds: router, asking: d.approvals.orders.asking, waiting: l, fiefs: store, now: d.now, log: newQuietFailures(d.log, d.now)},
 		activation: &fiefActivation{fiefs: f, leased: store, mayRun: gate.MayRun, log: newQuietFailures(d.log, d.now)},
 		broker:     broker, connections: connections, fiefs: f, ledger: l, router: router, intents: &unnamedIntents{next: router, log: d.log},
-		gateway: executionapp.NewGateway(&executionapp.GatewayDeps{
-			Ledger: l, Fiefs: store, Intents: intents, Store: intents, Accounts: accounts, Books: cash, Signers: signed, Outbox: outbox, Now: d.now,
-			Broker: broker,
-		}, d.params),
+		gateway: gateway,
 	}, nil
 }
 
@@ -245,6 +251,7 @@ func unrouted(log *slog.Logger) func(context.Context, fiefs.ID, error) {
 // connector lists, at the prices that are stored, on the simulated venue's days (D-300).
 type demoMarket struct {
 	terms  simulatedTerms
+	venue  *simulatedVenue
 	data   *executionapp.MarketData
 	closes fiefsapp.Closes
 	prices *valuationpg.Store
@@ -275,7 +282,7 @@ func newDemoMarket(d *tradingDeps) (*demoMarket, error) {
 	}
 	today := valuationpg.TodayIn(d.loc, d.now)
 	return &demoMarket{
-		terms: simulatedTerms{account: demo.AgentsAccount, cash: cash, fee: fee}, closes: closes, prices: prices,
+		terms: simulatedTerms{account: demo.AgentsAccount, cash: cash, fee: fee}, venue: venue, closes: closes, prices: prices,
 		data: executionapp.NewMarketData(&storedLatest{prices: prices, lists: trades, today: today}, venue,
 			&storedTurnovers{prices: prices, days: venue, today: today}, fiefspg.New(joined(d.pool))),
 	}, nil
