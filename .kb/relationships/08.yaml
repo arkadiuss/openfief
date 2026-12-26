@@ -1833,3 +1833,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-052488382544
+  - type: implements
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-unless
+    to: REQ-attention-undecided-check
+    created_at: 2026-12-26T07:30:00.988Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28ce0cc28475
+  - type: covered_by
+    from: SYM-m1-cmd-core-fiefattention-fiefattention-unless
+    to: TEST-core-fief-attention
+    created_at: 2026-12-26T07:30:01.055Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b243d706af03

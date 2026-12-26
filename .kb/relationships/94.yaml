@@ -1798,3 +1798,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8a3c5043d0db
+  - type: executable_for
+    from: SYM-m1-cmd-core-fiefattention-test-testanuncheckedlimitstayswithtradingoff
+    to: TEST-core-fief-attention
+    created_at: 2026-12-26T07:30:17.711Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3146ee1425a1

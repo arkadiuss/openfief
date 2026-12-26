@@ -37,6 +37,8 @@ type NeedsOwner interface {
 	// UnvaluedFiefs returns the fiefs that aren't over and had a flow at or before the time
 	// that still has no value (FlowStore.UnvaluedFlows), in the order of their IDs.
 	UnvaluedFiefs(ctx context.Context, before time.Time) ([]UnvaluedFief, error)
+	// AnyIn reports whether a fief is in one of the states.
+	AnyIn(ctx context.Context, states ...fiefs.State) (bool, error)
 }
 
 // UnvaluedFief is a fief with a flow that moved money and has no value yet, so its peak isn't

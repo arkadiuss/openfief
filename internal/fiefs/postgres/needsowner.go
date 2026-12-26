@@ -7,6 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/arkadiuss/openfief/internal/fiefs"
 	"github.com/arkadiuss/openfief/internal/fiefs/app"
 )
 
@@ -74,4 +75,13 @@ func (s *Store) UnvaluedFiefs(ctx context.Context, before time.Time) ([]app.Unva
 		return nil, fmt.Errorf("listing the fiefs with no value: %w", err)
 	}
 	return out, nil
+}
+
+// AnyIn reads the fiefs' states alone.
+func (s *Store) AnyIn(ctx context.Context, states ...fiefs.State) (bool, error) {
+	var found bool
+	if err := s.db.QueryRow(ctx, "SELECT EXISTS (SELECT FROM fiefs.fief WHERE state = ANY ($1))", states).Scan(&found); err != nil {
+		return false, fmt.Errorf("looking for fiefs by their state: %w", err)
+	}
+	return found, nil
 }

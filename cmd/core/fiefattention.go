@@ -259,19 +259,21 @@ func (f *fiefAttention) UnvaluedFiefs(ctx context.Context) ([]attentionapp.Unval
 	return out, nil
 }
 
-// UnwatchedFiefs returns the fiefs whose drawdown limit can't be checked, none while trading is off.
-func (f *fiefAttention) UnwatchedFiefs(context.Context) ([]attentionapp.UnwatchedFief, error) {
+// UnwatchedFiefs returns the fiefs whose drawdown limit can't be checked. It fails with
+// errNotWatched while trading is off and a fief is active: nothing checks its limit then either.
+func (f *fiefAttention) UnwatchedFiefs(ctx context.Context) ([]attentionapp.UnwatchedFief, error) {
 	if f.limits == nil {
-		return nil, nil
+		return nil, f.unless(ctx, errNotWatched, fiefs.StateActive)
 	}
 	return f.limits.unwatched()
 }
 
 // UnjudgedDays returns the days on which the fiefs had no value. It fails with errNotWatched
-// while trading is off: nothing looks at them then, and the days stay without a value.
-func (f *fiefAttention) UnjudgedDays(context.Context) ([]attentionapp.UnjudgedDays, error) {
+// while trading is off and a fief isn't over: nothing looks at them then, and the days stay
+// without a value.
+func (f *fiefAttention) UnjudgedDays(ctx context.Context) ([]attentionapp.UnjudgedDays, error) {
 	if f.limits == nil {
-		return nil, errNotWatched
+		return nil, f.unless(ctx, errNotWatched, fiefs.StateActive, fiefs.StateSuspended)
 	}
 	return f.limits.unjudged()
 }
@@ -348,6 +350,19 @@ func (f *fiefAttention) EventsSetAside(ctx context.Context) ([]attentionapp.Even
 		out = append(out, attentionapp.EventsSetAside{Fief: string(a.Fief), Events: a.Events, Latest: a.Latest})
 	}
 	return out, nil
+}
+
+// unless returns off, which says that trading is off and what a check then can't say, or nil when
+// no fief is in one of the states, so that there is nothing to say.
+func (f *fiefAttention) unless(ctx context.Context, off error, states ...fiefs.State) error {
+	some, err := f.fiefs.AnyIn(ctx, states...)
+	if err != nil {
+		return fmt.Errorf("whether there are such fiefs: %w", err)
+	}
+	if some {
+		return off
+	}
+	return nil
 }
 
 // differences returns what differs in the accounts.

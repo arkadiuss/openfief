@@ -300,6 +300,28 @@ func TestTradingSwitchedOffClearsNothingThatStands(t *testing.T) {
 	on.wantOpen(t)
 }
 
+// TestAnUncheckedLimitStaysWithTradingOff has a fief whose drawdown limit can't be checked, and
+// trading then switched off: the owner is told until the fief is over.
+func TestAnUncheckedLimitStaysWithTradingOff(t *testing.T) {
+	t.Parallel()
+	const unchecked = "fief-limit-unchecked account-1/fief-1"
+	f := newLedgerFixture(t)
+	now := func() time.Time { return f.at }
+	off := noticesOf(t, f, nil, noTroubles{}, now, attentiondomain.KindFiefUnwatched)
+	f.open(t, "fief-1", "5000", fiefs.ModeAutotrade)
+	limits := &scriptedLimits{found: map[fiefs.ID]executionapp.Drawdown{"fief-1": {}}, down: map[fiefs.ID]bool{"fief-1": true}}
+	w := &drawdownWatch{fiefs: limits, limits: limits, now: now, log: quiet()}
+	checks := slices.DeleteFunc(attentionapp.TradingChecks(&fiefAttention{limits: w}), func(c attentionapp.Check) bool { return c.Kind != attentiondomain.KindFiefUnwatched })
+	on := notices{items: attentionapp.New(attentionpg.New(joined(f.pool)), anOwner{}, now, checks...)}
+	w.round(t.Context())
+	f.at = f.at.Add(uncheckedAfter)
+	on.wantOpen(t, unchecked)
+	off.wantOpen(t, unchecked)
+	_, err := f.ledger.Suspend(t.Context(), "fief-1", fiefs.SuspensionDrawdownLimit)
+	noErr(t, "suspending", err)
+	off.wantOpen(t)
+}
+
 // TestOwnerIsToldOfAKill kills twice: one item for the kill and none for the fief until the
 // kill is cleared, which starts nothing.
 func TestOwnerIsToldOfAKill(t *testing.T) {

@@ -362447,3 +362447,42 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-core-fief-projection
+  - id: SYM-m1-cmd-core-fiefattention-fiefattention-unless
+    title: fiefAttention.unless
+    status: active
+    sourceFile: cmd/core/fiefattention.go
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md, with the coordinator session's review of the attention items, 2026-12-26
+      recorded_at: 2026-12-26T07:29:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-undecided-check
+  - id: SYM-m1-fiefs-postgres-needsowner-store-anyin
+    title: Store.AnyIn
+    status: active
+    sourceFile: internal/fiefs/postgres/needsowner.go
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md, with the coordinator session's review of the attention items, 2026-12-26
+      recorded_at: 2026-12-26T07:29:45.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-attention
+      - type: implements
+        target: REQ-attention-undecided-check
+  - id: SYM-m1-cmd-core-fiefattention-test-testanuncheckedlimitstayswithtradingoff
+    title: TestAnUncheckedLimitStaysWithTradingOff
+    status: active
+    sourceFile: cmd/core/fiefattention_test.go
+    origin:
+      kind: agent
+      ref: Author decision D-246 in section 4 of docs/DESIGN.md, with the coordinator session's review of the attention items, 2026-12-26
+      recorded_at: 2026-12-26T07:29:45.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-attention
