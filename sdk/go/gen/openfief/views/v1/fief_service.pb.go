@@ -2115,7 +2115,10 @@ type FiefInboxItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	// The check that raised it, such as "fief-limit-unchecked".
-	Kind          string `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	Kind string `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	// Whether it is about the fief's whole account, such as a comparison with
+	// the broker that is late, and names no fief.
+	OfAccount     bool `protobuf:"varint,3,opt,name=of_account,json=ofAccount,proto3" json:"of_account,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2162,6 +2165,13 @@ func (x *FiefInboxItem) GetKind() string {
 		return x.Kind
 	}
 	return ""
+}
+
+func (x *FiefInboxItem) GetOfAccount() bool {
+	if x != nil {
+		return x.OfAccount
+	}
+	return false
 }
 
 // FiefDecision is a decision of the rules on an order (D-242).
@@ -3998,8 +4008,8 @@ type GetFiefWaitingResponse struct {
 	// nobody can account for are left out.
 	UnwatchedOrders   []*FiefOrder          `protobuf:"bytes,7,rep,name=unwatched_orders,json=unwatchedOrders,proto3" json:"unwatched_orders,omitempty"`
 	TradingConnection FiefTradingConnection `protobuf:"varint,8,opt,name=trading_connection,json=tradingConnection,proto3,enum=openfief.views.v1.FiefTradingConnection" json:"trading_connection,omitempty"`
-	// The open items of the Inbox that are about the fief or an order of it. One
-	// the owner acknowledged isn't open.
+	// The open items of the Inbox that are about the fief or an order of it,
+	// then those about its whole account. One the owner acknowledged isn't open.
 	InboxItems    []*FiefInboxItem `protobuf:"bytes,9,rep,name=inbox_items,json=inboxItems,proto3" json:"inbox_items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4211,10 +4221,12 @@ const file_openfief_views_v1_fief_service_proto_rawDesc = "" +
 	"\n" +
 	"instrument\x18\x01 \x01(\v2\x1d.openfief.views.v1.InstrumentR\n" +
 	"instrument\x12\x12\n" +
-	"\x04date\x18\x02 \x01(\tR\x04date\"3\n" +
+	"\x04date\x18\x02 \x01(\tR\x04date\"R\n" +
 	"\rFiefInboxItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
-	"\x04kind\x18\x02 \x01(\tR\x04kind\"\x99\x02\n" +
+	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x1d\n" +
+	"\n" +
+	"of_account\x18\x03 \x01(\bR\tofAccount\"\x99\x02\n" +
 	"\fFiefDecision\x12\x18\n" +
 	"\aallowed\x18\x01 \x01(\bR\aallowed\x12\x14\n" +
 	"\x05rules\x18\x02 \x03(\tR\x05rules\x12%\n" +

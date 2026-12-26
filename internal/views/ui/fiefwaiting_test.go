@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"connectrpc.com/connect"
+	"google.golang.org/protobuf/encoding/protowire"
 	"google.golang.org/protobuf/reflect/protoreflect"
 
 	viewsv1 "github.com/arkadiuss/openfief/sdk/go/gen/openfief/views/v1"
@@ -116,6 +117,10 @@ func TestNothingWaitsOnlyWhenTheCoreSaidSo(t *testing.T) {
 			f.Holdings = []*viewsv1.FiefHolding{{Instrument: madeUpFund("SYNF", ""), Quantity: "1"}}
 			f.LatestValue, f.ValueUnknown = nil, &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED}
 		}, "can't say whether the price of a holding waits for you"},
+		"an open item of the Inbox about its account": {func(f *fakeFiefs, _ *viewsv1.Fief) {
+			f.waits[manualFiefID] = &viewsv1.GetFiefWaitingResponse{InboxItems: []*viewsv1.FiefInboxItem{{Id: 8, Kind: "broker-difference", OfAccount: true}}}
+		}, `<h3>Something about this fief's account waits in the Inbox</h3>
+<ul class="bullets"><li><a href="/inbox#item-8">`},
 		"an open item of the Inbox": {func(f *fakeFiefs, _ *viewsv1.Fief) {
 			f.waits[manualFiefID] = &viewsv1.GetFiefWaitingResponse{InboxItems: []*viewsv1.FiefInboxItem{{Id: 7, Kind: "fief-limit-unchecked"}}}
 		}, `<a href="/inbox#item-7">A fief trades with its drawdown limit unchecked</a>`},
@@ -192,6 +197,20 @@ func TestNoAnswerButAnEmptyOneIsNothing(t *testing.T) {
 		if saysNothing(active, quietWaits(), orders) {
 			t.Errorf("nothing waits with the orders %s", name)
 		}
+	}
+}
+
+// TestAFiefWithAFieldOfALaterCoreMayHaveSomethingThatWaits gives a fief that nothing waits of a field
+// that this UI doesn't know.
+func TestAFiefWithAFieldOfALaterCoreMayHaveSomethingThatWaits(t *testing.T) {
+	t.Parallel()
+	f := &viewsv1.Fief{State: viewsv1.FiefState_FIEF_STATE_ACTIVE, LatestValue: &viewsv1.FiefLatestValue{}}
+	if !saysNothing(f, quietWaits(), &fiefList[fiefOrderRow]{}) {
+		t.Fatal("something waits of the fief without the field")
+	}
+	f.ProtoReflect().SetUnknown(protowire.AppendVarint(protowire.AppendTag(nil, 9999, protowire.VarintType), 1))
+	if saysNothing(f, quietWaits(), &fiefList[fiefOrderRow]{}) {
+		t.Error("nothing waits of a fief with a field that this UI doesn't know")
 	}
 }
 
@@ -342,6 +361,7 @@ func TestWhatAFiefIsWorthInWords(t *testing.T) {
 		"cash alone":          {&viewsv1.Fief{Value: strict, LatestValue: latest("")}, []string{"It holds only cash.", checked}, []string{old, "the oldest"}},
 		"an older core":       {&viewsv1.Fief{Value: strict}, []string{"80,00 EUR"}, []string{checked, unchecked}},
 		"no value and why":    {&viewsv1.Fief{ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_DISPUTED, Instrument: madeUpFund("SYN\u202e", "")}}, []string{"Not known: two sources disagree on the price of", "U&#43;202E", unchecked}, []string{checked, "\u202e"}},
+		"no price":            {&viewsv1.Fief{ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NO_PRICE, Instrument: madeUpFund("SYN", "")}}, []string{"Not known: no price of", "is stored"}, []string{"recent"}},
 		"the trading off":     {&viewsv1.Fief{ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED}}, []string{"this core values no fief while its trading is off.", unchecked}, []string{checked}},
 		"suspended":           {&viewsv1.Fief{State: viewsv1.FiefState_FIEF_STATE_SUSPENDED, Value: strict, LatestValue: latest("2026-03-05")}, []string{"The drawdown limit is checked again once the fief is active."}, []string{checked, unchecked}},
 		"suspended, no value": {&viewsv1.Fief{State: viewsv1.FiefState_FIEF_STATE_SUSPENDED, ValueUnknown: &viewsv1.FiefValueUnknown{Reason: viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED}}, []string{"Not known"}, []string{checked, unchecked}},

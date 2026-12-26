@@ -242,29 +242,50 @@ func (p *fiefPages) unwatched(ctx context.Context, fief fiefs.ID, account ledger
 	return nil
 }
 
-// inboxItems adds the open attention items about the fief or an order of it.
-func (p *fiefPages) inboxItems(ctx context.Context, fief fiefs.ID, _ ledger.AccountID, out *views.FiefWaiting) error {
+// inboxItems adds the open attention items about the fief or an order of it, and then those of its
+// whole account.
+func (p *fiefPages) inboxItems(ctx context.Context, fief fiefs.ID, account ledger.AccountID, out *views.FiefWaiting) error {
 	items, err := p.inbox.Items(ctx, "")
 	if err != nil {
 		return err //nolint:wrapcheck // the store says what it did
 	}
-	var about []views.FiefInboxItem
+	var its, accounts []views.FiefInboxItem
 	for i := range items {
 		it := &items[i]
 		if it.State() != attentiondomain.StateOpen {
 			continue
 		}
-		named := attentiondomain.NamedBy(it.Kind, it.Subject)
-		of := fiefs.ID(named.Fief)
-		if named.Intent != "" {
-			if of, err = p.intents.Fief(ctx, execution.IntentID(named.Intent)); err != nil && !errors.Is(err, executionapp.ErrUnknownIntent) {
-				return err //nolint:wrapcheck // the store says what it did
-			}
+		of, err := p.fiefOf(ctx, it)
+		if err != nil {
+			return err
 		}
-		if of == fief {
-			about = append(about, views.FiefInboxItem{ID: it.ID, Kind: string(it.Kind)})
+		switch {
+		case of == fief:
+			its = append(its, views.FiefInboxItem{ID: it.ID, Kind: string(it.Kind)})
+		case of == "" && ofAccount(it, account):
+			accounts = append(accounts, views.FiefInboxItem{ID: it.ID, Kind: string(it.Kind), OfAccount: true})
 		}
 	}
-	out.Inbox = cutTo(out, about)
+	out.Inbox = cutTo(out, append(its, accounts...))
 	return nil
+}
+
+// fiefOf returns the fief that it is about, itself or by an order of it; empty for none that is
+// known.
+func (p *fiefPages) fiefOf(ctx context.Context, it *attentiondomain.Item) (fiefs.ID, error) {
+	named := attentiondomain.NamedBy(it.Kind, it.Subject)
+	if named.Intent == "" {
+		return fiefs.ID(named.Fief), nil
+	}
+	of, err := p.intents.Fief(ctx, execution.IntentID(named.Intent))
+	if errors.Is(err, executionapp.ErrUnknownIntent) {
+		return "", nil
+	}
+	return of, err //nolint:wrapcheck // the store says what it did
+}
+
+// ofAccount reports whether it, which names no fief, is about account. An item of a kept fill
+// isn't: the fill is some fief's, whose page has it (keptFills).
+func ofAccount(it *attentiondomain.Item, account ledger.AccountID) bool {
+	return account != "" && it.Kind != attentiondomain.KindFillKept && attentiondomain.ScopeOf(it).Account == string(account)
 }

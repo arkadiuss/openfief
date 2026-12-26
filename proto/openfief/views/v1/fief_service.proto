@@ -345,6 +345,9 @@ message FiefInboxItem {
   int64 id = 1;
   // The check that raised it, such as "fief-limit-unchecked".
   string kind = 2;
+  // Whether it is about the fief's whole account, such as a comparison with
+  // the broker that is late, and names no fief.
+  bool of_account = 3;
 }
 
 // FiefTradingConnection is whether the core trades on a fief's account.
@@ -735,7 +738,7 @@ message GetFiefWaitingResponse {
   // nobody can account for are left out.
   repeated FiefOrder unwatched_orders = 7;
   FiefTradingConnection trading_connection = 8;
-  // The open items of the Inbox that are about the fief or an order of it. One
-  // the owner acknowledged isn't open.
+  // The open items of the Inbox that are about the fief or an order of it,
+  // then those about its whole account. One the owner acknowledged isn't open.
   repeated FiefInboxItem inbox_items = 9;
 }

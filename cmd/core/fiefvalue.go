@@ -22,7 +22,7 @@ import (
 
 // closesWithin is how many days before the first moment asked for, and after the last, all
 // closes are read of. It is well over the five trading days after which none values a day
-// (D-278), whatever holidays are among them. The latest close from before those days is read
+// (D-278), whatever holidays are among them. The latest few from before those days are read
 // too: a holding counts at the latest price there is, however old (D-246).
 const closesWithin = 31
 
@@ -107,8 +107,8 @@ func readingClosesOnce(ctx context.Context) context.Context {
 }
 
 // pricesRead are the stored prices of an instrument from the day from to the day to, with the
-// latest from before them, in date order, and the days of those that are disputed: whose price another source's differs from, which
-// the owner hasn't acknowledged.
+// few latest from before them, in date order, and the days of those that are disputed: whose price
+// another source's differs from, which the owner hasn't acknowledged.
 type pricesRead struct {
 	from, to kernel.Date
 	prices   []valuation.Price
@@ -191,18 +191,13 @@ func (p *pricesRead) covers(need *pricesRead) bool {
 	return !need.from.Before(p.from) && !need.to.After(p.to)
 }
 
-// within returns those of the days of need, with the latest from before them.
+// within returns those of the days of need, with all from before them.
 func (p *pricesRead) within(need *pricesRead) *pricesRead {
-	first, last := 0, len(p.prices)
-	for i := range p.prices {
-		if day := p.prices[i].Date; day.Before(need.from) {
-			first = i
-		} else if day.After(need.to) {
-			last = i
-			break
-		}
+	prices := p.prices
+	if past := slices.IndexFunc(prices, func(v valuation.Price) bool { return v.Date.After(need.to) }); past >= 0 {
+		prices = prices[:past]
 	}
-	return &pricesRead{from: need.from, to: need.to, prices: p.prices[first:last], disputed: p.disputed}
+	return &pricesRead{from: need.from, to: need.to, prices: prices, disputed: p.disputed}
 }
 
 // disputed returns, by instrument as the prices write it, the days from the day from on whose
@@ -308,7 +303,8 @@ func (h *closeHistory) closeAt(at time.Time) (fiefs.Close, error) {
 }
 
 // ofUnknownAge returns the latest close of a day until at, for a market nothing knows the
-// sessions of. A stored close is of a session that is over.
+// sessions of. A stored close is of a session that is over. Its age counts every Monday to Friday,
+// holidays too, so it is never told as younger than it is.
 func (h *closeHistory) ofUnknownAge(at time.Time) (fiefs.Close, error) {
 	today, err := utcDay(at)
 	if err != nil {
@@ -318,6 +314,14 @@ func (h *closeHistory) ofUnknownAge(at time.Time) (fiefs.Close, error) {
 	for i := range h.prices {
 		if p := &h.prices[i]; !p.Date.After(today) {
 			out.Price, out.Day = p.Close, p.Date
+		}
+	}
+	if out.Day.IsZero() {
+		return out, nil
+	}
+	for d := out.Day.AddDays(1); !d.After(today); d = d.AddDays(1) {
+		if execution.SimulatedTradingDay(d) {
+			out.AgeTradingDays++
 		}
 	}
 	if h.disputed[out.Day] {

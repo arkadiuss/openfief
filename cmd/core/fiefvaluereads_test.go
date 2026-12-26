@@ -172,6 +172,48 @@ func TestTheLatestCloseIsReadAtAnyAge(t *testing.T) {
 	want(readingClosesOnce(t.Context()), "")
 }
 
+// TestACloseOfNoSessionHidesNoOlderOne stores a price of a Saturday after the Friday's close: weeks
+// later the Friday's is still the latest close, also when a read for older days is shared.
+func TestACloseOfNoSessionHidesNoOlderOne(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.closeOf(t, "2026-03-06", "100")
+	f.closeOf(t, "2026-03-07", "90")
+	closes, err := newStoredCloses(f.pool, f.venue)
+	noErr(t, "the closes", err)
+	once := readingClosesOnce(t.Context())
+	for _, day := range []string{"2026-04-20", "2026-05-01", "2026-04-20"} {
+		f.on(t, day)
+		got, err := closes.ClosesAt(once, []ledger.Instrument{f.in}, []time.Time{f.at})
+		noErr(t, "reading the close", err)
+		if c := got[0][f.in]; c.Day != demoDate(t, "2026-03-06") || c.Unknown != "" || !c.Price.Equal(zloty(t, "100")) {
+			t.Errorf("the close on %s is %+v, want the one of 6 March", day, c)
+		}
+	}
+}
+
+// TestWithoutACalendarAFreshCloseCountsAfterABuy buys more on 3 March of what closed on Monday 2 March,
+// on a market nothing knows the trading days of: the close counts for five weekdays (D-246).
+func TestWithoutACalendarAFreshCloseCountsAfterABuy(t *testing.T) {
+	t.Parallel()
+	f := newValuedFixture(t)
+	f.holding(t)
+	f.on(t, "2026-03-03")
+	f.buy(t, "fief-1", "buy-2", 1)
+	closes, err := newStoredCloses(f.pool, &simulatedVenue{loc: time.UTC})
+	noErr(t, "the closes", err)
+	worth := fiefsapp.NewWorth(f.store, closes, time.UTC)
+	for day, why := range map[string]fiefs.UnknownWhy{"2026-03-03": "", "2026-03-08": "", "2026-03-09": "", "2026-03-10": fiefs.UnknownPriceBeforeBuy} {
+		f.on(t, day)
+		r := f.get(t, "fief-1")
+		now, err := worth.Current(t.Context(), &r)
+		noErr(t, "valuing the fief", err)
+		if (now.Latest != nil) != (why == "") || (now.Unknown != nil && now.Unknown.Why != why) {
+			t.Errorf("on %s the fief is worth %+v (%+v), want it unknown for %q", day, now.Latest, now.Unknown, why)
+		}
+	}
+}
+
 // TestAHoldingCountsAtItsLatestCloseAtAnyAge leaves a fief with the close of 2 March for 60 days:
 // its limit is checked by it (D-246), until the fief buys more, for a price there is no close of.
 func TestAHoldingCountsAtItsLatestCloseAtAnyAge(t *testing.T) {

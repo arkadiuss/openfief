@@ -1875,3 +1875,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4f0c51d3b4fc
+  - type: executable_for
+    from: SYM-honest-cmd-core-fiefwaiting-test-testafiefsownitemscomebeforeitsaccounts
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T15:47:40.899Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-344995a304db

@@ -104,7 +104,7 @@ func pbInboxItems(items []views.FiefInboxItem) []*viewsv1.FiefInboxItem {
 	}
 	out := make([]*viewsv1.FiefInboxItem, 0, len(items))
 	for _, it := range items {
-		out = append(out, &viewsv1.FiefInboxItem{Id: it.ID, Kind: it.Kind})
+		out = append(out, &viewsv1.FiefInboxItem{Id: it.ID, Kind: it.Kind, OfAccount: it.OfAccount})
 	}
 	return out
 }

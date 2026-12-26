@@ -366572,3 +366572,105 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-fiefs-app-follow
+  - id: SYM-honest-cmd-core-fiefwaiting-fiefpages-fiefof
+    title: fiefPages.fiefOf
+    status: active
+    sourceFile: cmd/core/fiefwaiting.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-130 and D-246 in section 4 of docs/DESIGN.md with the coordinator session's messages on the review of the fief's page, 2026-12-26
+      recorded_at: 2026-12-26T15:46:24.906Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-cmd-core-fiefwaiting-ofaccount
+    title: ofAccount
+    status: active
+    sourceFile: cmd/core/fiefwaiting.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-130 and D-246 in section 4 of docs/DESIGN.md with the coordinator session's messages on the review of the fief's page, 2026-12-26
+      recorded_at: 2026-12-26T15:46:46.742Z
+    relationships:
+      - type: covered_by
+        target: TEST-core-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said
+  - id: SYM-honest-cmd-core-fiefwaiting-test-testanitemoftheaccountwaitsonthepagesofitsfiefs
+    title: TestAnItemOfTheAccountWaitsOnThePagesOfItsFiefs
+    status: active
+    sourceFile: cmd/core/fiefwaiting_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-130 and D-246 in section 4 of docs/DESIGN.md with the coordinator session's messages on the review of the fief's page, 2026-12-26
+      recorded_at: 2026-12-26T15:47:09.081Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-waiting
+  - id: SYM-honest-cmd-core-fiefwaiting-test-testafiefsownitemscomebeforeitsaccounts
+    title: TestAFiefsOwnItemsComeBeforeItsAccounts
+    status: active
+    sourceFile: cmd/core/fiefwaiting_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-130 and D-246 in section 4 of docs/DESIGN.md with the coordinator session's messages on the review of the fief's page, 2026-12-26
+      recorded_at: 2026-12-26T15:47:29.041Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-waiting
+  - id: SYM-honest-cmd-core-fiefvaluereads-test-testacloseofnosessionhidesnoolderone
+    title: TestACloseOfNoSessionHidesNoOlderOne
+    status: active
+    sourceFile: cmd/core/fiefvaluereads_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-130 and D-246 in section 4 of docs/DESIGN.md with the coordinator session's messages on the review of the fief's page, 2026-12-26
+      recorded_at: 2026-12-26T15:47:51.389Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-closes-read
+  - id: SYM-honest-cmd-core-fiefvaluereads-test-testwithoutacalendarafreshclosecountsafterabuy
+    title: TestWithoutACalendarAFreshCloseCountsAfterABuy
+    status: active
+    sourceFile: cmd/core/fiefvaluereads_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-130 and D-246 in section 4 of docs/DESIGN.md with the coordinator session's messages on the review of the fief's page, 2026-12-26
+      recorded_at: 2026-12-26T15:48:12.236Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-fief-closes-read
+  - id: SYM-honest-views-ui-fiefwaiting-test-testafiefwithafieldofalatercoremayhavesomethingthatwaits
+    title: TestAFiefWithAFieldOfALaterCoreMayHaveSomethingThatWaits
+    status: active
+    sourceFile: internal/views/ui/fiefwaiting_test.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-130 and D-246 in section 4 of docs/DESIGN.md with the coordinator session's messages on the review of the fief's page, 2026-12-26
+      recorded_at: 2026-12-26T15:48:31.515Z
+    relationships:
+      - type: executable_for
+        target: TEST-ui-fief-waiting
+  - id: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-getofaccount
+    title: FiefInboxItem.GetOfAccount
+    status: active
+    sourceFile: sdk/go/gen/openfief/views/v1/fief_service.pb.go
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      ref: Author decisions D-130 and D-246 in section 4 of docs/DESIGN.md with the coordinator session's messages on the review of the fief's page, 2026-12-26
+      recorded_at: 2026-12-26T16:06:50.485Z
+    relationships:
+      - type: covered_by
+        target: TEST-views-fief-waiting
+      - type: implements
+        target: REQ-ui-fief-waiting-said

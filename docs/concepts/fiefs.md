@@ -93,9 +93,9 @@ The value is known as a whole or not at all. Nothing stands in for a close that 
 
 | Reason | When |
 |---|---|
-| `no_price` | no close of it is stored |
+| `no_price` | no close of it is stored, however old |
 | `price_too_old` | its latest close is more than five trading days old (D-278); the check of the limit takes it all the same |
-| `price_before_buy` | for the check of the limit alone: that close, or one of a market without a calendar, is from before the fief last bought the instrument |
+| `price_before_buy` | for the check of the limit alone: that close is from before the fief last bought the instrument. On a market without a calendar its age counts every Monday to Friday |
 | `other_currency` | its close is in another currency than the lease |
 | `no_calendar` | nothing knows its market's trading days, as for any real exchange today, so its close may be of any age; the check of the limit takes it all the same |
 | `price_disputed` | another source's price differs by more than the instrument's threshold, and the owner hasn't acknowledged that (D-110, D-112) |
@@ -106,7 +106,7 @@ The value is known as a whole or not at all. Nothing stands in for a close that 
 | `no_history` | what the fief held then was never stored, as for one opened before it was |
 | `flow_unvalued` | a gain it swept has no value yet |
 
-The closes and their price checks are read for the instruments that were held alone, from 31 days before the first moment to value on, and with the latest one from before those days, however old: a holding counts at the latest price there is (D-246, `Store.PricesValuing`). The list of the fiefs reads those of an instrument once however many fiefs hold it, and so does each round of the drawdown watch (`readingClosesOnce`, [fiefvalue.go](../../cmd/core/fiefvalue.go)). Nothing is kept for the next one, so a price that the owner acknowledges counts from then on.
+The closes and their price checks are read for the instruments that were held alone, from 31 days before the first moment to value on, and with the latest few from before those days, however old: a holding counts at the latest price there is (D-246, `Store.PricesValuing`). They are a few, since a source may date one on a day its market didn't trade, and that one is no close. The list of the fiefs reads those of an instrument once however many fiefs hold it, and so does each round of the drawdown watch (`readingClosesOnce`, [fiefvalue.go](../../cmd/core/fiefvalue.go)). Nothing is kept for the next one, so a price that the owner acknowledges counts from then on.
 
 A known value may still rest on closes up to five trading days old. `Book.OldestClose` returns the day of the oldest, and no day for a fief that holds only cash.
 
@@ -114,7 +114,7 @@ A known value may still rest on closes up to five trading days old. `Book.Oldest
 
 What this leaves open, beside a holding with no close in the lease's currency at all:
 
-- **Bought since.** When a close that is too old, or of a market without a calendar, is from before the fief last bought the instrument, a buy above it would look like a loss. The value stays unknown, as `price_before_buy`, until a newer close is in. A close of up to five trading days counts all the same, as below.
+- **Bought since.** When a close that is too old is from before the fief last bought the instrument, a buy above it would look like a loss. The value stays unknown, as `price_before_buy`, until a newer close is in. A close of up to five trading days counts all the same, as below.
 - **A disputed price.** The close that another source disputes isn't replaced by an earlier one. The value stays unknown, as `price_disputed`, until the owner acknowledges it or a newer close is in.
 - **Swept gains.** A gain swept while a price is too old gets no value, and the limit is checked against nothing until it has one (`flow_unvalued`).
 - **A stock split** reads as a loss, whatever the prices' age, as described further down. Nothing tells the owner that it was one.
@@ -647,7 +647,7 @@ flowchart LR
 
 `trading_connection` says whether the core trades on the fief's account. While it doesn't, nothing goes on with an unfinished kill at the broker either.
 
-`inbox_items` has the open [attention items](attention.md) about the fief or an order of it, by what their subjects name (`attention.NamedBy`). So the page never says that nothing waits while the Inbox asks something about the fief. An item the owner acknowledged isn't among them, and nor is one about the whole account, the broker's figures or a kill. One about a kept fill has the row above.
+`inbox_items` has the open [attention items](attention.md) about the fief or an order of it, by what their subjects name (`attention.NamedBy`). So the page never says that nothing waits while the Inbox asks something about the fief. Those about its whole account come after them, marked `of_account`: every open item whose subject names the account (`attention.ScopeOf`) and no fief, such as a late comparison, a difference with the broker or a trade outside OpenFief. Each fief of the account has them, and the page words them as the account's, so that nobody looks for the cause on the fief. An item the owner acknowledged isn't among them, and nor is one about a kill, which comes with the fief itself. One about a kept fill has the row above, on the page of its fief.
 
 A page of orders says the same of each order (`FiefOrder.unaccounted`), and when the owner settled one on their word (`settled_by_owner_at`), so that it doesn't look like one the broker confirmed. A kill that isn't finished is `unfinished`.
 

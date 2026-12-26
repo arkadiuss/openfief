@@ -224,6 +224,7 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 		unchecked: []app.UnwatchedFief{
 			{Account: "account-1", Fief: "fief-1", Why: "price_before_buy", Symbol: "ETF1"},
 			{Account: "account-1", Fief: "fief-2", Why: "price_disputed", Symbol: "ETF1"},
+			{Account: "account-1", Fief: "fief-3", Why: "no_price", Symbol: "ETF1"},
 		},
 		unjudged: []app.UnjudgedDays{{Account: "account-1", Fief: "fief-1", From: march(t, 2), Why: "close_missing", Symbol: "ETF1"}},
 		aside:    []app.EventsSetAside{{Fief: "fief-1", Events: 2, Latest: at}},
@@ -246,6 +247,9 @@ func TestTradingItemsSayWhatToDo(t *testing.T) {
 			"Kill its agent if you don't want to wait. This closes once the limit is checked again.",
 		"fief-limit-unchecked account-1/fief-2": `Fief "fief-2" trades while its drawdown limit can't be checked: two sources disagree on the price of ETF1. ` +
 			"Nothing suspends it for falling too far meanwhile. Compare the two prices and acknowledge the right one. " +
+			"Kill its agent if you don't want to wait. This closes once the limit is checked again.",
+		"fief-limit-unchecked account-1/fief-3": `Fief "fief-3" trades while its drawdown limit can't be checked: no price of ETF1 is stored. ` +
+			"Nothing suspends it for falling too far meanwhile. Check that prices arrive for everything it holds. " +
 			"Kill its agent if you don't want to wait. This closes once the limit is checked again.",
 		"fief-days-unjudged account-1/fief-1/2026-03-02": `OpenFief doesn't know what fief "fief-1" was worth at the end of 2026-03-02, nor of the days that follow it here without a value: ` +
 			"a day's price of ETF1 never came. OpenFief checked its drawdown limit by the latest prices it had, if at all, so a fall past it then may have gone unseen. Check that prices arrive for everything it holds. " +

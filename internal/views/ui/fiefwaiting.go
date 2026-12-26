@@ -23,7 +23,9 @@ type fiefWaits struct {
 	Unaccounted   []fiefOrderRow
 	Unwatched     []fiefOrderRow
 	Inbox         []fiefInboxRow
-	More          bool
+	// AccountInbox is what the Inbox has about the fief's whole account.
+	AccountInbox []fiefInboxRow
+	More         bool
 	// Connection is whether the core trades on the fief's account.
 	Connection viewsv1.FiefTradingConnection
 	// none is None.
@@ -64,7 +66,12 @@ func waitsOf(got *viewsv1.GetFiefWaitingResponse) fiefWaits {
 		out.Unwatched = append(out.Unwatched, orderRowOf(o))
 	}
 	for _, it := range got.GetInboxItems() {
-		out.Inbox = append(out.Inbox, fiefInboxRow{ID: it.GetId(), Title: itemTitle(&viewsv1.AttentionItem{Kind: it.GetKind()})})
+		row := fiefInboxRow{ID: it.GetId(), Title: itemTitle(&viewsv1.AttentionItem{Kind: it.GetKind()})}
+		if it.GetOfAccount() {
+			out.AccountInbox = append(out.AccountInbox, row)
+		} else {
+			out.Inbox = append(out.Inbox, row)
+		}
 	}
 	return out
 }
@@ -94,10 +101,11 @@ type fiefAsks struct {
 
 // asksOf is the one place that says that nothing of a fief waits for the owner. It takes all that
 // may wait, and says so only when each part was given and has nothing: a fief that can't be read,
-// or a state or a part that this UI doesn't know, may have something.
+// or a state or a part that this UI doesn't know, may have something. So may one with a field of a
+// later core.
 func asksOf(f *viewsv1.Fief, waits *fiefWaits, orders *fiefList[fiefOrderRow]) fiefAsks {
 	out := fiefAsks{Fief: fiefNeeds(f), Kill: killNeeds(f, waits.Connection), Value: valueNeeds(f)}
-	out.Nothing = out == fiefAsks{} && len(f.GetDisputedPrices()) == 0 && waits.None() &&
+	out.Nothing = out == fiefAsks{} && len(f.ProtoReflect().GetUnknown()) == 0 && len(f.GetDisputedPrices()) == 0 && waits.None() &&
 		!orders.Unread && !orders.Later && orders.Next == "" && len(orders.Rows) == 0
 	return out
 }

@@ -62,6 +62,10 @@
 <h3>Open in your Inbox</h3>
 <ul class="bullets">{{range .Inbox}}<li><a href="/inbox#item-{{.ID}}">{{.Title}}</a></li>{{end}}</ul>
 {{end}}
+{{if .AccountInbox}}
+<h3>Something about this fief's account waits in the Inbox</h3>
+<ul class="bullets">{{range .AccountInbox}}<li><a href="/inbox#item-{{.ID}}">{{.Title}}</a></li>{{end}}</ul>
+{{end}}
 {{if .More}}<p class="alert alert-warn">There are more than this page shows.</p>{{end}}
 {{end}}
 {{define "fief-trade"}}{{sideWord .GetSide}} {{amount .GetQuantity}} {{template "fief-instrument" .GetInstrument}} for {{money .GetTotal}}, fee {{money .GetFee}}, <span class="mono">{{.GetDated}}</span>{{end}}

@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f3fb51f4f3fd
+  - type: covered_by
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-getofaccount
+    to: TEST-views-fief-waiting
+    created_at: 2026-12-26T16:06:59.198Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7648aaa18bad
+  - type: implements
+    from: SYM-m1-sdk-go-gen-openfief-views-v1-fief-service-pb-fiefinboxitem-getofaccount
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T16:06:59.421Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3784d4c8fc2e

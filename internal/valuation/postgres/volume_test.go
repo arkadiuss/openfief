@@ -70,9 +70,9 @@ func TestPricesBetween(t *testing.T) {
 	got, err := store.PricesBetween(t.Context(), etf, date(t, "2026-03-02"), date(t, "2026-03-03"))
 	check(t, "prices between", own[1:3], got, err)
 	got, err = store.PricesValuing(t.Context(), etf, date(t, "2026-03-03"), date(t, "2026-03-03"))
-	check(t, "prices with the one before", own[1:3], got, err)
+	check(t, "prices with those before", own[:3], got, err)
 	got, err = store.PricesValuing(t.Context(), etf, date(t, "2026-05-03"), date(t, "2026-05-04"))
-	check(t, "the latest price, two months old", own[3:], got, err)
+	check(t, "the latest prices, two months old", own, got, err)
 	got, err = store.PricesValuing(t.Context(), etf, date(t, "2026-02-01"), date(t, "2026-03-01"))
 	check(t, "prices with none before", own[:1], got, err)
 	for name, read := range map[string]func(context.Context, string, kernel.Date, kernel.Date) ([]valuation.Price, error){"PricesBetween": store.PricesBetween, "PricesValuing": store.PricesValuing} {

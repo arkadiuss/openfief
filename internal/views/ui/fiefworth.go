@@ -57,7 +57,7 @@ func whyUnknown(u *viewsv1.FiefValueUnknown) unknownWords {
 	words, known := map[viewsv1.FiefValueUnknownReason]unknownWords{
 		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NOT_VALUED:       {Before: "this core values no fief while its trading is off"},
 		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_FAILED:           {Before: "working it out failed. The core's log says why"},
-		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NO_PRICE:         {Before: "no recent price of", After: "is stored"},
+		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_NO_PRICE:         {Before: "no price of", After: "is stored"},
 		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_TOO_OLD:    {Before: "the latest price of", After: "is too old"},
 		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_PRICE_BEFORE_BUY: {Before: "the latest price of", After: "is from before the fief last bought it, so it may show a loss there isn't"},
 		viewsv1.FiefValueUnknownReason_FIEF_VALUE_UNKNOWN_REASON_OTHER_CURRENCY:   {Before: "the price of", After: "is in another currency than the fief's lease"},

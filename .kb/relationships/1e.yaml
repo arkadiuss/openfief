@@ -1651,3 +1651,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-726299f29b8a
+  - type: executable_for
+    from: SYM-honest-views-ui-fiefwaiting-test-testafiefwithafieldofalatercoremayhavesomethingthatwaits
+    to: TEST-ui-fief-waiting
+    created_at: 2026-12-26T15:48:40.164Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bf40c1984492

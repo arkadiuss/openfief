@@ -43,7 +43,7 @@ func TestWhatWaitsIsSentWhole(t *testing.T) {
 		Missing:     []views.FiefMissingTransaction{{Order: "o-3", Placed: day}},
 		Unaccounted: []views.FiefOrder{{ID: "o-4", Status: "routed", Unreadable: true, Unaccounted: "forgotten", SettledAt: at}},
 		Unwatched:   []views.FiefOrder{{ID: "o-6", Status: "routed", Unreadable: true}},
-		Inbox:       []views.FiefInboxItem{{ID: 7, Kind: "fief-limit-unchecked"}},
+		Inbox:       []views.FiefInboxItem{{ID: 7, Kind: "fief-limit-unchecked"}, {ID: 8, Kind: "broker-comparison-late", OfAccount: true}},
 		More:        true,
 		Connected:   true,
 	}}
@@ -80,7 +80,7 @@ func TestWhatWaitsIsSentWhole(t *testing.T) {
 		}},
 		UnwatchedOrders:   []*viewsv1.FiefOrder{{Id: "o-6", Status: viewsv1.FiefOrderStatus_FIEF_ORDER_STATUS_ROUTED, Unreadable: true}},
 		TradingConnection: viewsv1.FiefTradingConnection_FIEF_TRADING_CONNECTION_CONNECTED,
-		InboxItems:        []*viewsv1.FiefInboxItem{{Id: 7, Kind: "fief-limit-unchecked"}},
+		InboxItems:        []*viewsv1.FiefInboxItem{{Id: 7, Kind: "fief-limit-unchecked"}, {Id: 8, Kind: "broker-comparison-late", OfAccount: true}},
 		More:              true,
 	}
 	if diff := cmp.Diff(want, got.Msg, protocmp.Transform()); diff != "" {

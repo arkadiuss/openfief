@@ -255,8 +255,9 @@ func TestAnUnknownValueSuspendsNothing(t *testing.T) {
 				{Instrument: f.in.String(), Date: demoDate(t, "2026-03-04"), Close: kernel.NewMoney(kernel.NewDecimal(10, 0), euro), Source: "market-1"},
 			}, nil))
 		}, fiefs.UnknownOtherCurrency},
-		"no calendar, and bought since": {func(t *testing.T, f *valuedFixture) {
+		"no calendar, too old and bought since": {func(t *testing.T, f *valuedFixture) {
 			t.Helper()
+			f.on(t, "2026-03-11")
 			f.noCalendar(t)
 			f.buy(t, "fief-1", "buy-2", 5)
 		}, fiefs.UnknownPriceBeforeBuy},

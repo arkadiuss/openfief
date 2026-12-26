@@ -1581,3 +1581,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a27a471d86f2
+  - type: covered_by
+    from: SYM-honest-cmd-core-fiefwaiting-ofaccount
+    to: TEST-core-fief-waiting
+    created_at: 2026-12-26T15:46:59.891Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b478758eca1a
+  - type: implements
+    from: SYM-honest-cmd-core-fiefwaiting-ofaccount
+    to: REQ-ui-fief-waiting-said
+    created_at: 2026-12-26T15:47:00.160Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4a4a6e6bffb7

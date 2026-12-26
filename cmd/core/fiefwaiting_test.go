@@ -510,9 +510,78 @@ func TestAnItemAboutAnOrderWaitsOnItsFiefsPage(t *testing.T) {
 			inbox.sweep(t)
 			pages := f.pages()
 			pages.inbox = attentionpg.New(joined(f.pool))
-			wantInbox(t, pages, "fief-1", attentiondomain.KindOutsideFiefFill)
-			wantInbox(t, pages, "fief-2")
+			// The ledger alone compares no account with a broker.
+			wantInbox(t, pages, "fief-1", attentiondomain.KindOutsideFiefFill, attentiondomain.KindComparisonLate)
+			wantInbox(t, pages, "fief-2", attentiondomain.KindComparisonLate)
 		})
+	}
+}
+
+// TestAnItemOfTheAccountWaitsOnThePagesOfItsFiefs raises every kind of item that names an account:
+// one that names no fief is on the page of each fief of that account, as the account's, until it is
+// over, and none of another account is.
+func TestAnItemOfTheAccountWaitsOnThePagesOfItsFiefs(t *testing.T) {
+	t.Parallel()
+	f, inbox := newToldLedger(t)
+	f.open(t, "fief-1", "1000", fiefs.ModeAutotrade)
+	f.open(t, "fief-2", "1000", fiefs.ModeAutotrade)
+	pages := f.pages()
+	pages.inbox = attentionpg.New(joined(f.pool))
+	raise := func(kind attentiondomain.Kind, subject string) {
+		t.Helper()
+		noErr(t, "raising an item", inbox.items.Raise(t.Context(), attentiondomain.Condition{Kind: kind, Subject: subject, Detail: "Made up."}))
+	}
+	account := string(gatewayAccount)
+	want := map[attentiondomain.Kind]string{
+		attentiondomain.KindComparisonLate: account, attentiondomain.KindOrdersUnwatched: account, attentiondomain.KindDirectTrade: account + "/order-1",
+		attentiondomain.KindBrokerReportUnbooked: account + "/order-1", attentiondomain.KindBrokerDifference: account + "/order/order-1",
+		attentiondomain.KindBrokerDifferenceLeft: account + "/order/order-1", attentiondomain.KindCashCheckpointMismatch: account + "/2026-03-02/PLN",
+		attentiondomain.KindOutsideFiefFill: account + "/intent-unknown",
+	}
+	for kind, subject := range want {
+		raise(kind, subject)
+	}
+	raise(attentiondomain.KindFillKept, account+"/fill-1")            // the page of the fill's fief has it
+	raise(attentiondomain.KindFiefUnwatched, account+"/fief-3")       // another fief's
+	raise(attentiondomain.KindComparisonLate, account+"-2")           // another account's
+	raise(attentiondomain.KindKillStands, "agent/agent-9")            // no account's
+	raise(attentiondomain.KindTickerUnconfirmed, "instance/"+account) // a connector's
+	for _, fief := range []string{"fief-1", "fief-2"} {
+		got, err := pages.Waiting(t.Context(), fief)
+		noErr(t, "reading what waits", err)
+		kinds := map[attentiondomain.Kind]bool{}
+		for _, it := range got.Inbox {
+			if kinds[attentiondomain.Kind(it.Kind)] = true; !it.OfAccount || it.ID == 0 || want[attentiondomain.Kind(it.Kind)] == "" {
+				t.Errorf("%s has %+v, want none but the account's", fief, it)
+			}
+		}
+		if len(kinds) != len(want) {
+			t.Errorf("%s has the kinds %v, want each of %v", fief, kinds, want)
+		}
+	}
+	for kind, subject := range want {
+		noErr(t, "clearing an item", inbox.items.Clear(t.Context(), kind, subject))
+	}
+	wantInbox(t, pages, "fief-1")
+}
+
+// TestAFiefsOwnItemsComeBeforeItsAccounts raises one of each: the page tells them apart.
+func TestAFiefsOwnItemsComeBeforeItsAccounts(t *testing.T) {
+	t.Parallel()
+	f, inbox := newToldLedger(t)
+	f.open(t, "fief-1", "1000", fiefs.ModeAutotrade)
+	pages := f.pages()
+	pages.inbox = attentionpg.New(joined(f.pool))
+	for _, c := range []attentiondomain.Condition{
+		{Kind: attentiondomain.KindComparisonLate, Subject: string(gatewayAccount), Detail: "Made up."},
+		{Kind: attentiondomain.KindFiefUnwatched, Subject: string(gatewayAccount) + "/fief-1", Detail: "Made up."},
+	} {
+		noErr(t, "raising an item", inbox.items.Raise(t.Context(), c))
+	}
+	got, err := pages.Waiting(t.Context(), "fief-1")
+	noErr(t, "reading what waits", err)
+	if len(got.Inbox) != 2 || got.Inbox[0].Kind != attentiondomain.KindFiefUnwatched || got.Inbox[0].OfAccount || !got.Inbox[1].OfAccount {
+		t.Errorf("its items are %+v, want its own and then its account's", got.Inbox)
 	}
 }
 
