@@ -33,8 +33,9 @@ var (
 	// ErrNotHeld reports an answer for a transaction that isn't held for the intent any more:
 	// it is another order's fill, or the import lost it.
 	ErrNotHeld = errors.New("the transaction isn't held for the intent")
-	// ErrPart reports the owner's word that a transaction is a part of an order. No fill is
-	// booked of a part (D-291 says that the quantity matches), and the transaction stays held.
+	// ErrPart reports the owner's word that a transaction is a part of an order. No part is
+	// booked alone, and the transaction stays held: once the owner has said of the others that
+	// they aren't of the order, those left that make it up are its fill.
 	ErrPart = errors.New("a transaction that is a part of an order isn't booked yet")
 	// ErrHeldForOwner reports an intent that its agent or its expiry can't end, since a
 	// transaction is held for it until the owner has answered.
@@ -64,7 +65,7 @@ type PlacedByHand struct {
 	Marked, Sent time.Time
 }
 
-// HandFill is a transaction matched to an order, and Import all that the import said of it then:
+// HandFill is a transaction matched to an order, whole or as one of its parts, and Import all that the import said of it then:
 // its fill is booked from that, whatever became of the import since.
 type HandFill struct {
 	execution.HandMatch
@@ -90,8 +91,11 @@ type HandAnswer struct {
 
 	Account ledger.AccountID
 	Is      bool
-	Session fiefsapp.OwnerSessionID
-	At      time.Time
+	// InsteadOf is the lost transaction, a fill of the intent, that this one is under another
+	// name, empty for any other answer.
+	InsteadOf fiefs.FillID
+	Session   fiefsapp.OwnerSessionID
+	At        time.Time
 }
 
 // HandStore keeps the orders placed by hand and what is matched to them. Its methods join the
@@ -107,7 +111,8 @@ type HandStore interface {
 	// PlacedOn returns the account's orders the owner marked, the first marked first, each on
 	// the last day they said.
 	PlacedOn(ctx context.Context, account ledger.AccountID) ([]PlacedByHand, error)
-	// KeepHandFill stores the match, once for the transaction and for the intent.
+	// KeepHandFill stores the match, once for the transaction. Those of an intent's parts are
+	// stored in one transaction.
 	KeepHandFill(ctx context.Context, account ledger.AccountID, f *HandFill, at time.Time) error
 	// HandFills returns the account's matches.
 	HandFills(ctx context.Context, account ledger.AccountID) ([]HandFill, error)
@@ -210,17 +215,14 @@ func (h *HandOrders) CorrectDay(ctx context.Context, id execution.IntentID, on k
 	})
 }
 
-// Fitting returns the transaction that would be the fill of the intent if the owner marked it
-// as placed on the day on, and false when the import has none yet.
-func (h *HandOrders) Fitting(ctx context.Context, id execution.IntentID, on kernel.Date) (execution.ImportedTrade, bool, error) {
+// Fitting returns the transactions that would be the fill of the intent if the owner marked it
+// as placed on the day on, several for one filled in parts, and none when the import has none yet.
+func (h *HandOrders) Fitting(ctx context.Context, id execution.IntentID, on kernel.Date) ([]execution.ImportedTrade, error) {
 	account, err := h.accountOf(ctx, id)
 	if err != nil {
-		return execution.ImportedTrade{}, false, fmt.Errorf("looking for the order's transaction: %w", err)
+		return nil, fmt.Errorf("looking for the order's transaction: %w", err)
 	}
-	var (
-		found execution.ImportedTrade
-		fits  bool
-	)
+	var found []execution.ImportedTrade
 	err = h.locked(ctx, account, func(ctx context.Context) error {
 		b, failed := h.read(ctx, account)
 		if failed != nil {
@@ -230,21 +232,18 @@ func (h *HandOrders) Fitting(ctx context.Context, id execution.IntentID, on kern
 		if failed != nil {
 			return failed
 		}
-		for i := range b.open {
-			if o := &b.open[i]; o.Intent == id && o.Placed.IsZero() && !o.Ended {
-				o.Placed, o.Marked = on, at
+		b.placed(id, on, at)
+		for _, f := range b.match().Fills {
+			if f.Intent == id {
+				found = append(found, *b.trades[f.Trade])
 			}
-		}
-		m := b.match()
-		if i := slices.IndexFunc(m.Fills, func(f execution.HandMatch) bool { return f.Intent == id }); i >= 0 {
-			found, fits = *b.trades[m.Fills[i].Trade], true
 		}
 		return nil
 	})
 	if err != nil {
-		return execution.ImportedTrade{}, false, fmt.Errorf("looking for the order's transaction: %w", err)
+		return nil, fmt.Errorf("looking for the order's transaction: %w", err)
 	}
-	return found, fits, nil
+	return found, nil
 }
 
 // Answer records whether the held transaction is the intent's order (Matched.Held). If it isn't,
@@ -270,7 +269,8 @@ func (h *HandOrders) Answer(ctx context.Context, m execution.HandMatch, is bool,
 // with ErrMatched for one that is filled, after booking the fill if a run before couldn't, and
 // with ErrNotByHand for an intent that isn't marked: one that waits is denied
 // (BudgetLedger.Deny). One whose fill is kept can be cancelled once the owner answered that the
-// fill isn't the fief's, and fails with ErrFillKept before.
+// fill isn't the fief's, and fails with ErrFillKept before. Of an order filled in parts, those
+// booked stay booked.
 func (h *HandOrders) Cancel(ctx context.Context, id execution.IntentID, session fiefsapp.OwnerSessionID) error {
 	if _, err := session.Actor(); err != nil {
 		return fmt.Errorf("cancelling an order placed by hand: %w", err)
@@ -379,26 +379,45 @@ func (h *HandOrders) correct(ctx context.Context, p *PlacedByHand) error {
 	return h.publish(ctx, eventDayCorrected, &execution.HandMatch{Intent: p.Intent}, p.Session, at)
 }
 
-// unfilled fails with ErrMatched when a transaction is matched to the intent, unless the fief's
-// books didn't take it. The owner then says that it isn't the fief's (BudgetLedger.NotTheFiefs),
+// unfilled fails with ErrMatched when transactions are matched to the intent, unless the fief's
+// books didn't take one of them and the others are booked. The owner then says that it isn't the fief's (BudgetLedger.NotTheFiefs),
 // before the order can end without it.
 func (h *HandOrders) unfilled(ctx context.Context, account ledger.AccountID, id execution.IntentID) error {
 	fills, err := h.store.HandFills(ctx, account)
 	if err != nil {
 		return fmt.Errorf("reading the matches: %w", err)
 	}
-	i := slices.IndexFunc(fills, func(f HandFill) bool { return f.Intent == id })
-	if i < 0 {
+	fills = slices.DeleteFunc(fills, func(f HandFill) bool { return f.Intent != id })
+	if len(fills) == 0 {
 		return nil
 	}
-	kept, err := h.ledger.store.KeptReports(ctx, account, fills[i].Trade)
+	p, err := h.ledger.store.Intent(ctx, id)
 	if err != nil {
-		return fmt.Errorf("reading the kept fill: %w", err)
+		return fmt.Errorf("reading the intent: %w", err)
 	}
-	if len(kept) == 0 {
+	anyKept := false
+	for i := range fills {
+		if p.booked(fills[i].Trade) {
+			continue
+		}
+		kept, err := h.ledger.store.KeptReports(ctx, account, fills[i].Trade)
+		if err != nil {
+			return fmt.Errorf("reading the kept fill: %w", err)
+		}
+		if len(kept) == 0 {
+			return ErrMatched // It is still to be booked.
+		}
+		anyKept = true
+	}
+	if !anyKept {
 		return ErrMatched
 	}
 	return nil
+}
+
+// booked says whether the order has the fill.
+func (p *Placed) booked(id fiefs.FillID) bool {
+	return p.Order != nil && slices.ContainsFunc(p.Order.Fills, func(f execution.Fill) bool { return f.ID == id })
 }
 
 // answered is Answer in the transaction ctx carries.
@@ -418,8 +437,17 @@ func (h *HandOrders) answered(ctx context.Context, a *HandAnswer) error {
 	if a.Is && held[i].Why == execution.HeldPart {
 		return ErrPart
 	}
+	return h.take(ctx, b, a, held[i].Why)
+}
+
+// take keeps the owner's answer for a transaction held for the reason why, and does what it says.
+func (h *HandOrders) take(ctx context.Context, b *handBook, a *HandAnswer, why execution.HeldWhy) error {
+	var err error
 	if a.At, err = h.ledger.now(ctx); err != nil {
 		return err
+	}
+	if a.Is && why == execution.HeldLost {
+		a.InsteadOf = b.lostLike(&a.HandMatch)
 	}
 	if err := h.store.KeepHandAnswer(ctx, a); err != nil {
 		return fmt.Errorf("keeping the answer: %w", err)
@@ -427,7 +455,7 @@ func (h *HandOrders) answered(ctx context.Context, a *HandAnswer) error {
 	if !a.Is {
 		return h.publish(ctx, eventNotTheOrder, &a.HandMatch, a.Session, a.At)
 	}
-	return h.accept(ctx, b, a, held[i].Why)
+	return h.accept(ctx, b, a, why)
 }
 
 // accept makes the held transaction of a the fill of its intent, in the transaction ctx carries.
@@ -629,12 +657,17 @@ func (h *HandOrders) booked(ctx context.Context, b *handBook, f *HandFill) (Plac
 	if err != nil {
 		return Placed{}, fmt.Errorf("reading the intent: %w", err)
 	}
+	name := execution.BrokerOrderID(f.Trade)
 	if p.Order != nil {
-		return p, nil
+		if p.Order.Confirmed() || p.booked(f.Trade) {
+			return p, nil
+		}
+		// It is another part of the order, which has the name of the first one booked.
+		name = p.Order.BrokerID
 	}
 	said := f.Import.Fill()
 	if _, err = h.ledger.Fill(ctx, f.Intent, &execution.Order{
-		BrokerID: execution.BrokerOrderID(f.Trade), Account: b.account, Side: f.Import.Side, Instrument: p.Intent.Instrument,
+		BrokerID: name, Account: b.account, Side: f.Import.Side, Instrument: p.Intent.Instrument,
 	}, &said); err != nil {
 		return Placed{}, err
 	}

@@ -56,7 +56,8 @@ type LostTrade struct {
 
 // HandMatches is what HandBook.Match found.
 type HandMatches struct {
-	// Fills are the trades that are the fills of intents marked as placed.
+	// Fills are the trades that are the fills of intents marked as placed, several of one
+	// intent for an order that was filled in parts.
 	Fills []HandMatch
 	// Held are the trades that may be the order of an intent, once for each such intent. The
 	// owner has to say, and until then such a trade is neither a fill nor the owner's own.
@@ -86,7 +87,8 @@ const (
 	HeldPastLimit HeldWhy = "past_limit"
 	// HeldOtherDay: it fits a marked order but for the day.
 	HeldOtherDay HeldWhy = "other_day"
-	// HeldPart: it has fewer units than a marked order and may be a part of it.
+	// HeldPart: it has fewer units than a marked order and may be a part of it, but it isn't
+	// certain which trades make up the order.
 	HeldPart HeldWhy = "part"
 	// HeldLost: a trade like it was the intent's fill and is gone from the import, so it may be
 	// that one under another name.
@@ -98,7 +100,8 @@ const (
 // A trade is the fill of an intent marked as placed when the instrument's ISIN, the side, the
 // quantity and the currency are the same, it isn't priced past the limit, and it is dated within
 // DaysToMatch of the day of the placing. Of several such intents of one fief the one marked first
-// takes it, and of several such trades it takes the earliest. Symbols aren't compared: they are
+// takes it, and of several such trades it takes the earliest. Trades of one day that make up
+// exactly the quantity are its fill too, when nothing else could be meant (partsOf). Symbols aren't compared: they are
 // the institution's, and the fill is booked under the intent's own instrument.
 //
 // Whatever could be taken for the wrong order is held for the owner's answer instead (HeldWhy).
@@ -116,8 +119,8 @@ func (b *HandBook) Match() HandMatches {
 		}
 		out.Held = append(out.Held, back...)
 	}
-	for f, ok := m.next(); ok; f, ok = m.next() {
-		out.Fills = append(out.Fills, f)
+	for f := m.next(); len(f) > 0; f = m.next() {
+		out.Fills = append(out.Fills, f...)
 	}
 	for i := range m.trades {
 		out.Held = append(out.Held, m.held(&m.trades[i])...)
@@ -137,28 +140,25 @@ func (m *matching) returned(t *ImportedTrade, lost []LostTrade) []HeldTrade {
 	var out []HeldTrade
 	for i := range lost {
 		was := &lost[i]
-		if pair := (HandMatch{was.Intent, t.ID}); t.same(&was.Trade) && !slices.Contains(m.denied, pair) {
+		pair := HandMatch{was.Intent, t.ID}
+		// Of two equal parts of an order, both lost, it is asked about once.
+		asked := slices.ContainsFunc(out, func(h HeldTrade) bool { return h.HandMatch == pair })
+		if t.Same(&was.Trade) && !asked && !slices.Contains(m.denied, pair) {
 			out = append(out, HeldTrade{pair, HeldLost, was.Trade.Instrument.Symbol, t.Instrument.Symbol})
 		}
 	}
 	return out
 }
 
-// next takes the next order with a trade that can only be its own fill, and that trade.
-func (m *matching) next() (HandMatch, bool) {
+// next takes the next order with trades that can only be its own fill, and those trades. It
+// returns none when there is no such order.
+func (m *matching) next() []HandMatch {
 	for i := range m.orders {
-		o := &m.orders[i]
-		for j := range m.trades {
-			t := &m.trades[j]
-			if m.fits(o, t) != fitsAll || m.doubtful(o.Fief, t) {
-				continue
-			}
-			found := HandMatch{o.Intent, t.ID}
-			m.orders, m.trades = slices.Delete(m.orders, i, i+1), slices.Delete(m.trades, j, j+1)
-			return found, true
+		if of := m.fillOf(&m.orders[i]); len(of) > 0 {
+			return m.take(i, of)
 		}
 	}
-	return HandMatch{}, false
+	return nil
 }
 
 // doubtful says whether t, which fits an order of the fief, may as well be another's: it fits

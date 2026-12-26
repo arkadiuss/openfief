@@ -1616,3 +1616,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2a508ecdcdf6
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-placed
+    to: TEST-execution-hand-parts
+    created_at: 2026-12-26T01:44:52.950Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-09d232d25bfc
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-handbook-placed
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:44:53.014Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9f60741455a5
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-handbook-placed
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:44:53.054Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-03e021e5ebb7

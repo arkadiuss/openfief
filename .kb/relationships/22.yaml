@@ -1525,3 +1525,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-cd5bb09b485a
+  - type: covered_by
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: TEST-core-hand-parts
+    created_at: 2026-12-26T01:49:52.324Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cae179e4afbc
+  - type: implements
+    from: SYM-gateway-execution-app-handbook-budgetledger-cancelbyhand
+    to: REQ-execution-hand-parts
+    created_at: 2026-12-26T01:49:52.409Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9a207ea89bcf

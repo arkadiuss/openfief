@@ -112,6 +112,12 @@ func (t *ImportedTrade) Says() string {
 	return string(t.Side) + " " + t.Quantity.String() + " " + t.Instrument.ISIN.String() + " for " + t.Total.String() + ", fee " + t.Fee.String() + ", " + t.Date.String()
 }
 
+// Same says whether t may be o under another name: the same units of the same instrument, on
+// the same side and day.
+func (t *ImportedTrade) Same(o *ImportedTrade) bool {
+	return t.Instrument.ISIN == o.Instrument.ISIN && t.Side == o.Side && t.Quantity.Equal(o.Quantity) && t.Date == o.Date
+}
+
 // price returns what one unit cost, rounded down where that has no end, and nothing for a trade
 // of no units.
 func (t *ImportedTrade) price() kernel.Money {
@@ -120,10 +126,4 @@ func (t *ImportedTrade) price() kernel.Money {
 		return kernel.Money{}
 	}
 	return kernel.NewMoney(price, t.Total.Currency())
-}
-
-// same says whether t may be o under another name: the same units of the same instrument, on
-// the same side and day.
-func (t *ImportedTrade) same(o *ImportedTrade) bool {
-	return t.Instrument.ISIN == o.Instrument.ISIN && t.Side == o.Side && t.Quantity.Equal(o.Quantity) && t.Date == o.Date
 }

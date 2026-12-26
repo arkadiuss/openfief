@@ -1896,3 +1896,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4572854ddcba
+  - type: executable_for
+    from: SYM-gateway-execution-handparts-test-testorderfilledinparts
+    to: TEST-execution-hand-parts
+    created_at: 2026-12-26T01:48:19.990Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0f8383351bac

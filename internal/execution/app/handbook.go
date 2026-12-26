@@ -36,16 +36,11 @@ type noteKey struct {
 
 // match matches what isn't matched yet.
 func (b *handBook) match() execution.HandMatches {
-	book := execution.HandBook{Orders: b.open}
+	book := execution.HandBook{Orders: b.open, Lost: b.lost()}
 	taken := map[fiefs.FillID]bool{}
 	for i := range b.fills {
-		f := &b.fills[i]
-		names := b.names(f)
-		for _, id := range names {
+		for _, id := range b.names(&b.fills[i]) {
 			taken[id] = true
-		}
-		if !slices.ContainsFunc(names, b.has) {
-			book.Lost = append(book.Lost, execution.LostTrade{Intent: f.Intent, Trade: f.Import})
 		}
 	}
 	for id, t := range b.trades {
@@ -61,6 +56,37 @@ func (b *handBook) match() execution.HandMatches {
 	return book.Match()
 }
 
+// lost returns the matched transactions that the import has under no name any more.
+func (b *handBook) lost() []execution.LostTrade {
+	var out []execution.LostTrade
+	for i := range b.fills {
+		if f := &b.fills[i]; !slices.ContainsFunc(b.names(f), b.has) {
+			out = append(out, execution.LostTrade{Intent: f.Intent, Trade: f.Import})
+		}
+	}
+	return out
+}
+
+// lostLike returns the first lost transaction of m's intent that m's may be under another name.
+func (b *handBook) lostLike(m *execution.HandMatch) fiefs.FillID {
+	lost := b.lost()
+	for i := range lost {
+		if lost[i].Intent == m.Intent && b.trades[m.Trade].Same(&lost[i].Trade) {
+			return lost[i].Trade.ID
+		}
+	}
+	return ""
+}
+
+// placed takes the waiting intent id as marked at the time at as placed on the day on.
+func (b *handBook) placed(id execution.IntentID, on kernel.Date, at time.Time) {
+	for i := range b.open {
+		if o := &b.open[i]; o.Intent == id && o.Placed.IsZero() && !o.Ended {
+			o.Placed, o.Marked = on, at
+		}
+	}
+}
+
 // has says whether the import has the transaction.
 func (b *handBook) has(id fiefs.FillID) bool { return b.trades[id] != nil }
 
@@ -69,7 +95,7 @@ func (b *handBook) has(id fiefs.FillID) bool { return b.trades[id] != nil }
 func (b *handBook) names(f *HandFill) []fiefs.FillID {
 	out := []fiefs.FillID{f.Trade}
 	for i := range b.answers {
-		if a := &b.answers[i]; a.Is && a.Intent == f.Intent && a.Trade != f.Trade {
+		if a := &b.answers[i]; a.Is && a.Intent == f.Intent && a.InsteadOf == f.Trade {
 			out = append(out, a.Trade)
 		}
 	}
@@ -284,21 +310,25 @@ func (l *BudgetLedger) placedAfterAll(ctx context.Context, p *PlacedByHand) (fie
 	return fief, err
 }
 
-// cancelByHand ends the marked intent id with nothing filled, in the transaction ctx carries.
+// cancelByHand ends the marked intent id with nothing filled but the parts booked already, in the transaction ctx carries.
 func (l *BudgetLedger) cancelByHand(ctx context.Context, id execution.IntentID, session fiefsapp.OwnerSessionID) error {
 	at, err := l.now(ctx)
 	if err != nil {
 		return err
 	}
 	_, err = l.onIntent(ctx, id, l.change, func(ctx context.Context, s *step, p *Placed) error {
-		if p.Intent.Route != execution.RouteByHand || p.Order != nil {
+		var filled kernel.Quantity
+		if p.Order != nil {
+			filled = p.Order.Filled()
+		}
+		if p.Intent.Route != execution.RouteByHand || (p.Order != nil && p.Order.State != execution.OrderPartiallyFilled) {
 			return ErrNotByHand
 		}
 		if kept := l.noneKept(ctx, s.was.Fief.ID, p.names); kept != nil {
 			return kept
 		}
 		s.session = session
-		return s.cancel(p, execution.EventCancel, &execution.Confirmation{At: at.Truncate(time.Microsecond), Reference: "owner", Received: 1})
+		return s.cancel(p, execution.EventCancel, &execution.Confirmation{Filled: filled, At: at.Truncate(time.Microsecond), Reference: "owner", Received: 1})
 	})
 	if err != nil {
 		return err

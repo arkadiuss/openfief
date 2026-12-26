@@ -134,8 +134,9 @@ func scanHandFill(row pgx.CollectableRow) (app.HandFill, error) {
 // KeepHandAnswer adds the owner's answer.
 func (s *Store) KeepHandAnswer(ctx context.Context, a *app.HandAnswer) error {
 	_, err := s.db.Exec(ctx, `
-		INSERT INTO execution.hand_answer (account_id, trade_id, intent_id, is_the_order, session_id, answered_at) VALUES ($1, $2, $3, $4, $5, $6)`,
-		string(a.Account), string(a.Trade), string(a.Intent), a.Is, string(a.Session), a.At)
+		INSERT INTO execution.hand_answer (account_id, trade_id, intent_id, is_the_order, session_id, answered_at, instead_of)
+		VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, ''))`,
+		string(a.Account), string(a.Trade), string(a.Intent), a.Is, string(a.Session), a.At, string(a.InsteadOf))
 	if err != nil {
 		return fmt.Errorf("writing the answer: %w", err)
 	}
@@ -145,7 +146,7 @@ func (s *Store) KeepHandAnswer(ctx context.Context, a *app.HandAnswer) error {
 // HandAnswers reads the owner's answers.
 func (s *Store) HandAnswers(ctx context.Context, account ledger.AccountID) ([]app.HandAnswer, error) {
 	rows, err := s.db.Query(ctx, `
-		SELECT intent_id, trade_id, is_the_order, session_id, answered_at FROM execution.hand_answer WHERE account_id = $1 ORDER BY answered_at, trade_id, intent_id`,
+		SELECT intent_id, trade_id, is_the_order, session_id, answered_at, COALESCE(instead_of, '') FROM execution.hand_answer WHERE account_id = $1 ORDER BY answered_at, trade_id, intent_id`,
 		string(account))
 	if err != nil {
 		return nil, fmt.Errorf("listing the answers: %w", err)
@@ -154,7 +155,7 @@ func (s *Store) HandAnswers(ctx context.Context, account ledger.AccountID) ([]ap
 		out []app.HandAnswer
 		a   = app.HandAnswer{Account: account}
 	)
-	_, err = pgx.ForEachRow(rows, []any{&a.Intent, &a.Trade, &a.Is, &a.Session, &a.At}, func() error {
+	_, err = pgx.ForEachRow(rows, []any{&a.Intent, &a.Trade, &a.Is, &a.Session, &a.At, &a.InsteadOf}, func() error {
 		a.At = a.At.UTC()
 		out = append(out, a)
 		return nil
