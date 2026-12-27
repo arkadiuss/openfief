@@ -375,8 +375,12 @@ func start(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, now func()
 	if err := untilReady(ctx, log, func(ctx context.Context) error { return migrate(ctx, pool) }); err != nil {
 		return nil, err
 	}
+	if err := cfg.stopsAgentsInTime(); err != nil {
+		return nil, err
+	}
 	var installed *viewskube.Plugins
 	if cl != nil {
+		cfg.Trading.Runner = newAgentRunner(cl, cfg.Sync.ServiceAccount, now)
 		installed = viewskube.NewPlugins(cl.dynamic, cl.namespace, discoveryResync)
 	}
 	callers, err := newPluginCallers(cl, installed, now, log)

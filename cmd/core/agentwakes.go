@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"log/slog"
 
@@ -20,23 +19,6 @@ import (
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
 
-// errNoAgentStarted is how every wake ends while nothing can start an agent.
-var errNoAgentStarted = errors.New("this version of OpenFief can't start an agent")
-
-// startsNobody is the runner of a core that can't start an agent yet: each wake ends as
-// not_started, and the owner is told that the agent wasn't reached (Wakes.Unwoken).
-type startsNobody struct{}
-
-var _ orchestrationapp.Runner = startsNobody{}
-
-// Run fails, and never says that the agent is awake.
-func (startsNobody) Run(context.Context, *orchestrationapp.Wake, func()) error {
-	return errNoAgentStarted
-}
-
-// Stop succeeds, since nothing of a wake ever runs.
-func (startsNobody) Stop(context.Context, *orchestrationapp.Wake) error { return nil }
-
 // agentWakes wake the agents of the fiefs (D-260).
 type agentWakes struct {
 	*orchestrationapp.Wakes
@@ -49,11 +31,15 @@ type agentWakes struct {
 // newAgentWakes returns the wakes over d's database: f are the fiefs there, trades their market
 // and gate says whether agents may run.
 func newAgentWakes(d *tradingDeps, f *fiefsapp.Fiefs, trades *demoMarket, gate agentGate) (*agentWakes, error) {
+	runner := d.runner
+	if runner == nil {
+		runner = startsNobody{}
+	}
 	db := joined(d.pool)
 	store, theses := fiefspg.New(db), thesispg.New(db)
 	market := &fiefMarkets{fiefs: store, prices: trades.prices, venue: trades.venue}
 	wakes, err := orchestrationapp.New(&orchestrationapp.Setup{
-		Store: orchestrationpg.New(db), Kills: f, Switches: gate, Calendar: market, Prices: market, Runner: startsNobody{},
+		Store: orchestrationpg.New(db), Kills: f, Switches: gate, Calendar: market, Prices: market, Runner: runner,
 		Fiefs: &followedFiefs{fiefs: store, theses: theses, agents: f, rights: identityapp.FiefRights(d.access.authorizer)},
 		Queue: jobs.Queued{Client: d.changes.insert, Tx: func(ctx context.Context) (pgx.Tx, bool) {
 			tx, ok := txOf(ctx)

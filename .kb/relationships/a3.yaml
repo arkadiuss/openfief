@@ -2008,3 +2008,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-8905d38c6530
+  - type: executable_for
+    from: SYM-m1-orchestration-connectrpc-runner-test-testanagentthatisgone
+    to: TEST-orchestration-agent-runner
+    created_at: 2026-12-27T05:15:24.843Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-9fd797bab3bd

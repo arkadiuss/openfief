@@ -194,7 +194,6 @@ A fief whose limits don't let a script do what it is for fails the wake, and the
 
 ## Not built yet
 
-- What wakes an agent. The core answers its calls, but nothing calls `AgentService`, so no agent has a wake to call in and an installed one sits idle.
 - Why an intent ended, other than by a rule: nothing stores it.
 - The scripted agent on a cluster and on the demo. Its scripts are tested against the stand-in core and the rules' own code only.
 - An agent's model. An agent that thinks needs the core to pass its calls to a [model provider](models.md) (D-254), which has no part of the contract yet.

@@ -1728,3 +1728,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-bf06072c4c95
+  - type: implements
+    from: SYM-m1-cmd-core-agentrunner-newagentrunner
+    to: REQ-orchestration-agent-reached
+    created_at: 2026-12-27T05:06:41.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f94701dcdcaf
+  - type: covered_by
+    from: SYM-m1-cmd-core-agentrunner-newagentrunner
+    to: TEST-core-agent-runner
+    created_at: 2026-12-27T05:06:41.380Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7f1d4e8d4065

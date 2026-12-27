@@ -14,6 +14,7 @@ import (
 	"github.com/arkadiuss/openfief/internal/ingest"
 	"github.com/arkadiuss/openfief/internal/kernel"
 	"github.com/arkadiuss/openfief/internal/ledger"
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 	valuationpg "github.com/arkadiuss/openfief/internal/valuation/postgres"
 )
 
@@ -184,6 +185,8 @@ type tradingConfig struct {
 	Pools *tradingPools
 	// Approvals are what the owner is asked to sign of it, which serve sets likewise.
 	Approvals *tradingApprovals
+	// Runner wakes the agents, which serve sets in a cluster; nil wakes none.
+	Runner orchestrationapp.Runner
 }
 
 // syncConfig is the connector scheduler's configuration.

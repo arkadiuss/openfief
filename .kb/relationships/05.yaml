@@ -1630,3 +1630,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-c9dcbcc2d0d5
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentrunner-test-testthecorewakesanagentthattrades
+    to: TEST-core-agent-runner
+    created_at: 2026-12-27T05:17:14.395Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-abd6d7760583

@@ -1686,3 +1686,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-0ff1232f3c94
+  - type: implements
+    from: SYM-m1-orchestration-connectrpc-runner-runner-stop
+    to: REQ-orchestration-agent-stop-asked
+    created_at: 2026-12-27T05:07:26.861Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f8cd2a7237f8
+  - type: covered_by
+    from: SYM-m1-orchestration-connectrpc-runner-runner-stop
+    to: TEST-orchestration-agent-runner
+    created_at: 2026-12-27T05:07:26.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0593c1c3dadb

@@ -2078,3 +2078,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-264bfdcc7f34
+  - type: specified_by
+    from: REQ-orchestration-agent-reached
+    to: SCEN-orchestration-agent-reached
+    created_at: 2026-12-27T05:05:59.303Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-27e6ab9052ad

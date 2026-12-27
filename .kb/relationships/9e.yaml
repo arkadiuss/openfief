@@ -1882,3 +1882,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-38d625de1a94
+  - type: executable_for
+    from: SYM-m1-cmd-core-agentrunner-test-withanagent
+    to: TEST-core-agent-runner
+    created_at: 2026-12-27T05:16:46.024Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c417bbdb4b11

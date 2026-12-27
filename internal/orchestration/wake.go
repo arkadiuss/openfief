@@ -107,7 +107,7 @@ const maxPrices = 12 * time.Hour
 // DefaultLimits returns the limits of an install that sets none.
 func DefaultLimits() Limits {
 	const (
-		start, run, stop = 10 * time.Minute, 30 * time.Minute, time.Minute
+		start, run, stop = 10 * time.Minute, 30 * time.Minute, 15 * time.Second
 		prices           = 4 * time.Hour
 		failures         = 3
 		day              = 24 * time.Hour

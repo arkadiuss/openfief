@@ -576,7 +576,6 @@ No waiting entry is lost, whether it has waited since before the upgrade or not:
 
 ## Not built yet
 
-- Of an agent's rights: nothing wakes an agent, and nothing serves its calls, so no one is asked for them yet.
 - After a thesis grant is given or a fief exists, a core of 2026.11.0-alpha.3 or older no longer becomes ready against the same SpiceDB: it can't replace the newer model while relationships of it exist. Going back to the newer core loses nothing. The core writes a fief's as soon as it stores one, which takes `--trading=simulated`.
 - Of a fief's two grants: no service or page calls `app.ThesisGrants`, and the read API serves no fief. The core keeps SpiceDB in step with the thesis grants already, and a demo's sessions can't be given one: a grant names a person, a script token or a view plugin.
 - Of D-244's approvals: the contexts that ask for them, how the UI words each kind, and the kinds with the lifetimes D-276 gives them.

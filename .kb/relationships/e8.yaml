@@ -1462,3 +1462,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-b4cfbd4f0fcd
+  - type: implements
+    from: SYM-m1-orchestration-connectrpc-runner-address
+    to: REQ-orchestration-agent-reached
+    created_at: 2026-12-27T05:08:05.047Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-dca9559e70b5
+  - type: covered_by
+    from: SYM-m1-orchestration-connectrpc-runner-address
+    to: TEST-orchestration-agent-runner
+    created_at: 2026-12-27T05:08:05.220Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ba86cb2014ee
+  - type: executable_for
+    from: SYM-m1-orchestration-connectrpc-runner-test-at
+    to: TEST-orchestration-agent-runner
+    created_at: 2026-12-27T05:13:39.370Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b1e211b2d937

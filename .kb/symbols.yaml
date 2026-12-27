@@ -370319,11 +370319,11 @@ symbols:
   - id: SYM-m1-cmd-core-agentwakes-startsnobody
     title: startsNobody
     status: active
-    sourceFile: cmd/core/agentwakes.go
+    sourceFile: cmd/core/agentrunner.go
     origin:
       kind: agent
-      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
-      recorded_at: 2026-12-26T19:28:30.000Z
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
     symbol_role: type-shape
     granularity_reason: module-level-behavior
     relationships:
@@ -370349,11 +370349,11 @@ symbols:
   - id: SYM-m1-cmd-core-agentwakes-startsnobody-run
     title: startsNobody.Run
     status: active
-    sourceFile: cmd/core/agentwakes.go
+    sourceFile: cmd/core/agentrunner.go
     origin:
       kind: agent
-      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
-      recorded_at: 2026-12-26T19:28:30.000Z
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -370363,11 +370363,11 @@ symbols:
   - id: SYM-m1-cmd-core-agentwakes-startsnobody-stop
     title: startsNobody.Stop
     status: active
-    sourceFile: cmd/core/agentwakes.go
+    sourceFile: cmd/core/agentrunner.go
     origin:
       kind: agent
-      ref: Author decisions D-211 and D-260 in section 4 of docs/DESIGN.md, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
-      recorded_at: 2026-12-26T19:28:30.000Z
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
     symbol_role: behavioral
     relationships:
       - type: covered_by
@@ -389067,3 +389067,537 @@ symbols:
     relationships:
       - type: executable_for
         target: TEST-orchestration-agent-tools-words
+  - id: SYM-m1-cmd-core-agentrunner-serveconfig-stopsagentsintime
+    title: serveConfig.stopsAgentsInTime
+    status: active
+    sourceFile: cmd/core/agentrunner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-runner
+      - type: implements
+        target: REQ-core-agent-stop-time
+  - id: SYM-m1-cmd-core-agentrunner-newagentrunner
+    title: newAgentRunner
+    status: active
+    sourceFile: cmd/core/agentrunner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-reached
+  - id: SYM-m1-cmd-core-agentrunner-agentclient
+    title: agentClient
+    status: active
+    sourceFile: cmd/core/agentrunner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-reached
+  - id: SYM-m1-cmd-core-agentrunner-agentaddress
+    title: agentAddress
+    status: active
+    sourceFile: cmd/core/agentrunner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-runner
+      - type: implements
+        target: REQ-core-agent-address
+  - id: SYM-m1-cmd-core-agentrunner-addressof
+    title: addressOf
+    status: active
+    sourceFile: cmd/core/agentrunner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-core-agent-runner
+      - type: implements
+        target: REQ-core-agent-address
+  - id: SYM-m1-orchestration-connectrpc-runner-runner-stop
+    title: Runner.Stop
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:22:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-stop-asked
+  - id: SYM-m1-orchestration-connectrpc-runner-tokens
+    title: Tokens
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-reached
+  - id: SYM-m1-orchestration-connectrpc-runner-address
+    title: Address
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-reached
+  - id: SYM-m1-orchestration-connectrpc-runner-runner
+    title: Runner
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-reached
+  - id: SYM-m1-orchestration-connectrpc-runner-new
+    title: New
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-reached
+  - id: SYM-m1-orchestration-connectrpc-runner-runner-run
+    title: Runner.Run
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-reached
+  - id: SYM-m1-orchestration-connectrpc-runner-called
+    title: called
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-reached
+  - id: SYM-m1-orchestration-connectrpc-runner-runner-agent
+    title: Runner.agent
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-reached
+  - id: SYM-m1-orchestration-connectrpc-runner-failed
+    title: failed
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-reached
+  - id: SYM-m1-orchestration-connectrpc-runner-test-sent
+    title: sent
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-agent
+    title: agent
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-agent-wake
+    title: agent.Wake
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-agent-stop
+    title: agent.Stop
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-tokens
+    title: tokens
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-tokens-tokenfor
+    title: tokens.TokenFor
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-inprocess
+    title: inProcess
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-inprocess-do
+    title: inProcess.Do
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-agent-handler
+    title: agent.handler
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-agent-runner
+    title: agent.runner
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-at
+    title: at
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-wake
+    title: wake
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-says
+    title: says
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-testhowawakeends
+    title: TestHowAWakeEnds
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-testawakereturnswithitscontext
+    title: TestAWakeReturnsWithItsContext
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-testastopisaskedforuntilitisdone
+    title: TestAStopIsAskedForUntilItIsDone
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-test-testanagentthatisgone
+    title: TestAnAgentThatIsGone
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-orchestration-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-thecore
+    title: theCore
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-thecore-verifycore
+    title: theCore.VerifyCore
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-thecore-tokenfor
+    title: theCore.TokenFor
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-servedagent
+    title: servedAgent
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    symbol_role: type-shape
+    granularity_reason: module-level-behavior
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-withanagent
+    title: withAnAgent
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-builttrading-wakesup
+    title: builtTrading.wakesUp
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-testthecorewakesanagentthattrades
+    title: TestTheCoreWakesAnAgentThatTrades
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-testakillstopsanawakeagent
+    title: TestAKillStopsAnAwakeAgent
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-testwhereanagentis
+    title: TestWhereAnAgentIs
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-testthecorehastimetostopagents
+    title: TestTheCoreHasTimeToStopAgents
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-cmd-core-agentrunner-test-testagentsarewokenwheretheownercankill
+    title: TestAgentsAreWokenWhereTheOwnerCanKill
+    status: active
+    sourceFile: cmd/core/agentrunner_test.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:05:09.000Z
+    relationships:
+      - type: executable_for
+        target: TEST-core-agent-runner
+  - id: SYM-m1-orchestration-connectrpc-runner-runner-asktostop
+    title: Runner.askToStop
+    status: active
+    sourceFile: internal/orchestration/connectrpc/runner.go
+    origin:
+      kind: agent
+      ref: Author decisions D-59, D-253, D-260 and D-275 in section 4 of docs/DESIGN.md and proto/openfief/agent/v1/agent.proto, with the coordinator session's plan for the first milestone of agent trading, 2026-12-26
+      recorded_at: 2026-12-27T05:22:31.000Z
+    symbol_role: behavioral
+    relationships:
+      - type: covered_by
+        target: TEST-orchestration-agent-runner
+      - type: implements
+        target: REQ-orchestration-agent-stop-asked

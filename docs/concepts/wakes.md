@@ -11,7 +11,7 @@ covers:
 
 An [agent](../glossary.md) doesn't run all the time. It is woken, works through what it is told, and stops. A [wake](../glossary.md) is one such run, for one [fief](fiefs.md), and the `orchestration` context decides when there is one (D-260).
 
-**The core decides on wakes and starts no agent yet.** With [`--trading=simulated`](fiefs.md#the-cores-trading) it runs all of this ([agentwakes.go](../../cmd/core/agentwakes.go)). What would start an agent is a port, `app.Runner`, and the one behind it in the product, `startsNobody`, fails each time. So a wake ends as `not_started`, is tried again like any other, and after three the owner has one [item](attention.md#agent-trading) that says so. With trading off nothing here runs. [Not built yet](#not-built-yet) lists what is missing.
+**The core wakes agents with trading on.** With [`--trading=simulated`](fiefs.md#the-cores-trading) it runs all of this ([agentwakes.go](../../cmd/core/agentwakes.go)), and in a Kubernetes cluster it calls the agents' plugins ([How an agent is reached](#how-an-agent-is-reached)). Outside one there is no agent: `startsNobody` fails each time, so a wake ends as `not_started`, is tried again like any other, and after three the owner has one [item](attention.md#agent-trading) that says so. With trading off nothing here runs. [Not built yet](#not-built-yet) lists what is missing.
 
 ## Concepts
 
@@ -132,11 +132,32 @@ Some of this is how the design reads D-260 and D-212, and not the author's words
 - [wakes_forget_test.go](../../cmd/core/wakes_forget_test.go) has events and wakes grow old, one of them still open, set aside or waiting.
 - [wakes_stop_test.go](../../cmd/core/wakes_stop_test.go) covers what goes wrong beside that: agents switched off while one runs, a paused core, a stop that fails, a flood of events, an event that breaks the agent, a schedule changed while a wake waits, and each promise of the runner's, kept and broken.
 
+## How an agent is reached
+
+What starts an agent is a port, `app.Runner`. The one behind it in a cluster ([connectrpc](../../internal/orchestration/connectrpc/runner.go), made in [agentrunner.go](../../cmd/core/agentrunner.go)) speaks the [agent contract](agents.md): it calls the plugin's `AgentService` at its Service, with a token that only that plugin takes for the core's (D-59).
+
+```mermaid
+sequenceDiagram
+  participant C as Core
+  participant A as Agent plugin
+  C->>A: Wake(wake's name)
+  A->>C: GetWake: why, and what happened
+  A-->>C: I'm awake
+  Note over A,C: The agent works and calls the core
+  A-->>C: The stream ends: done, or failed
+  C->>A: Stop(wake's name), when the wake failed or is to be stopped
+```
+
+- **It tells the agent the wake's name alone.** The agent reads the rest from the core. So a call that arrives late starts nothing: the wake is over by then, and the core refuses to let it be read.
+- **It takes an agent that isn't awake after a minute as not started.** The plugin may be missing, still starting or busy with another wake.
+- **It asks for a stop each second until the agent confirms it, 15 seconds at most** (`Limits.Stop`). An agent that doesn't stop in time ends its own process and is there again within seconds. One whose plugin is uninstalled has nothing left to stop. What stays unconfirmed is asked for again at each look, and its calls are refused all the while.
+- **A core that stops has the time to stop its agents.** With trading on it doesn't start with a `--shutdown-timeout` under 20 seconds: 15 to stop an agent and 5 to store how its wake ended.
+- **It repeats nothing an agent says.** The reason of a failure that the core keeps and logs is the code alone (GR-12).
+
 ## Not built yet
 
-- What really wakes an agent, and its model access and spend. The API an agent calls is there ([Agents](agents.md#how-the-core-answers)).
+- The agents' model access and spend.
 - An owner's action that brings an event back that was set aside. It is built with the page that shows such events.
 - Price triggers and the reader's notes, two kinds of event that nothing sends.
 - A trading calendar of a real exchange.
 - The pages where the owner sees and sets a schedule.
-- A grace period of the core's that is longer than the time to stop an agent (`Limits.Stop`). The core has 25 seconds to stop, and stopping an agent may take a minute: a wake it couldn't end by then stays running until it is overdue, and its fief waits. That has to change before a runner starts agents.

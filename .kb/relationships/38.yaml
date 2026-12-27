@@ -1959,3 +1959,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6248fe41bb57
+  - type: implements
+    from: SYM-m1-orchestration-connectrpc-runner-runner-asktostop
+    to: REQ-orchestration-agent-stop-asked
+    created_at: 2026-12-27T05:22:52.958Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8a4d3e2bdbf3
+  - type: covered_by
+    from: SYM-m1-orchestration-connectrpc-runner-runner-asktostop
+    to: TEST-orchestration-agent-runner
+    created_at: 2026-12-27T05:22:53.098Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a51b50448309

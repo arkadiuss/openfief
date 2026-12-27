@@ -1672,3 +1672,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6804d796b0b2
+  - type: executable_for
+    from: SYM-m1-orchestration-connectrpc-runner-test-tokens
+    to: TEST-orchestration-agent-runner
+    created_at: 2026-12-27T05:11:42.928Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ab38fe497f3c

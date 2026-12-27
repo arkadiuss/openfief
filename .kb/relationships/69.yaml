@@ -1602,3 +1602,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-391d550dce28
+  - type: implements
+    from: SYM-m1-cmd-core-agentrunner-serveconfig-stopsagentsintime
+    to: REQ-core-agent-stop-time
+    created_at: 2026-12-27T05:06:30.274Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-30a94947e8a4
+  - type: covered_by
+    from: SYM-m1-cmd-core-agentrunner-serveconfig-stopsagentsintime
+    to: TEST-core-agent-runner
+    created_at: 2026-12-27T05:06:30.352Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2a55ad1868c7

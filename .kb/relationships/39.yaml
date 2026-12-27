@@ -1567,3 +1567,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4b950d6d0407
+  - type: specified_by
+    from: REQ-core-agent-stop-time
+    to: SCEN-core-agent-stop-time
+    created_at: 2026-12-27T05:06:12.790Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2da19a1e9228

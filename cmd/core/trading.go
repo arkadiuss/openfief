@@ -25,6 +25,7 @@ import (
 	ledgerapp "github.com/arkadiuss/openfief/internal/ledger/app"
 	modelsapp "github.com/arkadiuss/openfief/internal/modelrouter/app"
 	modelspg "github.com/arkadiuss/openfief/internal/modelrouter/postgres"
+	orchestrationapp "github.com/arkadiuss/openfief/internal/orchestration/app"
 	"github.com/arkadiuss/openfief/internal/orchestration/app/agenttools"
 	portfoliopg "github.com/arkadiuss/openfief/internal/portfolio/postgres"
 	thesispg "github.com/arkadiuss/openfief/internal/thesis/postgres"
@@ -97,6 +98,7 @@ func buildTrading(ctx context.Context, pool *pgxpool.Pool, cfg *serveConfig, boo
 	t, err := newTrading(&tradingDeps{
 		approvals: cfg.Trading.Approvals, scripted: cfg.Trading.Scripted,
 		pool: pool, pools: cfg.Trading.Pools, books: books, changes: changes, access: acc, params: params, loc: cfg.EndOfDay.Location, now: now, log: log, stopping: ctx.Done(),
+		runner: cfg.Trading.Runner,
 	})
 	if err != nil {
 		return nil, nil, err
@@ -167,6 +169,8 @@ type tradingDeps struct {
 	log      *slog.Logger
 	// stopping is closed once the core begins to stop; nil never is.
 	stopping <-chan struct{}
+	// runner wakes the agents; nil wakes none.
+	runner orchestrationapp.Runner
 }
 
 // trading are the parts of the agents' trading, made together over one set of stores. The

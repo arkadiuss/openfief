@@ -1609,3 +1609,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-79136f2f254f
+  - type: executable_for
+    from: SYM-m1-orchestration-connectrpc-runner-test-testhowawakeends
+    to: TEST-orchestration-agent-runner
+    created_at: 2026-12-27T05:14:30.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ff53cff1b4d5

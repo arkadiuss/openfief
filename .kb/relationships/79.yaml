@@ -1896,3 +1896,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5b99c84c8ef4
+  - type: verified_by
+    from: SCEN-core-agent-stop-time
+    to: TEST-core-agent-runner
+    created_at: 2026-12-27T05:06:09.450Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-67b0ad021c74
+  - type: implements
+    from: SYM-m1-orchestration-connectrpc-runner-tokens
+    to: REQ-orchestration-agent-reached
+    created_at: 2026-12-27T05:07:53.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-877560cce403
+  - type: covered_by
+    from: SYM-m1-orchestration-connectrpc-runner-tokens
+    to: TEST-orchestration-agent-runner
+    created_at: 2026-12-27T05:07:53.130Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8559861989d1
